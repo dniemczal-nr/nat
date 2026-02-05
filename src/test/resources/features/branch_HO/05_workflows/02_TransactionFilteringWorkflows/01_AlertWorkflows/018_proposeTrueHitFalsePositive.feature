@@ -11,7 +11,7 @@ Feature: 05 TF Alert HO Workflows - 018 - Propose true hit on False Positive TF 
     # TODO – Update after ticket ISPWLM-2907 is done
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_smoke
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
   Scenario: Testing Propose true hit on False Positive alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -47,7 +47,7 @@ Feature: 05 TF Alert HO Workflows - 018 - Propose true hit on False Positive TF 
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
+    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
   Scenario Outline: Testing Propose true hit action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -76,7 +76,7 @@ Feature: 05 TF Alert HO Workflows - 018 - Propose true hit on False Positive TF 
       | 0101800_tf_l1_analyst_checker |
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
+    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
   Scenario Outline: Checking if user without enough permissions cannot perform alert Propose true hit on a False Positive Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page

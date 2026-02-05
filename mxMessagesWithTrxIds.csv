@@ -1,556 +1,550 @@
 FilePath,UniqueId,TransactionId,ExpectedMatch,MatchFound
-testFiles/HO_mxMessagesCheck/3566.xml,id1770124209098,3226047400594387713,MX 3rd reimbursement agent acc name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3567.xml,id1770124209236,3226047402892866561,MX 3rd reimbursement agent name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3568.xml,id1770124209365,3226047405057127425,MX creditor agent name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3569.xml,id1770124209505,3226047407540155392,MX creditor name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3570.xml,id1770124209640,3226047410358727681,MX debtor agent account name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3571.xml,id1770124209772,3226047411868676864,MX debtor agent name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3572.xml,id1770124209906,3226047414452368385,MX debtor name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3573.xml,id1770124210056,3226047416935396097,MX header instructing agent name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3574.xml,id1770124210203,3226047419099656960,MX instructed agent name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3575.xml,id1770124210342,3226047422052447232,MX instructed reimbursement agent account name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3576.xml,id1770124210520,3226047424434811649,MX instructed reimbursement agent name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3577.xml,id1770124210654,3226047426615849985,MX instructing agent name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3578.xml,id1770124210787,3226047428947882753,MX instructing reimbursement agent account name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3579.xml,id1770124210924,3226047431649014785,MX instructing reimbursement agent name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3580.xml,id1770124211060,3226047434786353920,MX intermediary agent account name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3581.xml,id1770124211193,3226047435910427649,MX intermediary agent name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3582.xml,id1770124211338,3226047438879994625,MX previous instructing agent account name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3583.xml,id1770124211472,3226047441262359297,MX previous instructing agent name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3584.xml,id1770124211608,3226047443409843201,MX settlement account name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3585.xml,id1770124211785,3226047445892870913,MX ultimate creditor name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3586.xml,id1770124211916,3226047448224904193,MX ultimate debtor name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3587.xml,id1770124212044,3226047449869071105,MX underlying creditor account name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3588.xml,id1770124212170,3226047452201104385,MX under creditor agent account name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3589.xml,id1770124212312,3226047454919013121,MX under creditor agent branch name check against the WC Sanctions ISP HO ,false
-testFiles/HO_mxMessagesCheck/3590.xml,id1770124212461,3226047457636922112,MX underlying creditor agent name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3591.xml,id1770124212600,3226047459549524993,MX underlying creditor contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3592.xml,id1770124212754,3226047462703641345,MX underlying creditor name check against the WC Sanctions ISP HO,false
-testFiles/HO_mxMessagesCheck/3593.xml,id1770124212897,3226047464314254336,MX under debtor account name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3594.xml,id1770124213033,3226047467501925121,MX underlying debtor agent account name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3595.xml,id1770124213193,3226047469599077377,MX under debtor agent branch name check against the WC Sanctions ISP HO ,false
-testFiles/HO_mxMessagesCheck/3596.xml,id1770124213350,3226047472467981057,MX underlying debtor agent name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3597.xml,id1770124213497,3226047474581910529,MX underlying debtor contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3598.xml,id1770124213638,3226047476997829376,MX underlying debtor name check against the WC Sanctions ISP HO,false
-testFiles/HO_mxMessagesCheck/3599.xml,id1770124213784,3226047479547966464,MX underlying initiator contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3600.xml,id1770124213913,3226047481242465025,MX underlying initiator name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3601.xml,id1770124214047,3226047483574498304,MX underlying intermediary agent name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3602.xml,id1770124214178,3226047485956862720,MX underlying intermediary agent account name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3603.xml,id1770124214327,3226047488322450432,MX underlying prev instructing agent account name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3604.xml,id1770124214461,3226047490537042689,MX underlying prev instructing agent name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3605.xml,id1770124214597,3226047493422724097,MX under remitt. garnish adm contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3606.xml,id1770124214748,3226047495721202433,MX under remitt. garnish adm name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3607.xml,id1770124214889,3226047518102008833,MX underlying remitt. garnishee contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3608.xml,id1770124216240,3226047521222570753,MX underlying remitt. garnishee name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3609.xml,id1770124216452,3226047524628345857,MX underlying remitt. invoicee contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3610.xml,id1770124216639,3226047527279145728,MX underlying remitt. invoicee name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3611.xml,id1770124216775,3226047529963500545,MX underlying remitt. invoicer contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3612.xml,id1770124216957,3226047532882735873,MX underlying remitt. invoicer name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3613.xml,id1770124217136,3226047536271733761,MX underlying remitt. tax debtor auth. check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3614.xml,id1770124217340,3226047540147270401,MX underlying remitt. tax ultimate debtor auth. name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3615.xml,id1770124217552,3226047542949065729,MX underlying tax debtor auth. name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3616.xml,id1770124227448,3226047711560086273,MX underlying ultimate creditor contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3617.xml,id1770124227765,3226047713825010689,MX underlying ultimate creditor name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3618.xml,id1770124227911,3226047716576473857,MX underlying ultimate debtor contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3619.xml,id1770124228044,3226047718405190657,MX underlying ultimate debtor name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3620.xml,id1770124228182,3226047719596372736,MX creditor agent branch name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3621.xml,id1770124228253,3226047720569451520,MX creditor contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3622.xml,id1770124228339,3226047722096177921,MX debtor authorisation name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3623.xml,id1770124228416,3226047723320914945,MX debtor contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3624.xml,id1770124228491,3226047724814086913,MX delivering agent name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3625.xml,id1770124228572,3226047725787165696,MX initiating party contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3626.xml,id1770124228657,3226047727246783233,MX initiating party name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3627.xml,id1770124228737,3226047728555406337,MX invoicee contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3628.xml,id1770124228811,3226047729746588417,MX invoicee name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3629.xml,id1770124228881,3226047731021657089,MX invoicer contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3630.xml,id1770124228957,3226047732196061952,MX invoicer name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3631.xml,id1770124229028,3226047733840229376,MX issuing agent name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3632.xml,id1770124229098,3226047735014634240,MX notification account name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3633.xml,id1770124229170,3226047735836718080,MX notification account owner contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3634.xml,id1770124229243,3226047736994345728,MX notification account owner name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3635.xml,id1770124229312,3226047738789508097,MX prepaid account name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3636.xml,id1770124229388,3226047739896804097,MX proprietary agent name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3637.xml,id1770124229459,3226047741205427200,MX proprietary contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3638.xml,id1770124229537,3226047741943624449,MX proprietary name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3639.xml,id1770124229611,3226047743201915904,MX receiver contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3640.xml,id1770124229687,3226047745114518273,MX receiver name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3641.xml,id1770124229765,3226047746372809728,MX receiving agent name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3642.xml,id1770124229836,3226047747329111041,MX related account name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3643.xml,id1770124229909,3226047748587401985,MX related remitt. information address name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3644.xml,id1770124229978,3226047749862470657,MX remitt. garnish admin contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3645.xml,id1770124230049,3226047750969766656,MX remitt. garnisher admin name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3646.xml,id1770124230127,3226047752077063169,MX remitt. garnishee contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3647.xml,id1770124230202,3226047753268245249,MX remitt. garnishee name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3648.xml,id1770124230282,3226047754828526593,MX remitt. originator contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3649.xml,id1770124230351,3226047756170703617,MX remitt. originator name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3650.xml,id1770124230423,3226047757445772033,MX safe keeping account name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3651.xml,id1770124230494,3226047757949088769,MX sender branch name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3652.xml,id1770124230565,3226047759526146817,MX sender name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3653.xml,id1770124230641,3226047760650220545,MX settlement place name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3654.xml,id1770124230720,3226047762663486209,MX trading party contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3655.xml,id1770124230804,3226047763619787777,MX trading party name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3656.xml,id1770124230878,3226047764961964800,MX ultimate creditor contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3657.xml,id1770124230948,3226047765616276481,MX ultimate debtor authorisation name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3658.xml,id1770124231023,3226047766992007936,MX ultimate debtor contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3659.xml,id1770124231104,3226047768501957633,MX branch identification name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3660.xml,id1770124231174,3226047769793803008,MX charges account name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3661.xml,id1770124231240,3226047770833990657,MX charges agent name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3662.xml,id1770124231314,3226047771723182849,MX creditor contact details check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3663.xml,id1770124231383,3226047772864033793,MX creditor schema name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3664.xml,id1770124231457,3226047774692750081,MX forwarding agent name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3665.xml,id1770124231530,3226047775682606081,MX garnishee name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3666.xml,id1770124239044,3226047904296743681,MX garnishment admin name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3667.xml,id1770124239294,3226047906544890880,MX initiator contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3668.xml,id1770124239429,3226047909061473025,MX initiator name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3669.xml,id1770124239578,3226047911410283521,MX original creditor agent acc name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3670.xml,id1770124239718,3226047913725539073,MX original creditor agent name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3671.xml,id1770124239854,3226047915923354624,MX original creditor scheme contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3672.xml,id1770124239983,3226047918305719041,MX original debtor account name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3673.xml,id1770124240127,3226047919547233280,MX original debtor agent acc name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3674.xml,id1770124240201,3226047921157845761,MX original debtor agent name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3675.xml,id1770124240274,3226047922097370113,MX original debtor contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3676.xml,id1770124240349,3226047923305329408,MX original debtor name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3677.xml,id1770124240418,3226047924479734784,MX regulatory reporting authority name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3678.xml,id1770124240493,3226047926040015616,MX remitt. location name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3679.xml,id1770124240565,3226047927348638721,MX remitt. tax debtor auth. name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3680.xml,id1770124240636,3226047928606929665,MX remitt. tax ultimate debtor auth. name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3681.xml,id1770124240712,3226047929328350209,MX cheque instruction name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3682.xml,id1770124240785,3226047931022848769,MX creditor agent bank name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3683.xml,id1770124240861,3226047932264363008,MX financial institution name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3684.xml,id1770124240944,3226047933740757760,MX financial institution identification name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3685.xml,id1770124241016,3226047934898385921,MX identification name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3686.xml,id1770124241086,3226047936139899649,MX remitt. invoicee contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3687.xml,id1770124241159,3226047937297527809,MX remitt. invoicee name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3688.xml,id1770124241230,3226047938320937729,MX remitt. invoicer contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3689.xml,id1770124241306,3226047939294016513,MX remitt. invoicer name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3690.xml,id1770124241383,3226047940569084672,MX chrgs bearer agent name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3691.xml,id1770124241453,3226047942129366017,MX credit party name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3692.xml,id1770124241524,3226047943588983553,MX header instructed agent name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3693.xml,id1770124241594,3226047944411067393,MX original creditor agent branch name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3694.xml,id1770124241675,3226047947011535617,MX original debtor agent branch name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3695.xml,id1770124241745,3226047947011535873,MX original settlement account name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3696.xml,id1770124241819,3226047948085277441,MX return reason info originator name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3697.xml,id1770124241893,3226047949645558785,MX return reason info originator contact name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3698.xml,id1770124241977,3226047950970958592,MX return reason originator name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3699.xml,id1770124242054,3226047951893705729,MX garnishment administrator contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3700.xml,id1770124242125,3226047953487540992,MX garnishment administrator name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3701.xml,id1770124242199,3226047954913604609,MX header settlement account name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3702.xml,id1770124242282,3226047955903460096,MX instructed reimb agent account name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3703.xml,id1770124242351,3226047957514073089,MX instructed reimb agent name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3704.xml,id1770124242428,3226047958671700736,MX instructing reimb agent account name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3705.xml,id1770124242505,3226047960215204864,MX instructing reimb agent name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3706.xml,id1770124242587,3226047961339278081,MX debtor agent branch name check against the WC Sanctions ISP HO ,false
-testFiles/HO_mxMessagesCheck/3707.xml,id1770124242657,3226047961708377089,MX assignee name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3708.xml,id1770124242726,3226047962916336384,MX assigner name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3709.xml,id1770124242795,3226047964342400001,MX creator name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3710.xml,id1770124242868,3226047965718131456,MX original creditor schema name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3711.xml,id1770124242941,3226047966556992513,MX originator name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3712.xml,id1770124243008,3226047967832060673,MX account name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3713.xml,id1770124243077,3226047969090352129,MX account owner name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3714.xml,id1770124243160,3226047970516415233,MX account servicer name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3715.xml,id1770124243238,3226047971623711745,MX message sender name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3716.xml,id1770124250722,3226048101076710145,MX remitt. information name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3717.xml,id1770124251033,3226048103140307969,MX drawer agent acc name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3718.xml,id1770124251170,3226048104566371073,MX drawer agent name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3719.xml,id1770124251241,3226048105573004289,MX payee acc name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3720.xml,id1770124251312,3226048106931958528,MX payee contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3721.xml,id1770124251383,3226048108039255041,MX payee name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3722.xml,id1770124251449,3226048109112996608,MX payer acc name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3723.xml,id1770124251521,3226048110371288064,MX payer account name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3724.xml,id1770124251592,3226048111696687872,MX payer contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3725.xml,id1770124251666,3226048112820761601,MX payer name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3726.xml,id1770124251745,3226048114230047489,MX charge requestor name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3727.xml,id1770124251824,3226048115421230081,MX charges account owner name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3728.xml,id1770124251890,3226048117870703360,MX creditor account name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3729.xml,id1770124252014,3226048120253068289,MX creditor agent account name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3730.xml,id1770124252145,3226048121444250369,MX debtor account name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3731.xml,id1770124252496,3226048126963954688,MX charges agent account name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3732.xml,id1770124252575,3226048129262433024,MX receiver branch name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3733.xml,id1770124252717,3226048130654942209,MX receiver financial institution name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3734.xml,id1770124252787,3226048131510579969,MX related receiver branch name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3735.xml,id1770124252858,3226048132752094209,MX related receiver contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3736.xml,id1770124252928,3226048133876167425,MX related receiver financial institution name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3737.xml,id1770124253000,3226048135235122176,MX related receiver name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3738.xml,id1770124253083,3226048136375972608,MX related sender branch name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3739.xml,id1770124253157,3226048137734927360,MX related sender contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3740.xml,id1770124253230,3226048138959663872,MX related sender financial institution name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3741.xml,id1770124253316,3226048140301841409,MX related sender name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3742.xml,id1770124253385,3226048141543355137,MX sender contact details name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3743.xml,id1770124253465,3226048142751314945,MX sender financial institution name check against the WC Sanctions ISP HO,true
-testFiles/HO_mxMessagesCheck/3744.xml,id1770124253539,3226048147348271873,MX 3rd reimbursement agent acc name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3745.xml,id1770124253752,3226048149814522880,MX 3rd reimbursement agent name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3746.xml,id1770124253904,3226048152582763264,MX creditor agent name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3747.xml,id1770124254053,3226048155367781377,MX creditor name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3748.xml,id1770124254229,3226048157800477697,MX debtor agent account name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3749.xml,id1770124254383,3226048160501609216,MX debtor agent name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3750.xml,id1770124254537,3226048163169186817,MX debtor name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3751.xml,id1770124254672,3226048165115343617,MX header instructing agent name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3752.xml,id1770124254806,3226048167799698432,MX instructed agent name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3753.xml,id1770124254932,3226048169544528641,MX instructed reimbursement agent account name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3754.xml,id1770124255067,3226048172262437889,MX instructed reimbursement agent name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3755.xml,id1770124255204,3226048174141485825,MX instructing agent name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3756.xml,id1770124255341,3226048176892949505,MX instructing reimbursement agent account name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3757.xml,id1770124255475,3226048179157873409,MX instructing reimbursement agent name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3758.xml,id1770124255626,3226048181171139585,MX intermediary agent account name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3759.xml,id1770124255763,3226048183972934400,MX intermediary agent name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3760.xml,id1770124255901,3226048185835205632,MX previous instructing agent account name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3761.xml,id1770124256040,3226048188653777665,MX previous instructing agent name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3762.xml,id1770124256182,3226048190482494465,MX settlement account name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3763.xml,id1770124256323,3226048193435284224,MX ultimate creditor name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3764.xml,id1770124256462,3226048195113006080,MX ultimate debtor name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3765.xml,id1770124256593,3226048197612811009,MX underlying creditor account name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3766.xml,id1770124264766,3226048338860192769,MX under creditor agent account name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3767.xml,id1770124265160,3226048343071273729,MX under creditor agent branch name check against the WC port and airport ISP HO,false
-testFiles/HO_mxMessagesCheck/3768.xml,id1770124265416,3226048348741972992,MX underlying creditor agent name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3769.xml,id1770124265747,3226048352835613441,MX underlying creditor contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3770.xml,id1770124265989,3226048356056839169,MX underlying creditor name check against the WC port and airport for ISP HO,false
-testFiles/HO_mxMessagesCheck/3771.xml,id1770124266184,3226048359177401089,MX under debtor account name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3772.xml,id1770124266370,3226048362365072384,MX underlying debtor agent account name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3773.xml,id1770124266565,3226048364848100097,MX under debtor agent branch name check against the WC port and airport ISP HO,false
-testFiles/HO_mxMessagesCheck/3774.xml,id1770124266699,3226048367163356161,MX underlying debtor agent name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3775.xml,id1770124266852,3226048370132923137,MX underlying debtor contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3776.xml,id1770124267014,3226048372196520961,MX underlying debtor name check against the WC port and airport for ISP HO,false
-testFiles/HO_mxMessagesCheck/3777.xml,id1770124267152,3226048374511776513,MX underlying initiator contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3778.xml,id1770124267282,3226048376676037633,MX underlying initiator name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3779.xml,id1770124267412,3226048379461055233,MX underlying intermediary agent name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3780.xml,id1770124267544,3226048381172331520,MX underlying intermediary agent account name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3781.xml,id1770124267685,3226048383974126337,MX underlying prev instructing agent account name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3782.xml,id1770124267824,3226048386390045696,MX underlying prev instructing agent name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3783.xml,id1770124267977,3226048389175063297,MX under remitt. garnish adm contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3784.xml,id1770124268132,3226048391943304192,MX under remitt. garnish adm name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3785.xml,id1770124268320,3226048394627658497,MX underlying remitt. garnishee contact details name check against WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3786.xml,id1770124268487,3226048396926137345,MX underlying remitt. garnishee name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3787.xml,id1770124268629,3226048399895704320,MX underlying remitt. invoicee contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3788.xml,id1770124268800,3226048402412286977,MX underlying remitt. invoicee name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3789.xml,id1770124268949,3226048404928869121,MX underlying remitt. invoicer contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3790.xml,id1770124269103,3226048407529337857,MX underlying remitt. invoicer name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3791.xml,id1770124269253,3226048409878147841,MX underlying remitt. tax debtor auth. check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3792.xml,id1770124269390,3226048412663165953,MX underlying remit. tax ultimate debtor auth. name check against the WC port and airport ISP Madrid,true
-testFiles/HO_mxMessagesCheck/3793.xml,id1770124269537,3226048414424773377,MX underlying tax debtor auth. name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3794.xml,id1770124269666,3226048417478226945,MX underlying ultimate creditor contact det. name check against the WC port and airport ISP Madrid,true
-testFiles/HO_mxMessagesCheck/3795.xml,id1770124269815,3226048419088839424,MX underlying ultimate creditor name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3796.xml,id1770124269941,3226048422075184128,MX underlying ultimate debtor contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3797.xml,id1770124270079,3226048425648730881,MX underlying ultimate debtor name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3798.xml,id1770124270334,3226048426672141313,MX creditor agent branch name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3799.xml,id1770124270407,3226048427611665153,MX creditor contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3800.xml,id1770124270480,3226048428836402177,MX debtor authorisation name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3801.xml,id1770124270549,3226048430447014657,MX debtor contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3802.xml,id1770124270616,3226048431185212416,MX delivering agent name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3803.xml,id1770124270700,3226048433131369217,MX initiating party contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3804.xml,id1770124270775,3226048434020561921,MX initiating party name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3805.xml,id1770124270847,3226048435111080705,MX invoicee contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3806.xml,id1770124270918,3226048436369372161,MX invoicee name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3807.xml,id1770124271003,3226048438349083392,MX invoicer contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3808.xml,id1770124271086,3226048438953063425,MX invoicer name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3809.xml,id1770124271161,3226048440597230337,MX issuing agent name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3810.xml,id1770124271236,3226048441587086337,MX notification account name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3811.xml,id1770124271322,3226048443466134273,MX notification account owner contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3812.xml,id1770124271400,3226048444472767488,MX notification account owner name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3813.xml,id1770124271477,3226048445563286273,MX prepaid account name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3814.xml,id1770124271551,3226048447106790401,MX proprietary agent name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3815.xml,id1770124271622,3226048448130200321,MX proprietary contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3816.xml,id1770124278972,3226048571258188801,MX proprietary name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3817.xml,id1770124279045,3226048572482925313,MX receiver contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3818.xml,id1770124279119,3226048574227756032,MX receiver name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3819.xml,id1770124279198,3226048575637041921,MX receiving agent name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3820.xml,id1770124279272,3226048576408794112,MX related account name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3821.xml,id1770124279342,3226048577868411649,MX related remitt. information address name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3822.xml,id1770124279416,3226048579613242368,MX remitt. garnish admin contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3823.xml,id1770124279485,3226048580384994048,MX remitt. garnisher admin name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3824.xml,id1770124279558,3226048581207077889,MX remitt. garnishee contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3825.xml,id1770124279631,3226048582800913153,MX remitt. garnishee name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3826.xml,id1770124279702,3226048585518822401,MX remitt. originator contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3827.xml,id1770124279768,3226048584646406913,MX remitt. originator name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3828.xml,id1770124279841,3226048586441569280,MX safe keeping account name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3829.xml,id1770124279909,3226048587582419713,MX sender branch name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3830.xml,id1770124279983,3226048588924597249,MX sender name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3831.xml,id1770124280054,3226048589746680832,MX settlement place name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3832.xml,id1770124280128,3226048590736536320,MX trading party contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3833.xml,id1770124280201,3226048593320227841,MX trading party name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3834.xml,id1770124280268,3226048593655771904,MX ultimate creditor contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3835.xml,id1770124280346,3226048594863731713,MX ultimate debtor authorisation name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3836.xml,id1770124280423,3226048596172354305,MX ultimate debtor contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3837.xml,id1770124280502,3226048597363536897,MX branch identification name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3838.xml,id1770124280576,3226048598621827841,MX charges account name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3839.xml,id1770124280653,3226048599695569921,MX charges agent name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3840.xml,id1770124280724,3226048600752534273,MX creditor contact details check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3841.xml,id1770124280805,3226048602296038401,MX creditor schema name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3842.xml,id1770124280872,3226048603537552129,MX forwarding agent name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3843.xml,id1770124280941,3226048604829398016,MX garnishee name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3844.xml,id1770124281023,3226048605735367425,MX garnishment admin name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3845.xml,id1770124281105,3226048607496975361,MX initiator contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3846.xml,id1770124281178,3226048608621048577,MX initiator name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3847.xml,id1770124281249,3226048609426355201,MX original creditor agent acc name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3848.xml,id1770124281321,3226048611338957569,MX original creditor agent name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3849.xml,id1770124281395,3226048612446254081,MX original creditor scheme contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3850.xml,id1770124281471,3226048613972980481,MX original debtor account name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3851.xml,id1770124281560,3226048614660846593,MX original debtor agent acc name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3852.xml,id1770124281627,3226048615768142593,MX original debtor agent name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3853.xml,id1770124281697,3226048617378755585,MX original debtor contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3854.xml,id1770124281768,3226048618536383233,MX original debtor name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3855.xml,id1770124281833,3226048619761120257,MX regulatory reporting authority name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3856.xml,id1770124281908,3226048620969079552,MX remitt. location name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3857.xml,id1770124281978,3226048621757608961,MX remitt. tax debtor auth. name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3858.xml,id1770124282050,3226048623317889793,MX remitt. tax ultimate debtor auth. name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3859.xml,id1770124282122,3226048624492295169,MX cheque instruction name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3860.xml,id1770124282204,3226048626019021569,MX creditor agent bank name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3861.xml,id1770124282306,3226048627696743425,MX financial institution name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3862.xml,id1770124282386,3226048628669821697,MX financial institution identification name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3863.xml,id1770124282465,3226048629844227073,MX identification name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3864.xml,id1770124282536,3226048631454839553,MX remitt. invoicee contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3865.xml,id1770124282608,3226048633065452545,MX remitt. invoicee name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3866.xml,id1770124290164,3226048759028790016,MX remitt. invoicer contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3867.xml,id1770124290237,3226048760287081473,MX remitt. invoicer name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3868.xml,id1770124290318,3226048761562149632,MX chrgs bearer agent name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3869.xml,id1770124290388,3226048763323757569,MX credit party name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3870.xml,id1770124290470,3226048764112286465,MX header instructed agent name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3871.xml,id1770124290546,3226048765991334913,MX original creditor agent branch name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3872.xml,id1770124290621,3226048766763086592,MX original debtor agent branch name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3873.xml,id1770124290694,3226048767954269185,MX original settlement account name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3874.xml,id1770124290772,3226048769732653825,MX return reason info originator name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3875.xml,id1770124290858,3226048770990945280,MX return reason info originator contact name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3876.xml,id1770124290935,3226048771997577984,MX return reason originator name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3877.xml,id1770124291016,3226048773994066945,MX garnishment administrator contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3878.xml,id1770124291092,3226048775118140161,MX garnishment administrator name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3879.xml,id1770124291161,3226048776275768321,MX header settlement account name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3880.xml,id1770124291235,3226048777601168128,MX instructed reimb agent account name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3881.xml,id1770124291307,3226048778691687424,MX instructed reimb agent name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3882.xml,id1770124291378,3226048780151304961,MX instructing reimb agent account name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3883.xml,id1770124291464,3226048781359264769,MX instructing reimb agent name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3884.xml,id1770124291533,3226048782063907585,MX debtor agent branch name check against the WC port and airport ISP HO,false
-testFiles/HO_mxMessagesCheck/3885.xml,id1770124291609,3226048783288644609,MX assignee name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3886.xml,id1770124291681,3226048785654231808,MX assigner name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3887.xml,id1770124291826,3226048789630432256,MX creator name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3888.xml,id1770124292083,3226048790989386497,MX original creditor schema name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3889.xml,id1770124292150,3226048792096683008,MX originator name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3890.xml,id1770124292218,3226048793170424577,MX account name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3891.xml,id1770124292288,3226048794680374273,MX account owner name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3892.xml,id1770124292374,3226048795821224705,MX account servicer name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3893.xml,id1770124292445,3226048796978852864,MX message sender name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3894.xml,id1770124292524,3226048799679984385,MX remitt. information name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3895.xml,id1770124292597,3226048799612875776,MX drawer agent acc name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3896.xml,id1770124292664,3226048800854389505,MX drawer agent name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3897.xml,id1770124292737,3226048801777136641,MX payee acc name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3898.xml,id1770124292806,3226048803253531393,MX payee contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3899.xml,id1770124292875,3226048804109169665,MX payee name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3900.xml,id1770124292948,3226048805568787201,MX payer acc name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3901.xml,id1770124293015,3226048806558643200,MX payer account name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3902.xml,id1770124293081,3226048807783379712,MX payer contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3903.xml,id1770124293149,3226048809226220545,MX payer name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3904.xml,id1770124293248,3226048810534843137,MX charge requestor name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3905.xml,id1770124293322,3226048811709248513,MX charges account owner name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3906.xml,id1770124293395,3226048813839954688,MX creditor account name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3907.xml,id1770124293482,3226048814880142337,MX creditor agent account name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3908.xml,id1770124293554,3226048815853220609,MX debtor account name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3909.xml,id1770124293625,3226048816792744961,MX charges agent account name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3910.xml,id1770124293691,3226048817866486529,MX receiver branch name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3911.xml,id1770124293768,3226048819225441281,MX receiver financial institution name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3912.xml,id1770124293837,3226048820399846145,MX related receiver branch name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3913.xml,id1770124293911,3226048821909795840,MX related receiver contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3914.xml,id1770124293981,3226048822748656384,MX related receiver financial institution name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3915.xml,id1770124294071,3226048824376046593,MX related receiver name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3916.xml,id1770124301087,3226048941799781121,MX related sender branch name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3917.xml,id1770124301156,3226048942990963713,MX related sender contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3918.xml,id1770124301224,3226048944081482497,MX related sender financial institution name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3919.xml,id1770124301291,3226048947420148737,MX related sender name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3920.xml,id1770124301428,3226048949651518465,MX sender contact details name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3921.xml,id1770124301573,3226048952100991744,MX sender financial institution name check against the WC port and airport for ISP HO,true
-testFiles/HO_mxMessagesCheck/3922.xml,id1770124301706,3226048954449802241,MX 3rd reimbursement agent account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3923.xml,id1770124301848,3226048956580508417,MX 3rd reimbursement agent name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3924.xml,id1770124301981,3226048958912541697,MX creditor agent name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3925.xml,id1770124302116,3226048961261351680,MX creditor name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3926.xml,id1770124302261,3226048963459167233,MX debtor agent account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3927.xml,id1770124302385,3226048965589873409,MX debtor agent name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3928.xml,id1770124302508,3226048967754134529,MX debtor name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3929.xml,id1770124302643,3226048970069390081,MX header instructing agent name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3930.xml,id1770124302778,3226048972384646145,MX instructed agent name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3931.xml,id1770124302904,3226048975069000449,MX instructed reimbursement agent account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3932.xml,id1770124303050,3226048977283593216,MX instructed reimbursement agent name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3933.xml,id1770124303179,3226048978978091777,MX instructing agent name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3934.xml,id1770124303318,3226048981981213697,MX instructing reimbursement agent account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3935.xml,id1770124303457,3226048983658935041,MX instructing reimbursement agent name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3936.xml,id1770124303591,3226048986762720257,MX intermediary agent account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3937.xml,id1770124303745,3226048988826317569,MX intermediary agent name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3938.xml,id1770124303888,3226048990839583745,MX previous instructing agent account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3939.xml,id1770124304019,3226048993205170945,MX previous instructing agent name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3940.xml,id1770124304163,3226048995520427009,MX settlement account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3941.xml,id1770124304296,3226048997667910401,MX ultimate creditor name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3942.xml,id1770124304430,3226048999899280384,MX ultimate debtor name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3943.xml,id1770124304561,3226049002264867584,MX underlying creditor account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3944.xml,id1770124304702,3226049004580123648,MX under creditor agent account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3945.xml,id1770124304837,3226049006895379201,MX underlying creditor agent name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3946.xml,id1770124304981,3226049009244189697,MX underlying creditor contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3947.xml,id1770124305114,3226049011458781952,MX underlying creditor name check against White list BIR for ISP HO,false
-testFiles/HO_mxMessagesCheck/3948.xml,id1770124305248,3226049013757260801,MX under debtor account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3949.xml,id1770124305390,3226049016391283457,MX underlying debtor agent account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3950.xml,id1770124305528,3226049019209856000,MX underlying debtor agent name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3951.xml,id1770124305666,3226049020652696320,MX underlying debtor contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3952.xml,id1770124305798,3226049022884066305,MX underlying debtor name check against White list BIR for ISP HO,false
-testFiles/HO_mxMessagesCheck/3953.xml,id1770124305929,3226049025165767425,MX underlying initiator contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3954.xml,id1770124306065,3226049027581686785,MX underlying initiator name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3955.xml,id1770124306194,3226049029678838529,MX underlying intermediary agent account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3956.xml,id1770124306328,3226049032514188289,MX underlying intermediary agent name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3957.xml,id1770124306480,3226049034896552705,MX underlying prev instructing agent account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3958.xml,id1770124306645,3226049037161477120,MX underlying prev instructing agent name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3959.xml,id1770124306782,3226049039359292160,MX under remitt. garnish adm contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3960.xml,id1770124306915,3226049042110755841,MX under remitt. garnish adm name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3961.xml,id1770124307048,3226049044291793665,MX underlying remitt. garnishee contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3962.xml,id1770124307192,3226049046892262400,MX underlying remitt. garnishee name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3963.xml,id1770124307332,3226049048855196417,MX underlying remitt. invoicee contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3964.xml,id1770124307470,3226049051086566401,MX underlying remitt. invoicee name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3965.xml,id1770124307598,3226049053083054849,MX underlying remitt. invoicer contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3966.xml,id1770124314600,3226049170473235457,MX underlying remitt. invoicer name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3967.xml,id1770124314728,3226049172738159361,MX underlying remitt. tax debtor auth. check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3968.xml,id1770124314863,3226049175086969857,MX underlying remitt. tax ultimate debtor auth. name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3969.xml,id1770124314998,3226049177720992513,MX underlying tax debtor auth. name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3970.xml,id1770124315130,3226049179952362497,MX underlying ultimate creditor contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3971.xml,id1770124315268,3226049182234063616,MX underlying ultimate creditor name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3972.xml,id1770124315405,3226049184113112064,MX underlying ultimate debtor contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3973.xml,id1770124315537,3226049186227041024,MX underlying ultimate debtor name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3974.xml,id1770124315664,3226049188391302145,MX underdebtor agent branch name check against White list BIR for ISP HO,false
-testFiles/HO_mxMessagesCheck/3975.xml,id1770124315799,3226049191209874176,MX under creditor agent branch name check against White list BIR for ISP HO,false
-testFiles/HO_mxMessagesCheck/3976.xml,id1770124315941,3226049191595750401,MX creditor agent branch name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3977.xml,id1770124316016,3226049192753378049,MX creditor contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3978.xml,id1770124316093,3226049194179441665,MX debtor authorisation name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3979.xml,id1770124316163,3226049195739722496,MX debtor contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3980.xml,id1770124316238,3226049197383889920,MX delivering agent name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3981.xml,id1770124316312,3226049198273082113,MX initiating party contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3982.xml,id1770124316385,3226049199229383680,MX initiating party name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3983.xml,id1770124316469,3226049202047955713,MX invoicee contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3984.xml,id1770124316541,3226049202031178752,MX invoicee name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3985.xml,id1770124316619,3226049203490796289,MX invoicer contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3986.xml,id1770124316694,3226049204262548480,MX invoicer name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3987.xml,id1770124316764,3226049206678467329,MX issuing agent name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3988.xml,id1770124316836,3226049208557515521,MX notification account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3989.xml,id1770124316907,3226049207668323329,MX notification account owner contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3990.xml,id1770124316977,3226049209547371265,MX notification account owner name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3991.xml,id1770124317049,3226049212617601792,MX prepaid account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3992.xml,id1770124317127,3226049212684710657,MX proprietary agent name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3993.xml,id1770124317202,3226049212651156481,MX proprietary contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3994.xml,id1770124317271,3226049216073708288,MX proprietary name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3995.xml,id1770124317352,3226049216375698176,MX receiver contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3996.xml,id1770124317428,3226049218321855232,MX receiver name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3997.xml,id1770124317496,3226049220368675584,MX receiving agent name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3998.xml,id1770124317575,3226049218942612481,MX related account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/3999.xml,id1770124317651,3226049224361652993,MX related remitt. information address name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4000.xml,id1770124317728,3226049221996065793,MX remitt. garnish admin contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4001.xml,id1770124317802,3226049228706951937,MX remitt. garnisher admin name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4002.xml,id1770124317873,3226049223942222849,MX remitt. garnishee contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4003.xml,id1770124317941,3226049225519281153,MX remitt. garnishee name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4004.xml,id1770124318008,3226049226945344513,MX remitt. originator contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4005.xml,id1770124318084,3226049228304299008,MX remitt. originator name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4006.xml,id1770124318157,3226049230602777344,MX safe keeping account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4007.xml,id1770124318230,3226049230552445952,MX sender branch name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4008.xml,id1770124318304,3226049232146281473,MX sender name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4009.xml,id1770124318371,3226049233773671168,MX settlement place name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4010.xml,id1770124318442,3226049234461537281,MX trading party contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4011.xml,id1770124318519,3226049237347218177,MX trading party name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4012.xml,id1770124318594,3226049237967975424,MX ultimate creditor contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4013.xml,id1770124318672,3226049240283230977,MX ultimate debtor authorisation name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4014.xml,id1770124318745,3226049240618775553,MX ultimate debtor contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4015.xml,id1770124318831,3226049242061615872,MX branch identification name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4016.xml,id1770124325974,3226049359871226880,MX charges account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4017.xml,id1770124326045,3226049360928191233,MX charges agent name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4018.xml,id1770124326114,3226049362371032064,MX creditor contact details check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4019.xml,id1770124326195,3226049363444773632,MX creditor schema name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4020.xml,id1770124326261,3226049365105718273,MX forwarding agent name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4021.xml,id1770124326330,3226049366280123137,MX garnishee name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4022.xml,id1770124326400,3226049366917657601,MX garnishment admin name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4023.xml,id1770124326471,3226049368159171329,MX initiator contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4024.xml,id1770124326548,3226049369920779264,MX initiator name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4025.xml,id1770124326629,3226049371279733504,MX original creditor agent account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4026.xml,id1770124326707,3226049372605133824,MX original creditor agent name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4027.xml,id1770124326785,3226049374047974145,MX original creditor scheme contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4028.xml,id1770124326862,3226049375121716225,MX original debtor account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4029.xml,id1770124326931,3226049375859913473,MX original debtor agent acc name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4030.xml,id1770124326999,3226049377302754305,MX original debtor agent name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4031.xml,id1770124327065,3226049378745594625,MX original debtor contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4032.xml,id1770124327142,3226049379819336704,MX original debtor name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4033.xml,id1770124327210,3226049380960187137,MX regulatory reporting authority name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4034.xml,id1770124327279,3226049381664830465,MX remitt. location name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4035.xml,id1770124327350,3226049383308997377,MX remitt. tax debtor auth. name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4036.xml,id1770124327420,3226049384516957184,MX remitt. tax ultimate debtor auth. name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4037.xml,id1770124327496,3226049385506812672,MX cheque instruction name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4038.xml,id1770124327569,3226049386580554753,MX creditor agent bank name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4039.xml,id1770124327636,3226049390070215424,MX financial institution name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4040.xml,id1770124327704,3226049389365572609,MX financial institution identification name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4041.xml,id1770124327784,3226049390791635713,MX identification name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4042.xml,id1770124327853,3226049391865377792,MX remitt. invoicee contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4043.xml,id1770124327930,3226049393157223169,MX remitt. invoicee name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4044.xml,id1770124328001,3226049394314851329,MX remitt. invoicer contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4045.xml,id1770124328077,3226049396227453697,MX remitt. invoicer name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4046.xml,id1770124328150,3226049396764324865,MX chrgs bearer agent name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4047.xml,id1770124328223,3226049397989061377,MX credit party name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4048.xml,id1770124328297,3226049399633228800,MX header instructed agent name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4049.xml,id1770124328389,3226049400555975425,MX original creditor agent branch name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4050.xml,id1770124328463,3226049402015593216,MX original debtor agent branch name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4051.xml,id1770124328538,3226049403374547969,MX original settlement account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4052.xml,id1770124328623,3226049404649616129,MX return reason info originator name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4053.xml,id1770124328700,3226049405538808833,MX return reason info originator contact name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4054.xml,id1770124328773,3226049407904396033,MX return reason originator name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4055.xml,id1770124328856,3226049408290272257,MX garnishment administrator contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4056.xml,id1770124328932,3226049410018325248,MX garnishment administrator name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4057.xml,id1770124329003,3226049411326948352,MX header settlement account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4058.xml,id1770124329084,3226049412652348161,MX instructed reimb agent account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4059.xml,id1770124329165,3226049413994525697,MX instructed reimb agent name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4060.xml,id1770124329239,3226049415202484992,MX instructing reimb agent account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4061.xml,id1770124329309,3226049416326558721,MX instructing reimb agent name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4062.xml,id1770124329377,3226049416980869889,MX debtor agent branch name check against White list BIR for ISP HO,false
-testFiles/HO_mxMessagesCheck/4063.xml,id1770124329447,3226049418172052481,MX assignee name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4064.xml,id1770124329521,3226049419396788993,MX assigner name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4065.xml,id1770124329589,3226049420705412097,MX creator name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4066.xml,id1770124336803,3226049541350372097,MX original creditor schema name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4067.xml,id1770124336880,3226049542591886336,MX originator name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4068.xml,id1770124336955,3226049543900508929,MX account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4069.xml,id1770124337036,3226049545427235840,MX account owner name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4070.xml,id1770124337110,3226049546383536896,MX account servicer name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4071.xml,id1770124337184,3226049547843154945,MX message sender name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4072.xml,id1770124337252,3226049549101445888,MX remitt. information name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4073.xml,id1770124337331,3226049549923529728,MX drawer agent acc name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4074.xml,id1770124337401,3226049551399924481,MX drawer agent name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4075.xml,id1770124337474,3226049552490443776,MX payee acc name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4076.xml,id1770124337538,3226049553631294208,MX payee contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4077.xml,id1770124337607,3226049554939917313,MX payee name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4078.xml,id1770124337685,3226049555879441153,MX payer acc name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4079.xml,id1770124337755,3226049557322281985,MX payer account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4080.xml,id1770124337832,3226049558345691905,MX payer contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4081.xml,id1770124337901,3226049559671092224,MX payer name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4082.xml,id1770124337970,3226049560761611009,MX charge requestor name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4083.xml,id1770124338039,3226049561801798657,MX charges account owner name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4084.xml,id1770124338106,3226049563328525056,MX creditor account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4085.xml,id1770124338181,3226049565056578561,MX creditor agent account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4086.xml,id1770124338271,3226049566633636609,MX debtor account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4087.xml,id1770124338350,3226049567304725505,MX charges agent account name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4088.xml,id1770124338422,3226049568277803777,MX receiver branch name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4089.xml,id1770124338487,3226049569435431936,MX receiver financial institution name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4090.xml,id1770124338553,3226049571012489985,MX related receiver branch name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4091.xml,id1770124338647,3226049572052677632,MX related receiver contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4092.xml,id1770124338710,3226049573126419200,MX related receiver financial institution name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4093.xml,id1770124338771,3226049574216938497,MX related receiver name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4094.xml,id1770124338839,3226049577136173825,MX related sender branch name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4095.xml,id1770124338967,3226049579367543552,MX related sender contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4096.xml,id1770124339102,3226049581666022400,MX related sender financial institution name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4097.xml,id1770124339238,3226049584602035201,MX related sender name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4098.xml,id1770124339364,3226049586145538816,MX sender contact details name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4099.xml,id1770124339504,3226049588410463233,MX sender financial institution name check against White list BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4100.xml,id1770124339631,3226049590541169408,MX name check against the WORLDCHECK Sanctions ISP Head Office,true
-testFiles/HO_mxMessagesCheck/4101.xml,id1770124339779,3226049593091306497,MX name check against the WORLDCHECK port and airports ISP Head Office,false
-testFiles/HO_mxMessagesCheck/4102.xml,id1770124339918,3226049595339453185,MX grouped BIC check against WORLDCHECK BIC codes for ISP Head Office,true
-testFiles/HO_mxMessagesCheck/4103.xml,id1770124340049,3226049597872813057,MX grouped LEI Code check against WORLDCHECK LEI codes for ISP Head Office,true
-testFiles/HO_mxMessagesCheck/4104.xml,id1770124340178,3226049599718306561,MX grouped ID Number check against the White List BIR for ISP HO,true
-testFiles/HO_mxMessagesCheck/4105.xml,id1770124340313,3226049600641053697,MX creditor_agent_bic8 check against the WC BIC code for ISP HO,true
-testFiles/HO_mxMessagesCheck/4106.xml,id1770124340389,3226049601748349697,MX creditor_agent_bic11 check against the WC BIC code for ISP HO,true
-testFiles/HO_mxMessagesCheck/4107.xml,id1770124340465,3226049603442848769,MX creditor_bic8 check against the WC BIC code for ISP HO,true
-testFiles/HO_mxMessagesCheck/4108.xml,id1770124340535,3226049604634030848,MX creditor_bic11 check against the WC BIC code for ISP HO,true
-testFiles/HO_mxMessagesCheck/4109.xml,id1770124340603,3226049605389005825,MX debtor_agent_bic8 check against the WC BIC code for ISP HO,true
-testFiles/HO_mxMessagesCheck/4110.xml,id1770124340682,3226049606697628417,MX debtor_agent_bic11 check against the WC BIC code for ISP HO,true
-testFiles/HO_mxMessagesCheck/4111.xml,id1770124340753,3226049608224355329,MX debtor_bic8 check against the WC BIC code for ISP HO,true
-testFiles/HO_mxMessagesCheck/4112.xml,id1770124340824,3226049609465869057,MX debtor_bic11 check against the WC BIC code for ISP HO,true
-testFiles/HO_mxMessagesCheck/4113.xml,id1770124340898,3226049609969185793,MX payee_bic8 check against the WC BIC code for ISP HO,true
-testFiles/HO_mxMessagesCheck/4114.xml,id1770124340966,3226049611110036225,MX payee_bic11 check against the WC BIC code for ISP HO,true
-testFiles/HO_mxMessagesCheck/4115.xml,id1770124341040,3226049612167001089,MX payer_bic8 check against the WC BIC code for ISP HO,true
-testFiles/HO_mxMessagesCheck/4116.xml,id1770124348548,,MX payer_bic11 check against the WC BIC code for ISP HO,true
-testFiles/HO_mxMessagesCheck/4117.xml,id1770124348613,,MX receiver_bic8 check against the WC BIC code for ISP HO,true
-testFiles/HO_mxMessagesCheck/4118.xml,id1770124348751,,MX receiver_bic11 check against the WC BIC code for ISP HO,true
-testFiles/HO_mxMessagesCheck/4119.xml,id1770124348879,,MX sender_bic8 check against the WC BIC code for ISP HO,true
-testFiles/HO_mxMessagesCheck/4120.xml,id1770124349008,,MX sender_bic11 check against the WC BIC code for ISP HO,true
+testFiles/HO_mxMessagesCheck/3566.xml,id1770202902658,3227367693959050240,MX 3rd reimbursement agent acc name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3567.xml,id1770202902819,3227367694294594561,MX 3rd reimbursement agent name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3568.xml,id1770202902963,3227367694428812288,MX creditor agent name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3569.xml,id1770202903113,3227367694093267969,MX creditor name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3570.xml,id1770202903326,3227367693690614784,MX debtor agent account name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3571.xml,id1770202903643,3227367695116678145,MX debtor agent name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3572.xml,id1770202903863,3227367696106533888,MX debtor name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3573.xml,id1770202904075,3227367696341414912,MX header instructing agent name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3574.xml,id1770202904205,3227367695955538944,MX instructed agent name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3575.xml,id1770202904332,3227367694948905985,MX instructed reimbursement agent account name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3576.xml,id1770202904458,3227367731540014080,MX instructed reimbursement agent name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3577.xml,id1770202904588,3227367694227485440,MX instructing agent name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3578.xml,id1770202904720,3227367698136576768,MX instructing reimbursement agent account name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3579.xml,id1770202904846,3227367699411645184,MX instructing reimbursement agent name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3580.xml,id1770202905010,3227367701206807297,MX intermediary agent account name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3581.xml,id1770202905138,3227367706525184768,MX intermediary agent name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3582.xml,id1770202905271,3227367706692956929,MX previous instructing agent account name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3583.xml,id1770202905420,3227367709628969728,MX previous instructing agent name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3584.xml,id1770202905552,3227367717413597953,MX settlement account name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3585.xml,id1770202905685,3227367717195494144,MX ultimate creditor name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3586.xml,id1770202905821,3227367716692177664,MX ultimate debtor name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3587.xml,id1770202905958,3227367722262213376,MX underlying creditor account name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3588.xml,id1770202906081,3227367723537281792,MX under creditor agent account name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3589.xml,id1770202906217,3227367732211102464,MX under creditor agent branch name check against the WC Sanctions ISP HO ,false
+testFiles/HO_mxMessagesCheck/3590.xml,id1770202906352,3227367734291477248,MX underlying creditor agent name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3591.xml,id1770202906506,3227367732026553344,MX underlying creditor contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3593.xml,id1770202906641,3227367734358586369,MX under debtor account name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3594.xml,id1770202906770,3227367734996120577,MX underlying debtor agent account name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3595.xml,id1770202906908,3227367732915745792,MX under debtor agent branch name check against the WC Sanctions ISP HO ,false
+testFiles/HO_mxMessagesCheck/3596.xml,id1770202907037,3227367738485781248,MX underlying debtor agent name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3597.xml,id1770202907162,3227367737697252352,MX underlying debtor contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3599.xml,id1770202907317,3227367743250510592,MX underlying initiator contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3600.xml,id1770202907445,3227367740700374017,MX underlying initiator name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3601.xml,id1770202907573,3227367748183012096,MX underlying intermediary agent name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3602.xml,id1770202907699,3227367748367561729,MX underlying intermediary agent account name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3603.xml,id1770202907864,3227367754810012416,MX underlying prev instructing agent account name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3604.xml,id1770202908012,3227367752276653057,MX underlying prev instructing agent name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3605.xml,id1770202908147,3227367754273141504,MX under remitt. garnish adm contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3606.xml,id1770202908278,3227367757477590017,MX under remitt. garnish adm name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3607.xml,id1770202908428,3227367760262607616,MX underlying remitt. garnishee contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3608.xml,id1770202908562,3227367759138534400,MX underlying remitt. garnishee name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3609.xml,id1770202908702,3227367762913407744,MX underlying remitt. invoicee contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3610.xml,id1770202908915,3227367765161554945,MX underlying remitt. invoicee name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3611.xml,id1770202909074,3227367768164676352,MX underlying remitt. invoicer contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3612.xml,id1770202909250,3227367773550162944,MX underlying remitt. invoicer name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3613.xml,id1770202909420,3227367773332058881,MX underlying remitt. tax debtor auth. check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3614.xml,id1770202909584,3227367776922383361,MX underlying remitt. tax ultimate debtor auth. name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3615.xml,id1770202909795,3227367779623514880,MX underlying tax debtor auth. name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3616.xml,id1770202910024,3227367784472130560,MX underlying ultimate creditor contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3617.xml,id1770202910316,3227367789001978624,MX underlying ultimate creditor name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3618.xml,id1770202918040,3227367917364458497,MX underlying ultimate debtor contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3619.xml,id1770202918170,3227367919075734272,MX underlying ultimate debtor name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3620.xml,id1770202918299,3227367920568906753,MX creditor agent branch name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3621.xml,id1770202918367,3227367920854119168,MX creditor contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3622.xml,id1770202918435,3227367922699613185,MX debtor authorisation name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3623.xml,id1770202918504,3227367923488142081,MX debtor contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3624.xml,id1770202918573,3227367925568517121,MX delivering agent name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3625.xml,id1770202918650,3227367926189273857,MX initiating party contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3626.xml,id1770202918723,3227367928068322304,MX initiating party name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3627.xml,id1770202918804,3227367928387089152,MX invoicee contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3628.xml,id1770202918877,3227367930668790784,MX invoicee name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3629.xml,id1770202918950,3227367931104998145,MX invoicer contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3630.xml,id1770202919027,3227367932950492161,MX invoicer name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3631.xml,id1770202919096,3227367933923570433,MX issuing agent name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3632.xml,id1770202919189,3227367936071054337,MX notification account name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3633.xml,id1770202919258,3227367936222049025,MX notification account owner contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3634.xml,id1770202919322,3227367938117874689,MX notification account owner name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3635.xml,id1770202919389,3227367938486973184,MX prepaid account name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3636.xml,id1770202919456,3227367940349244416,MX proprietary agent name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3637.xml,id1770202919527,3227367940919669504,MX proprietary contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3638.xml,id1770202919599,3227367942362510336,MX proprietary name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3639.xml,id1770202919675,3227367946976244480,MX receiver contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3640.xml,id1770202919750,3227367945701176320,MX receiver name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3641.xml,id1770202919821,3227367946741363456,MX receiving agent name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3642.xml,id1770202919904,3227367947563447297,MX related account name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3643.xml,id1770202919975,3227367949425718016,MX related remitt. information address name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3644.xml,id1770202920043,3227367951136994304,MX remitt. garnish admin contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3645.xml,id1770202920114,3227367951791305472,MX remitt. garnisher admin name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3646.xml,id1770202920185,3227367953301255168,MX remitt. garnishee contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3647.xml,id1770202920255,3227367953703908096,MX remitt. garnishee name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3648.xml,id1770202920333,3227367954844759040,MX remitt. originator contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3649.xml,id1770202920412,3227367956858024705,MX remitt. originator name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3650.xml,id1770202920481,3227367957109683201,MX safe keeping account name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3651.xml,id1770202920559,3227367959005508352,MX sender branch name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3652.xml,id1770202920627,3227367959877923841,MX sender name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3653.xml,id1770202920696,3227367961958298368,MX settlement place name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3654.xml,id1770202920770,3227367962209956864,MX trading party contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3655.xml,id1770202920839,3227367963870900992,MX trading party name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3656.xml,id1770202920915,3227367968400749568,MX ultimate creditor contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3657.xml,id1770202920996,3227367966521701121,MX ultimate debtor authorisation name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3658.xml,id1770202921066,3227367969692595201,MX ultimate debtor contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3659.xml,id1770202921136,3227367968602075904,MX branch identification name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3660.xml,id1770202921208,3227367970279797760,MX charges account name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3661.xml,id1770202921279,3227367970816668416,MX charges agent name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3662.xml,id1770202921359,3227367972343395328,MX creditor contact details check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3663.xml,id1770202921439,3227367973584909057,MX creditor schema name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3664.xml,id1770202921506,3227367974641873920,MX forwarding agent name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3665.xml,id1770202921580,3227367975648506625,MX garnishee name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3666.xml,id1770202921666,3227367978668405760,MX garnishment admin name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3667.xml,id1770202921736,3227367977879876353,MX initiator contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3668.xml,id1770202931178,3227368136659448833,MX initiator name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3669.xml,id1770202931316,3227368139192808193,MX original creditor agent acc name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3670.xml,id1770202931457,3227368140383990785,MX original creditor agent name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3671.xml,id1770202931524,3227368141843608321,MX original creditor scheme contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3672.xml,id1770202931593,3227368142648914945,MX original debtor account name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3673.xml,id1770202931663,3227368144376967937,MX original debtor agent acc name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3674.xml,id1770202931734,3227368145467487232,MX original debtor agent name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3675.xml,id1770202931806,3227368146692223744,MX original debtor contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3676.xml,id1770202931877,3227368147682079744,MX original debtor name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3677.xml,id1770202931948,3227368149007479808,MX regulatory reporting authority name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3678.xml,id1770202932014,3227368150634869761,MX remitt. location name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3679.xml,id1770202932087,3227368150886527745,MX remitt. tax debtor auth. name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3680.xml,id1770202932157,3227368152765576192,MX remitt. tax ultimate debtor auth. name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3681.xml,id1770202932240,3227368153537327873,MX cheque instruction name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3682.xml,id1770202932324,3227368155651257344,MX creditor agent bank name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3683.xml,id1770202932400,3227368156154573569,MX financial institution name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3684.xml,id1770202932473,3227368157966513152,MX financial institution identification name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3685.xml,id1770202932545,3227368159979778817,MX identification name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3686.xml,id1770202932620,3227368160566981632,MX remitt. invoicee contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3687.xml,id1770202932699,3227368161607168769,MX remitt. invoicee name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3688.xml,id1770202932764,3227368162815128577,MX remitt. invoicer contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3689.xml,id1770202932831,3227368164090196736,MX remitt. invoicer name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3690.xml,id1770202932910,3227368165080052737,MX chrgs bearer agent name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3691.xml,id1770202932982,3227368166640333568,MX credit party name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3692.xml,id1770202933067,3227368167495971840,MX header instructed agent name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3693.xml,id1770202933143,3227368169307910912,MX original creditor agent branch name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3694.xml,id1770202933221,3227368170834637824,MX original debtor agent branch name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3695.xml,id1770202933316,3227368171858047745,MX original settlement account name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3696.xml,id1770202933389,3227368174374630401,MX return reason info originator name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3697.xml,id1770202933462,3227368174341075712,MX return reason info originator contact name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3698.xml,id1770202933536,3227368175381263360,MX return reason originator name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3699.xml,id1770202933616,3227368177126093568,MX garnishment administrator contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3700.xml,id1770202933693,3227368180884190209,MX garnishment administrator name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3701.xml,id1770202933912,3227368185430815489,MX header settlement account name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3702.xml,id1770202934205,3227368186705884161,MX instructed reimb agent account name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3703.xml,id1770202934284,3227368188400382720,MX instructed reimb agent name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3704.xml,id1770202934358,3227368189239243776,MX instructing reimb agent account name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3705.xml,id1770202934432,3227368190849856257,MX instructing reimb agent name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3706.xml,id1770202934508,3227368191755826177,MX debtor agent branch name check against the WC Sanctions ISP HO ,false
+testFiles/HO_mxMessagesCheck/3707.xml,id1770202934594,3227368193114780417,MX assignee name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3708.xml,id1770202934669,3227368195782358017,MX assigner name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3709.xml,id1770202934829,3227368199657894657,MX creator name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3710.xml,id1770202935074,3227368201083958273,MX original creditor schema name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3711.xml,id1770202935158,3227368202308694784,MX originator name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3712.xml,id1770202935231,3227368203550209024,MX account name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3713.xml,id1770202935301,3227368204573618945,MX account owner name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3714.xml,id1770202935367,3227368205899019265,MX account servicer name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3715.xml,id1770202935432,3227368206905651969,MX message sender name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3716.xml,id1770202935506,3227368208331715584,MX remitt. information name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3717.xml,id1770202935577,3227368209237684993,MX drawer agent acc name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3718.xml,id1770202942857,3227368331191268353,MX drawer agent name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3719.xml,id1770202942921,3227368332214678273,MX payee acc name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3720.xml,id1770202942982,3227368333573633025,MX payee contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3721.xml,id1770202943052,3227368334412493569,MX payee name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3722.xml,id1770202943114,3227368335637230593,MX payer acc name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3723.xml,id1770202943183,3227368336660640513,MX payer account name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3724.xml,id1770202943265,3227368338069926912,MX payer contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3725.xml,id1770202943329,3227368339210777345,MX payer name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3726.xml,id1770202943396,3227368340167078913,MX charge requestor name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3727.xml,id1770202943461,3227368341408592641,MX charges account owner name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3728.xml,id1770202943528,3227368343170200576,MX creditor account name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3729.xml,id1770202943597,3227368343908397824,MX creditor agent account name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3730.xml,id1770202943661,3227368345401570304,MX debtor account name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3731.xml,id1770202943728,3227368345821000449,MX charges agent account name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3732.xml,id1770202943796,3227368347247064064,MX receiver branch name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3733.xml,id1770202943865,3227368348203365121,MX receiver financial institution name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3734.xml,id1770202943928,3227368349159666689,MX related receiver branch name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3735.xml,id1770202943989,3227368350233408257,MX related receiver contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3736.xml,id1770202944053,3227368351139378177,MX related receiver financial institution name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3737.xml,id1770202944125,3227368355014914817,MX related receiver name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3738.xml,id1770202944213,3227368353756623873,MX related sender branch name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3739.xml,id1770202944274,3227368355082023681,MX related sender contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3740.xml,id1770202944340,3227368356105434113,MX related sender financial institution name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3741.xml,id1770202944417,3227368357732823809,MX related sender name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3742.xml,id1770202944506,3227368358773011456,MX sender contact details name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3743.xml,id1770202944573,3227368359897084673,MX sender financial institution name check against the WC Sanctions ISP HO,true
+testFiles/HO_mxMessagesCheck/3744.xml,id1770202944640,3227368363437077505,MX 3rd reimbursement agent acc name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3745.xml,id1770202944795,3227368365903328001,MX 3rd reimbursement agent name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3746.xml,id1770202944947,3227368368705123328,MX creditor agent name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3747.xml,id1770202945107,3227368370986824449,MX creditor name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3748.xml,id1770202945231,3227368373268526081,MX debtor agent account name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3749.xml,id1770202945358,3227368375768331009,MX debtor agent name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3750.xml,id1770202946712,3227368398736339968,MX debtor name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3751.xml,id1770202946859,3227368400397284096,MX header instructing agent name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3752.xml,id1770202946998,3227368403266188288,MX instructed agent name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3753.xml,id1770202947134,3227368405296231169,MX instructed reimbursement agent account name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3754.xml,id1770202947261,3227368407712150529,MX instructed reimbursement agent name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3755.xml,id1770202947391,3227368409859633921,MX instructing agent name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3756.xml,id1770202947525,3227368412241998849,MX instructing reimbursement agent account name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3757.xml,id1770202947676,3227368414657917697,MX instructing reimbursement agent name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3758.xml,id1770202947815,3227368416302085120,MX intermediary agent account name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3759.xml,id1770202947956,3227368418785112833,MX intermediary agent name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3760.xml,id1770202948091,3227368421452690433,MX previous instructing agent account name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3761.xml,id1770202948223,3227368423298183937,MX previous instructing agent name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3762.xml,id1770202948354,3227368425932207105,MX settlement account name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3763.xml,id1770202948490,3227368428281017089,MX ultimate creditor name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3764.xml,id1770202948642,3227368430428500993,MX ultimate debtor name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3765.xml,id1770202948779,3227368432475321089,MX underlying creditor account name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3766.xml,id1770202948905,3227368435210007552,MX under creditor agent account name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3767.xml,id1770202949029,3227368436585739009,MX under creditor agent branch name check against the WC port and airport ISP HO,false
+testFiles/HO_mxMessagesCheck/3768.xml,id1770202956337,3227368562196755457,MX underlying creditor agent name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3769.xml,id1770202956640,3227368564394570496,MX underlying creditor contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3771.xml,id1770202956768,3227368567011816449,MX under debtor account name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3772.xml,id1770202956906,3227368568957973249,MX underlying debtor agent account name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3773.xml,id1770202957039,3227368571189343233,MX under debtor agent branch name check against the WC port and airport ISP HO,false
+testFiles/HO_mxMessagesCheck/3774.xml,id1770202957172,3227368573705925377,MX underlying debtor agent name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3775.xml,id1770202957296,3227368575937295360,MX underlying debtor contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3777.xml,id1770202957457,3227368578135110401,MX underlying initiator contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3778.xml,id1770202957614,3227368580920128513,MX underlying initiator name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3779.xml,id1770202957752,3227368603888136960,MX underlying intermediary agent name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3780.xml,id1770202959119,3227368606018843649,MX underlying intermediary agent account name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3781.xml,id1770202959252,3227368608367653633,MX underlying prev instructing agent account name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3782.xml,id1770202959403,3227368611555324929,MX underlying prev instructing agent name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3783.xml,id1770202959582,3227368613988020992,MX under remitt. garnish adm contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3784.xml,id1770202959730,3227368616856925185,MX under remitt. garnish adm name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3785.xml,id1770202959890,3227368619205735168,MX underlying remitt. garnishee contact details name check against WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3786.xml,id1770202960237,3227368626386383873,MX underlying remitt. garnishee name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3787.xml,id1770202960466,3227368628986852097,MX underlying remitt. invoicee contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3788.xml,id1770202960662,3227368633046938625,MX underlying remitt. invoicee name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3789.xml,id1770202960892,3227368636771480321,MX underlying remitt. invoicer contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3790.xml,id1770202961034,3227368638516311041,MX underlying remitt. invoicer name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3791.xml,id1770202961219,3227368641922085633,MX underlying remitt. tax debtor auth. check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3792.xml,id1770202961406,3227368645126534144,MX underlying remit. tax ultimate debtor auth. name check against the WC port and airport ISP Madrid,true
+testFiles/HO_mxMessagesCheck/3793.xml,id1770202961617,3227368648045769473,MX underlying tax debtor auth. name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3794.xml,id1770202961757,3227368650562352128,MX underlying ultimate creditor contact det. name check against the WC port and airport ISP Madrid,true
+testFiles/HO_mxMessagesCheck/3795.xml,id1770202961892,3227368652877607681,MX underlying ultimate creditor name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3796.xml,id1770202962025,3227368658581861377,MX underlying ultimate debtor contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3797.xml,id1770202962153,3227368657709445888,MX underlying ultimate debtor name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3798.xml,id1770202962287,3227368658799965185,MX creditor agent branch name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3799.xml,id1770202962368,3227368659571716865,MX creditor contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3800.xml,id1770202962442,3227368660695790592,MX debtor authorisation name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3801.xml,id1770202962511,3227368662289625856,MX debtor contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3802.xml,id1770202962600,3227368663229150209,MX delivering agent name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3803.xml,id1770202962670,3227368664336446209,MX initiating party contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3804.xml,id1770202962750,3227368666081276929,MX initiating party name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3805.xml,id1770202962822,3227368667255681792,MX invoicee contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3806.xml,id1770202962907,3227368668748854273,MX invoicee name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3807.xml,id1770202963004,3227368670292357888,MX invoicer contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3808.xml,id1770202963080,3227368671785530368,MX invoicer name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3809.xml,id1770202963163,3227368672355955457,MX issuing agent name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3810.xml,id1770202963232,3227368674134340609,MX notification account name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3811.xml,id1770202963308,3227368675325522689,MX notification account owner contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3812.xml,id1770202963409,3227368677724664832,MX notification account owner name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3813.xml,id1770202963504,3227368678311867136,MX prepaid account name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3814.xml,id1770202963579,3227368679838594048,MX proprietary agent name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3815.xml,id1770202963658,3227368681029776129,MX proprietary contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3816.xml,id1770202963737,3227368682640389120,MX proprietary name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3817.xml,id1770202963805,3227368683244368641,MX receiver contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3818.xml,id1770202963880,3227368685039531009,MX receiver name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3819.xml,id1770202963958,3227368686297821953,MX receiving agent name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3820.xml,id1770202972329,3227368830732874752,MX related account name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3821.xml,id1770202972671,3227368833786327808,MX related remitt. information address name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3822.xml,id1770202972864,3227368836135138305,MX remitt. garnish admin contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3823.xml,id1770202972990,3227368838433616640,MX remitt. garnisher admin name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3824.xml,id1770202973123,3227368840614654977,MX remitt. garnishee contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3825.xml,id1770202973254,3227368842829247232,MX remitt. garnishee name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3826.xml,id1770202973380,3227368844993508353,MX remitt. originator contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3827.xml,id1770202973514,3227368846989996801,MX remitt. originator name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3828.xml,id1770202973647,3227368849103926273,MX safe keeping account name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3829.xml,id1770202973768,3227368850295108352,MX sender branch name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3830.xml,id1770202973841,3227368851503068161,MX sender name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3831.xml,id1770202973916,3227368852761359104,MX settlement place name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3832.xml,id1770202973992,3227368854522967040,MX trading party contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3833.xml,id1770202974060,3227368858515944193,MX trading party name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3834.xml,id1770202974130,3227368856687227905,MX ultimate creditor contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3835.xml,id1770202974201,3227368858079736833,MX ultimate debtor authorisation name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3836.xml,id1770202974277,3227368859354804993,MX ultimate debtor contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3837.xml,id1770202974351,3227368860512433153,MX branch identification name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3838.xml,id1770202974421,3227368861636506369,MX charges account name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3839.xml,id1770202974487,3227368862827688961,MX charges agent name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3840.xml,id1770202974561,3227368864035648257,MX creditor contact details check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3841.xml,id1770202974643,3227368865612706817,MX creditor schema name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3842.xml,id1770202974741,3227368866988438272,MX forwarding agent name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3843.xml,id1770202974807,3227368870998193152,MX garnishee name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3844.xml,id1770202974883,3227368869471466241,MX garnishment admin name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3845.xml,id1770202974981,3227368871014970369,MX initiator contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3846.xml,id1770202975060,3227368872239706881,MX initiator name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3847.xml,id1770202975132,3227368874538185728,MX original creditor agent acc name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3848.xml,id1770202975209,3227368874789843712,MX original creditor agent name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3849.xml,id1770202975273,3227368876585006080,MX original creditor scheme contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3850.xml,id1770202975345,3227368876886995712,MX original debtor account name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3851.xml,id1770202975409,3227368878430499840,MX original debtor agent acc name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3852.xml,id1770202975480,3227368879437132544,MX original debtor agent name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3853.xml,id1770202975553,3227368881886606337,MX original debtor contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3854.xml,id1770202975621,3227368881869828865,MX original debtor name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3855.xml,id1770202975690,3227368883027457025,MX regulatory reporting authority name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3856.xml,id1770202975760,3227368884134753024,MX remitt. location name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3857.xml,id1770202975828,3227368885795697664,MX remitt. tax debtor auth. name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3858.xml,id1770202975902,3227368886768775936,MX remitt. tax ultimate debtor auth. name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3859.xml,id1770202975975,3227368887859295232,MX cheque instruction name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3860.xml,id1770202976049,3227368888983368449,MX creditor agent bank name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3861.xml,id1770202976122,3227368890526872577,MX financial institution name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3862.xml,id1770202976191,3227368891399287553,MX financial institution identification name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3863.xml,id1770202976272,3227368892573692928,MX identification name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3864.xml,id1770202976366,3227368896013021953,MX remitt. invoicee contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3865.xml,id1770202976446,3227368895593591808,MX remitt. invoicee name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3866.xml,id1770202976515,3227368896851882752,MX remitt. invoicer contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3867.xml,id1770202976584,3227368897908847616,MX remitt. invoicer name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3868.xml,id1770202976659,3227368899922113280,MX chrgs bearer agent name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3869.xml,id1770202976734,3227368900056331265,MX credit party name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3870.xml,id1770202986276,3227369064976364289,MX header instructed agent name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3871.xml,id1770202986644,3227369068533134337,MX original creditor agent branch name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3872.xml,id1770202986848,3227369071586587393,MX original debtor agent branch name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3873.xml,id1770202987034,3227369073801180161,MX original settlement account name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3874.xml,id1770202987168,3227369076049326849,MX return reason info originator name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3875.xml,id1770202987300,3227369078599463936,MX return reason info originator contact name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3876.xml,id1770202987461,3227369080897942272,MX return reason originator name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3877.xml,id1770202987593,3227369083196421121,MX garnishment administrator contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3878.xml,id1770202987719,3227369084723147521,MX garnishment administrator name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3879.xml,id1770202987810,3227369086031770624,MX header settlement account name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3880.xml,id1770202987888,3227369087290061568,MX instructed reimb agent account name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3881.xml,id1770202987960,3227369088548353024,MX instructed reimb agent name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3882.xml,id1770202988039,3227369090259628800,MX instructing reimb agent account name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3883.xml,id1770202988109,3227369090930717696,MX instructing reimb agent name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3884.xml,id1770202988183,3227369092138676993,MX debtor agent branch name check against the WC port and airport ISP HO,false
+testFiles/HO_mxMessagesCheck/3885.xml,id1770202988254,3227369093313082368,MX assignee name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3886.xml,id1770202988326,3227369094554596097,MX assigner name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3887.xml,id1770202988394,3227369095343125505,MX creator name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3888.xml,id1770202988467,3227369096802743041,MX original creditor schema name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3889.xml,id1770202988548,3227369098262361089,MX originator name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3890.xml,id1770202988620,3227369099453543168,MX account name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3891.xml,id1770202988692,3227369100393067521,MX account owner name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3892.xml,id1770202988784,3227369102037234432,MX account servicer name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3893.xml,id1770202988871,3227369103245194240,MX message sender name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3894.xml,id1770202988939,3227369104620925697,MX remitt. information name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3895.xml,id1770202989007,3227369105627558912,MX drawer agent acc name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3896.xml,id1770202989071,3227369106516751105,MX drawer agent name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3897.xml,id1770202989137,3227369107741488129,MX payee acc name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3898.xml,id1770202989200,3227369108848784129,MX payee contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3899.xml,id1770202989266,3227369109922526209,MX payee name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3900.xml,id1770202989333,3227369111096931073,MX payer acc name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3901.xml,id1770202989398,3227369111969346561,MX payer account name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3902.xml,id1770202989466,3227369113311523584,MX payer contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3903.xml,id1770202989533,3227369114385265664,MX payer name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3904.xml,id1770202989607,3227369115626779393,MX charge requestor name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3905.xml,id1770202989676,3227369116666967040,MX charges account owner name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3906.xml,id1770202989747,3227369118176916224,MX creditor account name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3907.xml,id1770202989817,3227369119368098817,MX creditor agent account name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3908.xml,id1770202989888,3227369120878048000,MX debtor account name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3909.xml,id1770202989961,3227369121851126784,MX charges agent account name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3910.xml,id1770202990033,3227369122757096193,MX receiver branch name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3911.xml,id1770202990102,3227369123981833217,MX receiver financial institution name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3912.xml,id1770202990175,3227369125139460865,MX related receiver branch name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3913.xml,id1770202990238,3227369126229980161,MX related receiver contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3914.xml,id1770202990304,3227369127320498945,MX related receiver financial institution name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3915.xml,id1770202990371,3227369128260023297,MX related receiver name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3916.xml,id1770202990435,3227369129501537025,MX related sender branch name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3917.xml,id1770202990506,3227369131279922177,MX related sender contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3918.xml,id1770202990572,3227369131665797889,MX related sender financial institution name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3919.xml,id1770202990635,3227369134769583104,MX related sender name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3920.xml,id1770202998005,3227369260397376256,MX sender contact details name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3921.xml,id1770202998253,3227369262511305473,MX sender financial institution name check against the WC port and airport for ISP HO,true
+testFiles/HO_mxMessagesCheck/3922.xml,id1770202998381,3227369265598313217,MX 3rd reimbursement agent account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3923.xml,id1770202998513,3227369266974045185,MX 3rd reimbursement agent name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3924.xml,id1770202998653,3227369269524181760,MX creditor agent name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3925.xml,id1770202998803,3227369271940101121,MX creditor name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3926.xml,id1770202998935,3227369274406351617,MX debtor agent account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3927.xml,id1770202999065,3227369276235068417,MX debtor agent name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3928.xml,id1770202999198,3227369278499992321,MX debtor name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3929.xml,id1770202999328,3227369281066906624,MX header instructing agent name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3930.xml,id1770202999460,3227369283516379904,MX instructed agent name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3931.xml,id1770202999590,3227369285462537216,MX instructed reimbursement agent account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3932.xml,id1770202999721,3227369287492580097,MX instructed reimbursement agent name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3933.xml,id1770202999867,3227369289690395649,MX instructing agent name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3934.xml,id1770203000002,3227369292508967681,MX instructing reimbursement agent account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3935.xml,id1770203000146,3227369294304130049,MX instructing reimbursement agent name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3936.xml,id1770203000275,3227369297089147648,MX intermediary agent account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3937.xml,id1770203000402,3227369298565542913,MX intermediary agent name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3938.xml,id1770203000530,3227369300729803520,MX previous instructing agent account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3939.xml,id1770203000655,3227369303246386177,MX previous instructing agent name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3940.xml,id1770203000782,3227369304856998657,MX settlement account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3941.xml,id1770203000906,3227369307272918016,MX ultimate creditor name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3942.xml,id1770203001041,3227369309370069760,MX ultimate debtor name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3943.xml,id1770203001179,3227369311769211904,MX underlying creditor account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3944.xml,id1770203001316,3227369314420011776,MX under creditor agent account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3945.xml,id1770203001478,3227369317054034944,MX underlying creditor agent name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3946.xml,id1770203001637,3227369319503508225,MX underlying creditor contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3948.xml,id1770203001781,3227369321969759233,MX under debtor account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3949.xml,id1770203001926,3227369325627192065,MX underlying debtor agent account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3950.xml,id1770203002058,3227369326315058176,MX underlying debtor agent name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3951.xml,id1770203002188,3227369329217516288,MX underlying debtor contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3953.xml,id1770203002308,3227369331247559681,MX underlying initiator contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3954.xml,id1770203002474,3227369333915136769,MX underlying initiator name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3955.xml,id1770203002633,3227369337320911873,MX underlying intermediary agent account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3956.xml,id1770203002783,3227369338881192704,MX underlying intermediary agent name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3957.xml,id1770203002905,3227369341364220929,MX underlying prev instructing agent account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3958.xml,id1770203003034,3227369343444595457,MX underlying prev instructing agent name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3959.xml,id1770203003156,3227369345491416064,MX under remitt. garnish adm contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3960.xml,id1770203003280,3227369347404018432,MX under remitt. garnish adm name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3961.xml,id1770203003408,3227369349165626369,MX underlying remitt. garnishee contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3962.xml,id1770203003542,3227369352235856641,MX underlying remitt. garnishee name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3963.xml,id1770203003688,3227369354165236736,MX underlying remitt. invoicee contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3964.xml,id1770203003818,3227369356077839105,MX underlying remitt. invoicee name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3965.xml,id1770203003942,3227369358661530624,MX underlying remitt. invoicer contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3966.xml,id1770203004085,3227369361027117824,MX underlying remitt. invoicer name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3967.xml,id1770203004227,3227369362704839680,MX underlying remitt. tax debtor auth. check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3968.xml,id1770203004354,3227369365775069953,MX underlying remitt. tax ultimate debtor auth. name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3969.xml,id1770203004500,3227369367201133569,MX underlying tax debtor auth. name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3970.xml,id1770203004624,3227369369734492929,MX underlying ultimate creditor contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3971.xml,id1770203004770,3227369372267852801,MX underlying ultimate creditor name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3972.xml,id1770203013771,3227369529453589249,MX underlying ultimate debtor contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3973.xml,id1770203014294,3227369533647893505,MX underlying ultimate debtor name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3974.xml,id1770203014544,3227369536902673153,MX underdebtor agent branch name check against White list BIR for ISP HO,false
+testFiles/HO_mxMessagesCheck/3975.xml,id1770203014739,3227369539905795073,MX under creditor agent branch name check against White list BIR for ISP HO,false
+testFiles/HO_mxMessagesCheck/3976.xml,id1770203014928,3227369541784843008,MX creditor agent branch name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3977.xml,id1770203015063,3227369544167207937,MX creditor contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3978.xml,id1770203015187,3227369545425498881,MX debtor authorisation name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3979.xml,id1770203015273,3227369546599904257,MX debtor contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3980.xml,id1770203015343,3227369548193739521,MX delivering agent name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3981.xml,id1770203015407,3227369548915160065,MX initiating party contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3982.xml,id1770203015481,3227369550257337089,MX initiating party name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3983.xml,id1770203015561,3227369551968613377,MX invoicee contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3984.xml,id1770203015634,3227369554250314497,MX invoicee name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3985.xml,id1770203015707,3227369555542160385,MX invoicer contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3986.xml,id1770203015775,3227369555760263936,MX invoicer name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3987.xml,id1770203015852,3227369556733342720,MX issuing agent name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3988.xml,id1770203015923,3227369557773529857,MX notification account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3989.xml,id1770203016003,3227369559770018817,MX notification account owner contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3990.xml,id1770203016091,3227369560692765440,MX notification account owner name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3991.xml,id1770203016165,3227369561514849281,MX prepaid account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3992.xml,id1770203016244,3227369564031431424,MX proprietary agent name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3993.xml,id1770203016360,3227369565172282368,MX proprietary contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3994.xml,id1770203016427,3227369566397018881,MX proprietary name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3995.xml,id1770203016502,3227369567638533120,MX receiver contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3996.xml,id1770203016572,3227369568661943040,MX receiver name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3997.xml,id1770203016646,3227369569970566145,MX receiving agent name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3998.xml,id1770203016724,3227369571379852033,MX related account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/3999.xml,id1770203016799,3227369573007242240,MX related remitt. information address name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4000.xml,id1770203016893,3227369574198424321,MX remitt. garnish admin contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4001.xml,id1770203016970,3227369575104394241,MX remitt. garnisher admin name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4002.xml,id1770203017037,3227369576647897856,MX remitt. garnishee contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4003.xml,id1770203017106,3227369577788748800,MX remitt. garnishee name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4004.xml,id1770203017180,3227369578543723265,MX remitt. originator contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4005.xml,id1770203017249,3227369580036895745,MX remitt. originator name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4006.xml,id1770203017341,3227369581546844929,MX safe keeping account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4007.xml,id1770203017411,3227369582788359168,MX sender branch name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4008.xml,id1770203017489,3227369583929209601,MX sender name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4009.xml,id1770203017570,3227369585288164353,MX settlement place name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4010.xml,id1770203017641,3227369588744270593,MX trading party contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4011.xml,id1770203017721,3227369587754415105,MX trading party name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4012.xml,id1770203017794,3227369589901898497,MX ultimate creditor contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4013.xml,id1770203017864,3227369590707205121,MX ultimate debtor authorisation name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4014.xml,id1770203017940,3227369591797723905,MX ultimate debtor contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4015.xml,id1770203018018,3227369592636584960,MX branch identification name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4016.xml,id1770203018089,3227369594213643009,MX charges account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4017.xml,id1770203018160,3227369595354493952,MX charges agent name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4018.xml,id1770203018229,3227369596646339329,MX creditor contact details check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4019.xml,id1770203018299,3227369597787190272,MX creditor schema name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4020.xml,id1770203018371,3227369598928040705,MX forwarding agent name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4021.xml,id1770203018441,3227369600119223297,MX garnishee name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4022.xml,id1770203026143,3227369728901133057,MX garnishment admin name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4023.xml,id1770203026213,3227369730058761217,MX initiator contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4024.xml,id1770203026281,3227369731283497728,MX initiator name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4025.xml,id1770203026350,3227369732827001857,MX original creditor agent account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4026.xml,id1770203026417,3227369734202733312,MX original creditor agent name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4027.xml,id1770203026498,3227369734873822209,MX original creditor scheme contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4028.xml,id1770203026565,3227369736081781504,MX original debtor account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4029.xml,id1770203026638,3227369737642062849,MX original debtor agent acc name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4030.xml,id1770203026710,3227369740192199424,MX original debtor agent name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4031.xml,id1770203026782,3227369739638551553,MX original debtor contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4032.xml,id1770203026855,3227369741450490624,MX original debtor name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4033.xml,id1770203026928,3227369742826222593,MX regulatory reporting authority name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4034.xml,id1770203027014,3227369743950295808,MX remitt. location name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4035.xml,id1770203027087,3227369744789156864,MX remitt. tax debtor auth. name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4036.xml,id1770203027160,3227369746584318721,MX remitt. tax ultimate debtor auth. name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4037.xml,id1770203027226,3227369747876164609,MX cheque instruction name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4038.xml,id1770203027313,3227369749067346689,MX creditor agent bank name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4039.xml,id1770203027386,3227369750292083712,MX financial institution name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4040.xml,id1770203027454,3227369751030280960,MX financial institution identification name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4041.xml,id1770203027531,3227369752808666113,MX identification name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4042.xml,id1770203027597,3227369753781744384,MX remitt. invoicee contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4043.xml,id1770203027666,3227369754419278848,MX remitt. invoicee name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4044.xml,id1770203027739,3227369756466098945,MX remitt. invoicer contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4045.xml,id1770203027809,3227369757321737217,MX remitt. invoicer name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4046.xml,id1770203027881,3227369758261261057,MX chrgs bearer agent name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4047.xml,id1770203027959,3227369759922205697,MX credit party name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4048.xml,id1770203028045,3227369761180496641,MX header instructed agent name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4049.xml,id1770203028116,3227369762489119745,MX original creditor agent branch name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4050.xml,id1770203028195,3227369763395089153,MX original debtor agent branch name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4051.xml,id1770203028268,3227369764720489472,MX original settlement account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4052.xml,id1770203028345,3227369766163329793,MX return reason info originator name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4053.xml,id1770203028414,3227369767320957953,MX return reason info originator contact name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4054.xml,id1770203028491,3227369768998679297,MX return reason originator name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4055.xml,id1770203028572,3227369770307302401,MX garnishment administrator contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4056.xml,id1770203028651,3227369771783697152,MX garnishment administrator name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4057.xml,id1770203028733,3227369773696300033,MX header settlement account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4058.xml,id1770203028799,3227369775105585921,MX instructed reimb agent account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4059.xml,id1770203028869,3227369775004922880,MX instructed reimb agent name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4060.xml,id1770203028946,3227369777152406273,MX instructing reimb agent account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4061.xml,id1770203029017,3227369777672500225,MX instructing reimb agent name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4062.xml,id1770203029091,3227369781715809025,MX debtor agent branch name check against White list BIR for ISP HO,false
+testFiles/HO_mxMessagesCheck/4063.xml,id1770203029166,3227369780340077569,MX assignee name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4064.xml,id1770203029232,3227369781732586241,MX assigner name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4065.xml,id1770203029314,3227369782202348544,MX creator name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4066.xml,id1770203029388,3227369784383386368,MX original creditor schema name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4067.xml,id1770203029457,3227369784702153729,MX originator name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4068.xml,id1770203029540,3227369786329543424,MX account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4069.xml,id1770203029622,3227369787017409537,MX account owner name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4070.xml,id1770203029690,3227369788795794177,MX account servicer name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4071.xml,id1770203029767,3227369790909723649,MX message sender name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4072.xml,id1770203036966,,MX remitt. information name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4073.xml,id1770203037095,,MX drawer agent acc name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4074.xml,id1770203037687,,MX drawer agent name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4075.xml,id1770203037822,,MX payee acc name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4076.xml,id1770203037950,,MX payee contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4077.xml,id1770203038021,,MX payee name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4078.xml,id1770203038090,,MX payer acc name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4079.xml,id1770203038685,,MX payer account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4080.xml,id1770203038755,,MX payer contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4081.xml,id1770203038830,,MX payer name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4082.xml,id1770203038895,,MX charge requestor name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4083.xml,id1770203038970,,MX charges account owner name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4084.xml,id1770203039044,,MX creditor account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4085.xml,id1770203039189,,MX creditor agent account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4086.xml,id1770203039315,,MX debtor account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4087.xml,id1770203039444,,MX charges agent account name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4088.xml,id1770203039517,,MX receiver branch name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4089.xml,id1770203039586,,MX receiver financial institution name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4090.xml,id1770203039661,,MX related receiver branch name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4091.xml,id1770203039726,,MX related receiver contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4092.xml,id1770203039806,,MX related receiver financial institution name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4093.xml,id1770203039871,,MX related receiver name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4094.xml,id1770203039938,,MX related sender branch name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4095.xml,id1770203040130,,MX related sender contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4096.xml,id1770203040260,,MX related sender financial institution name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4097.xml,id1770203040396,,MX related sender name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4098.xml,id1770203040532,,MX sender contact details name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4099.xml,id1770203040672,,MX sender financial institution name check against White list BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4100.xml,id1770203040812,,MX name check against the WORLDCHECK Sanctions ISP Head Office,true
+testFiles/HO_mxMessagesCheck/4101.xml,id1770203040947,,MX name check against the WORLDCHECK port and airports ISP Head Office,true
+testFiles/HO_mxMessagesCheck/4102.xml,id1770203041030,,MX grouped BIC check against WORLDCHECK BIC codes for ISP Head Office,true
+testFiles/HO_mxMessagesCheck/4103.xml,id1770203041157,,MX grouped LEI Code check against WORLDCHECK LEI codes for ISP Head Office,true
+testFiles/HO_mxMessagesCheck/4104.xml,id1770203041295,,MX grouped ID Number check against the White List BIR for ISP HO,true
+testFiles/HO_mxMessagesCheck/4105.xml,id1770203041425,,MX creditor_agent_bic8 check against the WC BIC code for ISP HO,true
+testFiles/HO_mxMessagesCheck/4106.xml,id1770203041497,,MX creditor_agent_bic11 check against the WC BIC code for ISP HO,true
+testFiles/HO_mxMessagesCheck/4107.xml,id1770203041575,,MX creditor_bic8 check against the WC BIC code for ISP HO,true
+testFiles/HO_mxMessagesCheck/4108.xml,id1770203041658,,MX creditor_bic11 check against the WC BIC code for ISP HO,true
+testFiles/HO_mxMessagesCheck/4109.xml,id1770203041726,,MX debtor_agent_bic8 check against the WC BIC code for ISP HO,true
+testFiles/HO_mxMessagesCheck/4110.xml,id1770203041802,,MX debtor_agent_bic11 check against the WC BIC code for ISP HO,true
+testFiles/HO_mxMessagesCheck/4111.xml,id1770203041874,,MX debtor_bic8 check against the WC BIC code for ISP HO,true
+testFiles/HO_mxMessagesCheck/4112.xml,id1770203041943,,MX debtor_bic11 check against the WC BIC code for ISP HO,true
+testFiles/HO_mxMessagesCheck/4113.xml,id1770203042016,,MX payee_bic8 check against the WC BIC code for ISP HO,true
+testFiles/HO_mxMessagesCheck/4114.xml,id1770203042083,,MX payee_bic11 check against the WC BIC code for ISP HO,true
+testFiles/HO_mxMessagesCheck/4115.xml,id1770203042154,,MX payer_bic8 check against the WC BIC code for ISP HO,true
+testFiles/HO_mxMessagesCheck/4116.xml,id1770203042222,,MX payer_bic11 check against the WC BIC code for ISP HO,true
+testFiles/HO_mxMessagesCheck/4117.xml,id1770203042294,,MX receiver_bic8 check against the WC BIC code for ISP HO,true
+testFiles/HO_mxMessagesCheck/4118.xml,id1770203042426,,MX receiver_bic11 check against the WC BIC code for ISP HO,true
+testFiles/HO_mxMessagesCheck/4119.xml,id1770203042552,,MX sender_bic8 check against the WC BIC code for ISP HO,true
+testFiles/HO_mxMessagesCheck/4120.xml,id1770203042686,,MX sender_bic11 check against the WC BIC code for ISP HO,true

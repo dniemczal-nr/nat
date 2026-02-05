@@ -10,7 +10,7 @@ Feature: 05 TF Alert HO Workflows - 065 - Reopen on QA Review (WLM TF) (M) TF al
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_smoke
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_05
   Scenario: Testing Reopen on QA Review (WLM TF) (M) alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -49,7 +49,7 @@ Feature: 05 TF Alert HO Workflows - 065 - Reopen on QA Review (WLM TF) (M) TF al
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
+    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_05
   Scenario Outline: Testing Reopen action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -78,7 +78,7 @@ Feature: 05 TF Alert HO Workflows - 065 - Reopen on QA Review (WLM TF) (M) TF al
       | 0101800_tf_qa_team                   |
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
+    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_05
   Scenario Outline: Checking if user without enough permissions cannot perform alert Reopen on a QA Review (WLM TF) (M) Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page

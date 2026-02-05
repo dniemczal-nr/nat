@@ -10,7 +10,7 @@ Feature: 05 TF Alert IC Workflows - 050 - Assign on any active TF alert
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_smoke
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_04
   Scenario: Testing Assign on Pending TF alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -50,7 +50,7 @@ Feature: 05 TF Alert IC Workflows - 050 - Assign on any active TF alert
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
+    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_04
   Scenario Outline: Testing Assign on active alerts with a user with sufficient permissions (initial status test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -90,7 +90,7 @@ Feature: 05 TF Alert IC Workflows - 050 - Assign on any active TF alert
       | 0101800_tf_qa_team             | Under Investigation L2    |
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
+    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_04
   Scenario Outline: Checking if user with enough permissions cannot perform Request Information on an inactive TF Alert (initial status test, negative)
     When I log in as "0100871_tf_l1_analyst_maker" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
@@ -123,7 +123,7 @@ Feature: 05 TF Alert IC Workflows - 050 - Assign on any active TF alert
 #      |  Released (ME) |
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
+    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_04
   Scenario Outline: Checking if user without enough permissions cannot perform Request Info on a Pending TF Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
