@@ -14,7 +14,8 @@ Feature: SNBV8-QA Data- Personal/Corporate Associated Party Creation and Assigni
     When I log into NetReveal as "<Users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-And I change search view to "Watch List Manager" on All Alerts Page
+    And I click button with label: "Select View"
+    And I click on link with text: "Watch List Manager"
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_ID"

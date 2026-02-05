@@ -14,7 +14,8 @@ Feature: Workflow Actions to move San & PEP alerts into required status in QA
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-And I change search view to "Watch List Manager" on All Alerts Page
+    And I click button with label: "Select View"
+    And I click on link with text: "Watch List Manager"
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_ID"
@@ -41,7 +42,8 @@ And I change search view to "Watch List Manager" on All Alerts Page
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-And I change search view to "Watch List Manager" on All Alerts Page
+    And I click button with label: "Select View"
+    And I click on link with text: "Watch List Manager"
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_ID"
@@ -66,7 +68,8 @@ And I change search view to "Watch List Manager" on All Alerts Page
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-And I change search view to "Watch List Manager" on All Alerts Page
+    And I click button with label: "Select View"
+    And I click on link with text: "Watch List Manager"
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Inactive" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "Disproved" from dropdown list with name: "STATUS_ID"
@@ -90,7 +93,8 @@ And I change search view to "Watch List Manager" on All Alerts Page
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-And I change search view to "Watch List Manager" on All Alerts Page
+    And I click button with label: "Select View"
+    And I click on link with text: "Watch List Manager"
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "Referred" from dropdown list with name: "STATUS_ID"
@@ -114,7 +118,8 @@ And I change search view to "Watch List Manager" on All Alerts Page
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-And I change search view to "Watch List Manager" on All Alerts Page
+    And I click button with label: "Select View"
+    And I click on link with text: "Watch List Manager"
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_ID"
@@ -136,7 +141,8 @@ And I change search view to "Watch List Manager" on All Alerts Page
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-And I change search view to "Watch List Manager" on All Alerts Page
+    And I click button with label: "Select View"
+    And I click on link with text: "Watch List Manager"
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "Suspected" from dropdown list with name: "STATUS_ID"
