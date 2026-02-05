@@ -11,7 +11,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
   Scenario Outline: Validate Info List in Fraud Payment B2BC Shared Lists
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
-    And I open menu item: "Scenario Manager - Payment Fraud B2BC->Shared List Management"
+    And I open menu item: "Scenario Manager - PF B2BC->Shared List Manager"
     Then I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
     When I click on link with text: "Production"
     And I click on link with text: "Configuration Id"
@@ -37,7 +37,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
   Scenario Outline: Validate Shared Lists Dispaly a Following Columns for B2BC_Blocked_Entity_list,B2BC_High_Focus_list,B2BC_Rejected_Entity_list
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
-    And I open menu item: "Scenario Manager - Payment Fraud B2BC->Shared List Management"
+    And I open menu item: "Scenario Manager - PF B2BC->Shared List Manager"
     Then I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
     When I click on link with text: "Production"
     And I click on link with text: "Configuration Id"
@@ -96,7 +96,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
   Scenario Outline: Validate Shared Lists Dispaly a Following Columns for B2BC_Highvalue_Threshold_list
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
-    And I open menu item: "Scenario Manager - Payment Fraud B2BC->Shared List Management"
+    And I open menu item: "Scenario Manager - PF B2BC->Shared List Manager"
     Then I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
     When I click on link with text: "Production"
     And I click on link with text: "Configuration Id"
@@ -147,7 +147,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
   Scenario Outline: Validate Shared Lists Dispaly a Following Columns for B2BC_Prohibited_Industry_list
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
-    And I open menu item: "Scenario Manager - Payment Fraud B2BC->Shared List Management"
+    And I open menu item: "Scenario Manager - PF B2BC->Shared List Manager"
     Then I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
     When I click on link with text: "Production"
     And I click on link with text: "Configuration Id"
@@ -198,7 +198,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
   Scenario Outline: Validate Shared Lists Dispaly a Following Columns for B2BC_SanctionedCountriesList
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
-    And I open menu item: "Scenario Manager - Payment Fraud B2BC->Shared List Management"
+    And I open menu item: "Scenario Manager - PF B2BC->Shared List Manager"
     Then I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
     When I click on link with text: "Production"
     And I click on link with text: "Configuration Id"
@@ -310,7 +310,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
   Scenario Outline: Verify that the Info List data can be imported
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
-    And I open menu item: "Scenario Manager - Payment Fraud B2BC->Shared List Management"
+    And I open menu item: "Scenario Manager - PF B2BC->Shared List Manager"
     Then I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
     When I click on link with text: "Production"
     And I click on link with text: "Configuration Id"
@@ -338,7 +338,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
   Scenario Outline: Verify that the Info List data can be exported
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
-    And I open menu item: "Scenario Manager - Payment Fraud B2BC->Shared List Management"
+    And I open menu item: "Scenario Manager - PF B2BC->Shared List Manager"
     Then I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
     When I click on link with text: "Production"
     And I click on link with text: "Configuration Id"
@@ -366,7 +366,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
   Scenario Outline: Verify message for Nullable = No columns
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
-    And I open menu item: "Scenario Manager - Payment Fraud B2BC->Shared List Management"
+    And I open menu item: "Scenario Manager - PF B2BC->Shared List Manager"
     Then I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
     When I click on link with text: "Production"
     And I click on link with text: "Configuration Id"
@@ -393,7 +393,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
   Scenario Outline: Verify that Read Only = No - Such columns can be edited and saved
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
-    And I open menu item: "Scenario Manager - Payment Fraud B2BC->Shared List Management"
+    And I open menu item: "Scenario Manager - PF B2BC->Shared List Manager"
     Then I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
     When I click on link with text: "Production"
     And I click on link with text: "Configuration Id"
