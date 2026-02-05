@@ -248,7 +248,7 @@ Feature: SSSMP1VUIO-673 SWIFTMX pacs.004.001.11 Alert (status from New-to-Releas
       | settlement_account_acc_name                  | Sttlm Account                            |
     # Assignment action
     And I select key action type: "Assign"
-    And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID" Faster
+    And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
@@ -258,9 +258,9 @@ Feature: SSSMP1VUIO-673 SWIFTMX pacs.004.001.11 Alert (status from New-to-Releas
     And I hove over Key Actions button
     And I wait here for: "2" seconds
     And I select key action type: "Request Escalation"
-    And I select value: "Require Compliance Investigation" from dropdown list with name: "REASON_CODE" Faster
+    And I select value: "Require Compliance Investigation" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I select value: "Payment Operations Supervisor Group" from dropdown list with name: "GROUP_ID" Faster
+    And I select value: "Payment Operations Supervisor Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Escalation Requested"
@@ -270,9 +270,9 @@ Feature: SSSMP1VUIO-673 SWIFTMX pacs.004.001.11 Alert (status from New-to-Releas
     And I hove over Key Actions button
     And I wait here for: "2" seconds
     And I select key action type: "Escalate to Compliance"
-    And I select value: "More Investigation Required" from dropdown list with name: "REASON_CODE" Faster
+    And I select value: "More Investigation Required" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I select value: "Compliance Investigator Group" from dropdown list with name: "GROUP_ID" Faster
+    And I select value: "Compliance Investigator Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "Compliance Confirmation"
@@ -282,9 +282,9 @@ Feature: SSSMP1VUIO-673 SWIFTMX pacs.004.001.11 Alert (status from New-to-Releas
     And I hove over Key Actions button
     And I wait here for: "2" seconds
     And I select key action type: "Compliance Request Release"
-    And I select value: "Others" from dropdown list with name: "REASON_CODE" Faster
+    And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I select value: "Compliance Supervisor Group" from dropdown list with name: "GROUP_ID" Faster
+    And I select value: "Compliance Supervisor Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I search and select for "%System%" user in "Compliance Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Release Requested"
@@ -300,7 +300,7 @@ Feature: SSSMP1VUIO-673 SWIFTMX pacs.004.001.11 Alert (status from New-to-Releas
       | No match between the watchperson and the party involved | REASON_CODE         |
       | No sanctions concern                                    | REASON_CODE         |
       | Others                                                  | REASON_CODE         |
-    And I select value: "Others" from dropdown list with name: "REASON_CODE" Faster
+    And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNext__EIM_Comment"
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
