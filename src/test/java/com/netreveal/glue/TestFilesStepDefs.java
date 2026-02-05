@@ -496,8 +496,8 @@ public class TestFilesStepDefs {
     @Then("I assert that the CAT files batch acquisition process worked successfully")
     public void iAssertThatCatFilesBatchAcquisitionProcessWorkedSuccessfully() {
         boolean result = scenarioDataContainer.getValue("fileExistedSoWasDeleted").equals("false");
-        assertWithMessage("CAT files were put into waiting folder, but was not processed in " +
-                scenarioDataContainer.getValue("waitingTime") + "so were removed from waiting folder. "
+        assertWithMessage("CAT files were put into waiting folder, but was not processed in "
+                + scenarioDataContainer.getValue("waitingTime") + "so were removed from waiting folder. "
                 + "You can try again").that(result).isTrue();
     }
 

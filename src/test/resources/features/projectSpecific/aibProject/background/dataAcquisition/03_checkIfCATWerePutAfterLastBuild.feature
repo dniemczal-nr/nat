@@ -2,7 +2,7 @@
 
 @CheckBatchAcquisitionAib
 
-Feature: Check if initial CAT files Batch Acquisition was done after last NetReveal environment built
+Feature: Check if initial CAT files Batch Acquisition was done after last NetReveal environment built to decide if run the acquisition
 
   Scenario Outline: Check if initial CAT files Batch Acquisition is done and if WLM alerts associated with file ""<customersFileName>" taken from SVN exist in DB
     When I delete file "initialCATBatchAcquisitionDONE.txt" from "Temporary data" test files directory
