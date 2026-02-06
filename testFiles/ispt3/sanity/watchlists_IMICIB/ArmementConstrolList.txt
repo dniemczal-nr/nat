@@ -224,3 +224,15 @@ ID|S-NDG|CLONE|NDG|INTESTAZIONE PF|DENOMINAZIONE PG|INDIRIZZO|CAP|CITTA|PROVINCI
 503|||||Dr. Rajiv Kumar|||||||||||
 504||||||||||||||||ES9121000418450200051332
 505||||||||||||||||IT60X0542811101000000123456
+600|||||Michal Popowski|||||||||||
+601|||||Dimitri Sokolow|||||||||||
+602|||||Sara Korska|||||||||||
+603|||||Konrad Wolski|||||||||||
+604|||||Jagan|||||||||||
+605|||||Gunnar Selander|||||||||||
+606|||||Linda Lund|||||||||||
+607|||||Misza|||||||||||
+608||||||||||||||||RE88VNBF08732476HY4
+609||||||||||||||||OL91CDDTY0417164377
+610|||||Ali Abdullah|||||||||||
+611|||||Fatima Zahra|||||||||||
