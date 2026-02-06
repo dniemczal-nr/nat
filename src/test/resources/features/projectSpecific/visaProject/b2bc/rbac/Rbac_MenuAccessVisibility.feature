@@ -117,10 +117,12 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_qa_01 | Back Office->Cards                                             | Search Cards                | is              | is           |
       | test_b2bc_qa_01 | Back Office->Events                                            | Search Events               | is              | is           |
       | test_b2bc_qa_01 | Back Office->Applications                                      |                             | is              | is           |
+      | test_b2bc_qa_01 | Dashboards->Customer Risk Dashboard                            | Customer Risk Dashboard     | is              | is           |
       | test_b2bc_qa_01 | Dashboards->Alerts Dashboard                                   | Alerts Dashboard            | is              | is           |
       | test_b2bc_qa_01 | Dashboards->Cases Dashboard                                    | Cases Dashboard             | is              | is           |
       | test_b2bc_qa_01 | Dashboards->Detection Dashboard                                | Detection Dashboard         | is              | is           |
       | test_b2bc_qa_01 | Dashboards->Fraud Detection Dashboard                          | Fraud Detection Dashboard   | is              | is           |
+      | test_b2bc_qa_01 | Dashboards->Fraud Payments Dashboard                           | Fraud Payments Dashboard    | is              | is           |
       | test_b2bc_qa_01 | Administration                                                 |                             | is              | is not       |
       | test_b2bc_qa_01 | Administration->Auditing                                       |                             | is              | is not       |
       | test_b2bc_qa_01 | Administration->Auditing->Audit Log Search                     | Audit Log Search            | is              | is           |
@@ -287,11 +289,12 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
 
     @MenuItems_VisaB2bcReadOnlyUser
     Examples:
-      | user            | page                                 | title                    | isItemAvailable | isStepActive |
-      | test_b2bc_ro_01 | Group Work                           |                          | is              | is not       |
-      | test_b2bc_ro_01 | Group Work->All Alerts               | Search Alerts            | is              | is           |
-      | test_b2bc_ro_01 | Group Work->All Cases                | Search All Cases         | is              | is           |
-      | test_b2bc_ro_01 | Dashboards->Alerts Dashboard         | Alerts Dashboard         | is              | is           |
-      | test_b2bc_ro_01 | Dashboards->Cases Dashboard          | Cases Dashboard          | is              | is           |
-      | test_b2bc_ro_01 | Dashboards->Detection Dashboard      | Detection Dashboard      | is              | is           |
-      | test_b2bc_ro_01 | Dashboards->Fraud Payments Dashboard | Fraud Payments Dashboard | is              | is           |
+      | user            | page                                  | title                     | isItemAvailable | isStepActive |
+      | test_b2bc_ro_01 | Group Work                            |                           | is              | is not       |
+      | test_b2bc_ro_01 | Group Work->All Alerts                | Search Alerts             | is              | is           |
+      | test_b2bc_ro_01 | Group Work->All Cases                 | Search All Cases          | is              | is           |
+      | test_b2bc_ro_01 | Dashboards->Alerts Dashboard          | Alerts Dashboard          | is              | is           |
+      | test_b2bc_ro_01 | Dashboards->Cases Dashboard           | Cases Dashboard           | is              | is           |
+      | test_b2bc_ro_01 | Dashboards->Detection Dashboard       | Detection Dashboard       | is              | is           |
+      | test_b2bc_ro_01 | Dashboards->Fraud Detection Dashboard | Fraud Detection Dashboard | is              | is           |
+      | test_b2bc_ro_01 | Dashboards->Fraud Payments Dashboard  | Fraud Payments Dashboard  | is              | is           |

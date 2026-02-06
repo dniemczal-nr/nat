@@ -126,6 +126,7 @@ Feature: Test of accessibility of NetReveal menu items for VPL users
       | test_vpl_qa_01 | Dashboards->Cases Dashboard                                    | Cases Dashboard              | is              | is           |
       | test_vpl_qa_01 | Dashboards->Detection Dashboard                                | Detection Dashboard          | is              | is           |
       | test_vpl_qa_01 | Dashboards->Fraud Detection Dashboard                          | Fraud Detection Dashboard    | is              | is           |
+      | test_vpl_qa_01 | Dashboards->Fraud Payments Dashboard                           | Fraud Payments Dashboard     | is              | is           |
       | test_vpl_qa_01 | Administration                                                 |                              | is              | is not       |
       | test_vpl_qa_01 | Administration->Auditing                                       |                              | is              | is not       |
       | test_vpl_qa_01 | Administration->Auditing->Audit Log Search                     | Audit Log Search             | is              | is           |
@@ -292,14 +293,15 @@ Feature: Test of accessibility of NetReveal menu items for VPL users
 
     @MenuItems_VisaVplReadOnlyUser
     Examples:
-      | user           | page                                 | title                        | isItemAvailable | isStepActive |
-      | test_vpl_ro_01 | Group Work                           |                              | is              | is not       |
-      | test_vpl_ro_01 | Group Work->All Alerts               | Search Alerts - Generic View | is              | is           |
-      | test_vpl_ro_01 | Group Work->All Cases                | Search All Cases             | is              | is           |
-      | test_vpl_ro_01 | Dashboards->Alerts Dashboard         | Alerts Dashboard             | is              | is           |
-      | test_vpl_ro_01 | Dashboards->Cases Dashboard          | Cases Dashboard              | is              | is           |
-      | test_vpl_ro_01 | Dashboards->Detection Dashboard      | Detection Dashboard          | is              | is           |
-      | test_vpl_ro_01 | Dashboards->Fraud Payments Dashboard | Fraud Payments Dashboard     | is              | is           |
+      | user           | page                                  | title                        | isItemAvailable | isStepActive |
+      | test_vpl_ro_01 | Group Work                            |                              | is              | is not       |
+      | test_vpl_ro_01 | Group Work->All Alerts                | Search Alerts - Generic View | is              | is           |
+      | test_vpl_ro_01 | Group Work->All Cases                 | Search All Cases             | is              | is           |
+      | test_vpl_ro_01 | Dashboards->Alerts Dashboard          | Alerts Dashboard             | is              | is           |
+      | test_vpl_ro_01 | Dashboards->Cases Dashboard           | Cases Dashboard              | is              | is           |
+      | test_vpl_ro_01 | Dashboards->Detection Dashboard       | Detection Dashboard          | is              | is           |
+      | test_vpl_ro_01 | Dashboards->Fraud Detection Dashboard | Fraud Detection Dashboard    | is              | is           |
+      | test_vpl_ro_01 | Dashboards->Fraud Payments Dashboard  | Fraud Payments Dashboard     | is              | is           |
 
     @MenuItems_VisaVplBusinessAdministratorUser
     Examples:
