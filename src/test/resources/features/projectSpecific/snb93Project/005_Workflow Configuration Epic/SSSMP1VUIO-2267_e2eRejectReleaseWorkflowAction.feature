@@ -2,7 +2,7 @@
 
 @Background
 @snb_apps_93
-@snb_apps_93_2.2.0
+@snb_apps_93_2.02.0
 @SSSMP1VUIO-2267
 
 # Disabling as this test will be covered by SSSMP1VUIO-e2eRejectRelease
