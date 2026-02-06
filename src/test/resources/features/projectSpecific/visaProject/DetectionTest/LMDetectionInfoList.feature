@@ -387,7 +387,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
       | B2BC_Highvalue_Threshold_list | SCM-40004 - The following columns must be given values before the row can be saved: ORGUNIT_CODE, BANK_BIC, EFFECTIVE_DATE_FROM, EFFECTIVE_DATE_TO            |
       | B2BC_Prohibited_Industry_list | SCM-40004 - The following columns must be given values before the row can be saved: ORGUNIT_CODE, ENTITY_NAICS_CD, EFFECTIVE_DATE_FROM, EFFECTIVE_DATE_TO     |
       | B2BC_Rejected_Entity_list     | SCM-40004 - The following columns must be given values before the row can be saved: ORGUNIT_CODE, BANK_BIC, ENTITY_ID, EFFECTIVE_DATE_FROM, EFFECTIVE_DATE_TO |
-      #| B2BC_SanctionedCountriesList  | testFiles/detectionDataImport/B2BC_SanctionedCountriesList.txt                                                                                                |
+      | B2BC_SanctionedCountriesList  | SCM-40004 - The following columns must be given values before the row can be saved: CROOK_COUNTRY_FLAG, TAX_HAVEN_FLAG, HIGHRISK_FLAG, FATF_FLAG, NARCOTIC_FLAG, SUSPICIOUS_FLAG, EUROPE_FLAG, TERRORISTHAVEN_FLAG, AMLCB_RISK_FLAG, HUMANTRAFFIC_FLAG, WILDLIFE_FLAG|
 
   @ValidateEditSaveForColumnReadOnlyNO @Positive_Scenario
   Scenario Outline: Verify that Read Only = No - Such columns can be edited and saved
@@ -410,7 +410,6 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
     And I double click element by id: "SharedListDataSection_NS_2494_1677_SharedListDataSectionDiv_editing_cell_2"
     And I double click element by id: "SharedListDataSection_NS_2494_1677_SharedListDataSectionDiv_editing_cell_3"
     And I double click element by id: "SharedListDataSection_NS_2494_1677_SharedListDataSectionDiv_editing_cell_4"
-    And I double click element by id: "SharedListDataSection_NS_2494_1677_SharedListDataSectionDiv_editing_cell_5"
     And I click icon button with hint: "OK"
     Then I see warning containing message: "<ExpectedMessage>"
     Examples:
