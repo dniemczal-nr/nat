@@ -142,7 +142,7 @@ Feature: e2e NAT TC (Release + Reject) Second Response on two alerts from the sa
     And I read the checks from the response file and confirm HIT for unique message Id in file "<Output Path>"
     And I remember the transaction ID associated with unique message ID from the response file "<Output Path>"
 
-  #REJECT FIRST ALERT
+  #RELEASE FIRST ALERT
     When I clear the message queue "<2nd Response Queue>"
     And I log into NetReveal as "admin"
     And I am on Main Menu
@@ -191,7 +191,7 @@ Feature: e2e NAT TC (Release + Reject) Second Response on two alerts from the sa
     And I should see "Open" in the "Response" column
 
 
-  #RELEASE SECOND ALERT
+  #REJECT SECOND ALERT
     When I clear the message queue "<2nd Response Queue>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
