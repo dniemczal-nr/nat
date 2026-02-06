@@ -419,4 +419,27 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
       | B2BC_Highvalue_Threshold_list | Row saved successfully |
       | B2BC_Prohibited_Industry_list | Row saved successfully |
       | B2BC_Rejected_Entity_list     | Row saved successfully |
-      | B2BC_SanctionedCountriesList  | Row saved successfully |
+
+  @ValidateEditSaveForColumnReadOnlyNOForSactioned @Positive_Scenario
+  Scenario Outline: Verify that Read Only = No - Such columns can be edited and saved
+    Given I log into NetReveal as "test_b2bc_cba_01"
+    And I am on Main Menu
+    And I open menu item: "Scenario Manager - PF B2BC->Shared List Manager"
+    Then I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
+    When I click on link with text: "Production"
+    And I click on link with text: "Configuration Id"
+    When I click on first production configuration to see shared list on Configuration Detail Page
+    Then I see link with text: "Shared Lists"
+    And I see link with text: "Info Lists in Fraud - Payment B2BC"
+    And I click element by id: "fInfoListsParentNode"
+    Then I see link with text: "<ListDisplayName>"
+    When I click on link with text: "<ListDisplayName>"
+    And I click button with label: "Manage Data"
+    When I click icon button with hint: "Click to edit"
+    And I double click element by id: "SharedListDataSection_NS_2494_1677_SharedListDataSectionDiv_editing_cell_14"
+    And I click icon button with hint: "OK"
+    Then I see warning containing message: "<ExpectedMessage>"
+    Examples:
+      | ListDisplayName              | ExpectedMessage        |
+      | B2BC_SanctionedCountriesList | Row saved successfully |
+
