@@ -16,3 +16,7 @@ ID|LIST NAME|ACTIVATION FLAG|LAST NAME|FIRST NAME|ACTIVATION FROM|ACTIVATION TO|
 505||Y|||||10 Rue de la Paix, 75002 Paris, France||||||||||||||||||||||||||||||
 506||Y|PO Box 10234, Muscat 112, Oman||||||||||||||||||||||||||||||||||
 507||Y|||||2-4-1 Marunouchi Chiyoda-ku, Tokyo 100-0005, Japan||||||||||||||||||||||||||||||
+601||Y|Alicante||||||||||||||||||||||||||||||||||
+602||Y|||||Bilbao||||||||||||||||||||||||||||||
+603||Y|Selander|Gunnar|||||||||||||||||||||||||||||||||
+604||Y|Lund|Linda|||||||||||||||||||||||||||||||||
