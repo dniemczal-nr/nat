@@ -4,7 +4,7 @@
 
 @snb_apps_93
 @SSSMP1VUIO-1646Menu
-@snb_apps_93_2.2.0
+@snb_apps_93_2.02.0
 @snb_apps_93_006
 
 Feature: SSSMP1VUIO-1646-Outgoing Coll Investigator Menu permissions

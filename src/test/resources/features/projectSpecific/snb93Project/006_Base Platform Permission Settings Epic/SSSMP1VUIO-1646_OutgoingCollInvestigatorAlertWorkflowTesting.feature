@@ -4,7 +4,7 @@
 
 @snb_apps_93
 @SSSMP1VUIO-1646OutgoingColl
-@snb_apps_93_2.2.0
+@snb_apps_93_2.02.0
 @snb_apps_93_006
 
 
