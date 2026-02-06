@@ -18,8 +18,7 @@ Feature:  OOTB - Notes and Files - Add and delete files
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
+And I change search view to "Watch List Manager" on All Alerts Page
     And I am clearing search criteria on All Alerts Page
 #    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -31,7 +30,7 @@ Feature:  OOTB - Notes and Files - Add and delete files
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I click element by id: "WLM_AttachedFiles_EimInt_v46tab"
     And I click browse button with id: "WLM_AttachedFiles_EimInt_v46__WLM_AttachedFile_Url-file-input" and upload file: "testFiles/templates/addFileTest.txt"
     And I enter value: "Test Comment For Adding File" to text field with Id: "WLM_AttachedFiles_EimInt_v46__WLM_AttachedFile_Comment"
@@ -39,7 +38,7 @@ Feature:  OOTB - Notes and Files - Add and delete files
     And I assert that I can see any element with text "Test Comment For Adding File"
     And I delete first attached document using trash icon on Alert Details Page
     And I assert that Workflow completion success message is visible on Alert Details Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I assert that I cannot see any element with the following texts
       | Test Comment For Adding File |
     Then I am logging out

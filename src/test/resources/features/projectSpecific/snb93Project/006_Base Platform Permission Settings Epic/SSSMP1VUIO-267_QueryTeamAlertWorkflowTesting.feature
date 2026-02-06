@@ -8,39 +8,39 @@
 @snb_apps_93_006
 
 Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
-
+  
   Background:
     Given I open NetReveal Environment
-
+  
   Scenario: Sending an MX message using MQ, and checking the WLM response
     When I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-739_Pain001.xml"
     And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I save the response to file "testFiles/MxMessages/sanity/messages/sanitymxMessage.xml.out"
     And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/sanitymxMessage.xml.out"
-
+  
   Scenario: Sending an MT message using SOAP, and checking the WLM response
     #We need to generate 6 Payment Ops alerts for each of the DataSource we will test
     When I send messages via SOAP API from files and return with "HIT"
-      | SARIE_MX_PAYOPS_TESTDATA_SOAP.xml     |
-      | SARIE_MX_PAYOPS_TESTDATA_SOAP.xml     |
-      | SARIE_MX_PAYOPS_TESTDATA_SOAP.xml     |
-      | SARIE_MX_PAYOPS_TESTDATA_SOAP.xml     |
-      | SARIE_MX_PAYOPS_TESTDATA_SOAP.xml     |
-      | SARIE_MX_PAYOPS_TESTDATA_SOAP.xml     |
-      | SWIFT_MT_PAYOPS_TESTDATA_SOAP.xml     |
-      | SWIFT_MT_PAYOPS_TESTDATA_SOAP.xml     |
-      | SWIFT_MT_PAYOPS_TESTDATA_SOAP.xml     |
-      | SWIFT_MT_PAYOPS_TESTDATA_SOAP.xml     |
-      | SWIFT_MT_PAYOPS_TESTDATA_SOAP.xml     |
-      | SWIFT_MT_PAYOPS_TESTDATA_SOAP.xml     |
-      | SARIE_MT_PAYOPS_TESTDATA_SOAP.xml     |
-      | SARIE_MT_PAYOPS_TESTDATA_SOAP.xml     |
-      | SARIE_MT_PAYOPS_TESTDATA_SOAP.xml     |
-      | SARIE_MT_PAYOPS_TESTDATA_SOAP.xml     |
-      | SARIE_MT_PAYOPS_TESTDATA_SOAP.xml     |
-      | SARIE_MT_PAYOPS_TESTDATA_SOAP.xml     |
-
+      | SARIE_MX_PAYOPS_TESTDATA_SOAP.xml |
+      | SARIE_MX_PAYOPS_TESTDATA_SOAP.xml |
+      | SARIE_MX_PAYOPS_TESTDATA_SOAP.xml |
+      | SARIE_MX_PAYOPS_TESTDATA_SOAP.xml |
+      | SARIE_MX_PAYOPS_TESTDATA_SOAP.xml |
+      | SARIE_MX_PAYOPS_TESTDATA_SOAP.xml |
+      | SWIFT_MT_PAYOPS_TESTDATA_SOAP.xml |
+      | SWIFT_MT_PAYOPS_TESTDATA_SOAP.xml |
+      | SWIFT_MT_PAYOPS_TESTDATA_SOAP.xml |
+      | SWIFT_MT_PAYOPS_TESTDATA_SOAP.xml |
+      | SWIFT_MT_PAYOPS_TESTDATA_SOAP.xml |
+      | SWIFT_MT_PAYOPS_TESTDATA_SOAP.xml |
+      | SARIE_MT_PAYOPS_TESTDATA_SOAP.xml |
+      | SARIE_MT_PAYOPS_TESTDATA_SOAP.xml |
+      | SARIE_MT_PAYOPS_TESTDATA_SOAP.xml |
+      | SARIE_MT_PAYOPS_TESTDATA_SOAP.xml |
+      | SARIE_MT_PAYOPS_TESTDATA_SOAP.xml |
+      | SARIE_MT_PAYOPS_TESTDATA_SOAP.xml |
+  
   Scenario Outline: Compliance Alert - Test Compliance No Response from Information Requested
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -53,7 +53,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
       | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     Then I select the first Wlm Alert on the Query Alerts Search Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #Assign
     And I select key action type: "Assign"
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
@@ -86,7 +86,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I open menu item: "Group Work->Query Team Alert Search"
     And I search remembered Alert on All Alerts Page
     And I select the first Wlm Alert on the Query Alerts Search Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #Perform Compliance No Response from Information Requested
     And I select key action type: "Compliance No Response"
     And I add and save comment on the Reason and Comment page
@@ -98,17 +98,15 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I assert that Key Action "Compliance Request Release" is not present on Alert Details Page
     And I assert that Key Action "Assign" is not present on Alert Details Page
     And I assert that Key Action "Invalid Escalation" is not present on Alert Details Page
-
+    
     Examples:
       | DataSource |
       | SarieMX    |
       | SWIFT      |
       | SARIE      |
       | MoneyGram  |
-
-
-
-
+  
+  
   Scenario Outline: Compliance Alert - Test Compliance Information Received from Information Requested
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -121,7 +119,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
       | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I select the first Wlm Alert on the Query Alerts Search Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #Assign
     And I select key action type: "Assign"
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
@@ -155,7 +153,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I reset result view on All Alerts Page
     And I search remembered Alert on All Alerts Page
     And I select the first Wlm Alert on the Query Alerts Search Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I select key action type: "Compliance Information Received"
     And I add and save comment on the Reason and Comment page
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
@@ -167,15 +165,15 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I assert that Key Action "Compliance Request Release" is not present on Alert Details Page
     And I assert that Key Action "Assign" is not present on Alert Details Page
     And I assert that Key Action "Invalid Escalation" is not present on Alert Details Page
-
+    
     Examples:
       | DataSource |
       | SarieMX    |
       | SWIFT      |
       | SARIE      |
       | MoneyGram  |
-
-
+  
+  
   Scenario Outline: Non-compliance Alert - Test No Response from Information Requested
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -188,7 +186,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
       | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I select the first Wlm Alert on the Query Alerts Search Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #Assign
     And I select key action type: "Assign"
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
@@ -198,8 +196,8 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I select key action type: "Request Information"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
-      | VALUE                     | DROPDOWN FIELD NAME              |
-      | Query Team Group          | GROUP_ID                         |
+      | VALUE            | DROPDOWN FIELD NAME |
+      | Query Team Group | GROUP_ID            |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
@@ -215,7 +213,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I reset result view on All Alerts Page
     And I search remembered Alert on All Alerts Page
     And I select the first Wlm Alert on the Query Alerts Search Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #Execute No Response Action
     And I hove over Key Actions button
     And I select key action type: "No Response"
@@ -229,15 +227,15 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I assert that Key Action "Request Release" is not present on Alert Details Page
     And I assert that Key Action "Request Escalation" is not present on Alert Details Page
     And I assert that Key Action "Assign" is not present on Alert Details Page
-
+    
     Examples:
       | DataSource |
       | SarieMX    |
       | SWIFT      |
       | SARIE      |
       | MoneyGram  |
-
-
+  
+  
   Scenario Outline: Non-compliance Alert - Test Information Received from Information Requested
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -250,7 +248,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
       | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I select the first Wlm Alert on the Query Alerts Search Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #Assign
     And I select key action type: "Assign"
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
@@ -260,8 +258,8 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I select key action type: "Request Information"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
-      | VALUE                     | DROPDOWN FIELD NAME              |
-      | Query Team Group          | GROUP_ID                         |
+      | VALUE            | DROPDOWN FIELD NAME |
+      | Query Team Group | GROUP_ID            |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
@@ -277,7 +275,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I reset result view on All Alerts Page
     And I search remembered Alert on All Alerts Page
     And I select the first Wlm Alert on the Query Alerts Search Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #Execute Information Received
     And I select key action type: "Information Received"
     And I search and select for "%_%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
@@ -290,8 +288,8 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I assert that Key Action "Request Release" is not present on Alert Details Page
     And I assert that Key Action "Request Escalation" is not present on Alert Details Page
     And I assert that Key Action "Assign" is not present on Alert Details Page
-
-
+    
+    
     Examples:
       | DataSource |
       | SarieMX    |

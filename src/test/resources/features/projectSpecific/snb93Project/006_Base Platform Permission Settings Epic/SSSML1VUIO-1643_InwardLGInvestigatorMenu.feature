@@ -8,17 +8,16 @@
 @snb_apps_93_006
 
 Feature: SSSMP1VUIO-1643 - Inward LG Investigator Menu permissions
-
+  
   Background:
     Given I open NetReveal Environment
-
+  
   Scenario Outline: Verify if Inward LG Investigator can navigate to all required menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
 #Access Group Work All Alerts
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I see page with title: "Search Alerts - WLM View"
 #Home button, My Alerts button, My Tasks button and My Notification buttons
     And I assert that I can see any element with the following ids
@@ -33,8 +32,7 @@ Feature: SSSMP1VUIO-1643 - Inward LG Investigator Menu permissions
 #Access My Work > My Active Alerts
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I see page with title: "My Alerts - WLM View"
 #Access My Tasks
     And I am on Main Menu
@@ -75,13 +73,13 @@ Feature: SSSMP1VUIO-1643 - Inward LG Investigator Menu permissions
     And I open menu item: "My Work->Home"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next TF Alert"
-
-
-
+    
+    
+    
     Examples:
       | users                  |
       | inward_lg_investigator |
-
+  
   Scenario Outline: Verify if Inward LG Investigator does not see restricted menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -109,7 +107,7 @@ Feature: SSSMP1VUIO-1643 - Inward LG Investigator Menu permissions
       | Services Manager                    | False | False |
       | Command And Control                 | False | False |
       | Compliance Simulation               | False | False |
-
+    
     Examples:
       | users                  |
       | inward_lg_investigator |

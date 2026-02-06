@@ -24,7 +24,7 @@ Feature: SSSMP1VUIO-702-Test Restriction of workflow action from Information Req
       | Status          | New        |
     And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
     Then I am getting Alert ID from main content on Alert Details Page
     #Execute ASSIGN ACTION
@@ -48,7 +48,7 @@ Feature: SSSMP1VUIO-702-Test Restriction of workflow action from Information Req
     And I reset result view on All Alerts Page
     And I search remembered Alert on All Alerts Page
     Then I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I assert that Key Action "Compliance No Response" is not present on Alert Details Page
     And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
     And I assert that Key Action "No Response" is present on Alert Details Page

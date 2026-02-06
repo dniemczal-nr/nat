@@ -18,7 +18,6 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import java.util.stream.Collectors;
-
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
@@ -258,8 +257,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement field = driver.findElement(By.id(fieldId));
         field.clear();
         field.sendKeys(random);
-        utils.putVariable(fieldId, random);        // existing
-        utils.putVariable("REMEMBERED", random);   // add this line
+        ScenarioDataContainer.getInstance().putValue(fieldId, random);
+        ScenarioDataContainer.getInstance().putValue("REMEMBERED", random);
         logger.info("Stored random value '" + random + "' under key '" + fieldId + "' and REMEMBERED");
     }
 
@@ -2959,65 +2958,40 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 continue;
             }
             String resolved;
-            try {
-                resolved = utils.getOrConvertValueNew(raw);
-            } catch (NoSuchFieldException e) {
-                // Fallback: treat raw literally
-                resolved = raw;
+            String stored = ScenarioDataContainer.getInstance().getValue(raw);
+            if (stored != null) {
+                resolved = stored;
+            } else {
+                try {
+                    resolved = utils.getOrConvertValueNew(raw);
+                } catch (NoSuchFieldException e) {
+                    resolved = raw;
+                }
             }
-            By locator = By.xpath(Utils.buildContainsTextXpath(resolved));
+            String xpath;
+            if ("REMEMBERED".equals(raw)) {
+                xpath = "//td[contains(@class, 'MODEL_NAME') and text()='" + resolved + "']";
+            } else {
+                xpath = Utils.buildContainsTextXpath(resolved);
+            }
+            logger.info("Looking for element with XPath: " + xpath);
+            WebDriverWait wait = new WebDriverWait(driver, 10);
+            wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(xpath)));
             assertWithMessage("Text not found. Raw='" + raw + "', resolved='" + resolved + "'")
-                    .that(utils.isElementPresent(locator))
+                    .that(utils.isElementPresent(By.xpath(xpath)))
                     .isTrue();
         }
     }
 
     @Then("I assert that word {string} is in the same row as {string}")
     public void iAssertThatIsInTheSameRowAs(String firstText, String secondText) {
-        String resolvedFirst;
-        String resolvedSecond;
-        try {
-            resolvedFirst = utils.getOrConvertValueNew(firstText);
-        } catch (NoSuchFieldException e) {
-            resolvedFirst = firstText;
-        }
-        try {
-            resolvedSecond = utils.getOrConvertValueNew(secondText);
-        } catch (NoSuchFieldException e) {
-            resolvedSecond = secondText;
-        }
-
-        resolvedFirst = resolvedFirst == null ? "" : resolvedFirst.trim();
-        resolvedSecond = resolvedSecond == null ? "" : resolvedSecond.trim();
+        String resolvedFirst = Utils.resolveText(firstText);
+        String resolvedSecond = Utils.resolveText(secondText);
 
         assertWithMessage("First comparison text is empty").that(!resolvedFirst.isEmpty()).isTrue();
         assertWithMessage("Second comparison text is empty").that(!resolvedSecond.isEmpty()).isTrue();
 
-        String firstLitLower = Utils.xpathLiteral(resolvedFirst.toLowerCase(Locale.ROOT));
-        String secondLitLower = Utils.xpathLiteral(resolvedSecond.toLowerCase(Locale.ROOT));
-
-        String strictPredicate =
-                ".//td["
-                        + "translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz') = "
-                        + firstLitLower
-                        + "] and .//td["
-                        + "translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz') = "
-                        + secondLitLower
-                        + "]";
-
-        String relaxedPredicate =
-                "contains(translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'), "
-                        + firstLitLower
-                        + ") and contains(translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'), "
-                        + secondLitLower
-                        + ")";
-
-        String rowXpath = "//tr[" + strictPredicate + "] | //tr[" + relaxedPredicate + "]";
-        By rowLocator = By.xpath(rowXpath);
-
-        WebDriver driver = this.driver;
-
-        List<WebElement> rows = driver.findElements(rowLocator);
+        List<WebElement> rows = Utils.findRowsWithBothTexts(this.driver, resolvedFirst, resolvedSecond);
 
         assertWithMessage(
                 "Did not find a table row containing both texts.\n"
@@ -3026,7 +3000,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                         + " secondRaw=" + secondText
                         + " resolvedSecond=" + resolvedSecond
                         + " rowsFound=" + rows.size()
-                        + " XPath=" + rowXpath)
+                        + " XPath=" + Utils.buildRowXpath(resolvedFirst, resolvedSecond))
                 .that(!rows.isEmpty())
                 .isTrue();
     }

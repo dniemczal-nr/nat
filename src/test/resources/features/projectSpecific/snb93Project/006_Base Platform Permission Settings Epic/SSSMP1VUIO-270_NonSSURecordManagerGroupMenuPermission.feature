@@ -10,12 +10,12 @@
 @list_permission_1
 
 Feature: SSSMP1VUIO-270-Verify Non SSU Record Manager user
-
+  
   Background:
     Given I open NetReveal Environment
-
+  
   Scenario Outline: Verify Non SSU Record Manager user can access expected Standard Lists
-
+    
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
@@ -45,19 +45,19 @@ Feature: SSSMP1VUIO-270-Verify Non SSU Record Manager user
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     And I filter results by "List Name" column with "WC_Sanctions" value
-    And I wait here for: "3" seconds
+    And I wait for end of the processing
     Then I see the following values in field-value pairs in Lists section
       | Expected Key           | Expected Value |
       | WC_SANCTIONS_MONEYGRAM | Group List     |
       | WC_SANCTIONS_QUICKPAY  | Group List     |
       | WC_SANCTIONS_SARIE     | Group List     |
       | WC_SANCTIONS_SWIFT     | Group List     |
-
+    
     Examples:
-
+      
       | user                   |
       | non_ssu_record_manager |
-
+  
   Scenario Outline: Verify if Non SSU Record Manager can navigate to all required menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -67,11 +67,11 @@ Feature: SSSMP1VUIO-270-Verify Non SSU Record Manager user
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     Then I see page with title: "Worldcheck List Manager"
-
+    
     Examples:
       | users                  |
       | non_ssu_record_manager |
-
+  
   Scenario Outline: Verify if Non SSU Record Manager does not see unpermitted menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -94,8 +94,8 @@ Feature: SSSMP1VUIO-270-Verify Non SSU Record Manager user
       | Watchlist Manager->Business Areas  | False | False |
       | Watchlist Manager->Processing      | False | False |
       | Watchlist Manager->Match Exclusion | False | False |
-
-
+    
+    
     Examples:
       | users                  |
       | non_ssu_record_manager |

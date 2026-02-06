@@ -7,6 +7,7 @@
 @snb_apps_93_1.7.0
 @snb_apps_93_006
 @list_permission_1
+@hutapoligon
 
 Feature: SSSMP1VUIO-1639-Outward LG Supervisor Menu permissions
 
@@ -18,8 +19,7 @@ Feature: SSSMP1VUIO-1639-Outward LG Supervisor Menu permissions
     And I am on Main Menu
 #Access Group Work All Alerts
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I see page with title: "Search Alerts - WLM View"
 #Home button, My Alerts button, My Tasks button and My Notification buttons
     And I assert that I can see any element with the following ids
@@ -34,8 +34,7 @@ Feature: SSSMP1VUIO-1639-Outward LG Supervisor Menu permissions
 #Access My Work > My Active Alerts
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I see page with title: "My Alerts - WLM View"
 #Access My Tasks
     And I am on Main Menu

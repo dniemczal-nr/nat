@@ -8,18 +8,14 @@
 @snb_apps_93_006
 
 Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
-
+  
   Background:
     Given I open NetReveal Environment
-
+  
   Scenario Outline: Verify if AML Investigator can perform Assign and Request Release and Request Reject from Under Investigation and does not see Investigation Required action after that
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-#    And I click button with label: "Select View"
-#    And I click on link with text: "Watch List Manager"
-#    And I am clearing search criteria on All Alerts Page
-#    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value        |
       | Date From       | 01/05/2009   |
@@ -31,7 +27,7 @@ Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #MAKING ASSIGN ACTION ON ALERT
     And I select key action type: "Assign"
     And I see following values in dropdown field
@@ -50,7 +46,7 @@ Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
     Then I assert that Workflow completion success message is visible on Alert Details Page
     #Negative testing to ensure AML Investigator does not have visibility on Investigation Required key action
     And I assert that Key Action "Investigation Required" is not present on Alert Details Page
-
+    
     Examples:
       | alerts | users            | GroupName              | GroupName2           | Domain | Action1         | Status2           | DataSource |
       | W%     | aml_investigator | AML Investigator Group | AML Supervisor Group | AML    | Request Reject  | Reject Requested  | SarieMX    |
@@ -63,16 +59,12 @@ Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
       | W%     | aml_investigator | AML Investigator Group | AML Supervisor Group | AML    | Request Release | Release Requested | MoneyGram  |
       | W%     | aml_investigator | AML Investigator Group | AML Supervisor Group | AML    | Request Reject  | Reject Requested  | QuickPay   |
       | W%     | aml_investigator | AML Investigator Group | AML Supervisor Group | AML    | Request Release | Release Requested | QuickPay   |
-
-
+  
+  
   Scenario Outline: Verify if AML Investigator can Request Release and Request Reject from No Response
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-#    And I click button with label: "Select View"
-#    And I click on link with text: "Watch List Manager"
-#    And I am clearing search criteria on All Alerts Page
-#    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value        |
       | Date From       | 01/05/2009   |
@@ -84,7 +76,7 @@ Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #Perform initial assign action
     And I select key action type: "Assign"
     And I see following values in dropdown field
@@ -100,7 +92,7 @@ Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
       | VALUE            | DROPDOWN FIELD NAME |
       | Query Team Group | GROUP_ID            |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
@@ -120,7 +112,7 @@ Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
     And I search and select for "%System%" user in "<GroupName3>" group on the Search EIM User Page
     And I assert that Alert status is "<Status4>"
     Then I assert that Workflow completion success message is visible on Alert Details Page
-
+    
     Examples:
       | alerts | users            | GroupName1             | Domain | ActionFromNoResponse1 | GroupName3           | Status4           | DataSource |
       | W%     | aml_investigator | AML Investigator Group | AML    | Request Release       | AML Supervisor Group | Release Requested | SarieMX    |
@@ -133,15 +125,11 @@ Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
       | W%     | aml_investigator | AML Investigator Group | AML    | Request Reject        | AML Supervisor Group | Reject Requested  | MoneyGram  |
       | W%     | aml_investigator | AML Investigator Group | AML    | Request Release       | AML Supervisor Group | Release Requested | QuickPay   |
       | W%     | aml_investigator | AML Investigator Group | AML    | Request Reject        | AML Supervisor Group | Reject Requested  | QuickPay   |
-
+  
   Scenario Outline: Verify if AML Investigator can Request Information from No Response
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-#    And I click button with label: "Select View"
-#    And I click on link with text: "Watch List Manager"
-#    And I am clearing search criteria on All Alerts Page
-#    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value        |
       | Date From       | 01/05/2009   |
@@ -153,7 +141,7 @@ Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "<Status>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #Perform initial assign action
     And I select key action type: "Assign"
     And I see following values in dropdown field
@@ -169,7 +157,7 @@ Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
       | VALUE            | DROPDOWN FIELD NAME |
       | Query Team Group | GROUP_ID            |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
@@ -189,20 +177,20 @@ Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
       | VALUE            | DROPDOWN FIELD NAME |
       | Query Team Group | GROUP_ID            |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
     And I assert that Alert status is "Information Requested"
-
-
+    
+    
     Examples:
-      | alerts | users            | Status | GroupName1             | Domain | DataSource  |
-      | W%     | aml_investigator | New    | AML Investigator Group | AML    | SarieMX     |
-      | W%     | aml_investigator | New    | AML Investigator Group | AML    | SWIFT       |
-      | W%     | aml_investigator | New    | AML Investigator Group | AML    | SARIE       |
-      | W%     | aml_investigator | New    | AML Investigator Group | AML    | MoneyGram   |
-      | W%     | aml_investigator | New    | AML Investigator Group | AML    | QuickPay    |
+      | alerts | users            | Status | GroupName1             | Domain | DataSource |
+      | W%     | aml_investigator | New    | AML Investigator Group | AML    | SarieMX    |
+      | W%     | aml_investigator | New    | AML Investigator Group | AML    | SWIFT      |
+      | W%     | aml_investigator | New    | AML Investigator Group | AML    | SARIE      |
+      | W%     | aml_investigator | New    | AML Investigator Group | AML    | MoneyGram  |
+      | W%     | aml_investigator | New    | AML Investigator Group | AML    | QuickPay   |
 
 
 

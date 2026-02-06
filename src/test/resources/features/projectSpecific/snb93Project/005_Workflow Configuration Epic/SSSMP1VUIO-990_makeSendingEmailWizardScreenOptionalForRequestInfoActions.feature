@@ -23,7 +23,7 @@ Feature: SSSMP1VUIO-990-Make sending email wizard screen as optional in all Requ
       | Status          | New        |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
   #Execute Assign action
     And I select key action type: "Assign"
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
@@ -63,7 +63,7 @@ Feature: SSSMP1VUIO-990-Make sending email wizard screen as optional in all Requ
       | Status          | New        |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
   #Execute Assign action
     And I select key action type: "Assign"
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
