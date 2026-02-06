@@ -119,6 +119,6 @@ Feature: 00 A WLM Import Internal lists
     And I check the number of full screening signals today and store it
     When I set SFTP Channel connection with BATCH server
 #    And I copy file "./testFiles/ispt3/sanity/watchlists_IMICIB/newWC" into remote directory "/opt/netreveal_batch/conf/wlm/worldcheck"
-    And I copy file "./testFiles/ispt3/sanity/watchlists_IMICIB/WorldCheckTF_MX.txt" into remote directory "/opt/netreveal_batch/conf/wlm/worldcheck"
-    And I copy file "./testFiles/ispt3/sanity/watchlists_IMICIB/flag.txt" into remote directory "/opt/netreveal_batch/conf/wlm/worldcheck"
+    And I copy file "./testFiles/ispt3/sanity/watchlists_HO/WorldCheckTF_MX.txt" into remote directory "/opt/netreveal_batch/conf/wlm/worldcheck"
+    And I copy file "./testFiles/ispt3/sanity/watchlists_HO/flag.txt" into remote directory "/opt/netreveal_batch/conf/wlm/worldcheck"
     Then I wait to have increased number of deleted full screening signals than stored for "1800" seconds
