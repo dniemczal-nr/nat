@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags=@mxmessage_sanity2 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa3.ispfb.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Background
+
 @mqmessage_sanity
 @001_send_test_messages
 @002_send_test_messages
