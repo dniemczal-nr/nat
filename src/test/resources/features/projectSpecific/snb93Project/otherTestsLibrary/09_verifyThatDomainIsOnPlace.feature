@@ -1,6 +1,6 @@
 #clean verify -Dcucumber.filter.tags=@SNBFeature9 -Dbrowser=chrome -Dapplication.environment=snb_qa293 -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
 
-@Background
+
 
 
 Feature: 09 Verify that the domain is in place

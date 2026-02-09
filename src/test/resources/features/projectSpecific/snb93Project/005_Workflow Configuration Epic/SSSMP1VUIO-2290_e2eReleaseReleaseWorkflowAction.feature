@@ -1,6 +1,6 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_dev93 -Dcucumber.filter.tags=@SSSMP1VUIO-2290 -Dheadless=false
 
- @Background
+ 
  @snb_apps_93
  @snb_apps_93_2.1.0
 #  Disabled as its covered by SSSMP1VUIO-e2eReleaseRelease
