@@ -22,7 +22,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
       | Date From | 01/05/2009 |
-    And I filter results by following criteria
+    And I apply multiple filters
       | column              | value            |
       | Type/Sub-Type       | Compliance       |
       | Realtime Message ID | BEAST_DM_COMPL_1 |
@@ -50,7 +50,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I click button with label: "Search"
-    And I filter results by following criteria
+    And I apply multiple filters
       | column              | value            |
       | Type/Sub-Type       | Compliance       |
       | Realtime Message ID | BEAST_DM_COMPL_1 |
@@ -84,7 +84,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
       | Date From | 01/05/2009 |
-    And I filter results by following criteria
+    And I apply multiple filters
       | column        | value    |
       | Type/Sub-Type | <domain> |
       | Status        | New      |
@@ -108,7 +108,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I click button with label: "Search"
-    And I filter results by following criteria
+    And I apply multiple filters
       | column        | value    |
       | Type/Sub-Type | <domain> |
       | Status        | New      |
@@ -170,7 +170,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | field           | value      |
       | Date From       | 01/05/2009 |
       | Active/Inactive | Active     |
-    And I filter results by following criteria
+    And I apply multiple filters
       | column              | value           |
       | Realtime Message ID | <RealtimeMsgID> |
       | Status              | <Status>        |
@@ -195,7 +195,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | Date From       | 01/05/2009 |
       | Active/Inactive | Active     |
       | Status          | New        |
-    And I filter results by following criteria
+    And I apply multiple filters
       | column              | value           |
       | Type/Sub-Type       | <domain>        |
       | Realtime Message ID | <RealtimeMsgID> |
@@ -251,7 +251,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | Date From       | 01/05/2009          |
       | Active/Inactive | Active              |
       | Status          | Under Investigation |
-    And I filter results by following criteria
+    And I apply multiple filters
       | column              | value           |
       | Type/Sub-Type       | <domain>        |
       | Realtime Message ID | <RealtimeMsgID> |
@@ -305,7 +305,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | field           | value      |
       | Date From       | 01/05/2009 |
       | Active/Inactive | Active     |
-    And I filter results by following criteria
+    And I apply multiple filters
       | column              | value           |
       | Realtime Message ID | <RealtimeMsgID> |
       | Status              | <Status>        |
@@ -320,7 +320,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | field           | value      |
       | Date From       | 01/05/2009 |
       | Active/Inactive | Active     |
-    And I filter results by following criteria
+    And I apply multiple filters
       | column              | value           |
       | Realtime Message ID | <RealtimeMsgID> |
       | Status              | <Status>        |
@@ -359,7 +359,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I am providing and submitting a search criteria on My Alerts:
       | field     | value      |
       | Date From | 01/05/2009 |
-    And I filter results by following criteria
+    And I apply multiple filters
       | column              | value           |
       | Type/Sub-Type       | <domain>        |
       | Status              | <Status>        |
