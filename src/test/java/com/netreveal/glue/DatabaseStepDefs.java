@@ -7,6 +7,7 @@ import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import io.qameta.allure.Allure;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -230,16 +231,20 @@ public class DatabaseStepDefs {
             + " the last QA build")
     public void iCheckIfTheInitialBatchAcquisitionWithDateSavedInHasAlreadyBeenDoneAfterTheLastQaBuild(
             EntityType entityTypeFile, String putDateFileName) {
-
+        String info;
         boolean isAcquisitionDone = !testDataHandler.isLastQaBuildDateAfterLastPutFileByBatch(entityTypeFile,
                 putDateFileName);
         if (isAcquisitionDone) {
             scenarioDataContainer.putValue("acquisitionDone", "true");
-            logger.info("Initial Automatic " + entityTypeFile + " Batch Acquisition has already been done "
-                    + "after last environment build. ");
+            info = "Initial Automatic " + entityTypeFile + " Batch Acquisition has already been done "
+                    + "after last environment build. ";
+            logger.info(info);
+            Allure.addAttachment("Additional information",  info);
         } else {
+            info = "Initial Automatic " + entityTypeFile + " Batch Acquisition has NOT been done yet.";
             scenarioDataContainer.putValue("acquisitionDone", "false");
-            logger.info("Initial Automatic " + entityTypeFile + " Batch Acquisition has NOT been done yet.");
+            logger.info(info);
+            Allure.addAttachment("Additional information",  info);
         }
     }
 
