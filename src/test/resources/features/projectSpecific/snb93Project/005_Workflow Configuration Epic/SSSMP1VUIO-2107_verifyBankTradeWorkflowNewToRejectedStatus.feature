@@ -73,6 +73,7 @@ Feature: SSSMP1VUIO-2107 - Testing - Workflow - BankTrade New to Rejected status
     And I assert that Alert status is "Rejected"
     And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
     And I assert that Alert is assigned to user "System User" on Alert Details Page
+    And I assert that Alert is Assigned by the "System User"
     And I assert that Alert is Rejected by the "System User"
     #Audit
     When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
@@ -161,6 +162,8 @@ Feature: SSSMP1VUIO-2107 - Testing - Workflow - BankTrade New to Rejected status
     And I click button with label: "Confirm"
     And I assert that Alert status is "Rejected"
     And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
+    And I assert that Alert is assigned to user "System User" on Alert Details Page
+    And I assert that Alert is Assigned by the "System User"
     And I assert that Alert is Rejected by the "System User"
       # Audit Log
     When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
@@ -249,6 +252,8 @@ Feature: SSSMP1VUIO-2107 - Testing - Workflow - BankTrade New to Rejected status
     And I click button with label: "Confirm"
     And I assert that Alert status is "Rejected"
     And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
+    And I assert that Alert is assigned to user "System User" on Alert Details Page
+    And I assert that Alert is Assigned by the "System User"
     And I assert that Alert is Rejected by the "System User"
       # Audit Log
     When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
