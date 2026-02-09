@@ -183,6 +183,9 @@ ID|LIST NAME|ACTIVATION FLAG|LAST NAME|FIRST NAME|ACTIVATION FROM|ACTIVATION TO|
 282||Y||instruction_information|||||||||||||||||||||||||||||||||
 283||Y|||||instruction_information||||||||||||||||||||||||||||||
 284||Y||related_party_debtor_acc_name|||||||||||||||||||||||||||||||||
+285||Y||debtor_agent_branch_name|||||||||||||||||||||||||||||||||
+286||Y||under_creditor_agent_branch_name|||||||||||||||||||||||||||||||||
+287||Y||under_debtor_agent_branch_name|||||||||||||||||||||||||||||||||
 300||Y|%50_na%||||||||||||||||||||||||||||||||||
 301||Y||%50_na%|||||||||||||||||||||||||||||||||
 302||Y|||||%73_text%||||||||||||||||||||||||||||||
