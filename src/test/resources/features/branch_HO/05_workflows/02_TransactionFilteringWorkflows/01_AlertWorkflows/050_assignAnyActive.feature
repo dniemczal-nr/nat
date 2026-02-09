@@ -19,11 +19,11 @@ Feature: 05 TF Alert IC Workflows - 050 - Assign on any active TF alert
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WS%                   |
+      | Alert ID          | WG%                   |
       | Active/Inactive   | Active                |
       | Status            | Pending               |
       | Organization Unit | Intesa Sanpaolo       |
-    And I select the first not locked alert on All Alerts Page
+    And I select the non armament first not locked alert on All Alerts Page
     And I remember the TF assigned to and assigned by users
     And I select all checkboxes in All Matches tab on TF Alert Details Page
     And I perform an Outcome action in All Matches tab on Alert Details Page
@@ -59,11 +59,11 @@ Feature: 05 TF Alert IC Workflows - 050 - Assign on any active TF alert
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WS%                   |
+      | Alert ID          | WG%                   |
       | Active/Inactive   | Active                |
       | Status            | <status>              |
       | Organization Unit | Intesa Sanpaolo       |
-    And I select the first not locked alert on All Alerts Page
+    And I select the non armament first not locked alert on All Alerts Page
     And I select key action "Assign" on Alert Details Page TF without remembering the alert ID
     And I search for "0100871TF L1 Analyst Maker" user and select it in group on the Search EIM User Page
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
@@ -97,11 +97,11 @@ Feature: 05 TF Alert IC Workflows - 050 - Assign on any active TF alert
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WS%                   |
+      | Alert ID          | WG%                   |
       | Active/Inactive   | Inactive              |
       | Status            | <status>              |
       | Organization Unit | Intesa Sanpaolo       |
-    And I select the first not locked alert on All Alerts Page
+    And I select the non armament first not locked alert on All Alerts Page
     And I assert that "Assign" action is absent or not clickable
 
 
@@ -130,11 +130,11 @@ Feature: 05 TF Alert IC Workflows - 050 - Assign on any active TF alert
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WS%                   |
+      | Alert ID          | WG%                   |
       | Active/Inactive   | Active                |
       | Status            | Pending               |
       | Organization Unit | Intesa Sanpaolo       |
-    And I select the first not locked alert on All Alerts Page
+    And I select the non armament first not locked alert on All Alerts Page
     And I assert that "Assign" action is absent or not clickable
 
     Examples:

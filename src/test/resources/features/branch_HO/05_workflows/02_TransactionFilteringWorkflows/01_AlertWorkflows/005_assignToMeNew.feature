@@ -19,11 +19,11 @@ Feature: 05 TF Alert HO Workflows - 005 - Assign to me a new TF alert
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WS%                   |
+      | Alert ID          | WG%                   |
       | Active/Inactive   | Active                |
       | Status            | New                   |
       | Organization Unit | Intesa Sanpaolo       |
-    And I select the first not locked alert on All Alerts Page
+    And I select the non armament first not locked alert on All Alerts Page
     And I select key action "Assign to me" on Alert Details Page TF without remembering the alert ID
     Then I assert that Alert status is "Assigned"
     And I assert TF alert is last updated by "System User"
@@ -49,16 +49,15 @@ Feature: 05 TF Alert HO Workflows - 005 - Assign to me a new TF alert
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WS%                   |
+      | Alert ID          | WG%                   |
       | Active/Inactive   | Active                |
       | Status            | New                   |
       | Organization Unit | Intesa Sanpaolo       |
-    And I select the first not locked alert on All Alerts Page
+    And I select the non armament first not locked alert on All Alerts Page
     And I select key action "Assign to me" on Alert Details Page TF without remembering the alert ID
     Then I assert that Alert status is "Assigned"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
-    #TODO: Update user to match HO environment
     Examples:
       | user                        |
       | 0101800_tf_l1_analyst_maker |
@@ -71,14 +70,13 @@ Feature: 05 TF Alert HO Workflows - 005 - Assign to me a new TF alert
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WS%                   |
+      | Alert ID          | WG%                   |
       | Active/Inactive   | Active                |
       | Status            | New                   |
       | Organization Unit | Intesa Sanpaolo       |
-    And I select the first not locked alert on All Alerts Page
+    And I select the non armament first not locked alert on All Alerts Page
     And I assert that "Assign to me" action is absent or not clickable
 
-    #TODO: Update user to match HO environment
     Examples:
       | user                                 |
       | 0101800_tf_competence_center_manager |
@@ -88,9 +86,10 @@ Feature: 05 TF Alert HO Workflows - 005 - Assign to me a new TF alert
       | 0101800_tf_l2_fiuac_ho_checker       |
       | 0101800_tf_l2_fiuac_ho_maker         |
       | 0101800_tf_qa_team                   |
-      | isp_am                               |
-      | me_approver                          |
-      | me_creator                           |
+      # No access to alerts
+#      | isp_am                               |
+#      | me_approver                          |
+#      | me_creator                           |
       | nm_governance_2                      |
       | tf_compliance_audit                  |
       | tf_first_level_control               |

@@ -19,11 +19,11 @@ Feature: 05 TF Alert HO Workflows - 028 - Request information and info received 
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WS%                   |
+      | Alert ID          | WG%                   |
       | Active/Inactive   | Active                |
       | Status            | Pending               |
       | Organization Unit | Intesa Sanpaolo       |
-    And I select the first not locked alert on All Alerts Page
+    And I select the non armament first not locked alert on All Alerts Page
     And I select all checkboxes in All Matches tab on TF Alert Details Page
     And I perform an Outcome action in All Matches tab on Alert Details Page
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
@@ -68,11 +68,11 @@ Feature: 05 TF Alert HO Workflows - 028 - Request information and info received 
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WS%                   |
+      | Alert ID          | WG%                   |
       | Active/Inactive   | Active                |
       | Status            | <status>              |
       | Organization Unit | Intesa Sanpaolo       |
-    And I select the first not locked alert on All Alerts Page
+    And I select the non armament first not locked alert on All Alerts Page
     And I select all checkboxes in All Matches tab on TF Alert Details Page
     And I perform an Outcome action in All Matches tab on Alert Details Page
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
@@ -129,11 +129,11 @@ Feature: 05 TF Alert HO Workflows - 028 - Request information and info received 
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WS%                   |
+      | Alert ID          | WG%                   |
       | Active/Inactive   | <active>              |
       | Status            | <status>              |
       | Organization Unit | Intesa Sanpaolo       |
-    And I select the first not locked alert on All Alerts Page
+    And I select the non armament first not locked alert on All Alerts Page
     And I assert that "Request Info Sanctions" action is absent or not clickable
 
     Examples:
@@ -162,11 +162,11 @@ Feature: 05 TF Alert HO Workflows - 028 - Request information and info received 
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WS%                   |
+      | Alert ID          | WG%                   |
       | Active/Inactive   | Active                |
       | Status            | Pending               |
       | Organization Unit | Intesa Sanpaolo       |
-    And I select the first not locked alert on All Alerts Page
+    And I select the non armament first not locked alert on All Alerts Page
     And I select all checkboxes in All Matches tab on TF Alert Details Page
     And I perform an Outcome action in All Matches tab on Alert Details Page
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page

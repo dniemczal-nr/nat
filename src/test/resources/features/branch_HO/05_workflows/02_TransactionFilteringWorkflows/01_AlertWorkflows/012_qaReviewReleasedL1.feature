@@ -19,11 +19,11 @@ Feature: 05 TF Alert HO Workflows - 012 - QA Review on Released L1 TF alert
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WS%                   |
+      | Alert ID          | WG%                   |
       | Active/Inactive   | Inactive              |
       | Status            | Released L1           |
       | Organization Unit | Intesa Sanpaolo       |
-    And I select the first not locked alert on All Alerts Page
+    And I select the non armament first not locked alert on All Alerts Page
     And I remember the TF assigned to and assigned by users
     And I select all checkboxes in All Matches tab on TF Alert Details Page
     And I perform an Outcome action in All Matches tab on Alert Details Page
@@ -57,11 +57,11 @@ Feature: 05 TF Alert HO Workflows - 012 - QA Review on Released L1 TF alert
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WS%                   |
+      | Alert ID          | WG%                   |
       | Active/Inactive   | Inactive              |
       | Status            | Released L1           |
       | Organization Unit | Intesa Sanpaolo       |
-    And I select the first not locked alert on All Alerts Page
+    And I select the non armament first not locked alert on All Alerts Page
     And I select all checkboxes in All Matches tab on TF Alert Details Page
     And I perform an Outcome action in All Matches tab on Alert Details Page
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
@@ -84,11 +84,11 @@ Feature: 05 TF Alert HO Workflows - 012 - QA Review on Released L1 TF alert
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WS%                   |
+      | Alert ID          | WG%                   |
       | Active/Inactive   | Inactive              |
       | Status            | Released L1           |
       | Organization Unit | Intesa Sanpaolo       |
-    And I select the first not locked alert on All Alerts Page
+    And I select the non armament first not locked alert on All Alerts Page
     And I select all checkboxes in All Matches tab on TF Alert Details Page
     And I perform an Outcome action in All Matches tab on Alert Details Page
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
