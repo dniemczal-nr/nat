@@ -3023,8 +3023,8 @@ ID;ds. field name;suffix (if applicable);hittingValue;messageType;xpath;addition
 3022;additional_remittance_information;;additional_remittance_information;camt.054;/AddtlRmtInf$;O;/EimHdr/MessageValues/Direction;MX grouped City Alias field check against Town OFAC Intesasanpaolo;;;0782;/Body/Document/BkToCstmrDbtCdtNtfctn/SplmtryData/Envlp/AddtlRmtInf;testFiles/mxpaths/camt054;message2_1.xml;TRUE;
 3023;AnyBIC;;AnyBIC;pacs.004;/AnyBIC$;O;/EimHdr/MessageValues/Direction;MX grouped ID Number check against name Stop descriptor Crimea;;;0156;/Body/Document/PmtRtr/SplmtryData/Envlp/AnyBIC;testFiles/mxpaths/pacs004;message2_1.xml;TRUE;
 3024;BICFI;;BICFI;pacs.004;/BICFI$;O;/EimHdr/MessageValues/Direction;MX grouped ID Number detections Stop descriptor Donbas Republic;;https://netreveal.atlassian.net/browse/ISPWLMGEP-2042;0157;/Body/Document/PmtRtr/SplmtryData/Envlp/BICFI;testFiles/mxpaths/pacs004;message2_1.xml;TRUE;
-3025;city_of_birth;;city_of_birth;pacs.004;/CityOfBirth$;USD;/GrpHdr/TtlRtrdIntrBkSttlmAmt/Ccy;MX grouped name check against Stop descriptor Transnistria IntesaSanpaolo ;;;0158;/Body/Document/PmtRtr/SplmtryData/Envlp/CityOfBirth;testFiles/mxpaths/pacs004;message2_1.xml;TRUE;
-3026;country_of_birth;;country_of_birth;pacs.004;/CtryOfBirth$;USD;/GrpHdr/TtlRtrdIntrBkSttlmAmt/Ccy;MX grouped Alias check against Stop descriptor Transnistria IntesaSanpaolo ;;;0159;/Body/Document/PmtRtr/SplmtryData/Envlp/CtryOfBirth;testFiles/mxpaths/pacs004;message2_1.xml;TRUE;
+3025;city_of_birth;;city_of_birth;pacs.004;/CityOfBirth$;USD;/GrpHdr/TtlRtrdIntrBkSttlmAmt/Ccy;MX grouped name check against Stop descriptor Transnistria IntesaSanpaolo;;;0158;/Body/Document/PmtRtr/SplmtryData/Envlp/CityOfBirth;testFiles/mxpaths/pacs004;message2_1.xml;TRUE;
+3026;country_of_birth;;country_of_birth;pacs.004;/CtryOfBirth$;USD;/GrpHdr/TtlRtrdIntrBkSttlmAmt/Ccy;MX grouped Alias check against Stop descriptor Transnistria IntesaSanpaolo;;;0159;/Body/Document/PmtRtr/SplmtryData/Envlp/CtryOfBirth;testFiles/mxpaths/pacs004;message2_1.xml;TRUE;
 3027;country_of_residence;;country_of_residence;pacs.004;/CtryOfRes$;;;MX grouped name check against Bad_Guys_custom_IntesaSanPaolo;;https://netreveal.atlassian.net/browse/ISPWLMGEP-2045;0160;/Body/Document/PmtRtr/SplmtryData/Envlp/CtryOfRes;testFiles/mxpaths/pacs004;message2_1.xml;TRUE;#N/A
 3028;description;;description;pacs.004;/Desc$;;;MX grouped Name check against Stop descriptor all IntesaSanpaolo;;;0161;/Body/Document/PmtRtr/SplmtryData/Envlp/Desc;testFiles/mxpaths/pacs004;message2_1.xml;TRUE;#N/A
 3029;electronic_address;;electronic_address;pacs.004;/ElctrncAdr$;;;MX grouped Alias check against Stop descriptor all IntesaSanpaolo;;;0162;/Body/Document/PmtRtr/SplmtryData/Envlp/ElctrncAdr;testFiles/mxpaths/pacs004;message2_1.xml;TRUE;#N/A
@@ -3515,8 +3515,8 @@ ID;ds. field name;suffix (if applicable);hittingValue;messageType;xpath;addition
 3516;;;;pacs.009;;;;MX debtor under creditor agent IBAN check against the Armament Control List;;;;;;;;
 3517;;;;pacs.009;;;;MX Embargo underlying intermediary agent name check against the Armament Control List;;;;;;;;
 3518;;;;pacs.009;;;;MX Embargo underlying intermediary agent account name check against the Armament Control List;;;;;;;;
-3519;;;;pacs.009;;;;MX under creditor agent branch name check against the WC Sanctions ISP Madrid ;;;;;;;;
-3520;;;;pacs.009;;;;MX under debtor agent branch name check against the WC Sanctions ISP Madrid ;;;;;;;;
+3519;;;;pacs.009;;;;MX under creditor agent branch name check against the WC Sanctions ISP Madrid;;;;;;;;
+3520;;;;pacs.009;;;;MX under debtor agent branch name check against the WC Sanctions ISP Madrid;;;;;;;;
 3521;;;;pacs.008;;;;MX debtor agent branch name check against the WC Sanctions ISP Madrid ;;;;;;;;
 3522;;;;pacs.009;;;;MX under creditor agent branch name check against the WC port and airport ISP Madrid;;;;;;;;
 3523;;;;pacs.009;;;;MX underlying creditor agent name check against the WC port and airport for ISP Madrid;;;;;;;;
@@ -3585,13 +3585,13 @@ ID;ds. field name;suffix (if applicable);hittingValue;messageType;xpath;addition
 3586;ultimate_debtor_name_msg1S_HO;;3586;pacs.009;/CdtTrfTxInf/UltmtDbtr/BrnchId/Nm;;;MX ultimate debtor name check against the WC Sanctions ISP HO;;;;;;;;
 3587;under_creditor_account_name_msg1S_HO;;3587;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/CdtrAcct/Nm;;;MX underlying creditor account name check against the WC Sanctions ISP HO;;;;;;;;
 3588;under_creditor_agent_account_name_msg1S_HO;;3588;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/CdtrAgtAcct/Nm;;;MX under creditor agent account name check against the WC Sanctions ISP HO;;;;;;;;
-3589;under_creditor_agent_branch_name;;3589;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/CdtrAgt/BrnchId/Nm;;;MX under creditor agent branch name check against the WC Sanctions ISP HO ;;;;;;;;
+3589;under_creditor_agent_branch_name;;3589;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/CdtrAgt/BrnchId/Nm;;;MX under creditor agent branch name check against the WC Sanctions ISP HO;;;;;;;;
 3590;under_creditor_agent_name_msg1S_HO;;3590;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/CdtrAgt/FinInstnId/Nm;;;MX underlying creditor agent name check against the WC Sanctions ISP HO;;;;;;;;
 3591;under_creditor_contact_details_name_msg1S_HO;;3591;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/Cdtr/CtctDtls/Nm;;;MX underlying creditor contact details name check against the WC Sanctions ISP HO;;;;;;;;
 3592;under_creditor_name_msg1S_HO;;3592;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/Cdtr/Nm;;;MX underlying creditor name check against the WC Sanctions ISP HO;;;;;;;;
 3593;under_debtor_account_name_msg1S_HO;;3593;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/DbtrAcct/Nm;;;MX under debtor account name check against the WC Sanctions ISP HO;;;;;;;;
 3594;under_debtor_agent_account_name_msg1S_HO;;3594;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/DbtrAgtAcct/Nm;;;MX underlying debtor agent account name check against the WC Sanctions ISP HO;;;;;;;;
-3595;under_debtor_agent_branch_name;;3595;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/DbtrAgt/BrnchId/Nm;;;MX under debtor agent branch name check against the WC Sanctions ISP HO ;;;;;;;;
+3595;under_debtor_agent_branch_name;;3595;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/DbtrAgt/BrnchId/Nm;;;MX under debtor agent branch name check against the WC Sanctions ISP HO;;;;;;;;
 3596;under_debtor_agent_name_msg1S_HO;;3596;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/DbtrAgt/FinInstnId/Nm;;;MX underlying debtor agent name check against the WC Sanctions ISP HO;;;;;;;;
 3597;under_debtor_contact_details_name_msg1S_HO;;3597;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/Dbtr/CtctDtls/Nm;;;MX underlying debtor contact details name check against the WC Sanctions ISP HO;;;;;;;;
 3598;under_debtor_name_msg1S_HO;;3598;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/Dbtr/Nm;;;MX underlying debtor name check against the WC Sanctions ISP HO;;;;;;;;
@@ -3702,7 +3702,7 @@ ID;ds. field name;suffix (if applicable);hittingValue;messageType;xpath;addition
 3703;instructed_reimb_agent_name_msg1S_HO;;3703;pacs.008;/GrpHdr/SttlmInf/InstdRmbrsmntAgt/BrnchId/Nm;;;MX instructed reimb agent name check against the WC Sanctions ISP HO;;;;;;;;
 3704;instructing_reimb_agent_account_name_msg1S_HO;;3704;pacs.008;/GrpHdr/SttlmInf/InstgRmbrsmntAgtAcct/Nm;;;MX instructing reimb agent account name check against the WC Sanctions ISP HO;;;;;;;;
 3705;instructing_reimb_agent_name_msg1S_HO;;3705;pacs.008;/GrpHdr/SttlmInf/InstgRmbrsmntAgt/BrnchId/Nm;;;MX instructing reimb agent name check against the WC Sanctions ISP HO;;;;;;;;
-3706;debtor_agent_branch_name;;3706;pacs.008;/CdtTrfTxInf/DbtrAgt/BrnchId/Nm;;;MX debtor agent branch name check against the WC Sanctions ISP HO ;;;;;;;;
+3706;debtor_agent_branch_name;;3706;pacs.008;/CdtTrfTxInf/DbtrAgt/BrnchId/Nm;;;MX debtor agent branch name check against the WC Sanctions ISP HO;;;;;;;;
 3707;assignee_name_msg1S_HO;;3707;camt.056;/Assgnmt/Assgne/Pty/Nm;;;MX assignee name check against the WC Sanctions ISP HO;;;;;;;;
 3708;assigner_name_msg1S_HO;;3708;camt.056;/Assgnmt/Assgnr/Pty/Nm;;;MX assigner name check against the WC Sanctions ISP HO;;;;;;;;
 3709;creator_name_msg1S_HO;;3709;camt.056;/Case/Cretr/Pty/Nm;;;MX creator name check against the WC Sanctions ISP HO;;;;;;;;
@@ -3763,13 +3763,13 @@ ID;ds. field name;suffix (if applicable);hittingValue;messageType;xpath;addition
 3764;ultimate_debtor_name_msg1P_HO;;3764;pacs.009;/CdtTrfTxInf/UltmtDbtr/BrnchId/Nm;;;MX ultimate debtor name check against the WC port and airport for ISP HO;;;;;;;;
 3765;under_creditor_account_name_msg1P_HO;;3765;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/CdtrAcct/Nm;;;MX underlying creditor account name check against the WC port and airport for ISP HO;;;;;;;;
 3766;under_creditor_agent_account_name_msg1P_HO;;3766;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/CdtrAgtAcct/Nm;;;MX under creditor agent account name check against the WC port and airport for ISP HO;;;;;;;;
-3767;under_creditor_agent_branch_name;;3767;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/CdtrAgt/BrnchId/Nm;;;MX under creditor agent branch name check against the WC port and airport ISP HO;;;;;;;;
+3767;under_creditor_agent_branch_name;;3767;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/CdtrAgt/BrnchId/Nm;;;MX underlying creditor agent name check against the WC port and airport for ISP HO;;;;;;;;
 3768;under_creditor_agent_name_msg1P_HO;;3768;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/CdtrAgt/FinInstnId/Nm;;;MX underlying creditor agent name check against the WC port and airport for ISP HO;;;;;;;;
 3769;under_creditor_contact_details_name_msg1P_HO;;3769;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/Cdtr/CtctDtls/Nm;;;MX underlying creditor contact details name check against the WC port and airport for ISP HO;;;;;;;;
 3770;under_creditor_name_msg1P_HO;;3770;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/Cdtr/Nm;;;MX underlying creditor name check against the WC port and airport for ISP HO;;;;;;;;
 3771;under_debtor_account_name_msg1P_HO;;3771;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/DbtrAcct/Nm;;;MX under debtor account name check against the WC port and airport for ISP HO;;;;;;;;
 3772;under_debtor_agent_account_name_msg1P_HO;;3772;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/DbtrAgtAcct/Nm;;;MX underlying debtor agent account name check against the WC port and airport for ISP HO;;;;;;;;
-3773;under_debtor_agent_branch_name;;3773;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/DbtrAgt/BrnchId/Nm;;;MX under debtor agent branch name check against the WC port and airport ISP HO;;;;;;;;
+3773;under_debtor_agent_branch_name;;3773;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/DbtrAgt/BrnchId/Nm;;;MX underlying debtor contact details name check against the WC port and airport for ISP HO;;;;;;;;
 3774;under_debtor_agent_name_msg1P_HO;;3774;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/DbtrAgt/FinInstnId/Nm;;;MX underlying debtor agent name check against the WC port and airport for ISP HO;;;;;;;;
 3775;under_debtor_contact_details_name_msg1P_HO;;3775;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/Dbtr/CtctDtls/Nm;;;MX underlying debtor contact details name check against the WC port and airport for ISP HO;;;;;;;;
 3776;under_debtor_name_msg1P_HO;;3776;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/Dbtr/Nm;;;MX underlying debtor name check against the WC port and airport for ISP HO;;;;;;;;
@@ -3880,7 +3880,7 @@ ID;ds. field name;suffix (if applicable);hittingValue;messageType;xpath;addition
 3881;instructed_reimb_agent_name_msg1P_HO;;3881;pacs.008;/GrpHdr/SttlmInf/InstdRmbrsmntAgt/BrnchId/Nm;;;MX instructed reimb agent name check against the WC port and airport for ISP HO;;;;;;;;
 3882;instructing_reimb_agent_account_name_msg1P_HO;;3882;pacs.008;/GrpHdr/SttlmInf/InstgRmbrsmntAgtAcct/Nm;;;MX instructing reimb agent account name check against the WC port and airport for ISP HO;;;;;;;;
 3883;instructing_reimb_agent_name_msg1P_HO;;3883;pacs.008;/GrpHdr/SttlmInf/InstgRmbrsmntAgt/BrnchId/Nm;;;MX instructing reimb agent name check against the WC port and airport for ISP HO;;;;;;;;
-3884;debtor_agent_branch_name;;3884;pacs.008;/CdtTrfTxInf/DbtrAgt/BrnchId/Nm;;;MX debtor agent branch name check against the WC port and airport ISP HO;;;;;;;;
+3884;debtor_agent_branch_name;;3884;pacs.008;/CdtTrfTxInf/DbtrAgt/BrnchId/Nm;;;MX debtor agent branch name check against the WC port and airport for ISP HO;;;;;;;;
 3885;assignee_name_msg1P_HO;;3885;camt.056;/Assgnmt/Assgne/Pty/Nm;;;MX assignee name check against the WC port and airport for ISP HO;;;;;;;;
 3886;assigner_name_msg1P_HO;;3886;camt.056;/Assgnmt/Assgnr/Pty/Nm;;;MX assigner name check against the WC port and airport for ISP HO;;;;;;;;
 3887;creator_name_msg1P_HO;;3887;camt.056;/Case/Cretr/Pty/Nm;;;MX creator name check against the WC port and airport for ISP HO;;;;;;;;

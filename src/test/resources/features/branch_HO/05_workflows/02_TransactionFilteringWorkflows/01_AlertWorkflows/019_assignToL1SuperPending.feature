@@ -19,11 +19,11 @@ Feature: 05 TF Alert HO Workflows - 019 - Assign to L1 supervisor a Pending TF a
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WS%                   |
+      | Alert ID          | WG%                   |
       | Active/Inactive   | Active                |
       | Status            | Pending               |
       | Organization Unit | Intesa Sanpaolo       |
-    And I select the first not locked alert on All Alerts Page
+    And I select the non armament first not locked alert on All Alerts Page
     And I select key action "Assign to L1 supervisor" on Alert Details Page TF without remembering the alert ID
     And I search for "0100800TF L1 Supervisor" user and select it in group on the Search EIM User Page
     And I verify the reasons available
@@ -52,11 +52,11 @@ Feature: 05 TF Alert HO Workflows - 019 - Assign to L1 supervisor a Pending TF a
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WS%                   |
+      | Alert ID          | WG%                   |
       | Active/Inactive   | Active                |
       | Status            | Pending               |
       | Organization Unit | Intesa Sanpaolo       |
-    And I select the first not locked alert on All Alerts Page
+    And I select the non armament first not locked alert on All Alerts Page
     And I search for "0100800TF L1 Supervisor" user and select it in group on the Search EIM User Page
     And I search for "0100871TF L1 Analyst Maker" user and select it in group on the Search EIM User Page
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
@@ -75,11 +75,11 @@ Feature: 05 TF Alert HO Workflows - 019 - Assign to L1 supervisor a Pending TF a
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WS%                   |
+      | Alert ID          | WG%                   |
       | Active/Inactive   | Active                |
       | Status            | Pending               |
       | Organization Unit | Intesa Sanpaolo       |
-    And I select the first not locked alert on All Alerts Page
+    And I select the non armament first not locked alert on All Alerts Page
     And I assert that "Assign to L1 supervisor" action is absent or not clickable
 
     Examples:
