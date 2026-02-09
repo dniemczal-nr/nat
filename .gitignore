@@ -67,3 +67,4 @@ chromedriver.exe
 /chromedriver.exe.OLD
 /THIRD_PARTY_NOTICES.chromedriver
 /src/test/resources/features/projectSpecific/snb93Project/Lan/
+/src/test/resources/features/projectSpecific/snb93Project/otherTestsLibrary/
