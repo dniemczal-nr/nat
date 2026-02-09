@@ -15,6 +15,7 @@ Feature: [VMNRUPGRX-983] - 7.Disclosure Search->7.2 Matching Results
     And I open menu item: "Group Work->All Disclosures"
     And I enter value: "01/01/2015" to text field with Id: "DISC_VM_SearchDisclosuresSearchDisclosures_1__DISC_SearchDisclosuresCreatedBetween_1__FROM"
     And I click button with label: "Search"
+    And I wait for end of the processing
     Then I see following headers in table in section
       | HEADER NAME              | SECTION NAME         |
       | Disclosure ID            | Matching Disclosures |

@@ -18,6 +18,7 @@ Feature: [VMNRUPGRX-931] 2 New NCA Disclosure ->2.5.7 Location
     And I click radio button with label: "Go to case details"
     And I add and save comment on the Reason and Comment page
     And I navigate to "Customers" Tab in Subjects Tab on Case Details Page
+    And I wait for end of the processing
     And I link Customer to current Case in Customers tab on Case Details Page
     And I hove over Key Actions button
     Then I select key action type: "Create NCA Disclosure"
@@ -92,6 +93,6 @@ Feature: [VMNRUPGRX-931] 2 New NCA Disclosure ->2.5.7 Location
       | user         |
       | test_lpe_inv |
       | test_lpe_mgr       |
-      | test_lpe_risksymgr |
+      | test_lpe_risksysmgr |
       | test_lpe_supr      |
       | test_lpe_snrinv    |

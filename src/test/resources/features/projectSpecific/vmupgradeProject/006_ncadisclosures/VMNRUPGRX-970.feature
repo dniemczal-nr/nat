@@ -16,6 +16,7 @@ Feature: [VMNRUPGRX-970] - Disclosure 9 Disclosures in Customer Details screen
     And I am searching for customer with Customer ID: "%NOHVM_AML_20160301_CUST_001_REF%" on Customers Page
     And I select the first available Customer on Customers Page
     And I click on tab with label: "Disclosures"
+    And I wait for end of the processing
     Then I assert that I can see any element with text "Disclosure ID"
     And I assert that I can see any element with text "Date Created"
     And I assert that I can see any element with text "Created By"
