@@ -5657,4 +5657,20 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                         + " != \"" + targetValue + "\" (from " + targetVar + ")"
         );
     }
+
+    @Then("^I see no data rows in table in section id: \"([^\"]*)\"$")
+    public void iSeeNoDataRowsInTableInSectionId(String sectionDivId) {
+        WebElement section = driver.findElement(By.id(sectionDivId));
+        WebElement table = section.findElement(By.xpath(".//table"));
+        List<WebElement> rows = table.findElements(By.xpath(".//tbody/tr"));
+        boolean hasRealData = false;
+        for (WebElement row : rows) {
+            String visibleText = row.getText().replace("\u00A0", "").replace("Select a list", "").trim();
+            if (!visibleText.isEmpty()) {
+                hasRealData = true;
+                break;
+            }
+        }
+        Assert.assertFalse(hasRealData, "Expected no data rows in section '" + sectionDivId + "', but found some.");
+    }
 }

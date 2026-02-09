@@ -3,6 +3,7 @@
 @VMNRUPGRX-883
 @2.9_regression
 @full_regression
+@aml_regression
 
 Feature: [VMNRUPGRX-883] 15.Maintenance Screens -> 15.5 Currencies
 

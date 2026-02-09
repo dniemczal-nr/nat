@@ -3,6 +3,7 @@
 @VMNRUPGRX-5575
 @2.9_regression
 @full_regression
+@aml_regression
 
 Feature: [VMNRUPGRX-5575][NU-2760] Discrepancy Between a Manual Alert and Manual Case Product Code Dropdown Value
 
