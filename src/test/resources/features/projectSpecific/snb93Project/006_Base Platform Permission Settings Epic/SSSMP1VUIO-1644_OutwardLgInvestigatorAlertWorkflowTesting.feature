@@ -173,11 +173,7 @@ Feature: SSSMP1VUIO-1644-Outward LG Investigator Alert Workflow permissions
     Examples:
       | alerts | users                   | GroupName                     | Domain     | DataSource |
       | W%     | outward_lg_investigator | Outward LG Investigator Group | Outward LG | BankTrade  |
-    #  | W%     | payment_ops_investigator   | Payment Operations Investigator Group | Payment Operations | SarieMX     |
-    #  | W%     | payment_ops_investigator   | Payment Operations Investigator Group | Payment Operations | SWIFT       |
-    #  | W%     | payment_ops_investigator   | Payment Operations Investigator Group | Payment Operations | SARIE       |
-    #  | W%     | payment_ops_investigator   | Payment Operations Investigator Group | Payment Operations | MoneyGram   |
-    #  | W%     | payment_ops_investigator   | Payment Operations Investigator Group | Payment Operations | QuickPay    |
+
   Scenario Outline: Verify if Outward LG Investigator can perform Request Information from Under Investigation and No Response, and No response from Information Received.
     When I log into NetReveal as "<users>"
     #Request Information from Under Investigation
@@ -277,11 +273,6 @@ Feature: SSSMP1VUIO-1644-Outward LG Investigator Alert Workflow permissions
     Examples:
       | alerts | users                   | Domain     | GroupName                     | DataSource |
       | W%     | outward_lg_investigator | Outward LG | Outward LG Investigator Group | BankTrade  |
-    #  | W%     | payment_ops_investigator   |  Payment Operations | Payment Operations Investigator Group | SarieMX     |
-    #  | W%     | payment_ops_investigator   |  Payment Operations | Payment Operations Investigator Group | SWIFT       |
-    #  | W%     | payment_ops_investigator   |  Payment Operations | Payment Operations Investigator Group | SARIE       |
-    #  | W%     | payment_ops_investigator   |  Payment Operations | Payment Operations Investigator Group | MoneyGram   |
-    #  | W%     | payment_ops_investigator   |  Payment Operations | Payment Operations Investigator Group | QuickPay    |
   
   
   Scenario Outline: Verify if Outward LG Investigator can perform Request Escalation from Under Investigation and No Response.
@@ -368,8 +359,3 @@ Feature: SSSMP1VUIO-1644-Outward LG Investigator Alert Workflow permissions
     Examples:
       | alerts | users                   | Domain     | GroupName                     | DataSource |
       | W%     | outward_lg_investigator | Outward LG | Outward LG Investigator Group | BankTrade  |
-    #  | W%     | payment_ops_investigator   |  Payment Operations | Payment Operations Investigator Group | SarieMX     |
-    #  | W%     | payment_ops_investigator   |  Payment Operations | Payment Operations Investigator Group | SWIFT       |
-    #  | W%     | payment_ops_investigator   |  Payment Operations | Payment Operations Investigator Group | SARIE       |
-    #  | W%     | payment_ops_investigator   |  Payment Operations | Payment Operations Investigator Group | MoneyGram   |
-    #  | W%     | payment_ops_investigator   |  Payment Operations | Payment Operations Investigator Group | QuickPay    |
