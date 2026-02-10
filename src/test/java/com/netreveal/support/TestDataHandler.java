@@ -2,6 +2,7 @@ package com.netreveal.support;
 
 import com.netreveal.support.pages.AlertCheckEntry;
 import com.util.Config;
+import io.qameta.allure.Allure;
 import jline.internal.Log;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -2379,6 +2380,10 @@ public class TestDataHandler {
         String lastQaBuildDate = scenarioDataContainer.getValue("dateOfLastQaBuild");
         String testFilesPath = entityTypeFile.getDefaultTestFilesPath();
         String lastPutDate = readLocalFile(testFilesPath + File.separator + putDateFileName);
+        String info = "Last " + entityTypeFile.getGenericFileDescription() + "file put date: " + lastPutDate
+                + "Last NR environment rebuild date: " + lastQaBuildDate;
+        logger.info(info);
+        Allure.addAttachment("Dates details", info);
         return utils.compareTwoStringDates(lastPutDate, "yyyy-MM-dd HH:mm",
                 lastQaBuildDate, "yyyy-MM-dd HH:mm") < 0;
     }
