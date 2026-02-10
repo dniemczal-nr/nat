@@ -20,7 +20,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Type/Sub-Type        | CDD - ODD           |
       | Active/Inactive      | Active              |
       | Status               | Under Investigation |
-    And I select the first not locked alert on All Alerts Page
+    And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VMCDD__uSendForInternalApproval"
     And I select a random value from the dropdown with id "EIM_ReasonAndCommentEdit__REASON_CODE"

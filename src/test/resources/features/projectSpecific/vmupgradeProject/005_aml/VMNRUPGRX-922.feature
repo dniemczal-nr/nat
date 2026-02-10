@@ -20,6 +20,7 @@ Feature: [VMNRUPGRX-922] - WFA AML SA - Alert :  Verify "Assign" is available fo
       | Type/Sub-Type        | AML - Suspicious Activity |
       | Active/Inactive      | Active                    |
       | Status               | New                       |
+    And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
     And I will remember First Available Alert Id on All Alerts Page
     And I select first not locked Alert checkbox on All Alerts Page
     And I assign alert to user "VM LPE Senior Investigator Test" from user group "eu-aml-lpe-fc-ops-senior-investigator" using Mass Action Assign on All Alerts Page
@@ -86,6 +87,7 @@ Feature: [VMNRUPGRX-922] - WFA AML SA - Alert :  Verify "Assign" is available fo
       | Type/Sub-Type        | AML - Suspicious Activity |
       | Active/Inactive      | Active                    |
       | Status               | Linked                    |
+    And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
     And I will remember First Available Alert Id on All Alerts Page
     And I select first not locked Alert checkbox on All Alerts Page
     And I click button with label: "Assign"

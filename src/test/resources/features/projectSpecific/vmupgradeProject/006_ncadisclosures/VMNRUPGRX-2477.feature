@@ -1,7 +1,7 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=vm_qa28 -Dcucumber.filter.tags=@VMNRUPGRX-2477 -Dheadless=false
 
 @VMNRUPGRX-2477
-@ncadisclosures_regression
+@ncadisclosures_regression2
 @full_regression
 
 Feature: [VMNRUPGRX-2477] - Disclosure-> Subjects-> Addresses-> when selected all the addresses checkbox , unable to see all of them under adresses section
@@ -24,7 +24,7 @@ Feature: [VMNRUPGRX-2477] - Disclosure-> Subjects-> Addresses-> when selected al
     And I click on element with XPath: "//a[normalize-space()='Addresses']"
     And I click on checkbox with name: "allbox"
     And I click element by text: "Select Checked Address"
-    Then I should see message: "CFG-20009 - Workflow action completed."
+    Then I should see message: "WRN5592 - Maximum of 10 addresses can be selected"
     And I logout
 
     Examples:

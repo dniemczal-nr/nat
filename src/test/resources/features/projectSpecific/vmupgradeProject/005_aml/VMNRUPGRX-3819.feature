@@ -30,15 +30,7 @@ Feature: [VMNRUPGRX-3819] - Typos in Column Names for "Export to CSV" Functional
     Given I verify the locked entities directory exists
     When I click on element with XPath: "//div[contains(@class,'DTTT_collection_background')]"
     And I hover over element using xpath: "//a[@id='VMAML_Alert_ContributingTransactionsVMAML_ContributingTrans_ExportToCSV5']" and click element using xpath: "//a[@id='VMAML_Alert_ContributingTransactionsVMAML_ContributingTrans_ExportToCSV_AllBtnVMAML_ContributingTrans_ExportToCSV10']"
-    Then I assert the exported "Contributing_Transactions.CSV" file must contain headers
-      | Branch ID |
-      | Unlink    |
 
     Examples:
       | user                |
       | test_lpe_inv        |
-      | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |

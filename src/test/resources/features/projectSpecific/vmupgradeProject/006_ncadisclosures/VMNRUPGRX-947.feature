@@ -1,7 +1,7 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=vm_qa28 -Dcucumber.filter.tags=@VMNRUPGRX-947 -Dheadless=false
 
 @VMNRUPGRX-947
-@ncadisclosures_regression
+@ncadisclosures_regression2
 @full_regression
 
 Feature: [VMNRUPGRX-947] 12.AML Suspicious Activity Investigations->12.10 Creating DAML Case Details (one click)

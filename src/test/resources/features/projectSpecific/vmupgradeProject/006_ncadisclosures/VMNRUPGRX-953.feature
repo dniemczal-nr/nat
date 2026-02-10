@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.\tags="@VMNRUPGRX-953" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @VMNRUPGRX-953
-@ncadisclosures_regression
+@ncadisclosures_regression2
 @full_regression
 
 Feature: [VMNRUPGRX-953] 6. Defence Requested

@@ -1,7 +1,7 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=vm_qa28 -Dcucumber.filter.tags=@VMNRUPGRX-982 -Dheadless=false
 
 @VMNRUPGRX-982
-@ncadisclosures_regression
+@ncadisclosures_regression2
 @full_regression
 
 Feature: [VMNRUPGRX-982] - Disclosure-> Subjects-> Addresses-> when selected all the addresses checkbox , unable to see all of them under adresses section

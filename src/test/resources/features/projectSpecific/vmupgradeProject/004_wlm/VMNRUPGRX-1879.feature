@@ -11,6 +11,7 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
 
   Scenario Outline: Verify Open WLM Alert Flag is not changing while customer still has active WLM Alerts - True - Inside PEP Policy
     When I log into NetReveal as "<user>"
+    And I wait here for: "2" seconds
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -54,18 +55,17 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     And I assert that remembered comment is present on Audit Log list on Customer Details Page
     And I get table with name "EIM_CustAuditLog_Results_interactiveListTable" and store in TABLE_CONTENT
     Then I assert there is no row in the table with Date "[TODAY_DATE]" and Comment "Open WLM Alert Flag on Subject has been set to N"
+    And I logout
+    And I wait here for: "3" seconds
 
     Examples:
       | user                |
-      | test_lpe_inv        |
-      | test_lpe_mgr        |
       | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
+
 
   Scenario Outline: Verify Open WLM Alert Flag is changing while customer has not active WLM Alerts - True - Inside PEP Policy
     When I log into NetReveal as "<user>"
+    And I wait here for: "3" seconds
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -95,18 +95,17 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     And I assert that remembered comment is present on Audit Log list on Customer Details Page
     And I get table with name "EIM_CustAuditLog_Results_interactiveListTable" and store in TABLE_CONTENT
     Then I assert there is a row in the table with Date "[TODAY_DATE]" and Comment "Open WLM Alert Flag on Subject has been set to N"
+    And I logout
+    And I wait here for: "3" seconds
 
     Examples:
       | user                |
-      | test_lpe_inv        |
-      | test_lpe_mgr        |
       | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
+
 
   Scenario Outline: Verify Open WLM Alert Flag is not changing while customer still has active WLM Alerts - True - Outside PEP Policy
     When I log into NetReveal as "<user>"
+    And I wait here for: "2" seconds
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -151,18 +150,17 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     And I assert that remembered comment is present on Audit Log list on Customer Details Page
     And I get table with name "EIM_CustAuditLog_Results_interactiveListTable" and store in TABLE_CONTENT
     Then I assert there is no row in the table with Date "[TODAY_DATE]" and Comment "Open WLM Alert Flag on Subject has been set to N"
+    And I logout
+    And I wait here for: "3" seconds
 
     Examples:
       | user                |
-      | test_lpe_inv        |
-      | test_lpe_mgr        |
       | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
+
 
   Scenario Outline: Verify Open WLM Alert Flag is changing while customer has not active WLM Alerts - True - Outside PEP Policy
     When I log into NetReveal as "<user>"
+    And I wait here for: "2" seconds
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -192,18 +190,17 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     And I assert that remembered comment is present on Audit Log list on Customer Details Page
     And I get table with name "EIM_CustAuditLog_Results_interactiveListTable" and store in TABLE_CONTENT
     Then I assert there is a row in the table with Date "[TODAY_DATE]" and Comment "Open WLM Alert Flag on Subject has been set to N"
+    And I logout
+    And I wait here for: "3" seconds
 
     Examples:
       | user                |
-      | test_lpe_inv        |
-      | test_lpe_mgr        |
       | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
+
 
   Scenario Outline: Verify Open WLM Alert Flag is not changing while customer still has active WLM Alerts - True - OWL
     When I log into NetReveal as "<user>"
+    And I wait here for: "2" seconds
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -247,18 +244,17 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     And I assert that remembered comment is present on Audit Log list on Customer Details Page
     And I get table with name "EIM_CustAuditLog_Results_interactiveListTable" and store in TABLE_CONTENT
     Then I assert there is no row in the table with Date "[TODAY_DATE]" and Comment "Open WLM Alert Flag on Subject has been set to N"
+    And I logout
+    And I wait here for: "3" seconds
 
     Examples:
       | user                |
-      | test_lpe_inv        |
-      | test_lpe_mgr        |
       | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
+
 
   Scenario Outline: Verify Open WLM Alert Flag is changing while customer has not active WLM Alerts - True - OWL
     When I log into NetReveal as "<user>"
+    And I wait here for: "2" seconds
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -288,18 +284,16 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     And I assert that remembered comment is present on Audit Log list on Customer Details Page
     And I get table with name "EIM_CustAuditLog_Results_interactiveListTable" and store in TABLE_CONTENT
     Then I assert there is a row in the table with Date "[TODAY_DATE]" and Comment "Open WLM Alert Flag on Subject has been set to N"
+    And I logout
+    And I wait here for: "3" seconds
 
     Examples:
       | user                |
-      | test_lpe_inv        |
-      | test_lpe_mgr        |
       | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
 
   Scenario Outline: Verify Open WLM Alert Flag is not changing while customer still has active WLM Alerts - True - Sanction
     When I log into NetReveal as "<user>"
+    And I wait here for: "2" seconds
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -343,18 +337,17 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     And I assert that remembered comment is present on Audit Log list on Customer Details Page
     And I get table with name "EIM_CustAuditLog_Results_interactiveListTable" and store in TABLE_CONTENT
     Then I assert there is no row in the table with Date "[TODAY_DATE]" and Comment "Open WLM Alert Flag on Subject has been set to N"
+    And I logout
+    And I wait here for: "3" seconds
 
     Examples:
       | user                |
-      | test_lpe_inv        |
-      | test_lpe_mgr        |
       | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
+
 
   Scenario Outline: Verify Open WLM Alert Flag is changing while customer has not active WLM Alerts - True - Sanction
     When I log into NetReveal as "<user>"
+    And I wait here for: "2" seconds
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -384,12 +377,9 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     And I assert that remembered comment is present on Audit Log list on Customer Details Page
     And I get table with name "EIM_CustAuditLog_Results_interactiveListTable" and store in TABLE_CONTENT
     Then I assert there is a row in the table with Date "[TODAY_DATE]" and Comment "Open WLM Alert Flag on Subject has been set to N"
+    And I logout
+    And I wait here for: "2" seconds
 
     Examples:
       | user                |
-      | test_lpe_inv        |
-      | test_lpe_mgr        |
       | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |

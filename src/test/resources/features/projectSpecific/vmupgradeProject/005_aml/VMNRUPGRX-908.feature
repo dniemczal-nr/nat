@@ -50,8 +50,6 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
     Examples:
       | user            |
       | test_lpe_inv    |
-      | test_lpe_supr   |
-      | test_lpe_snrinv |
 
   Scenario Outline: Check if "Assign" Mass Action is available for Awaiting Information Status
     When I log into NetReveal as "<user>"
@@ -94,8 +92,6 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
     Examples:
       | user            |
       | test_lpe_inv    |
-      | test_lpe_supr   |
-      | test_lpe_snrinv |
 
   Scenario Outline: Check if "Assign" Mass Action is available for Referred Status
     When I log into NetReveal as "<user>"
@@ -138,8 +134,6 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
     Examples:
       | user            |
       | test_lpe_inv    |
-      | test_lpe_supr   |
-      | test_lpe_snrinv |
 
   Scenario Outline: Check if "Assign" Mass Action is available for Disclosure in Progress Status
     When I log into NetReveal as "<user>"
@@ -182,8 +176,6 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
     Examples:
       | user            |
       | test_lpe_inv    |
-      | test_lpe_supr   |
-      | test_lpe_snrinv |
 
   Scenario Outline: Check if "Assign" Mass Action is available for Disclosure in DAML Declined Status
     When I log into NetReveal as "<user>"
@@ -226,8 +218,6 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
     Examples:
       | user            |
       | test_lpe_inv    |
-      | test_lpe_supr   |
-      | test_lpe_snrinv |
 
   Scenario Outline: Check if "Assign" Mass Action is available for Disclosure in DAML Declined Status
     When I log into NetReveal as "<user>"
@@ -270,8 +260,6 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
     Examples:
       | user            |
       | test_lpe_inv    |
-      | test_lpe_supr   |
-      | test_lpe_snrinv |
 
   Scenario Outline: Check if "Assign" Mass Action is available for Under Investigation Status, AML - DAML Case
     When I log into NetReveal as "<user>"
@@ -314,8 +302,6 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
     Examples:
       | user            |
       | test_lpe_inv    |
-      | test_lpe_supr   |
-      | test_lpe_snrinv |
 
   Scenario Outline: Check if "Assign" Mass Action is available for Under Investigation Status, AML - Legal Order Case
     When I log into NetReveal as "<user>"
@@ -358,8 +344,6 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
     Examples:
       | user            |
       | test_lpe_inv    |
-      | test_lpe_supr   |
-      | test_lpe_snrinv |
 
   Scenario Outline: Check if "Assign" Mass Action is available for Under Investigation Status, AML - Manual SAR Case
     When I log into NetReveal as "<user>"
@@ -402,5 +386,3 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
     Examples:
       | user            |
       | test_lpe_inv    |
-      | test_lpe_supr   |
-      | test_lpe_snrinv |

@@ -21,6 +21,7 @@ Feature: [VMNRUPGRX-1993] User is able to link same customer more than once to t
       | Status          | New                       |
       | Alert Source    | SM                        |
     Then I see at least: "1" rows in All Alerts section
+    And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
     When I select the first available alert on All Alerts Page
     And I click element by id: "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Subjects20"
     And I click on element with XPath: "//*[@id='EIM_AlertCustomers_interactiveListTable']//th[normalize-space(.)='Change Main Customer']"

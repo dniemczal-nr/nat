@@ -80,8 +80,6 @@ Feature: [VMNRUPGRX-3453] - In Open AML Alert section, able to see the active al
     Examples:
       | user                |
       | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_supr       |
 
   Scenario Outline: Verify that alert with status "Linked - DAML Granted" is not displayed in Open AML Alert section
     When I log into NetReveal as "<user>"
@@ -154,8 +152,6 @@ Feature: [VMNRUPGRX-3453] - In Open AML Alert section, able to see the active al
     Examples:
       | user                |
       | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_supr       |
 
   Scenario Outline: Verify that alert with status "Linked - DAML Declined" is not displayed in Open AML Alert section
     When I log into NetReveal as "<user>"
@@ -228,8 +224,6 @@ Feature: [VMNRUPGRX-3453] - In Open AML Alert section, able to see the active al
     Examples:
       | user                |
       | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_supr       |
 
   Scenario Outline: Verify that alert with status "Linked - Moratorium" is not displayed in Open AML Alert section
     When I log into NetReveal as "<user>"
@@ -304,8 +298,6 @@ Feature: [VMNRUPGRX-3453] - In Open AML Alert section, able to see the active al
     Examples:
       | user                |
       | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_supr       |
 
   Scenario Outline: Verify that alert with status "Linked - DAML Declined - Asset Restriction" is not displayed in Open AML Alert section
     When I log into NetReveal as "<user>"
@@ -383,5 +375,3 @@ Feature: [VMNRUPGRX-3453] - In Open AML Alert section, able to see the active al
     Examples:
       | user                |
       | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_supr       |

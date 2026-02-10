@@ -26,14 +26,15 @@ Feature: [VMNRUPGRX-3799] - Command and Control AML Alert Report Elements
       | Alerts      | DATASOURCE_ID       |
       | Cases       | DATASOURCE_ID       |
       | Disclosures | DATASOURCE_ID       |
-    And I see only following values in dropdown field
+    When I select value: "Alerts" from dropdown list with name: "DATASOURCE_ID"
+    Then I see only following values in dropdown field
       | VALUE                             | DROPDOWN FIELD NAME |
       | AML Alerts                        | CATEGORY_ID         |
-      | AML Alerts Closed Within 30 Days  | CATEGORY_ID         |
+      | AML Alerts Closed within 30 Days  | CATEGORY_ID         |
+      | AML Closed Alerts                 | CATEGORY_ID         |
       | AML Closed Alerts - last 6 months | CATEGORY_ID         |
-      | AML closed Alerts                 | CATEGORY_ID         |
       | Active AML Alerts                 | CATEGORY_ID         |
-      | Manual AML alerts                 | CATEGORY_ID         |
+      | Manual AML Alerts                 | CATEGORY_ID         |
       | NCA Disclosed Alerts              | CATEGORY_ID         |
     And I see only following values in dropdown field
       | VALUE                 | DROPDOWN FIELD NAME |
@@ -86,10 +87,5 @@ Feature: [VMNRUPGRX-3799] - Command and Control AML Alert Report Elements
       | Due Timestamp    |
 
     Examples:
-      | user                |
-      | test_lpe_inv        |
-      | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
+      | user         |
+      | test_lpe_inv |

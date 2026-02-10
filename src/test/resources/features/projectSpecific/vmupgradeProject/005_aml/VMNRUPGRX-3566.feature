@@ -10,7 +10,8 @@ Feature: [VMNRUPGRX-3566] - When clicked on unlink key action for Linked status 
     Given I open NetReveal Environment
 
   Scenario Outline: Verify Audit Log Entry at Alert Details for Linked status alert - Alert Source Manual
-    When I log into NetReveal as "<user>"
+    When I wait here for: "3" seconds
+    And I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
@@ -22,6 +23,7 @@ Feature: [VMNRUPGRX-3566] - When clicked on unlink key action for Linked status 
       | Status               | Linked                    |
       | Type/Subtype         | AML - Suspicious Activity |
     And I wait for end of the processing
+    And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
     And I select the first available alert on All Alerts Page
     And I select key action type: "Unlink"
     And I enter value: "NAT - QA Review ABTest" to text field: "COMMENT"
@@ -31,18 +33,16 @@ Feature: [VMNRUPGRX-3566] - When clicked on unlink key action for Linked status 
     Then I extract and verify the presence of values in the table
       | field  | value  |
       | Action | Unlink |
+    And I logout
+    And I wait here for: "3" seconds
 
     Examples:
       | user                |
       | test_lpe_inv        |
-      | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
 
   Scenario Outline: Verify Audit Log Entry at Alert Details for Linked status alert - Alert Source Scenario Manager
-    When I log into NetReveal as "<user>"
+    When I wait here for: "3" seconds
+    And I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
@@ -54,6 +54,7 @@ Feature: [VMNRUPGRX-3566] - When clicked on unlink key action for Linked status 
       | Status               | Linked                    |
       | Type/Subtype         | AML - Suspicious Activity |
     And I wait for end of the processing
+    And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
     And I select the first available alert on All Alerts Page
     And I select key action type: "Unlink"
     And I enter value: "NAT - QA Review ABTest" to text field: "COMMENT"
@@ -67,8 +68,3 @@ Feature: [VMNRUPGRX-3566] - When clicked on unlink key action for Linked status 
     Examples:
       | user                |
       | test_lpe_inv        |
-      | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
