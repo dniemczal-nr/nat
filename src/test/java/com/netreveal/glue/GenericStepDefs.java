@@ -3126,9 +3126,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             if (!foundMatchingRow) {
                 debugInfo.append("ERROR: No exact matching row found for expected values: ").append(expectedRowValues);
                 System.err.println(debugInfo.toString());
-                Assert.fail("Table with id '" + tableId + "' does not contain an exact matching row for values: " + expectedRowValues +
-                           ". Expected row must have exactly " + expectedRowValues.size() + " columns with values in the exact order specified.\n" +
-                           debugInfo.toString());
+                Assert.fail("Table with id '" + tableId + "' does not contain an exact matching row for values: " + expectedRowValues
+                        + ". Expected row must have exactly " + expectedRowValues.size() + " columns with values in the exact order specified.\n"
+                        + debugInfo.toString());
             }
         }
     }
