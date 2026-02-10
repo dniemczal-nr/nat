@@ -1,6 +1,5 @@
 #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-1641 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
 
-@Background
 
 @snb_apps_93
 @SSSMP1VUIO-1641
@@ -53,15 +52,15 @@ Feature: SSSMP1VUIO-1641 - Export LC Investigator Alert Workflow permissions
       | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I select key action type: "Assign"
     And I see following values in dropdown field
       | VALUE                                 | DROPDOWN FIELD NAME |
       | <GroupName>                           | GROUP_ID            |
     And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I add and save comment on the Reason and Comment page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I assert that Alert status is "Under Investigation"
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I select key action type: "Request Information"
@@ -70,7 +69,7 @@ Feature: SSSMP1VUIO-1641 - Export LC Investigator Alert Workflow permissions
       | VALUE                         | DROPDOWN FIELD NAME              |
       | Query Team Group              | GROUP_ID                         |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
@@ -103,7 +102,7 @@ Feature: SSSMP1VUIO-1641 - Export LC Investigator Alert Workflow permissions
       | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I select key action type: "Assign"
     And I see following values in dropdown field
       | VALUE                                 | DROPDOWN FIELD NAME |
@@ -112,7 +111,7 @@ Feature: SSSMP1VUIO-1641 - Export LC Investigator Alert Workflow permissions
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     Then I assert that Workflow completion success message is visible on Alert Details Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I select key action type: "Request Release"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System%" user in "Export LC Supervisor Group" group on the Search EIM User Page
@@ -133,7 +132,7 @@ Feature: SSSMP1VUIO-1641 - Export LC Investigator Alert Workflow permissions
       | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I select key action type: "Assign"
     And I see following values in dropdown field
       | VALUE                                 | DROPDOWN FIELD NAME |
@@ -148,7 +147,7 @@ Feature: SSSMP1VUIO-1641 - Export LC Investigator Alert Workflow permissions
       | VALUE                         | DROPDOWN FIELD NAME              |
       | Query Team Group              | GROUP_ID                         |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
@@ -188,7 +187,7 @@ Feature: SSSMP1VUIO-1641 - Export LC Investigator Alert Workflow permissions
       | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I select key action type: "Assign"
     And I see following values in dropdown field
       | VALUE                                 | DROPDOWN FIELD NAME |
@@ -203,7 +202,7 @@ Feature: SSSMP1VUIO-1641 - Export LC Investigator Alert Workflow permissions
       | VALUE                         | DROPDOWN FIELD NAME              |
       | Query Team Group              | GROUP_ID                         |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
@@ -228,7 +227,7 @@ Feature: SSSMP1VUIO-1641 - Export LC Investigator Alert Workflow permissions
       | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I select key action type: "Assign"
     And I see following values in dropdown field
       | VALUE                                 | DROPDOWN FIELD NAME |
@@ -243,7 +242,7 @@ Feature: SSSMP1VUIO-1641 - Export LC Investigator Alert Workflow permissions
       | VALUE                         | DROPDOWN FIELD NAME              |
       | Query Team Group              | GROUP_ID                         |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
@@ -262,7 +261,7 @@ Feature: SSSMP1VUIO-1641 - Export LC Investigator Alert Workflow permissions
       | VALUE                         | DROPDOWN FIELD NAME              |
       | Query Team Group              | GROUP_ID                         |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
@@ -289,7 +288,7 @@ Feature: SSSMP1VUIO-1641 - Export LC Investigator Alert Workflow permissions
       | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I select key action type: "Assign"
     And I see following values in dropdown field
       | VALUE                                 | DROPDOWN FIELD NAME |
@@ -298,7 +297,7 @@ Feature: SSSMP1VUIO-1641 - Export LC Investigator Alert Workflow permissions
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     Then I assert that Workflow completion success message is visible on Alert Details Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I hove over Key Actions button
     And I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -333,7 +332,7 @@ Feature: SSSMP1VUIO-1641 - Export LC Investigator Alert Workflow permissions
       | VALUE                         | DROPDOWN FIELD NAME              |
       | Query Team Group              | GROUP_ID                         |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
