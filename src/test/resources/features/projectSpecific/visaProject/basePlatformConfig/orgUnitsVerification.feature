@@ -1,5 +1,5 @@
 #mvn clean verify -Dtags="@WFA_SINGLE" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
-@BP @Positive_Scenario @JIRA-VSAML-506 @Visa_Regression
+@BP @Positive_Scenario @JIRA-VSAML-506
 Feature: Verify the Organisation Units structure.
 
   Background:
@@ -39,6 +39,7 @@ Feature: Verify the Organisation Units structure.
       | Name   | Code | Description                                                          | IsChecked |
       | Shared | SHA  | Shared organization - accessible to all orgs (child of all children) | checked   |
 
+  @Visa_Regression @Visa_Smoke
   Scenario Outline: Verify "<Code>" Organisation Units structure.
     Given I log into NetReveal as "admin"
     And I am on Main Menu
@@ -50,11 +51,12 @@ Feature: Verify the Organisation Units structure.
       | GRO | Group |
     And I check for presence of the following Child OrgUnits on edit orgUnit screen
       | SHA | Shared |
-    
+
     Examples:
       | Name | Code | Description | IsChecked |
       | B2BC | B2BC |             | checked   |
 
+  @Visa_Regression @Visa_Smoke
   Scenario Outline: Verify "<Code>" Organisation Units structure.
     Given I log into NetReveal as "admin"
     And I am on Main Menu
