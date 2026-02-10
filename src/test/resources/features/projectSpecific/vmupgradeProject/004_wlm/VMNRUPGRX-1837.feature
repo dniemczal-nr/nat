@@ -30,7 +30,7 @@ Feature: [VMNRUPGRX-1837] - Fields should be in uppercase under Subject Details 
     And I click element by id: "VMWLM_AlertsSearch_AlertedWatchList_1_tokenised_dropdown_VMWLM_AlertsSearch"
     And I select value: "HM Treasury Confidential Designations list" from multi-choice dropdown list with name: "REASON_RAISED_ON_LIST_ID"
     And I click button with label: "Search"
-    Then I enter value: "100" to text field with Id: "WLM_AlertsSearchResults_interactiveListTable_EIM_InvestigatAlertsMyAlerts_AgeInDays_filterCell_1"
+    Then I enter value: "116" to text field with Id: "WLM_AlertsSearchResults_interactiveListTable_EIM_InvestigatAlertsMyAlerts_AgeInDays_filterCell_1"
     When I select the first not locked Wlm Alert on the All Alerts Page
     And I click on element with XPath: "//*[@id='sort3623_HeaderRow']/th[5]"
     And I click button with label: "Sort"

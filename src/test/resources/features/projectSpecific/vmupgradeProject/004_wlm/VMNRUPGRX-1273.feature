@@ -21,6 +21,7 @@ Feature: [VMNRUPGRX-1273] - When WLM Alert status changes from Reopened to Dispr
     | Status               | Closed     |
     And I wait for end of the processing
     When I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait for end of the processing
     And I select key action type: "Reopen"
     And I enter value: "BEAST test" to text field with Id: "EIM_ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
