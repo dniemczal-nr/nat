@@ -70,7 +70,7 @@ Feature: [VMNRUPGRX-3702] - When disclosure was sent to NCA, 'Assigned to and As
     #Update SAR ID
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I enter a valid unique SAR ID into the field with id "DISC_VM_UpdateSARID_DAML__DISC_Acknowledge_SARID"
-    And I enter value: "20/12/2025" to text field with Id: "DISC_VM_UpdateSARID_DAML__DISC_DAMLExpectedDate"
+    And I select date "2" days from now for field: "DISC_VM_UpdateSARID_DAML__DISC_DAMLExpectedDate"
     And I click button with label: "Save"
     And I remember value at "//*[@id='DISC_VM_CaseDiscContentrow0']/td[2]/span" and store it as "disclosureID"
     And I am on Main Menu
