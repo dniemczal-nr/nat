@@ -28,6 +28,7 @@ Feature: [VMNRUPGRX-1730] - All Screening Batch-->All Batch Alert , while users 
     And I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_8"
     And I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_12"
     And I extract batch name from first row of table "WLM_AlertsSearchResults_interactiveListTable" and store it
+    And I wait for end of the processing
     And I am on Main Menu
     And I open menu item: "Group Work->All Screening Batches"
     And I enter extracted data to text field with Id: "WLM_ActiveWLMBatchesFilter_EimInt__WLM_batchName_EimInt"
