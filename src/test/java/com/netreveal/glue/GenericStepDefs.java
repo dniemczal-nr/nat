@@ -3089,13 +3089,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         List<WebElement> tableRows = table.findElements(By.xpath(".//tbody/tr"));
         List<List<String>> expectedRowValuesList = dataTable.asLists(String.class);
 
-        // Assert that the table has at least one row
         assertWithMessage("Table with id '%s' should contain at least one row", tableId)
                 .that(tableRows)
                 .isNotEmpty();
 
-        // For each expected row of values, verify that an exactly matching row exists in the table
         expectedRowValuesList.forEach(expectedRowValues ->
-            utils.assertTableContainsMatchingRow(tableId, tableRows, expectedRowValues));
+                utils.assertTableContainsMatchingRow(tableId, tableRows, expectedRowValues));
     }
 }

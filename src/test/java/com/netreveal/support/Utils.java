@@ -1284,9 +1284,6 @@ public class Utils extends BasePage<Utils> {
         return driver.findElements(By.xpath(rowXpath));
     }
 
-    /**
-     * Helper method to assert that a table contains a row with exactly matching values
-     */
     public void assertTableContainsMatchingRow(String tableId, List<WebElement> tableRows, List<String> expectedRowValues) {
         List<List<String>> actualTableData = extractTableData(tableRows);
         List<String> normalizedExpectedValues = normalizeRowValues(expectedRowValues);
@@ -1297,18 +1294,17 @@ public class Utils extends BasePage<Utils> {
                 .map(this::normalizeRowValues)
                 .anyMatch(actualRow -> isExactRowMatch(actualRow, normalizedExpectedValues));
 
-        assertWithMessage("Table with id '%s' should contain an exact matching row.\n" +
-                         "Expected row values: %s\n" +
-                         "Expected row must have exactly %d columns with values in the exact order specified.\n" +
-                         "Debug information:\n%s",
-                         tableId, expectedRowValues, expectedRowValues.size(), debugInfo)
+        String errorMessage = String.format("Table with id '%s' should contain an exact matching row.\n"
+                        + "Expected row values: %s\n"
+                        + "Expected row must have exactly %d columns with values in the exact order specified.\n"
+                        + "Debug information:\n%s",
+                        tableId, expectedRowValues, expectedRowValues.size(), debugInfo);
+
+        assertWithMessage(errorMessage)
                 .that(hasMatchingRow)
                 .isTrue();
     }
 
-    /**
-     * Extracts all table data as a list of string lists
-     */
     public List<List<String>> extractTableData(List<WebElement> tableRows) {
         return tableRows.stream()
                 .map(row -> row.findElements(By.tagName("td")))
@@ -1318,26 +1314,17 @@ public class Utils extends BasePage<Utils> {
                 .collect(Collectors.toList());
     }
 
-    /**
-     * Normalizes row values by converting null values to empty strings
-     */
     public List<String> normalizeRowValues(List<String> rowValues) {
         return rowValues.stream()
                 .map(value -> value == null ? "" : value)
                 .collect(Collectors.toList());
     }
 
-    /**
-     * Checks if two normalized rows match exactly (same size and all values equal)
-     */
     public boolean isExactRowMatch(List<String> actualRow, List<String> expectedRow) {
-        return actualRow.size() == expectedRow.size() &&
-               actualRow.equals(expectedRow);
+        return actualRow.size() == expectedRow.size()
+                && actualRow.equals(expectedRow);
     }
 
-    /**
-     * Builds debug information showing expected vs actual table data
-     */
     public String buildDebugInfo(List<String> expectedRowValues, List<List<String>> actualTableData) {
         StringBuilder debugInfo = new StringBuilder();
         debugInfo.append(String.format("Looking for row with values: %s\n", expectedRowValues));
