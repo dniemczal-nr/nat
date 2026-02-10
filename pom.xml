@@ -279,6 +279,7 @@
                     </dependency>
                 </dependencies>
                 <configuration>
+                    <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
                     <properties>
                         <property>
                             <!-- Used to run scenarios in parallel -->

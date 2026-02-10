@@ -1,4 +1,4 @@
-package com.util;
+package com.hook;
 
 import io.cucumber.java.After;
 import io.cucumber.java.Scenario;
@@ -13,23 +13,34 @@ import java.time.Instant;
 import java.util.Base64;
 
 public class ZephyrReporter {
+    static {
+        System.out.println("[ZephyrReporter] Class loaded and ready (static block)");
+    }
+
     // Zephyr Squad Cloud JWT Auth config
     private static final String ZEPHYR_BASE_URL = System.getProperty("zephyr.baseUrl", "https://netreveal.atlassian.net/rest/zapi/latest");
     private static final String ZEPHYR_ACCESS_KEY = System.getProperty("zephyr.accessKey", "OWRlOWEzOTMtM2Q4Ni0zYjBhLWFlNTMtNDVhOGY4MmIyYjY2IDcxMjAyMCUzQTVmZGQ0MWJlLTM4NDAtNDIyNi1iY2VjLTMxMjI5NDgxMzczMSBVU0VSX0RFRkFVTFRfTkFNRQ");
     private static final String ZEPHYR_SECRET_KEY = System.getProperty("zephyr.secretKey", "vQUKv94ppOVxX9VPaA4iivnUTpbkpB1OYKtzbcpVVbo");
     private static final String ZEPHYR_ACCOUNT_ID = System.getProperty("zephyr.accountId", "712020:5fdd41be-3840-4226-bcec-312294813731");
-    private static final String PROJECT_ID = System.getProperty("zephyr.projectId", "10000");
-    private static final String CYCLE_ID = System.getProperty("zephyr.cycleId", "-1");
+    private static final String PROJECT_ID = System.getProperty("zephyr.projectId", "13641");
+    private static final String CYCLE_ID = System.getProperty("zephyr.cycleId", "ad4fcecc-c37f-40e3-b8f9-85363cb7554b");
+
+    public ZephyrReporter() {
+        System.out.println("[ZephyrReporter] Instance created (constructor)");
+    }
 
     @After
     public void reportResult(Scenario scenario) {
+        System.out.println("[ZephyrReporter] @After hook triggered for scenario: " + scenario.getName());
         String issueId = extractJiraId(scenario.getSourceTagNames());
         if (issueId == null) {
-            System.out.println("[ZephyrReporter] No JIRA tag found in scenario: " + scenario.getName());
+            System.err.println("[ZephyrReporter] No @JIRA- tag found in scenario: " + scenario.getName() + ". Will not send to Zephyr.");
+            // Optionally, you could send a placeholder or skip sending.
             return;
         }
         int status = scenario.isFailed() ? 2 : 1; // 1 = Pass, 2 = Fail (Zephyr Squad convention)
         String payload = buildPayload(issueId, status);
+        System.out.println("[ZephyrReporter] Prepared payload: " + payload);
         boolean sent = sendResultToZephyr(payload);
         if (sent) {
             System.out.println("[ZephyrReporter] Test result sent to Zephyr for JIRA ID: " + issueId);
@@ -48,16 +59,18 @@ public class ZephyrReporter {
     }
 
     private String buildPayload(String issueId, int status) {
-        return "{\"status\": " + status
-                + ", \"issueId\": \"" + issueId + "\""
-                + ", \"cycleId\": \"" + CYCLE_ID + "\""
-                + ", \"projectId\": \"" + PROJECT_ID + "\"}";
+        return "{"
+               + "\"status\": " + status
+               + ", \"issueId\": \"" + issueId + "\""
+               + ", \"cycleId\": \"" + CYCLE_ID + "\""
+               + ", \"projectId\": \"" + PROJECT_ID + "\"}";
     }
 
     private boolean sendResultToZephyr(String payload) {
         String apiPath = "/execution";
         String method = "POST";
         try {
+            System.out.println("[ZephyrReporter] Attempting to send result to Zephyr...");
             URL url = new URL(ZEPHYR_BASE_URL + apiPath);
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod(method);
@@ -76,6 +89,7 @@ public class ZephyrReporter {
             return responseCode == 200 || responseCode == 201;
         } catch (Exception e) {
             System.err.println("[ZephyrReporter] Send result failed: " + e.getMessage());
+            e.printStackTrace();
             return false;
         }
     }
