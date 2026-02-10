@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@setCDDStatuses" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-#@Background
+#
 #@SetAlertsStatuses
 #@SetCDDAlertsStatuses
 

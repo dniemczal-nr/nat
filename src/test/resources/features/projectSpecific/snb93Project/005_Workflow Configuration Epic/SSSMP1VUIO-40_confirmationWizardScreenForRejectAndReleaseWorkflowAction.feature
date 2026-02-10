@@ -2,7 +2,7 @@
 
 #Turned off as this is test template for further build of Ticket SSSMP1VUIO-40
 
-#@Background
+#
 #@snb_apps_93
 #@snb_apps_93_1.3.0
 @SSSMP1VUIO-40

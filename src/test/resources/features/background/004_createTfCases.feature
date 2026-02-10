@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@createTfCases" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Background
+
 @CreateCases
 @CreateTfCases
 

@@ -3078,4 +3078,22 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             Assert.assertTrue(actualDataList.contains(expectedData));
         }
     }
+
+    @Then("^I assert table with id: \"([^\"]*)\" contains in any row values:$")
+    public void iAssertTableWithIdContainsInAnyRowValues(String tableId, DataTable dataTable) {
+        WebElement table = driver.findElement(By.id(tableId));
+        assertWithMessage("Table with id '%s' should exist", tableId)
+                .that(table)
+                .isNotNull();
+
+        List<WebElement> tableRows = table.findElements(By.xpath(".//tbody/tr"));
+        List<List<String>> expectedRowValuesList = dataTable.asLists(String.class);
+
+        assertWithMessage("Table with id '%s' should contain at least one row", tableId)
+                .that(tableRows)
+                .isNotEmpty();
+
+        expectedRowValuesList.forEach(expectedRowValues ->
+                utils.assertTableContainsMatchingRow(tableId, tableRows, expectedRowValues));
+    }
 }
