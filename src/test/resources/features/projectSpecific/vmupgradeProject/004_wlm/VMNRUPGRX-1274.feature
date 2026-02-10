@@ -34,6 +34,7 @@ Feature: [VMNRUPGRX-1274] - IETWLMSP Workflow Changes - Reopen Hibernated Alerts
       | Reason                                  |
       | Comment                                 |
       | The rows to remove from exclusion lists |
+    And I wait for end of the processing
     When I click radio button with label: "All"
     And I click radio button with label: "None"
     And I click radio button with label: "Select"
