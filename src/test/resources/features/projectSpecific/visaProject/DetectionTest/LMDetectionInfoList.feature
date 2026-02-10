@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@Visa_Smoke" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
+#mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
 @PaymentFraud_LMDetectionStatic @Visa_Regression
 Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
