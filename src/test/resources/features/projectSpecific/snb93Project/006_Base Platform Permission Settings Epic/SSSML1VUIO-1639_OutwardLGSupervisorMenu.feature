@@ -22,10 +22,10 @@ Feature: SSSMP1VUIO-1639-Outward LG Supervisor Menu permissions
     And I see page with title: "Search Alerts - WLM View"
 #Home button, My Alerts button, My Tasks button and My Notification buttons
     And I assert that I can see any element with the following ids
-      |EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1688_button60_spanicon |
-      |EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1689_button10_spanicon |
-      |EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1685_button70_spanicon |
-      |EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1690_button80_spanicon |
+      | EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1688_button60_spanicon |
+      | EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1689_button10_spanicon |
+      | EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1685_button70_spanicon |
+      | EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1690_button80_spanicon |
 #Access Group Work All Alerts
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
@@ -80,18 +80,19 @@ Feature: SSSMP1VUIO-1639-Outward LG Supervisor Menu permissions
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     And I see page with title: "Standard List Manager"
     Then I see the following values in field-value pairs in Lists section
-      | Expected Key                        | Expected Value |
-      | High Risk Countries List            | Generic List   |
-      | Internal BIC Codes List             | Generic List   |
-      | Internal Currency list              | Generic List   |
-      | Internal Keywords list              | Generic List   |
-      | SNB Internal Exclusion List         | Generic List   |
-      | SNB Internal list                   | Generic List   |
-      | Worldcheck SARIE Exclusion List     | Generic List   |
-      | Worldcheck SWIFT Exclusion list     | Generic List   |
-      | Worldcheck MoneyGram Exclusion List | Generic List   |
-      | Worldcheck QuickPay Exclusion List  | Generic List   |
-      | High Risk Countries List-QPMG       | Generic List   |
+      | Expected Key                           | Expected Value |
+      | High Risk Countries List               | Generic List   |
+      | Internal BIC Codes List                | Generic List   |
+      | Internal Currency list                 | Generic List   |
+      | Internal Keywords list                 | Generic List   |
+      | SNB Internal Exclusion List            | Generic List   |
+      | SNB Internal list                      | Generic List   |
+      | Worldcheck SARIE Exclusion List        | Generic List   |
+      | Worldcheck SWIFT Exclusion list        | Generic List   |
+      | Worldcheck MoneyGram Exclusion List    | Generic List   |
+      | Worldcheck QuickPay Exclusion List     | Generic List   |
+      | Worldcheck PreScreening Exclusion List | Generic List   |
+      | High Risk Countries List-QPMG          | Generic List   |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     And I see page with title: "Worldcheck List Manager"
@@ -114,8 +115,8 @@ Feature: SSSMP1VUIO-1639-Outward LG Supervisor Menu permissions
     And I open menu item: "My Work->Get Next TF Alert"
 
     Examples:
-      | users                  |
-      | outward_lg_supervisor  |
+      | users                 |
+      | outward_lg_supervisor |
 
   Scenario Outline: Verify if Outward LG Supervisor does not see unpermitted menu items
     When I log into NetReveal as "<users>"
@@ -123,28 +124,28 @@ Feature: SSSMP1VUIO-1639-Outward LG Supervisor Menu permissions
     And I fetch and store all of the menu items available
     Then I compare the actual menu items with expected
     #    | path to menu item | is path expected | is submenu |
-      | My Work->Get Next Alert                             | False    | False    |
-      | My Work->Get Next SP Alert                          | False    | False    |
-      | My Work->My Cases                                   | False    | False    |
-      | My Work->My Minor Groups                            | False    | False    |
-      | Group Work->All Cases                               | False    | False    |
-      | Group Work->Query Team Alert Search                 | False    | False    |
-      | Group Work->Hibernated Alerts                       | False    | False    |
-      | Group Work->Alerting Subjects                       | False    | False    |
-      | Group Work->All Minor Groups                        | False    | False    |
-      | Group Work->All E-Files                             | False    | False    |
-      | Group Work->All Screening Batches                   | False    | False    |
-      | Back Office                                         | False    | False    |
-      | Administration                                      | False    | False    |
-      | Application Builder                                 | False    | False    |
-      | Workflow Configurator                               | False    | False    |
-      | Scenario Manager - IETWLMTF                         | False    | False    |
-      | Scenario Manager - IETWLMSP                         | False    | False    |
-      | Services Manager                                    | False    | False    |
-      | Command And Control                                 | False    | False    |
-      | Compliance Simulation                               | False    | False    |
+      | My Work->Get Next Alert             | False | False |
+      | My Work->Get Next SP Alert          | False | False |
+      | My Work->My Cases                   | False | False |
+      | My Work->My Minor Groups            | False | False |
+      | Group Work->All Cases               | False | False |
+      | Group Work->Query Team Alert Search | False | False |
+      | Group Work->Hibernated Alerts       | False | False |
+      | Group Work->Alerting Subjects       | False | False |
+      | Group Work->All Minor Groups        | False | False |
+      | Group Work->All E-Files             | False | False |
+      | Group Work->All Screening Batches   | False | False |
+      | Back Office                         | False | False |
+      | Administration                      | False | False |
+      | Application Builder                 | False | False |
+      | Workflow Configurator               | False | False |
+      | Scenario Manager - IETWLMTF         | False | False |
+      | Scenario Manager - IETWLMSP         | False | False |
+      | Services Manager                    | False | False |
+      | Command And Control                 | False | False |
+      | Compliance Simulation               | False | False |
 
 
     Examples:
-      | users                  |
-      | outward_lg_supervisor  |
+      | users                 |
+      | outward_lg_supervisor |
