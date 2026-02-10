@@ -60,6 +60,7 @@ Feature: [VMNRUPGRX-1730] - All Screening Batch-->All Batch Alert , while users 
     And I click on checkbox with id: "checkbox_VMWLM_SimplyOutcomeAndReasonforPEP__WLM_AddToExclusionList__0"
     And I click button with label: "Save"
     Then I should see message: "CFG-20009 - Workflow action completed."
+    And I logout
 
     Examples:
       | user  |
@@ -104,6 +105,7 @@ Feature: [VMNRUPGRX-1730] - All Screening Batch-->All Batch Alert , while users 
     And I click on checkbox with id: "checkbox_VMWLM_MultipleOutcomeActionSimply__WLM_AddToExclusionListMass"
     And I click button with label: "Save" in popup section
     Then I assert that Alert status is "Disproved"
+    And I logout
 
     Examples:
       | user  |
