@@ -1,6 +1,6 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_dev293 -Dcucumber.filter.tags=@SSSMP1VUIO-1636
 
-@Background
+
 
 @snb_apps_93
 @SSSMP1VUIO-1636
