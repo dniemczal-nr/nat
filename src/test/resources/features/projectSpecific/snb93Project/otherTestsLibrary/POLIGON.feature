@@ -17,6 +17,6 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I open menu item: "Watchlist Manager->Administration->Normalization Manager"
     And I wait for end of the processing
     Then I assert table with id: "SYSWLMAP_norm_RuleSetListNE" contains in any row values:
-      | 1000 | 1 | Global Rule Set | Reference Default              | Default Rule Set                                  | field.SYSWLMAP_norm_checkbox_MergeFlag.caption | On |
-      | 1001 | 2 | Global Rule Set | Migrated Global Cleaning Rules | Global Rule Set for migrated global cleaning data | field.SYSWLMAP_norm_checkbox_MergeFlag.caption | On |
-      | 1003 | 3 | Global Rule Set | Country Global Cleaning Rule   | Global Rule Set for Country Global Cleaning Rule  | field.SYSWLMAP_norm_checkbox_MergeFlag.caption | On |
+      |  | 1000 | 1 | Global Rule Set | Reference Default              | Default Rule Set                                  | field.SYSWLMAP_norm_checkbox_MergeFlag.caption |  |  |  | On |
+      |  | 1001 | 2 | Global Rule Set | Migrated Global Cleaning Rules | Global Rule Set for migrated global cleaning data | field.SYSWLMAP_norm_checkbox_MergeFlag.caption |  |  |  | On |
+      |  | 1003 | 3 | Global Rule Set | Country Global Cleaning Rule   | Global Rule Set for Country Global Cleaning Rule  | field.SYSWLMAP_norm_checkbox_MergeFlag.caption |  |  |  | On |
