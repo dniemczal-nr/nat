@@ -1,6 +1,6 @@
 #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-765 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
 
-@Background
+
 
 @snb_apps_93
 @SSSMP1VUIO-765
@@ -44,7 +44,7 @@ Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapp
     And I see value: "CR89370400440532013000" in column: "Beneficiary Account Number" in row: "1" in section name: "Matching Alerts"
     And I see value: "Open" in column: "Transaction Status" in row: "1" in section name: "Matching Alerts"
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #MAKING ASSIGN ACTION ON ALERT
     And I select key action type: "Assign"
     And I search and select for "%System User%" user in "AML Investigator Group" group on the Search EIM User Page
@@ -108,7 +108,7 @@ Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapp
 #    And I filter results by "Status" column with "New" value
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #MAKING ASSIGN ACTION ON ALERT
     And I select key action type: "Assign"
     And I search and select for "%System User%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
@@ -129,7 +129,7 @@ Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapp
     And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I click button with label: "Confirm"
     And I assert that Alert status is "Rejected"
     #Ensure transaction status is updated to Failed this transaction
@@ -172,7 +172,7 @@ Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapp
 #    And I filter results by "Status" column with "New" value
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #MAKING ASSIGN ACTION ON ALERT
     And I select key action type: "Assign"
     And I search and select for "%System User%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
@@ -191,7 +191,7 @@ Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapp
     And I select key action type: "Release"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I click button with label: "Confirm"
     And I assert that Alert status is "Released"
     #Ensure transaction status is updated to Failed this transaction

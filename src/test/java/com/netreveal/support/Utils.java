@@ -21,6 +21,8 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
+import static com.google.common.truth.Truth.assertWithMessage;
+
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -684,7 +686,7 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void filterResultsByColumnAndValue(String columnName, String filterValue) {
-        WebDriverWait wait = new WebDriverWait(driver, 5);
+        WebDriverWait wait = new WebDriverWait(driver, 2);
         int retries = 3;
         while (retries-- > 0) {
             try {
@@ -1222,5 +1224,116 @@ public class Utils extends BasePage<Utils> {
         }
         sb.append(")");
         return sb.toString();
+    }
+
+    public WebElement findDropdownByNameOrId(String listName) {
+        List<By> locators = Arrays.asList(
+                By.name(listName),
+                By.id(listName),
+                By.xpath("//select[@name='" + listName + "']")
+        );
+        for (By locator : locators) {
+            try {
+                return driver.findElement(locator);
+            } catch (java.util.NoSuchElementException ignored) { }
+        }
+        throw new java.util.NoSuchElementException("Dropdown with name '" + listName + "' not found.");
+    }
+
+    public boolean selectDropdownValueByJs(WebElement dropdown, String value) {
+        String script = "var sel=arguments[0],val=arguments[1];"
+                + "for(var i=0;i<sel.options.length;i++){"
+                + " if(sel.options[i].text.trim()===val.trim()){"
+                + "  sel.selectedIndex=i;"
+                + "  sel.dispatchEvent(new Event('change', {bubbles:true}));"
+                + "  return true;"
+                + " }"
+                + "} return false;";
+        return (Boolean) ((JavascriptExecutor) driver).executeScript(script, dropdown, value);
+    }
+
+    public static String resolveText(String rawText) {
+        if ("REMEMBERED".equals(rawText)) {
+            String remembered = ScenarioDataContainer.getInstance().getValue("REMEMBERED");
+            return remembered != null ? remembered.trim() : "";
+        }
+        try {
+            String resolved = new Utils().getOrConvertValueNew(rawText);
+            return resolved != null ? resolved.trim() : (rawText != null ? rawText.trim() : "");
+        } catch (NoSuchFieldException e) {
+            return rawText != null ? rawText.trim() : "";
+        }
+    }
+
+    public static String buildRowXpath(String first, String second) {
+        String firstLitLower = xpathLiteral(first.toLowerCase(Locale.ROOT));
+        String secondLitLower = xpathLiteral(second.toLowerCase(Locale.ROOT));
+        String strictPredicate =
+                ".//td[translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz') = "
+                        + firstLitLower + "] and .//td[translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz') = "
+                        + secondLitLower + "]";
+        String relaxedPredicate =
+                "contains(translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'), "
+                        + firstLitLower + ") and contains(translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'), "
+                        + secondLitLower + ")";
+        return "//tr[" + strictPredicate + "] | //tr[" + relaxedPredicate + "]";
+    }
+
+    public static List<WebElement> findRowsWithBothTexts(WebDriver driver, String first, String second) {
+        String rowXpath = buildRowXpath(first, second);
+        return driver.findElements(By.xpath(rowXpath));
+    }
+
+    public void assertTableContainsMatchingRow(String tableId, List<WebElement> tableRows, List<String> expectedRowValues) {
+        List<List<String>> actualTableData = extractTableData(tableRows);
+        List<String> normalizedExpectedValues = normalizeRowValues(expectedRowValues);
+
+        String debugInfo = buildDebugInfo(expectedRowValues, actualTableData);
+
+        boolean hasMatchingRow = actualTableData.stream()
+                .map(this::normalizeRowValues)
+                .anyMatch(actualRow -> isExactRowMatch(actualRow, normalizedExpectedValues));
+
+        String errorMessage = String.format("Table with id '%s' should contain an exact matching row.\n"
+                        + "Expected row values: %s\n"
+                        + "Expected row must have exactly %d columns with values in the exact order specified.\n"
+                        + "Debug information:\n%s",
+                        tableId, expectedRowValues, expectedRowValues.size(), debugInfo);
+
+        assertWithMessage(errorMessage)
+                .that(hasMatchingRow)
+                .isTrue();
+    }
+
+    public List<List<String>> extractTableData(List<WebElement> tableRows) {
+        return tableRows.stream()
+                .map(row -> row.findElements(By.tagName("td")))
+                .map(cells -> cells.stream()
+                        .map(cell -> cell.getText().trim())
+                        .collect(Collectors.toList()))
+                .collect(Collectors.toList());
+    }
+
+    public List<String> normalizeRowValues(List<String> rowValues) {
+        return rowValues.stream()
+                .map(value -> value == null ? "" : value)
+                .collect(Collectors.toList());
+    }
+
+    public boolean isExactRowMatch(List<String> actualRow, List<String> expectedRow) {
+        return actualRow.size() == expectedRow.size()
+                && actualRow.equals(expectedRow);
+    }
+
+    public String buildDebugInfo(List<String> expectedRowValues, List<List<String>> actualTableData) {
+        StringBuilder debugInfo = new StringBuilder();
+        debugInfo.append(String.format("Looking for row with values: %s\n", expectedRowValues));
+
+        for (int i = 0; i < actualTableData.size(); i++) {
+            List<String> actualRow = actualTableData.get(i);
+            debugInfo.append(String.format("Table row %d: %s\n", i + 1, actualRow));
+        }
+
+        return debugInfo.toString();
     }
 }

@@ -1,6 +1,6 @@
 #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-1650 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
 
-@Background
+
 
 @snb_apps_93
 @SSSMP1VUIO-1650
@@ -9,24 +9,23 @@
 #@list_permission
 
 Feature: SSSMP1VUIO-1650-Legal Supervisor Menu permissions
-
+  
   Background:
     Given I open NetReveal Environment
-
+  
   Scenario Outline: Verify if Legal Supervisor can navigate to all required menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
 #Access Group Work All Alerts
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I see page with title: "Search Alerts - WLM View"
 #Home button, My Alerts button, My Tasks button and My Notification buttons
     And I assert that I can see any element with the following ids
-      |EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1688_button60_spanicon |
-      |EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1689_button10_spanicon |
-      |EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1685_button70_spanicon |
-      |EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1690_button80_spanicon |
+      | EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1688_button60_spanicon |
+      | EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1689_button10_spanicon |
+      | EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1685_button70_spanicon |
+      | EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1690_button80_spanicon |
 #Access Group Work All Alerts
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
@@ -34,8 +33,7 @@ Feature: SSSMP1VUIO-1650-Legal Supervisor Menu permissions
 #Access My Work > My Active Alerts
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I see page with title: "My Alerts - WLM View"
 #Access My Tasks
     And I am on Main Menu
@@ -90,11 +88,11 @@ Feature: SSSMP1VUIO-1650-Legal Supervisor Menu permissions
     And I open menu item: "My Work->Home"
     And I am on Main Menu
     And I assert that menu item: "My Work->Get Next TF Alert" "is" available
-
+    
     Examples:
       | users            |
       | legal_supervisor |
-
+  
   Scenario Outline: Verify if Legal Supervisor does not see unpermitted menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -148,7 +146,7 @@ Feature: SSSMP1VUIO-1650-Legal Supervisor Menu permissions
     And I assert that menu item: "Command And Control" "is not" available
     And I am on Main Menu
     And I assert that menu item: "Compliance Simulation" "is not" available
-
+    
     Examples:
       | users            |
       | legal_supervisor |

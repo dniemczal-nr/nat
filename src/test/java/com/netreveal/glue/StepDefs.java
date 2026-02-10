@@ -40,7 +40,9 @@ public class StepDefs {
     @Step
     @When("^I log into NetReveal as \"(.*)\"$")
     public void iLogIntoNetRevealAs(String userType) {
-        simpleSupport = new SimpleSupport();
+        if (simpleSupport == null) {
+            simpleSupport = new SimpleSupport();
+        }
         simpleSupport.getLoginHelper().iLogIntoNetRevealAs(userType, loginPage);
     }
 

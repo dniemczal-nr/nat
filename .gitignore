@@ -66,3 +66,5 @@ chromedriver.exe
 ./testFiles/watchlist/testDataAcquisition/CUSTOMERS/lastCustomersPutDate.txt
 /chromedriver.exe.OLD
 /THIRD_PARTY_NOTICES.chromedriver
+/src/test/resources/features/projectSpecific/snb93Project/Lan/
+/src/test/resources/features/projectSpecific/snb93Project/otherTestsLibrary/

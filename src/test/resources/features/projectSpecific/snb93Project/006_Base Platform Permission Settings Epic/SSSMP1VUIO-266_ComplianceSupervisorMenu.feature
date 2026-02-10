@@ -1,6 +1,6 @@
 #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-264 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
 
-@Background
+
 
 @snb_apps_93
 @SSSMP1VUIO-266Menu
@@ -9,17 +9,16 @@
 @list_permission_1
 
 Feature: SSSMP1VUIO-266-Compliance Supervisor Menu permissions
-
+  
   Background:
     Given I open NetReveal Environment
-
+  
   Scenario Outline: Verify if Compliance Supervisor can navigate to all required menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
 #Access Group Work All Alerts
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I see page with title: "Search Alerts - WLM View"
 #Access Group Work All Alerts
     And I am on Main Menu
@@ -28,8 +27,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Menu permissions
 #Access My Work > My Active Alerts
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I see page with title: "My Alerts - WLM View"
 #Access My Tasks
     And I am on Main Menu
@@ -76,28 +74,28 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Menu permissions
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     And I see page with title: "Standard List Manager"
     Then I see the following values in field-value pairs in Lists section
-      | Expected Key                                   | Expected Value          |
-      | AML Monitoring Exclusion List-SARIE            |  Generic List           |
-      | AML Monitoring Exclusion List-SWIFT            |  Generic List           |
-      | AML Monitoring Exclusion List-MoneyGram        |  Generic List           |
-      | AML Monitoring Exclusion List-QuickPay         |  Generic List           |
-      | AML Monitoring List - SARIE                    |  Generic List           |
-      | AML Monitoring List - SWIFT                    |  Generic List           |
-      | AML Monitoring List-MoneyGram                  |  Generic List           |
-      | AML Monitoring List-QuickPay                   |  Generic List           |
-      | High Risk Countries List                       |  Generic List           |
-      | High Risk Countries List-QPMG                  |  Generic List           |
-      | Internal BIC Codes List                        |  Generic List           |
-      | Internal Currency list                         |  Generic List           |
-      | Internal Keywords list                         |  Generic List           |
-      | OFAC Country List                              |  Generic List           |
-      | SNB Internal Exclusion List                    |  Generic List           |
-      | SNB Internal list                              |  Generic List           |
-      | Worldcheck SARIE Exclusion List                |  Generic List           |
-      | Worldcheck SWIFT Exclusion list                |  Generic List           |
-      | Worldcheck MoneyGram Exclusion List            |  Generic List           |
-      | Worldcheck QuickPay Exclusion List             |  Generic List           |
-      | AML Restricted Clients List                    | Generic List            |
+      | Expected Key                            | Expected Value |
+      | AML Monitoring Exclusion List-SARIE     | Generic List   |
+      | AML Monitoring Exclusion List-SWIFT     | Generic List   |
+      | AML Monitoring Exclusion List-MoneyGram | Generic List   |
+      | AML Monitoring Exclusion List-QuickPay  | Generic List   |
+      | AML Monitoring List - SARIE             | Generic List   |
+      | AML Monitoring List - SWIFT             | Generic List   |
+      | AML Monitoring List-MoneyGram           | Generic List   |
+      | AML Monitoring List-QuickPay            | Generic List   |
+      | High Risk Countries List                | Generic List   |
+      | High Risk Countries List-QPMG           | Generic List   |
+      | Internal BIC Codes List                 | Generic List   |
+      | Internal Currency list                  | Generic List   |
+      | Internal Keywords list                  | Generic List   |
+      | OFAC Country List                       | Generic List   |
+      | SNB Internal Exclusion List             | Generic List   |
+      | SNB Internal list                       | Generic List   |
+      | Worldcheck SARIE Exclusion List         | Generic List   |
+      | Worldcheck SWIFT Exclusion list         | Generic List   |
+      | Worldcheck MoneyGram Exclusion List     | Generic List   |
+      | Worldcheck QuickPay Exclusion List      | Generic List   |
+      | AML Restricted Clients List             | Generic List   |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     And I see page with title: "Worldcheck List Manager"
@@ -118,11 +116,11 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Menu permissions
     And I open menu item: "My Work->Home"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next TF Alert"
-
+    
     Examples:
       | users                 |
       | compliance_supervisor |
-
+  
   Scenario Outline: Verify if Compliance Supervisor does not see unpermitted menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -149,8 +147,8 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Menu permissions
       | Services Manager                    | False | False |
       | Command And Control                 | False | False |
       | Compliance Simulation               | False | False |
-
-
+    
+    
     Examples:
       | users                 |
       | compliance_supervisor |

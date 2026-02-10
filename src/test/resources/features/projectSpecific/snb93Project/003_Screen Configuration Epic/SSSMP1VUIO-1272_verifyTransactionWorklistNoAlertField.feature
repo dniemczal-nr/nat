@@ -1,6 +1,6 @@
 #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-205 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
 
-@Background
+
 
 @snb_apps_93
 @SSSMP1VUIO-1272
@@ -21,7 +21,7 @@ Feature: SSSMP1VUIO-1272-Verify No of alerts Fields on Transaction worklist scre
     And I apply the following search criteria on Transaction Worklist Page:
       | field           | value               |
       | Date From       | 01/05/2009          |
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I apply the following filters on Transaction Worklist Page:
       | field               | value                |
       | No. of Alerts       | Alert(s) 1           |

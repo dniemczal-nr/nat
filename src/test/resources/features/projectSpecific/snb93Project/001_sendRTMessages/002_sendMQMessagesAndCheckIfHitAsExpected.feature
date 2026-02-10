@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags=@mxmessage_sanity2 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa3.ispfb.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Background
+
 @mqmessage_sanity
 @001_send_test_messages
 @002_send_test_messages
@@ -255,6 +255,7 @@ Feature: 00 Sanity - 10 - Verification of MQ message processing in real-time
     When I clear the message queue "QPMG.OUT.1"
     When I clear the message queue "BESS.OUT.1"
     When I clear the message queue "SNB.FROM.NETREVEAL.1"
+    When I clear the message queue "SSS.TO.BTS.INITIAL"
   
   Scenario: Sending an MT message using SOAP, and checking the WLM response
     When I send messages via SOAP API from files and return with "HIT"

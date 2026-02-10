@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@VerifyJobSchedules" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Background
+
 @VerifyNetRevealJobSchedules
 
 Feature: Check if jobs are properly configured in JOB Schedules in NetReveal

@@ -1,6 +1,6 @@
  #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-945 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
 
- @Background
+ 
  @snb_apps_93
  @snb_apps_93_1.2.0
  @SSSMP1VUIO-945
@@ -271,7 +271,7 @@
      And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
      And I click radio button with label: "Stay on this alert"
      And I click button with label: "Save"
-     And I wait here for: "5" seconds
+     And I wait for end of the processing
      And I click button with label: "Confirm"
      And I assert that Alert status is "Rejected"
        #Audit log verification
@@ -283,7 +283,7 @@
      Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
      Then I assert that following domain: "<Domain>" is present on Alert Audit Log page
      #Check second response after alert is Rejected
-     And I wait here for: "5" seconds
+     And I wait for end of the processing
      And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
      And I save the response to file "testFiles/MxMessages/945secondResponse.xml.out"
      And I read the checks from the response file and confirm APPROVED for second <value> tags "testFiles/MxMessages/945secondResponse.xml.out"

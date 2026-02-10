@@ -1,7 +1,7 @@
  #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-2045 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
  #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_dev93 -Dcucumber.filter.tags=@SSSMP1VUIO-2045 -Dheadless=false
 
- @Background
+ 
  @snb_apps_93
  @snb_apps_93_2.1.0
  @SSSMP1VUIO-2045
@@ -17,7 +17,7 @@
 #    Scenario: A test to check if RT messages sent from file are properly processed to generate alerts
 #      When I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-2045_SWIFTMTtestmessage_e2e_2alerts.xml"
 #      And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-#      And I wait here for: "5" seconds
+#      And I wait for end of the processing
 #      And I save the WLM TF response on queue "BESS.OUT.1"
 #      And I save the response to file "testFiles/MxMessages/sanity/messages/2045mxMessage.xml.out"
 #      And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/2045mxMessage.xml.out"
@@ -111,7 +111,7 @@
      And I assert that Alert status is "Released"
 
      #Check second response after alert is Released
-     And I wait here for: "5" seconds
+     And I wait for end of the processing
      And I save the WLM TF response on queue "BESS.OUT.2"
      And I save the response to file "testFiles/MxMessages/2045secondResponse.xml.out"
      And I read the checks from the response file and confirm DISAPPROVED for second <value> tags "testFiles/MxMessages/2045secondResponse.xml.out"

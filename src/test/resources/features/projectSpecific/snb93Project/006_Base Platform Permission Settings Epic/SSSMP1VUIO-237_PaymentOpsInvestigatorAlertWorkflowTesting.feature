@@ -1,6 +1,6 @@
 #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-237 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
 
-@Background
+
 
 @snb_apps_93
 @SSSMP1VUIO-237
@@ -9,10 +9,10 @@
 
 
 Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissions
-
+  
   Background:
     Given I open NetReveal Environment
-
+  
   Scenario Outline: Verify if Payment Operations Investigator can perform Request Release and Request Reject from Under Investigation and No Response.
     When I log into NetReveal as "<users>"
     #Request Reject from Under Investigation
@@ -28,8 +28,8 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                 | DROPDOWN FIELD NAME |
-      | <GroupName>                           | GROUP_ID            |
+      | VALUE       | DROPDOWN FIELD NAME |
+      | <GroupName> | GROUP_ID            |
     And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
@@ -54,11 +54,11 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
       | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                 | DROPDOWN FIELD NAME |
-      | <GroupName>                           | GROUP_ID            |
+      | VALUE       | DROPDOWN FIELD NAME |
+      | <GroupName> | GROUP_ID            |
     And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
@@ -66,10 +66,10 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I select key action type: "Request Information"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
-      | VALUE                         | DROPDOWN FIELD NAME              |
-      | Query Team Group              | GROUP_ID                         |
+      | VALUE            | DROPDOWN FIELD NAME |
+      | Query Team Group | GROUP_ID            |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
@@ -102,16 +102,16 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
       | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                 | DROPDOWN FIELD NAME |
-      | <GroupName>                           | GROUP_ID            |
+      | VALUE       | DROPDOWN FIELD NAME |
+      | <GroupName> | GROUP_ID            |
     And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     Then I assert that Workflow completion success message is visible on Alert Details Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I select key action type: "Request Release"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%<Domain>%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
@@ -132,11 +132,11 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
       | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                 | DROPDOWN FIELD NAME |
-      | <GroupName>                           | GROUP_ID            |
+      | VALUE       | DROPDOWN FIELD NAME |
+      | <GroupName> | GROUP_ID            |
     And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
@@ -144,10 +144,10 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I select key action type: "Request Information"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
-      | VALUE                         | DROPDOWN FIELD NAME              |
-      | Query Team Group              | GROUP_ID                         |
+      | VALUE            | DROPDOWN FIELD NAME |
+      | Query Team Group | GROUP_ID            |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
@@ -169,13 +169,13 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I assert that Key Action "Compliance Investigation Required" is not present on Alert Details Page
     And I assert that Key Action "Release" is not present on Alert Details Page
     And I assert that Key Action "Investigation Required" is not present on Alert Details Page
-
+    
     Examples:
-      | alerts | users                      | GroupName                             | Domain             | DataSource  |
-      | W%     | payment_ops_investigator   | Payment Operations Investigator Group | Payment Operations | SarieMX     |
-      | W%     | payment_ops_investigator   | Payment Operations Investigator Group | Payment Operations | SWIFT       |
-      | W%     | payment_ops_investigator   | Payment Operations Investigator Group | Payment Operations | SARIE       |
-      | W%     | payment_ops_investigator   | Payment Operations Investigator Group | Payment Operations | MoneyGram   |
+      | alerts | users                    | GroupName                             | Domain             | DataSource |
+      | W%     | payment_ops_investigator | Payment Operations Investigator Group | Payment Operations | SarieMX    |
+      | W%     | payment_ops_investigator | Payment Operations Investigator Group | Payment Operations | SWIFT      |
+      | W%     | payment_ops_investigator | Payment Operations Investigator Group | Payment Operations | SARIE      |
+      | W%     | payment_ops_investigator | Payment Operations Investigator Group | Payment Operations | MoneyGram  |
     #  | W%     | payment_ops_investigator | Payment Operations Investigator Group | Payment Operations | QuickPay    |
   Scenario Outline: Verify if Payment Operations Investigator can perform Request Information from Under Investigation and No Response, and No response from Information Received.
     When I log into NetReveal as "<users>"
@@ -190,11 +190,11 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
       | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                 | DROPDOWN FIELD NAME |
-      | <GroupName>                           | GROUP_ID            |
+      | VALUE       | DROPDOWN FIELD NAME |
+      | <GroupName> | GROUP_ID            |
     And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
@@ -202,10 +202,10 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I select key action type: "Request Information"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
-      | VALUE                         | DROPDOWN FIELD NAME              |
-      | Query Team Group              | GROUP_ID                         |
+      | VALUE            | DROPDOWN FIELD NAME |
+      | Query Team Group | GROUP_ID            |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
@@ -230,11 +230,11 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
       | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                 | DROPDOWN FIELD NAME |
-      | <GroupName>                           | GROUP_ID            |
+      | VALUE       | DROPDOWN FIELD NAME |
+      | <GroupName> | GROUP_ID            |
     And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
@@ -242,10 +242,10 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I select key action type: "Request Information"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
-      | VALUE                         | DROPDOWN FIELD NAME              |
-      | Query Team Group              | GROUP_ID                         |
+      | VALUE            | DROPDOWN FIELD NAME |
+      | Query Team Group | GROUP_ID            |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
@@ -261,10 +261,10 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I select key action type: "Request Information"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
-      | VALUE                         | DROPDOWN FIELD NAME              |
-      | Query Team Group              | GROUP_ID                         |
+      | VALUE            | DROPDOWN FIELD NAME |
+      | Query Team Group | GROUP_ID            |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
@@ -272,16 +272,16 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I hove over Key Actions button
     And I assert that Key Action "Information Received" is not present on Alert Details Page
     And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
-
+    
     Examples:
-      | alerts | users                      |  Domain             | GroupName                             | DataSource  |
-      | W%     | payment_ops_investigator   |  Payment Operations | Payment Operations Investigator Group | SarieMX     |
-      | W%     | payment_ops_investigator   |  Payment Operations | Payment Operations Investigator Group | SWIFT       |
-      | W%     | payment_ops_investigator   |  Payment Operations | Payment Operations Investigator Group | SARIE       |
-      | W%     | payment_ops_investigator   |  Payment Operations | Payment Operations Investigator Group | MoneyGram   |
-      | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | QuickPay    |
-
-
+      | alerts | users                    | Domain             | GroupName                             | DataSource |
+      | W%     | payment_ops_investigator | Payment Operations | Payment Operations Investigator Group | SarieMX    |
+      | W%     | payment_ops_investigator | Payment Operations | Payment Operations Investigator Group | SWIFT      |
+      | W%     | payment_ops_investigator | Payment Operations | Payment Operations Investigator Group | SARIE      |
+      | W%     | payment_ops_investigator | Payment Operations | Payment Operations Investigator Group | MoneyGram  |
+      | W%     | payment_ops_investigator | Payment Operations | Payment Operations Investigator Group | QuickPay   |
+  
+  
   Scenario Outline: Verify if Payment Operations Investigator can perform Request Escalation from Under Investigation and No Response.
     When I log into NetReveal as "<users>"
     #Request Escalation from Under Investigation
@@ -295,16 +295,16 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
       | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                 | DROPDOWN FIELD NAME |
-      | <GroupName>                           | GROUP_ID            |
+      | VALUE       | DROPDOWN FIELD NAME |
+      | <GroupName> | GROUP_ID            |
     And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     Then I assert that Workflow completion success message is visible on Alert Details Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I hove over Key Actions button
     And I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -327,8 +327,8 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                 | DROPDOWN FIELD NAME |
-      | <GroupName>                           | GROUP_ID            |
+      | VALUE       | DROPDOWN FIELD NAME |
+      | <GroupName> | GROUP_ID            |
     And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
@@ -336,10 +336,10 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I select key action type: "Request Information"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
-      | VALUE                         | DROPDOWN FIELD NAME              |
-      | Query Team Group              | GROUP_ID                         |
+      | VALUE            | DROPDOWN FIELD NAME |
+      | Query Team Group | GROUP_ID            |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
@@ -361,12 +361,12 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I hove over Key Actions button
     And I assert that Key Action "Escalate to Compliance" is not present on Alert Details Page
     And I assert that Key Action "Investigation Required" is not present on Alert Details Page
-
-
+    
+    
     Examples:
-      | alerts | users                      |  Domain             | GroupName                             | DataSource  |
-      | W%     | payment_ops_investigator   |  Payment Operations | Payment Operations Investigator Group | SarieMX     |
-      | W%     | payment_ops_investigator   |  Payment Operations | Payment Operations Investigator Group | SWIFT       |
-      | W%     | payment_ops_investigator   |  Payment Operations | Payment Operations Investigator Group | SARIE       |
-      | W%     | payment_ops_investigator   |  Payment Operations | Payment Operations Investigator Group | MoneyGram   |
+      | alerts | users                    | Domain             | GroupName                             | DataSource |
+      | W%     | payment_ops_investigator | Payment Operations | Payment Operations Investigator Group | SarieMX    |
+      | W%     | payment_ops_investigator | Payment Operations | Payment Operations Investigator Group | SWIFT      |
+      | W%     | payment_ops_investigator | Payment Operations | Payment Operations Investigator Group | SARIE      |
+      | W%     | payment_ops_investigator | Payment Operations | Payment Operations Investigator Group | MoneyGram  |
     #  | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group | QuickPay    |

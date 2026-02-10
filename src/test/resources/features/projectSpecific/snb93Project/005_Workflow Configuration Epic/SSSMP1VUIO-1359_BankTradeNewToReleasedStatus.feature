@@ -1,7 +1,6 @@
 #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-1359 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080 -Dapplication.environment=snb_dev93
 
 
-@Background
 @SSSMP1VUIO-1359
 @snb_apps_93
 @snb_apps_93_2.02.0
@@ -19,7 +18,7 @@ Feature: SSSMP1VUIO-1359 Testing - Workflow - BankTrade New to Released status
   Scenario: Sending a data message using MQ, and checking the WLM response for SSSMP1VUIO-1359-BankTradeNewToReleased.xml
     When I prepare an unique WLM TF messages from SVN file "SSSMP1VUIO-1359-BankTradeNewToReleased.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "BTS.TO.SSS.REQUEST"
-    And I wait here for: "1" seconds
+    And I wait for end of the processing
     And I save WLM TF responses for previously sent messages from queue "SSS.TO.BTS.INITIAL" to file "testFiles/MxMessages/sanity/messages/SSSMP1VUIO-1359-BankTradeNewToReleased.xml.out"
     And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/SSSMP1VUIO-1359-BankTradeNewToReleased.xml.out"
 
@@ -70,6 +69,9 @@ Feature: SSSMP1VUIO-1359 Testing - Workflow - BankTrade New to Released status
     And I click button with label: "Confirm"
     And I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Released"
+    And I assert that Alert is Released by the "System User"
+    And I assert that Alert is assigned to user "System User" on Alert Details Page
+    And I assert that Alert is Assigned by the "System User"
     When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
     Then I assert that following action: "Release" is present on Alert Audit Log page
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
@@ -154,6 +156,9 @@ Feature: SSSMP1VUIO-1359 Testing - Workflow - BankTrade New to Released status
     And I click button with label: "Confirm"
     And I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Released"
+    And I assert that Alert is Released by the "System User"
+    And I assert that Alert is assigned to user "System User" on Alert Details Page
+    And I assert that Alert is Assigned by the "System User"
       # Audit Log
     When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
     Then I assert that following action: "Release" is present on Alert Audit Log page
@@ -239,6 +244,9 @@ Feature: SSSMP1VUIO-1359 Testing - Workflow - BankTrade New to Released status
     And I click button with label: "Confirm"
     And I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Released"
+    And I assert that Alert is Released by the "System User"
+    And I assert that Alert is assigned to user "System User" on Alert Details Page
+    And I assert that Alert is Assigned by the "System User"
       # Audit Log
     When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
     Then I assert that following action: "Release" is present on Alert Audit Log page

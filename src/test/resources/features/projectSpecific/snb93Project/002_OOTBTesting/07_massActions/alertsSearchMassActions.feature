@@ -1,6 +1,6 @@
 #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-263 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
 
-@Background
+
 
 @snb_apps_93
 @Permission-OOTB
@@ -16,8 +16,7 @@ Feature:  OOTB - Mass Actions - Add Note, Task, Email, Notification and Export C
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
+And I change search view to "Watch List Manager" on All Alerts Page
     And I assert that I can see any element with the following ids
       | SNB_WLM_AlertsSearchResultsEIM__AlertsList_AddNote_Popup1_spanicon          |
       | SNB_WLM_AlertsSearchResultsEIM_AlertSearchNotify_62_spanicon                |
@@ -26,8 +25,7 @@ Feature:  OOTB - Mass Actions - Add Note, Task, Email, Notification and Export C
       | SNB_WLM_AlertsSearchResultsSNB_WLM_AlertsSearchResultsExpToExcel10_spanicon |
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
+And I change search view to "Watch List Manager" on All Alerts Page
     And I assert that I can see any element with the following ids
       | SNB_WLM_MyAlertsSearchResultsEIM__AlertsList_AddNote_Popup10_spanicon  |
       | SNB_WLM_MyAlertsSearchResultsEIM_SendNotificationLinkAlerts20_spanicon |
@@ -55,6 +53,8 @@ Feature:  OOTB - Mass Actions - Add Note, Task, Email, Notification and Export C
       | incoming_coll_supervisor    |
       | import_lc_investigator      |
       | outward_lg_investigator     |
+      | outward_lg_supervisor       |
       | import_lc_supervisor        |
       | export_lc_investigator      |
+
 

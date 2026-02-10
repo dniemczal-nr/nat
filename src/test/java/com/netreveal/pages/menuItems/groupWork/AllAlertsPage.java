@@ -749,6 +749,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void fillWlmViewSearchCriteriaFaster(AllAlerts allAlerts, List<Map<String, String>> mapList) {
+        System.out.println("DEBUG: Starting to fill WLM view search criteria");
         expandSupplementaryAttributesLabel();
         expandAssignmentAttributesLabel();
         expandLinkedToLabel();
@@ -790,12 +791,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             String value = aList.get("value");
 
             if (value == null) {
+                System.out.println("DEBUG: Skipping null value for field: " + field);
                 continue;
             }
 
             if ("remembered".equalsIgnoreCase(value)) {
                 value = resolveRememberedValue(field);
+                System.out.println("DEBUG: Resolved remembered value for " + field + ": " + value);
                 if (value == null) {
+                    System.out.println("DEBUG: No remembered value found for field: " + field);
                     continue;
                 }
             }
@@ -804,14 +808,19 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             if (action != null) {
                 try {
                     action.accept(value);
+                    System.out.println("DEBUG: Successfully set value for field: " + field);
                 } catch (Exception e) {
-                    throw new RuntimeException("Error setting field " + field + ": " + e.getMessage(), e);
+                    System.out.println("DEBUG: Error setting field " + field + ": " + e.getMessage());
+                    throw e;
                 }
             } else {
+                System.out.println("DEBUG: Unsupported field encountered: " + field);
                 throw new IllegalArgumentException("Unsupported field: " + field);
             }
         }
+        System.out.println("DEBUG: Completed filling WLM view search criteria");
     }
+
 
     // Helper methods
     private void setTextField(WebElement element, String value) {

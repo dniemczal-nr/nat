@@ -319,12 +319,36 @@ public class AlertStepDefs {
         reasonAndCommentPage.selectReason(reason).writeComment().submitWorkflow();
     }
 
-    @Then("^I assert that Alert is assigned by the \"(.*)\"$")
+    @Then("^I assert that Alert is Assigned by the \"(.*)\"$")
     public void iAssertThatAlertIsByThe(String expectedAssigner) {
         var page = AlertDetailsManualPage.initAlertDetailsManualPage();
-        page.clickOnAlertManagementTabPage();
+        page.clickTabOnAlertDetailsTabPage();
         String assignedByUser = page.getAssignedByUser();
         assertThat(assignedByUser.trim().toLowerCase()).contains(expectedAssigner.toLowerCase());
+    }
+
+    @Then("^I assert that Alert is Assigned to the \"(.*)\"$")
+    public void iAssertThatAlertIsToThe(String expectedAssigned) {
+        var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+        page.clickTabOnAlertDetailsTabPage();
+        String assignedToUser = page.getAssignedToUser();
+        assertThat(assignedToUser.trim().toLowerCase()).contains(expectedAssigned.toLowerCase());
+    }
+
+    @Then("^I assert that Alert is Rejected by the \"(.*)\"$")
+    public void iAssertThatAlertIsRejectedByThe(String expectedRejector) {
+        var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+        page.clickTabOnAlertDetailsTabPage();
+        String rejectedByUser = page.getRejectedByUser();
+        assertThat(rejectedByUser.trim().toLowerCase()).contains(expectedRejector.toLowerCase());
+    }
+
+    @Then("^I assert that Alert is Released by the \"(.*)\"$")
+    public void iAssertThatAlertIsReleasedByThe(String expectedReleaser) {
+        var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+        page.clickTabOnAlertDetailsTabPage();
+        String releasedByUser = page.getReleasedByUser();
+        assertThat(releasedByUser.trim().toLowerCase()).contains(expectedReleaser.toLowerCase());
     }
 
     @Then("^I assert that the last updated by field is filled with \"(.*)\"$")

@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_00_sanity_10 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa3.ispfb.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Background
+
 @snb_apps_93
 @snb_apps_93_2.0.0
 @SSSMP1VUIO-940
@@ -220,7 +220,7 @@ Feature: SSSMP1VUIO-940 SARIEMX pacs.004.001.06 Alert (status from New-to-Releas
 
     # Check second response after alert is Released
 
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I save the response to file "testFiles/MxMessages/673secondResponse.xml.out"
     And I read the checks from the response file and confirm DISAPPROVED for second <value> tags "testFiles/MxMessages/673secondResponse.xml.out"

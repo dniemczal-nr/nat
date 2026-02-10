@@ -1,6 +1,6 @@
 #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-263 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
 
-@Background
+
 
 @snb_apps_93
 @Permission-OOTB
@@ -51,5 +51,6 @@ Feature:  Permissions - 177 - Tasks - Mark as To Do
       | incoming_coll_supervisor   |
       | import_lc_investigator     |
       | outward_lg_investigator    |
+      | outward_lg_supervisor      |
       | import_lc_supervisor       |
       | export_lc_investigator     |

@@ -1,6 +1,6 @@
  #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-101 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
 
- @Background
+ 
  @snb_apps_93
  @snb_apps_93_1.2.0
  @SSSMP1VUIO-101Access
@@ -42,7 +42,7 @@
      And I set "15/05/2025" date for field name: "WC_UPDATED"
      And I set today date for field with name: "DATE_ADDED_TO_WATCHLIST"
      And I click button with label: "Save"
-     And I wait here for: "3" seconds
+     And I wait for end of the processing
      And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
      And I assert that I can see any element with the following field names and values
        | Excluded By | <name> |
@@ -81,7 +81,7 @@
        | Active/Inactive | Active     |
        | Status          | New        |
      Then I select the first not locked Wlm Alert on the All Alerts Page
-     And I wait here for: "2" seconds
+     And I wait for end of the processing
 #     And I assert that I cannot see any element with the following texts
 #       | Exclude |
      And I do not see button with label: "Exclude"

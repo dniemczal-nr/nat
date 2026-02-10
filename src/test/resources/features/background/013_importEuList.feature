@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@RebuildEuListIndexes" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Background
+
 @ImportEuList
 
 Feature: Watchlist Manager Standard List Rebuild indexes

@@ -1,8 +1,8 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_dev93 -Dcucumber.filter.tags=@SSSMP1VUIO-2277 -Dheadless=false
 
-@Background
+
 @snb_apps_93
-@snb_apps_93_2.2.0
+@snb_apps_93_2.02.0
 @SSSMP1VUIO-2277
 
 # Disabling as this test will be covered by SSSMP1VUIO-e2eRejectRelease
@@ -58,7 +58,7 @@ Feature: SSSMP1VUIO-2277 e2e NAT TC (Reject + Release Use Case) 2nd resp for QP 
     #Execute Reject action
     And I hove over Key Actions button
     And I select key action type: "Reject"
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
     And I click button with label: "Confirm"
@@ -67,7 +67,7 @@ Feature: SSSMP1VUIO-2277 e2e NAT TC (Reject + Release Use Case) 2nd resp for QP 
    #Check Transaction status not updated
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
     And I search for the remembered transaction ID number <Transaction Number> in the Message Id field
     And I should see "Open" in the "Response" column
@@ -108,7 +108,7 @@ Feature: SSSMP1VUIO-2277 e2e NAT TC (Reject + Release Use Case) 2nd resp for QP 
     #Execute Release action
     And I hove over Key Actions button
     And I select key action type: "Release"
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
     And I click button with label: "Confirm"
@@ -116,21 +116,21 @@ Feature: SSSMP1VUIO-2277 e2e NAT TC (Reject + Release Use Case) 2nd resp for QP 
    #Check transaction deleted from Active Transactions
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
     And I search for the remembered transaction ID number <Transaction Number> in the Message Id field
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I assert that I can see any element with the following texts
       | No records found |
    #Check Transaction status updated to Failed  <---Existing block
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
     And I search for the remembered transaction ID number <Transaction Number> in the Message Id field
     And I should see "Failed" in the "Response" column
    #Check second response after alert is Released
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     And I save the WLM TF response on queue "<2nd Response Queue>"
     And I save the response to file "<Output Path>"
     And I read the checks from the response file and confirm APPROVED for second <value> tags "<Output Path>"

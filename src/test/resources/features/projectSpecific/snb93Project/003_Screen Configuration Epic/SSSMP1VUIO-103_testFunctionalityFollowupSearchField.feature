@@ -1,6 +1,6 @@
 #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-103 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
 
-@Background
+
 
 @snb_apps_93
 @SSSMP1VUIO-103
@@ -25,7 +25,7 @@ Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
 #    And I filter results by "Status" column with "New" value
     And I open first Alert on Query Team Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #Execute Assign action
     And I select key action type: "Assign"
     And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
@@ -87,7 +87,7 @@ Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
 #    And I filter results by "Status" column with "New" value
     And I open first Alert on Query Team Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #Execute Assign action
     And I select key action type: "Assign"
     And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
@@ -149,7 +149,7 @@ Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
 #    And I filter results by "Status" column with "New" value
     And I open first Alert on Query Team Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     #Execute Assign action
     And I select key action type: "Assign"
     And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"

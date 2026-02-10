@@ -1,6 +1,6 @@
 #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-344 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
 
-@Background
+
 
 @snb_apps_93
 @SSSMP1VUIO-344
@@ -60,8 +60,8 @@ Feature: SSSMP1VUIO-344-Action Investigation Required change status from 'Reject
     And I assert that following domain: "<Domain2>" is present on Alert Audit Log page
 
     Examples:
-      | alerts | users | Action | Reason                           | Comment          | AuditFromStatus | AuditToStatus       | Domain             | Action1        | Action2                | Reason2                          | AuditFromStatus2 | AuditToStatus2      | Domain2            |
-      | W%     | admin | Assign | Investigation Initial Assignment | Autotest Comment | New             | Under Investigation | Payment Operations | Request Reject | Investigation Required | Transaction Information Required | Reject Requested | Under Investigation | Payment Operations |
+      | users | Action | Reason                           | Comment          | AuditFromStatus | AuditToStatus       | Domain             | Action1        | Action2                | Reason2                          | AuditFromStatus2 | AuditToStatus2      | Domain2            |
+      | admin | Assign | Investigation Initial Assignment | Autotest Comment | New             | Under Investigation | Payment Operations | Request Reject | Investigation Required | Transaction Information Required | Reject Requested | Under Investigation | Payment Operations |
 
 
 

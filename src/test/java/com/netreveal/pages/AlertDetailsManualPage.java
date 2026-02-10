@@ -507,6 +507,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(text(),'Alert Management')]")
     private WebElement alertManagementTabPage;
 
+    @FindBy(xpath = "//a[contains(text(),'Alert Details')]")
+    private WebElement alertDetailsTabPage;
+
     @FindBy(xpath = "//a[contains(@id,'WLM_BatchAlert')][contains(@id,'tab')]")
     private WebElement wmlAlertManagementTab;
 
@@ -872,11 +875,17 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'AssignAlert')]/img")
     private WebElement massAssignButton;
 
-    @FindBy(xpath = "//span[contains(@class,'assignedToName') and contains(@class,'Right')]")
+    @FindBy(xpath = "//span[contains(@class,'fieldspan_WLM_AlertDetails_AssignedTo') and contains(@class,'pairRight')]")
     private WebElement assignedToUser;
 
-    @FindBy(xpath = "//span[contains(@class,'assignedBy_Name') and contains(@class,'Right')]")
+    @FindBy(xpath = "//span[contains(@class,'fieldspan_WLM_AlertDetails_AssignedBy') and contains(@class,'pairRight')]")
     private WebElement assignedByUser;
+
+    @FindBy(xpath = "//span[contains(@class,'fieldspan_SNB_WLM_AlertDetails_RejectedBy') and contains(@class,'pairRight')]")
+    private WebElement rejectedByUser;
+
+    @FindBy(xpath = "//span[contains(@class,'fieldspan_SNB_WLM_AlertDetails_ReleasedBy') and contains(@class,'pairRight')]")
+    private WebElement releasedByUser;
 
     @FindBy(xpath = "//*[@id=\"SNB_WLM_AlertAuditLog_EimInt_v46tab\"]")
     private WebElement auditLogsTabWlmAlert;
@@ -919,7 +928,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void getAlertIdFromMainContent() {
-        waits.waitForElementVisibility(getHeader());
         waits.waitForProcessingToFinish(processingTable);
         String alertId = alertIdentifier.getAttribute("value");
         scenarioDataContainer.putValue("alertId", alertId);
@@ -928,9 +936,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void getMessageIdFromMainContent() {
         waits.waitForElementVisibility(getHeader());
         waits.waitForProcessingToFinish(processingTable);
-        // Clear existing messageId value first
         scenarioDataContainer.removeValue("messageId");
-        // Get and set new messageId
         String messageId = messageIdentifier.getAttribute("value");
         scenarioDataContainer.putValue("messageId", messageId);
     }
@@ -2938,6 +2944,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(alertManagementTabPage);
     }
 
+    public void clickTabOnAlertDetailsTabPage() {
+        waits.waitForElementToBeClickableAndClick(alertDetailsTabPage);
+    }
+
     public void clickOnLinkedCase() {
         waits.waitForElementToBeClickable(linkedCase);
         linkedCase.click();
@@ -3081,6 +3091,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public String getAssignedByUser() {
         return assignedByUser.getText();
+    }
+
+    public String getRejectedByUser() {
+        return rejectedByUser.getText();
+    }
+
+    public String getReleasedByUser() {
+        return releasedByUser.getText();
     }
 
     public void clickAuditLogWlmAlert() {

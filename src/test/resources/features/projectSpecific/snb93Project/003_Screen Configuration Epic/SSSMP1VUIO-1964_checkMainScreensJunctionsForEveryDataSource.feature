@@ -1,6 +1,6 @@
 #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-1964 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
 
-@Background
+
 
 @snb_apps_93
 @SSSMP1VUIO-1964
@@ -23,7 +23,7 @@ Feature: SSSMP1VUIO-1964-Check the main alert search screens if junctions work c
       | Date From       | 01/05/2009   |
       | Data Source     | <DataSource> |
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     Then I assert that I can see any element with the following texts
       | <Text1>        |
       | Parsed Fields: |
@@ -50,7 +50,7 @@ Feature: SSSMP1VUIO-1964-Check the main alert search screens if junctions work c
       | Date From   | 01/05/2009   |
       | Data Source | <DataSource> |
     And I select the first available alert on My Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
     Then I assert that I can see any element with the following texts
       | <Text1>        |
       | Parsed Fields: |

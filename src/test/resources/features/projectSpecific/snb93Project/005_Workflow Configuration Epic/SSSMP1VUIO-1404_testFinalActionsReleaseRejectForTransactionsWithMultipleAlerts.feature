@@ -1,6 +1,6 @@
  #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-1404 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
 
- @Background
+ 
  @snb_apps_93
  @snb_apps_93_2.02.0
  @SSSMP1VUIO-1404
@@ -55,7 +55,7 @@
      And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNext__EIM_Comment"
      And I click radio button with label: "Stay on this alert"
      And I click button with label: "Save"
-     And I wait here for: "5" seconds
+     And I wait for end of the processing
      And I click button with label: "Confirm"
      And I assert that Alert status is "Released"
      #Audit log verification
@@ -69,7 +69,7 @@
      #Check Transaction status did not change
      And I am on Main Menu
      And I open menu item: "Group Work->Transaction Worklist"
-     And I wait here for: "5" seconds
+     And I wait for end of the processing
      And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
      And I search for the remembered transaction ID in the Message Id field
      And I should see "Open" in the "Response" column

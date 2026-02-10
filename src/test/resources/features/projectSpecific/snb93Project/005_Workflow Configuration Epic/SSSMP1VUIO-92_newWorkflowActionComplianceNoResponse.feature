@@ -1,6 +1,6 @@
 #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-92 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
 
-@background
+
 @snb_apps_93
 @snb_apps_93_1.3.0
 @SSSMP1VUIO-92
@@ -24,7 +24,7 @@ Feature: SSSMP1VUIO-92 New action: Compliance No Response
       | Status          | New        |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait for end of the processing
   #Execute Assign action
     And I select key action type: "Assign"
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
