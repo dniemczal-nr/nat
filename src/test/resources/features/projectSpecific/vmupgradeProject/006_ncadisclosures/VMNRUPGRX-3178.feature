@@ -67,8 +67,9 @@ Feature: [VMNRUPGRX-3178] - Reason column is not updated in doc and button names
     #Update SAR ID
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I enter a valid unique SAR ID into the field with id "DISC_VM_UpdateSARID_DAML__DISC_Acknowledge_SARID"
-    And I enter value: "20/12/2025" to text field with Id: "DISC_VM_UpdateSARID_DAML__DISC_DAMLExpectedDate"
+    And I select date "2" days from now for field: "DISC_VM_UpdateSARID_DAML__DISC_DAMLExpectedDate"
     And I click button with label: "Save"
+    And I wait for end of the processing
     And I remember value at "//*[@id='DISC_VM_CaseDiscContentrow0']/td[2]/span" and store it as "disclosureID"
     And I click element by id: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_CaseAuditLog_Update6"
     And I get table with name "EIM_CaseAuditLog_Results_interactiveListTable" and store in TABLE_CONTENT

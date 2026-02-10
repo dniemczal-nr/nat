@@ -18,10 +18,10 @@ Feature: [VMNRUPGRX-2495] - Group Work -> All Disclosure -> Enter the Subject I'
     And I click button with label: "Search"
     And I click button with label: "Select Customer: Select:trish lee Jones"
     And I hove over Key Actions button
-    Then I select key action type: "Create NCA Disclosure"
+    And I select key action type: "Create NCA Disclosure"
     And I select a random value from the dropdown with id "DISC_CreateDisclosure__MAIN_CUSTOMER_ID"
     And I click button with label: "Confirm"
-    When I click on element with XPath: "//div[contains(@id,'RepDetailsAndReason')]//span[contains(@class,'minMaxButton')]"
+    And I click on element with XPath: "//div[contains(@id,'RepDetailsAndReason')]//span[contains(@class,'minMaxButton')]"
     And I click on element with XPath: "//a[contains(text(),'Report Details')]"
     And I select value: "PoCA" from dropdown list with name: "NCA_REPORT_TYPE"
     And I click button with label: "Validate and Save"
@@ -51,21 +51,16 @@ Feature: [VMNRUPGRX-2495] - Group Work -> All Disclosure -> Enter the Subject I'
     And I click on element with XPath: "//a[contains(@class,'node') and contains(text(),'Description') and contains(text(),'VALIDATE')]"
     And I enter value: "NAT - ZN" to text field with Id: "VMDISC_step5_LocationDescription__VMDISC_LocationDesc"
     And I click button with label: "Validate and Save"
-    Then I click button with label: "Validate All"
+    And I click button with label: "Validate All"
     And I click button with label: "Send for Approval"
     And I click on element with XPath: "//*[normalize-space(text())='Edit']"
     And I click button with label: "Approve"
     And I click on element with XPath: "//*[normalize-space(text())='Send File']"
-    And I wait here for: "120" seconds
-    Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
-    And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
-    And I select value: "DAML Assumed" from dropdown list with name: "DAML_RESPONSE"
-    And I click button with label: "Save"
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
     And I am providing and submitting a search criteria on All Disclosures:
-      | field             | value      |
-      | Created Date From | 01/01/2015 |
+      | field             | value                                   |
+      | Created Date From | 01/01/2015                              |
       | Subject ID        | ST01_20160116_SEGTEST_DEFAULT_CUS01_REF |
     And I select the first available case to view on All Disclosures Page
     And I am on Main Menu
@@ -73,20 +68,21 @@ Feature: [VMNRUPGRX-2495] - Group Work -> All Disclosure -> Enter the Subject I'
     And I enter value: "ST01_20160116_SEGTEST_DEFAULT_CUS01_REF-ST01_20160116_SEGTEST_DEFAULT_CUS01_REF-ST01_20160116_SEGTEST_DEFAULT_CUS01_REF" to text field: "SEARCH_SUBJECT_ID"
     And I click button with label: "Search"
     Then I should see message: "CFG-10059 - There were validation errors, see below. CFG-10027 - Subject ID exceeds maximum length of 100."
-    And I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
     And I enter value: "" to text field: "SEARCH_SUBJECT_ID"
     And I enter value: "ACC-17-20011113" to text field: "TIN_ACCOUNT_KEY_SEARCH"
     And I click button with label: "Search"
     And I select the first available case on All Disclosures Page
     Then I am on Main Menu
-    And I open menu item: "Group Work->All Disclosures"
+    When I open menu item: "Group Work->All Disclosures"
     And I enter value: "ACC-17-20011113-ACC-17-20011113-ACC-17-20011113" to text field: "TIN_ACCOUNT_KEY_SEARCH"
     And I click button with label: "Search"
     Then I should see message: "CFG-10059 - There were validation errors, see below. CFG-10027 - Account ID exceeds maximum length of 40."
     And I logout
+
     Examples:
-      | user  |
+      | user                |
       | test_lpe_risksysmgr |
       | test_live_supr      |
       | test_live_mgr       |

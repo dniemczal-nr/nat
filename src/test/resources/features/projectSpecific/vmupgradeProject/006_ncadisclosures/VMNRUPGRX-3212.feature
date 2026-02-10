@@ -67,7 +67,7 @@ Feature: [VMNRUPGRX-3212] - In Case audit log, For actions Update DAML Response 
     #Update SAR ID
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I enter a valid unique SAR ID into the field with id "DISC_VM_UpdateSARID_DAML__DISC_Acknowledge_SARID"
-    And I enter value: "20/12/2025" to text field with Id: "DISC_VM_UpdateSARID_DAML__DISC_DAMLExpectedDate"
+    And I select date "2" days from now for field: "DISC_VM_UpdateSARID_DAML__DISC_DAMLExpectedDate"
     And I click button with label: "Save"
     And I remember value at "//*[@id='DISC_VM_CaseDiscContentrow0']/td[2]/span" and store it as "disclosureID"
     #Update DAML Response
@@ -77,7 +77,7 @@ Feature: [VMNRUPGRX-3212] - In Case audit log, For actions Update DAML Response 
     And I click button with label: "Save"
     #Update Moratorium Period
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
-    And I enter value: "20/12/2025" to text field with Id: "DISC_EnteringMoratorium__DISC_Moratorium_Due_Date"
+    And I select date "3" days from now for field: "DISC_EnteringMoratorium__DISC_Moratorium_Due_Date"
     And I enter value: "NAT MK test EnterMoratorium" to text field with Id: "DISC_EnteringMoratorium__DISC_Moratorium_Comments"
     And I click button with label: "Save"
     #Check audit log
