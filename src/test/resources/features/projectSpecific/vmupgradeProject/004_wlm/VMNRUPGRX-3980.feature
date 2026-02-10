@@ -34,6 +34,7 @@ Feature: [VMNRUPGRX-3980] - Verify Management of IET WLM Alert Types via Mainten
     And I enter value: "test" to text field with Id: "VMIETWLM_AlertType_Add__VMIETWLM_AlertType_Description"
     And I click on checkbox with id: "checkbox_VMIETWLM_AlertType_Add__VMIETWLM_AlertType_IsActive"
     And I click button with label: "Submit"
+    And I wait for end of the processing
     Then I assert that I can see any element with the following texts
       | IET WLM Alert Type List |
       | test123                 |
