@@ -19,8 +19,8 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
 
     @MenuItems_VisaB2bcSanctionsManagerUser @Visa_Smoke
     Examples:
-      | user            | page                                                       | title                                    | isItemAvailable | isStepActive |
-      | test_b2bc_sm_02 | My Work->Home                                              | Home Page                                | is              | is           |
+      | user            | page          | title     | isItemAvailable | isStepActive |
+      | test_b2bc_sm_02 | My Work->Home | Home Page | is              | is           |
 
     @MenuItems_VisaB2bcSanctionsManagerUser
     Examples:
@@ -77,8 +77,8 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
 
     @MenuItems_VisaB2bcSanctionsAnalystUser @Visa_Smoke
     Examples:
-      | user            | page                                               | title               | isItemAvailable | isStepActive |
-      | test_b2bc_sa_01 | My Work->Home                                      | Home Page           | is              | is           |
+      | user            | page          | title     | isItemAvailable | isStepActive |
+      | test_b2bc_sa_01 | My Work->Home | Home Page | is              | is           |
 
     @MenuItems_VisaB2bcSanctionsAnalystUser
     Examples:
@@ -113,8 +113,8 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
 
     @MenuItems_VisaB2bcQaQcUser @Visa_Smoke
     Examples:
-      | user            | page                                                           | title                       | isItemAvailable | isStepActive |
-      | test_b2bc_qa_01 | Group Work->All Alerts                                         | Search Alerts               | is              | is           |
+      | user            | page                   | title         | isItemAvailable | isStepActive |
+      | test_b2bc_qa_01 | Group Work->All Alerts | Search Alerts | is              | is           |
 
     @MenuItems_VisaB2bcQaQcUser
     Examples:
@@ -145,8 +145,8 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
 
     @MenuItems_VisaB2bcComplianceBusinessAdministratorUser @Visa_Smoke
     Examples:
-      | user             | page                                                                      | title                                               | isItemAvailable | isStepActive |
-      | test_b2bc_cba_01 | Administration->Authentication->Users                                     | Users                                               | is              | is           |
+      | user             | page                                  | title | isItemAvailable | isStepActive |
+      | test_b2bc_cba_01 | Administration->Authentication->Users | Users | is              | is           |
 
     @MenuItems_VisaB2bcComplianceBusinessAdministratorUser
     Examples:
@@ -275,11 +275,11 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_cba_01 | Scenario Manager - Payment Fraud->Refresh                                 | Refresh PF Configuration                            | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - PF B2BC                                                |                                                     | is              | is not       |
       | test_b2bc_cba_01 | Scenario Manager - PF B2BC->Scenario Manager                              | Configurations                                      | is              | is           |
-      | test_b2bc_cba_01 | Scenario Manager - PF B2BC->Shared List Management                        | Fraud - Payment B2BC Configurations                 | is              | is           |
+      | test_b2bc_cba_01 | Scenario Manager - PF B2BC->Shared List Manager                           | Fraud - Payment B2BC Configurations                 | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - PF B2BC->Refresh                                       | Refresh Fraud - Payment B2BC Configuration          | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - PF VPL                                                 |                                                     | is              | is not       |
       | test_b2bc_cba_01 | Scenario Manager - PF VPL->Scenario Manager                               | Configurations                                      | is              | is           |
-      | test_b2bc_cba_01 | Scenario Manager - PF VPL->Shared List Management                         | Fraud - Payment VPL Configurations                  | is              | is           |
+      | test_b2bc_cba_01 | Scenario Manager - PF VPL->Shared List Manager                            | Fraud - Payment VPL Configurations                  | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - PF VPL->Refresh                                        | Refresh Fraud - Payment VPL Configuration           | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - IETWLMTF                                               |                                                     | is              | is not       |
       | test_b2bc_cba_01 | Scenario Manager - IETWLMTF->Scenario Manager                             | Configurations                                      | is              | is           |
@@ -306,8 +306,8 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
 
     @MenuItems_VisaB2bcReadOnlyUser @Visa_Smoke
     Examples:
-      | user            | page                                  | title                     | isItemAvailable | isStepActive |
-      | test_b2bc_ro_01 | Group Work->All Alerts                | Search Alerts             | is              | is           |
+      | user            | page                   | title         | isItemAvailable | isStepActive |
+      | test_b2bc_ro_01 | Group Work->All Alerts | Search Alerts | is              | is           |
 
     @MenuItems_VisaB2bcReadOnlyUser
     Examples:
