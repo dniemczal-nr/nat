@@ -1,4 +1,4 @@
-@BP @Positive_Scenario @JIRA-VSAML-506 @Visa_Regression
+@BP @Positive_Scenario @JIRA-VSAML-506
 
 Feature: Base platform - Domains configuration
 
@@ -35,3 +35,23 @@ Feature: Base platform - Domains configuration
       | Fraud - Payment B2BC           | Fraud        | PF_B2BC                  |
       | Fraud - Payment VPL            | Fraud        | PF_VPL                   |
       | Fraud - Payment CC             | Fraud        | PF_CC                    |
+
+  @Visa_Regression @Visa_Smoke
+  Scenario Outline: Check if the specific domain is configured
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Administration->Authorisation->Domains"
+    Then I open the expected "<Domain>"
+    And I check for presence of the following domain with its parent on edit domain screen
+      | <ParentDomain> | <Domain> | <Code> |
+
+    Examples:
+      | Domain                | ParentDomain | Code    |
+      | WLM                   | Top Level    | WLM     |
+      | Sanctions & PEP       | WLM          | WLM_PEP |
+      | Transaction Filtering | WLM          | WLM_TRA |
+      | Fraud                 | Top Level    | FRAUD   |
+      | Fraud - Payment       | Fraud        | EPF     |
+      | Fraud - Payment B2BC  | Fraud        | PF_B2BC |
+      | Fraud - Payment VPL   | Fraud        | PF_VPL  |
+      | Fraud - Payment CC    | Fraud        | PF_CC   |

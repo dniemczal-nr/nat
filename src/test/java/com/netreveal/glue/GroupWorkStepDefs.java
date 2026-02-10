@@ -308,6 +308,12 @@ public class GroupWorkStepDefs {
         allCasesPage.clickOnFirstCaseName();
     }
 
+    @When("^I click on first production configuration to see shared list on Configuration Detail Page$")
+    public void iClickOnFirstProductionConfigurationToSeeSharedList() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.clickOnFirstConfiguration();
+    }
+
     @When("^I select the first not locked Case on All Cases Page$")
     public void iSelectTheFirstNotLockedCaseOnAllCasesPage() throws InterruptedException {
         allCasesPage = AllCasesPage.initAllCasesPage();

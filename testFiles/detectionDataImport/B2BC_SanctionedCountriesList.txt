@@ -1,0 +1,6 @@
+country_code,orgunit_code,crook_country_flag,tax_haven_flag,highrisk_flag,fatf_flag,narcotic_flag,ofac_flag,suspicious_flag,europe_flag,terroristhaven_flag,amlcb_risk_flag,humantraffic_flag,wildlife_flag,risk_weight
+CN,B2BC,,,,,,Y,,,,,,,50
+PL,B2BC,,,,,,Y,,,,,,,50
+NO,B2BC,,,,,,Y,,,,,,,25
+IR,B2BC,,,,,,Y,,,,,,,75
+AF,B2BC,,,,,,Y,,,,,,,150
