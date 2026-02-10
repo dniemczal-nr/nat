@@ -1,14 +1,13 @@
-#mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
+#mvn clean verify -Dtags="@VISA_Smoke" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@Positive_Scenario  @PF @B2BC @static_test @LMDetectionMonitoring @JIRA-VSAML-2459 @JIRA-VSAML-2458
-
+@PaymentFraud_LMDetectionMonitoring @VISA_Regression
 Feature: Verify Monitoring Lists in Fraud Payment Lists
 
   Background:
     Given I open NetReveal Environment
 
-  @ValidateMonitoringListsExist @Positive_Scenario
-  Scenario Outline: Validate Monitoring Lists in Fraud Payment
+  @ValidateMonitoringListsExist @Positive_Scenario @VISA_Smoke
+  Scenario Outline: Validate Monitoring Lists in Fraud Payment for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - PF B2BC->Shared List Manager"
@@ -24,12 +23,12 @@ Feature: Verify Monitoring Lists in Fraud Payment Lists
     Then I assert that I can see any element with text "<ListDisplayName>"
 
     Examples:
-      | ListDisplayName        |
-      | CustomerMonitoringList |
-      | AccountMonitoringList  |
+      | ListDisplayName        | jiraId     |
+      | CustomerMonitoringList | VSAML-2458 |
+      | AccountMonitoringList  | VSAML-2459 |
 
-  @ValidateColumnDetailForEachMonitoringList @Positive_Scenario
-  Scenario Outline: Validate Shared Lists Dispaly a Following Columns for Customer Monitoring List
+  @ValidateColumnDetailForEachMonitoringList @Positive_Scenario @VISA_Smoke
+  Scenario Outline: Validate Shared Lists Dispaly a Following Columns for Customer Monitoring List for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - PF B2BC->Shared List Manager"
@@ -81,11 +80,11 @@ Feature: Verify Monitoring Lists in Fraud Payment Lists
       | No                   | shared_list_column_key_column| 5          | Columns            |
 
     Examples:
-      | ListDisplayName        |
-      | CustomerMonitoringList |
+      | ListDisplayName        | jiraId     |
+      | CustomerMonitoringList | VSAML-2458 |
 
-  @ValidateColumnDetailForEachMonitoringList @Positive_Scenario
-  Scenario Outline: Validate Shared Lists Dispaly a Following Columns for Customer Monitoring List
+  @ValidateColumnDetailForEachMonitoringList @Positive_Scenario @VISA_Smoke
+  Scenario Outline: Validate Shared Lists Dispaly a Following Columns for Customer Monitoring List for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - PF B2BC->Shared List Manager"
@@ -138,11 +137,11 @@ Feature: Verify Monitoring Lists in Fraud Payment Lists
 
 
     Examples:
-      | ListDisplayName        |
-      | AccountMonitoringList |
+      | ListDisplayName       | jiraId |
+      | AccountMonitoringList | VSAML-2459 |
 
   @ValidateMonitoringListImport @Positive_Scenario
-  Scenario Outline: Verify that the Info List data can be imported
+  Scenario Outline: Verify that the Info List data can be imported for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - PF B2BC->Shared List Manager"
@@ -161,12 +160,12 @@ Feature: Verify Monitoring Lists in Fraud Payment Lists
     And I click radio button with label: "Comma"
     Then I click button with label: "Import"
     Examples:
-      | ListDisplayName        | fileSourcePath                                             |
-      | CustomerMonitoringList | testFiles/detectionDataImport/CustomerMonitoringList.txt |
-      | AccountMonitoringList  | testFiles/detectionDataImport/AccountMonitoringList.txt     |
+      | ListDisplayName        | fileSourcePath                                           | jiraId     |
+      | CustomerMonitoringList | testFiles/detectionDataImport/CustomerMonitoringList.txt | VSAML-2458 |
+      | AccountMonitoringList  | testFiles/detectionDataImport/AccountMonitoringList.txt  | VSAML-2459 |
 
-  @ValidateMonitoringListExport @Positive_Scenario
-  Scenario Outline: Verify that the Info List data can be exported
+  @ValidateMonitoringListExport @Positive_Scenario @VISA_Smoke
+  Scenario Outline: Verify that the Info List data can be exported for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - PF B2BC->Shared List Manager"
@@ -188,12 +187,12 @@ Feature: Verify Monitoring Lists in Fraud Payment Lists
     Then I click button with label: "Export"
     Examples:
 
-      | ListDisplayName        |
-      | CustomerMonitoringList |
-      | AccountMonitoringList  |
+      | ListDisplayName        | jiraId |
+      | CustomerMonitoringList | VSAML-2458 |
+      | AccountMonitoringList  | VSAML-2459 |
 
-  @ValidateColumnValueWithNull @Negative_Scenario
-  Scenario Outline: Verify message for Nullable = No columns
+  @ValidateColumnValueWithNull @Negative_Scenario @VISA_Smoke
+  Scenario Outline: Verify message for Nullable = No columns for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - PF B2BC->Shared List Manager"
@@ -211,13 +210,13 @@ Feature: Verify Monitoring Lists in Fraud Payment Lists
     And I click icon button with hint: "OK"
     Then I see warning containing message: "<ExpectedMessage>"
     Examples:
-      | ListDisplayName        | ExpectedMessage                                                                                                                                               |
-      | CustomerMonitoringList | SCM-40004 - The following columns must be given values before the row can be saved: ORGUNIT_CODE, BANK_BIC, ENTITY_ID, EFFECTIVE_DATE_FROM, EFFECTIVE_DATE_TO |
-      | AccountMonitoringList  | SCM-40004 - The following columns must be given values before the row can be saved: ORGUNIT_CODE, BANK_BIC, ENTITY_ID, EFFECTIVE_DATE_FROM, EFFECTIVE_DATE_TO |
+      | ListDisplayName        | ExpectedMessage                                                                                                                                               | jiraId |
+      | CustomerMonitoringList | SCM-40004 - The following columns must be given values before the row can be saved: ORGUNIT_CODE, BANK_BIC, ENTITY_ID, EFFECTIVE_DATE_FROM, EFFECTIVE_DATE_TO | VSAML-2458 |
+      | AccountMonitoringList  | SCM-40004 - The following columns must be given values before the row can be saved: ORGUNIT_CODE, BANK_BIC, ENTITY_ID, EFFECTIVE_DATE_FROM, EFFECTIVE_DATE_TO | VSAML-2459 |
 
 
-  @ValidateEditSaveForColumnReadOnlyNO @Positive_Scenario
-  Scenario Outline: Verify that Read Only = No - Such columns can be edited and saved
+  @ValidateEditSaveForColumnReadOnlyNO @Positive_Scenario @VISA_Smoke
+  Scenario Outline: Verify that Read Only = No - Such columns can be edited and saved for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - PF B2BC->Shared List Manager"
@@ -238,6 +237,6 @@ Feature: Verify Monitoring Lists in Fraud Payment Lists
     And I click icon button with hint: "OK"
     Then I see warning containing message: "<ExpectedMessage>"
     Examples:
-      | ListDisplayName        | ExpectedMessage        |
-      | CustomerMonitoringList | Row saved successfully |
-      | AccountMonitoringList  | Row saved successfully |
+      | ListDisplayName        | ExpectedMessage        | jiraId |
+      | CustomerMonitoringList | Row saved successfully | VSAML-2458 |
+      | AccountMonitoringList  | Row saved successfully | VSAML-2459 |
