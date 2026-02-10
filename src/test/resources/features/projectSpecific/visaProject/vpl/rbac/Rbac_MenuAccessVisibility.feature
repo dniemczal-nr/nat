@@ -3,6 +3,7 @@
 @VisaNetReveal
 @VisaNetRevealMenuItemsRBAC
 @VisaVplMenuVisibility
+@Visa_Regression
 
 Feature: Test of accessibility of NetReveal menu items for VPL users
 
@@ -16,11 +17,15 @@ Feature: Test of accessibility of NetReveal menu items for VPL users
     When I open menu item: "<page>" - step "<isStepActive>" active
     Then I assert that the title of the page contains: "<title>" - step "<isStepActive>" active
 
+    @MenuItems_VisaVplSanctionsManagerUser @Visa_Smoke
+    Examples:
+      | user           | page                                                       | title                                    | isItemAvailable | isStepActive |
+      | test_vpl_sm_01 | My Work->Home                                              | Home Page                                | is              | is           |
+
     @MenuItems_VisaVplSanctionsManagerUser
     Examples:
       | user           | page                                                       | title                                    | isItemAvailable | isStepActive |
       | test_vpl_sm_01 | My Work                                                    |                                          | is              | is not       |
-      | test_vpl_sm_01 | My Work->Home                                              | Home Page                                | is              | is           |
       | test_vpl_sm_01 | My Work->My Alerts                                         |                                          | is              | is not       |
       | test_vpl_sm_01 | My Work->My Alerts->My Active Alerts                       | My Alerts - Generic View                 | is              | is           |
       | test_vpl_sm_01 | My Work->My Alerts->Create Alert                           | Create Alert                             | is              | is           |
@@ -70,11 +75,15 @@ Feature: Test of accessibility of NetReveal menu items for VPL users
       | test_vpl_sm_01 | Administration->Queuing and Routing->Manage Expressions    | Manage Expressions                       | is              | is           |
       | test_vpl_sm_01 | Administration->Queuing and Routing->Reload Configuration  | Home Page                                | is              | is           |
 
+    @MenuItems_VisaVplSanctionsAnalystUser @Visa_Smoke
+    Examples:
+      | user           | page                                               | title                        | isItemAvailable | isStepActive |
+      | test_vpl_sa_01 | My Work->Home                                      | Home Page                    | is              | is           |
+
     @MenuItems_VisaVplSanctionsAnalystUser
     Examples:
       | user           | page                                               | title                        | isItemAvailable | isStepActive |
       | test_vpl_sa_01 | My Work                                            |                              | is              | is           |
-      | test_vpl_sa_01 | My Work->Home                                      | Home Page                    | is              | is           |
       | test_vpl_sa_01 | My Work->My Alerts                                 |                              | is              | is not       |
       | test_vpl_sa_01 | My Work->My Alerts->My Active Alerts               | My Alerts                    | is              | is           |
       | test_vpl_sa_01 | My Work->My Alerts->Create Alert                   | Create Alert                 | is              | is           |
@@ -106,11 +115,15 @@ Feature: Test of accessibility of NetReveal menu items for VPL users
       | test_vpl_sa_01 | Administration->Queuing and Routing                |                              | is              | is not       |
       | test_vpl_sa_01 | Administration->Queuing and Routing->Manage Queues | Manage Queues                | is              | is           |
 
+    @MenuItems_VisaVplQaQcUser @Visa_Smoke
+    Examples:
+      | user           | page                                                           | title                        | isItemAvailable | isStepActive |
+      | test_vpl_qa_01 | Group Work->All Alerts                                         | Search Alerts - Generic View | is              | is           |
+
     @MenuItems_VisaVplQaQcUser
     Examples:
       | user           | page                                                           | title                        | isItemAvailable | isStepActive |
       | test_vpl_qa_01 | Group Work                                                     |                              | is              | is not       |
-      | test_vpl_qa_01 | Group Work->All Alerts                                         | Search Alerts - Generic View | is              | is           |
       | test_vpl_qa_01 | Group Work->All Cases                                          | Search All Cases             | is              | is           |
       | test_vpl_qa_01 | Back Office                                                    |                              | is              | is not       |
       | test_vpl_qa_01 | Back Office->Subjects                                          |                              | is              | is not       |
@@ -134,12 +147,16 @@ Feature: Test of accessibility of NetReveal menu items for VPL users
       | test_vpl_qa_01 | Command And Control                                            |                              | is              | is not       |
       | test_vpl_qa_01 | Command And Control->Report Builder                            | Report Builder               | is              | is           |
 
+    @MenuItems_VisaVplComplianceBusinessAdministratorUser @Visa_Smoke
+    Examples:
+      | user            | page                                                                      | title                                               | isItemAvailable | isStepActive |
+      | test_vpl_cba_01 | Administration->Authentication->Users                                     | Users                                               | is              | is           |
+
     @MenuItems_VisaVplComplianceBusinessAdministratorUser
     Examples:
       | user            | page                                                                      | title                                               | isItemAvailable | isStepActive |
       | test_vpl_cba_01 | Administration                                                            |                                                     | is              | is not       |
       | test_vpl_cba_01 | Administration->Authentication                                            |                                                     | is              | is not       |
-      | test_vpl_cba_01 | Administration->Authentication->Users                                     | Users                                               | is              | is           |
       | test_vpl_cba_01 | Administration->Authentication->Create User                               | Create User                                         | is              | is           |
       | test_vpl_cba_01 | Administration->Authentication->Groups                                    | Groups                                              | is              | is           |
       | test_vpl_cba_01 | Administration->Authentication->Create Group                              | Create Group                                        | is              | is           |
@@ -291,11 +308,15 @@ Feature: Test of accessibility of NetReveal menu items for VPL users
       | test_vpl_cba_01 | Services Manager->Acquisition Progress                                    | Acquisition Progress                                | is              | is           |
       | test_vpl_cba_01 | Services Manager->AMLORCH Job Run                                         | AMLORCH Job Run                                     | is              | is           |
 
+    @MenuItems_VisaVplReadOnlyUser @Visa_Smoke
+    Examples:
+      | user           | page                                  | title                        | isItemAvailable | isStepActive |
+      | test_vpl_ro_01 | Group Work->All Alerts                | Search Alerts - Generic View | is              | is           |
+
     @MenuItems_VisaVplReadOnlyUser
     Examples:
       | user           | page                                  | title                        | isItemAvailable | isStepActive |
       | test_vpl_ro_01 | Group Work                            |                              | is              | is not       |
-      | test_vpl_ro_01 | Group Work->All Alerts                | Search Alerts - Generic View | is              | is           |
       | test_vpl_ro_01 | Group Work->All Cases                 | Search All Cases             | is              | is           |
       | test_vpl_ro_01 | Dashboards->Alerts Dashboard          | Alerts Dashboard             | is              | is           |
       | test_vpl_ro_01 | Dashboards->Cases Dashboard           | Cases Dashboard              | is              | is           |
@@ -303,11 +324,15 @@ Feature: Test of accessibility of NetReveal menu items for VPL users
       | test_vpl_ro_01 | Dashboards->Fraud Detection Dashboard | Fraud Detection Dashboard    | is              | is           |
       | test_vpl_ro_01 | Dashboards->Fraud Payments Dashboard  | Payments Dashboard           | is              | is           |
 
+    @MenuItems_VisaVplBusinessAdministratorUser @Visa_Smoke
+    Examples:
+      | user           | page                                      | title                              | isItemAvailable | isStepActive |
+      | test_vpl_ba_01 | Command And Control->Configuration        | Command And Control - Channel List | is              | is           |
+
     @MenuItems_VisaVplBusinessAdministratorUser
     Examples:
       | user           | page                                      | title                              | isItemAvailable | isStepActive |
       | test_vpl_ba_01 | Command And Control                       |                                    | is              | is not       |
-      | test_vpl_ba_01 | Command And Control->Configuration        | Command And Control - Channel List | is              | is           |
       | test_vpl_ba_01 | Command And Control->Export Configuration | Command And Control - Export       | is              | is           |
       | test_vpl_ba_01 | Command And Control->Import Configuration | Import Configuration               | is              | is           |
       | test_vpl_ba_01 | Command And Control->Reload Configuration |                                    | is              | is not       |

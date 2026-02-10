@@ -3,6 +3,7 @@
 @VisaNetReveal
 @VisaNetRevealMenuItemsRBAC
 @VisaB2bcMenuVisibility
+@Visa_Regression
 
 Feature: Test of accessibility of NetReveal menu items for B2BC users
 
@@ -16,11 +17,15 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
     When I open menu item: "<page>" - step "<isStepActive>" active
     Then I assert that the title of the page contains: "<title>" - step "<isStepActive>" active
 
+    @MenuItems_VisaB2bcSanctionsManagerUser @Visa_Smoke
+    Examples:
+      | user            | page                                                       | title                                    | isItemAvailable | isStepActive |
+      | test_b2bc_sm_02 | My Work->Home                                              | Home Page                                | is              | is           |
+
     @MenuItems_VisaB2bcSanctionsManagerUser
     Examples:
       | user            | page                                                       | title                                    | isItemAvailable | isStepActive |
       | test_b2bc_sm_02 | My Work                                                    |                                          | is              | is not       |
-      | test_b2bc_sm_02 | My Work->Home                                              | Home Page                                | is              | is           |
       | test_b2bc_sm_02 | My Work->My Alerts                                         |                                          | is              | is not       |
       | test_b2bc_sm_02 | My Work->My Alerts->My Active Alerts                       | My Alerts                                | is              | is           |
       | test_b2bc_sm_02 | My Work->My Alerts->Create Alert                           | Create Alert                             | is              | is           |
@@ -70,11 +75,15 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_sm_02 | Administration->Queuing and Routing->Manage Expressions    | Manage Expressions                       | is              | is           |
       | test_b2bc_sm_02 | Administration->Queuing and Routing->Reload Configuration  |                                          | is              | is not       |
 
+    @MenuItems_VisaB2bcSanctionsAnalystUser @Visa_Smoke
+    Examples:
+      | user            | page                                               | title               | isItemAvailable | isStepActive |
+      | test_b2bc_sa_01 | My Work->Home                                      | Home Page           | is              | is           |
+
     @MenuItems_VisaB2bcSanctionsAnalystUser
     Examples:
       | user            | page                                               | title               | isItemAvailable | isStepActive |
       | test_b2bc_sa_01 | My Work                                            |                     | is              | is           |
-      | test_b2bc_sa_01 | My Work->Home                                      | Home Page           | is              | is           |
       | test_b2bc_sa_01 | My Work->My Alerts                                 |                     | is              | is not       |
       | test_b2bc_sa_01 | My Work->My Alerts->My Active Alerts               | My Alerts           | is              | is           |
       | test_b2bc_sa_01 | My Work->My Alerts->Create Alert                   | Create Alert        | is              | is           |
@@ -102,11 +111,15 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_sa_01 | Administration->Queuing and Routing                |                     | is              | is not       |
       | test_b2bc_sa_01 | Administration->Queuing and Routing->Manage Queues | Manage Queues       | is              | is           |
 
+    @MenuItems_VisaB2bcQaQcUser @Visa_Smoke
+    Examples:
+      | user            | page                                                           | title                       | isItemAvailable | isStepActive |
+      | test_b2bc_qa_01 | Group Work->All Alerts                                         | Search Alerts               | is              | is           |
+
     @MenuItems_VisaB2bcQaQcUser
     Examples:
       | user            | page                                                           | title                       | isItemAvailable | isStepActive |
       | test_b2bc_qa_01 | Group Work                                                     |                             | is              | is not       |
-      | test_b2bc_qa_01 | Group Work->All Alerts                                         | Search Alerts               | is              | is           |
       | test_b2bc_qa_01 | Group Work->All Cases                                          | Search All Cases            | is              | is           |
       | test_b2bc_qa_01 | Back Office                                                    |                             | is              | is not       |
       | test_b2bc_qa_01 | Back Office->Subjects                                          |                             | is              | is not       |
@@ -130,12 +143,16 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_qa_01 | Command And Control                                            |                             | is              | is not       |
       | test_b2bc_qa_01 | Command And Control->Report Builder                            | Report Builder              | is              | is           |
 
+    @MenuItems_VisaB2bcComplianceBusinessAdministratorUser @Visa_Smoke
+    Examples:
+      | user             | page                                                                      | title                                               | isItemAvailable | isStepActive |
+      | test_b2bc_cba_01 | Administration->Authentication->Users                                     | Users                                               | is              | is           |
+
     @MenuItems_VisaB2bcComplianceBusinessAdministratorUser
     Examples:
       | user             | page                                                                      | title                                               | isItemAvailable | isStepActive |
       | test_b2bc_cba_01 | Administration                                                            |                                                     | is              | is not       |
       | test_b2bc_cba_01 | Administration->Authentication                                            |                                                     | is              | is not       |
-      | test_b2bc_cba_01 | Administration->Authentication->Users                                     | Users                                               | is              | is           |
       | test_b2bc_cba_01 | Administration->Authentication->Create User                               | Create User                                         | is              | is           |
       | test_b2bc_cba_01 | Administration->Authentication->Groups                                    | Groups                                              | is              | is           |
       | test_b2bc_cba_01 | Administration->Authentication->Create Group                              | Create Group                                        | is              | is           |
@@ -287,11 +304,15 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_cba_01 | Services Manager->Acquisition Progress                                    | Acquisition Progress                                | is              | is           |
       | test_b2bc_cba_01 | Services Manager->AMLORCH Job Run                                         | AMLORCH Job Run                                     | is              | is           |
 
+    @MenuItems_VisaB2bcReadOnlyUser @Visa_Smoke
+    Examples:
+      | user            | page                                  | title                     | isItemAvailable | isStepActive |
+      | test_b2bc_ro_01 | Group Work->All Alerts                | Search Alerts             | is              | is           |
+
     @MenuItems_VisaB2bcReadOnlyUser
     Examples:
       | user            | page                                  | title                     | isItemAvailable | isStepActive |
       | test_b2bc_ro_01 | Group Work                            |                           | is              | is not       |
-      | test_b2bc_ro_01 | Group Work->All Alerts                | Search Alerts             | is              | is           |
       | test_b2bc_ro_01 | Group Work->All Cases                 | Search All Cases          | is              | is           |
       | test_b2bc_ro_01 | Dashboards->Alerts Dashboard          | Alerts Dashboard          | is              | is           |
       | test_b2bc_ro_01 | Dashboards->Cases Dashboard           | Cases Dashboard           | is              | is           |
