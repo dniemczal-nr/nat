@@ -3078,4 +3078,58 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             Assert.assertTrue(actualDataList.contains(expectedData));
         }
     }
+
+    @Then("^I assert table with id: \"([^\"]*)\" contains in any row values:$")
+    public void iAssertTableWithIdContainsInAnyRowValues(String tableId, DataTable dataTable) {
+        WebElement table = driver.findElement(By.id(tableId));
+        List<WebElement> rows = table.findElements(By.xpath(".//tbody/tr"));
+
+        List<List<String>> expectedRows = dataTable.asLists(String.class);
+
+        // For each expected row of values, check if exactly matching row exists
+        for (List<String> expectedRowValues : expectedRows) {
+            boolean foundMatchingRow = false;
+            StringBuilder debugInfo = new StringBuilder();
+            debugInfo.append("Looking for row with values: ").append(expectedRowValues).append("\n");
+
+            // Check each table row for exact match
+            for (int rowIndex = 0; rowIndex < rows.size(); rowIndex++) {
+                WebElement row = rows.get(rowIndex);
+                List<WebElement> cells = row.findElements(By.tagName("td"));
+
+                List<String> actualRowValues = new ArrayList<>();
+                for (WebElement cell : cells) {
+                    actualRowValues.add(cell.getText().trim());
+                }
+
+                debugInfo.append("Checking table row ").append(rowIndex + 1).append(": ").append(actualRowValues).append("\n");
+
+                // Check for exact match: same number of columns and all values match exactly
+                if (actualRowValues.size() == expectedRowValues.size()) {
+                    boolean exactMatch = true;
+                    for (int i = 0; i < expectedRowValues.size(); i++) {
+                        if (!actualRowValues.get(i).equals(expectedRowValues.get(i))) {
+                            exactMatch = false;
+                            break;
+                        }
+                    }
+
+                    if (exactMatch) {
+                        foundMatchingRow = true;
+                        debugInfo.append("Found exact matching row at index ").append(rowIndex + 1).append("\n");
+                        break;
+                    }
+                }
+            }
+
+            // Fail the test if no exact matching row was found
+            if (!foundMatchingRow) {
+                debugInfo.append("ERROR: No exact matching row found for expected values: ").append(expectedRowValues);
+                System.err.println(debugInfo.toString());
+                Assert.fail("Table with id '" + tableId + "' does not contain an exact matching row for values: " + expectedRowValues +
+                           ". Expected row must have exactly " + expectedRowValues.size() + " columns with values in the exact order specified.\n" +
+                           debugInfo.toString());
+            }
+        }
+    }
 }
