@@ -1,12 +1,12 @@
-#mvn clean verify -Dtags="@VISA_Smoke" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
+#mvn clean verify -Dtags="@Visa_Smoke" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@PaymentFraud_LMDetectionMonitoring @VISA_Regression
+@PaymentFraud_LMDetectionMonitoring @Visa_Regression
 Feature: Verify Monitoring Lists in Fraud Payment Lists
 
   Background:
     Given I open NetReveal Environment
 
-  @ValidateMonitoringListsExist @Positive_Scenario @VISA_Smoke
+  @ValidateMonitoringListsExist @Positive_Scenario @Visa_Smoke
   Scenario Outline: Validate Monitoring Lists in Fraud Payment for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -27,7 +27,7 @@ Feature: Verify Monitoring Lists in Fraud Payment Lists
       | CustomerMonitoringList | VSAML-2458 |
       | AccountMonitoringList  | VSAML-2459 |
 
-  @ValidateColumnDetailForEachMonitoringList @Positive_Scenario @VISA_Smoke
+  @ValidateColumnDetailForEachMonitoringList @Positive_Scenario @Visa_Smoke
   Scenario Outline: Validate Shared Lists Dispaly a Following Columns for Customer Monitoring List for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -83,7 +83,7 @@ Feature: Verify Monitoring Lists in Fraud Payment Lists
       | ListDisplayName        | jiraId     |
       | CustomerMonitoringList | VSAML-2458 |
 
-  @ValidateColumnDetailForEachMonitoringList @Positive_Scenario @VISA_Smoke
+  @ValidateColumnDetailForEachMonitoringList @Positive_Scenario @Visa_Smoke
   Scenario Outline: Validate Shared Lists Dispaly a Following Columns for Customer Monitoring List for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -164,7 +164,7 @@ Feature: Verify Monitoring Lists in Fraud Payment Lists
       | CustomerMonitoringList | testFiles/detectionDataImport/CustomerMonitoringList.txt | VSAML-2458 |
       | AccountMonitoringList  | testFiles/detectionDataImport/AccountMonitoringList.txt  | VSAML-2459 |
 
-  @ValidateMonitoringListExport @Positive_Scenario @VISA_Smoke
+  @ValidateMonitoringListExport @Positive_Scenario @Visa_Smoke
   Scenario Outline: Verify that the Info List data can be exported for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -191,7 +191,7 @@ Feature: Verify Monitoring Lists in Fraud Payment Lists
       | CustomerMonitoringList | VSAML-2458 |
       | AccountMonitoringList  | VSAML-2459 |
 
-  @ValidateColumnValueWithNull @Negative_Scenario @VISA_Smoke
+  @ValidateColumnValueWithNull @Negative_Scenario @Visa_Smoke
   Scenario Outline: Verify message for Nullable = No columns for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -215,7 +215,7 @@ Feature: Verify Monitoring Lists in Fraud Payment Lists
       | AccountMonitoringList  | SCM-40004 - The following columns must be given values before the row can be saved: ORGUNIT_CODE, BANK_BIC, ENTITY_ID, EFFECTIVE_DATE_FROM, EFFECTIVE_DATE_TO | VSAML-2459 |
 
 
-  @ValidateEditSaveForColumnReadOnlyNO @Positive_Scenario @VISA_Smoke
+  @ValidateEditSaveForColumnReadOnlyNO @Positive_Scenario @Visa_Smoke
   Scenario Outline: Verify that Read Only = No - Such columns can be edited and saved for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
