@@ -3108,7 +3108,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 if (actualRowValues.size() == expectedRowValues.size()) {
                     boolean exactMatch = true;
                     for (int i = 0; i < expectedRowValues.size(); i++) {
-                        if (!actualRowValues.get(i).equals(expectedRowValues.get(i))) {
+                        String expectedValue = expectedRowValues.get(i);
+                        String actualValue = actualRowValues.get(i);
+
+                        // Normalize null and empty strings for comparison
+                        String normalizedExpected = (expectedValue == null) ? "" : expectedValue;
+                        String normalizedActual = (actualValue == null) ? "" : actualValue;
+
+                        if (!normalizedActual.equals(normalizedExpected)) {
                             exactMatch = false;
                             break;
                         }
