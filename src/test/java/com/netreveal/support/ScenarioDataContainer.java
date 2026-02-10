@@ -62,6 +62,10 @@ public class ScenarioDataContainer {
         this.alertCheckEntryList = alertCheckEntryList;
     }
 
+    public void clearAlertCheckEntries() {
+        this.alertCheckEntryList = new ArrayList<>();
+    }
+
     public List<AlertCheckEntry> getAlertCheckEntries() {
         return alertCheckEntryList;
     }

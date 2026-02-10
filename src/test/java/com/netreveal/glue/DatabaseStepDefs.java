@@ -100,6 +100,25 @@ public class DatabaseStepDefs {
         }
     }
 
+    @When("I get from DB and store CDD alerts generated from remembered CUSTOMERS file after date from "
+            + "{string} file located in {string} test files directory - if initial Batch Acquisition is done")
+    public void iGetFromDbAndStoreCddAlertsGeneratedFromRemCustFileAfterDateFromFileLocInTestFilesDirIfBatchDone(
+            String saveDateFileName,
+            String saveDateFileSource) {
+        if (scenarioDataContainer.getValue("acquisitionDone").equals("true")) {
+            String saveDateFileSourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(saveDateFileSource);
+            String fileName = scenarioDataContainer.getValue("rememberedFileName");
+            databaseDataHandler.getFromDbAndStoreCddAlertsDataGeneratedInBatchProcessAfterDate(
+                    testDataHandler.getListOfCustomersIdsFromCustomersFile(fileName), testDataHandler.readLocalFile(
+                            saveDateFileSourcePath + File.separator + saveDateFileName));
+        }
+    }
+
+    @When("I clear any alert data previously retrieved from the DB")
+    public void iClearAnyAlertDataPreviouslyRetreivedFromDb() {
+        scenarioDataContainer.clearAlertCheckEntries();
+    }
+
     @When("I check if any alerts associated with remembered CustomersIds list still exist in DB")
     public void iGetFromDbAndStoreListOfAlertsAssociatedWithRememberedCustomersIdsListThatHaveEverBeenGenerated() {
         databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(
@@ -108,6 +127,102 @@ public class DatabaseStepDefs {
             scenarioDataContainer.putValue("doOldAlertsExists", "yes");
         } else {
             scenarioDataContainer.putValue("doOldAlertsExists", "no");
+        }
+    }
+
+    @Then("I wait up to {int} seconds for alerts to appear in the DB - if the initial Batch Acquisition has completed")
+    public void iWaitSecondsIfAnyWlmAlertsFromDbAppearedIfInitialBatchAcquisitionIsDone(int maxWaitTimeInSeconds) {
+        if (scenarioDataContainer.getValue("acquisitionDone").equals("true")) {
+
+            for (int count = 0; count <= maxWaitTimeInSeconds; count++) {
+                int size = 0;
+                try {
+                    size = (scenarioDataContainer.getAlertCheckEntries() == null) ? 0 : scenarioDataContainer.getAlertCheckEntries().size();
+                } catch (Exception e) {
+                    size = 0;
+                }
+
+                if (size > 0) {
+                    break;
+                } else {
+                    if (count == maxWaitTimeInSeconds) {
+                        logger.warn("No Alert Check Entries were found after waiting {} seconds.", maxWaitTimeInSeconds);
+                    } else {
+                        logger.info("Checking for WLM alerts in DB - attempt No: {}", count);
+                        utils.waitFor("1");
+                    }
+                }
+            }
+
+            boolean moreThanZeroEntries = scenarioDataContainer.getAlertCheckEntries() != null
+                    && scenarioDataContainer.getAlertCheckEntries().size() > 0;
+            String info;
+            if (moreThanZeroEntries) {
+                info = "There are " + scenarioDataContainer.getAlertCheckEntries().size()
+                        + " Alert Entries stored. \n"
+                        + " Example SubjectId: " + scenarioDataContainer.getAlertCheckEntries().get(0).getSubjectId()
+                        + "\n Example AlertId: " + scenarioDataContainer.getAlertCheckEntries().get(1).getAlertId();
+                logger.info(info);
+                assertWithMessage(info).that(true).isTrue();
+            } else {
+                info = "No Alert Check Entries were found after waiting " + maxWaitTimeInSeconds + " seconds.";
+                logger.error(info);
+                assertWithMessage(info).that(false).isTrue();
+            }
+            Allure.addAttachment("Alert check details", info);
+        } else {
+            String info = "Initial batch acquisition probably has not been done.";
+            logger.error(info);
+            Allure.addAttachment("INFO", info);
+            assertWithMessage(info).that(false).isTrue();
+        }
+    }
+
+    @Then("I wait up to {int} seconds for CDD alerts to appear in the DB - if the initial Batch Acquisition has completed")
+    public void iWaitSecondsIfAnyCddAlertsFromDbAppearedIfInitialBatchAcquisitionIsDone(int maxWaitTimeInSeconds) {
+        if (scenarioDataContainer.getValue("acquisitionDone").equals("true")) {
+
+            for (int count = 0; count <= maxWaitTimeInSeconds; count++) {
+                int size = 0;
+                try {
+                    size = (scenarioDataContainer.getAlertCheckEntries() == null) ? 0 : scenarioDataContainer.getAlertCheckEntries().size();
+                } catch (Exception e) {
+                    size = 0;
+                }
+
+                if (size > 0) {
+                    break;
+                } else {
+                    if (count == maxWaitTimeInSeconds) {
+                        logger.warn("No Alert Check Entries were found after waiting {} seconds.", maxWaitTimeInSeconds);
+                    } else {
+                        logger.info("Checking for WLM alerts in DB - attempt No: {}", count);
+                        utils.waitFor("1");
+                    }
+                }
+            }
+
+            boolean moreThanZeroEntries = scenarioDataContainer.getAlertCheckEntries() != null
+                    && scenarioDataContainer.getAlertCheckEntries().size() > 0;
+            String info;
+            if (moreThanZeroEntries) {
+                info = "There are " + scenarioDataContainer.getAlertCheckEntries().size()
+                        + " Alert Check Entries stored. \n"
+                        + " Example SubjectId: " + scenarioDataContainer.getAlertCheckEntries().get(0).getSubjectId()
+                        + "\n Example AlertId: " + scenarioDataContainer.getAlertCheckEntries().get(1).getAlertId();
+                logger.info(info);
+                assertWithMessage(info).that(true).isTrue();
+            } else {
+                info = "No Alert Check Entries were found after waiting " + maxWaitTimeInSeconds + " seconds.";
+                logger.error(info);
+                assertWithMessage(info).that(false).isTrue();
+            }
+            Allure.addAttachment("Alert check details", info);
+        } else {
+            String info = "Initial batch acquisition probably has not been done.";
+            logger.error(info);
+            Allure.addAttachment("INFO", info);
+            assertWithMessage(info).that(false).isTrue();
         }
     }
 
@@ -238,14 +353,12 @@ public class DatabaseStepDefs {
             scenarioDataContainer.putValue("acquisitionDone", "true");
             info = "Initial Automatic " + entityTypeFile + " Batch Acquisition has already been done "
                     + "after last environment build. ";
-            logger.info(info);
-            Allure.addAttachment("Additional information",  info);
         } else {
             info = "Initial Automatic " + entityTypeFile + " Batch Acquisition has NOT been done yet.";
             scenarioDataContainer.putValue("acquisitionDone", "false");
-            logger.info(info);
-            Allure.addAttachment("Additional information",  info);
         }
+        logger.info(info);
+        Allure.addAttachment("Details", info);
     }
 
     @When("I check CURRENTDAY date in NetReveal DB & store it")
