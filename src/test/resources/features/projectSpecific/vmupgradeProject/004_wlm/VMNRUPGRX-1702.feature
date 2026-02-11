@@ -4,7 +4,6 @@
 @wlm_regression
 @full_regression
 
-
 Feature: [VMNRUPGRX-1702] - Pop up screen is available for the field 'IET Entity score' in the Alert management section in WLM alert detail screen
 
   Background:
@@ -19,14 +18,14 @@ Feature: [VMNRUPGRX-1702] - Pop up screen is available for the field 'IET Entity
       | field                | value      |
       | Alert ID             | W%       |
       | Created Between/From | 01/01/2015 |
-    Then I select the first not locked alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I click element by id: "VMWLM_BatchAlertDetails_Section_EimInt_v47tab"
     And I click element by id: "popup_null__WLM_IETEntityScore__WLM_AlertContributions"
     Then I assert that I can see any element with text "Scenario name"
-    Then I assert that I can see any element with text "Info"
-    Then I assert that I can see any element with text "Dimension"
-    Then I assert that I can see any element with text "Score"
-
+    And I assert that I can see any element with text "Info"
+    And I assert that I can see any element with text "Dimension"
+    And I assert that I can see any element with text "Score"
+    And I logout
 
     Examples:
       | user  |
