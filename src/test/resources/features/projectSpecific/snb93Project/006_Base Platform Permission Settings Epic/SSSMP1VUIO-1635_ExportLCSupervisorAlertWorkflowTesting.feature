@@ -219,9 +219,9 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
     Then I assert that Alert status is "Under Investigation"
 
     Examples:
-      | users                | Action          | Status            | Alerts | Domain    | DataSource |
-      | export_lc_supervisor | Request Release | Release Requested | W%     | Export LC | BankTrade  |
-      | export_lc_supervisor | Request Reject  | Reject Requested  | W%     | Export LC | BankTrade  |
+      | users                  | Action          | Status            | Alerts | Domain             | DataSource  |
+      | export_lc_supervisor   | Request Release | Release Requested | W%     | Export LC | BankTrade   |
+      | export_lc_supervisor   | Request Reject  | Reject Requested  | W%     | Export LC | BankTrade   |
 
 
   Scenario Outline: 5 - Positive test Reject,Release for Export LC Supervisor from Reject Requested, Release Requested status
@@ -444,12 +444,12 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
     And I open menu item: "Group Work->All Alerts"
     And I am clearing search criteria on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value        |
-      | Date From       | 01/05/2009   |
-      | Active/Inactive | Active       |
-      | Status          | New          |
-      | Type/Sub-Type   | Export LC    |
-      | Data Source     | <DataSource> |
+      | field           | value              |
+      | Date From       | 01/05/2009         |
+      | Active/Inactive | Active             |
+      | Status          | New                |
+      | Type/Sub-Type   | Export LC |
+      | Data Source     | <DataSource>       |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     #Execute Assign action
