@@ -67,6 +67,8 @@ Feature: [VMNRUPGRX-5481] Disclosures: Move Disclosure into NCA Failure status
     And I enter value: "Summary" to text field with Id: "DISC_VM_ReportingDetails_EditReason__DISC_VM_EditReasons_SummaryReasonForSuspicion"
     And I enter value: "Transaction" to text field with Id: "DISC_VM_ReportingDetails_EditReason__DISC_VM_EditReasons_TransactionSummary"
     And I click button with label: "Validate and Save"
+    And I click on node XPath "(//a[contains(@class,'node') and contains(normalize-space(.),'Main Party')])"
+    And I click button with label: "Validate and Save"
     And I click button with label: "Validate All"
     And I click button with label: "Send for Approval"
     And I get table with name "DISC_VM_CaseDiscContent_listTable" and store in TABLE_CONTENT
