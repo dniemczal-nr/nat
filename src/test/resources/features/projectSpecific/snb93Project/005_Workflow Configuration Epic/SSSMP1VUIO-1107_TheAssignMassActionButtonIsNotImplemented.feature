@@ -413,16 +413,20 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     #Preparation of alert different then New status, that will be easily visible on Alert Search screen
     When I prepare a unique WLM TF messages from SVN file "1107_testdata.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
+    And I save the WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
+    And I save the responses to file "testFiles/MxMessages/sanity/messages/1405mxMessage.xml.out"
+    And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/1405mxMessage.xml.out"
+    And I remember the transaction ID from the response file "testFiles/MxMessages/sanity/messages/1405mxMessage.xml.out"
+    Then I clear the message queue "SNB.FROM.NETREVEAL.1"
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value   |
-      | Alert ID        | %W%     |
-      | Active/Inactive | Active  |
-      | Status          | New     |
-      | Data Source     | SarieMX |
-    And I filter results by "Realtime Message ID" column with "SSSMP1VUIO#SARIEMX#PayOps#2201" value
+      | field           | value      |
+      | Alert ID        | %W%        |
+      | Active/Inactive | Active     |
+      | Status          | New        |
+      | Message ID      | remembered |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
     And I search and select for "System User" user in "Payment Operations Investigator Group" group on the Search EIM User Page
