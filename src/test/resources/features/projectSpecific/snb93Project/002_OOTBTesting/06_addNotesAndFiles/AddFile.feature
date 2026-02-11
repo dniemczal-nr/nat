@@ -1,11 +1,11 @@
 #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-263 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
 
-@Background
 
 @snb_apps_93
 @Permission-OOTB
 @snb_apps_93_1.3.0
-@snb_apps_93_002
+#Moving to 003 for execution time saving
+@snb_apps_93_003
 
 
 Feature:  OOTB - Notes and Files - Add and delete files
