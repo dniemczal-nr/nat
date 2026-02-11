@@ -21,6 +21,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Active/Inactive      | Active              |
       | Status               | Under Investigation |
     And I wait for end of the processing
+    #
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VMCDD__uSendForInternalApproval"
