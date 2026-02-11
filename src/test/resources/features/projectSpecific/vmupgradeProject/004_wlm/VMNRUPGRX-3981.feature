@@ -29,6 +29,7 @@ Feature: [VMNRUPGRX-3981] - Verify that IET processes only WLM alerts with a "Ne
     And I click element by id: "VMWLM_AlertsSearch_LinkedTo_Static_1"
     And I enter the remembered customerId into the field with xpath "//*[@id="VMWLM_AlertsSearch__VMWLM_AlertsSearch_SubjectID_1"]"
     And I click button with label: "Search"
+    And I wait for end of the processing
     And I select the first not locked Wlm Alert on the All Alerts Page
     Then I select key action type: "Assign"
     When I am on Main Menu
@@ -44,6 +45,7 @@ Feature: [VMNRUPGRX-3981] - Verify that IET processes only WLM alerts with a "Ne
       | Created Between/From | 01/01/2015 |
     And I enter the remembered customerId into the field with xpath "//*[@id="VMWLM_AlertsSearch__VMWLM_AlertsSearch_SubjectID_1"]"
     And I click button with label: "Search"
+    And I wait for end of the processing
     And I select the first not locked Wlm Alert on the All Alerts Page
     Then I assert that Alert status is "Assigned" on Alert Details Page
     When I am on Main Menu
@@ -94,6 +96,7 @@ Feature: [VMNRUPGRX-3981] - Verify that IET processes only WLM alerts with a "Ne
       | Created Between/From | 01/01/2015 |
     And I enter the remembered customerId into the field with xpath "//*[@id="VMWLM_AlertsSearch__VMWLM_AlertsSearch_SubjectID_1"]"
     And I click button with label: "Search"
+    And I wait for end of the processing
     And I select the first not locked Wlm Alert on the All Alerts Page
     Then I assert that Alert status is "Referred" on Alert Details Page
     When I am on Main Menu
@@ -126,6 +129,7 @@ Feature: [VMNRUPGRX-3981] - Verify that IET processes only WLM alerts with a "Ne
     And I click element by id: "VMWLM_AlertsSearch_LinkedTo_Static_1"
     And I enter the remembered customerId into the field with xpath "//*[@id="VMWLM_AlertsSearch__VMWLM_AlertsSearch_SubjectID_1"]"
     And I click button with label: "Search"
+    And I wait for end of the processing
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I hove over Key Actions button
     Then I click button with label: "Ringfence"
@@ -143,6 +147,7 @@ Feature: [VMNRUPGRX-3981] - Verify that IET processes only WLM alerts with a "Ne
       | Created Between/From | 01/01/2015 |
     And I enter the remembered customerId into the field with xpath "//*[@id="VMWLM_AlertsSearch__VMWLM_AlertsSearch_SubjectID_1"]"
     And I click button with label: "Search"
+    And I wait for end of the processing
     And I select the first not locked Wlm Alert on the All Alerts Page
     Then I assert that Alert status is "Ringfenced" on Alert Details Page
     When I am on Main Menu
@@ -175,6 +180,7 @@ Feature: [VMNRUPGRX-3981] - Verify that IET processes only WLM alerts with a "Ne
     And I click element by id: "VMWLM_AlertsSearch_LinkedTo_Static_1"
     And I enter the remembered customerId into the field with xpath "//*[@id="VMWLM_AlertsSearch__VMWLM_AlertsSearch_SubjectID_1"]"
     And I click button with label: "Search"
+    And I wait for end of the processing
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I assert that Alert status is "New"
     When I am on Main Menu
@@ -190,6 +196,7 @@ Feature: [VMNRUPGRX-3981] - Verify that IET processes only WLM alerts with a "Ne
       | Created Between/From | 01/01/2015 |
     And I enter the remembered customerId into the field with xpath "//*[@id="VMWLM_AlertsSearch__VMWLM_AlertsSearch_SubjectID_1"]"
     And I click button with label: "Search"
+    And I wait for end of the processing
     And I select the first not locked Wlm Alert on the All Alerts Page
     Then I assert that Alert status is "WLM IET Disproved" on Alert Details Page
     When I am on Main Menu
