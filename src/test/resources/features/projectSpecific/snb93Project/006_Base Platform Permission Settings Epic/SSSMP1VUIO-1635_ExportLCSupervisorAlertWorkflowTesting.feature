@@ -186,14 +186,14 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
     And I wait here for: "5" seconds
     #Execute Assign action
     And I select key action type: "Assign"
-    And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I select value: "Export LC Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "Export LC Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
     #MAKING REQUEST RELEASE ACTION ON ALERT
     And I select key action type: "<Action>"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%_%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
+    And I search and select for "%_%" user in "Export LC Supervisor Group" group on the Search EIM User Page
     Then I assert that Alert status is "<Status>"
     Then I am logging out
     #login as Export LC Supervisor
@@ -219,9 +219,9 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
     Then I assert that Alert status is "Under Investigation"
 
     Examples:
-      | users                  | Action          | Status            | Alerts | Domain             | DataSource  |
-      | export_lc_supervisor   | Request Release | Release Requested | W%     | Payment Operations | BankTrade   |
-      | export_lc_supervisor   | Request Reject  | Reject Requested  | W%     | Payment Operations | BankTrade   |
+      | users                | Action          | Status            | Alerts | Domain    | DataSource |
+      | export_lc_supervisor | Request Release | Release Requested | W%     | Export LC | BankTrade  |
+      | export_lc_supervisor | Request Reject  | Reject Requested  | W%     | Export LC | BankTrade  |
 
 
   Scenario Outline: 5 - Positive test Reject,Release for Export LC Supervisor from Reject Requested, Release Requested status
@@ -444,26 +444,26 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
     And I open menu item: "Group Work->All Alerts"
     And I am clearing search criteria on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value              |
-      | Date From       | 01/05/2009         |
-      | Active/Inactive | Active             |
-      | Status          | New                |
-      | Type/Sub-Type   | Payment Operations |
-      | Data Source     | <DataSource>       |
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Type/Sub-Type   | Export LC    |
+      | Data Source     | <DataSource> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     #Execute Assign action
     And I select key action type: "Assign"
-    And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I select value: "Export LC Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "Export LC Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
     #Execute Request Escalation action
     When I hove over Key Actions button
     And I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I select value: "Payment Operations Supervisor Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
+    And I select value: "Export LC Supervisor Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "Export LC Supervisor Group" group on the Search EIM User Page
     Then I assert that Alert status is "Escalation Requested"
     Then I am logging out
     #login as Export LC Supervisor
