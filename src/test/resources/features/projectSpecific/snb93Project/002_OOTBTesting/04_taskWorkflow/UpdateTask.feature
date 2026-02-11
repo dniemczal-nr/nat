@@ -56,3 +56,4 @@ Feature:  Permissions - 178 - Tasks - Update
       | outward_lg_supervisor      | Outward LG Supervisor                        |
       | import_lc_supervisor       | Import LC Supervisor                         |
       | export_lc_investigator     | Export LC Investigator                       |
+      | export_lc_supervisor       | Export LC Supervisor                         |

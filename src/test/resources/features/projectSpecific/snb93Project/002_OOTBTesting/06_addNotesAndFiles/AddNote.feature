@@ -28,7 +28,7 @@ Feature:  OOTB - Notes and Files - Add Note
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait for end of the processing
+    And I wait here for: "5" seconds
     And I click element by id: "WLM_AlertNotes_EimInt_v46tab"
     And I add a note on Alert Details Page
     And I assert that new Note is created on Alert Details Page
@@ -56,3 +56,4 @@ Feature:  OOTB - Notes and Files - Add Note
       | outward_lg_supervisor       | Outward LG          |
       | import_lc_supervisor        | Import LC           |
       | export_lc_investigator      | Export LC           |
+      | export_lc_supervisor        | Export LC           |

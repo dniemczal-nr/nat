@@ -54,3 +54,4 @@ Feature:  Permissions - 177 - Tasks - Mark as To Do
       | outward_lg_supervisor      |
       | import_lc_supervisor       |
       | export_lc_investigator     |
+      | export_lc_supervisor       |
