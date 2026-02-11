@@ -2428,6 +2428,15 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.doesAuditLogsContainEntryWithSuchColumnsValues(auditLogRowToFind)).isTrue();
     }
 
+    @Then("I assert that there is a row in Historical Data Audit Log entry that contains following columns values "
+            + "on Alert Details Page:")
+    public void iAssertThatThereIsARowInHistoricalDataAuditLogThatContainsFollowingColumnValuesOnAlertDetailsPage(
+            DataTable dataTable) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        List<Map<String, String>> auditLogRowToFind = dataTable.asMaps(String.class, String.class);
+        assertThat(alertDetailsManualPage.doesAuditLogsContainEntryWithSuchColumnsValues(auditLogRowToFind)).isTrue();
+    }
+
     @When("I select specific user: {string} from user result list on the User Search page")
     public void iSelectSpecificUserFromUserResultListOnTheUserSearchPage(String username) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
