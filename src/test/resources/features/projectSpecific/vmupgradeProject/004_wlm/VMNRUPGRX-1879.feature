@@ -23,6 +23,7 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     And I click element by id: "VMWLM_AlertsSearch_LinkedTo_Static_1"
     And I enter the remembered customerId into the field with xpath "//*[@id="VMWLM_AlertsSearch__VMWLM_AlertsSearch_SubjectID_1"]"
     And I click button with label: "Search"
+    And I wait for end of the processing
     And I select the first not locked Wlm Alert on the All Alerts Page
     Then I select key action type: "Reopen"
     And I enter value: "Test" to text field: "COMMENT"
@@ -35,6 +36,7 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
       | Active/Inactive      | Inactive   |
     And I enter the remembered customerId into the field with xpath "//*[@id="VMWLM_AlertsSearch__VMWLM_AlertsSearch_SubjectID_1"]"
     And I click button with label: "Search"
+    And I wait for end of the processing
     And I select the first not locked Wlm Alert on the All Alerts Page
     Then I select key action type: "Reopen"
     And I enter value: "Test" to text field: "COMMENT"
@@ -50,6 +52,7 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter the remembered customerId into the field with xpath "//*[@id="VMEIM_SearchCustomer__VMEIM_SearchCustomerSourceRefId"]"
     And I click button with label: "Search"
+    And I wait for end of the processing
     And I select the first available Customer on Customers Page
     And I click element by id: "EIM_CustHistoryHeadHistorytab"
     And I assert that remembered comment is present on Audit Log list on Customer Details Page
@@ -77,6 +80,7 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     And I click element by id: "VMWLM_AlertsSearch_LinkedTo_Static_1"
     And I enter the remembered customerId into the field with xpath "//*[@id="VMWLM_AlertsSearch__VMWLM_AlertsSearch_SubjectID_1"]"
     And I click button with label: "Search"
+    And I wait for end of the processing
     And I select the first not locked Wlm Alert on the All Alerts Page
     Then I select key action type: "Assign"
     And I select key action "Match" on Alert Details Page
@@ -90,6 +94,7 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter the remembered customerId into the field with xpath "//*[@id="VMEIM_SearchCustomer__VMEIM_SearchCustomerSourceRefId"]"
     And I click button with label: "Search"
+    And I wait for end of the processing
     And I select the first available Customer on Customers Page
     And I click element by id: "EIM_CustHistoryHeadHistorytab"
     And I assert that remembered comment is present on Audit Log list on Customer Details Page
@@ -117,6 +122,7 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     And I click element by id: "VMWLM_AlertsSearch_LinkedTo_Static_1"
     And I enter the remembered customerId into the field with xpath "//*[@id="VMWLM_AlertsSearch__VMWLM_AlertsSearch_SubjectID_1"]"
     And I click button with label: "Search"
+    And I wait for end of the processing
     And I select the first not locked Wlm Alert on the All Alerts Page
     Then I select key action type: "Reopen"
     And I enter value: "Test" to text field: "COMMENT"
@@ -129,6 +135,7 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
       | Active/Inactive      | Inactive   |
     And I enter the remembered customerId into the field with xpath "//*[@id="VMWLM_AlertsSearch__VMWLM_AlertsSearch_SubjectID_1"]"
     And I click button with label: "Search"
+    And I wait for end of the processing
     And I select the first not locked Wlm Alert on the All Alerts Page
     Then I select key action type: "Reopen"
     And I enter value: "Test" to text field: "COMMENT"
@@ -145,6 +152,7 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter the remembered customerId into the field with xpath "//*[@id="VMEIM_SearchCustomer__VMEIM_SearchCustomerSourceRefId"]"
     And I click button with label: "Search"
+    And I wait for end of the processing
     And I select the first available Customer on Customers Page
     And I click element by id: "EIM_CustHistoryHeadHistorytab"
     And I assert that remembered comment is present on Audit Log list on Customer Details Page
@@ -172,6 +180,7 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     And I click element by id: "VMWLM_AlertsSearch_LinkedTo_Static_1"
     And I enter the remembered customerId into the field with xpath "//*[@id="VMWLM_AlertsSearch__VMWLM_AlertsSearch_SubjectID_1"]"
     And I click button with label: "Search"
+    And I wait for end of the processing
     And I select the first not locked Wlm Alert on the All Alerts Page
     Then I select key action type: "Assign"
     And I select key action "Match" on Alert Details Page
@@ -185,6 +194,7 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter the remembered customerId into the field with xpath "//*[@id="VMEIM_SearchCustomer__VMEIM_SearchCustomerSourceRefId"]"
     And I click button with label: "Search"
+    And I wait for end of the processing
     And I select the first available Customer on Customers Page
     And I click element by id: "EIM_CustHistoryHeadHistorytab"
     And I assert that remembered comment is present on Audit Log list on Customer Details Page
@@ -212,6 +222,7 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     And I click element by id: "VMWLM_AlertsSearch_LinkedTo_Static_1"
     And I enter the remembered customerId into the field with xpath "//*[@id="VMWLM_AlertsSearch__VMWLM_AlertsSearch_SubjectID_1"]"
     And I click button with label: "Search"
+    And I wait for end of the processing
     And I select the first not locked Wlm Alert on the All Alerts Page
     Then I select key action type: "Reopen"
     And I enter value: "Test" to text field: "COMMENT"
@@ -224,6 +235,7 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
       | Active/Inactive      | Inactive   |
     And I enter the remembered customerId into the field with xpath "//*[@id="VMWLM_AlertsSearch__VMWLM_AlertsSearch_SubjectID_1"]"
     And I click button with label: "Search"
+    And I wait for end of the processing
     And I select the first not locked Wlm Alert on the All Alerts Page
     Then I select key action type: "Reopen"
     And I enter value: "Test" to text field: "COMMENT"
@@ -239,6 +251,7 @@ Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Re
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter the remembered customerId into the field with xpath "//*[@id="VMEIM_SearchCustomer__VMEIM_SearchCustomerSourceRefId"]"
     And I click button with label: "Search"
+    And I wait for end of the processing
     And I select the first available Customer on Customers Page
     And I click element by id: "EIM_CustHistoryHeadHistorytab"
     And I assert that remembered comment is present on Audit Log list on Customer Details Page
