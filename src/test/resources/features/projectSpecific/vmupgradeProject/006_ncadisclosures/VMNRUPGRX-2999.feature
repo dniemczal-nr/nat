@@ -42,6 +42,7 @@ Feature: [VMNRUPGRX-2999] - Disclosure -> Accounts & Transactions -> Account Det
     And I should see message: "WRN5800 - One of the following combinations of fields must be provided"
     And I should see message: "a) The account holder name, the financial institution name, the UK bank account number and the UK bank sort code; or"
     And I should see message: "b) The account holder name, the financial institution name and the customer reference number."
+    And I logout
 
     Examples:
       | user  |
