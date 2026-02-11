@@ -1,7 +1,6 @@
 #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-32 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
 
 
-
 @snb_apps_93
 @SSSMP1VUIO-1107
 @snb_apps_93_2.00.0
@@ -14,7 +13,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
   Background:
     Given I open NetReveal Environment
   
-  Scenario: Prepare Inactive Compliance alerts
+  Scenario Outline: Preparing inactive alerts for Compliance, SSU, AML and Payment Operations
     When I log into NetReveal as "admin"
     #1st alert
     And I am on Main Menu
@@ -23,71 +22,10 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | field     | value      |
       | Date From | 01/05/2009 |
     And I filter results by following criteria
-      | column              | value            |
-      | Type/Sub-Type       | Compliance       |
-      | Realtime Message ID | BEAST_DM_COMPL_1 |
-      | Status              | New              |
-    Then I select the first not locked Wlm Alert on the All Alerts Page
-    And I select key action type: "Assign"
-    And I select value: "Compliance Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "System User" user in "Compliance Investigator Group" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page
-    And I assert that Alert status is "Under Investigation"
-    And I select key action type: "Request Release"
-    And I select value: "Others" from dropdown list with name: "REASON_CODE"
-    And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I select value: "Compliance Supervisor Group" from dropdown list with name: "GROUP_ID"
-    And I click button with label: "Search"
-    And I search and select for "System User" user in "Compliance Supervisor Group" group on the Search EIM User Page
-    And I assert that Alert status is "Release Requested"
-    And I hove over Key Actions button
-    And I select key action type: "Release"
-    And I select value: "Others" from dropdown list with name: "REASON_CODE"
-    And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I click button with label: "Confirm"
-    And I assert that Alert status is "Released"
-    #2nd alert
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Search"
-    And I filter results by following criteria
-      | column              | value            |
-      | Type/Sub-Type       | Compliance       |
-      | Realtime Message ID | BEAST_DM_COMPL_1 |
-      | Status              | New              |
-    Then I select the first not locked Wlm Alert on the All Alerts Page
-    And I select key action type: "Assign"
-    And I select value: "Compliance Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "System User" user in "Compliance Investigator Group" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page
-    And I assert that Alert status is "Under Investigation"
-    And I select key action type: "Request Release"
-    And I select value: "Others" from dropdown list with name: "REASON_CODE"
-    And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I select value: "Compliance Supervisor Group" from dropdown list with name: "GROUP_ID"
-    And I click button with label: "Search"
-    And I search and select for "System User" user in "Compliance Supervisor Group" group on the Search EIM User Page
-    And I assert that Alert status is "Release Requested"
-    And I hove over Key Actions button
-    And I select key action type: "Release"
-    And I select value: "Others" from dropdown list with name: "REASON_CODE"
-    And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I click button with label: "Confirm"
-    And I assert that Alert status is "Released"
-    Then I am logging out
-  
-  Scenario Outline: Preparing inactive alerts for SSU, AML and Payment Operations
-    When I log into NetReveal as "admin"
-    #1st alert
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field     | value      |
-      | Date From | 01/05/2009 |
-    And I filter results by following criteria
-      | column        | value    |
-      | Type/Sub-Type | <domain> |
-      | Status        | New      |
+      | column              | value           |
+      | Type/Sub-Type       | <domain>        |
+      | Realtime Message ID | <RealtimeMsgID> |
+      | Status              | New             |
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
     And I search and select for "System User" user in "<Group1>" group on the Search EIM User Page
@@ -109,9 +47,10 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I open menu item: "Group Work->All Alerts"
     And I click button with label: "Search"
     And I filter results by following criteria
-      | column        | value    |
-      | Type/Sub-Type | <domain> |
-      | Status        | New      |
+      | column              | value           |
+      | Type/Sub-Type       | <domain>        |
+      | Realtime Message ID | <RealtimeMsgID> |
+      | Status              | New             |
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
     And I search and select for "System User" user in "<Group1>" group on the Search EIM User Page
@@ -131,10 +70,11 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     Then I am logging out
     
     Examples:
-      | domain             | Group1                                | Group2                              |
-      | AML                | AML Investigator Group                | AML Supervisor Group                |
-      | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group |
-      | SSU                | SSU Investigator Group                | SSU Supervisor Group                |
+      | domain             | Group1                                | Group2                              | RealtimeMsgID    |
+      | Compliance         | Compliance Investigator Group         | Compliance Supervisor Group         | BEAST_DM_COMPL_1 |
+      | AML                | AML Investigator Group                | AML Supervisor Group                | %                |
+      | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | %                |
+      | SSU                | SSU Investigator Group                | SSU Supervisor Group                | %                |
   
   Scenario Outline: Verify if Inactive Alerts cannot be actioned as a part of Mass Assign Action
     When I log into NetReveal as "<users>"
@@ -411,18 +351,17 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
   
   Scenario: Verify if Alerts with 2 different statuses will have different reasons
     #Preparation of alert different then New status, that will be easily visible on Alert Search screen
-    When I prepare a unique WLM TF messages from SVN file "1107_testdata.xml"
-    And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
+    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+      | SSSMP1VUIO#SWIFTMX#PAYOPS#1107.xml |
+      | SSSMP1VUIO#SWIFTMX#PAYOPS#1107.xml |
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value   |
-      | Alert ID        | %W%     |
-      | Active/Inactive | Active  |
-      | Status          | New     |
-      | Data Source     | SarieMX |
-    And I filter results by "Realtime Message ID" column with "SSSMP1VUIO#SARIEMX#PayOps#2201" value
+      | field    | value |
+      | Alert ID | %W%   |
+    And I filter results by "Status" column with "New" value
+    And I filter results by "Realtime Message ID" column with "SSSMP1VUIO#SWIFTMX#PayOps#1107" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
     And I search and select for "System User" user in "Payment Operations Investigator Group" group on the Search EIM User Page
@@ -442,12 +381,10 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value   |
-      | Alert ID        | %W%     |
-      | Active/Inactive | Active  |
-      | Status          | New     |
-      | Data Source     | SarieMX |
-    And I filter results by "Realtime Message ID" column with "SSSMP1VUIO#SARIEMX#PayOps#2201" value
+      | field    | value |
+      | Alert ID | %W%   |
+    And I filter results by "Status" column with "New" value
+    And I filter results by "Realtime Message ID" column with "SSSMP1VUIO#SWIFTMX#PayOps#1107" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I click button with label: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
     And I click popup field by id: "popup_null__SNB_WLM_AlertDetails_PriorityFlag__SNB_WLM_Priority_Popup"
@@ -458,11 +395,9 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Active/Inactive | Active     |
-      | Priority?       | Yes        |
-    And I filter results by "Realtime Message ID" column with "SSSMP1VUIO#SARIEMX#PayOps#2201" value
+      | field    | value |
+      | Alert ID | %W%   |
+    And I filter results by "Realtime Message ID" column with "SSSMP1VUIO#SWIFTMX#PayOps#1107" value
     And I select checkboxes for alerts with values in column "STATUS_CODE" and remember their ids
       | Information Requested |
       | New                   |

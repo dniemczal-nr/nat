@@ -356,6 +356,10 @@ public class Utils extends BasePage<Utils> {
             if (val != null) {
                 return val;
             }
+            val = ScenarioDataContainer.getInstance().getValue("REMEMBERED");
+            if (val != null) {
+                return val;
+            }
             throw new NoSuchFieldException("No variable: REMEMBERED in replacement container");
         }
         return trimmed;
@@ -366,13 +370,9 @@ public class Utils extends BasePage<Utils> {
         if (trimmed == null || trimmed.isEmpty()) {
             return trimmed;
         }
-
-        // Direct key match
         if (replacementContainer.containsKey(trimmed)) {
             return replacementContainer.get(trimmed);
         }
-
-        // Legacy NAME-> syntax
         if (trimmed.endsWith("->")) {
             String key = trimmed.substring(0, trimmed.length() - 2);
             String val = replacementContainer.get(key);
@@ -381,17 +381,17 @@ public class Utils extends BasePage<Utils> {
             }
             throw new NoSuchFieldException("No variable: " + key + " in replacement container");
         }
-
-        // Special keyword
         if ("remembered".equalsIgnoreCase(trimmed)) {
             String val = replacementContainer.get("REMEMBERED");
             if (val != null) {
                 return val;
             }
+            val = ScenarioDataContainer.getInstance().getValue("REMEMBERED");
+            if (val != null) {
+                return val;
+            }
             throw new NoSuchFieldException("No variable: REMEMBERED in replacement container");
         }
-
-        // Literal text
         return trimmed;
     }
 
@@ -1366,11 +1366,11 @@ public class Utils extends BasePage<Utils> {
     public String buildTreeNodeXPath(String containerLocator, String nodeText, int level) {
         switch (level) {
             case 1:
-                return containerLocator + "//div[@class='clip open']//a[@class='node' and contains(text(),'" + nodeText + "')]";
+                return containerLocator + "//div[contains(@class,'eTree')]//a[contains(@class,'node') and contains(text(),'" + nodeText + "')]";
             case 2:
-                return containerLocator + "//div[contains(@id,'d_')]//a[@class='node' and contains(text(),'" + nodeText + "')]";
+                return containerLocator + "//div[contains(@id,'d_')]//a[contains(@class,'node') and contains(text(),'" + nodeText + "')]";
             case 3:
-                return containerLocator + "//div[contains(@id,'d')]//a[@class='node' and contains(text(),'" + nodeText + "')]";
+                return containerLocator + "//div[contains(@id,'d')]//a[contains(@class,'node') and contains(text(),'" + nodeText + "')]";
             default:
                 throw new IllegalArgumentException("Unsupported tree level: " + level);
         }
