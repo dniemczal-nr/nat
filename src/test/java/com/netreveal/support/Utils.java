@@ -1366,11 +1366,11 @@ public class Utils extends BasePage<Utils> {
     public String buildTreeNodeXPath(String containerLocator, String nodeText, int level) {
         switch (level) {
             case 1:
-                return containerLocator + "//div[@class='clip open']//a[@class='node' and contains(text(),'" + nodeText + "')]";
+                return containerLocator + "//div[contains(@class,'eTree')]//a[contains(@class,'node') and contains(text(),'" + nodeText + "')]";
             case 2:
-                return containerLocator + "//div[contains(@id,'d_')]//a[@class='node' and contains(text(),'" + nodeText + "')]";
+                return containerLocator + "//div[contains(@id,'d_')]//a[contains(@class,'node') and contains(text(),'" + nodeText + "')]";
             case 3:
-                return containerLocator + "//div[contains(@id,'d')]//a[@class='node' and contains(text(),'" + nodeText + "')]";
+                return containerLocator + "//div[contains(@id,'d')]//a[contains(@class,'node') and contains(text(),'" + nodeText + "')]";
             default:
                 throw new IllegalArgumentException("Unsupported tree level: " + level);
         }
