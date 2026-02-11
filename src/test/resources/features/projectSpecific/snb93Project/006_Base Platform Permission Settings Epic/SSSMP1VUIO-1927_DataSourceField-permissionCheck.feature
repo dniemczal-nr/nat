@@ -5,7 +5,6 @@
 @SSSMP1VUIO-1927
 @snb_apps_93_2.00.0
 @snb_apps_93_006
-@1635OnDemand
 
 Feature: SSSMP1VUIO-1927-Check if all users can access Data Source fields
 
