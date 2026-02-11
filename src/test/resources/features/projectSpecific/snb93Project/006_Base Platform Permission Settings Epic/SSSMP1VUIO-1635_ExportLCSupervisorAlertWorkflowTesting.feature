@@ -5,6 +5,7 @@
 @SSSMP1VUIO-1635
 @snb_apps_93_2.02.0
 @snb_apps_93_006
+@1635OnDemand
 
 
 Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
