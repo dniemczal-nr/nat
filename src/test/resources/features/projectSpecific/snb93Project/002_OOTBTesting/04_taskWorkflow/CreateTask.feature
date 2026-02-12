@@ -50,3 +50,4 @@ Feature:  OOTB - Tasks - Create Task
       | outward_lg_supervisor      |
       | export_lc_investigator     |
       | import_lc_supervisor       |
+      | export_lc_supervisor       |
