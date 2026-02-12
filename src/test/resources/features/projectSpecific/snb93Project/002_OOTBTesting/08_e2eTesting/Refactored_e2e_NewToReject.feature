@@ -19,7 +19,9 @@ Feature: Refactored E2E Testing - New to Reject Workflow for SARIE MX Messages
 
   Background:
     Given I open NetReveal Environment
-    
+
+  # ==================== SSSMP1VUIO-793 ====================
+  
   @snb_apps_93_NewToReject_pacs001_head001
   Scenario: SSSMP1VUIO-793 - SARIEMX pacs.001.001.02 Alert (status from New-to-Reject)
     # Prepare test message
@@ -122,11 +124,12 @@ Feature: Refactored E2E Testing - New to Reject Workflow for SARIE MX Messages
     And I save all responses to file "testFiles/MxMessages/793secondResponse.xml.out"
     Then I read the checks from the response file and confirm APPROVED for second <value> tags for unique message Id in file "testFiles/MxMessages/793secondResponse.xml.out"
 
+  # ==================== SSSMP1VUIO-795 ====================
 
   Scenario: SSSMP1VUIO-795 - SARIEMX pacs.001.001.09 Alert (status from New-to-Reject)
     # Prepare test message
     When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs
-      | SSSMP1VUIO-795_pacs.001_testMessage_SOAP.xml |
+      | SSSMP1VUIO-795_head.001_testMessage_SOAP.xml |
 
     # Test Alert from Hit New to Rejected
     When I log into NetReveal as "admin"
@@ -228,6 +231,7 @@ Feature: Refactored E2E Testing - New to Reject Workflow for SARIE MX Messages
     And I save all responses to file "testFiles/MxMessages/795secondResponse.xml.out"
     Then I read the checks from the response file and confirm APPROVED for second <value> tags for unique message Id in file "testFiles/MxMessages/795secondResponse.xml.out"
 
+  # ==================== SSSMP1VUIO-797 ====================
 
   Scenario: SSSMP1VUIO-797 - SARIEMX pacs.008.001.09 Alert (status from New-to-Reject)
     # Prepare test message
@@ -239,14 +243,13 @@ Feature: Refactored E2E Testing - New to Reject Workflow for SARIE MX Messages
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value                                                         |
-      | Date From       | <today>                                                       |
-      | Active/Inactive | Active                                                        |
-      | Status          | New                                                           |
-      | Data Source     | SarieMX                                                       |
-      | Type/Sub-Type   | Payment Operations                                            |
-      | Detection Check | debtor_name against Terrorism Watch list (SNB Watchlists)     |
-      | Message ID      | remembered                                                    |
+      | field           | value                                                      |
+      | Date From       | <today>                                                    |
+      | Active/Inactive | Active                                                     |
+      | Status          | New                                                        |
+      | Data Source     | SarieMX                                                    |
+      | Type/Sub-Type   | Payment Operations                                         |
+      | Detection Check | debtor_name against Worldcheck Sanctions SARIE List (Name) |
     Then I select the first not locked Wlm Alert on the All Alerts Page
 
     # Check the Parsed Field section
@@ -334,11 +337,13 @@ Feature: Refactored E2E Testing - New to Reject Workflow for SARIE MX Messages
     And I save all responses to file "testFiles/MxMessages/797secondResponse.xml.out"
     Then I read the checks from the response file and confirm APPROVED for second <value> tags for unique message Id in file "testFiles/MxMessages/797secondResponse.xml.out"
 
+  # ==================== SSSMP1VUIO-939 ====================
 
   Scenario: SSSMP1VUIO-939 - SARIEMX pacs.001.001.02 Alert (status from New-to-Reject)
     # Prepare test message
     When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs
-      | SSSMP1VUIO-939_pacs.001_testMessage_SOAP.xml |
+      | SSSMP1VUIO-939_head.001_testMessage_SOAP.xml |
+      
 
     # Test Alert from Hit New to Rejected
     When I log into NetReveal as "admin"
@@ -438,7 +443,9 @@ Feature: Refactored E2E Testing - New to Reject Workflow for SARIE MX Messages
     And I save all WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
     And I save all responses to file "testFiles/MxMessages/939secondResponse.xml.out"
     Then I read the checks from the response file and confirm APPROVED for second <value> tags for unique message Id in file "testFiles/MxMessages/939secondResponse.xml.out"
-    
+
+  # ==================== SSSMP1VUIO-941 ====================
+  
   Scenario: SSSMP1VUIO-941 - SARIEMX camt.029.001.06 Alert (status from New-to-Reject)
     # Prepare test message
     When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs
@@ -455,8 +462,7 @@ Feature: Refactored E2E Testing - New to Reject Workflow for SARIE MX Messages
       | Status          | New                                                               |
       | Data Source     | SarieMX                                                           |
       | Type/Sub-Type   | Payment Operations                                                |
-      | Detection Check | other_field_values against Terrorism Watch list (SNB Watchlists)  |
-      | Message ID      | remembered                                                        |
+      | Detection Check | other_field_values against Worldcheck Sanctions SARIE List (Name) |
     Then I select the first not locked Wlm Alert on the All Alerts Page
 
     # Check the Parsed Field section
@@ -542,7 +548,9 @@ Feature: Refactored E2E Testing - New to Reject Workflow for SARIE MX Messages
     And I save all WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
     And I save all responses to file "testFiles/MxMessages/941secondResponse.xml.out"
     Then I read the checks from the response file and confirm APPROVED for second <value> tags for unique message Id in file "testFiles/MxMessages/941secondResponse.xml.out"
-    
+
+  # ==================== SSSMP1VUIO-945 ====================
+  
   Scenario: SSSMP1VUIO-945 - SARIEMX pacs.008.001.06 Alert (status from New-to-Reject)
     # Prepare test message
     When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs
@@ -553,14 +561,13 @@ Feature: Refactored E2E Testing - New to Reject Workflow for SARIE MX Messages
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value                                                                         |
-      | Date From       | <today>                                                                       |
-      | Active/Inactive | Active                                                                        |
-      | Status          | New                                                                           |
-      | Data Source     | SarieMX                                                                       |
-      | Type/Sub-Type   | Payment Operations                                                            |
-      | Detection Check | 3rd_reimbursement_agent_account against Account Watch list (SNB Watchlists)   |
-      | Message ID      | remembered                                                                    |
+      | field           | value                                                                                |
+      | Date From       | <today>                                                                              |
+      | Active/Inactive | Active                                                                               |
+      | Status          | New                                                                                  |
+      | Data Source     | SarieMX                                                                              |
+      | Type/Sub-Type   | AML                                                                                  |
+      | Detection Check | 3rd_reimbursement_agent_account against AML Monitoring List - SARIE (Account Number) |
     Then I select the first not locked Wlm Alert on the All Alerts Page
 
     # Check the Parsed Field section

@@ -8,7 +8,15 @@
 @RefactoredE2ETestsRelease
 
 
-Feature: Alert Status From New To Release - Unified Workflow
+Feature: Refactored E2E Testing - New to Release Workflow for SARIE MX Messages
+
+  This feature consolidates all New-to-Release workflow test cases for various SARIE MX message types.
+  Test cases verify alert processing from New status through the complete release workflow including:
+  - Assign
+  - Request Escalation
+  - Escalate to Compliance
+  - Compliance Request Release
+  - Release (final status)
   
   Background:
     Given I open NetReveal Environment
