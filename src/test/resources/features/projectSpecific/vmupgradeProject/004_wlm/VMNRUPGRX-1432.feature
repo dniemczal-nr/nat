@@ -169,6 +169,7 @@ Feature: [VMNRUPGRX-1432] - Able to perform mass action on WLM Alerts of differe
     And I select value: "Subject Worldcheck Exclusion list" from dropdown list with name: "EXCLUSION_LIST_ID"
     And I click element by id: "Save"
     Then I should see message: "CFG-20009 - Workflow action completed."
+    And I logout
 
     Examples:
       | user                |

@@ -44,6 +44,7 @@ Feature: [VMNRUPGRX-5871] 'Add Note' button is greyed out in Notes Tab of WLM al
       | Status          | New                    |
       | Type/Sub-Type   | Sanctions & PEP           |
     And I click element by id: "Search"
+    And I wait for end of the processing
     And I select the first available alert on All Alerts Page
     And I click element with label: "Notes"
     And I click button with label: "Add a note to Alert"
