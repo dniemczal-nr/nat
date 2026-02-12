@@ -6,6 +6,7 @@ import com.netreveal.support.pages.AllAlerts;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
@@ -2035,14 +2036,24 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     /**
      * Triggers the filter by sending ENTER key to the filter input element.
      * Called after applyFilterToColumn to activate the filter.
+     * For select/combobox elements, this does nothing as they don't need ENTER key.
      *
      * @param columnName The title attribute of the filter element
      */
     public void triggerFilterEnterKey(String columnName) {
-        WebElement filterElement = driver.findElement(
-                By.xpath(SimpleSupport.getXpathForFilterInput(columnName))
-        );
-        filterElement.sendKeys(Keys.ENTER);
+        try {
+            // Only send ENTER to actual input fields (not combobox or select)
+            WebElement filterElement = driver.findElement(
+                    By.xpath("//tr[contains(@class,'filterRow')]//input[@title='" + columnName
+                            + "' and contains(@class,'il_filter') and not(ancestor::span[contains(@class,'ui-combobox')])]")
+            );
+            if (filterElement.isDisplayed()) {
+                filterElement.sendKeys(Keys.ENTER);
+            }
+        } catch (NoSuchElementException e) {
+            // Element not found - likely a select/combobox, which doesn't need ENTER key
+            // This is expected behavior, not an error
+        }
     }
 
     /**

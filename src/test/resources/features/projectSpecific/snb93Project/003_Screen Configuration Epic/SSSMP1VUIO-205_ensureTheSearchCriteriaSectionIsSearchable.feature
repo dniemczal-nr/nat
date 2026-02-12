@@ -17,7 +17,6 @@ Feature: SSSMP1VUIO-205-Ensure that the 'Search Alert' screen is proper
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     When I am providing and submitting a search criteria in WLM view on All Alerts (optimized):
-
       | field       | value      |
       | Date From   | 01/05/2009 |
       | Alert ID    | %W%        |
@@ -95,7 +94,6 @@ Feature: SSSMP1VUIO-205-Ensure that the 'Search Alert' screen is proper
       | VALUE | DROPDOWN FIELD NAME            |
       | Yes   | SNB_INFORMATION_REQUESTED_FLAG |
       | No    | SNB_INFORMATION_REQUESTED_FLAG |
-
     And I wait for end of the processing
     And I hove over element with title: "popup_SNB_WLM_AlertsSearchResultsrow0__WLM_AlertShortDescription__WLM_Description_PopupInfo"
     And I wait here for: "2" seconds
