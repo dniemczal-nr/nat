@@ -1635,7 +1635,7 @@ public class Utils extends BasePage<Utils> {
 
             if (actualCount < expectedCount) {
                 report.append(String.format("\n  - Key='%s', Value='%s': expected %d occurrence(s), found %d",
-                    pair.getKey(), pair.getValue(), expectedCount, actualCount));
+                        pair.getKey(), pair.getValue(), expectedCount, actualCount));
             }
         }
 
