@@ -1983,50 +1983,50 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
         // Single JavaScript execution to find and set the filter value
         Boolean success = (Boolean) js.executeScript(
-            "var filterRow = document.querySelector('tr.filterRow');" +
-            "if (!filterRow) return false;" +
+                "var filterRow = document.querySelector('tr.filterRow');"
+                + "if (!filterRow) return false;"
 
-            // Try to find regular input (not in combobox)
-            "var filter = Array.from(filterRow.querySelectorAll('input.il_filter')).find(el => " +
-            "  el.title === arguments[0] && " +
-            "  !el.closest('.ui-combobox') && " +
-            "  el.offsetParent !== null" +
-            ");" +
+                // Try to find regular input (not in combobox)
+                + "var filter = Array.from(filterRow.querySelectorAll('input.il_filter')).find(el => "
+                + "  el.title === arguments[0] && "
+                + "  !el.closest('.ui-combobox') && "
+                + "  el.offsetParent !== null"
+                + ");"
 
-            // If not found, try combobox input
-            "if (!filter) {" +
-            "  filter = Array.from(filterRow.querySelectorAll('.ui-combobox input')).find(el => " +
-            "    el.title === arguments[0] && el.offsetParent !== null" +
-            "  );" +
-            "}" +
+                // If not found, try combobox input
+                + "if (!filter) {"
+                + "  filter = Array.from(filterRow.querySelectorAll('.ui-combobox input')).find(el => "
+                + "    el.title === arguments[0] && el.offsetParent !== null"
+                + "  );"
+                + "}"
 
-            // If still not found, try select element
-            "if (!filter) {" +
-            "  var select = Array.from(filterRow.querySelectorAll('select.il_filter')).find(el => " +
-            "    el.title === arguments[0]" +
-            "  );" +
-            "  if (select) {" +
-            "    var option = Array.from(select.options).find(opt => opt.text === arguments[1]);" +
-            "    if (option) {" +
-            "      select.value = option.value;" +
-            "      select.dispatchEvent(new Event('change', { bubbles: true }));" +
-            "      return true;" +
-            "    }" +
-            "  }" +
-            "  return false;" +
-            "}" +
+                // If still not found, try select element
+                + "if (!filter) {"
+                + "  var select = Array.from(filterRow.querySelectorAll('select.il_filter')).find(el => "
+                + "    el.title === arguments[0]"
+                + "  );"
+                + "  if (select) {"
+                + "    var option = Array.from(select.options).find(opt => opt.text === arguments[1]);"
+                + "    if (option) {"
+                + "      select.value = option.value;"
+                + "      select.dispatchEvent(new Event('change', { bubbles: true }));"
+                + "      return true;"
+                + "    }"
+                + "  }"
+                + "  return false;"
+                + "}"
 
-            // Set value for input fields
-            "if (filter) {" +
-            "  filter.scrollIntoView({ behavior: 'instant', block: 'center' });" +
-            "  filter.focus();" +
-            "  filter.value = arguments[1];" +
-            "  filter.dispatchEvent(new Event('input', { bubbles: true }));" +
-            "  filter.dispatchEvent(new Event('change', { bubbles: true }));" +
-            "  return true;" +
-            "}" +
-            "return false;",
-            columnName, trimmedValue
+                // Set value for input fields
+                + "if (filter) {"
+                + "  filter.scrollIntoView({ behavior: 'instant', block: 'center' });"
+                + "  filter.focus();"
+                + "  filter.value = arguments[1];"
+                + "  filter.dispatchEvent(new Event('input', { bubbles: true }));"
+                + "  filter.dispatchEvent(new Event('change', { bubbles: true }));"
+                + "  return true;"
+                + "}"
+                + "return false;",
+                columnName, trimmedValue
         );
 
         return success != null && success;
@@ -2040,7 +2040,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
      */
     public void triggerFilterEnterKey(String columnName) {
         WebElement filterElement = driver.findElement(
-            By.xpath(SimpleSupport.getXpathForFilterInput(columnName))
+                By.xpath(SimpleSupport.getXpathForFilterInput(columnName))
         );
         filterElement.sendKeys(Keys.ENTER);
     }
@@ -2056,24 +2056,24 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         JavascriptExecutor js = (JavascriptExecutor) driver;
 
         Boolean success = (Boolean) js.executeScript(
-            "var filterRow = document.querySelector('tr.filterRow');" +
-            "if (!filterRow) return false;" +
+                "var filterRow = document.querySelector('tr.filterRow');"
+                + "if (!filterRow) return false;"
 
-            // Find the input filter
-            "var filter = Array.from(filterRow.querySelectorAll('input.il_filter')).find(el => " +
-            "  el.title === arguments[0]" +
-            ");" +
+                // Find the input filter
+                + "var filter = Array.from(filterRow.querySelectorAll('input.il_filter')).find(el => "
+                + "  el.title === arguments[0]"
+                + ");"
 
-            "if (filter) {" +
-            "  filter.scrollIntoView({ behavior: 'instant', block: 'center' });" +
-            "  filter.focus();" +
-            "  filter.value = '';" +
-            "  filter.dispatchEvent(new Event('input', { bubbles: true }));" +
-            "  filter.dispatchEvent(new Event('change', { bubbles: true }));" +
-            "  return true;" +
-            "}" +
-            "return false;",
-            columnName
+                + "if (filter) {"
+                + "  filter.scrollIntoView({ behavior: 'instant', block: 'center' });"
+                + "  filter.focus();"
+                + "  filter.value = '';"
+                + "  filter.dispatchEvent(new Event('input', { bubbles: true }));"
+                + "  filter.dispatchEvent(new Event('change', { bubbles: true }));"
+                + "  return true;"
+                + "}"
+                + "return false;",
+                columnName
         );
 
         return success != null && success;
