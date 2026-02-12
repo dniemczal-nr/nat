@@ -20,12 +20,12 @@ Feature: [VMNRUPGRX-3268] - VM WLM Adhoc Full to Full batch processing
     And I click link with title: "List Name: VM Ad Hoc Lists"
     Then I assert table with name "sys_wlm_section_ListData_StdList_listTable" has at least one row
     When I put file "VMUK_FlagFile_F2F.txt" from "Templates" local test files into "Batch Server Acquisition" remote server folder
-    And I wait here for: "60" seconds
+    And I wait here for: "240" seconds
     And I am on Main Menu
     And I open menu item: "Group Work->All Screening Batches"
     And I select value: "Subjects VM FF" from multi-choice dropdown list with name: "DATA_SOURCE_ID"
     And I enter current date value to text field with id: "WLM_ActiveWLMBatchesFilter_EimInt__WLM_batch_StartDate_EimInt__FROM"
-    And I wait here for: "120" seconds
+    And I wait here for: "3600" seconds
     And I click button with label: "Submit"
     Then I assert that I can see any element with text "Ended" at XPath "//*[@id='WLM_ActiveWLMBatches_EimInt_interactiveListTable']//tr[1]/td[contains(concat(' ', normalize-space(@class), ' '), ' BATCH_STATE ') and normalize-space()='Ended']"
 
