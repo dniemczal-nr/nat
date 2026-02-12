@@ -6,6 +6,7 @@
 @SSSMP1VUIO-794
 @snb_apps_93_002
 @snb_apps_93_mqe2e
+@OldE2ETestsRelease
 
 Feature: SSSMP1VUIO-794 SARIEMX pacs.009.001.08 Alert (status from New-to-Release)
 

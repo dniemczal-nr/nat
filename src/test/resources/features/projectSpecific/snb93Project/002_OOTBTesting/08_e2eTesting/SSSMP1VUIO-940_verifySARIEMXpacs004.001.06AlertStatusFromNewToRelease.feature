@@ -6,6 +6,7 @@
 @SSSMP1VUIO-940
 @snb_apps_93_002
 @snb_apps_93_mqe2e
+@OldE2ETestsRelease
 
 Feature: SSSMP1VUIO-940 SARIEMX pacs.004.001.06 Alert (status from New-to-Release)
 
