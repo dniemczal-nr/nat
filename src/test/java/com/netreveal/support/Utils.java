@@ -1557,4 +1557,88 @@ public class Utils extends BasePage<Utils> {
 
         return tableRows;
     }
+
+    public List<Map.Entry<String, String>> parseFieldValuePairsFromFile(String filePath) {
+        List<Map.Entry<String, String>> pairs = new ArrayList<>();
+        File file = new File(filePath);
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                line = line.trim();
+                // Skip empty lines and comments
+                if (line.isEmpty() || line.startsWith("#")) {
+                    continue;
+                }
+                // Split on the first | character to separate key and value
+                String[] parts = line.split("\\|", 2);
+                if (parts.length == 2) {
+                    String key = parts[0].trim();
+                    String value = parts[1].trim();
+                    pairs.add(new AbstractMap.SimpleEntry<>(key, value));
+                }
+            }
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to read field-value pairs from file: " + filePath, e);
+        }
+
+        return pairs;
+    }
+
+    public List<Map.Entry<String, String>> extractFieldValuePairsFromTable(WebDriver driver, String tableId) {
+        List<Map.Entry<String, String>> pairs = new ArrayList<>();
+        WebElement table = driver.findElement(By.id(tableId));
+        List<WebElement> rows = table.findElements(By.xpath(".//tbody/tr"));
+
+        for (WebElement row : rows) {
+            List<WebElement> cells = row.findElements(By.tagName("td"));
+            if (cells.size() >= 2) {
+                String key = cells.get(0).getText().trim();
+                String value = cells.get(1).getText().trim();
+                pairs.add(new AbstractMap.SimpleEntry<>(key, value));
+            }
+        }
+
+        return pairs;
+    }
+
+    public Map<Map.Entry<String, String>, Integer> countOccurrences(List<Map.Entry<String, String>> pairs) {
+        Map<Map.Entry<String, String>, Integer> counts = new HashMap<>();
+        for (Map.Entry<String, String> pair : pairs) {
+            counts.put(pair, counts.getOrDefault(pair, 0) + 1);
+        }
+        return counts;
+    }
+
+    public boolean validateExpectedPairsPresent(Map<Map.Entry<String, String>, Integer> expectedCounts,
+                                                Map<Map.Entry<String, String>, Integer> actualCounts) {
+        for (Map.Entry<Map.Entry<String, String>, Integer> expected : expectedCounts.entrySet()) {
+            Map.Entry<String, String> pair = expected.getKey();
+            int expectedCount = expected.getValue();
+            int actualCount = actualCounts.getOrDefault(pair, 0);
+
+            if (actualCount < expectedCount) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public String buildPairsMismatchReport(Map<Map.Entry<String, String>, Integer> expectedCounts,
+                                          Map<Map.Entry<String, String>, Integer> actualCounts) {
+        StringBuilder report = new StringBuilder();
+
+        for (Map.Entry<Map.Entry<String, String>, Integer> expected : expectedCounts.entrySet()) {
+            Map.Entry<String, String> pair = expected.getKey();
+            int expectedCount = expected.getValue();
+            int actualCount = actualCounts.getOrDefault(pair, 0);
+
+            if (actualCount < expectedCount) {
+                report.append(String.format("\n  - Key='%s', Value='%s': expected %d occurrence(s), found %d",
+                    pair.getKey(), pair.getValue(), expectedCount, actualCount));
+            }
+        }
+
+        return report.toString();
+    }
 }
