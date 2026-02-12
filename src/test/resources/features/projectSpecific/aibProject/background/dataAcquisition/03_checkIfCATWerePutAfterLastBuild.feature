@@ -4,10 +4,13 @@
 
 Feature: Check if initial CAT files Batch Acquisition was done after last NetReveal environment built to decide if run the acquisition
 
+  Background:
+    Given I get and store in Scenario Container all currently NetReveal Version Details
+
   Scenario Outline: Check if initial CAT files Batch Acquisition is done and if WLM alerts associated with file ""<customersFileName>" taken from SVN exist in DB
     When I delete file "initialCATBatchAcquisitionDONE.txt" from "Temporary data" test files directory
     And I delete file "initialCATBatchAcquisitionUNDONE.txt" from "Temporary data" test files directory
-    When I get and store the date of the last QA build from the DB
+    When I find and store the date of the last QA build
     And I get file "lastCustomersPutDate.txt" from SVN "Batch Acquisition" folder and put it locally in "CUSTOMERS" test files
     And I get file "lastAccountsPutDate.txt" from SVN "Batch Acquisition" folder and put it locally in "ACCOUNTS" test files
     And I get file "lastTransactionPutDate.txt" from SVN "Batch Acquisition" folder and put it locally in "TRANSACTIONS" test files

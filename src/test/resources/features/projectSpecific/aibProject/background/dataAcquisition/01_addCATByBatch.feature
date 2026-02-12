@@ -5,10 +5,11 @@
 Feature: Put data to be processed by BatchBridge Data Acquisition
 
   Scenario Outline: Put CAT files to be processed by BatchBridge Data Acquisition
-    Given I set connection with 1 BATCH server using proper method according to environment
+    Given I get and store in Scenario Container all currently NetReveal Version Details
+    And I set connection with 1 BATCH server using proper method according to environment
     And I set SFTP Channel connection with connected REMOTE server
 
-    And I get file "CUSTOMERS_20160201.txt" from SVN "Batch Acquisition" folder and put it locally in "CUSTOMERS" test files
+    When I get file "CUSTOMERS_20160201.txt" from SVN "Batch Acquisition" folder and put it locally in "CUSTOMERS" test files
     And I get file "ACCOUNTS_20160201.txt" from SVN "Batch Acquisition" folder and put it locally in "ACCOUNTS" test files
     And I get file "CUSTOMER_ACCOUNT_LINK_20160201.txt" from SVN "Batch Acquisition" folder and put it locally in "CUSTOMER_ACCOUNT_LINKS" test files
     And I get file "TRANSACTIONS_20160201.txt" from SVN "Batch Acquisition" folder and put it locally in "TRANSACTIONS" test files

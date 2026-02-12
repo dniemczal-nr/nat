@@ -256,12 +256,6 @@ public class DatabaseStepDefs {
         assertWithMessage(scenarioDataContainer.getTestFinalMessage()).that(doExpectedCustomersExistInDb).isTrue();
     }
 
-    @When("I get and store the date of the last QA build from the DB")
-    public void iGetFromDbAndStoreTheDateOfTheLastQaBuildFromDb() {
-        String date = databaseDataHandler.getDateTimeOfLastQaBuild().substring(0, 16);
-        scenarioDataContainer.putValue("dateOfLastQaBuild", date);
-    }
-
     @Then("I check if risk was scored in accordance with Risk Model for customers from {string} CddDetection.csv file")
     public void iCheckIfRiskWasScoredInAccordanceWithRiskModelForCustomersFromCddDetectionCsvFile(String inputType)
             throws IOException {

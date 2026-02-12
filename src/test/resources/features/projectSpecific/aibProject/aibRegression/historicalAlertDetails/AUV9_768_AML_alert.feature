@@ -6,7 +6,8 @@
 Feature: Historical Alert Details - AML - AUV9-768 - Check if Historical Data fields are shown properly
 
   Background:
-    Given I open NetReveal Environment
+    Given I get and store in Scenario Container all currently NetReveal Version Details
+    And I open NetReveal Environment
 
   Scenario Outline: Check if there are proper fields in Historical Data Details and Historical Data Audit Log screen
     When I log into NetReveal as "<user>"

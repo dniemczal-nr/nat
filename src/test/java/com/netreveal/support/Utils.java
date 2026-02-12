@@ -32,6 +32,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeFormatterBuilder;
+import java.time.temporal.ChronoField;
 import java.util.*;
 import java.util.stream.Collectors;
 import javax.jms.*;
@@ -267,6 +269,38 @@ public class Utils extends BasePage<Utils> {
         } catch (ParseException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public String getYoungestDate(List<String> dates) {
+
+        if (dates == null || dates.isEmpty()) {
+            throw new IllegalArgumentException("LIST CANNOT BE EMPTY.");
+        }
+
+        DateTimeFormatter formatter = new DateTimeFormatterBuilder()
+                .appendPattern("yyyy-MM-dd")
+                .optionalStart()
+                .appendLiteral(" ")
+                .appendPattern("HH")
+                .optionalStart()
+                .appendLiteral(":")
+                .appendPattern("mm")
+                .optionalStart()
+                .appendLiteral(":")
+                .appendPattern("ss")
+                .optionalEnd()
+                .optionalEnd()
+                .optionalEnd()
+                .parseDefaulting(ChronoField.HOUR_OF_DAY, 0)
+                .parseDefaulting(ChronoField.MINUTE_OF_HOUR, 0)
+                .parseDefaulting(ChronoField.SECOND_OF_MINUTE, 0)
+                .toFormatter();
+
+        return dates.stream()
+                .map(date -> LocalDateTime.parse(date, formatter))
+                .max(LocalDateTime::compareTo)
+                .orElseThrow()
+                .format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
     }
 
     public void goToMainMenuSection() throws InterruptedException {

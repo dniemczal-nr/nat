@@ -434,7 +434,7 @@ public class TestFilesStepDefs {
     }
 
     @When("I read HashMap from file {string} in {string} test files directory and store as {string}")
-    public void iReadHashMapFromFile(String fileName,
+    public void iReadHashMapFromFileInTestFIlesDirectoryAndStoreAs(String fileName,
                                      String source,
                                      String newMapName) throws IOException {
         String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(source);

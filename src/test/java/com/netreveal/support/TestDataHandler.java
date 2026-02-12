@@ -1,5 +1,6 @@
 package com.netreveal.support;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.netreveal.support.pages.AlertCheckEntry;
 import com.util.Config;
 import io.qameta.allure.Allure;
@@ -245,6 +246,18 @@ public class TestDataHandler {
         List<String> file2RowList = readLocalFileAndGetNotEmptyRows(file2LocalPath);
 
         return file1RowList.size() == file2RowList.size();
+    }
+
+    public void getAndStoreAsFileVersionDetailsPageData(String mapName,
+                                                        String fileName,
+                                                        String destination)
+            throws IOException {
+        HashMap<String, String> map = scenarioDataContainer.getMap(mapName);
+        String localTestFilesPath = getSpecifiedTestFilesLocalPath(destination);
+        File file = new File(localTestFilesPath, fileName);
+        ObjectMapper objectMapper = new ObjectMapper();
+        objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, map);
+        logger.info(">>> File created: " + file.getAbsolutePath() + " <<<");
     }
 
     public void copyTestFileReplacingCharsetInValueOfSpecifiedColumn(EntityType entityType, String sourceFileName,

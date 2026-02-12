@@ -5,7 +5,10 @@ import com.netreveal.support.*;
 import com.netreveal.support.helperRecords.*;
 import com.netreveal.support.pages.*;
 import io.cucumber.java.en.*;
+import io.qameta.allure.Allure;
 import io.qameta.allure.Step;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.util.*;
 import java.util.stream.*;
@@ -21,6 +24,10 @@ public class StepDefs {
     private VersionDetailsPage versionDetailsPage;
     private MainMenuPage mainMenuPage;
     private SimpleSupport simpleSupport;
+    private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
+    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+    private static final Logger logger = LogManager.getLogger();
+    Utils utils = new Utils();
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -40,8 +47,10 @@ public class StepDefs {
                 .contains("Login");
     }
 
-    @When("I get and store in Scenario Container all currently NetReveal Version Details")
+    @Given("I get and store in Scenario Container all currently NetReveal Version Details")
     public void iGetAndStoreAllCurrentlyUsedNetRevealVersionDetailsInLocalFileInTemporaryData() {
+        versionDetailsPage = VersionDetailsPage.open(getVersionURL());
+        versionDetailsPage.refreshPage();
         versionDetailsPage = VersionDetailsPage.initVersionDetailsPage();
         versionDetailsPage.saveAllVersionDetailsToScenarioDataContainer();
     }
@@ -57,6 +66,43 @@ public class StepDefs {
     public void iLogIntoNetRevealAs(String userType) {
         simpleSupport = new SimpleSupport();
         simpleSupport.getLoginHelper().iLogIntoNetRevealAs(userType, loginPage);
+    }
+
+    @When("I find and store the date of the last QA build")
+    public void iFindAndStoreTheDateOfTheLastQaBuild() {
+        String dbDate = databaseDataHandler.getDateTimeOfLastQaBuild().substring(0, 16);
+        Map<String, String> versionData = scenarioDataContainer.getMap("NetRevealVersionDetails");
+        String clientBuildDate = null;
+        String coreBuildDate = null;
+        String info;
+        if (versionData == null || versionData.isEmpty()) {
+            info = "NetRevealVersionData map is null or empty. Please use the step in Background Given section:"
+                    + "\nBackground:\n"
+                    + "    Given I get and store in Scenario Container all currently NetReveal Version Details";
+            logger.error(info);
+            throw new RuntimeException(info);
+        } else {
+            clientBuildDate = versionData.get("ClientBuildDate");
+            coreBuildDate = versionData.get("CoreBuildDate");
+            if (clientBuildDate == null) {
+                info = "ClientBuildDate is missing in NetRevealVersionData map";
+                logger.error(info);
+                throw new RuntimeException(info);
+            }
+            if (coreBuildDate == null) {
+                info = "CoreBuildDate is missing in NetRevealVersionData map";
+                logger.error(info);
+                throw new RuntimeException(info);
+            }
+            ArrayList<String> list = new ArrayList<>();
+            list.add(dbDate);
+            list.add(clientBuildDate);
+            list.add(coreBuildDate);
+            String theYoungestDate = utils.getYoungestDate(list).substring(0,16);
+            scenarioDataContainer.putValue("dateOfLastQaBuild", theYoungestDate);
+            logger.info("Last NetReveal environment date build: " + theYoungestDate);
+            Allure.addAttachment("Last NetReveal environment date build", theYoungestDate);
+        }
     }
 
     @When("Try adding note using genai")

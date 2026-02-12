@@ -20,7 +20,7 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
     And I put file "lastCustomersPutDate.txt" from "CUSTOMERS" local test files to SVN automationTestsWorkspace folder if it does not exist there
     And I get file "subjectsIdsAlreadyEnteredByBatch.txt" from SVN automationTestsWorkspace folder and put it locally in "CUSTOMERS" test files
     And I get file "lastCustomersPutDate.txt" from SVN automationTestsWorkspace folder and put it locally in "CUSTOMERS" test files
-    And I get and store the date of the last QA build from the DB
+    And I find and store the date of the last QA build
     And I get and store as list rows of "subjectsIdsAlreadyEnteredByBatch.txt" file from local "CUSTOMERS" test files directory
     And I check if any alerts associated with remembered CustomersIds list still exist in DB
     And I clear file that stores CustomersIDs already entered by batch, if it is just after new QA build and old alerts do not exist in DB
