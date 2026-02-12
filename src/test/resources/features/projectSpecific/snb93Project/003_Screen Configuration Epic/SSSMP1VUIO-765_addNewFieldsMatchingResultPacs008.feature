@@ -21,8 +21,7 @@ Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapp
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    When I am providing and submitting a search criteria in WLM view on All Alerts (optimized):
-
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value        |
       | Alert ID                 | W%           |
       | Transaction Reference 20 | PACS00800109 |
@@ -99,8 +98,7 @@ Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapp
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
 #    And I change search view to "Watch List Manager" on All Alerts Page
-    When I am providing and submitting a search criteria in WLM view on All Alerts (optimized):
-
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value        |
       | Alert ID                 | W%           |
       | Transaction Reference 20 | PACS00800109 |
@@ -139,8 +137,7 @@ Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapp
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
     And I wait here for: "2" seconds
-    When I am providing and submitting a search criteria in WLM view on All Alerts (optimized):
-
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value        |
       | Alert ID                 | W%           |
       | Transaction Reference 20 | PACS00800109 |
@@ -165,8 +162,7 @@ Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapp
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    When I am providing and submitting a search criteria in WLM view on All Alerts (optimized):
-
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value        |
       | Alert ID                 | W%           |
       | Transaction Reference 20 | PACS00800109 |
@@ -202,8 +198,7 @@ Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapp
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
 #    And I change search view to "Watch List Manager" on All Alerts Page
-    When I am providing and submitting a search criteria in WLM view on All Alerts (optimized):
-
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value        |
       | Alert ID                 | W%           |
       | Transaction Reference 20 | PACS00800109 |

@@ -18,8 +18,7 @@ Feature: SSSMP1VUIO-1964-Check the main alert search screens if junctions work c
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    When I am providing and submitting a search criteria in WLM view on All Alerts (optimized):
-
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value        |
       | Date From       | 01/05/2009   |
       | Data Source     | <DataSource> |
@@ -31,8 +30,7 @@ Feature: SSSMP1VUIO-1964-Check the main alert search screens if junctions work c
 #Preparing Alert for My Alerts screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    When I am providing and submitting a search criteria in WLM view on All Alerts (optimized):
-
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value        |
       | Date From       | 01/05/2009   |
       | Active/Inactive | Active       |

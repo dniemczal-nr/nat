@@ -34,27 +34,6 @@ public class SimpleSupport {
                 + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))]";
     }
 
-    /**
-     * Builds an XPath selector for a filter input element in the filter row.
-     * Useful for locating table filter inputs by their title attribute.
-     *
-     * @param columnTitle The title attribute of the filter input (e.g., "Alert Identifier", "Status")
-     * @return XPath string to locate the filter input
-     */
-    public static String getXpathForFilterInput(String columnTitle) {
-        return "//tr[contains(@class,'filterRow')]//input[@title='" + columnTitle + "' and contains(@class,'il_filter')]";
-    }
-
-    /**
-     * Builds an XPath selector for any filter element (input or select) in the filter row.
-     *
-     * @param columnTitle The title attribute of the filter element
-     * @return XPath string to locate the filter element
-     */
-    public static String getXpathForFilterElement(String columnTitle) {
-        return "//tr[contains(@class,'filterRow')]//*[@title='" + columnTitle + "']";
-    }
-
     private AllAlerts allAlerts;
 
     public AllAlerts getAllAlerts() {

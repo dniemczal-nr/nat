@@ -22,7 +22,7 @@ Feature: SSSMP1VUIO-1403 SWIFT Message then make a search first on All Alerts, t
     And I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    When I am providing and submitting a search criteria in WLM view on All Alerts (optimized):
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                           | value                      |
       | Alert ID                        | %W%                        |
       | Unique Message Reference        | #12#2#3#4#1575             |
@@ -72,7 +72,9 @@ Feature: SSSMP1VUIO-1403 SWIFT Message then make a search first on All Alerts, t
       | Requester Name                  | %Sadd%                     |
       | Receiver Name                   | Os%                        |
     And I select the first not locked Wlm Alert on the All Alerts Page
-
+    And I wait here for: "2" seconds
+#
+#
     Examples:
       | users  |
       | admin  |
@@ -85,7 +87,7 @@ Feature: SSSMP1VUIO-1403 SWIFT Message then make a search first on All Alerts, t
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    When I am providing and submitting a search criteria in WLM view on All Alerts (optimized):
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                           | value                      |
       | Alert ID                        | %W%                        |
       | Unique Message Reference        | SSSMP1VUIO-1844_#1#2#3#    |
@@ -101,7 +103,9 @@ Feature: SSSMP1VUIO-1403 SWIFT Message then make a search first on All Alerts, t
       | Receiver Name                   | Os%                        |
     And I filter results by "Type/Sub-Type" column with "Compliance" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    
+#     Then I should be navigated to the "SNB_WLM_SwiftMTAlertDetailsScreen"
+#     And I should see in the "WLM_AlertDetailsMessageDetails_EimInt_v46" section
+
     Then I assert that the following fields are present with their values in Message Details Panel on Alert Details Page:
       | field                         | value              |
       | Transaction Reference         | SSSMP1VUIO-1844-20 |
