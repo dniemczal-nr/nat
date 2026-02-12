@@ -5,6 +5,7 @@
 @SSSMP1VUIO-796
 @SSSMP1VUIO-938
 @SSSMP1VUIO-940
+@RefactoredE2ETestsRelease
 
 
 Feature: Alert Status From New To Release - Unified Workflow
