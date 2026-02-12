@@ -78,6 +78,12 @@ public class Config {
         return logoutURL;
     }
 
+    public static String getVersionURL() {
+        String versionUrl = "http://" + getAppHostName() + ":" + getAppPort() + appsVersionURL;
+        System.out.println("Version URL: " + versionUrl);
+        return versionUrl;
+    }
+
     public static String getAcquisitionFolderOnBatchServerPath() {
         return sAcquisitionFolderOnBatchServerPath;
     }

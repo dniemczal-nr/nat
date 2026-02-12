@@ -12,11 +12,13 @@ import java.util.stream.*;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
+import static com.util.Config.getVersionURL;
 
 public class StepDefs {
     private CommonNetRevealPage commonNetRevealPage;
     private HomePage homePage;
     private LoginPage loginPage;
+    private VersionDetailsPage versionDetailsPage;
     private MainMenuPage mainMenuPage;
     private SimpleSupport simpleSupport;
 
@@ -24,6 +26,12 @@ public class StepDefs {
     public void iOpenNetRevealEnvironment() {
         loginPage = LoginPage.open(getLoginURL());
         loginPage.refreshPage();
+    }
+
+    @Given("I open NetReveal Environment Version Details page")
+    public void iOpenNetRevealEnvironmentVersionDetailsPage() {
+        versionDetailsPage = VersionDetailsPage.open(getVersionURL());
+        versionDetailsPage.refreshPage();
     }
 
     @Then("^I assert that I am on the NetReveal LoginPage$")

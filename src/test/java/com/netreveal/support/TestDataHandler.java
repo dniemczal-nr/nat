@@ -2388,6 +2388,10 @@ public class TestDataHandler {
                 lastQaBuildDate, "yyyy-MM-dd HH:mm") < 0;
     }
 
+    public void getAllDataFromNetRevealVersionPage(){
+
+    }
+
     public void mergeExistingFileWithNewContent(String filePath, String fileName, String contentToAdd) {
         String path = filePath + File.separator + fileName;
         StringBuilder content = new StringBuilder(readLocalFile(path));

@@ -19,6 +19,7 @@ public class ScenarioDataContainer {
     }
 
     private HashMap<String, String> valueContainer = new HashMap<>();
+    private HashMap<String, HashMap<String, String>> mapContainer = new HashMap<>();
     private HashMap<String, LinkedHashMap<String, LinkedHashMap<String, String>>> mapsContainer = new LinkedHashMap<>();
     private HashMap<String, List<String>> listContainer = new HashMap<>();
     private List<User> userList = new ArrayList<>();
@@ -31,6 +32,16 @@ public class ScenarioDataContainer {
     public void putValue(String key, String value) {
         Thread currentThread = Thread.currentThread();
         valueContainer.put(key + currentThread.getId(), value);
+    }
+
+    public void putMap(String mapName, HashMap<String, String> map) {
+        Thread currentThread = Thread.currentThread();
+        mapContainer.put(mapName + currentThread.getId(), map);
+    }
+
+    public HashMap<String, String> getMap(String mapName) {
+        Thread currentThread = Thread.currentThread();
+        return mapContainer.get(mapName + currentThread.getId());
     }
 
     public String getTestFinalMessage() {

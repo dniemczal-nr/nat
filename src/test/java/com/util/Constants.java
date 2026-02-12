@@ -9,6 +9,7 @@ public class Constants {
     public static final String sDefaultTestEnvironment = "qa";
     public static final String appsLoginURL = "/netreveal/loginPerform.do";
     public static final String appsLogoutURL = "/netreveal/logout.do";
+    public static final String appsVersionURL = "/netreveal/version.html";
 
     public static final String sAppServerUserName = "appServerUserName";
     public static final String sAppServerPassword = "appServerPassword";
