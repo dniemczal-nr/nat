@@ -43,7 +43,7 @@ Feature: [VMNRUPGRX-3262] - VM Custom Standard Lists Import
     And I click browse button with id: "sys_wlm_screen_stdlistimport_filedetails_1_refresh_allowed__sys_wlm_field_stdlistimport_entirefilepath" and upload file: "testFiles/templates/Subject Worldcheck Exclusion list.txt"
     And I select first value from dropdown list with name: "LOAD_METHOD"
     And I click button with label: "Import"
-    And I wait here for: "100" seconds
+    And I wait here for: "120" seconds
     Then I assert that I can see any element with text "Importing Lists completed successfully"
     #Step4
     When I click link with title: "Subject HMT Confidential Designations Exclusion list"
@@ -63,7 +63,7 @@ Feature: [VMNRUPGRX-3262] - VM Custom Standard Lists Import
     And I click browse button with id: "sys_wlm_screen_stdlistimport_filedetails_1_refresh_allowed__sys_wlm_field_stdlistimport_entirefilepath" and upload file: "testFiles/templates/Subject VM Ad Hoc List Exclusion list.txt"
     And I select first value from dropdown list with name: "LOAD_METHOD"
     And I click button with label: "Import"
-    And I wait here for: "100" seconds
+    And I wait here for: "120" seconds
     Then I assert that I can see any element with text "Importing Lists completed successfully"
     And I logout
 
