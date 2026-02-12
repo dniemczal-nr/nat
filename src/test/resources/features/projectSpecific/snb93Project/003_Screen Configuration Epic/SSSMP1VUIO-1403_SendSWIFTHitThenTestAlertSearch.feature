@@ -22,7 +22,9 @@ Feature: SSSMP1VUIO-1403 SWIFT Message then make a search first on All Alerts, t
     And I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
+    When I am providing and submitting a search criteria in WLM view on All Alerts (optimized):
+
+
       | field                           | value                      |
       | Alert ID                        | %W%                        |
       | Unique Message Reference        | #12#2#3#4#1575             |
@@ -87,7 +89,9 @@ Feature: SSSMP1VUIO-1403 SWIFT Message then make a search first on All Alerts, t
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
+    When I am providing and submitting a search criteria in WLM view on All Alerts (optimized):
+
+
       | field                           | value                      |
       | Alert ID                        | %W%                        |
       | Unique Message Reference        | SSSMP1VUIO-1844_#1#2#3#    |

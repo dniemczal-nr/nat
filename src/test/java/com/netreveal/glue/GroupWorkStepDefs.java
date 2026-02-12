@@ -88,6 +88,24 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickSearch();
     }
 
+    @When("^I am providing and submitting a search criteria in WLM view on All Alerts \\(optimized\\):$")
+    public void iAmProvidingAndSubmittingASearchCriteriaInWlmViewOnAllAlertsOptimized(DataTable dataTable) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+
+        // Optimized: Only change view, clear criteria, and reset view if needed
+        allAlertsPage.prepareWlmSearchView();
+
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        if (simpleSupport == null) {
+            simpleSupport = new SimpleSupport();
+        }
+        simpleSupport.setAllAlerts(list);
+
+        // Use the faster version of fillWlmViewSearchCriteria
+        allAlertsPage.fillWlmViewSearchCriteriaFaster(simpleSupport.getAllAlerts(), list);
+        allAlertsPage.clickSearch();
+    }
+
     @When("^I am providing and submitting a search criteria on All Minor Groups Page:$")
     public void iAmProvidingAndSubmittingASearchCriteriaOnAllMinorGroupsPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);

@@ -1911,4 +1911,172 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 .filter(s -> !s.isEmpty())
                 .collect(Collectors.joining(","));
     }
+
+    public boolean isCurrentSearchView(String viewName) {
+        try {
+            String pageTitle = driver.getTitle();
+            if (viewName.equals("Watch List Manager")) {
+                return pageTitle.contains("WLM View");
+            } else if (viewName.equals("Generic")) {
+                return pageTitle.contains("Generic View");
+            } else if (viewName.equals("Insurance")) {
+                return pageTitle.contains("Insurance View");
+            }
+            return false;
+        } catch (Exception e) {
+            logger.error("Error checking current search view: {}", e.getMessage());
+            return false;
+        }
+    }
+
+    public boolean areSearchCriteriaCleared() {
+        try {
+            // Check a few key fields to see if they're empty
+            boolean alertIdEmpty = searchAlertId.getAttribute("value").isEmpty();
+            boolean messageIdEmpty = messageId.getAttribute("value").isEmpty();
+            return alertIdEmpty && messageIdEmpty;
+        } catch (Exception e) {
+            logger.error("Error checking if search criteria are cleared: {}", e.getMessage());
+            return false;
+        }
+    }
+
+    public void changeSearchViewIfNeeded(String view) {
+        if (isCurrentSearchView(view)) {
+            logger.info("Already on {} view, skipping view change", view);
+            return;
+        }
+        changeSearchView(view);
+    }
+
+    public void clearSearchCriteriaIfNeeded() {
+        if (areSearchCriteriaCleared()) {
+            logger.info("Search criteria already cleared, skipping clear action");
+            return;
+        }
+        clickClearButtonToClearSearchCriteria();
+    }
+
+    public void prepareWlmSearchView() {
+        // Only change view if not already on WLM view
+        changeSearchViewIfNeeded("Watch List Manager");
+
+        // Only clear if criteria are not already cleared
+        clearSearchCriteriaIfNeeded();
+
+        // Reset result view - this is typically fast and ensures consistent column layout
+        resetResultView();
+    }
+
+    /**
+     * Filters the search results table by setting a value in the specified column filter.
+     * Uses JavaScript for high-performance filtering with single DOM query.
+     * Supports regular inputs, combobox inputs, and select dropdowns.
+     *
+     * @param columnName The title attribute of the filter element (e.g., "Alert Identifier", "Status")
+     * @param filterValue The value to filter by
+     * @return true if filter was successfully applied, false if filter element not found
+     */
+    public boolean applyFilterToColumn(String columnName, String filterValue) {
+        String trimmedValue = filterValue == null ? "" : filterValue.trim();
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+
+        // Single JavaScript execution to find and set the filter value
+        Boolean success = (Boolean) js.executeScript(
+            "var filterRow = document.querySelector('tr.filterRow');" +
+            "if (!filterRow) return false;" +
+
+            // Try to find regular input (not in combobox)
+            "var filter = Array.from(filterRow.querySelectorAll('input.il_filter')).find(el => " +
+            "  el.title === arguments[0] && " +
+            "  !el.closest('.ui-combobox') && " +
+            "  el.offsetParent !== null" +
+            ");" +
+
+            // If not found, try combobox input
+            "if (!filter) {" +
+            "  filter = Array.from(filterRow.querySelectorAll('.ui-combobox input')).find(el => " +
+            "    el.title === arguments[0] && el.offsetParent !== null" +
+            "  );" +
+            "}" +
+
+            // If still not found, try select element
+            "if (!filter) {" +
+            "  var select = Array.from(filterRow.querySelectorAll('select.il_filter')).find(el => " +
+            "    el.title === arguments[0]" +
+            "  );" +
+            "  if (select) {" +
+            "    var option = Array.from(select.options).find(opt => opt.text === arguments[1]);" +
+            "    if (option) {" +
+            "      select.value = option.value;" +
+            "      select.dispatchEvent(new Event('change', { bubbles: true }));" +
+            "      return true;" +
+            "    }" +
+            "  }" +
+            "  return false;" +
+            "}" +
+
+            // Set value for input fields
+            "if (filter) {" +
+            "  filter.scrollIntoView({ behavior: 'instant', block: 'center' });" +
+            "  filter.focus();" +
+            "  filter.value = arguments[1];" +
+            "  filter.dispatchEvent(new Event('input', { bubbles: true }));" +
+            "  filter.dispatchEvent(new Event('change', { bubbles: true }));" +
+            "  return true;" +
+            "}" +
+            "return false;",
+            columnName, trimmedValue
+        );
+
+        return success != null && success;
+    }
+
+    /**
+     * Triggers the filter by sending ENTER key to the filter input element.
+     * Called after applyFilterToColumn to activate the filter.
+     *
+     * @param columnName The title attribute of the filter element
+     */
+    public void triggerFilterEnterKey(String columnName) {
+        WebElement filterElement = driver.findElement(
+            By.xpath(SimpleSupport.getXpathForFilterInput(columnName))
+        );
+        filterElement.sendKeys(Keys.ENTER);
+    }
+
+    /**
+     * Clears the filter value in the specified column.
+     * Uses JavaScript for high-performance clearing.
+     *
+     * @param columnName The title attribute of the filter element
+     * @return true if filter was successfully cleared, false if filter element not found
+     */
+    public boolean clearFilterValue(String columnName) {
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+
+        Boolean success = (Boolean) js.executeScript(
+            "var filterRow = document.querySelector('tr.filterRow');" +
+            "if (!filterRow) return false;" +
+
+            // Find the input filter
+            "var filter = Array.from(filterRow.querySelectorAll('input.il_filter')).find(el => " +
+            "  el.title === arguments[0]" +
+            ");" +
+
+            "if (filter) {" +
+            "  filter.scrollIntoView({ behavior: 'instant', block: 'center' });" +
+            "  filter.focus();" +
+            "  filter.value = '';" +
+            "  filter.dispatchEvent(new Event('input', { bubbles: true }));" +
+            "  filter.dispatchEvent(new Event('change', { bubbles: true }));" +
+            "  return true;" +
+            "}" +
+            "return false;",
+            columnName
+        );
+
+        return success != null && success;
+    }
 }
+

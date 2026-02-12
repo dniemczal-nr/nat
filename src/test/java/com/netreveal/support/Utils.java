@@ -4,6 +4,7 @@ import com.frameworkium.core.ui.pages.BasePage;
 import com.ibm.msg.client.jms.JmsConnectionFactory;
 import com.ibm.msg.client.jms.JmsFactoryFactory;
 import com.ibm.msg.client.wmq.WMQConstants;
+import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import net.lingala.zip4j.core.ZipFile;
 import net.lingala.zip4j.exception.ZipException;
 import org.apache.commons.io.FileUtils;
@@ -686,62 +687,23 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void filterResultsByColumnAndValue(String columnName, String filterValue) {
-        WebDriverWait wait = new WebDriverWait(driver, 2);
         int retries = 3;
+        AllAlertsPage alertsPage = AllAlertsPage.initAllAlertsPage();
+
         while (retries-- > 0) {
             try {
-                List<WebElement> inputs = driver.findElements(By.xpath("//input[@title='" + columnName + "' and not(ancestor::span[contains(@class,'ui-combobox')])]"));
-                WebElement filter = null;
-                for (WebElement input : inputs) {
-                    if (input.isDisplayed()) {
-                        filter = input;
-                        break;
-                    }
-                }
+                // Delegate to AllAlertsPage for the core filtering logic
+                boolean success = alertsPage.applyFilterToColumn(columnName, filterValue);
 
-                if (filter == null) {
-                    List<WebElement> comboInputs = driver.findElements(By.xpath("//span[contains(@class,'ui-combobox')]//input[@title='" + columnName + "']"));
-                    for (WebElement comboInput : comboInputs) {
-                        if (comboInput.isDisplayed()) {
-                            filter = comboInput;
-                            break;
-                        }
-                    }
-                }
-
-                if (filter == null) {
-                    List<WebElement> selects = driver.findElements(By.xpath("//select[@title='" + columnName + "']"));
-                    for (WebElement select : selects) {
-                        if (select.isDisplayed()) {
-                            new Select(select).selectByVisibleText(filterValue);
-                            waitForTableProcessingToFinish();
-                            return;
-                        } else {
-                            ((JavascriptExecutor) driver).executeScript(
-                                    "arguments[0].value = arguments[1]; arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
-                                    select, filterValue
-                            );
-                            waitForTableProcessingToFinish();
-                            return;
-                        }
-                    }
-                }
-
-                if (filter != null) {
-                    ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", filter);
-                    filter.click();
-                    filter.clear();
-                    String trimmedValue = filterValue == null ? "" : filterValue.trim();
-                    ((JavascriptExecutor) driver).executeScript(
-                            "arguments[0].value = arguments[1]; arguments[0].dispatchEvent(new Event('input', { bubbles: true })); arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
-                            filter, trimmedValue
-                    );
-                    filter.sendKeys(Keys.ENTER);
-                    waitForTableProcessingToFinish();
-                } else {
+                if (!success) {
                     throw new NoSuchElementException("No filter input/select found for column: " + columnName);
                 }
+
+                // Trigger the filter with ENTER key
+                alertsPage.triggerFilterEnterKey(columnName);
+                waitForTableProcessingToFinish();
                 return;
+
             } catch (StaleElementReferenceException e) {
                 // retry
                 if (retries == 0) {
@@ -753,28 +715,18 @@ public class Utils extends BasePage<Utils> {
 
     public void clearFilterByColumn(String columnName) {
         waitForTableProcessingToFinish();
-        WebDriverWait wait = new WebDriverWait(driver, 5);
 
-        WebElement filter = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                        By.xpath("//input[@title='" + columnName + "']")
-                )
-        );
+        AllAlertsPage alertsPage = AllAlertsPage.initAllAlertsPage();
 
-        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", filter);
-        filter.click();
-        filter.clear();
+        // Delegate to AllAlertsPage for clearing the filter
+        boolean success = alertsPage.clearFilterValue(columnName);
 
-        ((JavascriptExecutor) driver).executeScript(
-                "arguments[0].value = '';"
-                        +
-                        "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));"
-                        +
-                        "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
-                filter
-        );
+        if (!success) {
+            throw new NoSuchElementException("No filter input found for column: " + columnName);
+        }
 
-        filter.sendKeys(Keys.ENTER);
+        // Trigger the filter with ENTER key
+        alertsPage.triggerFilterEnterKey(columnName);
         waitForTableProcessingToFinish();
     }
 

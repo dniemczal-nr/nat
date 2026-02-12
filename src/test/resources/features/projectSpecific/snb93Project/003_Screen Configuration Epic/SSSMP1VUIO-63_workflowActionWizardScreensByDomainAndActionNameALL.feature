@@ -16,7 +16,7 @@ Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
+    When I am providing and submitting a search criteria in WLM view on All Alerts (optimized):
       | field           | value    |
       | Alert ID        | <alerts> |
       | Active/Inactive | Active   |
@@ -70,7 +70,7 @@ Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
+    When I am providing and submitting a search criteria in WLM view on All Alerts (optimized):
       | field           | value    |
       | Alert ID        | <alerts> |
       | Active/Inactive | Active   |
@@ -123,7 +123,7 @@ Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
+    When I am providing and submitting a search criteria in WLM view on All Alerts (optimized):
       | field           | value    |
       | Alert ID        | <alerts> |
       | Active/Inactive | Active   |
@@ -190,7 +190,8 @@ Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
+    When I am providing and submitting a search criteria in WLM view on All Alerts (optimized):
+
       | field           | value    |
       | Alert ID        | <alerts> |
       | Active/Inactive | Active   |

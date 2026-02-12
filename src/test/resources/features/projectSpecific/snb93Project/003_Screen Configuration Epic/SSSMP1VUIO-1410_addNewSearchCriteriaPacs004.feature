@@ -24,7 +24,8 @@ Feature: SSSMP1VUIO-1410-Ensure Pacs004 search criteria are added and mapped cor
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
+    When I am providing and submitting a search criteria in WLM view on All Alerts (optimized):
+
       | field                           | value                |
       | Transaction Reference 20        | PACS00400111%         |
       | Requester Account Number - IBAN | DEBTOR-ACCOUNT-001   |

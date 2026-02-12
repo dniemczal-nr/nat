@@ -21,7 +21,8 @@ Feature: SSSMP1VUIO-1411-Ensure Pain 001 matching result are added and mapped co
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
+    When I am providing and submitting a search criteria in WLM view on All Alerts (optimized):
+
       | field                    | value        |
       | Alert ID                 | W%           |
       | Transaction Reference 20 | PAIN00100109 |

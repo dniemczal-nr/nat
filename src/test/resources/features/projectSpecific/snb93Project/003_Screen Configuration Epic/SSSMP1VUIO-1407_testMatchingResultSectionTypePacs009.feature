@@ -22,7 +22,8 @@ Feature: SSSMP1VUIO-1407-Ensure Pacs009 details in matching result section is ma
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
 #    And I wait here for: "2" seconds
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
+    When I am providing and submitting a search criteria in WLM view on All Alerts (optimized):
+
       | field                    | value        |
       | Alert ID                 | W%           |
       | Transaction Reference 20 | PACS00900108 |

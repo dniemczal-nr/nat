@@ -23,7 +23,8 @@ Feature: SSSMP1VUIO-1414-Ensure Pain013 search criteria are added and mapped cor
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
     And I wait here for: "2" seconds
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
+    When I am providing and submitting a search criteria in WLM view on All Alerts (optimized):
+
       | field                           | value                                                                                                              |
       | Active/Inactive                 | Active                                                                                                             |
       | Status                          | New                                                                                                                |
