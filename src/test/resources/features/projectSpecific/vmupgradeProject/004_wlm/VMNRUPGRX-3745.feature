@@ -15,6 +15,7 @@ Feature: [VMNRUPGRX-3745] - Verify that newly added alert types can be excluded 
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Administration->Maintenance->IET WLM Alert Types"
+    And I wait for end of the processing
     And I click link with title: "Alert Type Code: ADHOC"
     Then I ensure the checkbox with id "checkbox_VMIETWLM_AlertType_Edit__VMIETWLM_AlertType_IsActive" is selected
     And I click button with label: "Submit"
