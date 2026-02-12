@@ -74,6 +74,7 @@ public class VersionDetailsPage extends CommonNetRevealPage<VersionDetailsPage> 
                 + "\nClientVersion: " + clientVersionValue
                 + "\nClientBuildNumber: " + clientBuildNumberValue
                 + "\nClientBuildDate: " + clientBuildDateValue;
+        scenarioDataContainer.putMap("NetRevealVersionDetails", versionDetailsMap);
         logger.info(info);
         Allure.addAttachment("NetReveal Version Details", info);
     }

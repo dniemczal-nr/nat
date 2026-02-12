@@ -40,6 +40,12 @@ public class StepDefs {
                 .contains("Login");
     }
 
+    @Then("I get and store all currently NetReveal Version Details in local file in Temporary Data")
+    public void iGetAndStoreAllCurrentlyUsedNetRevealVersionDetailsInLocalFileInTemporaryData() {
+        versionDetailsPage = VersionDetailsPage.initHomePage();
+        versionDetailsPage.saveAllVersionDetailsToScenarioDataContainer();
+    }
+
     @Then("I assert that Home header is available")
     public void iAssertThatHomeHeaderIsAvailable() {
         homePage = HomePage.initHomePage();
