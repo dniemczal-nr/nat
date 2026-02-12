@@ -7,6 +7,9 @@
 
 Feature: Put data to be processed by BatchBridge Data Acquisition
 
+  Background:
+    Given I get and store in Scenario Container all currently NetReveal Version Details
+
   Scenario Outline: Put CUSTOMERS files to be processed by BatchBridge Data Acquisition
     Given I set connection with 1 BATCH server
     And I set SFTP Channel connection with just connected server
