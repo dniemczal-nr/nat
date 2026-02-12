@@ -6,7 +6,7 @@
 @002_send_test_messages
 @snb_apps_93_001
 
-Feature: 00 Sanity - 10 - Verification of MQ message processing in real-time
+Feature: 002 Verification of MQ message processing in real-time
   
   Background:
     Given I open NetReveal Environment

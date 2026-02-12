@@ -3053,27 +3053,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("^I see the following values in field-value pairs in table with id \"([^\"]*)\" from file \"([^\"]*)\"$")
     public void iSeeTheFollowingValuesInFieldValuePairsInTableWithIdFromFile(String tableId, String path) {
-        // Extract actual pairs from the table using utility method
         List<Map.Entry<String, String>> actualPairs = utils.extractFieldValuePairsFromTable(driver, tableId);
-
-        // Parse expected pairs from the file using utility method
         List<Map.Entry<String, String>> expectedPairs = utils.parseFieldValuePairsFromFile(path);
-
-        // Count occurrences of each pair using utility method
         Map<Map.Entry<String, String>, Integer> expectedCounts = utils.countOccurrences(expectedPairs);
         Map<Map.Entry<String, String>, Integer> actualCounts = utils.countOccurrences(actualPairs);
-
-        // Build mismatch report using utility method
         String missingReport = utils.buildPairsMismatchReport(expectedCounts, actualCounts);
-
-        // Validate all expected pairs are present using utility method
         boolean allPresent = utils.validateExpectedPairsPresent(expectedCounts, actualCounts);
-
-        // Log for debugging
         System.out.println("Actual: " + actualPairs);
         System.out.println("Expected(from file): " + expectedPairs);
-
-        // Assert the result
         assertTrue("The following expected pairs are missing or under-represented in the table:\n" + missingReport, allPresent);
     }
 

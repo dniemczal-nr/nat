@@ -1558,50 +1558,47 @@ public class Utils extends BasePage<Utils> {
         return tableRows;
     }
 
-    public static java.util.function.Function<String, String> getTextNormalizer() {
-        return s -> s == null ? "" : s.trim().replaceAll("\\s+", " ");
-    }
-
-    public List<Map.Entry<String, String>> extractFieldValuePairsFromTable(WebDriver driver, String tableId) {
-        WebElement table = driver.findElement(By.id(tableId));
-        List<WebElement> rows = table.findElements(By.xpath(".//tbody/tr"));
-        java.util.function.Function<String, String> norm = getTextNormalizer();
-
+    public List<Map.Entry<String, String>> parseFieldValuePairsFromFile(String filePath) {
         List<Map.Entry<String, String>> pairs = new ArrayList<>();
-        for (WebElement row : rows) {
-            List<WebElement> cells = row.findElements(By.tagName("td"));
-            if (cells.size() < 2) {
-                continue;
+        File file = new File(filePath);
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                line = line.trim();
+                // Skip empty lines and comments
+                if (line.isEmpty() || line.startsWith("#")) {
+                    continue;
+                }
+                // Split on the first | character to separate key and value
+                String[] parts = line.split("\\|", 2);
+                if (parts.length == 2) {
+                    String key = parts[0].trim();
+                    String value = parts[1].trim();
+                    pairs.add(new AbstractMap.SimpleEntry<>(key, value));
+                }
             }
-            String key = norm.apply(cells.get(0).getText());
-            String value = norm.apply(cells.get(1).getText());
-            if (key.equalsIgnoreCase("Name") && value.equalsIgnoreCase("Value")) {
-                continue; // header
-            }
-            pairs.add(new AbstractMap.SimpleEntry<>(key, value));
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to read field-value pairs from file: " + filePath, e);
         }
+
         return pairs;
     }
 
-    public List<Map.Entry<String, String>> parseFieldValuePairsFromFile(String path) {
-        String content = FileReaderSupport.read(path);
-        if (content == null || content.startsWith("Error:")) {
-            throw new AssertionError("Failed to read expected pairs file: " + path + " (" + content + ")");
-        }
-
-        java.util.function.Function<String, String> norm = getTextNormalizer();
+    public List<Map.Entry<String, String>> extractFieldValuePairsFromTable(WebDriver driver, String tableId) {
         List<Map.Entry<String, String>> pairs = new ArrayList<>();
+        WebElement table = driver.findElement(By.id(tableId));
+        List<WebElement> rows = table.findElements(By.xpath(".//tbody/tr"));
 
-        for (String line : content.split("\r?\n")) {
-            String trimmed = line.trim();
-            if (trimmed.isEmpty() || trimmed.startsWith("#")) {
-                continue;
-            }
-            String[] parts = trimmed.split("\\|", 2); // key|value
-            if (parts.length == 2) {
-                pairs.add(new AbstractMap.SimpleEntry<>(norm.apply(parts[0]), norm.apply(parts[1])));
+        for (WebElement row : rows) {
+            List<WebElement> cells = row.findElements(By.tagName("td"));
+            if (cells.size() >= 2) {
+                String key = cells.get(0).getText().trim();
+                String value = cells.get(1).getText().trim();
+                pairs.add(new AbstractMap.SimpleEntry<>(key, value));
             }
         }
+
         return pairs;
     }
 
@@ -1613,27 +1610,35 @@ public class Utils extends BasePage<Utils> {
         return counts;
     }
 
-    public String buildPairsMismatchReport(Map<Map.Entry<String, String>, Integer> expectedCounts,
-                                          Map<Map.Entry<String, String>, Integer> actualCounts) {
-        StringBuilder missingReport = new StringBuilder();
-        for (Map.Entry<Map.Entry<String, String>, Integer> entry : expectedCounts.entrySet()) {
-            int actualCount = actualCounts.getOrDefault(entry.getKey(), 0);
-            if (actualCount < entry.getValue()) {
-                missingReport.append(String.format("Pair [%s=%s] expected %d time(s), but found %d time(s).\n",
-                        entry.getKey().getKey(), entry.getKey().getValue(), entry.getValue(), actualCount));
-            }
-        }
-        return missingReport.toString();
-    }
-
     public boolean validateExpectedPairsPresent(Map<Map.Entry<String, String>, Integer> expectedCounts,
                                                 Map<Map.Entry<String, String>, Integer> actualCounts) {
-        for (Map.Entry<Map.Entry<String, String>, Integer> entry : expectedCounts.entrySet()) {
-            int actualCount = actualCounts.getOrDefault(entry.getKey(), 0);
-            if (actualCount < entry.getValue()) {
+        for (Map.Entry<Map.Entry<String, String>, Integer> expected : expectedCounts.entrySet()) {
+            Map.Entry<String, String> pair = expected.getKey();
+            int expectedCount = expected.getValue();
+            int actualCount = actualCounts.getOrDefault(pair, 0);
+
+            if (actualCount < expectedCount) {
                 return false;
             }
         }
         return true;
+    }
+
+    public String buildPairsMismatchReport(Map<Map.Entry<String, String>, Integer> expectedCounts,
+                                          Map<Map.Entry<String, String>, Integer> actualCounts) {
+        StringBuilder report = new StringBuilder();
+
+        for (Map.Entry<Map.Entry<String, String>, Integer> expected : expectedCounts.entrySet()) {
+            Map.Entry<String, String> pair = expected.getKey();
+            int expectedCount = expected.getValue();
+            int actualCount = actualCounts.getOrDefault(pair, 0);
+
+            if (actualCount < expectedCount) {
+                report.append(String.format("\n  - Key='%s', Value='%s': expected %d occurrence(s), found %d",
+                    pair.getKey(), pair.getValue(), expectedCount, actualCount));
+            }
+        }
+
+        return report.toString();
     }
 }
