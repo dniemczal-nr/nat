@@ -12,10 +12,6 @@ Feature: SSSMP1VUIO-1850 SARIEMX pacs.009.001.08 MxMessages Duplicates Removed
   Background:
     Given I open NetReveal Environment
 
-#  Scenario: Prepare test message
-#    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
-#      | SSSMP1VUIO-1850_testMessage.xml |
-
   Scenario: A test to check if RT messages sent from file are properly processed to generate alerts
      When I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1850_testMessage.xml"
      And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"

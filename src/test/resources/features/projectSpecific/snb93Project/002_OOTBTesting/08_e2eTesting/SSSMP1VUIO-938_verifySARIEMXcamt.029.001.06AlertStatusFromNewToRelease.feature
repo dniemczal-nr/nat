@@ -6,7 +6,6 @@
 @SSSMP1VUIO-938
 @snb_apps_93_002
 @snb_apps_93_mqe2e
-@OldE2ETestsRelease
 
 Feature: SSSMP1VUIO-938 SARIEMX camt.029.001.06 Alert (status from New-to-Release)
 
