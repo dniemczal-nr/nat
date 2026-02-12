@@ -1,0 +1,21 @@
+# SSSMP1VUIO-939 Field-Value Pairs for Reject Test
+# Format: Key | Value
+
+header_msg_id | SSSMP1VUIO-939-MSG001
+app_header_other_field_values | head.001.001.02
+app_header_other_field_values | 2025-05-12T15:46:00Z
+app_header_other_field_values | 12345
+app_header_other_field_values | DBTRIBAN1234567890
+app_header_other_field_values | debtor_account_1
+app_header_other_field_values | debtor_account_2
+app_header_other_field_values | DBTRCCY
+app_header_other_field_values | Abdul Jalil Haqqani WALI MOHAMMAD
+receiver_bic11 | NCBKSAJEXXX
+receiver_bic6 | NCBKSA
+receiver_bic8 | NCBKSAJE
+receiver_iso2 | SA
+sender_bic11 | RJHISARIXXX
+sender_bic6 | RJHISA
+sender_bic8 | RJHISARI
+sender_iso2 | SA
+
