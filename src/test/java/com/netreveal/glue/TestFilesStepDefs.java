@@ -1,5 +1,7 @@
 package com.netreveal.glue;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.jcraft.jsch.JSchException;
 import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
@@ -14,6 +16,7 @@ import org.apache.logging.log4j.Logger;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -415,6 +418,35 @@ public class TestFilesStepDefs {
             testDataHandler.createNewTextFile(localTestFilesPath, fileName, content);
             logger.info(">>> Flag file created: " + fileName + " <<<");
         }
+    }
+
+    @When("I save {string} HashMap from Scenario Container to file {string} and store in {string} test files directory")
+    public void iSaveHashMapFromScenarioContainerToFileAndStoreInTestFilesDirectory(String mapName,
+                                                                                    String fileName,
+                                                                                    String destination)
+            throws IOException {
+        HashMap<String, String> map = scenarioDataContainer.getMap(mapName);
+        String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
+        File file = new File(localTestFilesPath, fileName);
+        ObjectMapper objectMapper = new ObjectMapper();
+        objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, map);
+        logger.info(">>> File created: " + file.getAbsolutePath() + " <<<");
+    }
+
+    @When("I read HashMap from file {string} in {string} test files directory and store as {string}")
+    public void iReadHashMapFromFile(String fileName,
+                                     String source,
+                                     String newMapName) throws IOException {
+        String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(source);
+        File file = new File(localTestFilesPath, fileName);
+        ObjectMapper objectMapper = new ObjectMapper();
+        HashMap<String, String> map = objectMapper.readValue(
+                file,
+                new TypeReference<HashMap<String, String>>() {
+                }
+        );
+        scenarioDataContainer.putMap(newMapName, map);
+        logger.info(">>> HashMap loaded from file: " + file.getAbsolutePath() + " <<<");
     }
 
     @When("I delete file {string} from {string} test files directory")

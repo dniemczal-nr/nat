@@ -40,9 +40,9 @@ public class StepDefs {
                 .contains("Login");
     }
 
-    @Then("I get and store all currently NetReveal Version Details in local file in Temporary Data")
+    @When("I get and store in Scenario Container all currently NetReveal Version Details")
     public void iGetAndStoreAllCurrentlyUsedNetRevealVersionDetailsInLocalFileInTemporaryData() {
-        versionDetailsPage = VersionDetailsPage.initHomePage();
+        versionDetailsPage = VersionDetailsPage.initVersionDetailsPage();
         versionDetailsPage.saveAllVersionDetailsToScenarioDataContainer();
     }
 

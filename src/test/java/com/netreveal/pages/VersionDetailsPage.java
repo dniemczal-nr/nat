@@ -1,6 +1,5 @@
 package com.netreveal.pages;
 
-import com.netreveal.support.ScenarioDataContainer;
 import io.qameta.allure.Allure;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -8,7 +7,7 @@ import org.openqa.selenium.support.FindBy;
 import java.util.HashMap;
 
 public class VersionDetailsPage extends CommonNetRevealPage<VersionDetailsPage> {
-    public static VersionDetailsPage initHomePage() {
+    public static VersionDetailsPage initVersionDetailsPage() {
         return new VersionDetailsPage().get();
     }
 
