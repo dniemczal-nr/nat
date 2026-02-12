@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags=@mxmessage_sanity2 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa3.ispfb.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@mqmessage_sanity -Dheadless=false
 
 
 @mqmessage_sanity

@@ -1,29 +1,35 @@
-#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_dev93 -Dcucumber.filter.tags=@SSSMP1VUIO-2267 -Dheadless=false
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-2277 -Dheadless=false
 
 
 @snb_apps_93
 @snb_apps_93_2.02.0
-@SSSMP1VUIO-2267
+@SSSMP1VUIO-2277
 
 # Disabling as this test will be covered by SSSMP1VUIO-e2eRejectRelease
 #@snb_apps_93_005
 
-Feature: SSSMP1VUIO-2267 e2e NAT TC (Reject + Release Use Case) 2nd resp for MG message (MONEYGRAM-IN-SNB sequence) for transactions with multiple alerts
+
+Feature: SSSMP1VUIO-2277 e2e NAT TC (Reject + Release Use Case) 2nd resp for QP message (QUICKPAY-RMT-IN-SNB sequence) for transactions with multiple alerts
 
   Background:
     Given I open NetReveal Environment
 
-    Scenario Outline: A test to check if RT messages sent from file are properly processed to generate alerts
-      When I clear the message queue "<2nd Response Queue>"
-      And I prepare a raw WLM TF message from SVN file "<XML File>"
-      And I send the prepared WLM TF message for IMI CIB on queue "<Incoming Queue>"
-      And I wait here for: "1" seconds
-      And I save the WLM TF response on queue "<1st Response Queue>"
-      And I save the response to file "<Output Path>"
-      And I read the checks from the response file and confirm HIT for first <value> tags "<Output Path>"
-      And I remember the transaction ID from the response file "<Output Path>"
+########################################################################
+# PRE-REQUISITE: Transaction creates alerts via SOAP
+########################################################################
+  Scenario Outline: A test to check if RT messages sent from SOAP are properly processed to generate alerts
+    When I clear the message queue "<2nd Response Queue>"
+    And I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+      | <XML SOAP File> |
 
-  #REJECT FIRST ALERT
+    Examples:
+      | XML SOAP File                            | 2nd Response Queue  |
+      | QuickPay_2ALERTS_TESTDATA_SOAP_2277.xml  | QPMG.OUT.2          |
+
+########################################################################
+# REJECT FIRST ALERT
+########################################################################
+  Scenario Outline: Reject first Alert
     When I clear the message queue "<2nd Response Queue>"
     And I log into NetReveal as "admin"
     And I am on Main Menu
@@ -36,39 +42,45 @@ Feature: SSSMP1VUIO-2267 e2e NAT TC (Reject + Release Use Case) 2nd resp for MG 
       | Message ID      | remembered |
     And I filter results by "Type/Sub-Type" column with "AML" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I clear the message queue "<2nd Response Queue>"
    #MAKING ASSIGN ACTION ON ALERT
-    And I select key action type: "Assign"
+    When I select key action type: "Assign"
     And I search and select for "%System User%" user in "AML Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
-    And I assert that Workflow completion success message is visible on Alert Details Page
-   #MAKING Request Release ON ALERT
-    And I select key action type: "Request Reject"
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+   #MAKING Request Reject ON ALERT
+    When I select key action type: "Request Reject"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "AML Supervisor Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I search and select for "%System%" user in "AML Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Reject Requested"
-    #Execute Release action
+    #Execute Reject action
     And I hove over Key Actions button
     And I select key action type: "Reject"
-    And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
+    And I wait for end of the processing
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
     And I click button with label: "Confirm"
     And I assert that Alert status is "Rejected"
     And I confirm there is no second response on queue "<2nd Response Queue>"
-         #Check Transaction status not updated
+   #Check Transaction status not updated
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
-      And I wait for end of the processing
+    And I wait for end of the processing
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
-    And I search for the remembered transaction ID in the Message Id field
+    And I search for the remembered transaction ID number <Transaction Number> in the Message Id field
     And I should see "Open" in the "Response" column
+    Examples:
+      | Transaction Number | 2nd Response Queue  |
+      | 1                  | QPMG.OUT.2          |
 
- #REJECT FIRST ALERT
-     When I clear the message queue "<2nd Response Queue>"
+########################################################################
+# RELEASE SECOND ALERT
+########################################################################
+  Scenario Outline: Release second Alert
+    When I clear the message queue "<2nd Response Queue>"
+    And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -81,12 +93,12 @@ Feature: SSSMP1VUIO-2267 e2e NAT TC (Reject + Release Use Case) 2nd resp for MG 
     And I filter results by "Type/Sub-Type" column with "Compliance" value
     And I select the first not locked Wlm Alert on the All Alerts Page
    #MAKING ASSIGN ACTION ON ALERT
-    When I select key action type: "Assign"
+    And I select key action type: "Assign"
     And I search and select for "%System User%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
-    Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Workflow completion success message is visible on Alert Details Page
    #MAKING Request Release ON ALERT
-    When I select key action type: "Request Release"
+    And I select key action type: "Request Release"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "Compliance Supervisor Group" from dropdown list with name: "GROUP_ID"
@@ -96,36 +108,32 @@ Feature: SSSMP1VUIO-2267 e2e NAT TC (Reject + Release Use Case) 2nd resp for MG 
     #Execute Release action
     And I hove over Key Actions button
     And I select key action type: "Release"
-    And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNext__EIM_Comment"
+    And I wait for end of the processing
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
     And I click button with label: "Confirm"
     And I assert that Alert status is "Released"
-
    #Check transaction deleted from Active Transactions
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
-      And I wait for end of the processing
+    And I wait for end of the processing
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
-    And I search for the remembered transaction ID in the Message Id field
-      And I wait for end of the processing
+    And I search for the remembered transaction ID number <Transaction Number> in the Message Id field
+    And I wait for end of the processing
     And I assert that I can see any element with the following texts
       | No records found |
-
-     #Check Transaction status updated to Failed  <---Existing block
+   #Check Transaction status updated to Failed  <---Existing block
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
     And I wait for end of the processing
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
-    And I search for the remembered transaction ID in the Message Id field
+    And I search for the remembered transaction ID number <Transaction Number> in the Message Id field
     And I should see "Failed" in the "Response" column
-
-     #Check second response after alert is Released
+   #Check second response after alert is Released
     And I wait for end of the processing
     And I save the WLM TF response on queue "<2nd Response Queue>"
     And I save the response to file "<Output Path>"
     And I read the checks from the response file and confirm APPROVED for second <value> tags "<Output Path>"
-
     Examples:
-      | XML File                                | Incoming Queue  | 1st Response Queue | 2nd Response Queue   | Output Path                                     |
-      | MONEYGRAM_IN_SNB_2ALERTS_TESTDATA.xml   | QPMG.IN         | QPMG.OUT.1         | QPMG.OUT.2           | testFiles/MxMessages/MONEYGRAMINMessage.xml.out |
+      | Transaction Number  | 2nd Response Queue  | Output Path                                     |
+      | 1                   | QPMG.OUT.2          | testFiles/MxMessages/QuickPayINMessage.xml.out  |
