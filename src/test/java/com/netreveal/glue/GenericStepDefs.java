@@ -139,7 +139,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         utils.saveScreenshotFile(screenshotFile, destinationFilePath);
     }
 
-    @When("I take screenshot and page source named {string}")
+    @When("I take screenshot and save page source named {string} and attach it to allure report")
     public void iTakeScreenshotNamed(String name) {
         utils.takeScreenshotAndAttachToTheCurrentStep(name);
         utils.takePageSourceAndAttachToTheCurrentStep(name);

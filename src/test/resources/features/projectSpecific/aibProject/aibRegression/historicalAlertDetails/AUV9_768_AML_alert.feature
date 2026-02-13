@@ -16,7 +16,7 @@ Feature: Historical Alert Details - AML - AUV9-768 - Check if Historical Data fi
     And I select the first available Customer Name on Customers Page
     And I navigate to "Historical Data" tab on Customer Details Page
     And I click alert by ID "A202505098030" in Historical Data tab on Customer Details Page
-    And I take screenshot and page source named "Historical AML Alert Details"
+    And I take screenshot and save page source named "Historical AML Alert Details" and attach it to allure report
     And I assert that there are following data presented in Historical Alert Details tab on Customer Details Page:
       | field             | value                                                                                                                                                                                                         |
       | Alert Number      | A202505098030                                                                                                                                                                                                 |
