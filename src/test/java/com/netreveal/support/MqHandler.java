@@ -434,9 +434,10 @@ public class MqHandler {
      * This prevents runtime errors when trying to read responses from queues with too many messages.
      *
      * @param outputQueueName The output queue to check and potentially clear
+     * @return true if the queue was cleared, false otherwise
      * @throws JMSException if there's an error accessing the queue
      */
-    public void checkAndClearOutputQueueIfNeeded(String outputQueueName) throws JMSException {
+    public boolean checkAndClearOutputQueueIfNeeded(String outputQueueName) throws JMSException {
         int queueSize = getQueueSize(outputQueueName);
 
         if (queueSize > 200) {
@@ -449,9 +450,11 @@ public class MqHandler {
             int newSize = getQueueSize(outputQueueName);
             System.out.println("✅ Output queue [" + outputQueueName + "] cleared. Messages before: " + queueSize
                     + ", after: " + newSize);
+            return true;  // Queue was cleared
         } else {
             System.out.println("✓ Output queue [" + outputQueueName + "] size check: " + queueSize
                     + " messages (within 200 limit)");
+            return false;  // Queue was not cleared
         }
     }
 }

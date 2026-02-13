@@ -314,14 +314,28 @@ public class RealtimeStepDefs {
         }
         MqHandler responseHandler =
                 new MqHandler(hostname, port, channel, queueManager, responseQueue, userId, userPwd);
+
+        // Sanity check: Clear output queue if it has more than 200 messages
+        boolean wasCleared = false;
         try {
-            responseHandler.checkAndClearOutputQueueIfNeeded(responseQueue);
+            wasCleared = responseHandler.checkAndClearOutputQueueIfNeeded(responseQueue);
         } catch (javax.jms.JMSException e) {
             System.err.println("⚠️ WARNING: Could not check/clear output queue [" + responseQueue + "]: " + e.getMessage());
             System.err.println("   Continuing with response collection, but this may fail if queue is too large.");
         }
+
+        // If queue was cleared, wait longer for responses to arrive
+        if (wasCleared) {
+            System.out.println("⏳ Queue was cleared - waiting 5 seconds for new responses to arrive...");
+            try {
+                Thread.sleep(5000L);
+            } catch (InterruptedException ie) {
+                Thread.currentThread().interrupt();
+            }
+        }
+
         java.util.List<String> matchedResponses = new java.util.ArrayList<>();
-        for (int attempt = 1; attempt <= 2; attempt++) {
+        for (int attempt = 1; attempt <= 3; attempt++) {
             java.util.List<String> allMessages;
             try {
                 allMessages = responseHandler.getAllMessages(responseQueue);
@@ -338,16 +352,24 @@ public class RealtimeStepDefs {
                 }
             }
             if (!matchedResponses.isEmpty()) {
+                System.out.println("✅ Found " + matchedResponses.size() + " matching response(s) on attempt " + attempt);
                 break;
             }
-            if (attempt < 2) {
+            if (attempt < 3) {
+                System.out.println("⏳ No matching responses found on attempt " + attempt + ", waiting 3 seconds before retry...");
                 try {
-                    Thread.sleep(2000L); // 2 sekundy, dostosuj wg potrzeb
+                    Thread.sleep(3000L);
                 } catch (InterruptedException ie) {
                     Thread.currentThread().interrupt();
                 }
             }
         }
+
+        if (matchedResponses.isEmpty()) {
+            throw new RuntimeException("No matching responses found for " + sentIds.size() + " sent message(s) after 3 attempts. "
+                    + "Queue: " + responseQueue + ", Message IDs: " + sentIds);
+        }
+
         try (java.io.PrintWriter out = new java.io.PrintWriter(
                 new java.io.OutputStreamWriter(
                         new java.io.FileOutputStream(outputPath), java.nio.charset.StandardCharsets.UTF_8))) {
@@ -372,15 +394,26 @@ public class RealtimeStepDefs {
                 new MqHandler(hostname, port, channel, queueManager, responseQueue, userId, userPwd);
 
         // Sanity check: Clear output queue if it has more than 200 messages
+        boolean wasCleared = false;
         try {
-            responseHandler.checkAndClearOutputQueueIfNeeded(responseQueue);
+            wasCleared = responseHandler.checkAndClearOutputQueueIfNeeded(responseQueue);
         } catch (javax.jms.JMSException e) {
             System.err.println("⚠️ WARNING: Could not check/clear output queue [" + responseQueue + "]: " + e.getMessage());
             System.err.println("   Continuing with response collection, but this may fail if queue is too large.");
         }
 
+        // If queue was cleared, wait longer for responses to arrive
+        if (wasCleared) {
+            System.out.println("⏳ Queue was cleared - waiting 5 seconds for new responses to arrive...");
+            try {
+                Thread.sleep(5000L);
+            } catch (InterruptedException ie) {
+                Thread.currentThread().interrupt();
+            }
+        }
+
         java.util.List<String> matchedResponses = new java.util.ArrayList<>();
-        for (int attempt = 1; attempt <= 2; attempt++) {
+        for (int attempt = 1; attempt <= 3; attempt++) {
             java.util.List<String> allMessages;
             try {
                 allMessages = responseHandler.getAllMessages(responseQueue);
@@ -397,16 +430,24 @@ public class RealtimeStepDefs {
                 }
             }
             if (!matchedResponses.isEmpty()) {
+                System.out.println("✅ Found " + matchedResponses.size() + " matching response(s) on attempt " + attempt);
                 break;
             }
-            if (attempt < 2) {
+            if (attempt < 3) {
+                System.out.println("⏳ No matching responses found on attempt " + attempt + ", waiting 3 seconds before retry...");
                 try {
-                    Thread.sleep(2000L);
+                    Thread.sleep(3000L);
                 } catch (InterruptedException ie) {
                     Thread.currentThread().interrupt();
                 }
             }
         }
+
+        if (matchedResponses.isEmpty()) {
+            throw new RuntimeException("No matching responses found for " + sentIds.size() + " sent message(s) after 3 attempts. "
+                    + "Queue: " + responseQueue + ", Message IDs: " + sentIds);
+        }
+
         CommonDataHolder.getInstance().setWlmTfMatchedResponses(matchedResponses);
         System.out.println("Stored " + matchedResponses.size() + " matched WLM TF responses in memory.");
     }
