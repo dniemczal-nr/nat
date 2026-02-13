@@ -3,6 +3,7 @@ package com.netreveal.pages;
 import io.qameta.allure.Allure;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+
 import java.util.List;
 import java.util.Map;
 
@@ -83,6 +84,7 @@ public class HistoricalDataPage extends CommonNetRevealPage<HistoricalDataPage> 
             info = "FAILURE: " + field + " expected value is '" + value + "' and real value is: '"
                     + realValue + "'";
         }
+        logger.info(info);
         Allure.addAttachment(field, info);
     }
 
@@ -90,37 +92,35 @@ public class HistoricalDataPage extends CommonNetRevealPage<HistoricalDataPage> 
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
-            if (value != null) {
-                switch (field) {
-                    case "Alert Number":
-                        compareValueAndGiveResult(getAlertNumber().trim(), field, value);
-                        break;
-                    case "Alert Date":
-                        compareValueAndGiveResult(getAlertDate().trim(), field, value);
-                        break;
-                    case "Case Number":
-                        compareValueAndGiveResult(getCaseNumber().trim(), field, value);
-                        break;
-                    case "Customer Number":
-                        compareValueAndGiveResult(getCustomerNumber().trim(), field, value);
-                        break;
-                    case "Alert Status":
-                        compareValueAndGiveResult(utils.extractValueFromPattern(getAlertStatus(),
-                                "(?<=status\\.).*?(?=\\.resource-key)").trim(), field, value);
-                        break;
-                    case "Alert Reason":
-                        compareValueAndGiveResult(getAlertReason().trim(), field, value);
-                        break;
-                    case "Assigned To":
-                        compareValueAndGiveResult(getAssignedTo().trim(), field, value);
-                        break;
-                    case "Organisation Unit":
-                        compareValueAndGiveResult(getOrganisationUnit().trim(), field, value);
-                        break;
+            switch (field) {
+                case "Alert Number":
+                    compareValueAndGiveResult(getAlertNumber().trim(), field, value);
+                    break;
+                case "Alert Date":
+                    compareValueAndGiveResult(getAlertDate().trim(), field, value);
+                    break;
+                case "Case Number":
+                    compareValueAndGiveResult(getCaseNumber().trim(), field, value);
+                    break;
+                case "Customer Number":
+                    compareValueAndGiveResult(getCustomerNumber().trim(), field, value);
+                    break;
+                case "Alert Status":
+                    compareValueAndGiveResult(utils.extractValueFromPattern(getAlertStatus(),
+                            "(?<=status\\.).*?(?=\\.resource-key)").trim(), field, value);
+                    break;
+                case "Alert Reason":
+                    compareValueAndGiveResult(getAlertReason().trim(), field, value);
+                    break;
+                case "Assigned To":
+                    compareValueAndGiveResult(getAssignedTo().trim(), field, value);
+                    break;
+                case "Organisation Unit":
+                    compareValueAndGiveResult(getOrganisationUnit().trim(), field, value);
+                    break;
 
-                    default:
-                        break;
-                }
+                default:
+                    break;
             }
         }
     }
