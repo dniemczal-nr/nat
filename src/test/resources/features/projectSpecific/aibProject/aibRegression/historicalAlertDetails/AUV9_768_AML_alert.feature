@@ -25,7 +25,7 @@ Feature: Historical Alert Details - AML - AUV9-768 - Check if Historical Data fi
       | Customer Number   | CUST-AIB18-N-TEST1-5                                                                                                                                                                                          |
       | Alert Status      | New                                                                                                                                                                                                           |
       | Alert Reason      | AIB46: No High Risk Customer has made cash transactions this month over a threshold: 10000.0, or over a threshold: 15000.0 over the last two months, or over a threshold: 17500.0 over the last three months. |
-      | Assigned To       |                                                                                                                                                                                                               |
+      | Assigned To       | empty                                                                                                                                                                                                         |
       | Organisation Unit | GB                                                                                                                                                                                                            |
 
 
