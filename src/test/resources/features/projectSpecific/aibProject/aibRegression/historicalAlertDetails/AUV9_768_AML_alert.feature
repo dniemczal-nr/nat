@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@04_Assign" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-#@AIB_HistoricalAlertDetails
+@AIB_HistoricalAlertDetails
 @AUV9-768
 
 Feature: Historical Alert Details - AML - AUV9-768 - Check if Historical Data fields are shown properly
