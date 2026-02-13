@@ -16,7 +16,8 @@ Feature: 001 Send test MQ messages and check if HIT as expected
   Scenario: Sending a data message using MQ, and checking the WLM response for bt_test-message.xml
     When I prepare a unique WLM TF messages from SVN file "bt_test-message.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "BTS.TO.SSS.REQUEST"
-    And I save WLM TF responses for previously sent messages from queue "SSS.TO.BTS.INITIAL" in memory
+    And I wait here for: "2" seconds
+    And I save WLM TF responses for previously sent messages from queue "SSS.TO.BTS.FINAL" in memory
     Then I confirm HIT for unique messages Id from stored responses in memory
     
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_MONEYGRAM_AML_TESTDATA.xml
