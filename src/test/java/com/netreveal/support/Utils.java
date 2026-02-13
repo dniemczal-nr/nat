@@ -4,6 +4,7 @@ import com.frameworkium.core.ui.pages.BasePage;
 import com.ibm.msg.client.jms.JmsConnectionFactory;
 import com.ibm.msg.client.jms.JmsFactoryFactory;
 import com.ibm.msg.client.wmq.WMQConstants;
+import io.qameta.allure.Allure;
 import net.lingala.zip4j.core.ZipFile;
 import net.lingala.zip4j.exception.ZipException;
 import org.apache.commons.io.FileUtils;
@@ -22,6 +23,7 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
@@ -35,6 +37,8 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeFormatterBuilder;
 import java.time.temporal.ChronoField;
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
@@ -48,6 +52,7 @@ import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
 
+import static com.frameworkium.core.ui.UITestLifecycle.get;
 import static java.lang.Thread.sleep;
 
 public class Utils extends BasePage<Utils> {
@@ -94,6 +99,15 @@ public class Utils extends BasePage<Utils> {
         } catch (Exception e) {
             logger.info("Project configuration file was not found.");
         }
+    }
+
+    public String extractValueFromPattern(String input, String regex) {
+        Pattern pattern = Pattern.compile(regex);
+        Matcher matcher = pattern.matcher(input);
+        if (matcher.find()) {
+            return matcher.group();
+        }
+        throw new IllegalArgumentException("Pattern not found");
     }
 
     public String getVariable(String variable) {
@@ -152,6 +166,23 @@ public class Utils extends BasePage<Utils> {
 
     public File takeScreenshotAndReturnFile() {
         return ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
+    }
+
+    public String getDateTimeStamp() {
+        return new java.text.SimpleDateFormat("yyyyMMdd_HHmmss_SSS").format(new java.util.Date());
+    }
+
+    public void takeScreenshotAndAttachToTheCurrentStep(String screenshotName) {
+        byte[] screenshot = ((TakesScreenshot) driver)
+                .getScreenshotAs(OutputType.BYTES);
+        Allure.addAttachment(screenshotName + "_" + getDateTimeStamp(), "image/png",
+                new ByteArrayInputStream(screenshot), ".png");
+    }
+
+    public void takePageSourceAndAttachToTheCurrentStep(String pageSourceName) {
+        byte[] pageSource = get().driver.getPageSource().getBytes(StandardCharsets.UTF_8);
+        Allure.addAttachment(pageSourceName + "_" + getDateTimeStamp(), "text/html",
+                new ByteArrayInputStream(pageSource), ".html");
     }
 
     public void saveScreenshotFile(File file, String destinationPath) {

@@ -135,7 +135,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String destinationFilePath = directoryPath + File.separator + screenshotFileName;
 
         File screenshotFile = utils.takeScreenshotAndReturnFile();
+
         utils.saveScreenshotFile(screenshotFile, destinationFilePath);
+    }
+
+    @When("I take screenshot and page source named {string}")
+    public void iTakeScreenshotNamed(String name) {
+        utils.takeScreenshotAndAttachToTheCurrentStep(name);
+        utils.takePageSourceAndAttachToTheCurrentStep(name);
     }
 
     @When("I store value selected in dropdown with name: {string}")

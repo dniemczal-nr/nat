@@ -3,10 +3,14 @@ package com.netreveal.support;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.netreveal.support.pages.AlertCheckEntry;
 import com.util.Config;
+import io.cucumber.plugin.event.Status;
+import io.cucumber.plugin.event.TestStepFinished;
 import io.qameta.allure.Allure;
 import jline.internal.Log;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
@@ -32,6 +36,8 @@ import javax.xml.xpath.XPathFactory;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+
+import static com.frameworkium.core.ui.UITestLifecycle.get;
 
 public class TestDataHandler {
 

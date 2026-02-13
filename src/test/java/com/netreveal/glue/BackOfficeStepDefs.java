@@ -1,5 +1,6 @@
 package com.netreveal.glue;
 
+import com.netreveal.pages.HistoricalDataPage;
 import com.netreveal.pages.menuItems.backOffice.AccountsPage;
 import com.netreveal.pages.menuItems.backOffice.CardsPage;
 import com.netreveal.pages.menuItems.backOffice.TransactionsPage;
@@ -7,8 +8,12 @@ import com.netreveal.pages.menuItems.backOffice.subjects.AssociatedPartiesPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.CustomersPage;
 import com.netreveal.pages.other.*;
 import com.netreveal.support.ScenarioDataContainer;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+
+import java.util.List;
+import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -21,6 +26,7 @@ public class BackOfficeStepDefs {
     private CardsPage cardsPage;
     private CaseDetailsPage caseDetailsPage;
     private CustomerDetailsPage customerDetailsPage;
+    private HistoricalDataPage historicalDataPage;
     private CustomersPage customersPage;
     private EmployeeDetailsPage employeeDetailsPage;
     private TransactionDetailsPage transactionDetailsPage;
@@ -430,6 +436,13 @@ public class BackOfficeStepDefs {
     public void iClickAlertByIdOnCustomerDetailsPage(String alertId) {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.selectAlertByIdInHistoricalDataScreen(alertId);
+    }
+
+    @When("I assert that there are following data presented in Historical Alert Details tab on Customer Details Page:")
+    public void iAsert(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        historicalDataPage = HistoricalDataPage.initHistoricalDataPage();
+        historicalDataPage.verifyHistoricalDataFields(list);
     }
 
     @Then("^I assert that Customer Monitoring status contains text entered during adding or updating "
