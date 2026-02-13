@@ -13,6 +13,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         return new CustomerDetailsPage().get();
     }
 
+    @FindBy(xpath = "//a[contains(@title,'Go To Next')]")
+    private WebElement nextResultPageArrow;
+
     @FindBy(xpath = "//a[contains(@id,'AssocInfo')][contains(text(),'Associated Information')]")
     private WebElement associatedInformationTab;
 
@@ -439,6 +442,30 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void selectFirstAvailableCustomer() {
         waits.waitForElementToBeClickableAndClick(firstAvailableCustomer);
+    }
+
+    public void goToNextPageIfAlertIdIsNotPresent(String alertId) {
+        waits.waitForProcessingToFinish(processingTable);
+        while (!utils.isElementPresent(getAlertByElementByAlertId(alertId))) {
+            waits.waitForElementToBeClickableAndClick(nextResultPageArrow);
+        }
+    }
+
+    public By getAlertByElementByAlertId(String alertId) {
+        waits.waitForProcessingToFinish(processingTable);
+        String path = "//a[contains(@title, 'Alert Number: " + alertId + "')][1]";
+        return By.xpath(path);
+    }
+
+    public void selectAlertByIdInHistoricalDataScreen(String alertId) {
+        goToNextPageIfAlertIdIsNotPresent(alertId);
+        waits.waitForElementToBeClickableAndClick(getAlertByElementByAlertId(alertId));
+        int counter = 0;
+        while (counter < 10) {
+            goToNextPageIfAlertIdIsNotPresent(alertId);
+            waits.waitForElementToBeClickableAndClick(getAlertByElementByAlertId(alertId));
+            counter++;
+        }
     }
 
     public void getCustomerIdFromFirstAvailableCustomer() {

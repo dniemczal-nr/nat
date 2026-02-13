@@ -176,6 +176,11 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         waits.waitForElementToBeClickableAndClick(firstMatchingCustomerName);
     }
 
+    public void clickFirstAvailableCustomerName() {
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementToBeClickableAndClick(firstCustomerName);
+    }
+
     public void assureThatInOpenAMLAlertsTabHasAtLeastOneRecord() {
         waits.waitForElementVisibility(getHeader());
         if (!utils.isElementPresent(firstMatchingAlertIdentifier)) {

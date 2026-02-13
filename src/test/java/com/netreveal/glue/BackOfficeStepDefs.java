@@ -33,6 +33,12 @@ public class BackOfficeStepDefs {
         customersPage.findCustomerById("%C%");
     }
 
+    @When("I am searching customer by Customer ID {string} on Customers Page")
+    public void iAmSearchingForAllCustomersOnCustomersPage(String customerId) {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.findCustomerById(customerId);
+    }
+
     @When("^I am searching for all customers with type \"(.*)\" and category \"(.*)\"$")
     public void iAmSearchingForAllCustomersWithTypeAndCategory(String customerType, String customerCategory) {
         customersPage = CustomersPage.initCustomersPage();
@@ -64,6 +70,12 @@ public class BackOfficeStepDefs {
     public void iSelectTheFirstAvailableCustomerOnCustomersPage() {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.accessFirstAvailableCustomer();
+    }
+
+    @When("I select the first available Customer Name on Customers Page")
+    public void iSelectTheFirstAvailableCustomerNameOnCustomersPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.clickFirstAvailableCustomerName();
     }
 
     @When("^I assure that in Open AML Alerts Tab has at least one record on Customer Page$")
@@ -412,6 +424,12 @@ public class BackOfficeStepDefs {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.fillRequiredFieldsToUpdateCustomerMonitoringStatus();
         customerDetailsPage.clickAddOrUpdateButton();
+    }
+
+    @When("I click alert by ID {string} in Historical Data tab on Customer Details Page")
+    public void iClickAlertByIdOnCustomerDetailsPage(String alertId) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.selectAlertByIdInHistoricalDataScreen(alertId);
     }
 
     @Then("^I assert that Customer Monitoring status contains text entered during adding or updating "
