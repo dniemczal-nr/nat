@@ -35,6 +35,7 @@ Feature: [BASE][P1] WLM - Investigator Batch
 
   @DNBPLATMIG-2462
   Scenario: [DNBPLATMIG-2462] WLM Batch Read and Write Access + WLM Case Read Only role - Alerts/Cases sections
+    When I scroll to element with id: "outerSectionEIM_AlertsSearchResults"
     When I enter value: "CLOONEY" to filter field: "Main Customer"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I select Entities tab in Assemble and View Alert Information menu and go to: "Related Alerts"

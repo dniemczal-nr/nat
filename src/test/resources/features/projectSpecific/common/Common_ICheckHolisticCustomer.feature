@@ -49,4 +49,5 @@ Feature: [Common][P2][DNBPLATMIG-1766][DNBPLATMIG-3118][DNBPLATMIG-3117][DNBPLAT
 
     Examples:
       | custID      |
-      | 0101076079B |
+     # | 0101076079B |
+      | 0101075076A |

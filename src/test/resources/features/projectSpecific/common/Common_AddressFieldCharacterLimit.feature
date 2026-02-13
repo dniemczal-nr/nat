@@ -25,13 +25,13 @@ Feature: [COMMON][P2][DNBPLATMIG-5622] Address field character limit
       # if changing, change in sql as well!
       | DNBPLATMIG-5622 | 300105000 | 8731 RUSSIA LANE 8731 RUSSIA LANE 8731 RUSSIA LANE 8731 RUSSIA LANE 70, City, FREDERICK, 30066 |
 
-  @DNBPLATMIG-5622
-  Scenario: Creating AltInn Report
-    When I select menu option: "Group Work->All Cases" to call screen
-    And I search for stored Case ID on All Cases Page
-    And I wait for end of the processing
-    And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
-    And I create Altinn Report with caseReasons: "Annet"
-    Then I see case status: "Altinn Review"
-    And I logout from application
-
+  #Remove test for Altinn as no Altinn is no longer used
+#  @DNBPLATMIG-5622
+#  Scenario: Creating AltInn Report
+#    When I select menu option: "Group Work->All Cases" to call screen
+#    And I search for stored Case ID on All Cases Page
+#    And I wait for end of the processing
+#    And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
+#    And I create Altinn Report with caseReasons: "Annet"
+#    Then I see case status: "Altinn Review"
+#    And I logout from application

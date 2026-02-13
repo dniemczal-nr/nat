@@ -7,7 +7,7 @@ Feature: [Common][P2][DNBPLATMIG-3989] Common - Users with Read Only access to A
 
   Background:
     Given I open environment
-    
+
   @DNBPLATMIG-3989_1
   Scenario Outline: [AC S14] Read-Only users
     When I log into application by login: "<user>" and password: "<password>"
@@ -30,7 +30,7 @@ Feature: [Common][P2][DNBPLATMIG-3989] Common - Users with Read Only access to A
 
     Examples:
       | user                  | password  | view               | sectionName         | assignedToFieldName                              | lastUpdatedByFieldName                             | assignedByFieldName                              |
-      | aml_readonly          | Password1 | Generic            | Matching Alerts     | pairRight fieldspan_AML__AssignedTo_RO_v32       | pairRight fieldspan_AML__AlertLastUpdatedBy_RO_v32 | pairRight fieldspan_AML__AssignedBy_RO_v32       |
+      | aml_readonly          | Password1 | -                  | Matching Alerts     | pairRight fieldspan_AML__AssignedTo_RO_v32       | pairRight fieldspan_AML__AlertLastUpdatedBy_RO_v32 | pairRight fieldspan_AML__AssignedBy_RO_v32       |
       | cdd_readonly          | Password1 | -                  | Matching Alerts     | pairRight fieldspan_EIM_SMPrintSummaryAssignedTo | pairRight fieldspan_CDD_LastUpdatedBy              | pairRight fieldspan_EIM_SMAlertSummaryAssignedBy |
       | testuser_oddreadonly  | Password1 | -                  | Matching Alerts     | pairRight fieldspan_EIM_SMPrintSummaryAssignedTo | pairRight fieldspan_CDD_LastUpdatedBy              | pairRight fieldspan_EIM_SMAlertSummaryAssignedBy |
       | testuser_wlm_readonly | Password1 | Watch List Manager | Matching WLM Alerts | pairRight fieldspan_WLM_assignedToName_v47       | pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47    | pairRight fieldspan_WLM_assignedBy_Name_v47      |
