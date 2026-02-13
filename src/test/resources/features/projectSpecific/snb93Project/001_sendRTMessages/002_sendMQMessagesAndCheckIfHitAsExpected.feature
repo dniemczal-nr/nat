@@ -5,7 +5,6 @@
 @001_send_test_messages
 @002_send_test_messages
 @snb_apps_93_001
-@hutapoligon
 
 Feature: 002 Verification of MQ message processing in real-time
   
@@ -15,66 +14,57 @@ Feature: 002 Verification of MQ message processing in real-time
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_MONEYGRAM_AML_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_MONEYGRAM_AML_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "QPMG.IN"
-    And I wait here for: "1" seconds
-    And I save WLM TF responses for previously sent messages from queue "QPMG.OUT.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_MONEYGRAM_AML_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_MONEYGRAM_AML_TESTDATA.xml.out"
-  
+    And I save WLM TF responses for previously sent messages from queue "QPMG.OUT.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
+    
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_MONEYGRAM_COMPLIANCE_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_MONEYGRAM_COMPLIANCE_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "QPMG.IN"
-    And I wait here for: "1" seconds
-    And I save WLM TF responses for previously sent messages from queue "QPMG.OUT.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_MONEYGRAM_COMPLIANCE_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_MONEYGRAM_COMPLIANCE_TESTDATA.xml.out"
-  
+    And I save WLM TF responses for previously sent messages from queue "QPMG.OUT.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
+    
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_MONEYGRAM_IN_SNB_2ALERTS_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_MONEYGRAM_IN_SNB_2ALERTS_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "QPMG.IN"
-    And I wait here for: "1" seconds
-    And I save WLM TF responses for previously sent messages from queue "QPMG.OUT.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_MONEYGRAM_IN_SNB_2ALERTS_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_MONEYGRAM_IN_SNB_2ALERTS_TESTDATA.xml.out"
-  
+    And I save WLM TF responses for previously sent messages from queue "QPMG.OUT.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
+    
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_MONEYGRAM_PAYOPS_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_MONEYGRAM_PAYOPS_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "QPMG.IN"
-    And I wait here for: "1" seconds
-    And I save WLM TF responses for previously sent messages from queue "QPMG.OUT.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_MONEYGRAM_PAYOPS_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_MONEYGRAM_PAYOPS_TESTDATA.xml.out"
-  
+    And I save WLM TF responses for previously sent messages from queue "QPMG.OUT.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
+    
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_MONEYGRAM_SSU_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_MONEYGRAM_SSU_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "QPMG.IN"
-    And I wait here for: "1" seconds
-    And I save WLM TF responses for previously sent messages from queue "QPMG.OUT.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_MONEYGRAM_SSU_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_MONEYGRAM_SSU_TESTDATA.xml.out"
-  
+    And I save WLM TF responses for previously sent messages from queue "QPMG.OUT.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
+    
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_QUICKPAY_2ALERTS_QUICKPAY-IN-SNB_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_QUICKPAY_2ALERTS_QUICKPAY-IN-SNB_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "QPMG.IN"
-    And I wait here for: "1" seconds
-    And I save WLM TF responses for previously sent messages from queue "QPMG.OUT.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_QUICKPAY_2ALERTS_QUICKPAY-IN-SNB_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_QUICKPAY_2ALERTS_QUICKPAY-IN-SNB_TESTDATA.xml.out"
-  
+    And I save WLM TF responses for previously sent messages from queue "QPMG.OUT.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
+    
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_QUICKPAY_AML_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_QUICKPAY_AML_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "QPMG.IN"
     And I wait here for: "1" seconds
-    And I save WLM TF responses for previously sent messages from queue "QPMG.OUT.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_QUICKPAY_AML_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_QUICKPAY_AML_TESTDATA.xml.out"
+    And I save WLM TF responses for previously sent messages from queue "QPMG.OUT.1" in memory$([System.Environment]::NewLine)    Then I confirm HIT for unique messages Id from stored responses in memory
   
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_QUICKPAY_COMPLIANCE_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_QUICKPAY_COMPLIANCE_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "QPMG.IN"
-    And I wait here for: "1" seconds
-    And I save WLM TF responses for previously sent messages from queue "QPMG.OUT.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_QUICKPAY_COMPLIANCE_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_QUICKPAY_COMPLIANCE_TESTDATA.xml.out"
-  
+    And I save WLM TF responses for previously sent messages from queue "QPMG.OUT.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
+    
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_QUICKPAY_IN_SNB_2ALERTS_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_QUICKPAY_IN_SNB_2ALERTS_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "QPMG.IN"
-    And I wait here for: "1" seconds
-    And I save WLM TF responses for previously sent messages from queue "QPMG.OUT.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_QUICKPAY_IN_SNB_2ALERTS_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_QUICKPAY_IN_SNB_2ALERTS_TESTDATA.xml.out"
-
+    And I save WLM TF responses for previously sent messages from queue "QPMG.OUT.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
+    
 #Disabled Detections
 #  Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_QUICKPAY_PAYOPS_TESTDATA.xml
 #    When I clear the message queue "QPMG.OUT.1"
@@ -87,171 +77,143 @@ Feature: 002 Verification of MQ message processing in real-time
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_QUICKPAY_RMT_IN_SNB_2ALERTS_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_QUICKPAY_RMT_IN_SNB_2ALERTS_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "QPMG.IN"
-    And I wait here for: "1" seconds
-    And I save WLM TF responses for previously sent messages from queue "QPMG.OUT.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_QUICKPAY_RMT_IN_SNB_2ALERTS_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_QUICKPAY_RMT_IN_SNB_2ALERTS_TESTDATA.xml.out"
-
+    And I save WLM TF responses for previously sent messages from queue "QPMG.OUT.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
+    
 #Disabled Detections
 #  Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_QUICKPAY_SSU_TESTDATA.xml
-#    When I clear the message queue "QPMG.OUT.1"
-#    When I prepare an unique WLM TF messages from SVN file "MULTIPLE_QUICKPAY_SSU_TESTDATA.xml"
-#    And I send the prepared WLM TF messages for IMI CIB on queue "QPMG.IN"
-#    And I wait here for: "1" seconds
-#    And I save WLM TF responses for previously sent messages from queue "QPMG.OUT.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_QUICKPAY_SSU_TESTDATA.xml.out"
-#    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_QUICKPAY_SSU_TESTDATA.xml.out"
+  Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_MONEYGRAM_AML_TESTDATA.xml
+    When I prepare an unique WLM TF messages from SVN file "MULTIPLE_MONEYGRAM_AML_TESTDATA.xml"
+    And I send the prepared WLM TF messages for IMI CIB on queue "QPMG.IN"
+    And I save WLM TF responses for previously sent messages from queue "QPMG.OUT.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
   
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_SARIE_MT_2Alerts_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_SARIE_MT_2Alerts_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "BESS.IN"
-    And I wait here for: "1" seconds
-    And I save WLM TF responses for previously sent messages from queue "BESS.OUT.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_SARIE_MT_2Alerts_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_SARIE_MT_2Alerts_TESTDATA.xml.out"
-  
+    And I save WLM TF responses for previously sent messages from queue "BESS.OUT.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
+    
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_SARIE_MT_AML_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_SARIE_MT_AML_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "BESS.IN"
-    And I wait here for: "1" seconds
-    And I save WLM TF responses for previously sent messages from queue "BESS.OUT.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_SARIE_MT_AML_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_SARIE_MT_AML_TESTDATA.xml.out"
-  
+    And I save WLM TF responses for previously sent messages from queue "BESS.OUT.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
+    
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_SARIE_MT_COMPLIANCE_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_SARIE_MT_COMPLIANCE_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "BESS.IN"
-    And I wait here for: "1" seconds
-    And I save WLM TF responses for previously sent messages from queue "BESS.OUT.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_SARIE_MT_COMPLIANCE_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_SARIE_MT_COMPLIANCE_TESTDATA.xml.out"
-  
+    And I save WLM TF responses for previously sent messages from queue "BESS.OUT.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
+    
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_SARIE_MT_PAYOPS_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_SARIE_MT_PAYOPS_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "BESS.IN"
-    And I wait here for: "1" seconds
-    And I save WLM TF responses for previously sent messages from queue "BESS.OUT.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_SARIE_MT_PAYOPS_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_SARIE_MT_PAYOPS_TESTDATA.xml.out"
-  
+    And I save WLM TF responses for previously sent messages from queue "BESS.OUT.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
+    
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_SARIE_MT_SSU_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_SARIE_MT_SSU_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "BESS.IN"
-    And I wait here for: "1" seconds
-    And I save WLM TF responses for previously sent messages from queue "BESS.OUT.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_SARIE_MT_SSU_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_SARIE_MT_SSU_TESTDATA.xml.out"
-  
+    And I save WLM TF responses for previously sent messages from queue "BESS.OUT.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
+    
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_SARIE_MX_2Alerts_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_SARIE_MX_2Alerts_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I wait here for: "1" seconds
-    And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_SARIE_MX_2Alerts_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_SARIE_MX_2Alerts_TESTDATA.xml.out"
+    And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
   
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_SARIE_MX_AML_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_SARIE_MX_AML_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I wait here for: "1" seconds
-    And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_SARIE_MX_AML_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_SARIE_MX_AML_TESTDATA.xml.out"
-  
+    And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
+    
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_SARIE_MX_COMPLIANCE_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_SARIE_MX_COMPLIANCE_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I wait here for: "1" seconds
-    And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_SARIE_MX_COMPLIANCE_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_SARIE_MX_COMPLIANCE_TESTDATA.xml.out"
-  
+    And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
+    
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_SARIE_MX_PAYOPS_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_SARIE_MX_PAYOPS_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I wait here for: "1" seconds
-    And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_SARIE_MX_PAYOPS_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_SARIE_MX_PAYOPS_TESTDATA.xml.out"
-  
+    And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
+    
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_SARIE_MX_SSU_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_SARIE_MX_SSU_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I wait here for: "1" seconds
-    And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_SARIE_MX_SSU_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_SARIE_MX_SSU_TESTDATA.xml.out"
-  
+    And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
+    
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_SWIFT_IN_2ALERTS_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_SWIFT_IN_2ALERTS_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "BESS.IN"
-    And I wait here for: "2" seconds
-    And I save WLM TF responses for previously sent messages from queue "BESS.OUT.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_IN_2ALERTS_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_IN_2ALERTS_TESTDATA.xml.out"
-  
-#  Scenario: Clearing the MQ queues used in the tests
-#    When I clear the message queue "QPMG.OUT.1"
-#    When I clear the message queue "BESS.OUT.1"
-#    When I clear the message queue "SNB.FROM.NETREVEAL.1"
+    And I save WLM TF responses for previously sent messages from queue "BESS.OUT.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
   
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_SWIFT_MT_AML_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_SWIFT_MT_AML_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "BESS.IN"
-    And I wait here for: "2" seconds
-    And I save WLM TF responses for previously sent messages from queue "BESS.OUT.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MT_AML_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MT_AML_TESTDATA.xml.out"
-  
+    And I save WLM TF responses for previously sent messages from queue "BESS.OUT.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
+    
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_SWIFT_MT_COMPLIANCE_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_SWIFT_MT_COMPLIANCE_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "BESS.IN"
-    And I wait here for: "2" seconds
-    And I save WLM TF responses for previously sent messages from queue "BESS.OUT.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MT_COMPLIANCE_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MT_COMPLIANCE_TESTDATA.xml.out"
-  
+    And I save WLM TF responses for previously sent messages from queue "BESS.OUT.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
+    
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_SWIFT_MT_PAYOPS_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_SWIFT_MT_PAYOPS_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "BESS.IN"
-    And I wait here for: "2" seconds
-    And I save WLM TF responses for previously sent messages from queue "BESS.OUT.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MT_PAYOPS_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MT_PAYOPS_TESTDATA.xml.out"
-  
+    And I save WLM TF responses for previously sent messages from queue "BESS.OUT.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
+    
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_SWIFT_MT_SSU_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_SWIFT_MT_SSU_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "BESS.IN"
-    And I wait here for: "2" seconds
-    And I save WLM TF responses for previously sent messages from queue "BESS.OUT.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MT_SSU_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MT_SSU_TESTDATA.xml.out"
-  
+    And I save WLM TF responses for previously sent messages from queue "BESS.OUT.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
+    
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_SWIFT_MX_2Alerts_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_SWIFT_MX_2Alerts_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I wait here for: "1" seconds
-    And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MX_2Alerts_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MX_2Alerts_TESTDATA.xml.out"
-  
+    And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
+    
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_SWIFT_MX_AML_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_SWIFT_MX_AML_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I wait here for: "1" seconds
-    And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MX_AML_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MX_AML_TESTDATA.xml.out"
-  
+    And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
+    
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_SWIFT_MX_COMPLIANCE_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_SWIFT_MX_COMPLIANCE_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I wait here for: "1" seconds
-    And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MX_COMPLIANCE_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MX_COMPLIANCE_TESTDATA.xml.out"
-  
+    And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
+    
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_SWIFT_MX_PAYOPS_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_SWIFT_MX_PAYOPS_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I wait here for: "1" seconds
-    And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MX_PAYOPS_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MX_PAYOPS_TESTDATA.xml.out"
-  
+    And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
+    
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_SWIFT_MX_SSU_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_SWIFT_MX_SSU_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I wait here for: "1" seconds
-    And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MX_SSU_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_SWIFT_MX_SSU_TESTDATA.xml.out"
-
+    And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
+    
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_BANKTRADE_ALL_DOMAINS_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_BANKTRADE_ALL_DOMAINS_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "BTS.TO.SSS.REQUEST"
-    And I wait here for: "1" seconds
-    And I save WLM TF responses for previously sent messages from queue "SSS.TO.BTS.INITIAL" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_BANKTRADE_ALL_DOMAINS_TESTDATA.xml.out"
-    And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_BANKTRADE_ALL_DOMAINS_TESTDATA.xml.out"
-
+    And I save WLM TF responses for previously sent messages from queue "BTS.TO.SSS.INITIAL" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
+    
 #  Scenario: Second clearance the MQ queues used in the tests
 #    When I clear the message queue "QPMG.OUT.1"
 #    When I clear the message queue "BESS.OUT.1"
