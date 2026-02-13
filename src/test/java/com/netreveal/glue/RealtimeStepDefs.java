@@ -250,6 +250,21 @@ public class RealtimeStepDefs {
         if (message == null) {
             throw new IllegalStateException("No message prepared. Please prepare a WLM TF message before sending.");
         }
+        String outputQueue = getOutputQueueForInputQueue(queue);
+        if (outputQueue != null) {
+            try {
+                MqHandler outputQueueHandler = new MqHandler(hostname, port, channel, queueManager, outputQueue, userId, userPwd);
+                int queueSize = outputQueueHandler.getQueueSize(outputQueue);
+                if (queueSize > 0) {
+                    System.out.println("🧹 Clearing output queue [" + outputQueue + "] before sending (had " + queueSize + " old message(s))");
+                    outputQueueHandler.clearQueue(outputQueue);
+                    System.out.println("✅ Output queue [" + outputQueue + "] cleared and ready for new responses");
+                }
+            } catch (javax.jms.JMSException e) {
+                System.err.println("⚠️ WARNING: Could not clear output queue [" + outputQueue + "]: " + e.getMessage());
+            }
+        }
+
         mqHandler = new MqHandler(hostname, port, channel, queueManager, queue, userId, userPwd);
         java.util.regex.Pattern pattern = java.util.regex.Pattern.compile("<Message>.*?</Message>", java.util.regex.Pattern.DOTALL);
         java.util.regex.Matcher matcher = pattern.matcher(message);
@@ -270,6 +285,16 @@ public class RealtimeStepDefs {
         } catch (javax.jms.JMSException e) {
             throw new RuntimeException("Failed to send messages to queue [" + queue + "]: " + e.getMessage(), e);
         }
+    }
+
+    private String getOutputQueueForInputQueue(String inputQueue) {
+        return switch (inputQueue) {
+            case "QPMG.IN" -> "QPMG.OUT.1";
+            case "BESS.IN" -> "BESS.OUT.1";
+            case "SNB.TO.NETREVEAL" -> "SNB.FROM.NETREVEAL.1";
+            case "BTS.TO.SSS.REQUEST" -> "SSS.TO.BTS.INITIAL";
+            default -> null;
+        };
     }
 
     @When("^I send and remember the prepared WLM TF messages for IMI CIB on queue \"(.*)\"$")
@@ -314,26 +339,6 @@ public class RealtimeStepDefs {
         }
         MqHandler responseHandler =
                 new MqHandler(hostname, port, channel, queueManager, responseQueue, userId, userPwd);
-
-        // Sanity check: Clear output queue if it has more than 200 messages
-        boolean wasCleared = false;
-        try {
-            wasCleared = responseHandler.checkAndClearOutputQueueIfNeeded(responseQueue);
-        } catch (javax.jms.JMSException e) {
-            System.err.println("⚠️ WARNING: Could not check/clear output queue [" + responseQueue + "]: " + e.getMessage());
-            System.err.println("   Continuing with response collection, but this may fail if queue is too large.");
-        }
-
-        // If queue was cleared, wait longer for responses to arrive
-        if (wasCleared) {
-            System.out.println("⏳ Queue was cleared - waiting 5 seconds for new responses to arrive...");
-            try {
-                Thread.sleep(5000L);
-            } catch (InterruptedException ie) {
-                Thread.currentThread().interrupt();
-            }
-        }
-
         java.util.List<String> matchedResponses = new java.util.ArrayList<>();
         for (int attempt = 1; attempt <= 3; attempt++) {
             java.util.List<String> allMessages;
@@ -392,26 +397,6 @@ public class RealtimeStepDefs {
 
         MqHandler responseHandler =
                 new MqHandler(hostname, port, channel, queueManager, responseQueue, userId, userPwd);
-
-        // Sanity check: Clear output queue if it has more than 200 messages
-        boolean wasCleared = false;
-        try {
-            wasCleared = responseHandler.checkAndClearOutputQueueIfNeeded(responseQueue);
-        } catch (javax.jms.JMSException e) {
-            System.err.println("⚠️ WARNING: Could not check/clear output queue [" + responseQueue + "]: " + e.getMessage());
-            System.err.println("   Continuing with response collection, but this may fail if queue is too large.");
-        }
-
-        // If queue was cleared, wait longer for responses to arrive
-        if (wasCleared) {
-            System.out.println("⏳ Queue was cleared - waiting 5 seconds for new responses to arrive...");
-            try {
-                Thread.sleep(5000L);
-            } catch (InterruptedException ie) {
-                Thread.currentThread().interrupt();
-            }
-        }
-
         java.util.List<String> matchedResponses = new java.util.ArrayList<>();
         for (int attempt = 1; attempt <= 3; attempt++) {
             java.util.List<String> allMessages;

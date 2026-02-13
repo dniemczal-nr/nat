@@ -389,7 +389,7 @@ public class MqHandler {
      * @return The number of messages in the queue
      * @throws JMSException if there's an error accessing the queue
      */
-    private int getQueueSize(String targetQueueName) throws JMSException {
+    public int getQueueSize(String targetQueueName) throws JMSException {
         MQConnectionFactory connectionFactory = new MQConnectionFactory();
         connectionFactory.setHostName(hostname);
         connectionFactory.setPort(port);
