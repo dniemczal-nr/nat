@@ -33,6 +33,7 @@ public class StepDefs {
     public void iOpenNetRevealEnvironment() {
         loginPage = LoginPage.open(getLoginURL());
         loginPage.refreshPage();
+        loginPage.storePageTitle();
     }
 
     @Given("I open NetReveal Environment Version Details page")
@@ -49,6 +50,7 @@ public class StepDefs {
 
     @Given("I get and store in Scenario Container all currently NetReveal Version Details")
     public void iGetAndStoreAllCurrentlyUsedNetRevealVersionDetailsInLocalFileInTemporaryData() {
+        iOpenNetRevealEnvironment();
         versionDetailsPage = VersionDetailsPage.open(getVersionURL());
         versionDetailsPage.refreshPage();
         versionDetailsPage = VersionDetailsPage.initVersionDetailsPage();

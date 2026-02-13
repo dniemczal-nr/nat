@@ -1,6 +1,7 @@
 package com.netreveal.pages;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
 import org.openqa.selenium.By;
@@ -38,6 +39,7 @@ public class LoginPage extends BasePage<LoginPage> {
 
     protected Waits waits = new Waits();
     protected Utils utils = new Utils();
+    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     public static LoginPage initLoginPage() {
         return new LoginPage();
@@ -65,6 +67,10 @@ public class LoginPage extends BasePage<LoginPage> {
 
     public void refreshPage() {
         driver.navigate().refresh();
+    }
+
+    public void storePageTitle() {
+        scenarioDataContainer.putValue("PageTitle", driver.getTitle());
     }
 
     public String getLoginButtonText() {

@@ -104,11 +104,16 @@ public class Utils extends BasePage<Utils> {
     public String extractValueFromPattern(String input, String regex) {
         Pattern pattern = Pattern.compile(regex);
         Matcher matcher = pattern.matcher(input);
+
         if (matcher.find()) {
-            return matcher.group();
+            return matcher.groupCount() >= 1
+                    ? matcher.group(1)
+                    : matcher.group();
         }
+
         throw new IllegalArgumentException("Pattern not found");
     }
+
 
     public String getVariable(String variable) {
         return replacementContainer.get(variable);

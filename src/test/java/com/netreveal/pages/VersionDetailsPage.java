@@ -55,9 +55,12 @@ public class VersionDetailsPage extends CommonNetRevealPage<VersionDetailsPage> 
     }
 
     public void saveAllVersionDetailsToScenarioDataContainer() {
+        //need to take ClientVersion from login page title, because versionPage can have not updated one.
+        String loginPageTitleIncludingVersion = scenarioDataContainer.getValue("PageTitle");
+
         String coreVersionValue = getCoreVersion();
         String coreBuildDateValue = getCoreBuildDate();
-        String clientVersionValue = getClientVersion();
+        String clientVersionValue = utils.extractValueFromPattern(loginPageTitleIncludingVersion,"R([^-]+)");
         String clientBuildNumberValue = getClientBuildNumber();
         String clientBuildDateValue = getClientBuildDate();
 
