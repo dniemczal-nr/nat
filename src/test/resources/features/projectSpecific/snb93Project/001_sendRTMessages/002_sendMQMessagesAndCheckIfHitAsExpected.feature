@@ -211,7 +211,7 @@ Feature: 002 Verification of MQ message processing in real-time
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_BANKTRADE_ALL_DOMAINS_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_BANKTRADE_ALL_DOMAINS_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "BTS.TO.SSS.REQUEST"
-    And I save WLM TF responses for previously sent messages from queue "SSS.TO.BTS.FINAL" in memory
+    And I save WLM TF responses for previously sent messages from queue "SSS.TO.BTS.INITIAL" in memory
     Then I confirm HIT for unique messages Id from stored responses in memory
     
 #  Scenario: Second clearance the MQ queues used in the tests
