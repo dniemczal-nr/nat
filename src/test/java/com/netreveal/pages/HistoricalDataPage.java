@@ -78,7 +78,7 @@ public class HistoricalDataPage extends CommonNetRevealPage<HistoricalDataPage> 
     private void compareValueAndGiveResult(String realValue, String field, String value) {
         String info = "";
         if (realValue.equals(value)) {
-            info = field + "is CORRECT";
+            info = field + " is CORRECT";
         } else {
             info = "FAILURE: " + field + " expected value is '" + value + "' and real value is: '"
                     + realValue + "'";

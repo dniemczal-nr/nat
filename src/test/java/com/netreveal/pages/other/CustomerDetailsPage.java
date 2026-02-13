@@ -460,12 +460,6 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     public void selectAlertByIdInHistoricalDataScreen(String alertId) {
         goToNextPageIfAlertIdIsNotPresent(alertId);
         waits.waitForElementToBeClickableAndClick(getAlertByElementByAlertId(alertId));
-        int counter = 0;
-        while (counter < 10) {
-            goToNextPageIfAlertIdIsNotPresent(alertId);
-            waits.waitForElementToBeClickableAndClick(getAlertByElementByAlertId(alertId));
-            counter++;
-        }
     }
 
     public void getCustomerIdFromFirstAvailableCustomer() {
