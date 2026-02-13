@@ -12,9 +12,8 @@ Feature: e2e NAT TC (Reject + Release) Second Response on two alerts from the sa
   # 2276: MVP Create e2e NAT TC (Reject + Release Use Case) 2nd resp for QP msg (QUICKPAY-IN-SNB sequence) for transactions with multiple alerts
   # 2277: MVP Create e2e NAT TC (Reject + Release Use Case) 2nd resp for QP msg (QUICKPAY-RMT-IN-SNB sequence) for transactions with multiple alerts
   # 2261: MVP Create e2e NAT TC (Reject + Release Use Case) 2nd resp for BT message (BANKTRADE-UF-IN-SNB sequence) for transactions with multiple alerts
-  # 2292: MVP Create e2e NAT TC 2nd resp for SwiftMT msg (SWIFT-IN sequence) for transactions with multiple alerts (Reject + Release Use Case)
   # 2284: MVP Create e2e NAT TC 2nd resp for SarieMT msg (SARIE-IN-SNB sequence) for transactions with multiple alerts (Reject + Release Use Case)
-
+  # 2292: MVP Create e2e NAT TC 2nd resp for SwiftMT msg (SWIFT-IN sequence) for transactions with multiple alerts (Reject + Release Use Case)
 
   Background:
     Given I open NetReveal Environment
