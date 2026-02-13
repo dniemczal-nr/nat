@@ -92,6 +92,7 @@ public class HistoricalDataPage extends CommonNetRevealPage<HistoricalDataPage> 
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
+            value = value == null ? "empty" : value;
             switch (field) {
                 case "Alert Number":
                     compareValueAndGiveResult(getAlertNumber().trim(), field, value);
@@ -113,12 +114,12 @@ public class HistoricalDataPage extends CommonNetRevealPage<HistoricalDataPage> 
                     compareValueAndGiveResult(getAlertReason().trim(), field, value);
                     break;
                 case "Assigned To":
-                    compareValueAndGiveResult(getAssignedTo().trim(), field, value);
+                    String assigned = getAssignedTo().trim();
+                    compareValueAndGiveResult(assigned.equals("") ? "empty" : assigned, field, value);
                     break;
                 case "Organisation Unit":
                     compareValueAndGiveResult(getOrganisationUnit().trim(), field, value);
                     break;
-
                 default:
                     break;
             }
