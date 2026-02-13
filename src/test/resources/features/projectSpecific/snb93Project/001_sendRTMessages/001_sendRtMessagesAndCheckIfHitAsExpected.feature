@@ -9,6 +9,7 @@ Feature: 001 Send test MQ messages and check if HIT as expected
   Scenario: Sending a data message using MQ, and checking the WLM response for mx_test-message.xml
     When I prepare a unique WLM TF messages from SVN file "mx_test-message.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
+    And I wait here for: "2" seconds
     And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" in memory
     Then I confirm HIT for unique messages Id from stored responses in memory
   
