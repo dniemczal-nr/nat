@@ -9,11 +9,11 @@
 
 Feature: 001 Send test messages from test-message.xml and check if HIT as expected
   
-  Scenario: Second clearance the MQ queues used in the tests
-    When I clear the message queue "QPMG.OUT.1"
-    When I clear the message queue "BESS.OUT.1"
-    When I clear the message queue "SNB.FROM.NETREVEAL.1"
-    When I clear the message queue "SSS.TO.BTS.INITIAL"
+#  Scenario: Second clearance the MQ queues used in the tests
+#    When I clear the message queue "QPMG.OUT.1"
+#    When I clear the message queue "BESS.OUT.1"
+#    When I clear the message queue "SNB.FROM.NETREVEAL.1"
+#    When I clear the message queue "SSS.TO.BTS.INITIAL"
   
   Scenario Outline: A test to check if MX RT messages sent from file: "<file>" are properly processed to generate alerts
     When I prepare a unique WLM TF messages from SVN file "mx_test-message.xml"

@@ -50,9 +50,9 @@ Feature: 002 Verification of MQ message processing in real-time
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_QUICKPAY_AML_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_QUICKPAY_AML_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "QPMG.IN"
-    And I wait here for: "1" seconds
-    And I save WLM TF responses for previously sent messages from queue "QPMG.OUT.1" in memory$([System.Environment]::NewLine)    Then I confirm HIT for unique messages Id from stored responses in memory
-  
+    And I save WLM TF responses for previously sent messages from queue "QPMG.OUT.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
+    
   Scenario: Sending a data message using MQ, and checking the WLM response for MULTIPLE_QUICKPAY_COMPLIANCE_TESTDATA.xml
     When I prepare an unique WLM TF messages from SVN file "MULTIPLE_QUICKPAY_COMPLIANCE_TESTDATA.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "QPMG.IN"

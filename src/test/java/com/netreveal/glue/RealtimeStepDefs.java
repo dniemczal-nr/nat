@@ -244,20 +244,17 @@ public class RealtimeStepDefs {
 
     @When("^I send the prepared WLM TF messages for IMI CIB on queue \"(.*)\"$")
     public void iSendAllPreparedWlmTfMessagesForImicibOnQueue(String queue) {
-        // Fetch from CommonDataHolder if not set locally
         if (message == null) {
             message = CommonDataHolder.getInstance().getWlmTfRawMessage();
         }
         if (message == null) {
             throw new IllegalStateException("No message prepared. Please prepare a WLM TF message before sending.");
         }
-
         mqHandler = new MqHandler(hostname, port, channel, queueManager, queue, userId, userPwd);
         java.util.regex.Pattern pattern = java.util.regex.Pattern.compile("<Message>.*?</Message>", java.util.regex.Pattern.DOTALL);
         java.util.regex.Matcher matcher = pattern.matcher(message);
         java.util.List<String> messages = new java.util.ArrayList<>();
         java.util.List<String> messageIds = new java.util.ArrayList<>();
-
         while (matcher.find()) {
             String msg = matcher.group();
             messages.add(msg);
@@ -266,14 +263,10 @@ public class RealtimeStepDefs {
                 messageIds.add(idMatcher.group(1));
             }
         }
-
         try {
             mqHandler.sendMessages(messages);
             System.out.println("Successfully sent " + messages.size() + " message(s) to queue [" + queue + "]");
-
-            // DLQ Sanity Check: Wait briefly and check if any messages landed in DLQ
             mqHandler.performDlqSanityCheck(messageIds);
-
         } catch (javax.jms.JMSException e) {
             throw new RuntimeException("Failed to send messages to queue [" + queue + "]: " + e.getMessage(), e);
         }
@@ -321,7 +314,12 @@ public class RealtimeStepDefs {
         }
         MqHandler responseHandler =
                 new MqHandler(hostname, port, channel, queueManager, responseQueue, userId, userPwd);
-
+        try {
+            responseHandler.checkAndClearOutputQueueIfNeeded(responseQueue);
+        } catch (javax.jms.JMSException e) {
+            System.err.println("⚠️ WARNING: Could not check/clear output queue [" + responseQueue + "]: " + e.getMessage());
+            System.err.println("   Continuing with response collection, but this may fail if queue is too large.");
+        }
         java.util.List<String> matchedResponses = new java.util.ArrayList<>();
         for (int attempt = 1; attempt <= 2; attempt++) {
             java.util.List<String> allMessages;
@@ -372,6 +370,15 @@ public class RealtimeStepDefs {
 
         MqHandler responseHandler =
                 new MqHandler(hostname, port, channel, queueManager, responseQueue, userId, userPwd);
+
+        // Sanity check: Clear output queue if it has more than 200 messages
+        try {
+            responseHandler.checkAndClearOutputQueueIfNeeded(responseQueue);
+        } catch (javax.jms.JMSException e) {
+            System.err.println("⚠️ WARNING: Could not check/clear output queue [" + responseQueue + "]: " + e.getMessage());
+            System.err.println("   Continuing with response collection, but this may fail if queue is too large.");
+        }
+
         java.util.List<String> matchedResponses = new java.util.ArrayList<>();
         for (int attempt = 1; attempt <= 2; attempt++) {
             java.util.List<String> allMessages;
