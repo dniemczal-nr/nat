@@ -76,53 +76,59 @@ public class HistoricalDataPage extends CommonNetRevealPage<HistoricalDataPage> 
         return organisationUnit.getAttribute("value");
     }
 
-    private void compareValueAndGiveResult(String realValue, String field, String value) {
+    private boolean compareValueAndGiveResult(String realValue, String field, String value) {
         String info = "";
+        boolean result = true;
         if (realValue.equals(value)) {
             info = field + " is CORRECT";
         } else {
             info = "FAILURE: " + field + " expected value is '" + value + "' and real value is: '"
                     + realValue + "'";
+            result = false;
         }
         logger.info(info);
         Allure.addAttachment(field, info);
+        return result;
     }
 
-    public void verifyHistoricalDataFields(List<Map<String, String>> mapList) {
+    public boolean areHistoricalDataFieldsAsExpected(List<Map<String, String>> mapList) {
+        boolean result = true;
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
             value = value == null ? "empty" : value;
             switch (field) {
                 case "Alert Number":
-                    compareValueAndGiveResult(getAlertNumber().trim(), field, value);
+                    result = compareValueAndGiveResult(getAlertNumber().trim(), field, value) && result;
                     break;
                 case "Alert Date":
-                    compareValueAndGiveResult(getAlertDate().trim(), field, value);
+                    result = compareValueAndGiveResult(getAlertDate().trim(), field, value) && result;
                     break;
                 case "Case Number":
-                    compareValueAndGiveResult(getCaseNumber().trim(), field, value);
+                    result = compareValueAndGiveResult(getCaseNumber().trim(), field, value) && result;
                     break;
                 case "Customer Number":
-                    compareValueAndGiveResult(getCustomerNumber().trim(), field, value);
+                    result = compareValueAndGiveResult(getCustomerNumber().trim(), field, value) && result;
                     break;
                 case "Alert Status":
-                    compareValueAndGiveResult(utils.extractValueFromPattern(getAlertStatus(),
-                            "(?<=status\\.).*?(?=\\.resource-key)").trim(), field, value);
+                    result = compareValueAndGiveResult(utils.extractValueFromPattern(getAlertStatus(),
+                            "(?<=status\\.).*?(?=\\.resource-key)").trim(), field, value) && result;
                     break;
                 case "Alert Reason":
-                    compareValueAndGiveResult(getAlertReason().trim(), field, value);
+                    result = compareValueAndGiveResult(getAlertReason().trim(), field, value) && result;
                     break;
                 case "Assigned To":
                     String assigned = getAssignedTo().trim();
-                    compareValueAndGiveResult(assigned.equals("") ? "empty" : assigned, field, value);
+                    result = compareValueAndGiveResult(assigned.equals("")
+                            ? "empty" : assigned, field, value) && result;
                     break;
                 case "Organisation Unit":
-                    compareValueAndGiveResult(getOrganisationUnit().trim(), field, value);
+                    result = compareValueAndGiveResult(getOrganisationUnit().trim(), field, value) && result;
                     break;
                 default:
                     break;
             }
         }
+        return result;
     }
 }

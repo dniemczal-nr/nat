@@ -438,11 +438,11 @@ public class BackOfficeStepDefs {
         customerDetailsPage.selectAlertByIdInHistoricalDataScreen(alertId);
     }
 
-    @When("I assert that there are following data presented in Historical Alert Details tab on Customer Details Page:")
+    @Then("I assert that there are following data presented in Historical Alert Details tab on Customer Details Page:")
     public void iAsert(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         historicalDataPage = HistoricalDataPage.initHistoricalDataPage();
-        historicalDataPage.verifyHistoricalDataFields(list);
+        assertThat(historicalDataPage.areHistoricalDataFieldsAsExpected(list)).isTrue();
     }
 
     @Then("^I assert that Customer Monitoring status contains text entered during adding or updating "
