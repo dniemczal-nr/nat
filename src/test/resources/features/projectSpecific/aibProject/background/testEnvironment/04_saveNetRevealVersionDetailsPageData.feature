@@ -6,4 +6,4 @@ Feature: Open NetReveal Version Details page and store the details locally in fi
 
   Scenario: Open NetReveal Version Details page and store the details locally in file
     Given I get and store in Scenario Container all currently NetReveal Version Details
-    When I find and store the date of the last QA build
+    When I save "NetRevealVersionDetails" HashMap from Scenario Container to file "NetRevealVersionDetails.json" and store in "Temporary data" test files directory
