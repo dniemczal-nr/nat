@@ -1,7 +1,5 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@mqmessage_sanity -Dheadless=false
 
-@mqmessage_sanity
-@001_send_test_messages
 @002_send_test_messages
 @snb_apps_93_001
 
