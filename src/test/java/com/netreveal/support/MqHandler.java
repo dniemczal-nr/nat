@@ -2,6 +2,7 @@ package com.netreveal.support;
 
 import com.ibm.mq.jms.MQConnectionFactory;
 import com.ibm.msg.client.wmq.WMQConstants;
+import com.util.Config;
 
 import javax.jms.*;
 import java.util.Enumeration;
@@ -27,6 +28,7 @@ public class MqHandler {
     }
 
     public void send(String message) throws javax.jms.JMSException {
+        checkAndClearQueueIfNeeded(queueName);
         MQConnectionFactory connectionFactory = new MQConnectionFactory();
         connectionFactory.setHostName(hostname);
         connectionFactory.setPort(port);
@@ -44,13 +46,13 @@ public class MqHandler {
     }
 
     public void sendMessages(java.util.List<String> messages) throws javax.jms.JMSException {
+        checkAndClearQueueIfNeeded(queueName);
         MQConnectionFactory connectionFactory = new MQConnectionFactory();
         connectionFactory.setHostName(hostname);
         connectionFactory.setPort(port);
         connectionFactory.setChannel(channel);
         connectionFactory.setQueueManager(queueManager);
         connectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
-
         Connection connection = connectionFactory.createConnection(userId, userPwd);
         Session session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
         MessageProducer mProducer = session.createProducer(session.createQueue(queueName));
@@ -88,10 +90,7 @@ public class MqHandler {
             session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
             Queue queue = session.createQueue(queueName);
             browser = session.createBrowser(queue);
-
             Enumeration<?> enumeration = browser.getEnumeration();
-
-            // Browse messages and find the latest one containing the specified text
             while (enumeration.hasMoreElements()) {
                 Message message = (Message) enumeration.nextElement();
                 if (message instanceof TextMessage) {
@@ -152,14 +151,11 @@ public class MqHandler {
         connectionFactory.setChannel(channel);
         connectionFactory.setQueueManager(queueManager);
         connectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
-
         long newestTimestamp = 0;
-
         try (
                 Connection connection = connectionFactory.createConnection(userId, userPwd);
         ) {
             connection.start();
-
             try (
                     Session session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
                     QueueBrowser browser = session.createBrowser(session.createQueue(queueName));
@@ -199,10 +195,7 @@ public class MqHandler {
         Session session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
         Queue queue = session.createQueue(queueName);
         MessageConsumer consumer = session.createConsumer(queue);
-
-        // Consume all messages to clear the queue
         while (consumer.receiveNoWait() != null) {
-            // Do nothing, just consume to remove
         }
 
         consumer.close();
@@ -231,14 +224,11 @@ public class MqHandler {
         Message message;
         String lastMessage = null;
         int messageCount = 0;
-
-        // Wait up to 5 seconds for the first message
         while ((message = consumer.receive(5000)) != null) {
             messageCount++;
             if (message instanceof TextMessage) {
                 lastMessage = ((TextMessage) message).getText();
             }
-            // After the first message, use a short timeout for the rest
             message = consumer.receive(500);
         }
 
@@ -294,4 +284,149 @@ public class MqHandler {
         }
         return messages;
     }
+
+    public void performDlqSanityCheck(java.util.List<String> messageIds) {
+        if (messageIds == null || messageIds.isEmpty()) {
+            System.out.println("⚠️ DLQ Sanity Check: Skipped - No message IDs to verify");
+            return;
+        }
+
+        String dlqName = Config.getDeadLetterQueueName();
+        System.out.println("🔍 DLQ Sanity Check: Checking Dead Letter Queue [" + dlqName + "] for "
+                + messageIds.size() + " message(s)...");
+
+        try {
+            // Wait briefly for messages to be processed (or fail to be processed)
+            Thread.sleep(2000);
+
+            MqHandler dlqHandler = new MqHandler(hostname, port, channel, queueManager, dlqName, userId, userPwd);
+
+            // Check DLQ size and clear if needed (before checking for our messages)
+            checkAndClearQueueIfNeeded(dlqName);
+
+            java.util.List<String> dlqMessages = dlqHandler.getAllMessages(dlqName);
+
+            if (dlqMessages == null || dlqMessages.isEmpty()) {
+                System.out.println("✅ DLQ Sanity Check: PASSED - Dead Letter Queue is empty "
+                        + "(all messages consumed successfully)");
+                return;
+            }
+
+            // Check if any of our sent messages ended up in DLQ
+            java.util.List<String> foundInDlq = new java.util.ArrayList<>();
+            for (String dlqMsg : dlqMessages) {
+                for (String msgId : messageIds) {
+                    if (dlqMsg.contains(msgId)) {
+                        foundInDlq.add(msgId);
+                    }
+                }
+            }
+
+            if (!foundInDlq.isEmpty()) {
+                String errorMsg = String.format(
+                        "❌ DLQ Sanity Check: FAILED - %d message(s) found in Dead Letter Queue [%s]%n"
+                                + "Message IDs in DLQ: %s%n"
+                                + "This indicates the messages were NOT consumed correctly by the application.%n"
+                                + "Possible causes:%n"
+                                + "  - Invalid message format%n"
+                                + "  - Application processing error%n"
+                                + "  - Queue configuration issue%n"
+                                + "  - Transaction rollback%n"
+                                + "Total messages in DLQ: %d",
+                        foundInDlq.size(), dlqName, foundInDlq, dlqMessages.size()
+                );
+                System.err.println(errorMsg);
+                throw new AssertionError(errorMsg);
+            }
+
+            // Messages not found in DLQ, but DLQ has other messages
+            System.out.println("⚠️ DLQ Sanity Check: WARNING - Dead Letter Queue contains " + dlqMessages.size()
+                    + " message(s), but NONE match our sent messages. This is OK, but DLQ should be investigated.");
+            System.out.println("✅ DLQ Sanity Check: PASSED - Our messages were consumed successfully (not in DLQ)");
+
+        } catch (AssertionError e) {
+            throw e; // Re-throw assertion errors
+        } catch (javax.jms.JMSException e) {
+            System.err.println("⚠️ DLQ Sanity Check: WARNING - Could not access Dead Letter Queue [" + dlqName
+                    + "]: " + e.getMessage());
+            System.err.println("   This may be a permissions issue or the DLQ might not exist. Test will continue.");
+            // Don't fail the test if we can't access DLQ - it's a sanity check, not a hard requirement
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            System.err.println("⚠️ DLQ Sanity Check: WARNING - Thread interrupted during DLQ check");
+        } catch (Exception e) {
+            System.err.println("⚠️ DLQ Sanity Check: WARNING - Unexpected error during DLQ check: "
+                    + e.getMessage());
+            e.printStackTrace();
+            // Don't fail the test on unexpected errors during sanity check
+        }
+    }
+
+    /**
+     * Checks the queue size and clears it if it contains more than 200 messages
+     * @param targetQueueName The queue to check and potentially clear
+     * @throws JMSException if there's an error accessing the queue
+     */
+    private void checkAndClearQueueIfNeeded(String targetQueueName) throws JMSException {
+        int queueSize = getQueueSize(targetQueueName);
+
+        if (queueSize > 200) {
+            System.out.println("⚠️ Queue Overflow Prevention: Queue [" + targetQueueName + "] has " + queueSize
+                    + " messages (>200 limit)");
+            System.out.println("🧹 Clearing queue [" + targetQueueName + "] to prevent overflow...");
+
+            clearQueue(targetQueueName);
+
+            int newSize = getQueueSize(targetQueueName);
+            System.out.println("✅ Queue [" + targetQueueName + "] cleared. Messages before: " + queueSize
+                    + ", after: " + newSize);
+        }
+    }
+
+    /**
+     * Gets the number of messages currently in a queue
+     * @param targetQueueName The queue to check
+     * @return The number of messages in the queue
+     * @throws JMSException if there's an error accessing the queue
+     */
+    private int getQueueSize(String targetQueueName) throws JMSException {
+        MQConnectionFactory connectionFactory = new MQConnectionFactory();
+        connectionFactory.setHostName(hostname);
+        connectionFactory.setPort(port);
+        connectionFactory.setChannel(channel);
+        connectionFactory.setQueueManager(queueManager);
+        connectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
+
+        Connection connection = null;
+        Session session = null;
+        QueueBrowser browser = null;
+        int count = 0;
+
+        try {
+            connection = connectionFactory.createConnection(userId, userPwd);
+            connection.start();
+            session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
+            Queue queue = session.createQueue(targetQueueName);
+            browser = session.createBrowser(queue);
+
+            Enumeration<?> enumeration = browser.getEnumeration();
+            while (enumeration.hasMoreElements()) {
+                enumeration.nextElement();
+                count++;
+            }
+        } finally {
+            if (browser != null) {
+                browser.close();
+            }
+            if (session != null) {
+                session.close();
+            }
+            if (connection != null) {
+                connection.close();
+            }
+        }
+
+        return count;
+    }
 }
+

@@ -5,6 +5,7 @@
 @001_send_test_messages
 @002_send_test_messages
 @snb_apps_93_001
+@hutapoligon
 
 Feature: 002 Verification of MQ message processing in real-time
   
@@ -251,11 +252,11 @@ Feature: 002 Verification of MQ message processing in real-time
     And I save WLM TF responses for previously sent messages from queue "SSS.TO.BTS.INITIAL" to file "testFiles/MxMessages/sanity/messages/MULTIPLE_BANKTRADE_ALL_DOMAINS_TESTDATA.xml.out"
     And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/MULTIPLE_BANKTRADE_ALL_DOMAINS_TESTDATA.xml.out"
 
-  Scenario: Second clearance the MQ queues used in the tests
-    When I clear the message queue "QPMG.OUT.1"
-    When I clear the message queue "BESS.OUT.1"
-    When I clear the message queue "SNB.FROM.NETREVEAL.1"
-    When I clear the message queue "SSS.TO.BTS.INITIAL"
+#  Scenario: Second clearance the MQ queues used in the tests
+#    When I clear the message queue "QPMG.OUT.1"
+#    When I clear the message queue "BESS.OUT.1"
+#    When I clear the message queue "SNB.FROM.NETREVEAL.1"
+#    When I clear the message queue "SSS.TO.BTS.INITIAL"
   
   Scenario: Sending an MT message using SOAP, and checking the WLM response
     When I send messages via SOAP API from files and return with "HIT"

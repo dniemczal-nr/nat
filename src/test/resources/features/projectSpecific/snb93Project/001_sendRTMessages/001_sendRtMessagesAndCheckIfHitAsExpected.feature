@@ -22,9 +22,9 @@ Feature: 001 Send test messages from test-message.xml and check if HIT as expect
     And I save all WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
     And I save all responses to file "testFiles/MxMessages/sanity/messages/001sanitymxMessage.xml.out"
     And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/001sanitymxMessage.xml.out"
-
+    
     Examples:
-      | file             |
+      | file                |
       | mx_test-message.xml |
   
   Scenario Outline: A test to check if BankTrade RT messages sent from file: "<file>" are properly processed to generate alerts
@@ -36,5 +36,5 @@ Feature: 001 Send test messages from test-message.xml and check if HIT as expect
     And I read the checks from the response file and confirm HIT for unique messages Id in file "testFiles/MxMessages/sanity/messages/001sanitybtMessage.xml.out"
     
     Examples:
-      | file             |
+      | file                |
       | bt_test-message.xml |

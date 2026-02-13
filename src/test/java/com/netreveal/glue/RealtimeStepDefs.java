@@ -211,24 +211,39 @@ public class RealtimeStepDefs {
     }
 
     @When("^I send the prepared WLM TF message for IMI CIB on queue \"(.*)\"$")
-    public void iSendThePreparedWlmTFMessageForImicibOnQueue(String arg0) {
-        // Retrieve from shared holder if local is null
+    public void iSendThePreparedWlmTFMessageForImicibOnQueue(String queue) {
         if (message == null) {
             message = CommonDataHolder.getInstance().getWlmTfRawMessage();
         }
-        // System.out.println("Sending message to queue [" + arg0 + "]:\n" + message);
-        mqHandler = new MqHandler(hostname, port, channel, queueManager, arg0, userId, userPwd);
+        if (message == null) {
+            throw new IllegalStateException("No message prepared. Please prepare a WLM TF message before sending.");
+        }
+
+        mqHandler = new MqHandler(hostname, port, channel, queueManager, queue, userId, userPwd);
+
+        // Extract message ID for DLQ sanity check
+        java.util.List<String> messageIds = new java.util.ArrayList<>();
+        java.util.regex.Matcher idMatcher = java.util.regex.Pattern.compile("<Id>(.*?)</Id>").matcher(message);
+        if (idMatcher.find()) {
+            messageIds.add(idMatcher.group(1));
+        }
+
         try {
             mqHandler.send(message);
-            System.out.println("Message sent successfully.");
-            waits.waitForMilliseconds(2000); // Wait for 3 seconds after sending the message
+            System.out.println("Successfully sent 1 message to queue [" + queue + "]");
+
+            // DLQ Sanity Check: Wait briefly and check if message landed in DLQ
+            if (!messageIds.isEmpty()) {
+                mqHandler.performDlqSanityCheck(messageIds);
+            }
+
         } catch (JMSException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException("Failed to send message to queue [" + queue + "]: " + e.getMessage(), e);
         }
     }
 
     @When("^I send the prepared WLM TF messages for IMI CIB on queue \"(.*)\"$")
-    public void iSendAllPreparedWlmTFMessagesForImicibOnQueue(String queue) {
+    public void iSendAllPreparedWlmTfMessagesForImicibOnQueue(String queue) {
         // Fetch from CommonDataHolder if not set locally
         if (message == null) {
             message = CommonDataHolder.getInstance().getWlmTfRawMessage();
@@ -236,17 +251,31 @@ public class RealtimeStepDefs {
         if (message == null) {
             throw new IllegalStateException("No message prepared. Please prepare a WLM TF message before sending.");
         }
+
         mqHandler = new MqHandler(hostname, port, channel, queueManager, queue, userId, userPwd);
         java.util.regex.Pattern pattern = java.util.regex.Pattern.compile("<Message>.*?</Message>", java.util.regex.Pattern.DOTALL);
         java.util.regex.Matcher matcher = pattern.matcher(message);
         java.util.List<String> messages = new java.util.ArrayList<>();
+        java.util.List<String> messageIds = new java.util.ArrayList<>();
+
         while (matcher.find()) {
-            messages.add(matcher.group());
+            String msg = matcher.group();
+            messages.add(msg);
+            java.util.regex.Matcher idMatcher = java.util.regex.Pattern.compile("<Id>(.*?)</Id>").matcher(msg);
+            if (idMatcher.find()) {
+                messageIds.add(idMatcher.group(1));
+            }
         }
+
         try {
             mqHandler.sendMessages(messages);
+            System.out.println("Successfully sent " + messages.size() + " message(s) to queue [" + queue + "]");
+
+            // DLQ Sanity Check: Wait briefly and check if any messages landed in DLQ
+            mqHandler.performDlqSanityCheck(messageIds);
+
         } catch (javax.jms.JMSException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException("Failed to send messages to queue [" + queue + "]: " + e.getMessage(), e);
         }
     }
 
@@ -258,16 +287,12 @@ public class RealtimeStepDefs {
         if (message == null) {
             throw new IllegalStateException("No message prepared. Please prepare a WLM TF message before sending.");
         }
-
         mqHandler = new MqHandler(hostname, port, channel, queueManager, queue, userId, userPwd);
-
         java.util.regex.Pattern messagePattern =
                 java.util.regex.Pattern.compile("<Message>.*?</Message>", java.util.regex.Pattern.DOTALL);
         java.util.regex.Matcher messageMatcher = messagePattern.matcher(message);
-
         java.util.List<String> messages = new java.util.ArrayList<>();
         java.util.List<String> sentIds = new java.util.ArrayList<>();
-
         while (messageMatcher.find()) {
             String singleMessage = messageMatcher.group();
             messages.add(singleMessage);
@@ -294,12 +319,10 @@ public class RealtimeStepDefs {
         if (sentIds == null || sentIds.isEmpty()) {
             throw new IllegalStateException("No sent message Ids remembered. Send messages before reading responses.");
         }
-
         MqHandler responseHandler =
                 new MqHandler(hostname, port, channel, queueManager, responseQueue, userId, userPwd);
 
         java.util.List<String> matchedResponses = new java.util.ArrayList<>();
-
         for (int attempt = 1; attempt <= 2; attempt++) {
             java.util.List<String> allMessages;
             try {
@@ -307,7 +330,6 @@ public class RealtimeStepDefs {
             } catch (javax.jms.JMSException e) {
                 throw new RuntimeException("Error while reading responses from MQ", e);
             }
-
             matchedResponses.clear();
             for (String msg : allMessages) {
                 for (String id : sentIds) {
@@ -317,11 +339,9 @@ public class RealtimeStepDefs {
                     }
                 }
             }
-
             if (!matchedResponses.isEmpty()) {
                 break;
             }
-
             if (attempt < 2) {
                 try {
                     Thread.sleep(2000L); // 2 sekundy, dostosuj wg potrzeb
@@ -330,7 +350,6 @@ public class RealtimeStepDefs {
                 }
             }
         }
-
         try (java.io.PrintWriter out = new java.io.PrintWriter(
                 new java.io.OutputStreamWriter(
                         new java.io.FileOutputStream(outputPath), java.nio.charset.StandardCharsets.UTF_8))) {
@@ -343,6 +362,48 @@ public class RealtimeStepDefs {
             throw new RuntimeException("Error while writing responses to file " + outputPath, e);
         }
     }
+
+    @When("^I save WLM TF responses for previously sent messages from queue \"(.*)\" in memory$")
+    public void iSaveWlmTfResponsesForPreviouslySentMessagesInMemory(String responseQueue) {
+        java.util.List<String> sentIds = CommonDataHolder.getInstance().getWlmTfRawMessageIds();
+        if (sentIds == null || sentIds.isEmpty()) {
+            throw new IllegalStateException("No sent message Ids remembered. Send messages before reading responses.");
+        }
+
+        MqHandler responseHandler =
+                new MqHandler(hostname, port, channel, queueManager, responseQueue, userId, userPwd);
+        java.util.List<String> matchedResponses = new java.util.ArrayList<>();
+        for (int attempt = 1; attempt <= 2; attempt++) {
+            java.util.List<String> allMessages;
+            try {
+                allMessages = responseHandler.getAllMessages(responseQueue);
+            } catch (javax.jms.JMSException e) {
+                throw new RuntimeException("Error while reading responses from MQ", e);
+            }
+            matchedResponses.clear();
+            for (String msg : allMessages) {
+                for (String id : sentIds) {
+                    if (msg.contains(id)) {
+                        matchedResponses.add(msg);
+                        break;
+                    }
+                }
+            }
+            if (!matchedResponses.isEmpty()) {
+                break;
+            }
+            if (attempt < 2) {
+                try {
+                    Thread.sleep(2000L);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+        }
+        CommonDataHolder.getInstance().setWlmTfMatchedResponses(matchedResponses);
+        System.out.println("Stored " + matchedResponses.size() + " matched WLM TF responses in memory.");
+    }
+
 
     @When("^I save response on queue \"(.*)\"$")
     public void iSaveTheWlmResponseOnQueue(String arg0) {
@@ -807,6 +868,78 @@ public class RealtimeStepDefs {
         }
     }
 
+    @When("^I confirm HIT for unique messages Id from stored responses in memory$")
+    public void iConfirmHITForUniqueMessagesIdFromStoredResponsesInMemory() {
+        List<String> expectedIds = CommonDataHolder.getInstance().getWlmTfRawMessageIds();
+        if (expectedIds == null || expectedIds.isEmpty()) {
+            // Fallback to single ID for backward compatibility
+            expectedIds = new ArrayList<>();
+            String singleId = CommonDataHolder.getInstance().getWlmTfRawMessageId();
+            if (singleId != null) {
+                expectedIds.add(singleId);
+            }
+        }
+
+        List<String> matchedResponses = CommonDataHolder.getInstance().getWlmTfMatchedResponses();
+        if (matchedResponses == null || matchedResponses.isEmpty()) {
+            throw new IllegalStateException("No matched responses stored in memory. Save responses before validation.");
+        }
+
+        // Combine all responses into single XML content (same format as file would have)
+        StringBuilder xmlContentBuilder = new StringBuilder();
+        for (String resp : matchedResponses) {
+            xmlContentBuilder.append(resp).append("\n");
+        }
+        String xmlContent = xmlContentBuilder.toString();
+
+        System.out.println("DEBUG: Content of stored responses in memory:\n" + xmlContent);
+
+        Pattern messagePattern = Pattern.compile("<Message>(.*?)</Message>", Pattern.DOTALL);
+        Matcher messageMatcher = messagePattern.matcher(xmlContent);
+
+        Map<String, Boolean> foundMap = new HashMap<>();
+        for (String id : expectedIds) {
+            foundMap.put(id, false);
+        }
+
+        while (messageMatcher.find()) {
+            String messageBlock = messageMatcher.group(1);
+            Pattern idPattern = Pattern.compile("<Id>(.*?)</Id>");
+            Matcher idMatcher = idPattern.matcher(messageBlock);
+
+            if (idMatcher.find()) {
+                String currentId = idMatcher.group(1).trim();
+                if (foundMap.containsKey(currentId)) {
+                    foundMap.put(currentId, true);
+                    Pattern valuePattern = Pattern.compile("<value><!\\[CDATA\\[(.*?)\\]\\]></value>");
+                    Matcher valueMatcher = valuePattern.matcher(messageBlock);
+
+                    if (valueMatcher.find()) {
+                        String valueContent = valueMatcher.group(1).trim();
+                        if (!"HIT".equals(valueContent)) {
+                            throw new AssertionError(
+                                    "First <value> tag for Id " + currentId + " is not HIT. Found: " + valueContent
+                            );
+                        } else {
+                            System.out.println(
+                                    "Validation passed: First <value> tag for Id " + currentId + " is HIT."
+                            );
+                        }
+                    } else {
+                        throw new AssertionError("No <value> tag found for Id: " + currentId);
+                    }
+                }
+            }
+        }
+
+        for (Map.Entry<String, Boolean> entry : foundMap.entrySet()) {
+            if (!entry.getValue()) {
+                throw new AssertionError("No <Message> block found with Id: " + entry.getKey());
+            }
+        }
+    }
+
+
     @When("^I read the checks from the response file and confirm APPROVED for second <value> tags \"(.*)\"$")
     public void iReadTheChecksFromTheResponseFileAndConfirmApproved(String responseFile) {
         String xmlContent = FileReaderSupport.read(responseFile);
@@ -1025,3 +1158,4 @@ public class RealtimeStepDefs {
         }
     }
 }
+
