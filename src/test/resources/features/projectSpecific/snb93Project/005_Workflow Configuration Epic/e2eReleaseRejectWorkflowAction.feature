@@ -13,6 +13,7 @@
     # 2294: MVP Create e2e NAT TC 2nd resp for SwiftMT msg (SWIFT-IN sequence) for transactions with multiple alerts (Release + Reject Use Case)
     # 2263: MVP Create e2e NAT TC (Release + Reject Use Case) 2nd resp for BT message (BANKTRADE-UF-IN-SNB sequence) for transactions with multiple alerts
     # 2286: MVP Create e2e NAT TC 2nd resp for SarieMT msg (SARIE-IN-SNB sequence) for transactions with multiple alerts (Release + Reject Use Case)
+    # 2287: MVP Create e2e NAT TC 2nd resp for SarieMT msg (SARIE-PE-IN-SNB sequence) for transactions with multiple alerts (Release + Reject Use Case)
     # 2295: MVP Create e2e NAT TC (Release + Reject Use Case) 2nd resp for SwiftMT msg (SWIFT-PE-IN-SNB sequence) for transactions with multiple alerts
     # 2294: MVP Create e2e NAT TC (Release + Reject Use Case) 2nd resp for SwiftMT msg (SWIFT-IN sequence) for transactions with multiple alerts
 
@@ -135,7 +136,7 @@ Feature: e2e NAT TC (Release + Reject) Second Response on two alerts from the sa
       | QUICKPAY_IN_SNB_2ALERTS_TESTDATA_SOAP.xml     | QPMG.OUT.2           | testFiles/MxMessages/QuickPayINMessage.xml.out    | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/QuickPayINMessage.xml.out    |
       | QUICKPAY_RMT_IN_SNB_2ALERTS_TESTDATA_SOAP.xml | QPMG.OUT.2           | testFiles/MxMessages/QuickPayRMBINMessage.xml.out | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/QuickPayRMBINMessage.xml.out |
       | SWIFT_PE_IN_SNB_2ALERTS_TESTDATA_SOAP.xml     | SNB.FROM.NETREVEAL.1 | testFiles/MxMessages/SwiftPEINMessage.xml.out     | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/SwiftPEINMessage.xml.out     |
-
+      | SARIE_PE_IN_SNB_2ALERTS_TESTDATA_SOAP.xml     | SNB.FROM.NETREVEAL.1 | testFiles/MxMessages/SariePEINMessage.xml.out     | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/SariePEINMessage.xml.out     |
 
   Scenario Outline: A test to check if RT messages sent from MQ are properly processed to generate alerts, send to final status and send 2nd Response message
     When I clear the message queue "<1st Response Queue>"
