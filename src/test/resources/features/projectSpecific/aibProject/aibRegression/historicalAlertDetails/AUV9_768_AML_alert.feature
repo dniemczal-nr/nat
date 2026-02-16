@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@04_Assign" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@AUV9-768" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @AIB_HistoricalAlertDetails
 @AUV9-768
@@ -17,7 +17,7 @@ Feature: Historical Alert Details - AML - AUV9-768 - Check if Historical Data fi
     And I navigate to "Historical Data" tab on Customer Details Page
     And I click alert by ID "A202505098030" in Historical Data tab on Customer Details Page
     And I take screenshot and save page source named "Historical AML Alert Details" and attach it to allure report
-    And I assert that there are following data presented in Historical Alert Details tab on Customer Details Page:
+    Then I assert that there are following data presented in Historical Alert Details tab on Customer Details Page:
       | field             | value                                                                                                                                                                                                         |
       | Alert Number      | A202505098030                                                                                                                                                                                                 |
       | Alert Date        | 31/01/2016, 00:00:00                                                                                                                                                                                          |

@@ -60,7 +60,7 @@ public class VersionDetailsPage extends CommonNetRevealPage<VersionDetailsPage> 
 
         String coreVersionValue = getCoreVersion();
         String coreBuildDateValue = getCoreBuildDate();
-        String clientVersionValue = utils.extractValueFromPattern(loginPageTitleIncludingVersion,"R([^-]+)");
+        String clientVersionValue = utils.extractValueFromPattern(loginPageTitleIncludingVersion, "R([^-]+)");
         String clientBuildNumberValue = getClientBuildNumber();
         String clientBuildDateValue = getClientBuildDate();
 

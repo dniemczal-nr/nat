@@ -1,6 +1,6 @@
 package com.netreveal.glue;
 
-import com.netreveal.pages.HistoricalDataPage;
+import com.netreveal.pages.HistoricalDetailsPage;
 import com.netreveal.pages.menuItems.backOffice.AccountsPage;
 import com.netreveal.pages.menuItems.backOffice.CardsPage;
 import com.netreveal.pages.menuItems.backOffice.TransactionsPage;
@@ -26,7 +26,7 @@ public class BackOfficeStepDefs {
     private CardsPage cardsPage;
     private CaseDetailsPage caseDetailsPage;
     private CustomerDetailsPage customerDetailsPage;
-    private HistoricalDataPage historicalDataPage;
+    private HistoricalDetailsPage historicalDetailsPage;
     private CustomersPage customersPage;
     private EmployeeDetailsPage employeeDetailsPage;
     private TransactionDetailsPage transactionDetailsPage;
@@ -441,8 +441,8 @@ public class BackOfficeStepDefs {
     @Then("I assert that there are following data presented in Historical Alert Details tab on Customer Details Page:")
     public void iAsert(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        historicalDataPage = HistoricalDataPage.initHistoricalDataPage();
-        assertThat(historicalDataPage.areHistoricalDataFieldsAsExpected(list)).isTrue();
+        historicalDetailsPage = HistoricalDetailsPage.initHistoricalDetailsPage();
+        assertThat(historicalDetailsPage.areHistoricalDataFieldsAsExpected(list)).isTrue();
     }
 
     @Then("^I assert that Customer Monitoring status contains text entered during adding or updating "

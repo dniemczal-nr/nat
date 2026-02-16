@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.AlertDetailsManualPage;
+import com.netreveal.pages.HistoricalDetailsPage;
 import com.netreveal.pages.menuItems.groupWork.*;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.DisclosureDetailsPage;
@@ -21,6 +22,7 @@ import static com.google.common.truth.Truth.assertWithMessage;
 
 public class GroupWorkStepDefs {
     private AlertDetailsManualPage alertDetailsManualPage;
+    private HistoricalDetailsPage historicalDetailsPage;
     private AllAlertsPage allAlertsPage;
     private QueryTeamAlertsPage queryTeamAlertsPage;
     private AllCasesPage allCasesPage;
@@ -2410,6 +2412,12 @@ public class GroupWorkStepDefs {
     public void iStoreAllEntriesFromAuditLogsTabOnAmlAlertAuditLogPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.storeAmlAlertAuditLogEntries();
+    }
+
+    @When("I store all entries from Historical Alert Audit Log on Historical Alert Details Page")
+    public void iStoreAllEntriesFromHistoricalAlertAuditLogOnHistoricalAlertDetailsPage() {
+        historicalDetailsPage = HistoricalDetailsPage.initHistoricalDetailsPage();
+        historicalDetailsPage.storeHistoricalAmlAlertDetailsAuditLogEntries();
     }
 
     @Then("^I assert that there is a row in Audit Logs tab with exact columns values on Alert Details Page:$")
