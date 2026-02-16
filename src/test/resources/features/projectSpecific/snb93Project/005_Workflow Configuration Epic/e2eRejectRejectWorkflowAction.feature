@@ -11,6 +11,7 @@
     # 2269: MVP Create e2e NAT TC (Reject + Reject Use Case) 2nd resp for MG message (MONEYGRAM-IN-SNB sequence) for transactions with multiple alerts
     # 2280: MVP Create e2e NAT TC (Reject + Reject Use Case) 2nd resp for QP msg (QUICKPAY-IN-SNB sequence) for transactions with multiple alerts
     # 2281: MVP Create e2e NAT TC (Reject + Reject Use Case) 2nd resp for QP msg (QUICKPAY-RMT-IN-SNB sequence) for transactions with multiple alerts
+    # 2288: MVP Create e2e NAT TC 2nd resp for SarieMT msg (SARIE-IN-SNB sequence) for transactions with multiple alerts (Reject + Reject Use Case)
     # 2296: MVP Create e2e NAT TC 2nd resp for SwiftMT msg (SWIFT-IN sequence) for transactions with multiple alerts (Reject + Reject Use Case)
     # 2297: MVP Create e2e NAT TC (Reject + Reject Use Case) 2nd resp for SwiftMT msg (SWIFT-IN sequence) for transactions with multiple alerts
 
@@ -245,3 +246,4 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
     Examples:
       | XML File                              | Incoming Queue     | 1st Response Queue | 2nd Response Queue  | Output Path                                        | 1st Alert Domain    | 1st Alert Domain Investigator Group    |  1st Alert Domain Supervisor Group   | 2nd Alert Domain | 2nd Alert Domain Investigator Group  | 2nd Alert Domain Supervisor Group | Output Path No Response                            |
       | BANKTRADE_UF_IN_2ALERTS_TESTDATA.xml  | BTS.TO.SSS.REQUEST | SSS.TO.BTS.INITIAL | SSS.TO.BTS.FINAL    | testFiles/MxMessages/BANKTRADEUFINMessage.xml.out  | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              | testFiles/MxMessages/BANKTRADEUFINMessage.xml.out  |
+      | SARIE_IN_SNB_2ALERTS_TESTDATA.xml     | BESS.IN            | BESS.OUT.1         | BESS.OUT.2          | testFiles/MxMessages/SARIEINMessage.xml.out        | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              | testFiles/MxMessages/SARIEINMessage.xml.out       |
