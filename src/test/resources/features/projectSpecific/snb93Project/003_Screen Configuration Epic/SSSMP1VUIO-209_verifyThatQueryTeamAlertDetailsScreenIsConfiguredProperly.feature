@@ -1,4 +1,4 @@
-#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_dev93 -Dcucumber.filter.tags=@001_send_test_messages
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-209 -Dheadless=false
 @snb_apps_93
 @SSSMP1VUIO-209
 @snb_apps_93_1.3.0

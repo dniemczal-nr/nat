@@ -133,6 +133,14 @@ public class Constants {
     public static final String sCustomerTemplateBatch = "20220701000000|NAT_W_sanity_001|0306900000|NAT_W_sanity_001||||||JOINT STOCK COMPANY ALFA-BANK||||||||||||||||FR|FR|FR||||||||||||C|ACTIVE||||||||||||||||||||||||123456789||||||||||||||||||||||||||||||||||||||||||||||BdT||||||||||||||||||||||||Y|Y||||||\n";
     public static final String sAccountTemplateBatch = "_ACC|_ACC|_ACC||ACTIVE|D|EUR|20200531||1666.65||||000003|EMPLOYEE_ID||||||||||||||||||||||||||||||||||||||||||||||||||||||||||20200830||\n";
     public static final String sCusRomOneQueueName = "cusRomOneQueueName";
+    public static final String sDeadLetterQueueName = "deadLetterQueueName";
+    public static final String sQpmgInputQueueName = "qpmgInputQueueName";
+    public static final String sQpmgOutputQueueName = "qpmgOutputQueueName";
+    public static final String sBessInputQueueName = "bessInputQueueName";
+    public static final String sBessOutputQueueName = "bessOutputQueueName";
+    public static final String sBtsInputQueueName = "btsInputQueueName";
+    public static final String sBtsOutputInitialQueueName = "btsOutputInitialQueueName";
+    public static final String sBtsOutputFinalQueueName = "btsOutputFinalQueueName";
     public static final String sMqUserId = "mqUserId";
     public static final String sMqUserPassword = "mqUserPassword";
     public static final String sMqPort = "mqPort";
