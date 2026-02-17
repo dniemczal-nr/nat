@@ -1,4 +1,4 @@
-#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_dev93 -Dcucumber.filter.tags=@SSSMP1VUIO-e2eReleaseRelease -Dheadless=false
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-e2eReleaseRelease -Dheadless=false
 
 
 @snb_apps_93
@@ -12,12 +12,15 @@
   # 2266: MVP Create e2e NAT TC (Release + Release Use Case) 2nd resp for MG message (MONEYGRAM-IN-SNB sequence) for transactions with multiple alerts
   # 2274: MVP Create e2e NAT TC (Release + Release Use Case) 2nd resp for QP msg (QUICKPAY-IN-SNB sequence) for transactions with multiple alerts
   # 2275: MVP Create e2e NAT TC (Release + Release Use Case) 2nd resp for QP msg (QUICKPAY-RMT-IN-SNB sequence) for transactions with multiple alerts
+  # 2282: MVP Create e2e NAT TC 2nd resp for SarieMT msg (SARIE-IN-SNB sequence) for transactions with multiple alerts (Release + Release Use Case)
+  # 2283: MVP Create e2e NAT TC 2nd resp for SarieMT msg (SARIE-PE-IN-SNB sequence) for transactions with multiple alerts (Release + Release Use Case)
+  # 2291: MVP Create e2e NAT TC 2nd resp for SwiftMT msg (SWIFT-PE-IN-SNB sequence) for transactions with multiple alerts (Release + Release Use Case)
 
 Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the same transaction
-  
+
   Background:
     Given I open NetReveal Environment
-  
+
   Scenario Outline: A test to check if RT messages sent from SOAP are properly processed to generate alerts, send to final status and send 2nd Response message
     When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | <XML SOAP File> |
@@ -121,11 +124,13 @@ Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the s
     And I read the checks from the response file and confirm DISAPPROVED for second <value> tags for unique message Id in file "<Output Path>"
 
     Examples:
-      | XML SOAP File                                   | 2nd Response Queue  | Output Path                                        | Output Path No Response                            | 1st Alert Domain    | 1st Alert Domain Investigator Group    |  1st Alert Domain Supervisor Group   | 2nd Alert Domain | 2nd Alert Domain Investigator Group  | 2nd Alert Domain Supervisor Group |
-      #| SWIFT_IN_2ALERTS_TESTDATA_SOAP.xml              | BESS.OUT.2          | testFiles/MxMessages/SWIFTINMessage.xml.out       | testFiles/MxMessages/SWIFTINMessage.xml.out        | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              |
-      | MONEYGRAM_IN_SNB_2ALERTS_TESTDATA_SOAP.xml      | QPMG.OUT.2          | testFiles/MxMessages/MONEYGRAMINMessage.xml.out    | testFiles/MxMessages/MONEYGRAMINMessage.xml.out    | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              |
-      | QUICKPAY_IN_SNB_2ALERTS_TESTDATA_SOAP.xml       | QPMG.OUT.2          | testFiles/MxMessages/QuickPayINMessage.xml.out     | testFiles/MxMessages/QuickPayINMessage.xml.out     | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              |
-      | QUICKPAY_RMT_IN_SNB_2ALERTS_TESTDATA_SOAP.xml   | QPMG.OUT.2          | testFiles/MxMessages/QuickPayRMBINMessage.xml.out  | testFiles/MxMessages/QuickPayRMBINMessage.xml.out  | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              |
+      | XML SOAP File                                 | 2nd Response Queue   | Output Path                                       | Output Path No Response                           | 1st Alert Domain   | 1st Alert Domain Investigator Group   | 1st Alert Domain Supervisor Group   | 2nd Alert Domain | 2nd Alert Domain Investigator Group | 2nd Alert Domain Supervisor Group |
+      | SWIFT_IN_2ALERTS_TESTDATA_SOAP.xml            | BESS.OUT.2           | testFiles/MxMessages/SWIFTINMessage.xml.out       | testFiles/MxMessages/SWIFTINMessage.xml.out       | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              |
+      | SWIFT_PE_IN_SNB_2ALERTS_TESTDATA_SOAP.xml     | SNB.FROM.NETREVEAL.1 | testFiles/MxMessages/SWIFTPEINMessage.xml.out     | testFiles/MxMessages/SWIFTPEINMessage.xml.out     | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              |
+      | MONEYGRAM_IN_SNB_2ALERTS_TESTDATA_SOAP.xml    | QPMG.OUT.2           | testFiles/MxMessages/MONEYGRAMINMessage.xml.out   | testFiles/MxMessages/MONEYGRAMINMessage.xml.out   | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              |
+      | QUICKPAY_IN_SNB_2ALERTS_TESTDATA_SOAP.xml     | QPMG.OUT.2           | testFiles/MxMessages/QuickPayINMessage.xml.out    | testFiles/MxMessages/QuickPayINMessage.xml.out    | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              |
+      | QUICKPAY_RMT_IN_SNB_2ALERTS_TESTDATA_SOAP.xml | QPMG.OUT.2           | testFiles/MxMessages/QuickPayRMBINMessage.xml.out | testFiles/MxMessages/QuickPayRMBINMessage.xml.out | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              |
+      | SARIE_PE_IN_SNB_2ALERTS_TESTDATA_SOAP.xml     | SNB.FROM.NETREVEAL.1 | testFiles/MxMessages/SWIFTPEINMessage.xml.out     | testFiles/MxMessages/SWIFTPEINMessage.xml.out     | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              |
 
   Scenario Outline: A test to check if RT messages sent from MQ are properly processed to generate alerts, send to final status and send 2nd Response message
     When I clear the message queue "<1st Response Queue>"
@@ -245,5 +250,6 @@ Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the s
     And I read the checks from the response file and confirm DISAPPROVED for second <value> tags "<Output Path>"
 
     Examples:
-      | XML File                              | Incoming Queue     | 1st Response Queue | 2nd Response Queue  | Output Path                                        | 1st Alert Domain    | 1st Alert Domain Investigator Group    |  1st Alert Domain Supervisor Group   | 2nd Alert Domain | 2nd Alert Domain Investigator Group  | 2nd Alert Domain Supervisor Group | Output Path No Response                            |
-      | BANKTRADE_UF_IN_2ALERTS_TESTDATA.xml  | BTS.TO.SSS.REQUEST | SSS.TO.BTS.INITIAL | SSS.TO.BTS.FINAL    | testFiles/MxMessages/BANKTRADEUFINMessage.xml.out  | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              | testFiles/MxMessages/BANKTRADEUFINMessage.xml.out  |
+      | XML File                             | Incoming Queue     | 1st Response Queue | 2nd Response Queue | Output Path                                       | 1st Alert Domain   | 1st Alert Domain Investigator Group   | 1st Alert Domain Supervisor Group   | 2nd Alert Domain | 2nd Alert Domain Investigator Group | 2nd Alert Domain Supervisor Group | Output Path No Response                           |
+      | BANKTRADE_UF_IN_2ALERTS_TESTDATA.xml | BTS.TO.SSS.REQUEST | SSS.TO.BTS.INITIAL | SSS.TO.BTS.FINAL   | testFiles/MxMessages/BANKTRADEUFINMessage.xml.out | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/BANKTRADEUFINMessage.xml.out |
+      | SARIE_IN_SNB_2ALERTS_TESTDATA.xml    | BESS.IN            | BESS.OUT.1         | BESS.OUT.2         | testFiles/MxMessages/SARIEINMessage.xml.out       | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/SARIEINMessage.xml.out       |
