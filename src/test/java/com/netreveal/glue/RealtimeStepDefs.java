@@ -278,6 +278,9 @@ public class RealtimeStepDefs {
                 messageIds.add(idMatcher.group(1));
             }
         }
+
+        CommonDataHolder.getInstance().setWlmTfRawMessageIds(messageIds);
+
         try {
             mqHandler.sendMessages(messages);
             System.out.println("Successfully sent " + messages.size() + " message(s) to queue [" + queue + "]");
@@ -935,6 +938,10 @@ public class RealtimeStepDefs {
             foundMap.put(id, false);
         }
 
+        // Clear existing transaction IDs and prepare to collect new ones
+        ScenarioDataContainer.getInstance().clearTransactionIds();
+        List<String> transactionIds = new ArrayList<>();
+
         while (messageMatcher.find()) {
             String messageBlock = messageMatcher.group(1);
             Pattern idPattern = Pattern.compile("<Id>(.*?)</Id>");
@@ -961,8 +968,27 @@ public class RealtimeStepDefs {
                     } else {
                         throw new AssertionError("No <value> tag found for Id: " + currentId);
                     }
+
+                    // Extract and store transaction ID from this message block
+                    Pattern trxIdPattern = Pattern.compile(
+                            "<key><!\\[CDATA\\[trxId\\]\\]></key>\\s*<value><!\\[CDATA\\[(.*?)\\]\\]></value>",
+                            Pattern.DOTALL
+                    );
+                    Matcher trxIdMatcher = trxIdPattern.matcher(messageBlock);
+                    if (trxIdMatcher.find()) {
+                        String trxId = trxIdMatcher.group(1).trim();
+                        transactionIds.add(trxId);
+                        ScenarioDataContainer.getInstance().putValue("currentTransactionId", trxId);
+                        System.out.println("Transaction ID remembered: " + trxId);
+                    }
                 }
             }
+        }
+
+        // Store all collected transaction IDs
+        if (!transactionIds.isEmpty()) {
+            ScenarioDataContainer.getInstance().putValue("transactionIds", transactionIds.toString());
+            System.out.println("All Transaction IDs remembered: " + transactionIds);
         }
 
         for (Map.Entry<String, Boolean> entry : foundMap.entrySet()) {
