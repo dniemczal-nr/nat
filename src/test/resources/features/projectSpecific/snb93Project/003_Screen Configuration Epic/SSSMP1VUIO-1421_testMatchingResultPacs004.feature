@@ -6,7 +6,6 @@
 @SSSMP1VUIO-1421
 @snb_apps_93_1.7.0
 @snb_apps_93_003
-@sanity_check
 
 Feature: SSSMP1VUIO-1421-Ensure Pacs004 fields are mapped correctly in matching alert section
 

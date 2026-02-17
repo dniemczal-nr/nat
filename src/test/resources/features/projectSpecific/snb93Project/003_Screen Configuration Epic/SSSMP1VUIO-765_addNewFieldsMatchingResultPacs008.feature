@@ -6,7 +6,6 @@
 @SSSMP1VUIO-765
 @snb_apps_93_1.7.0
 @snb_apps_93_003
-@sanity_check
 
 Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapped correctly
 

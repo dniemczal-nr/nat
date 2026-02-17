@@ -6,7 +6,6 @@
 @SSSMP1VUIO-1410
 @snb_apps_93_1.7.0
 @snb_apps_93_003
-@sanity_check
 
 Feature: SSSMP1VUIO-1410-Ensure Pacs004 search criteria are added and mapped correctly
 

@@ -6,7 +6,6 @@
 @SSSMP1VUIO-1416
 @snb_apps_93_1.7.0
 @snb_apps_93_003
-@sanity_check
 
 Feature: SSSMP1VUIO-1416-Ensure Camt 029 search criteria are added and mapped correctly
 

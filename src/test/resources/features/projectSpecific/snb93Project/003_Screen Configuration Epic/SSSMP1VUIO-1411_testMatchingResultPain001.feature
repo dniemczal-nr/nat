@@ -6,7 +6,6 @@
 @SSSMP1VUIO-1411
 @snb_apps_93_1.7.0
 @snb_apps_93_003
-@sanity_check
 
 Feature: SSSMP1VUIO-1411-Ensure Pain 001 matching result are added and mapped correctly
 

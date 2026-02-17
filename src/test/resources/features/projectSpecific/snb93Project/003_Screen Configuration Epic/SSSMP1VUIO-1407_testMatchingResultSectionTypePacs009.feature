@@ -6,7 +6,6 @@
 @SSSMP1VUIO-1407
 @snb_apps_93_1.7.0
 @snb_apps_93_003
-@sanity_check
 
 Feature: SSSMP1VUIO-1407-Ensure Pacs009 details in matching result section is mapped correctly
 

@@ -6,7 +6,6 @@
 @SSSMP1VUIO-1412
 @snb_apps_93_1.7.0
 @snb_apps_93_003
-@sanity_check
 
 Feature: SSSMP1VUIO-1412-Ensure Pain 001 search criteria are added and mapped correctly
 
@@ -37,8 +36,7 @@ Feature: SSSMP1VUIO-1412-Ensure Pain 001 search criteria are added and mapped co
       | Receiver BIC                    | CREDTICX                                                                                                       |
       | Alert ID                        | W%                                                                                                             |
     And I filter results by "Realtime Message ID" column with "PAIN001_MAP_00109" value
-    And I filter results by "Status" column with "New" value
-#    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I filter results by "Type/Sub-Type" column with "AML" value
     #SNB Attributes CHECK
     And I assert that I can see any element with text "SNB Attributes"
     And I assert that I can see any element with the following texts

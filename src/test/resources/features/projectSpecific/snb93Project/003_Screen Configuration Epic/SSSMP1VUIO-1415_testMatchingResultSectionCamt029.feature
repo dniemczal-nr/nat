@@ -6,7 +6,6 @@
 @SSSMP1VUIO-1415
 @snb_apps_93_1.7.0
 @snb_apps_93_003
-@sanity_check
 
 Feature: SSSMP1VUIO-1415-Ensure Camt 029 details alert in mathcing result section is mapped correctly
 
@@ -31,10 +30,11 @@ Feature: SSSMP1VUIO-1415-Ensure Camt 029 details alert in mathcing result sectio
       | Active/Inactive                 | Active                                                                                                             |
       | Status                          | New                                                                                                                |
       | Alert ID                        | W%                                                                                                                 |
-    And I click button with label: "Search"
-    And I filter results by "Realtime Message ID" column with "CAMT029_MAP_00109" value
-#    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
-    And I filter results by "Message Type" column with "CstmrPmtCxlReq" value
+    And I filter results by following criteria
+      | column               | value              |
+      | Realtime Message ID  | CAMT029_MAP_00109  |
+      | Type/Sub-Type        | AML                |
+      | Message Type         | CstmrPmtCxlReq     |
     #SNB Attributes CHECK
     And I do not see any value in column name: "Ref 20" in section: "Matching Alerts"
     And I see value: "CstmrPmtCxlReq" in column: "Message Type" in row: "1" in section name: "Matching Alerts"

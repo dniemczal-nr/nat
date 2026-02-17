@@ -6,7 +6,6 @@
 @SSSMP1VUIO-1413
 @snb_apps_93_1.9.0
 @snb_apps_93_003
-@sanity_check
 
 Feature: SSSMP1VUIO-1413-Ensure Pain013 details alert in mathcing result section is mapped correctly
 

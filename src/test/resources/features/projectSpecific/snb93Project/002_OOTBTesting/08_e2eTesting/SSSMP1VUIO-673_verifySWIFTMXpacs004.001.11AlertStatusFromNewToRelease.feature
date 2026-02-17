@@ -6,7 +6,6 @@
 @SSSMP1VUIO-673
 @snb_apps_93_002
 @snb_apps_93_mqe2e
-@sanity_check
 
 Feature: SSSMP1VUIO-673 SWIFTMX pacs.004.001.11 Alert (status from New-to-Release)
 
