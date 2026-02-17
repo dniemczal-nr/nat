@@ -6,6 +6,7 @@
 @SSSMP1VUIO-1421
 @snb_apps_93_1.7.0
 @snb_apps_93_003
+@sanity_check
 
 Feature: SSSMP1VUIO-1421-Ensure Pacs004 fields are mapped correctly in matching alert section
 
@@ -13,7 +14,7 @@ Feature: SSSMP1VUIO-1421-Ensure Pacs004 fields are mapped correctly in matching 
     Given I open NetReveal Environment
 
   Scenario: Prepare test message
-    When I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1410_Pacs004MessageSearchCriteria.xml"
+    When I prepare a raw WLM TF messages from SVN file "SSSMP1VUIO-1410_Pacs004MessageSearchCriteria.xml"
     And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
 
