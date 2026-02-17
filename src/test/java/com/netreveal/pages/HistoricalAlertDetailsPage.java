@@ -10,9 +10,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class HistoricalDetailsPage extends CommonNetRevealPage<HistoricalDetailsPage> {
-    public static HistoricalDetailsPage initHistoricalDetailsPage() {
-        return new HistoricalDetailsPage().get();
+public class HistoricalAlertDetailsPage extends CommonNetRevealPage<HistoricalAlertDetailsPage> {
+    public static HistoricalAlertDetailsPage initHistoricalAlertDetailsPage() {
+        return new HistoricalAlertDetailsPage().get();
     }
 
     @FindBy(xpath = "//input[contains(@name, 'ALERT_IDENTIFIER')]")
@@ -45,8 +45,8 @@ public class HistoricalDetailsPage extends CommonNetRevealPage<HistoricalDetails
     @FindBy(xpath = "//a[contains(@class,'disabled')]//span[contains(text(),'Next Page')]")
     private WebElement disabledNextPageButton;
 
-    public static HistoricalDetailsPage open(String website) {
-        return new HistoricalDetailsPage().get(website);
+    public static HistoricalAlertDetailsPage open(String website) {
+        return new HistoricalAlertDetailsPage().get(website);
     }
 
     public void refreshPage() {
@@ -108,7 +108,7 @@ public class HistoricalDetailsPage extends CommonNetRevealPage<HistoricalDetails
         return result;
     }
 
-    public boolean areHistoricalDataFieldsAsExpected(List<Map<String, String>> mapList) {
+    public boolean areHistoricalAlertDetailsFieldsAsExpected(List<Map<String, String>> mapList) {
         boolean result = true;
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
@@ -164,9 +164,6 @@ public class HistoricalDetailsPage extends CommonNetRevealPage<HistoricalDetails
 
             String comment = driver.findElement(By.xpath(
                     "(//td[contains(@class, 'Comment')])[" + i + "]")).getText();
-            int idx = comment.toLowerCase().indexOf("comment:") + 8;
-            comment = comment.toLowerCase()
-                    .contains("comment:") ? comment.substring(idx).trim().toLowerCase() : comment;
 
             map.put("Comment", comment);
 

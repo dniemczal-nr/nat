@@ -2862,7 +2862,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         scenarioDataContainer.putListOfMaps(listOfMaps);
     }
 
-    public List<Map<String, String>> getStoredAlertAuditLogEntries() {
+    public List<Map<String, String>> getStoredAuditLogEntries() {
         return scenarioDataContainer.getListOfMaps();
     }
 
@@ -2888,7 +2888,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
         mapConvertedFromListOfMaps.replace("Comment", mapConvertedFromListOfMaps.get("Comment").toLowerCase());
 
-        List<Map<String, String>> auditLogEntries = getStoredAlertAuditLogEntries();
+        List<Map<String, String>> auditLogEntries = getStoredAuditLogEntries();
         boolean result = false;
         for (Map<String, String> auditLogEntry : auditLogEntries) {
             if (utils.areMapsEqual(auditLogEntry, mapConvertedFromListOfMaps)) {
@@ -2912,9 +2912,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             }
         });
 
-        List<Map<String, String>> storedAuditLogEntries = getStoredAlertAuditLogEntries();
+        List<Map<String, String>> storedAuditLogEntries = getStoredAuditLogEntries();
+        utils.logListOfMapsEntriesAsJsonString(storedAuditLogEntries);
         boolean result = false;
         for (Map<String, String> auditLogEntry : storedAuditLogEntries) {
+
             if (utils.doesMapContainKeysAndValuesFromAnotherMap(auditLogEntry, mapConvertedFromListOfMaps)) {
                 result = true;
             }

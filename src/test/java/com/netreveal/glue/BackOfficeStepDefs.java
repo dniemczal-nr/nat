@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
-import com.netreveal.pages.HistoricalDetailsPage;
+import com.netreveal.pages.HistoricalAlertDetailsPage;
+import com.netreveal.pages.HistoricalCaseDetailsPage;
 import com.netreveal.pages.menuItems.backOffice.AccountsPage;
 import com.netreveal.pages.menuItems.backOffice.CardsPage;
 import com.netreveal.pages.menuItems.backOffice.TransactionsPage;
@@ -26,7 +27,8 @@ public class BackOfficeStepDefs {
     private CardsPage cardsPage;
     private CaseDetailsPage caseDetailsPage;
     private CustomerDetailsPage customerDetailsPage;
-    private HistoricalDetailsPage historicalDetailsPage;
+    private HistoricalAlertDetailsPage historicalAlertDetailsPage;
+    private HistoricalCaseDetailsPage historicalCaseDetailsPage;
     private CustomersPage customersPage;
     private EmployeeDetailsPage employeeDetailsPage;
     private TransactionDetailsPage transactionDetailsPage;
@@ -438,11 +440,26 @@ public class BackOfficeStepDefs {
         customerDetailsPage.selectAlertByIdInHistoricalDataScreen(alertId);
     }
 
+    @When("I click case by ID {string} in Historical Data tab on Customer Details Page")
+    public void iClickCaseByIdOnCustomerDetailsPage(String alertId) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.selectCaseByIdInHistoricalDataScreen(alertId);
+    }
+
     @Then("I assert that there are following data presented in Historical Alert Details tab on Customer Details Page:")
-    public void iAsert(DataTable dataTable) {
+    public void iAsertThatThereAreFollowingDataPresentedInHistoricalAlertDetailsTabOnCustomerDetailsPage(
+            DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        historicalDetailsPage = HistoricalDetailsPage.initHistoricalDetailsPage();
-        assertThat(historicalDetailsPage.areHistoricalDataFieldsAsExpected(list)).isTrue();
+        historicalAlertDetailsPage = HistoricalAlertDetailsPage.initHistoricalAlertDetailsPage();
+        assertThat(historicalAlertDetailsPage.areHistoricalAlertDetailsFieldsAsExpected(list)).isTrue();
+    }
+
+    @Then("I assert that there are following data presented in Historical Case Details tab on Customer Details Page:")
+    public void iAsertThatThereAreFollowingDataPresentedInHistoricalCaseDetailsTabOnCustomerDetailsPag(
+            DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        historicalCaseDetailsPage = HistoricalCaseDetailsPage.initHistoricalCaseDetailsPage();
+        assertThat(historicalCaseDetailsPage.areHistoricalDataFieldsAsExpected(list)).isTrue();
     }
 
     @Then("^I assert that Customer Monitoring status contains text entered during adding or updating "

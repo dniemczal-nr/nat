@@ -457,9 +457,19 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         return By.xpath(path);
     }
 
+    public By getCaseByElementByAlertId(String alertId) {
+        waits.waitForProcessingToFinish(processingTable);
+        String path = "//a[contains(@title, 'Case Number: " + alertId + "')][1]";
+        return By.xpath(path);
+    }
+
     public void selectAlertByIdInHistoricalDataScreen(String alertId) {
         goToNextPageIfAlertIdIsNotPresent(alertId);
         waits.waitForElementToBeClickableAndClick(getAlertByElementByAlertId(alertId));
+    }
+
+    public void selectCaseByIdInHistoricalDataScreen(String caseId) {
+        waits.waitForElementToBeClickableAndClick(getCaseByElementByAlertId(caseId));
     }
 
     public void getCustomerIdFromFirstAvailableCustomer() {

@@ -29,5 +29,5 @@ Feature: Historical Alert Details - AML - AUV9-768 - Check if Historical Data fi
       | Organisation Unit | GB                                                                                                                                                                                                            |
 
     Examples:
-      | user  | userFullName | action | initStatus | toStatus |
-      | admin | System User  | Assign | New        | New      |
+      | user  |
+      | admin |

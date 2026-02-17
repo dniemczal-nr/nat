@@ -1,5 +1,6 @@
 package com.netreveal.support;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.frameworkium.core.ui.pages.BasePage;
 import com.ibm.msg.client.jms.JmsConnectionFactory;
 import com.ibm.msg.client.jms.JmsFactoryFactory;
@@ -52,7 +53,6 @@ import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
 
-import static com.frameworkium.core.ui.UITestLifecycle.get;
 import static java.lang.Thread.sleep;
 
 public class Utils extends BasePage<Utils> {
@@ -1012,6 +1012,26 @@ public class Utils extends BasePage<Utils> {
             }
         }
         return result;
+    }
+
+    public String mapToJsonString(Map<String, String> map) {
+        try {
+            ObjectMapper mapper = new ObjectMapper();
+            return mapper.writeValueAsString(map);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void logListOfMapsEntriesAsJsonString(List<Map<String, String>> listOfMap) {
+        String infoHeader = "Stored list entries:\n";
+        StringBuilder allEntries = new StringBuilder();
+        for (Map<String, String> entry : listOfMap) {
+            String entryJsonString = mapToJsonString(entry);
+            allEntries.append(entryJsonString).append("\n");
+        }
+        logger.info(infoHeader + allEntries);
+        Allure.addAttachment(infoHeader, allEntries.toString());
     }
 
     public boolean compareListsAndShowDifferences(List<String> list1, List<String> list2) {

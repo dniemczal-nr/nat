@@ -28,7 +28,7 @@ Feature: Historical Alert Details - AML - AUV9-769 - Check if Historical Alert A
       | Assigned To       | empty                                                                                                                                                                                                                                                                                                                                                                                                                          |
       | Organisation Unit | ROI                                                                                                                                                                                                                                                                                                                                                                                                                            |
     When I store all entries from Historical Alert Audit Log on Historical Alert Details Page
-    Then I assert that there is a row in Audit Logs entry that contains following columns values on Alert Details Page:
+    Then I assert that there is a row in Historical Data Audit Log entry that contains following columns values on Historical Details Page:
       | field        | value                             |
       | Date         | 04/03/2025, 15:39:11              |
       | Performed By | System User                       |
@@ -38,5 +38,5 @@ Feature: Historical Alert Details - AML - AUV9-769 - Check if Historical Alert A
       | Comment      | Alert Created                     |
 
     Examples:
-      | user  | userFullName | action | initStatus | toStatus |
-      | admin | System User  | Assign | New        | New      |
+      | user  |
+      | admin |
