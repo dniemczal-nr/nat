@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@setTfAlertsStatuses" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-#@Background
+#
 #@SetAlertsStatuses
 #@SetTfAlertsStatuses
 

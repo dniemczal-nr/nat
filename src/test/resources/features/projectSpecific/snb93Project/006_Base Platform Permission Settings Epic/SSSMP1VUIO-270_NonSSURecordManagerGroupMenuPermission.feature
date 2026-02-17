@@ -1,7 +1,7 @@
-#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-270 -Dbrowser=chrome -Dapplication.environment=snb_qa293 -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-270 -Dheadless=false
 
 
-@Background
+
 
 @snb_apps_93
 @SSSMP1VUIO-270
@@ -10,12 +10,12 @@
 @list_permission_1
 
 Feature: SSSMP1VUIO-270-Verify Non SSU Record Manager user
-  
+
   Background:
     Given I open NetReveal Environment
-  
+
   Scenario Outline: Verify Non SSU Record Manager user can access expected Standard Lists
-    
+
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
@@ -41,6 +41,7 @@ Feature: SSSMP1VUIO-270-Verify Non SSU Record Manager user
       | Worldcheck SWIFT Exclusion list         | Generic List   |
       | Worldcheck MoneyGram Exclusion List     | Generic List   |
       | Worldcheck QuickPay Exclusion List      | Generic List   |
+      | Worldcheck PreScreening Exclusion List  | Generic List   |
       | AML Restricted Clients List             | Generic List   |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
@@ -52,12 +53,12 @@ Feature: SSSMP1VUIO-270-Verify Non SSU Record Manager user
       | WC_SANCTIONS_QUICKPAY  | Group List     |
       | WC_SANCTIONS_SARIE     | Group List     |
       | WC_SANCTIONS_SWIFT     | Group List     |
-    
+
     Examples:
-      
+
       | user                   |
       | non_ssu_record_manager |
-  
+
   Scenario Outline: Verify if Non SSU Record Manager can navigate to all required menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -67,11 +68,11 @@ Feature: SSSMP1VUIO-270-Verify Non SSU Record Manager user
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     Then I see page with title: "Worldcheck List Manager"
-    
+
     Examples:
       | users                  |
       | non_ssu_record_manager |
-  
+
   Scenario Outline: Verify if Non SSU Record Manager does not see unpermitted menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -94,8 +95,8 @@ Feature: SSSMP1VUIO-270-Verify Non SSU Record Manager user
       | Watchlist Manager->Business Areas  | False | False |
       | Watchlist Manager->Processing      | False | False |
       | Watchlist Manager->Match Exclusion | False | False |
-    
-    
+
+
     Examples:
       | users                  |
       | non_ssu_record_manager |

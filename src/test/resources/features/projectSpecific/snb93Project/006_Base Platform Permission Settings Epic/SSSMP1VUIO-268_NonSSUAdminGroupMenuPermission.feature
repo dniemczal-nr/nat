@@ -1,4 +1,4 @@
-#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-268 -Dbrowser=chrome -Dapplication.environment=snb_qa293 -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-268 -Dheadless=false
 
 
 
@@ -20,37 +20,38 @@ Feature: SSSMP1VUIO-268-Verify Non SSU Admin user
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     Then I see the following values in field-value pairs in Lists section
-    | Expected Key                                   | Expected Value          |
-    | AML Monitoring Exclusion List-SARIE            |  Generic List           |
-    | AML Monitoring Exclusion List-SWIFT            |  Generic List           |
-    | AML Monitoring Exclusion List-MoneyGram        |  Generic List           |
-    | AML Monitoring Exclusion List-QuickPay         |  Generic List           |
-    | AML Monitoring List - SARIE                    |  Generic List           |
-    | AML Monitoring List - SWIFT                    |  Generic List           |
-    | AML Monitoring List-MoneyGram                  |  Generic List           |
-    | AML Monitoring List-QuickPay                   |  Generic List           |
-    | High Risk Countries List                       |  Generic List           |
-    | Internal BIC Codes List                        |  Generic List           |
-    | High Risk Countries List-QPMG                  |  Generic List           |
-    | Internal Currency list                         |  Generic List           |
-    | Internal Keywords list                         |  Generic List           |
-    | OFAC Country List                              |  Generic List           |
-    | SNB Internal Exclusion List                    |  Generic List           |
-    | SNB Internal list                              |  Generic List           |
-    | Worldcheck SARIE Exclusion List                |  Generic List           |
-    | Worldcheck SWIFT Exclusion list                |  Generic List           |
-    | Worldcheck MoneyGram Exclusion List            |  Generic List           |
-    | Worldcheck QuickPay Exclusion List             |  Generic List           |
-    | AML Restricted Clients List                    | Generic List            |
+      | Expected Key                            | Expected Value |
+      | AML Monitoring Exclusion List-SARIE     | Generic List   |
+      | AML Monitoring Exclusion List-SWIFT     | Generic List   |
+      | AML Monitoring Exclusion List-MoneyGram | Generic List   |
+      | AML Monitoring Exclusion List-QuickPay  | Generic List   |
+      | AML Monitoring List - SARIE             | Generic List   |
+      | AML Monitoring List - SWIFT             | Generic List   |
+      | AML Monitoring List-MoneyGram           | Generic List   |
+      | AML Monitoring List-QuickPay            | Generic List   |
+      | High Risk Countries List                | Generic List   |
+      | Internal BIC Codes List                 | Generic List   |
+      | High Risk Countries List-QPMG           | Generic List   |
+      | Internal Currency list                  | Generic List   |
+      | Internal Keywords list                  | Generic List   |
+      | OFAC Country List                       | Generic List   |
+      | SNB Internal Exclusion List             | Generic List   |
+      | SNB Internal list                       | Generic List   |
+      | Worldcheck SARIE Exclusion List         | Generic List   |
+      | Worldcheck SWIFT Exclusion list         | Generic List   |
+      | Worldcheck MoneyGram Exclusion List     | Generic List   |
+      | Worldcheck QuickPay Exclusion List      | Generic List   |
+      | Worldcheck PreScreening Exclusion List  | Generic List   |
+      | AML Restricted Clients List             | Generic List   |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     And I filter results by "List Name" column with "WC_SANCTIONS" value
     Then I see the following values in field-value pairs in Lists section
-      | Expected Key                         | Expected Value          |
-      | WC_SANCTIONS_MONEYGRAM               | Group List              |
-      | WC_SANCTIONS_QUICKPAY                | Group List              |
-      | WC_SANCTIONS_SARIE                   | Group List              |
-      | WC_SANCTIONS_SWIFT                   | Group List              |
+      | Expected Key           | Expected Value |
+      | WC_SANCTIONS_MONEYGRAM | Group List     |
+      | WC_SANCTIONS_QUICKPAY  | Group List     |
+      | WC_SANCTIONS_SARIE     | Group List     |
+      | WC_SANCTIONS_SWIFT     | Group List     |
     Examples:
 
       | user          |
@@ -177,29 +178,29 @@ Feature: SSSMP1VUIO-268-Verify Non SSU Admin user
     And I fetch and store all of the menu items available
     Then I compare the actual menu items with expected
     #    | path to menu item | is path expected | is submenu |
-      | My Work                             | False | False |
-      | Group Work                          | False | False |
-      | Back Office                         | False | False |
-      | Administration->Authentication      | False | False |
-      | Administration->Authorisation       | False | False |
-      | Administration->User Monitoring     | False | False |
-      | Administration->Auditing            | False | False |
-      | Administration->Session Management  | False | False |
-      | Administration->Security            | False | False |
-      | Administration->Schedulers          | False | False |
-      | Administration->Connectivity        | False | False |
-      | Administration->Config Management   | False | False |
-      | Administration->Batch Process Monitor  | False | False |
-      | Administration->Operations          | False | False |
-      | Application Builder                 | False | False |
-      | Workflow Configurator               | False | False |
-      | Scenario Manager - IETWLMTF         | False | False |
-      | Scenario Manager - IETWLMSP         | False | False |
-      | Services Manager                    | False | False |
-      | Command And Control                 | False | False |
-      | Compliance Simulation               | False | False |
+      | My Work                               | False | False |
+      | Group Work                            | False | False |
+      | Back Office                           | False | False |
+      | Administration->Authentication        | False | False |
+      | Administration->Authorisation         | False | False |
+      | Administration->User Monitoring       | False | False |
+      | Administration->Auditing              | False | False |
+      | Administration->Session Management    | False | False |
+      | Administration->Security              | False | False |
+      | Administration->Schedulers            | False | False |
+      | Administration->Connectivity          | False | False |
+      | Administration->Config Management     | False | False |
+      | Administration->Batch Process Monitor | False | False |
+      | Administration->Operations            | False | False |
+      | Application Builder                   | False | False |
+      | Workflow Configurator                 | False | False |
+      | Scenario Manager - IETWLMTF           | False | False |
+      | Scenario Manager - IETWLMSP           | False | False |
+      | Services Manager                      | False | False |
+      | Command And Control                   | False | False |
+      | Compliance Simulation                 | False | False |
 
 
     Examples:
-      | users                 |
-      | non_ssu_admin         |
+      | users         |
+      | non_ssu_admin |

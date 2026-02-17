@@ -7,11 +7,14 @@ import com.netreveal.pages.menuItems.watchlistManager.SendTestMessageWlmPage;
 import com.netreveal.pages.menuItems.watchlistManager.administration.ModelRepositoryPage;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.Utils;
+import com.netreveal.support.glue.Generic;
 import com.util.Config;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 import java.io.File;
+import java.util.List;
 import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -165,5 +168,15 @@ public class WatchlistManagerStepDefs {
         String listFileLocalPath = Config.getStandardListsFolderPath() + File.separator + standardListName;
         listsPage.passListFileUsingChooseFileButton(listFileLocalPath);
         listsPage.chooseListLoadMethod(loadMethod);
+    }
+
+    @Then("I confirm the table under this id: {string} has following structure:")
+    public void iConfirmTheTableUnderThisIdHasFollowingStructure(String containerLocator, DataTable expectedStructure) {
+        utils.validateTreeContainer(containerLocator);
+        List<List<String>> structureRows = expectedStructure.asLists(String.class);
+        Generic generic = new Generic(utils);
+        generic.validateTreeNodeStructure(containerLocator, structureRows);
+        utils.checkTreeJavaScriptInitialization(containerLocator);
+        System.out.println("Successfully validated tree structure for container: " + containerLocator);
     }
 }

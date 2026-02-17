@@ -1,6 +1,6 @@
-#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-1636Menu -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-1636Menu -Dheadless=false
 
-@Background
+
 
 @snb_apps_93
 @SSSMP1VUIO-1636Menu
@@ -92,6 +92,7 @@ Feature: SSSMP1VUIO-1636-Import LC Supervisor Menu permissions
       | Worldcheck MoneyGram Exclusion List | Generic List   |
       | Worldcheck QuickPay Exclusion List  | Generic List   |
       | High Risk Countries List-QPMG       | Generic List   |
+      | Worldcheck PreScreening Exclusion List|Generic List   |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     And I see page with title: "Worldcheck List Manager"

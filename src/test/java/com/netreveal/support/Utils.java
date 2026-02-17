@@ -21,6 +21,8 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
+import static com.google.common.truth.Truth.assertWithMessage;
+
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -354,6 +356,10 @@ public class Utils extends BasePage<Utils> {
             if (val != null) {
                 return val;
             }
+            val = ScenarioDataContainer.getInstance().getValue("REMEMBERED");
+            if (val != null) {
+                return val;
+            }
             throw new NoSuchFieldException("No variable: REMEMBERED in replacement container");
         }
         return trimmed;
@@ -364,13 +370,9 @@ public class Utils extends BasePage<Utils> {
         if (trimmed == null || trimmed.isEmpty()) {
             return trimmed;
         }
-
-        // Direct key match
         if (replacementContainer.containsKey(trimmed)) {
             return replacementContainer.get(trimmed);
         }
-
-        // Legacy NAME-> syntax
         if (trimmed.endsWith("->")) {
             String key = trimmed.substring(0, trimmed.length() - 2);
             String val = replacementContainer.get(key);
@@ -379,17 +381,17 @@ public class Utils extends BasePage<Utils> {
             }
             throw new NoSuchFieldException("No variable: " + key + " in replacement container");
         }
-
-        // Special keyword
         if ("remembered".equalsIgnoreCase(trimmed)) {
             String val = replacementContainer.get("REMEMBERED");
             if (val != null) {
                 return val;
             }
+            val = ScenarioDataContainer.getInstance().getValue("REMEMBERED");
+            if (val != null) {
+                return val;
+            }
             throw new NoSuchFieldException("No variable: REMEMBERED in replacement container");
         }
-
-        // Literal text
         return trimmed;
     }
 
@@ -1280,5 +1282,363 @@ public class Utils extends BasePage<Utils> {
     public static List<WebElement> findRowsWithBothTexts(WebDriver driver, String first, String second) {
         String rowXpath = buildRowXpath(first, second);
         return driver.findElements(By.xpath(rowXpath));
+    }
+
+    public void assertTableContainsMatchingRow(String tableId, List<WebElement> tableRows, List<String> expectedRowValues) {
+        List<List<String>> actualTableData = extractTableData(tableRows);
+        List<String> normalizedExpectedValues = normalizeRowValues(expectedRowValues);
+
+        String debugInfo = buildDebugInfo(expectedRowValues, actualTableData);
+
+        boolean hasMatchingRow = actualTableData.stream()
+                .map(this::normalizeRowValues)
+                .anyMatch(actualRow -> isExactRowMatch(actualRow, normalizedExpectedValues));
+
+        String errorMessage = String.format("Table with id '%s' should contain an exact matching row.\n"
+                        + "Expected row values: %s\n"
+                        + "Expected row must have exactly %d columns with values in the exact order specified.\n"
+                        + "Debug information:\n%s",
+                        tableId, expectedRowValues, expectedRowValues.size(), debugInfo);
+        assertWithMessage(errorMessage)
+                .that(hasMatchingRow)
+                .isTrue();
+    }
+
+    public List<List<String>> extractTableData(List<WebElement> tableRows) {
+        return tableRows.stream()
+                .map(row -> row.findElements(By.tagName("td")))
+                .map(cells -> cells.stream()
+                        .map(cell -> cell.getText().trim())
+                        .collect(Collectors.toList()))
+                .collect(Collectors.toList());
+    }
+
+    public List<String> normalizeRowValues(List<String> rowValues) {
+        return rowValues.stream()
+                .map(value -> value == null ? "" : value)
+                .collect(Collectors.toList());
+    }
+
+    public boolean isExactRowMatch(List<String> actualRow, List<String> expectedRow) {
+        return actualRow.size() == expectedRow.size()
+                && actualRow.equals(expectedRow);
+    }
+
+    public String buildDebugInfo(List<String> expectedRowValues, List<List<String>> actualTableData) {
+        StringBuilder debugInfo = new StringBuilder();
+        debugInfo.append(String.format("Looking for row with values: %s\n", expectedRowValues));
+        for (int i = 0; i < actualTableData.size(); i++) {
+            List<String> actualRow = actualTableData.get(i);
+            debugInfo.append(String.format("Table row %d: %s\n", i + 1, actualRow));
+        }
+
+        return debugInfo.toString();
+    }
+
+    public void ensureFieldElementIsVisible(WebElement fieldElement) {
+        // Use TestNG Assert to validate the element is not null
+        Assert.assertNotNull(fieldElement, "Field element should not be null");
+        if (!fieldElement.isDisplayed()) {
+            fieldElement.click();
+            Assert.assertTrue(fieldElement.isDisplayed(),
+                    "Element should be displayed after clicking");
+        }
+    }
+
+    public String getFieldElementValue(WebElement fieldElement) {
+        Assert.assertNotNull(fieldElement, "Field element should not be null when getting value");
+        String value = fieldElement.getAttribute("value");
+        return value != null ? value.trim() : null;
+    }
+
+    public void validateTreeContainer(String containerLocator) {
+        By containerBy = By.xpath(containerLocator);
+        assertWithMessage("Container should exist at locator: " + containerLocator)
+                .that(isElementPresent(containerBy))
+                .isTrue();
+
+        String eTreeXpath = containerLocator + "//div[@class='eTree']";
+        assertWithMessage("eTree container should exist in specified container")
+                .that(isElementPresent(By.xpath(eTreeXpath)))
+                .isTrue();
+    }
+
+    public String buildTreeNodeXPath(String containerLocator, String nodeText, int level) {
+        switch (level) {
+            case 1:
+                return containerLocator + "//div[contains(@class,'eTree')]//a[contains(@class,'node') and contains(text(),'" + nodeText + "')]";
+            case 2:
+                return containerLocator + "//div[contains(@id,'d_')]//a[contains(@class,'node') and contains(text(),'" + nodeText + "')]";
+            case 3:
+                return containerLocator + "//div[contains(@id,'d')]//a[contains(@class,'node') and contains(text(),'" + nodeText + "')]";
+            default:
+                throw new IllegalArgumentException("Unsupported tree level: " + level);
+        }
+    }
+
+
+    public String buildExpandableNodeXPath(String containerLocator, String nodeText) {
+        return containerLocator + "//a[contains(@class,'expandableTreeNode')]//following-sibling::a[contains(text(),'" + nodeText + "')]"
+               + " | " + containerLocator + "//a[contains(@class,'expandableTreeNode')]/parent::div//a[contains(text(),'" + nodeText + "')]"
+               + " | " + containerLocator + "//a[contains(text(),'" + nodeText + "')]/preceding-sibling::a[contains(@class,'expandableTreeNode')]";
+    }
+
+    public void validateTreeNode(String containerLocator, String nodeText, int level, String errorPrefix) {
+        String xpath = buildTreeNodeXPath(containerLocator, nodeText, level);
+        assertWithMessage(errorPrefix + " node '" + nodeText + "' should exist as level " + level + " node")
+                .that(isElementPresent(By.xpath(xpath)))
+                .isTrue();
+    }
+
+    public void validateExpandableTreeNode(String containerLocator, String nodeText, int level) {
+        String xpath = buildExpandableNodeXPath(containerLocator, nodeText);
+        assertWithMessage("Level " + level + " node '" + nodeText + "' should have expandable tree functionality")
+                .that(isElementPresent(By.xpath(xpath)))
+                .isTrue();
+    }
+
+    public void validateTreeParentChildRelation(String containerLocator, String parentNode, String childNode, int childLevel) {
+        String xpath;
+        if (childLevel == 2) {
+            xpath = containerLocator + "//a[contains(text(),'" + parentNode + "')]/ancestor::div[1]//following-sibling::div//a[contains(text(),'" + childNode + "')]"
+                   + " | " + containerLocator + "//div[.//a[contains(text(),'" + parentNode + "')]]//div[contains(@id,'d_')]//a[contains(text(),'" + childNode + "')]";
+        } else {
+            xpath = containerLocator + "//div[.//a[contains(text(),'" + parentNode + "')]]//div[contains(@id,'d')]//a[contains(text(),'" + childNode + "')]";
+        }
+
+        assertWithMessage("Level " + childLevel + " node '" + childNode + "' should be properly nested under parent node '" + parentNode + "'")
+                .that(isElementPresent(By.xpath(xpath)))
+                .isTrue();
+    }
+
+    public void checkTreeJavaScriptInitialization(String containerLocator) {
+        String jsTreeScriptXpath = containerLocator + "//script[contains(text(),'treeSection') or contains(text(),'ETree')]";
+        if (isElementPresent(By.xpath(jsTreeScriptXpath))) {
+            logger.info("Tree JavaScript initialization detected and verified");
+        }
+    }
+
+    public void assertFieldElementHasValue(String fieldName, String actualValue, String expectedValue) {
+        Assert.assertNotNull(fieldName, "Field name should not be null");
+        String normalizedActual = normalizeFieldValue(actualValue);
+        String normalizedExpected = normalizeFieldValue(expectedValue);
+        String testngMessage = String.format("Field '%s' value should match. Expected: '%s', Actual: '%s'",
+                fieldName, expectedValue, actualValue);
+        Assert.assertEquals(normalizedActual, normalizedExpected, testngMessage);
+        String errorMessage = String.format("Field '%s' value mismatch.\nExpected: '%s'\nActual: '%s'",
+                fieldName, expectedValue, actualValue);
+        assertWithMessage(errorMessage)
+                .that(normalizedActual)
+                .isEqualTo(normalizedExpected);
+    }
+
+    private String normalizeFieldValue(String value) {
+        return (value == null || value.isEmpty()) ? "" : value;
+    }
+
+
+    public void assertFieldElementExists(String fieldName) {
+        Assert.assertNotNull(fieldName, "Field name should not be null");
+        Assert.assertFalse(fieldName.trim().isEmpty(), "Field name should not be empty");
+        By xpath = By.xpath("//*[@name='" + fieldName + "']");
+        boolean elementExists = isElementPresent(xpath);
+        Assert.assertTrue(elementExists,
+                String.format("Element with field name '%s' should be present on the page", fieldName));
+        String errorMessage = String.format("Element with field name '%s' should be present", fieldName);
+        assertWithMessage(errorMessage)
+                .that(elementExists)
+                .isTrue();
+    }
+
+    public WebElement getFieldElementByName(String fieldName) {
+        Assert.assertNotNull(fieldName, "Field name should not be null when finding element");
+        Assert.assertFalse(fieldName.trim().isEmpty(), "Field name should not be empty when finding element");
+        By xpath = By.xpath("//*[@name='" + fieldName + "']");
+        WebElement element = driver.findElement(xpath);
+        Assert.assertNotNull(element,
+                String.format("Element with field name '%s' should be found and not null", fieldName));
+        return element;
+    }
+
+
+    public void assertElementsWithTextsNotPresent(List<String> texts) {
+        Assert.assertNotNull(texts, "Text list should not be null");
+        Assert.assertFalse(texts.isEmpty(), "Text list should not be empty");
+        for (String text : texts) {
+            Assert.assertNotNull(text, "Text should not be null");
+            By xpath = By.xpath(buildContainsTextXpath(text));
+            boolean elementPresent = isElementPresent(xpath);
+            Assert.assertFalse(elementPresent,
+                    String.format("Element containing text '%s' should not be present", text));
+            assertWithMessage("Element containing text '%s' should not be present", text)
+                    .that(elementPresent)
+                    .isFalse();
+        }
+    }
+
+    public void assertElementsWithIdsPresent(List<String> ids) {
+        Assert.assertNotNull(ids, "ID list should not be null");
+        Assert.assertFalse(ids.isEmpty(), "ID list should not be empty");
+        for (String id : ids) {
+            Assert.assertNotNull(id, "ID should not be null");
+            Assert.assertFalse(id.trim().isEmpty(), "ID should not be empty");
+            By elementId = By.id(id);
+            boolean elementPresent = isElementPresent(elementId);
+            Assert.assertTrue(elementPresent,
+                    String.format("Element with ID '%s' should be present", id));
+            assertWithMessage("Element with ID '%s' should be present", id)
+                    .that(elementPresent)
+                    .isTrue();
+        }
+    }
+
+    public void assertEmailPreviewContainsText(String text) {
+        Assert.assertNotNull(text, "Text should not be null");
+        By xpath = By.xpath("//*[@id=\"WLM_AddEmail_EimIntrow0\"]/td[4]/textarea[contains(text(),'" + text + "')]");
+        boolean elementPresent = isElementPresent(xpath);
+        Assert.assertTrue(elementPresent,
+                String.format("Email preview should contain text '%s'", text));
+        assertWithMessage("Email preview should contain text '%s'", text)
+                .that(elementPresent)
+                .isTrue();
+    }
+
+    public List<String> extractFirstColumnDataFromTable() {
+        WebElement tableBody = driver.findElement(By.tagName("tbody"));
+        Assert.assertNotNull(tableBody, "Table body should be present");
+        List<WebElement> rows = tableBody.findElements(By.tagName("tr"));
+        List<String> actualDataList = new ArrayList<>();
+        for (WebElement row : rows) {
+            List<WebElement> cols = row.findElements(By.tagName("td"));
+            if (!cols.isEmpty()) {
+                WebElement indexNameCol = cols.get(0);
+                actualDataList.add(indexNameCol.getText());
+            }
+        }
+        return actualDataList;
+    }
+
+    public void assertDataListContainsExpectedItems(List<String> actualDataList, List<String> expectedDataList) {
+        Assert.assertNotNull(actualDataList, "Actual data list should not be null");
+        Assert.assertNotNull(expectedDataList, "Expected data list should not be null");
+        Assert.assertFalse(expectedDataList.isEmpty(), "Expected data list should not be empty");
+        for (String expectedData : expectedDataList) {
+            Assert.assertNotNull(expectedData, "Expected data item should not be null");
+            Assert.assertTrue(actualDataList.contains(expectedData),
+                    String.format("Table should contain data item '%s'. Actual data: %s",
+                            expectedData, actualDataList));
+            assertWithMessage("Table should contain data item '%s'. Actual data: %s",
+                    expectedData, actualDataList)
+                    .that(actualDataList.contains(expectedData))
+                    .isTrue();
+        }
+    }
+
+    public WebElement assertTableExistsAndGetElement(String tableId) {
+        Assert.assertNotNull(tableId, "Table ID should not be null");
+        Assert.assertFalse(tableId.trim().isEmpty(), "Table ID should not be empty");
+        WebElement table = driver.findElement(By.id(tableId));
+        Assert.assertNotNull(table, String.format("Table with ID '%s' should exist", tableId));
+        assertWithMessage("Table with id '%s' should exist", tableId)
+                .that(table)
+                .isNotNull();
+        return table;
+    }
+
+    public List<WebElement> assertTableHasRowsAndGetThem(WebElement table, String tableId) {
+        Assert.assertNotNull(table, "Table element should not be null");
+        Assert.assertNotNull(tableId, "Table ID should not be null");
+        List<WebElement> tableRows = table.findElements(By.xpath(".//tbody/tr"));
+        Assert.assertFalse(tableRows.isEmpty(),
+                String.format("Table with ID '%s' should contain at least one row", tableId));
+        assertWithMessage("Table with id '%s' should contain at least one row", tableId)
+                .that(tableRows)
+                .isNotEmpty();
+
+        return tableRows;
+    }
+
+    public List<Map.Entry<String, String>> parseFieldValuePairsFromFile(String filePath) {
+        List<Map.Entry<String, String>> pairs = new ArrayList<>();
+        File file = new File(filePath);
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                line = line.trim();
+                // Skip empty lines and comments
+                if (line.isEmpty() || line.startsWith("#")) {
+                    continue;
+                }
+                // Split on the first | character to separate key and value
+                String[] parts = line.split("\\|", 2);
+                if (parts.length == 2) {
+                    String key = parts[0].trim();
+                    String value = parts[1].trim();
+                    pairs.add(new AbstractMap.SimpleEntry<>(key, value));
+                }
+            }
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to read field-value pairs from file: " + filePath, e);
+        }
+
+        return pairs;
+    }
+
+    public List<Map.Entry<String, String>> extractFieldValuePairsFromTable(WebDriver driver, String tableId) {
+        List<Map.Entry<String, String>> pairs = new ArrayList<>();
+        WebElement table = driver.findElement(By.id(tableId));
+        List<WebElement> rows = table.findElements(By.xpath(".//tbody/tr"));
+
+        for (WebElement row : rows) {
+            List<WebElement> cells = row.findElements(By.tagName("td"));
+            if (cells.size() >= 2) {
+                String key = cells.get(0).getText().trim();
+                String value = cells.get(1).getText().trim();
+                pairs.add(new AbstractMap.SimpleEntry<>(key, value));
+            }
+        }
+
+        return pairs;
+    }
+
+    public Map<Map.Entry<String, String>, Integer> countOccurrences(List<Map.Entry<String, String>> pairs) {
+        Map<Map.Entry<String, String>, Integer> counts = new HashMap<>();
+        for (Map.Entry<String, String> pair : pairs) {
+            counts.put(pair, counts.getOrDefault(pair, 0) + 1);
+        }
+        return counts;
+    }
+
+    public boolean validateExpectedPairsPresent(Map<Map.Entry<String, String>, Integer> expectedCounts,
+                                                Map<Map.Entry<String, String>, Integer> actualCounts) {
+        for (Map.Entry<Map.Entry<String, String>, Integer> expected : expectedCounts.entrySet()) {
+            Map.Entry<String, String> pair = expected.getKey();
+            int expectedCount = expected.getValue();
+            int actualCount = actualCounts.getOrDefault(pair, 0);
+
+            if (actualCount < expectedCount) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public String buildPairsMismatchReport(Map<Map.Entry<String, String>, Integer> expectedCounts,
+                                          Map<Map.Entry<String, String>, Integer> actualCounts) {
+        StringBuilder report = new StringBuilder();
+
+        for (Map.Entry<Map.Entry<String, String>, Integer> expected : expectedCounts.entrySet()) {
+            Map.Entry<String, String> pair = expected.getKey();
+            int expectedCount = expected.getValue();
+            int actualCount = actualCounts.getOrDefault(pair, 0);
+
+            if (actualCount < expectedCount) {
+                report.append(String.format("\n  - Key='%s', Value='%s': expected %d occurrence(s), found %d",
+                        pair.getKey(), pair.getValue(), expectedCount, actualCount));
+            }
+        }
+
+        return report.toString();
     }
 }

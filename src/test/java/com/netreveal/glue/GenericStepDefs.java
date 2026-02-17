@@ -1707,7 +1707,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assert !isElementPresent;
     }
 
-
     @When("^I set variable: \"([^\"]*)\" with value: \"([^\"]*)\"$")
     public void iSetVariableWithValue(String variable, String value) {
         utils.putVariable(variable, value);
@@ -3007,75 +3006,63 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("I assert that I can see any element with the following field names and values")
     public void iAssertThatICanSeeAnyElementWithFieldNameAndValue(DataTable dataTable) {
-        List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
-        for (Map<String, String> datum : data) {
-            String fieldName = datum.get("field");
+        List<Map<String, String>> fieldData = dataTable.asMaps(String.class, String.class);
 
-            By xpathForFieldName = By.xpath("//*[@name='" + fieldName + "']");
-            assert (utils.isElementPresent(xpathForFieldName)) : "Element not present";
-
-            WebElement fieldElement = driver.findElement(xpathForFieldName);
-
-            if (!fieldElement.isDisplayed()) {
-                fieldElement.click();
-            }
-
-            String actualFieldValue = fieldElement.getAttribute("value");
-
-            if (actualFieldValue != null) {
-                actualFieldValue = actualFieldValue.trim();
-            }
-
-            String fieldValue = datum.get("value");
-
-            if ((actualFieldValue == null) || actualFieldValue.equals("")) {
-                assert (fieldValue == null) || fieldValue.equals("") : "Expected blank but got " + actualFieldValue;
-            } else {
-                assert actualFieldValue.equals(fieldValue) : "Expected " + fieldValue + " but got " + actualFieldValue;
-            }
-        }
+        fieldData.forEach(fieldInfo -> {
+            String fieldName = fieldInfo.get("field");
+            String expectedValue = fieldInfo.get("value");
+            utils.assertFieldElementExists(fieldName);
+            WebElement fieldElement = utils.getFieldElementByName(fieldName);
+            utils.ensureFieldElementIsVisible(fieldElement);
+            String actualValue = utils.getFieldElementValue(fieldElement);
+            utils.assertFieldElementHasValue(fieldName, actualValue, expectedValue);
+        });
     }
 
     @Then("I assert that I cannot see any element with the following texts")
     public void iAssertThatICannotSeeAnyElementWithText(DataTable dataTable) {
         List<String> texts = dataTable.asList();
-        for (String text : texts) {
-            By xpath = By.xpath("//*[contains(text(),'" + text + "')]");
-            assertThat(utils.isElementPresent(xpath)).isFalse();
-        }
+        utils.assertElementsWithTextsNotPresent(texts);
     }
 
     @Then("I assert that I can see any element with the following ids")
     public void iAssertThatICanSeeAnyElementWithIds(DataTable dataTable) {
         List<String> ids = dataTable.asList();
-        for (String id : ids) {
-            By elementId = By.id(id);
-            assertThat(utils.isElementPresent(elementId)).isTrue();
-        }
+        utils.assertElementsWithIdsPresent(ids);
     }
 
     @Then("I assert that I can see the element in email preview {string}")
     public void iAssertThatICanSeeElementInXpath(String text) {
-        By xpath = By.xpath("//*[@id=\"WLM_AddEmail_EimIntrow0\"]/td[4]/textarea[contains(text(),'" + text + "')]");
-        assertThat(utils.isElementPresent(xpath)).isTrue();
+        utils.assertEmailPreviewContainsText(text);
     }
 
     @Then("I compare data from table and it contains")
     public void iCompareDataFromTableAndItContains(List<String> expectedDataList) {
-        WebElement tableBody = driver.findElement(By.tagName("tbody"));
-        List<WebElement> rows = tableBody.findElements(By.tagName("tr"));
-        List<String> actualDataList = new ArrayList<>();
-
-        for (WebElement row : rows) {
-            List<WebElement> cols = row.findElements(By.tagName("td"));
-            if (!cols.isEmpty()) {
-                WebElement indexNameCol = cols.get(0);
-                actualDataList.add(indexNameCol.getText());
-            }
-        }
-
-        for (String expectedData : expectedDataList) {
-            Assert.assertTrue(actualDataList.contains(expectedData));
-        }
+        List<String> actualDataList = utils.extractFirstColumnDataFromTable();
+        utils.assertDataListContainsExpectedItems(actualDataList, expectedDataList);
     }
+
+    @Then("^I assert table with id: \"([^\"]*)\" contains in any row values:$")
+    public void iAssertTableWithIdContainsInAnyRowValues(String tableId, DataTable dataTable) {
+        WebElement table = utils.assertTableExistsAndGetElement(tableId);
+        List<WebElement> tableRows = utils.assertTableHasRowsAndGetThem(table, tableId);
+        List<List<String>> expectedRowValuesList = dataTable.asLists(String.class);
+        expectedRowValuesList.forEach(expectedRowValues ->
+                utils.assertTableContainsMatchingRow(tableId, tableRows, expectedRowValues));
+    }
+
+    @Then("^I see the following values in field-value pairs in table with id \"([^\"]*)\" from file \"([^\"]*)\"$")
+    public void iSeeTheFollowingValuesInFieldValuePairsInTableWithIdFromFile(String tableId, String path) {
+        List<Map.Entry<String, String>> actualPairs = utils.extractFieldValuePairsFromTable(driver, tableId);
+        List<Map.Entry<String, String>> expectedPairs = utils.parseFieldValuePairsFromFile(path);
+        Map<Map.Entry<String, String>, Integer> expectedCounts = utils.countOccurrences(expectedPairs);
+        Map<Map.Entry<String, String>, Integer> actualCounts = utils.countOccurrences(actualPairs);
+        String missingReport = utils.buildPairsMismatchReport(expectedCounts, actualCounts);
+        boolean allPresent = utils.validateExpectedPairsPresent(expectedCounts, actualCounts);
+        System.out.println("Actual: " + actualPairs);
+        System.out.println("Expected(from file): " + expectedPairs);
+        assertTrue("The following expected pairs are missing or under-represented in the table:\n" + missingReport, allPresent);
+    }
+
 }
+

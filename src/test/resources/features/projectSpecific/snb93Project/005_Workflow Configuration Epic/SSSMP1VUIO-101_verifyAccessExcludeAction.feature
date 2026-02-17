@@ -1,6 +1,7 @@
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-101Access -Dheadless=false
  #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-101 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
 
- @Background
+ 
  @snb_apps_93
  @snb_apps_93_1.2.0
  @SSSMP1VUIO-101Access

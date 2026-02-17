@@ -1,8 +1,7 @@
-#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-82 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
 
 #Turned off as this is test template for further build of Ticket SSSMP1VUIO-40
 
-#@Background
+#
 #@snb_apps_93
 #@snb_apps_93_1.3.0
 @SSSMP1VUIO-40

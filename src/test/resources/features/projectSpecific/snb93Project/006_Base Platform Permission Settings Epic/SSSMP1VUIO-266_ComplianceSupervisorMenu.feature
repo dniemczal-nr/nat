@@ -1,4 +1,4 @@
-#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-264 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-266Menu -Dheadless=false
 
 
 
@@ -9,10 +9,10 @@
 @list_permission_1
 
 Feature: SSSMP1VUIO-266-Compliance Supervisor Menu permissions
-  
+
   Background:
     Given I open NetReveal Environment
-  
+
   Scenario Outline: Verify if Compliance Supervisor can navigate to all required menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -95,6 +95,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Menu permissions
       | Worldcheck SWIFT Exclusion list         | Generic List   |
       | Worldcheck MoneyGram Exclusion List     | Generic List   |
       | Worldcheck QuickPay Exclusion List      | Generic List   |
+      | Worldcheck PreScreening Exclusion List  | Generic List   |
       | AML Restricted Clients List             | Generic List   |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
@@ -116,11 +117,11 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Menu permissions
     And I open menu item: "My Work->Home"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next TF Alert"
-    
+
     Examples:
       | users                 |
       | compliance_supervisor |
-  
+
   Scenario Outline: Verify if Compliance Supervisor does not see unpermitted menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -147,8 +148,8 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Menu permissions
       | Services Manager                    | False | False |
       | Command And Control                 | False | False |
       | Compliance Simulation               | False | False |
-    
-    
+
+
     Examples:
       | users                 |
       | compliance_supervisor |

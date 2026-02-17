@@ -1,4 +1,4 @@
-#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-262Menu -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-262Menu -Dheadless=false
 
 
 
@@ -9,10 +9,10 @@
 @list_permission_1
 
 Feature: SSSMP1VUIO-262-Payment Operations Supervisor Menu permissions
-  
+
   Background:
     Given I open NetReveal Environment
-  
+
   Scenario Outline: Verify if Payment Operations Supervisor can navigate to all required menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -80,18 +80,19 @@ Feature: SSSMP1VUIO-262-Payment Operations Supervisor Menu permissions
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     And I see page with title: "Standard List Manager"
     Then I see the following values in field-value pairs in Lists section
-      | Expected Key                        | Expected Value |
-      | High Risk Countries List            | Generic List   |
-      | Internal BIC Codes List             | Generic List   |
-      | Internal Currency list              | Generic List   |
-      | Internal Keywords list              | Generic List   |
-      | SNB Internal Exclusion List         | Generic List   |
-      | SNB Internal list                   | Generic List   |
-      | Worldcheck SARIE Exclusion List     | Generic List   |
-      | Worldcheck SWIFT Exclusion list     | Generic List   |
-      | Worldcheck MoneyGram Exclusion List | Generic List   |
-      | Worldcheck QuickPay Exclusion List  | Generic List   |
-      | High Risk Countries List-QPMG       | Generic List   |
+      | Expected Key                           | Expected Value |
+      | High Risk Countries List               | Generic List   |
+      | Internal BIC Codes List                | Generic List   |
+      | Internal Currency list                 | Generic List   |
+      | Internal Keywords list                 | Generic List   |
+      | SNB Internal Exclusion List            | Generic List   |
+      | SNB Internal list                      | Generic List   |
+      | Worldcheck SARIE Exclusion List        | Generic List   |
+      | Worldcheck SWIFT Exclusion list        | Generic List   |
+      | Worldcheck MoneyGram Exclusion List    | Generic List   |
+      | Worldcheck QuickPay Exclusion List     | Generic List   |
+      | Worldcheck PreScreening Exclusion List | Generic List   |
+      | High Risk Countries List-QPMG          | Generic List   |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     And I see page with title: "Worldcheck List Manager"
@@ -112,11 +113,11 @@ Feature: SSSMP1VUIO-262-Payment Operations Supervisor Menu permissions
     And I open menu item: "My Work->Home"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next TF Alert"
-    
+
     Examples:
       | users                  |
       | payment_ops_supervisor |
-  
+
   Scenario Outline: Verify if Payment Operations Supervisor does not see unpermitted menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -143,8 +144,8 @@ Feature: SSSMP1VUIO-262-Payment Operations Supervisor Menu permissions
       | Services Manager                    | False | False |
       | Command And Control                 | False | False |
       | Compliance Simulation               | False | False |
-    
-    
+
+
     Examples:
       | users                  |
       | payment_ops_supervisor |

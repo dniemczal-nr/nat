@@ -1,7 +1,7 @@
-#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-272 -Dbrowser=chrome -Dapplication.environment=snb_qa293 -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-272 -Dheadless=false
 
 
-@Background
+
 
 @snb_apps_93
 @SSSMP1VUIO-272
@@ -41,6 +41,7 @@ Feature: SSSMP1VUIO-272-Verify IT Admin user
       | Worldcheck SWIFT Exclusion list         | Generic List   |
       | Worldcheck MoneyGram Exclusion List     | Generic List   |
       | Worldcheck QuickPay Exclusion List      | Generic List   |
+      | Worldcheck PreScreening Exclusion List  | Generic List   |
       | AML Restricted Clients List             | Generic List   |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"

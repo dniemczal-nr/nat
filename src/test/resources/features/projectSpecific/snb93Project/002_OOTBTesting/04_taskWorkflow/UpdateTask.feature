@@ -1,4 +1,4 @@
-#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-263 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@Permission-OOTB -Dheadless=false
 
 
 
@@ -56,3 +56,4 @@ Feature:  Permissions - 178 - Tasks - Update
       | outward_lg_supervisor      | Outward LG Supervisor                        |
       | import_lc_supervisor       | Import LC Supervisor                         |
       | export_lc_investigator     | Export LC Investigator                       |
+      | export_lc_supervisor       | Export LC Supervisor                         |

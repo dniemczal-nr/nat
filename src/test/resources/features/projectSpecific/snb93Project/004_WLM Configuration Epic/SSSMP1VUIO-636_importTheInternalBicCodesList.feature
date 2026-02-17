@@ -1,4 +1,4 @@
-#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-636 -Dbrowser=chrome -Dapplication.environment=snb_qa293 -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-636 -Dheadless=false
 
 
 
@@ -25,7 +25,7 @@ Feature: SSSMP1VUIO-636-Import the list of internal BIC codes
     And I click browse button with id: "sys_wlm_screen_stdlistimport_filedetails_1_refresh_allowed__sys_wlm_field_stdlistimport_entirefilepath" and upload file: "testFiles/templates/internalBICCodesList.csv"
     And I select first value from dropdown list with name: "LOAD_METHOD"
     And I click button with label: "Import"
-    And I wait for end of the processing
+    And I wait here for: "5" seconds
     Then I assert that I can see any element with text "Importing Lists completed successfully"
     When I click link with title: "List Name: Internal BIC Codes List"
     Then I enter value: "SWFT01" to text field with Id: "sys_wlm_section_QueryListData__sys_wlm_field_ListColumnValue"
@@ -40,9 +40,7 @@ Feature: SSSMP1VUIO-636-Import the list of internal BIC codes
     And I click button with label: "OK"
     And I assert that I can see any element with the following texts
       | SWFT03 |
-#    And I assert that I can see any element with text "SWFT01"
-#    And I assert that I can see any element with text "SWFT02"
-#    And I assert that I can see any element with text "SWFT03"
+
 
     Examples:
 

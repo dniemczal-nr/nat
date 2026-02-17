@@ -1,4 +1,4 @@
-#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-263 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@Permission-OOTB -Dheadless=false
 
 
 
@@ -50,6 +50,7 @@ Feature:  Permissions - 181 - Notifications - Read
       | incoming_coll_supervisor   | Incoming Coll Supervisor                    | %Incoming Coll%  |
       | import_lc_investigator     | Import LC Investigator                      | %Import LC%      |
       | outward_lg_investigator    | Outward LG Investigator                     | %Outward LG%     |
-      | outward_lg_supervisor      | Outward LG Supervisor                       | %Outward LG%    |
+      | outward_lg_supervisor      | Outward LG Supervisor                       | %Outward LG%     |
       | import_lc_supervisor       | Import LC Supervisor                        | %Import LC%      |
       | export_lc_investigator     | Export LC Investigator                      | %Export LC%      |
+      | export_lc_supervisor       | Export LC Supervisor                        | %Export LC%      |
