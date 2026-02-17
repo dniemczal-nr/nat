@@ -569,6 +569,31 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I click button with label name: \"([^\"]*)\"$")
+    public void iClickButtonWithLabelName(String label) throws Throwable {
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), label);
+        By button = By.xpath(xpath);
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(button));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'});", element);
+        wait.until(ExpectedConditions.elementToBeClickable(element));
+        try {
+            element.click();
+        } catch (ElementClickInterceptedException e) {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+        } catch (StaleElementReferenceException e) {
+            element = wait.until(ExpectedConditions.elementToBeClickable(button));
+            try {
+                element.click();
+            } catch (ElementClickInterceptedException ie) {
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+            }
+        }
+        iWaitForProcessingEnd();
+    }
+
+
+
     @When("^I enter unique value including: \"([^\"]*)\" to text field: \"([^\"]*)\"$")
     public void iEnterUniqueValueIncludingToTextField(String value, String fieldName) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_TEXT_FIELD"), fieldName);
