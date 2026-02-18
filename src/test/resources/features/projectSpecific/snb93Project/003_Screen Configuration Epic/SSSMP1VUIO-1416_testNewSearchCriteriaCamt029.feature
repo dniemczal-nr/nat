@@ -38,6 +38,7 @@ Feature: SSSMP1VUIO-1416-Ensure Camt 029 search criteria are added and mapped co
       | Alert ID                        | W%                                                                                                                 |
     And I click button with label: "Search"
     And I filter results by "Realtime Message ID" column with "CAMT029_MAP_00109" value
+    And I filter results by "Type/Sub-Type" column with "AML" value
     #SNB Attributes CHECK
     And I assert that I can see any element with text "SNB Attributes"
     And I assert that I can see any element with the following texts
