@@ -426,7 +426,6 @@ public class AlertStepDefs {
         assertThat(storedFlag.equalsIgnoreCase(flagValue)).isTrue();
     }
 
-
     @Then("I assert field values in Alert Details Page:")
     public void iAssertFieldValuesInAlertDetailsPage(io.cucumber.datatable.DataTable dataTable) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();

@@ -86,7 +86,6 @@ public class RestApiStepDefs {
         DetectionTestData testCase = DetectionTestData.valueOf(detectionTestDataEnumName);
         String requestJson = testCase.toRequestJson().toString();
         ScenarioDataContainer.getInstance().putValue("requestBody", requestJson);
-
     }
 
     @When("I send post request to caas API endpoint")
