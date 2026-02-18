@@ -257,7 +257,12 @@ public class AlertStepDefs {
     @Then("^I assert that following to status: \"(.*)\" is present on Alert Audit Log page$")
     public void iAssertThatFollowingToStatusIsPresentOnAlertAuditLogPage(String message) {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
-        assertThat(alertAuditLogPage.getLastToAlertStatus().contains(message)).isTrue();
+        if (message.contains("->")) {
+            String[] statuses = message.split("->");
+            assertThat(alertAuditLogPage.getLastToAlertStatus().contains(statuses[1].trim())).isTrue();
+        } else {
+            assertThat(alertAuditLogPage.getLastToAlertStatus().contains(message)).isTrue();
+        }
     }
 
     @Then("^I assert that following domain: \"(.*)\" is present on Alert Audit Log page$")
@@ -420,4 +425,22 @@ public class AlertStepDefs {
         String storedFlag = scenarioDataContainer.getValue("snbInformationRequestedFlag");
         assertThat(storedFlag.equalsIgnoreCase(flagValue)).isTrue();
     }
+
+    @Then("I assert field values in Alert Details Page:")
+    public void iAssertFieldValuesInAlertDetailsPage(io.cucumber.datatable.DataTable dataTable) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        List<Map<String, String>> fields = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> field : fields) {
+            String fieldName = field.get("fieldName");
+            String expectedValue = field.get("expectedValue");
+            SoftAssertManager.getInstance().assertEqual(alertDetailsManualPage.getAlertDetailFieldText(fieldName), expectedValue);
+        }
+    }
+
+    @When("I select {string} from the check name dropdown")
+    public void iSelectCheckNameFromDropdown(String checkName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectValueFromCheckNameDropDown(checkName);
+    }
+
 }

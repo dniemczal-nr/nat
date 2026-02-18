@@ -4,9 +4,12 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.api.RestApiClient;
 import com.util.Config;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
+import io.restassured.specification.RequestSpecification;
+
 
 import java.io.*;
 import java.net.URI;
@@ -228,4 +231,40 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
             return null;
         }
     }
+
+    public String getCaasRequestBody(String jsonMessagesFileName) {
+        String filePath = Config.getCaasMessagesFolderPath() + File.separator + jsonMessagesFileName;
+        StringBuilder jsonContent = new StringBuilder();
+        String requestBody;
+        try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                jsonContent.append(line).append(System.lineSeparator());
+            }
+            Random rand = new Random();
+            String randomNum = String.valueOf(rand.nextInt(1000));
+            requestBody = jsonContent.toString().replace("[RND]", randomNum);
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to read CaaS messages file: " + filePath, e);
+        }
+        return requestBody;
+    }
+
+
+    private Map<String, String> getCaasHeaders() {
+        Map<String, String> headers = new HashMap<>();
+        headers.put("Content-Type", "application/json");
+        headers.put("Accept", "*/*");
+        headers.put("Accept-Encoding", "gzip, deflate, br");
+        headers.put("Authorization", "Bearer " + getCaasToken());
+        return headers;
+    }
+
+    public void sendPostRequestToProcessCaasMessage(String requestBody) {
+        RestApiClient apiClient = new RestApiClient();
+        RequestSpecification spec = RestAssured.given().filter(new RestAssuredLogFilter()).headers(getCaasHeaders());
+        Response response = apiClient.post(spec, requestBody);
+        ScenarioDataContainer.getInstance().putRestAssuredResponse("response",response);
+    }
+
 }

@@ -1,11 +1,20 @@
 package com.netreveal.glue;
 
+import com.netreveal.enums.DetectionTestData;
 import com.netreveal.support.*;
+import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import io.restassured.response.Response;
+import org.apache.commons.io.FileUtils;
 import org.junit.Assert;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.UUID;
+
 import static com.google.common.truth.Truth.assertWithMessage;
+import static org.hamcrest.Matchers.equalTo;
 
 public class RestApiStepDefs {
     private ScenarioDataContainer scenarioDataContainer;
@@ -70,5 +79,47 @@ public class RestApiStepDefs {
             }
         }
 
+    }
+
+    @Given("I prepare request for detection {string}")
+    public void iPrepareRequestForDetection(String detectionTestDataEnumName) {
+        DetectionTestData testCase = DetectionTestData.valueOf(detectionTestDataEnumName);
+        String requestJson = testCase.toRequestJson().toString();
+        ScenarioDataContainer.getInstance().putValue("requestBody", requestJson);
+    }
+
+    @When("I send post request to caas API endpoint")
+    public void iSendPostRequestToCaasApi() {
+        RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
+        restApiOperations.sendPostRequestToProcessCaasMessage(ScenarioDataContainer.getInstance().getValue("requestBody"));
+    }
+
+    @When("I validate status code is {string}")
+    public void iValidateStatusCode(String statusCode) {
+        Assert.assertEquals(Integer.parseInt(statusCode), ScenarioDataContainer.getInstance().getRestAssuredResponse("response").getStatusCode());
+    }
+
+    @When("I created live monitoring alert using caas api")
+    public void iCreateLiveMonitoringAlert() {
+        iPrepareRequestForDetection("MSG_HF1");
+        iSendPostRequestToCaasApi();
+        iValidateStatusCode("200");
+    }
+
+    @Given("I prepare request for wlm payment screening detection for field {string} with value {string}")
+    public void iPrepareRequestForWlmPaymentScreeningDetection(String field, String value) throws IOException {
+        String template = FileUtils.readFileToString(new java.io.File("testFiles/detactionRequest/Wlm_Payment_Screening.txt"), StandardCharsets.UTF_8);
+        String uniqueSuffix = "QA3_" + UUID.randomUUID().toString().replace("-", "").substring(0, 8);
+        String requestBody = template.replaceAll("QA3_327", uniqueSuffix);
+        requestBody = requestBody.replace("valueName", value);
+        requestBody = requestBody.replace("fieldName", field);
+        ScenarioDataContainer.getInstance().putValue("requestBody", requestBody);
+        ScenarioDataContainer.getInstance().putValue("paymentId", "VISA_" + uniqueSuffix);
+    }
+
+    @When("I assert that status for Payment alert is {string} in response")
+    public void iValidatePaymentStatusIsRejected(String expectedStatus) {
+        Response response = ScenarioDataContainer.getInstance().getRestAssuredResponse("response");
+        response.then().body("screeningResult.find { it.Type == 'Payment' }.status", equalTo(expectedStatus));
     }
 }
