@@ -35,7 +35,7 @@ Feature: SSSMP1VUIO-1421-Ensure Pacs004 fields are mapped correctly in matching 
 #    And I click button with label: "Search"
     And I filter results by "Realtime Message ID" column with "PACS004_MAP_00111" value
 #    And I filter results by "Status" column with "New" value
-#    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I filter results by "Type/Sub-Type" column with "AML" value
     #SNB Attributes CHECK
     #SNB Attributes in Matching Alerts section CHECK
     And I see value: "PACS00400111" in column: "Ref 20" in row: "1" in section name: "Matching Alerts"
