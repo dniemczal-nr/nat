@@ -4,13 +4,14 @@
 @wlmPaymentScreening
 Feature: Validate Detection for wlm payment screening
 
+
   Scenario Outline: Validate wlm payment screening detection for field "<fieldName>" with value "<valueName>" is working as expected for "<jiraId>"
     Given I prepare request for wlm payment screening detection for field "<fieldName>" with value "<valueName>"
     When I send post request to caas API endpoint
-    Then  I validate status code is "200"
-    Then I assert that status for Payment alert is "REJECTED" in response
+    Then I validate status code is "200"
+    And I assert that status for Payment alert is "REJECTED" in response
     Given I open NetReveal Environment
-    Given I log into NetReveal as "test_b2bc_sm_02"
+    And I log into NetReveal as "test_b2bc_sm_02"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -27,7 +28,7 @@ Feature: Validate Detection for wlm payment screening
       | Match Exclusions   | <matchExclusions> |
       | Match Reason       | <matchReason>     |
       | Watchlist Entry ID | <uid>             |
-    Then I verify all soft asserts
+    And I verify all soft asserts
 
     Examples:
       | jiraId     | fieldName             | valueName                                                                       | uid     | score | matchAgainst   | checkName                                  | matchData                                                                                                                                                                                                             | matchExclusions | matchReason |
@@ -36,3 +37,13 @@ Feature: Validate Detection for wlm payment screening
       | VSAML-2379 | additionalMessageInfo | 521-77-7121                                                                     | 162276  | 100%  | B2BC SANCTIONS | additionalMessageInfo against WC Sanctions | additionalmessageinfo = 521-77-7121 Exact Free Text Match 521-77-7121                                                                                                                                                 | N               | Sanctions   |
       | VSAML-2380 | additionalMessageInfo | PU224040                                                                        | 8075866 | 100%  | B2BC SANCTIONS | additionalMessageInfo against WC Sanctions | additionalmessageinfo = PU224040 Exact Free Text Match PU224040                                                                                                                                                       | N               | Sanctions   |
       | VSAML-2381 | additionalMessageInfo | Pr. Amir Sultan Street, Khalidiya Business Center, 3rd Floor, Khalidiya, Jeddah | 2794863 | 100%  | B2BC SANCTIONS | additionalMessageInfo against WC Sanctions | additionalmessageinfo = Pr. Amir Sultan Street, Khalidiya Business Center, 3rd Floor, Khalidiya, Jeddah Exact Free Text Match Pr. Amir Sultan Street, Khalidiya Business Center, 3rd Floor, Khalidiya, Jeddah         | N               | Sanctions   |
+      | VSAML-2365 | messageInstructions   | ISLAMIC AZAD UNIVERSITY (IAU)                                                   | 1334649 | 100%  | B2BC SANCTIONS | messageInstruction against WC Sanctions    | messageinstructions = ISLAMIC AZAD UNIVERSITY (IAU) Free Text Match >= 85% ISLAMIC AZAD UNIVERSITY (IAU) messageinstructions = ISLAMIC AZAD UNIVERSITY (IAU) Free Text Match >= 85% Islamic Azad University (IAU)     | N               | Sanctions   |
+      | VSAML-2366 | messageInstructions   | 10100686779                                                                     | 1345121 | 100%  | B2BC SANCTIONS | messageInstruction against WC Sanctions    | messageinstructions = 10100686779 Exact Free Text Match 10100686779                                                                                                                                                   | N               | Sanctions   |
+      | VSAML-2368 | messageInstructions   | PU224040                                                                        | 8075866 | 100%  | B2BC SANCTIONS | messageInstruction against WC Sanctions    | messageinstructions = PU224040 Exact Free Text Match PU224040                                                                                                                                                         | N               | Sanctions   |
+      | VSAML-2367 | messageInstructions   | 521-77-7121                                                                     | 162276  | 100%  | B2BC SANCTIONS | messageInstruction against WC Sanctions    | messageinstructions = 521-77-7121 Exact Free Text Match 521-77-7121                                                                                                                                                   | N               | Sanctions   |
+      | VSAML-2369 | messageInstructions   | Pr. Amir Sultan Street, Khalidiya Business Center, 3rd Floor, Khalidiya, Jeddah | 2794863 | 100%  | B2BC SANCTIONS | messageInstruction against WC Sanctions    | messageinstructions = Pr. Amir Sultan Street, Khalidiya Business Center, 3rd Floor, Khalidiya, Jeddah Exact Free Text Match Pr. Amir Sultan Street, Khalidiya Business Center, 3rd Floor, Khalidiya, Jeddah           | N               | Sanctions   |
+      | VSAML-2394 | contraPaymentNotes    | ISLAMIC AZAD UNIVERSITY (IAU)                                                   | 1334649 | 100%  | B2BC SANCTIONS | contraPaymentNotes against WC Sanctions    | contrapaymentnotes = ISLAMIC AZAD UNIVERSITY (IAU) Free Text Match >= 85% ISLAMIC AZAD UNIVERSITY (IAU) contrapaymentnotes = ISLAMIC AZAD UNIVERSITY (IAU) Free Text Match >= 85% Islamic Azad University (IAU)       | N               | Sanctions   |
+      | VSAML-2395 | contraPaymentNotes    | 10100686779                                                                     | 1345121 | 100%  | B2BC SANCTIONS | contraPaymentNotes against WC Sanctions    | contrapaymentnotes = 10100686779 Exact Free Text Match 10100686779                                                                                                                                                    | N               | Sanctions   |
+      | VSAML-2396 | contraPaymentNotes    | PU224040                                                                        | 8075866 | 100%  | B2BC SANCTIONS | contraPaymentNotes against WC Sanctions    | contrapaymentnotes = PU224040 Exact Free Text Match PU224040                                                                                                                                                          | N               | Sanctions   |
+      | VSAML-2397 | contraPaymentNotes    | 521-77-7121                                                                     | 162276  | 100%  | B2BC SANCTIONS | contraPaymentNotes against WC Sanctions    | contrapaymentnotes = 521-77-7121 Exact Free Text Match 521-77-7121                                                                                                                                                    | N               | Sanctions   |
+      | VSAML-2398 | contraPaymentNotes    | Pr. Amir Sultan Street, Khalidiya Business Center, 3rd Floor, Khalidiya, Jeddah | 2794863 | 100%  | B2BC SANCTIONS | contraPaymentNotes against WC Sanctions    | contrapaymentnotes = Pr. Amir Sultan Street, Khalidiya Business Center, 3rd Floor, Khalidiya, Jeddah Exact Free Text Match Pr. Amir Sultan Street, Khalidiya Business Center, 3rd Floor, Khalidiya, Jeddah            | N               | Sanctions   |
