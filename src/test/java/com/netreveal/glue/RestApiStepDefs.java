@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
-import com.netreveal.enums.DetectionTestData;
+//import com.netreveal.enums.DetectionTestData;
+
 import com.netreveal.support.*;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -21,14 +22,10 @@ public class RestApiStepDefs {
     private TerminalCommandExecutor terminalCommandExecutor;
     TestDataHandler testDataHandler = TestDataHandler.getInstance();
 
-    @When("I run script that sends messages from file {string} on {string} testing environment via REST API"
-            + "to generate new Real Time Alerts")
-    public void iRunScriptThatSendsMessagesFromFileOnTestEnvViaRestApiToGenerateNewRealTimeAlerts(
-            String messagesFile,
-            String testingEnvironment) {
+    @When("I run script that sends messages from file {string} on {string} testing environment via REST API" + "to generate new Real Time Alerts")
+    public void iRunScriptThatSendsMessagesFromFileOnTestEnvViaRestApiToGenerateNewRealTimeAlerts(String messagesFile, String testingEnvironment) {
         TerminalCommandExecutor terminalCommandExecutor = TerminalCommandExecutor.initTerminalCommandExecutor();
-        terminalCommandExecutor.runCommand("cmd.exe /c (cd testFiles/externalScripts) "
-                + "&& (zurich_send_messages_via_rest.sh " + testingEnvironment + " " + messagesFile + ")");
+        terminalCommandExecutor.runCommand("cmd.exe /c (cd testFiles/externalScripts) " + "&& (zurich_send_messages_via_rest.sh " + testingEnvironment + " " + messagesFile + ")");
     }
 
     @When("I send xml RT messages via REST API from file {string} and store Response Info")
@@ -47,9 +44,7 @@ public class RestApiStepDefs {
     public void iAssertThatResponseToRtMessagesSentIsAsExpected() {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         TestDataHandler testDataHandler = TestDataHandler.getInstance();
-        boolean result = testDataHandler.isApiResponseOfProcessedRtMessagesAsExpected(
-                scenarioDataContainer.getMapOfMaps("rtMessagesDataFromFile"),
-                scenarioDataContainer.getMapOfMaps("responseInfo"));
+        boolean result = testDataHandler.isApiResponseOfProcessedRtMessagesAsExpected(scenarioDataContainer.getMapOfMaps("rtMessagesDataFromFile"), scenarioDataContainer.getMapOfMaps("responseInfo"));
         assertWithMessage(scenarioDataContainer.getTestFinalMessage()).that(result).isTrue();
     }
 
@@ -58,8 +53,7 @@ public class RestApiStepDefs {
         testDataHandler.getAndStoreListOfHitOrNoHitFromResponseInfo();
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         if (!(expectedResponse.equalsIgnoreCase(scenarioDataContainer.getList("hitOrNotList").get(0)))) {
-            Assert.fail(String.format("Actual response is %s, but should be %s",
-                    scenarioDataContainer.getList("hitOrNotList").get(0), expectedResponse));
+            Assert.fail(String.format("Actual response is %s, but should be %s", scenarioDataContainer.getList("hitOrNotList").get(0), expectedResponse));
         }
     }
 
@@ -80,13 +74,12 @@ public class RestApiStepDefs {
 
     }
 
-    @Given("I prepare request for detection {string}")
-    public void iPrepareRequestForDetection(String detectionTestDataEnumName) {
-        DetectionTestData testCase = DetectionTestData.valueOf(detectionTestDataEnumName);
-        String requestJson = testCase.toRequestJson().toString();
-        ScenarioDataContainer.getInstance().putValue("requestBody", requestJson);
-    }
-
+    /*  @Given("I prepare request for detection {string}")
+      public void iPrepareRequestForDetection(String detectionTestDataEnumName) {
+          DetectionTestData testCase = DetectionTestData.valueOf(detectionTestDataEnumName);
+          String requestJson = testCase.toRequestJson().toString();
+          ScenarioDataContainer.getInstance().putValue("requestBody", requestJson);
+      }*/
     @When("I send post request to caas API endpoint")
     public void iSendPostRequestToCaasApi() {
         RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
@@ -98,13 +91,12 @@ public class RestApiStepDefs {
         Assert.assertEquals(Integer.parseInt(statusCode), ScenarioDataContainer.getInstance().getRestAssuredResponse("response").getStatusCode());
     }
 
-    @When("I created live monitoring alert using caas api")
-    public void iCreateLiveMonitoringAlert() {
-        iPrepareRequestForDetection("MSG_HF1");
-        iSendPostRequestToCaasApi();
-        iValidateStatusCode("200");
-    }
-
+    /*    @When("I created live monitoring alert using caas api")
+        public void iCreateLiveMonitoringAlert() {
+            iPrepareRequestForDetection("MSG_HF1");
+            iSendPostRequestToCaasApi();
+            iValidateStatusCode("200");
+        }*/
     @Given("I prepare request for wlm payment screening detection for field {string} with value {string}")
     public void iPrepareRequestForWlmPaymentScreeningDetection(String field, String value) throws IOException {
         String template = FileUtils.readFileToString(new java.io.File("testFiles/detactionRequest/Wlm_Payment_Screening.txt"), StandardCharsets.UTF_8);
