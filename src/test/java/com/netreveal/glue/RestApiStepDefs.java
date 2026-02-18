@@ -73,8 +73,7 @@ public class RestApiStepDefs {
             System.out.println(strResponse);
             scenarioDataContainer = ScenarioDataContainer.getInstance();
             scenarioDataContainer.putValue("caasResponseInfo", strResponse);
-            if (!strResponse.contains("200"))
-            {
+            if (!strResponse.contains("200")) {
                 Assert.fail("Message does not have 200 in Response");
             }
         }
