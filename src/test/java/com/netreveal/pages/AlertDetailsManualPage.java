@@ -941,6 +941,28 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Enhanced Due Dilligence')]")
     private WebElement enhancedDueDilligenceKeyActionButton;
 
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'In Process')]")
+    private WebElement inProcessKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Payment Rejected')]")
+    private WebElement paymentRejectedKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Payment Released')]")
+    private WebElement paymentReleasedKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Source Rejected/Recalled')]")
+    private WebElement sourceRejectedKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//a[contains(@id, 'VISA_PF_Alert')][1]")
+    private WebElement anyFraudPaymentAlertKeyActionButton;
+
+    @FindBy(css = "#EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Content40_spanicon")
+    private WebElement contentDropdown;
+
+    @FindBy(xpath = "//input[@title='Check Name']")
+    private WebElement checkNameTextBox;
+
+
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
@@ -2603,17 +2625,43 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "RFI Raised":
                 keyAction(rfiRaisedKeyActionButton);
                 break;
-            case "Enhanced Due Dilligence":
-                keyAction(enhancedDueDilligenceKeyActionButton);
+            default:
+                System.out.println("Action not found");
+                break;
+        }
+    }
+
+    public void selectFraudPaymentAlertKeyAction(String action) {
+        waits.waitForProcessingToFinish(processingTable);
+        Actions actionLinkNewCase = new Actions(driver);
+        actionLinkNewCase.moveToElement(anyFraudPaymentAlertKeyActionButton).perform();
+        switch (action) {
+            case "In Process":
+                keyAction(inProcessKeyActionButton);
                 break;
             case "Payment Rejected":
-                keyAction(paymentRejectedActionButton);
+                keyAction(paymentRejectedKeyActionButton);
+                break;
+            case "Payment Released":
+                keyAction(paymentReleasedKeyActionButton);
+                break;
+            case "2nd Level Review":
+                keyAction(secondLevelReviewActionButton);
+                break;
+            case "Under Compliance Review":
+                keyAction(underComplianceReviewActionButton);
+                break;
+            case "RFI Raised":
+                keyAction(rfiRaisedKeyActionButton);
+                break;
+            case "Reopen":
+                keyAction(reopenKeyActionButton);
+                break;
+            case "Source Rejected":
+                keyAction(sourceRejectedKeyActionButton);
                 break;
             case "Payment Blocked":
                 keyAction(paymentBlockedActionButton);
-                break;
-            case "Payment Released":
-                keyAction(paymentReleasedActionButton);
                 break;
             default:
                 System.out.println("Action not found");
@@ -2782,7 +2830,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isRowDisplayedInAllMatchesTab(String row) {
         String rowXpath = "(//tr[contains(@id,'ListMatches')]//input[(contains(@id,'listrow'))])[" + row + "]";
-        waits.waitForElementVisibility(By.cssSelector("#sort3643_HeaderRow"));
+        //waits.waitForElementVisibility(By.cssSelector("#sort3643_HeaderRow"));
         return utils.isElementPresent(By.xpath(rowXpath));
     }
 
@@ -3209,4 +3257,21 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(allMatchesTabOnPaymentScreenAlertDetailsPage);
         makerCheckerPopup.click();
     }
+
+    public void clickOnSelectDropdownAllMatchesTabOnAlertDetailPage() {
+        waits.waitForElementToBeClickableAndClick(contentDropdown);
+    }
+
+    public String getAlertDetailFieldText(String fieldName) {
+        String columnName = String.format("//table[@id='WLM_AlertDetailsAllMatches_EimInt_v46_interactiveListTable']//tbody//tr/td[count(preceding-sibling::td)=count(//table[@id='WLM_AlertDetailsAllMatches_EimInt_v46_interactiveListTable']//th[normalize-space()='%s']/preceding-sibling::th)]", fieldName);
+        waits.waitForElementVisibility(By.xpath(columnName));
+        return driver.findElement(By.xpath(columnName)).getText();
+    }
+
+    public void selectValueFromCheckNameDropDown(String checkName) {
+        waits.waitForElementToBeClickableAndClick(checkNameTextBox);
+        checkNameTextBox.sendKeys(checkName,Keys.ENTER);
+        checkNameTextBox.click();
+    }
+
 }

@@ -383,6 +383,8 @@ public class GroupWorkStepDefs {
         Utils utils = new Utils();
         if (columnName.equals("Alert Identifier") && filterValue.isEmpty()) {
             utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("adhocAlertId"));
+        } else if (columnName.equals("Payment ID") && filterValue.isEmpty()) {
+            utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("paymentId"));
         } else {
             utils.filterResultsByColumnAndValue(columnName, filterValue);
         }
