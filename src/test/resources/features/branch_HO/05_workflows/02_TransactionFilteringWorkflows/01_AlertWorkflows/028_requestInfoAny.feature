@@ -19,16 +19,11 @@ Feature: 05 TF Alert HO Workflows - 028 - Request information and info received 
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                   |
+      | Alert ID          | W%                    |
       | Active/Inactive   | Active                |
       | Status            | Pending               |
       | Organization Unit | Intesa Sanpaolo       |
     And I select the non armament first not locked alert on All Alerts Page
-    And I select all checkboxes in All Matches tab on TF Alert Details Page
-    And I perform an Outcome action in All Matches tab on Alert Details Page
-    And I select "(01)" as Outcome in Outcome Window on Alert Details Page
-    And I fill and remember Comment on Alert Details Page TF
-    And I click save in Outcome Window on Alert Details Page TF
     And I select key action "Request Info Sanctions" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | Further Information Required |
@@ -68,16 +63,11 @@ Feature: 05 TF Alert HO Workflows - 028 - Request information and info received 
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                   |
+      | Alert ID          | W%                    |
       | Active/Inactive   | Active                |
       | Status            | <status>              |
       | Organization Unit | Intesa Sanpaolo       |
     And I select the non armament first not locked alert on All Alerts Page
-    And I select all checkboxes in All Matches tab on TF Alert Details Page
-    And I perform an Outcome action in All Matches tab on Alert Details Page
-    And I select "(01)" as Outcome in Outcome Window on Alert Details Page
-    And I fill and remember Comment on Alert Details Page TF
-    And I click save in Outcome Window on Alert Details Page TF
     And I select key action "Request Info Sanctions" on Alert Details Page TF without remembering the alert ID
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Pending RFI"
@@ -86,40 +76,22 @@ Feature: 05 TF Alert HO Workflows - 028 - Request information and info received 
     And I assert that Alert status is "<status>"
 
     Examples:
-      | user                                 | status                            |
-      | 0101800_tf_l1_analyst_maker          | New                               |
-      | 0101800_tf_l1_analyst_checker        | Assigned                          |
-      | 0101800_tf_l1_supervisor             | Pending                           |
-      | 0101800_tf_l2_fiuac_ho_maker         | Pending Review L3 (C) (FL2)       |
-      | 0101800_tf_l2_fiuac_ho_checker       | Stop Investigation AMLO From L1   |
-      | tf_first_level_control               | Stop Investigation L3             |
-      | tf_second_level_control              | Pending L3 From L1                |
-      | tf_third_level_control               | Release Proposed L2 (M)           |
-      | tf_governance_2                      | Under Investigation L1            |
-      | 0101800_tf_compliance_audit          | Linked                            |
-      | tf_compliance_audit                  | QA Review (WLM TF)                |
-      | 0101800_tf_qa_team                   | QA Review (WLM TF) (M)            |
-      | 0101800_tf_competence_center_manager | QA Review (WLM TF) (AMLO)         |
-      | 0101800_tf_l1_analyst_maker          | QA Review (WLM TF) (L2)           |
-      | 0101800_tf_l1_analyst_checker        | QA Review (WLM TF) (L3)           |
-      | 0101800_tf_l1_supervisor             | QA Review (WLM TF) (L3 From L1)   |
-      | 0101800_tf_l2_fiuac_ho_maker         | To Be Escalated To L2             |
-      | 0101800_tf_l2_fiuac_ho_checker       | To Be Escalated From L1 To L3     |
-      | tf_first_level_control               | To Be Escalated To L2 (S)         |
-      | tf_second_level_control              | Under Investigation L2            |
-      | tf_third_level_control               | Under Investigation L3 From L1    |
-      | tf_governance_2                      | Under Investigation L3 (M) (FL 2) |
-      | 0101800_tf_compliance_audit          | Under Investigation AMLO From L1  |
-      | tf_compliance_audit                  | Under Investigation AMLO L3       |
-      | 0101800_tf_qa_team                   | False Positive                    |
-      | 0101800_tf_competence_center_manager | False Positive L3 From L1         |
-      | tf_second_level_control              | False Positive L3 (M) (FL 2)      |
-      | tf_third_level_control               | Possible True Hit                 |
-      | tf_governance_2                      | Possible True Hit L3 From L1      |
-      | 0101800_tf_compliance_audit          | Possible True Hit L3 (M)          |
-      | tf_compliance_audit                  | Stop Proposed L2 (M)              |
-      | 0101800_tf_qa_team                   | Stop Proposed L2 (C)              |
-      | 0101800_tf_competence_center_manager | To Be Escalated To L3             |
+      | user                                 | status                    |
+      | 0101800_tf_competence_center_manager | Release Proposed L2 (M)   |
+      | 0101800_tf_compliance_audit          | Assigned                  |
+      | 0101800_tf_qa_team                   | Block Investigation L2    |
+      | tf_compliance_audit                  | QA Review (WLM TF)        |
+      | tf_first_level_control               | QA Review (WLM TF) (M)    |
+      | tf_governance_2                      | QA Review (WLM TF) (L2)   |
+      | tf_second_level_control              | To Be Escalated To L2     |
+      | tf_third_level_control               | To Be Escalated To L2 (S) |
+      | 0101800_tf_competence_center_manager | Under Investigation L2    |
+      | 0101800_tf_l1_analyst_checker        | Block Proposed L2 (M)     |
+      | 0101800_tf_l1_analyst_maker          | Possible True Hit         |
+      | 0101800_tf_l1_supervisor             | False Positive            |
+      | 0101800_tf_l2_fiuac_ho_checker       | Pending                   |
+      | 0101800_tf_l2_fiuac_ho_maker         | Under Investigation L1    |
+
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
     @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
@@ -129,7 +101,7 @@ Feature: 05 TF Alert HO Workflows - 028 - Request information and info received 
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                   |
+      | Alert ID          | W%                    |
       | Active/Inactive   | <active>              |
       | Status            | <status>              |
       | Organization Unit | Intesa Sanpaolo       |
@@ -141,18 +113,13 @@ Feature: 05 TF Alert HO Workflows - 028 - Request information and info received 
       | Active   | Pending RFI                 |
       | Inactive | Released L1                 |
       | Inactive | Released L1 (M)             |
-      | Inactive | Released L2                 |
-      | Inactive | Released L3 (C)             |
-      | Inactive | Stopped L1 (M)              |
-      | Inactive | Stopped L3                  |
-      | Inactive | Stopped AMLO                |
-      | Inactive | Released AMLO               |
-      | Inactive | Released L3 From L1 (C)     |
       | Inactive | Released L1 (S)             |
-      # | Inactive | Closed - Massive closure    |
-      | Inactive | Stopped and Rejected L1 (M) |
-      | Inactive | Stopped and Rejected L3     |
-      | Inactive | Stopped and Freezed L3      |
+      | Inactive | Blocked L1 (M)              |
+      | Inactive | Blocked L2                  |
+      | Inactive | Released L2                 |
+      | Inactive | Blocked and Rejected L1 (M) |
+      | Inactive | Blocked and Rejected L2     |
+      | Inactive | Blocked and Freezed L2      |
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
     @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
@@ -164,20 +131,12 @@ Feature: 05 TF Alert HO Workflows - 028 - Request information and info received 
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                   |
+      | Alert ID          | W%                    |
       | Active/Inactive   | Active                |
       | Status            | Pending               |
       | Organization Unit | Intesa Sanpaolo       |
     And I select the non armament first not locked alert on All Alerts Page
-    And I select all checkboxes in All Matches tab on TF Alert Details Page
-    And I perform an Outcome action in All Matches tab on Alert Details Page
-    And I select "(01)" as Outcome in Outcome Window on Alert Details Page
-    And I fill and remember Comment on Alert Details Page TF
-    And I click save in Outcome Window on Alert Details Page TF
     And I assert that "Request Info Sanctions" action is absent or not clickable
 
     Examples:
-      | user        |
- #      | isp_am      |
- #      | me_approver |
- #      | me_creator  |
+      | user |

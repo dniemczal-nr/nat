@@ -93,11 +93,6 @@ Feature: 05 TF Alert HO Workflows - 004 - Assign a new TF alert
       | 0101800_tf_l2_fiuac_ho_checker       |
       | 0101800_tf_l2_fiuac_ho_maker         |
       | 0101800_tf_qa_team                   |
-      # These roles don't have permissions to see alerts on their own
- ##      | isp_am                               |
- ##      | me_approver                          |
- ##      | me_creator                           |
- # #      | nm_governance_2                      |
       | tf_compliance_audit                  |
       | tf_governance_2                      |
       # These roles are not used

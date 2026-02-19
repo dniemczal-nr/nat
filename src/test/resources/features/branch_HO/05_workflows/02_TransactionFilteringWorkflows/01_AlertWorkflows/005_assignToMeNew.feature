@@ -88,11 +88,6 @@ Feature: 05 TF Alert HO Workflows - 005 - Assign to me a new TF alert
       | 0101800_tf_l2_fiuac_ho_checker       |
       | 0101800_tf_l2_fiuac_ho_maker         |
       | 0101800_tf_qa_team                   |
-      # No access to alerts
- ##      | isp_am                               |
- ##      | me_approver                          |
- ##      | me_creator                           |
- # #      | nm_governance_2                      |
       | tf_compliance_audit                  |
       | tf_first_level_control               |
       | tf_governance_2                      |

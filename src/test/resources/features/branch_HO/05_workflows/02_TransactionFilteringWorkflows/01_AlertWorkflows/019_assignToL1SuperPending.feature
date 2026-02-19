@@ -85,7 +85,6 @@ Feature: 05 TF Alert HO Workflows - 019 - Assign to L1 supervisor a Pending TF a
     And I assert that "Assign to L1 supervisor" action is absent or not clickable
 
     Examples:
-    # TODO: Update user to match HO environment
       | user                                 |
       | 0101800_tf_l1_analyst_maker          |
       | 0101800_tf_competence_center_manager |
@@ -94,10 +93,6 @@ Feature: 05 TF Alert HO Workflows - 019 - Assign to L1 supervisor a Pending TF a
       | 0101800_tf_l2_fiuac_ho_checker       |
       | 0101800_tf_l2_fiuac_ho_maker         |
       | 0101800_tf_qa_team                   |
- #      | isp_am                               |
- #      | me_approver                          |
- #      | me_creator                           |
- # #      | nm_governance_2                      |
       | tf_compliance_audit                  |
       | tf_first_level_control               |
       | tf_governance_2                      |
