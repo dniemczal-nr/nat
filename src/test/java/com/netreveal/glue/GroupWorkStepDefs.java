@@ -63,6 +63,7 @@ public class GroupWorkStepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllAlerts(list);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        LogManager.getLogger().debug(simpleSupport.getAllAlerts().getStatus());
         allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts(), list);
         allAlertsPage.clickSearch();
     }

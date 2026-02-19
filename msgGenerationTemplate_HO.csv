@@ -3970,7 +3970,7 @@ ID;ds. field name;suffix (if applicable);hittingValue;messageType;xpath;addition
 3971;under_ultimate_creditor_name;;3971;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/UltmtCdtr/Nm;;;MX underlying ultimate creditor name check against White list BIR for ISP HO;;;;;;;;
 3972;under_ultimate_debtor_contact_details_name;;3972;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/UltmtDbtr/CtctDtls/Nm;;;MX underlying ultimate debtor contact details name check against White list BIR for ISP HO;;;;;;;;
 3973;under_ultimate_debtor_name;;3973;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/UltmtDbtr/Nm;;;MX underlying ultimate debtor name check against White list BIR for ISP HO;;;;;;;;
-3974;under_debtor_agent_branch_name;;3974;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/DbtrAgt/BrnchId/Nm;;;MX underdebtor agent branch name check against White list BIR for ISP HO;;;;;;;;
+3974;under_debtor_agent_branch_name;;3974;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/DbtrAgt/BrnchId/Nm;;;MX under debtor agent branch name check against White list BIR for ISP HO;;;;;;;;
 3975;under_creditor_agent_branch_name;;3975;pacs.009;/CdtTrfTxInf/UndrlygCstmrCdtTrf/CdtrAgt/BrnchId/Nm;;;MX under creditor agent branch name check against White list BIR for ISP HO;;;;;;;;
 3976;creditor_agent_branch_name;;3976;camt.054;/Ntfctn/Ntry/NtryDtls/TxDtls/RltdAgts/CdtrAgt/BrnchId/Nm;;;MX creditor agent branch name check against White list BIR for ISP HO;;;;;;;;
 3977;creditor_contact_details_name;;3977;camt.054;/Ntfctn/Ntry/NtryDtls/TxDtls/RltdPties/Cdtr/Pty/CtctDtls/Nm;;;MX creditor contact details name check against White list BIR for ISP HO;;;;;;;;

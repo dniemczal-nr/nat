@@ -12,12 +12,12 @@ Feature: 05 TF Alert HO Workflows - 063 - QA Review (mass) on Released L1 (M) TF
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_05
   Scenario: Testing the QA Review (mass action) workflow as a user that has the access to it
-    When I log in as "0100800_tf_qa_team" and navigate to All alerts page
+    When I log in as "0101800_tf_qa_team" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WG%                   |
+      | Alert ID          | W%                   |
       | Active/Inactive   | Inactive              |
       | Status            | Released L1 (M)       |
       | Organization Unit | Intesa Sanpaolo       |
@@ -26,31 +26,31 @@ Feature: 05 TF Alert HO Workflows - 063 - QA Review (mass) on Released L1 (M) TF
     And I verify the reasons available
       | All |
     And I fill the comment, reason and hit save on "All" and Comment screen
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am clearing search criteria on All Alerts Page
     And I search for the first remembered alert on All alerts screen and open it
     And I assert that Alert status is "QA Review (WLM TF) (M)"
-    And I assert TF alert is last updated by "0100800TF QA Team"
+    And I assert TF alert is last updated by "0101800TF QA Team"
     And I assert audit log contains the following entries
       | Test comment           |
       | QA Review              |
-      | 0100800TF QA Team      |
+      | 0101800TF QA Team      |
       | Released L1 (M)        |
       | QA Review (WLM TF) (M) |
       | All                    |
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am clearing search criteria on All Alerts Page
     And I search for the second remembered alert on All alerts screen and open it
     Then I assert that Alert status is "QA Review (WLM TF) (M)"
-    And I assert TF alert is last updated by "0100800TF QA Team"
+    And I assert TF alert is last updated by "0101800TF QA Team"
     And I assert audit log contains the following entries
       | Test comment           |
       | QA Review              |
-      | 0100800TF QA Team      |
+      | 0101800TF QA Team      |
       | Released L1 (M)        |
       | QA Review (WLM TF) (M) |
       | All                    |
