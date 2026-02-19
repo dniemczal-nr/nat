@@ -71,6 +71,15 @@ public class Config {
         return value;
     }
 
+    private static String getProperty(String key, String defaultValue) {
+        try {
+            return getProperty(key);
+        } catch (Exception e) {
+            System.out.println("Property '" + key + "' not found, using default: " + defaultValue);
+            return defaultValue;
+        }
+    }
+
     public static String getLoginURL() {
         String loginURL = "http://" + getAppHostName() + ":" + getAppPort() + appsLoginURL;
         System.out.println("Login URL: " + loginURL);
@@ -429,6 +438,38 @@ public class Config {
 
     public static String getCusRomOneQueueName() {
         return getProperty(sCusRomOneQueueName);
+    }
+
+    public static String getDeadLetterQueueName() {
+        return getProperty(sDeadLetterQueueName, "DEAD.LETTER.QUEUE");
+    }
+
+    public static String getQpmgInputQueueName() {
+        return getProperty(sQpmgInputQueueName);
+    }
+
+    public static String getQpmgOutputQueueName() {
+        return getProperty(sQpmgOutputQueueName);
+    }
+
+    public static String getBessInputQueueName() {
+        return getProperty(sBessInputQueueName);
+    }
+
+    public static String getBessOutputQueueName() {
+        return getProperty(sBessOutputQueueName);
+    }
+
+    public static String getBtsInputQueueName() {
+        return getProperty(sBtsInputQueueName);
+    }
+
+    public static String getBtsOutputInitialQueueName() {
+        return getProperty(sBtsOutputInitialQueueName);
+    }
+
+    public static String getBtsOutputFinalQueueName() {
+        return getProperty(sBtsOutputFinalQueueName);
     }
 
     public static String getMqUserId() {

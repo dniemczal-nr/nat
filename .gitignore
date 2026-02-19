@@ -68,3 +68,10 @@ chromedriver.exe
 /THIRD_PARTY_NOTICES.chromedriver
 /src/test/resources/features/projectSpecific/snb93Project/Lan/
 /src/test/resources/features/projectSpecific/snb93Project/otherTestsLibrary/
+
+# JIRA Excel Updater #
+######################
+config.ps1
+*_updated.xlsx
+sample_triage*.xlsx
+

@@ -356,6 +356,10 @@ public class Utils extends BasePage<Utils> {
             if (val != null) {
                 return val;
             }
+            val = ScenarioDataContainer.getInstance().getValue("REMEMBERED");
+            if (val != null) {
+                return val;
+            }
             throw new NoSuchFieldException("No variable: REMEMBERED in replacement container");
         }
         return trimmed;
@@ -366,13 +370,9 @@ public class Utils extends BasePage<Utils> {
         if (trimmed == null || trimmed.isEmpty()) {
             return trimmed;
         }
-
-        // Direct key match
         if (replacementContainer.containsKey(trimmed)) {
             return replacementContainer.get(trimmed);
         }
-
-        // Legacy NAME-> syntax
         if (trimmed.endsWith("->")) {
             String key = trimmed.substring(0, trimmed.length() - 2);
             String val = replacementContainer.get(key);
@@ -381,17 +381,17 @@ public class Utils extends BasePage<Utils> {
             }
             throw new NoSuchFieldException("No variable: " + key + " in replacement container");
         }
-
-        // Special keyword
         if ("remembered".equalsIgnoreCase(trimmed)) {
             String val = replacementContainer.get("REMEMBERED");
             if (val != null) {
                 return val;
             }
+            val = ScenarioDataContainer.getInstance().getValue("REMEMBERED");
+            if (val != null) {
+                return val;
+            }
             throw new NoSuchFieldException("No variable: REMEMBERED in replacement container");
         }
-
-        // Literal text
         return trimmed;
     }
 
@@ -686,11 +686,19 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void filterResultsByColumnAndValue(String columnName, String filterValue) {
-        WebDriverWait wait = new WebDriverWait(driver, 2);
+        waitForTableProcessingToFinish();
+
+        try {
+            Thread.sleep(500);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
         int retries = 3;
         while (retries-- > 0) {
             try {
-                List<WebElement> inputs = driver.findElements(By.xpath("//input[@title='" + columnName + "' and not(ancestor::span[contains(@class,'ui-combobox')])]"));
+                List<WebElement> inputs = driver.findElements(By.xpath(
+                        "//input[@title='" + columnName + "' and not(ancestor::span[contains(@class,'ui-combobox')])]"));
                 WebElement filter = null;
                 for (WebElement input : inputs) {
                     if (input.isDisplayed()) {
@@ -700,7 +708,8 @@ public class Utils extends BasePage<Utils> {
                 }
 
                 if (filter == null) {
-                    List<WebElement> comboInputs = driver.findElements(By.xpath("//span[contains(@class,'ui-combobox')]//input[@title='" + columnName + "']"));
+                    List<WebElement> comboInputs = driver.findElements(By.xpath(
+                            "//span[contains(@class,'ui-combobox')]//input[@title='" + columnName + "']"));
                     for (WebElement comboInput : comboInputs) {
                         if (comboInput.isDisplayed()) {
                             filter = comboInput;
@@ -710,25 +719,37 @@ public class Utils extends BasePage<Utils> {
                 }
 
                 if (filter == null) {
-                    List<WebElement> selects = driver.findElements(By.xpath("//select[@title='" + columnName + "']"));
+                    List<WebElement> selects = driver.findElements(By.xpath(
+                            "//select[@title='" + columnName + "']"));
                     for (WebElement select : selects) {
-                        if (select.isDisplayed()) {
-                            new Select(select).selectByVisibleText(filterValue);
-                            waitForTableProcessingToFinish();
-                            return;
-                        } else {
-                            ((JavascriptExecutor) driver).executeScript(
-                                    "arguments[0].value = arguments[1]; arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
-                                    select, filterValue
-                            );
-                            waitForTableProcessingToFinish();
-                            return;
+                        try {
+                            if (select.isDisplayed()) {
+                                new Select(select).selectByVisibleText(filterValue);
+                                waitForTableProcessingToFinish();
+                                return;
+                            } else {
+                                ((JavascriptExecutor) driver).executeScript(
+                                        "arguments[0].value = arguments[1]; arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
+                                        select, filterValue
+                                );
+                                waitForTableProcessingToFinish();
+                                return;
+                            }
+                        } catch (Exception e) {
+                            // Try next select element
                         }
                     }
                 }
 
                 if (filter != null) {
-                    ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", filter);
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", filter);
+
+                    try {
+                        Thread.sleep(300);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+
                     filter.click();
                     filter.clear();
                     String trimmedValue = filterValue == null ? "" : filterValue.trim();
@@ -746,6 +767,11 @@ public class Utils extends BasePage<Utils> {
                 // retry
                 if (retries == 0) {
                     throw e;
+                }
+                try {
+                    Thread.sleep(500);
+                } catch (InterruptedException ie) {
+                    ie.printStackTrace();
                 }
             }
         }
@@ -1366,11 +1392,11 @@ public class Utils extends BasePage<Utils> {
     public String buildTreeNodeXPath(String containerLocator, String nodeText, int level) {
         switch (level) {
             case 1:
-                return containerLocator + "//div[@class='clip open']//a[@class='node' and contains(text(),'" + nodeText + "')]";
+                return containerLocator + "//div[contains(@class,'eTree')]//a[contains(@class,'node') and contains(text(),'" + nodeText + "')]";
             case 2:
-                return containerLocator + "//div[contains(@id,'d_')]//a[@class='node' and contains(text(),'" + nodeText + "')]";
+                return containerLocator + "//div[contains(@id,'d_')]//a[contains(@class,'node') and contains(text(),'" + nodeText + "')]";
             case 3:
-                return containerLocator + "//div[contains(@id,'d')]//a[@class='node' and contains(text(),'" + nodeText + "')]";
+                return containerLocator + "//div[contains(@id,'d')]//a[contains(@class,'node') and contains(text(),'" + nodeText + "')]";
             default:
                 throw new IllegalArgumentException("Unsupported tree level: " + level);
         }
@@ -1556,5 +1582,89 @@ public class Utils extends BasePage<Utils> {
                 .isNotEmpty();
 
         return tableRows;
+    }
+
+    public List<Map.Entry<String, String>> parseFieldValuePairsFromFile(String filePath) {
+        List<Map.Entry<String, String>> pairs = new ArrayList<>();
+        File file = new File(filePath);
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                line = line.trim();
+                // Skip empty lines and comments
+                if (line.isEmpty() || line.startsWith("#")) {
+                    continue;
+                }
+                // Split on the first | character to separate key and value
+                String[] parts = line.split("\\|", 2);
+                if (parts.length == 2) {
+                    String key = parts[0].trim();
+                    String value = parts[1].trim();
+                    pairs.add(new AbstractMap.SimpleEntry<>(key, value));
+                }
+            }
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to read field-value pairs from file: " + filePath, e);
+        }
+
+        return pairs;
+    }
+
+    public List<Map.Entry<String, String>> extractFieldValuePairsFromTable(WebDriver driver, String tableId) {
+        List<Map.Entry<String, String>> pairs = new ArrayList<>();
+        WebElement table = driver.findElement(By.id(tableId));
+        List<WebElement> rows = table.findElements(By.xpath(".//tbody/tr"));
+
+        for (WebElement row : rows) {
+            List<WebElement> cells = row.findElements(By.tagName("td"));
+            if (cells.size() >= 2) {
+                String key = cells.get(0).getText().trim();
+                String value = cells.get(1).getText().trim();
+                pairs.add(new AbstractMap.SimpleEntry<>(key, value));
+            }
+        }
+
+        return pairs;
+    }
+
+    public Map<Map.Entry<String, String>, Integer> countOccurrences(List<Map.Entry<String, String>> pairs) {
+        Map<Map.Entry<String, String>, Integer> counts = new HashMap<>();
+        for (Map.Entry<String, String> pair : pairs) {
+            counts.put(pair, counts.getOrDefault(pair, 0) + 1);
+        }
+        return counts;
+    }
+
+    public boolean validateExpectedPairsPresent(Map<Map.Entry<String, String>, Integer> expectedCounts,
+                                                Map<Map.Entry<String, String>, Integer> actualCounts) {
+        for (Map.Entry<Map.Entry<String, String>, Integer> expected : expectedCounts.entrySet()) {
+            Map.Entry<String, String> pair = expected.getKey();
+            int expectedCount = expected.getValue();
+            int actualCount = actualCounts.getOrDefault(pair, 0);
+
+            if (actualCount < expectedCount) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public String buildPairsMismatchReport(Map<Map.Entry<String, String>, Integer> expectedCounts,
+                                          Map<Map.Entry<String, String>, Integer> actualCounts) {
+        StringBuilder report = new StringBuilder();
+
+        for (Map.Entry<Map.Entry<String, String>, Integer> expected : expectedCounts.entrySet()) {
+            Map.Entry<String, String> pair = expected.getKey();
+            int expectedCount = expected.getValue();
+            int actualCount = actualCounts.getOrDefault(pair, 0);
+
+            if (actualCount < expectedCount) {
+                report.append(String.format("\n  - Key='%s', Value='%s': expected %d occurrence(s), found %d",
+                        pair.getKey(), pair.getValue(), expectedCount, actualCount));
+            }
+        }
+
+        return report.toString();
     }
 }

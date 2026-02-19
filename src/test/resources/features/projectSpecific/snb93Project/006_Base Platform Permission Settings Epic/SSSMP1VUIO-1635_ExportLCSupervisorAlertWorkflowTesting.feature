@@ -1,4 +1,4 @@
-#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_dev293 -Dcucumber.filter.tags=@SSSMP1VUIO-1635
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-1635 -Dheadless=false
 
 
 @snb_apps_93
@@ -29,8 +29,8 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
  #2 Perform initial assign action for the alert
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                 | DROPDOWN FIELD NAME |
-      | Export LC Investigator Group            | GROUP_ID            |
+      | VALUE                        | DROPDOWN FIELD NAME |
+      | Export LC Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "Export LC Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
@@ -61,7 +61,7 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
  #2 Perform initial assign action for the alert
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                      | DROPDOWN FIELD NAME |
+      | VALUE                        | DROPDOWN FIELD NAME |
       | Export LC Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "Export LC Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
@@ -117,7 +117,7 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
  #2 Perform initial assign action for the alert
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                      | DROPDOWN FIELD NAME |
+      | VALUE                        | DROPDOWN FIELD NAME |
       | Export LC Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "Export LC Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
@@ -141,7 +141,7 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
       | No Information Provided | REASON_CODE         |
     And I add and save comment on the Reason and Comment page
     And I see following values in dropdown field
-      | VALUE                      | DROPDOWN FIELD NAME |
+      | VALUE                        | DROPDOWN FIELD NAME |
       | Export LC Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "Export LC Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "No Response"
@@ -385,7 +385,7 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
       | export_lc_supervisor   | Request Reject | Reject Requested | W%     | Export LC          | BankTrade   |
       | export_lc_supervisor   | Request Reject | Reject Requested | W%     | Export LC          | BankTrade   |
 
-  Scenario Outline: 8 - Positive test Release for Payment Ops Supervisor from Release Requested status
+  Scenario Outline: 8 - Positive test Release for Export LC Supervisor from Release Requested status
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

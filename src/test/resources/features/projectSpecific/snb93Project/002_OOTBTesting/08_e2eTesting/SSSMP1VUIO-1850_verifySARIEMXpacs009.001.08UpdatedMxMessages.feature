@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_00_sanity_10 -Dbrowser=chrome -Dapplication.environment=QA -Dapplication.hostname=ui-lb.qa3.ispfb.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-1850 -Dheadless=false
 
 
 @snb_apps_93
@@ -11,10 +11,6 @@ Feature: SSSMP1VUIO-1850 SARIEMX pacs.009.001.08 MxMessages Duplicates Removed
 
   Background:
     Given I open NetReveal Environment
-
-#  Scenario: Prepare test message
-#    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
-#      | SSSMP1VUIO-1850_testMessage.xml |
 
   Scenario: A test to check if RT messages sent from file are properly processed to generate alerts
      When I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1850_testMessage.xml"
