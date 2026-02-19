@@ -108,9 +108,29 @@ public class RestApiStepDefs {
         ScenarioDataContainer.getInstance().putValue("paymentId", "VISA_" + uniqueSuffix);
     }
 
-    @When("I assert that status for Payment alert is {string} in response")
-    public void iValidatePaymentStatusIsRejected(String expectedStatus) {
+    @When("I assert that status for alert type {string} is {string} in response")
+    public void iValidatePaymentStatusIsRejected(String alertType, String expectedStatus) {
         Response response = ScenarioDataContainer.getInstance().getRestAssuredResponse("response");
-        response.then().body("screeningResult.find { it.Type == 'Payment' }.status", equalTo(expectedStatus));
+        String alertTypeStatus = String.format("screeningResult.find { it.Type == '%s' }.status", alertType);
+        response.then().body(alertTypeStatus, equalTo(expectedStatus));
+    }
+
+    @Given("I create alert for payment screening detection using caas api with field {string} and value {string}")
+    public void iCreatePaymentScreeningAlert(String fieldName, String value) throws IOException {
+        if (ScenarioDataContainer.getInstance().getValue("paymentId") == null) {
+            iPrepareRequestForWlmPaymentScreeningDetection(fieldName, value);
+            iSendPostRequestToCaasApi();
+            iValidateStatusCode("200");
+            iValidatePaymentStatusIsRejected("Payment", "REJECTED");
+        }
+    }
+
+    @Given("I prepare request for live monitoring screening detection")
+    public void iPrepareRequestForLiveMonitoringScreeningDetection() throws IOException {
+        String template = FileUtils.readFileToString(new java.io.File("testFiles/detactionRequest/Live_Monitoring_Screening.txt"), StandardCharsets.UTF_8);
+        String uniqueSuffix = "QA3_" + UUID.randomUUID().toString().replace("-", "").substring(0, 8);
+        String requestBody = template.replaceAll("QA3_327", uniqueSuffix);
+        ScenarioDataContainer.getInstance().putValue("requestBody", requestBody);
+        ScenarioDataContainer.getInstance().putValue("paymentId", "PAYID-" + uniqueSuffix);
     }
 }
