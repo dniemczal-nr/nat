@@ -1,7 +1,6 @@
 @wlmPaymentScreening @Visa_Regression @Negative_Scenario
 Feature: Validate alert is not creating for wlm payment screening for negative scenarios.
 
-
   Scenario Outline: Validate wlm payment screening detection for field "<fieldName>" with value "<valueName>" is working as expected for "<jiraId>"
     Given I prepare request for wlm payment screening detection for field "<fieldName>" with value "<valueName>"
     When I send post request to caas API endpoint
@@ -16,7 +15,6 @@ Feature: Validate alert is not creating for wlm payment screening for negative s
       | Date From | 01/02/2026 |
     And I filter results by "Payment ID" column with "" value
     Then I assert no alert should be displayed on the alert search page
-
 
   Examples:
     | jiraId     | fieldName             | valueName                                         |
