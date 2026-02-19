@@ -68,6 +68,7 @@ public class GroupWorkStepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllAlerts(list);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        LogManager.getLogger().debug(simpleSupport.getAllAlerts().getStatus());
         allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts(), list);
         allAlertsPage.clickSearch();
     }
@@ -252,6 +253,12 @@ public class GroupWorkStepDefs {
         allAlertsPage.getFirstAvailableAlertId();
     }
 
+    @When("^I select the non armament first not locked alert on All Alerts Page$")
+    public void iSelectTheNonArmamentFirstNotLockedAlertOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.openFirstNonArmamentNotLockedAlertFaster();
+    }
+    
     @When("^I select the first not locked alert on All Alerts Page$")
     public void iSelectTheFirstNotLockedAlertOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -2565,8 +2572,9 @@ public class GroupWorkStepDefs {
         } else {
             System.out.println("No flagged case identifiers fetched!");
         }
-    }
 
+
+    }
     @When("I search for remembered available open for qa case")
     public void iSearchForRememberedCase() {
         allCasesPage = AllCasesPage.initAllCasesPage();
@@ -2581,5 +2589,5 @@ public class GroupWorkStepDefs {
             System.out.println("Entity key number list is empty or not found!");
         }
     }
-}
+        }
 

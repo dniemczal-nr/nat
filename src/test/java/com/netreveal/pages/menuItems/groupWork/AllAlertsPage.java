@@ -100,7 +100,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement linkedSubjectRefIdInput;
     @FindBy(xpath = "//input[contains(@id,'EIM_AlertsSearch__EIM_SearchAlertsCustomerSourceRefId')]")
     private WebElement customerSourceRefId;
-    @FindBy(xpath = "//select[contains(@id, 'WLM_AlertsSearch__ORGUNIT_ID')]")
+    @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__ORGUNIT_ID')]")
     private WebElement organizationUnitInput;
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_BranchName')]")
     private WebElement branchFilterCell;
@@ -161,6 +161,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "(//table[contains(@id, 'SearchResults')]//tbody//tr[not(child::td/child::img)]//td[contains" +
                     "(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstNotLockedAlert;
+    @FindBy(xpath = "//table[contains(@id, 'SearchResults')]//tr[   td[contains(concat(' ', normalize-space(@class), ' '), ' ROW_LOCK ') and normalize-space(.)='']   and   td[contains(concat(' ', normalize-space(@class), ' '), ' DOMAIN_CODE ') and not(contains(., 'Armament'))] ]//td[contains(concat(' ', normalize-space(@class), ' '), ' ALERT_IDENTIFIER ')]/a")
+    private WebElement firstNonArmamentNotLockedAlert;
     @FindBy(xpath = "(//table[contains(@id, 'SearchResults')]//tbody//tr[not(child::td/child::img)]//td[contains" +
                     "(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[2]")
     private WebElement secondNotLockedAlert;
@@ -256,6 +258,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     }
                     case "Status" -> {
                         waits.waitForElementVisibility(alertStatus);
+                        logger.debug("Choosing status with value: {}", allAlerts.getStatus());
                         utils.chooseValueFromSelectDropdown(alertStatus, allAlerts.getStatus());
                     }
                     case "Assigned to" -> {
@@ -620,7 +623,16 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             counter++;
         }
     }
-
+    
+    public void openFirstNonArmamentNotLockedAlertFaster() {
+        CommonDataHolder.getInstance().setSkipOutcome(false); // Reset skipOutcome flag
+        try {
+            firstNonArmamentNotLockedAlert.click();
+        } catch (Exception e) {
+            utils.clickUsingJavascript(firstNonArmamentNotLockedAlert);
+        }
+    }
+    
     public void openFirstNotLockedAlertFaster() {
         CommonDataHolder.getInstance().setSkipOutcome(false); // Reset skipOutcome flag
         try {

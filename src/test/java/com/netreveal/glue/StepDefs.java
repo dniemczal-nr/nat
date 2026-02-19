@@ -68,6 +68,12 @@ public class StepDefs {
         mainMenuPage = MainMenuPage.initMainMenuPage();
         mainMenuPage.goToMainMenuSection();
     }
+    
+    @When("I click on menu button")
+    public void iClickOnMenuButton() {
+        mainMenuPage = MainMenuPage.initMainMenuPage();
+        mainMenuPage.clickOnMenuButton();
+    }
 
     @Step
     @When("^I \"(.*)\" able to create a manual alert on the home page")

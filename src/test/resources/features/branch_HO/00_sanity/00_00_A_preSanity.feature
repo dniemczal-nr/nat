@@ -24,7 +24,7 @@ Feature: 00 A WLM Import Internal lists
       | Bad_Guys_all_Intesasanpaolo.txt                       | Bad_Guys_all_IntesaSanpaolo@default                       |
       | Bad_Guys_custom_IntesaSanPaolo.txt                    | Bad_Guys_custom_IntesaSanPaolo@default                    |
       | Cuba non USD Intesasanpaolo.txt                       | Cuba non USD Intesasanpaolo@default                       |
-      | EEA Country.txt                                         | EEA Country@default                                         |
+      | EEA Country.txt                                       | EEA Country@default                                       |
       | EU_Frozen.txt                                         | EU_Frozen@default                                         |
       | ISF_BL_Intesa_Sanpaolo_Paris.txt                      | ISF_BL_Intesa_Sanpaolo_Paris@default                      |
       | ISO EUEMBARGO Countries.txt                           | ISO EUEMBARGO COUNTRIES@default                           |
@@ -62,6 +62,7 @@ Feature: 00 A WLM Import Internal lists
       | White List.txt                                        | White List@default                                        |
       | White List Madrid.txt                                 | White List Madrid@default                                 |
       | dowjones.txt                                          | DowJones_NR@default                                       |
+      | whitelist-bir.txt                                     | White_List_BIR@default                                    |
       # | NBU National Bank Ukraine.txt                         | NBU National Bank Ukraine@default                         |
       # | Stop descriptor Transnistria IntesaSanpolo.txt        | Stop descriptor Transnistria IntesaSanpaolo@default       |
 #      | DowJones TF MT.txt                                    |   White List@default                                                       |
@@ -118,6 +119,6 @@ Feature: 00 A WLM Import Internal lists
     And I check the number of full screening signals today and store it
     When I set SFTP Channel connection with BATCH server
 #    And I copy file "./testFiles/ispt3/sanity/watchlists_IMICIB/newWC" into remote directory "/opt/netreveal_batch/conf/wlm/worldcheck"
-    And I copy file "./testFiles/ispt3/sanity/watchlists_IMICIB/WorldCheckTF_MX.txt" into remote directory "/opt/netreveal_batch/conf/wlm/worldcheck"
-    And I copy file "./testFiles/ispt3/sanity/watchlists_IMICIB/flag.txt" into remote directory "/opt/netreveal_batch/conf/wlm/worldcheck"
+    And I copy file "./testFiles/ispt3/sanity/watchlists_HO/WorldCheckTF_MX.txt" into remote directory "/opt/netreveal_batch/conf/wlm/worldcheck"
+    And I copy file "./testFiles/ispt3/sanity/watchlists_HO/flag.txt" into remote directory "/opt/netreveal_batch/conf/wlm/worldcheck"
     Then I wait to have increased number of deleted full screening signals than stored for "1800" seconds

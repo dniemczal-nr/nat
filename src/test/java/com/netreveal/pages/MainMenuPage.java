@@ -233,4 +233,13 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
             addNote.click();
         }
     }
+
+    public void clickOnMenuButton() {
+        waits.waitForElementToBeClickableAndClick(mainMenuButton);
+        try {
+            waits.waitForSeconds(1);
+        } catch (InterruptedException e) {
+            logger.error("Interrupted Exception: ", e);
+        }
+    }
 }
