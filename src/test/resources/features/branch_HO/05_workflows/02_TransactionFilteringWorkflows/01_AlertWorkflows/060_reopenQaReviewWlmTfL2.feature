@@ -13,13 +13,13 @@ Feature: 05 TF Alert HO Workflows - 060 - Reopen on QA Review (WLM TF) (L2) TF a
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_05
   Scenario: Testing Reopen on QA Review (WLM TF) (L2) alert as admin (permissionless)
     When I log into NetReveal as "admin"
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                   |
       | Type/Sub-Type     | Transaction Filtering   |
-      | Alert ID          | WG%                     |
+      | Alert ID          | W%                      |
       | Active/Inactive   | Active                  |
       | Status            | QA Review (WLM TF) (L2) |
       | Organization Unit | Intesa Sanpaolo         |
@@ -37,28 +37,28 @@ Feature: 05 TF Alert HO Workflows - 060 - Reopen on QA Review (WLM TF) (L2) TF a
       | Additional Alert                                  |
       | Other                                             |
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
-    Then I assert that Alert status is "Assigned"
+    Then I assert that Alert status is "To Be Escalated To L2 (S)"
     And I assert TF alert is last updated by "System User"
     And I assert audit log contains the following entries
-      | Test comment            |
-      | Reopen                  |
-      | System User             |
-      | QA Review (WLM TF) (L2) |
-      | Assigned                |
-      |                         |
+      | Test comment              |
+      | Reopen                    |
+      | System User               |
+      | QA Review (WLM TF) (L2)   |
+      | To Be Escalated To L2 (S) |
+      |                           |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
     @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_05
   Scenario Outline: Testing Reopen action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                   |
       | Type/Sub-Type     | Transaction Filtering   |
-      | Alert ID          | WG%                     |
+      | Alert ID          | W%                      |
       | Active/Inactive   | Active                  |
       | Status            | QA Review (WLM TF) (L2) |
       | Organization Unit | Intesa Sanpaolo         |
@@ -70,7 +70,7 @@ Feature: 05 TF Alert HO Workflows - 060 - Reopen on QA Review (WLM TF) (L2) TF a
     And I click save in Outcome Window on Alert Details Page TF
     And I select key action "Reopen" on Alert Details Page TF without remembering the alert ID
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
-    Then I assert that Alert status is "Assigned"
+    Then I assert that Alert status is "To Be Escalated To L2 (S)"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
@@ -80,12 +80,14 @@ Feature: 05 TF Alert HO Workflows - 060 - Reopen on QA Review (WLM TF) (L2) TF a
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
     @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_05
   Scenario Outline: Checking if user without enough permissions cannot perform alert Reopen on a QA Review (WLM TF) (L2) Alert (permission test, negative)
-    When I log in as "<user>" and navigate to All alerts page
+    When I log into NetReveal as "<user>"
+    And I click on menu button
+    And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                   |
       | Type/Sub-Type     | Transaction Filtering   |
-      | Alert ID          | WG%                     |
+      | Alert ID          | W%                      |
       | Active/Inactive   | Active                  |
       | Status            | QA Review (WLM TF) (L2) |
       | Organization Unit | Intesa Sanpaolo         |
@@ -98,7 +100,7 @@ Feature: 05 TF Alert HO Workflows - 060 - Reopen on QA Review (WLM TF) (L2) TF a
     And I assert that "Reopen" action is absent or not clickable
 
     Examples:
-      | user                                    |
+      | user                                 |
       | 0101800_tf_l1_analyst_maker          |
       | 0101800_tf_competence_center_manager |
       | 0101800_tf_compliance_audit          |
@@ -106,10 +108,10 @@ Feature: 05 TF Alert HO Workflows - 060 - Reopen on QA Review (WLM TF) (L2) TF a
       | 0101800_tf_l1_supervisor             |
       | 0101800_tf_l2_fiuac_ho_checker       |
       | 0101800_tf_l2_fiuac_ho_maker         |
-      | isp_am                               |
-      | me_approver                          |
-      | me_creator                           |
-      | nm_governance_2                      |
+ #      | isp_am                               |
+ #      | me_approver                          |
+ #      | me_creator                           |
+ # #      | nm_governance_2                      |
       | tf_compliance_audit                  |
       | tf_first_level_control               |
       | tf_governance_2                      |

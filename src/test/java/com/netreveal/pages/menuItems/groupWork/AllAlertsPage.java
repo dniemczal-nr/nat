@@ -258,6 +258,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     }
                     case "Status" -> {
                         waits.waitForElementVisibility(alertStatus);
+                        logger.debug("Choosing status with value: {}", allAlerts.getStatus());
                         utils.chooseValueFromSelectDropdown(alertStatus, allAlerts.getStatus());
                     }
                     case "Assigned to" -> {

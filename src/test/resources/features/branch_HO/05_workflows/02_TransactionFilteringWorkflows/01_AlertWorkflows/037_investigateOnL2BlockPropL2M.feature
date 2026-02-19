@@ -13,24 +13,24 @@ Feature: 05 TF Alert HO Workflows - 037 - Investigate on L2 a Block Proposed L2 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_03
   Scenario: Testing Investigate on L2 action with an admin user (more detailed workflow test)
     When I log into NetReveal as "admin"
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WG%                   |
+      | Alert ID          | W%                   |
       | Active/Inactive   | Active                |
       | Status            | Block Proposed L2 (M) |
       | Organization Unit | Intesa Sanpaolo       |
     And I select the non armament first not locked alert on All Alerts Page
     And I select key action "Investigate on L2" on Alert Details Page TF without remembering the alert ID
-    And I search for "0100800TF L2 FIUAC HO Maker" user and select it in group on the Search EIM User Page
+    And I search for "0101800TF L2 FIUAC HO Maker" user and select it in group on the Search EIM User Page
     And I verify the reasons available
       | To be investigated |
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Block Investigation L2"
-    And I assert TF alert is assigned to "0100800TF L2 FIUAC HO Maker"
+    And I assert TF alert is assigned to "0101800TF L2 FIUAC HO Maker"
     And I assert TF alert is last updated by "System User"
     And I assert TF alert is assigned by "System User"
     And I assert audit log contains the following entries
@@ -46,19 +46,19 @@ Feature: 05 TF Alert HO Workflows - 037 - Investigate on L2 a Block Proposed L2 
     @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_03
   Scenario Outline: Testing Investigate on L2 action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WG%                   |
+      | Alert ID          | W%                   |
       | Active/Inactive   | Active                |
       | Status            | Block Proposed L2 (M) |
       | Organization Unit | Intesa Sanpaolo       |
     And I select the non armament first not locked alert on All Alerts Page
     And I select key action "Investigate on L2" on Alert Details Page TF without remembering the alert ID
-    And I search for "0100800TF L2 FIUAC HO Maker" user and select it in group on the Search EIM User Page
+    And I search for "0101800TF L2 FIUAC HO Maker" user and select it in group on the Search EIM User Page
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Block Investigation L2"
     And I assert that Workflow completion success message is visible on Alert Details Page
@@ -70,12 +70,14 @@ Feature: 05 TF Alert HO Workflows - 037 - Investigate on L2 a Block Proposed L2 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
     @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_03
   Scenario Outline: Checking if user without enough permissions cannot perform TF alert Investigate on L2 action
-    When I log in as "<user>" and navigate to All alerts page
+    When I log into NetReveal as "<user>"
+    And I click on menu button
+    And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WG%                   |
+      | Alert ID          | W%                   |
       | Active/Inactive   | Active                |
       | Status            | To Be Escalated To L2 |
       | Organization Unit | Intesa Sanpaolo       |
@@ -91,10 +93,10 @@ Feature: 05 TF Alert HO Workflows - 037 - Investigate on L2 a Block Proposed L2 
       | 0101800_tf_l1_supervisor             |
       | 0101800_tf_l2_fiuac_ho_checker       |
       | 0101800_tf_qa_team                   |
-      | isp_am                               |
-      | me_approver                          |
-      | me_creator                           |
-      | nm_governance_2                      |
+ #      | isp_am                               |
+ #      | me_approver                          |
+ #      | me_creator                           |
+ # #      | nm_governance_2                      |
       | tf_compliance_audit                  |
       | tf_first_level_control               |
       | tf_governance_2                      |

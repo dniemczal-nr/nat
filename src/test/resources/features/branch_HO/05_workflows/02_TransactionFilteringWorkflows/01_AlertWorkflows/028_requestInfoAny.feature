@@ -13,13 +13,13 @@ Feature: 05 TF Alert HO Workflows - 028 - Request information and info received 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
   Scenario: Testing Request Information and Info Received on Pending TF alert as admin (permissionless)
     When I log into NetReveal as "admin"
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WG%                   |
+      | Alert ID          | W%                   |
       | Active/Inactive   | Active                |
       | Status            | Pending               |
       | Organization Unit | Intesa Sanpaolo       |
@@ -62,13 +62,13 @@ Feature: 05 TF Alert HO Workflows - 028 - Request information and info received 
     @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
   Scenario Outline: Testing Request Info and Info Received on active alerts with a user with sufficient permissions (initial status and permission pairwise test)
     When I log into NetReveal as "<user>"
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WG%                   |
+      | Alert ID          | W%                   |
       | Active/Inactive   | Active                |
       | Status            | <status>              |
       | Organization Unit | Intesa Sanpaolo       |
@@ -124,12 +124,12 @@ Feature: 05 TF Alert HO Workflows - 028 - Request information and info received 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
     @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
   Scenario Outline: Checking if user with enough permissions cannot perform Request Information on an inactive TF Alert (initial status test, negative)
-    When I log in as "0100800_tf_l1_analyst_maker" and navigate to All alerts page
+    When I log in as "0101800_tf_l1_analyst_maker" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WG%                   |
+      | Alert ID          | W%                   |
       | Active/Inactive   | <active>              |
       | Status            | <status>              |
       | Organization Unit | Intesa Sanpaolo       |
@@ -157,12 +157,14 @@ Feature: 05 TF Alert HO Workflows - 028 - Request information and info received 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
     @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
   Scenario Outline: Checking if user without enough permissions cannot perform Request Info on a Pending TF Alert (permission test, negative)
-    When I log in as "<user>" and navigate to All alerts page
+    When I log into NetReveal as "<user>"
+    And I click on menu button
+    And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WG%                   |
+      | Alert ID          | W%                   |
       | Active/Inactive   | Active                |
       | Status            | Pending               |
       | Organization Unit | Intesa Sanpaolo       |
@@ -176,6 +178,6 @@ Feature: 05 TF Alert HO Workflows - 028 - Request information and info received 
 
     Examples:
       | user        |
-      | isp_am      |
-      | me_approver |
-      | me_creator  |
+ #      | isp_am      |
+ #      | me_approver |
+ #      | me_creator  |

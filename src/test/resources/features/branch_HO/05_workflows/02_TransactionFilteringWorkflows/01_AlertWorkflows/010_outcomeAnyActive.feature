@@ -13,13 +13,13 @@ Feature: 05 TF Alert HO Workflows - 010 - Outcome on any active TF alert
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
   Scenario: Testing outcome evaluation on any active status alert as admin (permissionless)
     When I log into NetReveal as "admin"
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WG%                   |
+      | Alert ID          | W%                   |
       | Active/Inactive   | Active                |
       | Status            | New                   |
       | Organization Unit | Intesa Sanpaolo       |
@@ -47,12 +47,14 @@ Feature: 05 TF Alert HO Workflows - 010 - Outcome on any active TF alert
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
     @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
   Scenario Outline: Testing the Outcome action workflow for users with permissions on various active statuses (permission and initial status test)
-    When I log in as "<user>" and navigate to All alerts page
+    When I log into NetReveal as "<user>"
+    And I click on menu button
+    And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WG%                   |
+      | Alert ID          | W%                   |
       | Active/Inactive   | Active                |
       | Status            | <status>              |
       | Organization Unit | Intesa Sanpaolo       |

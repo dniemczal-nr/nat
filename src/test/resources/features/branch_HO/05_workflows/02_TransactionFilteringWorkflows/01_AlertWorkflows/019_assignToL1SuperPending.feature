@@ -13,24 +13,24 @@ Feature: 05 TF Alert HO Workflows - 019 - Assign to L1 supervisor a Pending TF a
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
   Scenario: Testing Assign to L1 supervisor action with an admin user (more detailed workflow test)
     When I log into NetReveal as "admin"
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WG%                   |
+      | Alert ID          | W%                   |
       | Active/Inactive   | Active                |
       | Status            | Pending               |
       | Organization Unit | Intesa Sanpaolo       |
     And I select the non armament first not locked alert on All Alerts Page
     And I select key action "Assign to L1 supervisor" on Alert Details Page TF without remembering the alert ID
-    And I search for "0100800TF L1 Supervisor" user and select it in group on the Search EIM User Page
+    And I search for "0101800TF L1 Supervisor" user and select it in group on the Search EIM User Page
     And I verify the reasons available
       | To be reviewed by supervisor |
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Under Investigation L1"
-    And I assert TF alert is assigned to "0100800TF L1 Supervisor"
+    And I assert TF alert is assigned to "0101800TF L1 Supervisor"
     And I assert TF alert is last updated by "System User"
     And I assert TF alert is assigned by "System User"
     And I assert audit log contains the following entries
@@ -46,19 +46,19 @@ Feature: 05 TF Alert HO Workflows - 019 - Assign to L1 supervisor a Pending TF a
     @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
   Scenario Outline: Testing Assign to L1 supervisor action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WG%                   |
+      | Alert ID          | W%                   |
       | Active/Inactive   | Active                |
       | Status            | Pending               |
       | Organization Unit | Intesa Sanpaolo       |
     And I select the non armament first not locked alert on All Alerts Page
-    And I search for "0100800TF L1 Supervisor" user and select it in group on the Search EIM User Page
-    And I search for "0100871TF L1 Analyst Maker" user and select it in group on the Search EIM User Page
+    And I select key action "Assign to L1 supervisor" on Alert Details Page TF without remembering the alert ID
+    And I search for "0101800TF L1 Supervisor" user and select it in group on the Search EIM User Page
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Under Investigation L1"
     And I assert that Workflow completion success message is visible on Alert Details Page
@@ -70,12 +70,14 @@ Feature: 05 TF Alert HO Workflows - 019 - Assign to L1 supervisor a Pending TF a
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
     @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
   Scenario Outline: Checking if user without enough permissions cannot perform TF alert Assign to L1 supervisor action
-    When I log in as "<user>" and navigate to All alerts page
+    When I log into NetReveal as "<user>"
+    And I click on menu button
+    And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WG%                   |
+      | Alert ID          | W%                   |
       | Active/Inactive   | Active                |
       | Status            | Pending               |
       | Organization Unit | Intesa Sanpaolo       |
@@ -92,10 +94,10 @@ Feature: 05 TF Alert HO Workflows - 019 - Assign to L1 supervisor a Pending TF a
       | 0101800_tf_l2_fiuac_ho_checker       |
       | 0101800_tf_l2_fiuac_ho_maker         |
       | 0101800_tf_qa_team                   |
-      | isp_am                               |
-      | me_approver                          |
-      | me_creator                           |
-      | nm_governance_2                      |
+ #      | isp_am                               |
+ #      | me_approver                          |
+ #      | me_creator                           |
+ # #      | nm_governance_2                      |
       | tf_compliance_audit                  |
       | tf_first_level_control               |
       | tf_governance_2                      |

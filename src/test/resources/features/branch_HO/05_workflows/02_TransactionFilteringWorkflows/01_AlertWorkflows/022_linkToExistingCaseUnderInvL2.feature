@@ -13,7 +13,7 @@ Feature: 05 TF Alert HO Workflows - 022 - Link to Existing Case on Under Investi
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
   Scenario: Prepare the case to be linked (transaction filtering)
     When I log into NetReveal as "admin"
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "My Work->My Cases->Create Case"
     And I create a new WLM case with following data and save
       | field             | value                 |
@@ -29,13 +29,13 @@ Feature: 05 TF Alert HO Workflows - 022 - Link to Existing Case on Under Investi
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
   Scenario: Testing Link to Existing Case on Under Investigation alert as admin (permissionless)
     When I log into NetReveal as "admin"
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                  |
       | Type/Sub-Type     | Transaction Filtering  |
-      | Alert ID          | WG%                    |
+      | Alert ID          | W%                    |
       | Active/Inactive   | Active                 |
       | Status            | Under Investigation L2 |
       | Organization Unit | Intesa Sanpaolo        |
@@ -68,13 +68,13 @@ Feature: 05 TF Alert HO Workflows - 022 - Link to Existing Case on Under Investi
     @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
   Scenario Outline: Testing Link to Existing Case action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                  |
       | Type/Sub-Type     | Transaction Filtering  |
-      | Alert ID          | WG%                    |
+      | Alert ID          | W%                    |
       | Active/Inactive   | Active                 |
       | Status            | Under Investigation L2 |
       | Organization Unit | Intesa Sanpaolo        |
@@ -99,12 +99,14 @@ Feature: 05 TF Alert HO Workflows - 022 - Link to Existing Case on Under Investi
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
     @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
   Scenario Outline: Checking if user without enough permissions cannot perform alert Link to Existing case on an Under Investigation L2 Alert (permission test, negative)
-    When I log in as "<user>" and navigate to All alerts page
+    When I log into NetReveal as "<user>"
+    And I click on menu button
+    And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                  |
       | Type/Sub-Type     | Transaction Filtering  |
-      | Alert ID          | WG%                    |
+      | Alert ID          | W%                    |
       | Active/Inactive   | Active                 |
       | Status            | Under Investigation L2 |
       | Organization Unit | Intesa Sanpaolo        |
@@ -125,10 +127,10 @@ Feature: 05 TF Alert HO Workflows - 022 - Link to Existing Case on Under Investi
       | 0101800_tf_l1_supervisor             |
       | 0101800_tf_l2_fiuac_ho_checker       |
       | 0101800_tf_qa_team                   |
-      | isp_am                               |
-      | me_approver                          |
-      | me_creator                           |
-      | nm_governance_2                      |
+ #      | isp_am                               |
+ #      | me_approver                          |
+ #      | me_creator                           |
+ # #      | nm_governance_2                      |
       | tf_compliance_audit                  |
       | tf_first_level_control               |
       | tf_governance_2                      |

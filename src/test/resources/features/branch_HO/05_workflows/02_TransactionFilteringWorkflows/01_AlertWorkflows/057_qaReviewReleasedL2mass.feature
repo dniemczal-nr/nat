@@ -17,7 +17,7 @@ Feature: 05 TF Alert HO Workflows - 057 - QA Review (mass) on Released L2 TF ale
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WG%                   |
+      | Alert ID          | W%                   |
       | Active/Inactive   | Inactive              |
       | Status            | Released L2           |
       | Organization Unit | Intesa Sanpaolo       |
@@ -26,31 +26,31 @@ Feature: 05 TF Alert HO Workflows - 057 - QA Review (mass) on Released L2 TF ale
     And I verify the reasons available
       | All |
     And I fill the comment, reason and hit save on "All" and Comment screen
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am clearing search criteria on All Alerts Page
     And I search for the first remembered alert on All alerts screen and open it
     And I assert that Alert status is "QA Review (WLM TF) (L2)"
-    And I assert TF alert is last updated by "0100800TF QA Team"
+    And I assert TF alert is last updated by "0101800TF QA Team"
     And I assert audit log contains the following entries
       | Test comment            |
       | QA Review               |
-      | 0100800TF QA Team       |
+      | 0101800TF QA Team       |
       | Released L2             |
       | QA Review (WLM TF) (L2) |
       | All                     |
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am clearing search criteria on All Alerts Page
     And I search for the second remembered alert on All alerts screen and open it
     Then I assert that Alert status is "QA Review (WLM TF) (L2)"
-    And I assert TF alert is last updated by "0100800TF QA Team"
+    And I assert TF alert is last updated by "0101800TF QA Team"
     And I assert audit log contains the following entries
       | Test comment            |
       | QA Review               |
-      | 0100800TF QA Team       |
+      | 0101800TF QA Team       |
       | Released L2             |
       | QA Review (WLM TF) (L2) |
       | All                     |

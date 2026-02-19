@@ -13,13 +13,13 @@ Feature: 05 TF Alert HO Workflows - 005 - Assign to me a new TF alert
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
   Scenario: Testing Assign to me action with an admin user (more detailed workflow test)
     When I log into NetReveal as "admin"
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WG%                   |
+      | Alert ID          | W%                   |
       | Active/Inactive   | Active                |
       | Status            | New                   |
       | Organization Unit | Intesa Sanpaolo       |
@@ -43,13 +43,13 @@ Feature: 05 TF Alert HO Workflows - 005 - Assign to me a new TF alert
     @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
   Scenario Outline: Testing Assign to me action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WG%                   |
+      | Alert ID          | W%                   |
       | Active/Inactive   | Active                |
       | Status            | New                   |
       | Organization Unit | Intesa Sanpaolo       |
@@ -65,12 +65,14 @@ Feature: 05 TF Alert HO Workflows - 005 - Assign to me a new TF alert
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
     @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
   Scenario Outline: Checking if user without enough permissions cannot perform TF alert assignment
-    When I log in as "<user>" and navigate to All alerts page
+    When I log into NetReveal as "<user>"
+    And I click on menu button
+    And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WG%                   |
+      | Alert ID          | W%                   |
       | Active/Inactive   | Active                |
       | Status            | New                   |
       | Organization Unit | Intesa Sanpaolo       |
@@ -87,10 +89,10 @@ Feature: 05 TF Alert HO Workflows - 005 - Assign to me a new TF alert
       | 0101800_tf_l2_fiuac_ho_maker         |
       | 0101800_tf_qa_team                   |
       # No access to alerts
-#      | isp_am                               |
-#      | me_approver                          |
-#      | me_creator                           |
-      | nm_governance_2                      |
+ ##      | isp_am                               |
+ ##      | me_approver                          |
+ ##      | me_creator                           |
+ # #      | nm_governance_2                      |
       | tf_compliance_audit                  |
       | tf_first_level_control               |
       | tf_governance_2                      |

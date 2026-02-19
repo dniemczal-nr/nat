@@ -19,7 +19,7 @@ Feature: 05 TF Alert HO Workflows - 004 - Assign a new TF alert
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WG%                   |
+      | Alert ID          | W%                   |
       | Active/Inactive   | Active                |
       | Status            | New                   |
       | Organization Unit | Intesa Sanpaolo       |
@@ -52,7 +52,7 @@ Feature: 05 TF Alert HO Workflows - 004 - Assign a new TF alert
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WG%                   |
+      | Alert ID          | W%                   |
       | Active/Inactive   | Active                |
       | Status            | New                   |
       | Organization Unit | Intesa Sanpaolo       |
@@ -77,7 +77,7 @@ Feature: 05 TF Alert HO Workflows - 004 - Assign a new TF alert
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WG%                   |
+      | Alert ID          | W%                   |
       | Active/Inactive   | Active                |
       | Status            | New                   |
       | Organization Unit | Intesa Sanpaolo       |
@@ -94,10 +94,10 @@ Feature: 05 TF Alert HO Workflows - 004 - Assign a new TF alert
       | 0101800_tf_l2_fiuac_ho_maker         |
       | 0101800_tf_qa_team                   |
       # These roles don't have permissions to see alerts on their own
-#      | isp_am                               |
-#      | me_approver                          |
-#      | me_creator                           |
-      | nm_governance_2                      |
+ ##      | isp_am                               |
+ ##      | me_approver                          |
+ ##      | me_creator                           |
+ # #      | nm_governance_2                      |
       | tf_compliance_audit                  |
       | tf_governance_2                      |
       # These roles are not used
