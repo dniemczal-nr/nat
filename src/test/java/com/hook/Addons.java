@@ -101,7 +101,13 @@ public class Addons {
     public void attachLogs(Scenario scenario) {
         String logs = ScenarioDataContainer.getInstance().getValue("logs");
         if (logs != null) {
-            scenario.attach(logs, "text/plain", "RestAssured Logs");
+            attachApiLogs(logs); // Attach logs to Allure report
+            scenario.attach(logs, "text/plain", "RestAssured Logs"); // Attach logs to Cucumber report
         }
+    }
+
+    @Attachment(value = "Api.txt", fileExtension = "txt", type = "text/plain")
+    private String attachApiLogs(String logs) {
+        return logs;
     }
 }
