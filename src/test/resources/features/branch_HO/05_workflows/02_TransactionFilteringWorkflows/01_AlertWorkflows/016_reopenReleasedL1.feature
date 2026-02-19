@@ -105,10 +105,6 @@ Feature: 05 TF Alert HO Workflows - 016 - Reopen on QA Review (WLM TF) TF alert
       | 0101800_tf_l1_supervisor             |
       | 0101800_tf_l2_fiuac_ho_checker       |
       | 0101800_tf_l2_fiuac_ho_maker         |
- #      | isp_am                               |
- #      | me_approver                          |
- #      | me_creator                           |
- # #      | nm_governance_2                      |
       | tf_compliance_audit                  |
       | tf_first_level_control               |
       | tf_governance_2                      |

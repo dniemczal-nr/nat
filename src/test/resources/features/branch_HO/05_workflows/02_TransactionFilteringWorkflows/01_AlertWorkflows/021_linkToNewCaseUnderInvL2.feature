@@ -24,11 +24,6 @@ Feature: 05 TF Alert HO Workflows - 021 - Link to New Case on Under Investigatio
       | Status            | Under Investigation L2 |
       | Organization Unit | Intesa Sanpaolo        |
     And I select the non armament first not locked alert on All Alerts Page
-    And I select all checkboxes in All Matches tab on TF Alert Details Page
-    And I perform an Outcome action in All Matches tab on Alert Details Page
-    And I select "(01)" as Outcome in Outcome Window on Alert Details Page
-    And I fill and remember Comment on Alert Details Page TF
-    And I click save in Outcome Window on Alert Details Page TF
     And I select key action "Link to New Case" on Alert Details Page TF
     And I verify the reasons available
       | Doubt Present          |
@@ -68,11 +63,6 @@ Feature: 05 TF Alert HO Workflows - 021 - Link to New Case on Under Investigatio
       | Status            | Under Investigation L2 |
       | Organization Unit | Intesa Sanpaolo        |
     And I select the non armament first not locked alert on All Alerts Page
-    And I select all checkboxes in All Matches tab on TF Alert Details Page
-    And I perform an Outcome action in All Matches tab on Alert Details Page
-    And I select "(01)" as Outcome in Outcome Window on Alert Details Page
-    And I fill and remember Comment on Alert Details Page TF
-    And I click save in Outcome Window on Alert Details Page TF
     And I select key action "Link to New Case" on Alert Details Page TF
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     And I create a new WLM case with following data and save
@@ -104,11 +94,6 @@ Feature: 05 TF Alert HO Workflows - 021 - Link to New Case on Under Investigatio
       | Status            | Under Investigation L2 |
       | Organization Unit | Intesa Sanpaolo        |
     And I select the non armament first not locked alert on All Alerts Page
-    And I select all checkboxes in All Matches tab on TF Alert Details Page
-    And I perform an Outcome action in All Matches tab on Alert Details Page
-    And I select "(01)" as Outcome in Outcome Window on Alert Details Page
-    And I fill and remember Comment on Alert Details Page TF
-    And I click save in Outcome Window on Alert Details Page TF
     And I assert that "Link to New Case" action is absent or not clickable
 
     Examples:
@@ -120,10 +105,6 @@ Feature: 05 TF Alert HO Workflows - 021 - Link to New Case on Under Investigatio
       | 0101800_tf_l1_supervisor             |
       | 0101800_tf_l2_fiuac_ho_checker       |
       | 0101800_tf_qa_team                   |
- #      | isp_am                               |
- #      | me_approver                          |
- #      | me_creator                           |
- # #      | nm_governance_2                      |
       | tf_compliance_audit                  |
       | tf_first_level_control               |
       | tf_governance_2                      |

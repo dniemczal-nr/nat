@@ -108,10 +108,6 @@ Feature: 05 TF Alert HO Workflows - 039 - Send back on Block Investigation L2 TF
       | 0101800_tf_l1_supervisor             |
       | 0101800_tf_l2_fiuac_ho_maker         |
       | 0101800_tf_qa_team                   |
- #      | isp_am                               |
- #      | me_approver                          |
- #      | me_creator                           |
- # #      | nm_governance_2                      |
       | tf_compliance_audit                  |
       | tf_first_level_control               |
       | tf_governance_2                      |

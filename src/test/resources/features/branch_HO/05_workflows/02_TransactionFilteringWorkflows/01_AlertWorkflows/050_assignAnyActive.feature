@@ -86,9 +86,6 @@ Feature: 05 TF Alert IC Workflows - 050 - Assign on any active TF alert
       | 0101800_tf_l2_fiuac_ho_maker   | To Be Escalated To L2 (S) |
       | 0101800_tf_l2_fiuac_ho_checker | Under Investigation L1    |
       | 0101800_tf_qa_team             | Under Investigation L2    |
-      # Out of scope for now
-#      | 0101800_tf_l2_fiuac_ho_checker | Linked                    |
-#      | 0101800_tf_l1_analyst_maker    | Pending RFI               |
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
     @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_04
@@ -119,11 +116,6 @@ Feature: 05 TF Alert IC Workflows - 050 - Assign on any active TF alert
       | Released L1 (M)             |
       | Released L1 (S)             |
       | Released L2                 |
-#      |  Closed - Massive closure |
-#      |  Linked – Blocked L2 |
-#      |  Linked – Released L2 |
-#      |  Match Excluded |
-#      |  Released (ME) |
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
     @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_04
@@ -146,10 +138,6 @@ Feature: 05 TF Alert IC Workflows - 050 - Assign on any active TF alert
       | user                                 |
       | 0101800_tf_competence_center_manager |
       | 0101800_tf_compliance_audit          |
- #      | isp_am                               |
- #      | me_approver                          |
- #      | me_creator                           |
- # #      | nm_governance_2                      |
       | tf_compliance_audit                  |
       | tf_first_level_control               |
       | tf_governance_2                      |

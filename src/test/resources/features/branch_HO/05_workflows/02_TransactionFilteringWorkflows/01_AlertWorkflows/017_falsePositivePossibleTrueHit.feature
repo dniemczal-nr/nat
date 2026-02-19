@@ -96,7 +96,6 @@ Feature: 05 TF Alert HO Workflows - 017 - False positive on Possible True Hit TF
     And I click save in Outcome Window on Alert Details Page TF
     And I assert that "False positive" action is absent or not clickable
 
-    # TODO: Update user to match HO environment
     Examples:
       | user                                 |
       | 0101800_tf_l1_analyst_maker          |
@@ -106,10 +105,6 @@ Feature: 05 TF Alert HO Workflows - 017 - False positive on Possible True Hit TF
       | 0101800_tf_l2_fiuac_ho_checker       |
       | 0101800_tf_l2_fiuac_ho_maker         |
       | 0101800_tf_qa_team                   |
- #      | isp_am                               |
- #      | me_approver                          |
- #      | me_creator                           |
- # #      | nm_governance_2                      |
       | tf_compliance_audit                  |
       | tf_first_level_control               |
       | tf_governance_2                      |

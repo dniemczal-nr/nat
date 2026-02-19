@@ -75,10 +75,6 @@ Feature: 05 TF Alert HO Workflows - 065 - Request information and info received 
       | Organization Unit | Intesa Sanpaolo       |
     And I select the non armament first not locked alert on All Alerts Page
     And I perform an Outcome action in All Matches tab on Alert Details Page
-#    And I select all checkboxes in All Matches tab on TF Alert Details Page
-#    And I select "(01)" as Outcome in Outcome Window on Alert Details Page
-#    And I fill and remember Comment on Alert Details Page TF
-#    And I click save in Outcome Window on Alert Details Page TF
     And I select key action "Request Info 847" on Alert Details Page TF without remembering the alert ID
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Pending RFI"
@@ -101,14 +97,6 @@ Feature: 05 TF Alert HO Workflows - 065 - Request information and info received 
       | tf_governance_2                      | Assigned               |
       | 0101800_tf_compliance_audit          | Assigned               |
       | tf_compliance_audit                  | Assigned               |
-#      | 0101800_tf_l2_fiuac_ho_checker       | False Positive            |
-#      | 0101800_tf_l2_fiuac_ho_maker         | Pending                   |
-#      | tf_first_level_control               | Possible True Hit         |
-#      | tf_second_level_control              | QA Review (WLM TF)        |
-#      | tf_third_level_control               | QA Review (WLM TF) (L2)   |
-#      | tf_governance_2                      | QA Review (WLM TF) (M)    |
-#      | 0101800_tf_compliance_audit          | Release Proposed L2 (M)   |
-#      | tf_compliance_audit                  | To Be Escalated To L2 (S) |
       | 0101800_tf_qa_team                   | Under Investigation L1 |
       | 0101800_tf_competence_center_manager | Under Investigation L2 |
 

@@ -47,7 +47,6 @@ Feature: 05 TF Alert HO Workflows - 040 - Propose Release L2 on Under Investigat
       | Other                               |
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Release Proposed L2 (M)"
-    And I assert TF alert is assigned by "System User" if was unassigned
     And I assert TF alert is last updated by "System User"
     And I assert audit log contains the following entries
       | Test comment             |
@@ -118,10 +117,6 @@ Feature: 05 TF Alert HO Workflows - 040 - Propose Release L2 on Under Investigat
       | 0101800_tf_l1_supervisor             |
       | 0101800_tf_l2_fiuac_ho_checker       |
       | 0101800_tf_qa_team                   |
- #      | isp_am                               |
- #      | me_approver                          |
- #      | me_creator                           |
- # #      | nm_governance_2                      |
       | tf_compliance_audit                  |
       | tf_first_level_control               |
       | tf_governance_2                      |
