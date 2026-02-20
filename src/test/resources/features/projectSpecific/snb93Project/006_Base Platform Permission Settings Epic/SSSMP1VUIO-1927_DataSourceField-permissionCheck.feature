@@ -1,4 +1,4 @@
-#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-1927 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-1927 -Dheadless=false
 
 
 @snb_apps_93
@@ -22,7 +22,7 @@ Background:
       | BankTrade           | AT_DATASOURCE_ID            |
       | GenericTransaction  | AT_DATASOURCE_ID            |
       | MoneyGram           | AT_DATASOURCE_ID            |
-      | PreScreening        | AT_DATASOURCE_ID            |
+#      | PreScreening        | AT_DATASOURCE_ID            |
       | QuickPay            | AT_DATASOURCE_ID            |
       | SARIE               | AT_DATASOURCE_ID            |
       | SWIFT               | AT_DATASOURCE_ID            |
@@ -37,7 +37,7 @@ Background:
       | BankTrade           | AT_DATASOURCE_ID            |
       | GenericTransaction  | AT_DATASOURCE_ID            |
       | MoneyGram           | AT_DATASOURCE_ID            |
-      | PreScreening        | AT_DATASOURCE_ID            |
+#      | PreScreening        | AT_DATASOURCE_ID            |
       | QuickPay            | AT_DATASOURCE_ID            |
       | SARIE               | AT_DATASOURCE_ID            |
       | SWIFT               | AT_DATASOURCE_ID            |

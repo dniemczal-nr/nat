@@ -1,10 +1,11 @@
-#mvn clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-1561 -Dheadless=false
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-1561 -Dheadless=false
 
 
 @snb_apps_93
 @snb_apps_93_2.02.0
 @SSSMP1VUIO-1561
 @snb_apps_93_002
+@snb_apps_93_mqe2e
 
 
 Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series

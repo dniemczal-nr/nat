@@ -1,4 +1,4 @@
-#clean verify -Dcucumber.filter.tags=@SNBFeature614 -Dbrowser=chrome -Dapplication.environment=snb_qa293 -Dapplication.hostname=snb93nds.qa.ui.1.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-614 -Dheadless=false
 
 
 
@@ -15,7 +15,7 @@ Feature: Front-end Sanity Checks & Unit Testing
   Scenario Outline: Verify login and logout functionality for user "<user>"
     When I log into NetReveal as "<user>"
     Then I assert that Home header is available
-    When I am logging out
+    Then I am logging out
     Then I assert that I am on the NetReveal LoginPage
     
     Examples:
