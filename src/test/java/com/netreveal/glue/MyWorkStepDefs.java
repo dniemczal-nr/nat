@@ -1,5 +1,6 @@
 package com.netreveal.glue;
 
+import com.netreveal.ErrorMessages;
 import com.netreveal.pages.menuItems.myWork.myAlerts.CreateAlertPage;
 import com.netreveal.pages.menuItems.myWork.myAlerts.MyAlertsPage;
 import com.netreveal.pages.menuItems.myWork.myCases.CreateCasePage;
@@ -18,6 +19,7 @@ import com.netreveal.support.Utils;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.testng.Assert;
 
 import java.util.List;
 import java.util.Map;
@@ -671,5 +673,11 @@ public class MyWorkStepDefs {
         simpleSupport.setCreateCaseList(list);
         createCasePage = CreateCasePage.initCreateCasePage();
         createCasePage.linkToNewCaseCreateWLM(simpleSupport.getCreateCase());
+    }
+
+    @Then("^I assert no alert should be displayed on the alert search page$")
+    public void iAssertNoAlertShouldBeDisplayed() {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        Assert.assertEquals(myAlertsPage.getNoAlertRecordText(), ErrorMessages.NO_ALERT_RECORD);
     }
 }

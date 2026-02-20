@@ -12,4 +12,6 @@ public class ErrorMessages {
     public static final String EMPTY_NOTES_WARNING = "CFG-10059 - There were validation errors, see below.\n"
             + "CFG-10021 - Note is mandatory.";
 
+    public static final String NO_ALERT_RECORD = "No records found";
+
 }
