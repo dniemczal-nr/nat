@@ -5,7 +5,7 @@
 @SSSMP1VUIO-1357
 @SSSMP1VUIO-1358
 @snb_apps_93
-@snb_apps_93_2.3.0
+@snb_apps_93_2.02.0
 #Moving for the time saving to snb_apps_93_005
 @snb_apps_93_005
 
