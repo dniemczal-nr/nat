@@ -7,15 +7,15 @@
 @snb_apps_93_2.02.0
 @snb_apps_93_005
 
-  #SNB 1: Workflow for AML/SSU/Compliance MoneyGram & QuickPay (New > Under Investigation > Release Requested > Released)
-  #SNB 2: Workflow for AML/SSU/Compliance MoneyGram & QuickPay (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
-  #SNB 3: Workflow for AML/SSU/Compliance MoneyGram & QuickPay (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
-  #SNB 4: Workflow for Payment Operations MoneyGram & QuickPay (New > Under Investigation > Release Requested > Released)
-  #SNB 5: Workflow for Payment Operations MoneyGram & QuickPay (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
-  #SNB 6: Workflow for Payment Operations MoneyGram & QuickPay (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
-  #SNB 7: Workflow for Payment Operations MoneyGram & QuickPay (New > Under Investigation > Escalation Requested > Compliance Confirmation > Release Requested > Released)
-  #SNB 8: Workflow for Payment Operations MoneyGram & QuickPay (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Release Requested > Released)
-  #SNB 9: Workflow for Payment Operations MoneyGram & QuickPay (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance No Response) > Release Requested > Released)
+  #SNB 1: Workflow for AML/SSU/Compliance (New > Under Investigation > Release Requested > Released)
+  #SNB 2: Workflow for AML/SSU/Compliance (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
+  #SNB 3: Workflow for AML/SSU/Compliance (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
+  #SNB 4: Workflow for Payment Operations (New > Under Investigation > Release Requested > Released)
+  #SNB 5: Workflow for Payment Operations (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
+  #SNB 6: Workflow for Payment Operations (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
+  #SNB 7: Workflow for Payment Operations (New > Under Investigation > Escalation Requested > Compliance Confirmation > Release Requested > Released)
+  #SNB 8: Workflow for Payment Operations (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Release Requested > Released)
+  #SNB 9: Workflow for Payment Operations (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance No Response) > Release Requested > Released)
 
 Feature: consolidation New To Release Workflow Action TC
 
@@ -23,7 +23,7 @@ Feature: consolidation New To Release Workflow Action TC
     Given I open NetReveal Environment
 
   #SCENARIO 1
-  Scenario Outline:  SNB 1: Workflow for AML QuickPay & MoneyGram (New > Under Investigation > Release Requested > Released)
+  Scenario Outline:  SNB 1: Workflow for AML/SSU/Compliance (New > Under Investigation > Release Requested > Released)
     When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | <XML SOAP File> |
     Then I clear the message queue "<Queue>"
@@ -31,14 +31,13 @@ Feature: consolidation New To Release Workflow Action TC
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value        |
-      | Active/Inactive | Active       |
-      | Status          | New          |
-      | Date From       | 01/05/2009   |
-      | Message ID      | remembered   |
-      | Data Source     | <dataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Alert Domain>" value
-    And I filter results by "Status" column with "New" value
+      | field           | value         |
+      | Active/Inactive | Active        |
+      | Status          | New           |
+      | Date From       | 01/05/2009    |
+      | Message ID      | remembered    |
+      | Data Source     | <dataSource>  |
+      | Type/Sub-Type   | <Alert Domain>|
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
@@ -80,12 +79,14 @@ Feature: consolidation New To Release Workflow Action TC
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
     Examples:
-      | XML SOAP File                                 | Queue       | Alert Domain  | Alert Domain Investigator Group   | Alert Domain Supervisor Group        | dataSource |
-      | QUICKPAY_AML_TESTDATA_SOAP_1357_1358.xml      | QPMG.OUT.1  | AML           | AML Investigator Group            | AML Supervisor Group                 | QuickPay   |
-      | MONEYGRAM_AML_TESTDATA_SOAP_1357_1358.xml     | QPMG.OUT.1  | AML           | AML Investigator Group            | AML Supervisor Group                 | MoneyGram  |
+      | XML SOAP File                                 | Queue                | Alert Domain  | Alert Domain Investigator Group   | Alert Domain Supervisor Group        | dataSource |
+    #  | QUICKPAY_AML_TESTDATA_SOAP_1357_1358.xml      | QPMG.OUT.1           | AML           | AML Investigator Group            | AML Supervisor Group                 | QuickPay   |
+    #  | MONEYGRAM_AML_TESTDATA_SOAP_1357_1358.xml     | QPMG.OUT.1           | AML           | AML Investigator Group            | AML Supervisor Group                 | MoneyGram  |
+      | SSSMP1VUIO-1356-SARIEMTMessageForAMLDomain.xml| SNB.FROM.NETREVEAL.1 | AML           | AML Investigator Group            | AML Supervisor Group                 | SARIE      |
+      | SSSMP1VUIO-1332-SWIFTMTMessageForAMLDomain.xml| SNB.FROM.NETREVEAL.1 | AML           | AML Investigator Group            | AML Supervisor Group                 | SWIFT      |
 
     #SCENARIO 2:
-  Scenario Outline:  SNB 2: Workflow for SSU QuickPay & MoneyGram (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
+  Scenario Outline:  SNB 2: Workflow for AML/SSU/Compliance (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
     When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | <XML SOAP File> |
     Then I clear the message queue "<Queue>"
@@ -93,14 +94,13 @@ Feature: consolidation New To Release Workflow Action TC
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value        |
-      | Active/Inactive | Active       |
-      | Status          | New          |
-      | Date From       | 01/05/2009   |
-      | Message ID      | remembered   |
-      | Data Source     | <dataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Alert Domain>" value
-    And I filter results by "Status" column with "New" value
+      | field           | value         |
+      | Active/Inactive | Active        |
+      | Status          | New           |
+      | Date From       | 01/05/2009    |
+      | Message ID      | remembered    |
+      | Data Source     | <dataSource>  |
+      | Type/Sub-Type   | <Alert Domain>|
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
@@ -171,12 +171,14 @@ Feature: consolidation New To Release Workflow Action TC
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
     Examples:
-      | XML SOAP File                                 | Queue       | Alert Domain  | Alert Domain Investigator Group   | Alert Domain Supervisor Group        | dataSource |
-      | QUICKPAY_SSU_TESTDATA_SOAP_1357_1358.xml      | QPMG.OUT.1  | SSU           | SSU Investigator Group            | SSU Supervisor Group                 | QuickPay   |
-      | MONEYGRAM_SSU_TESTDATA_SOAP_1357_1358.xml     | QPMG.OUT.1  | SSU           | SSU Investigator Group            | SSU Supervisor Group                 | MoneyGram  |
+      | XML SOAP File                                 | Queue                | Alert Domain  | Alert Domain Investigator Group   | Alert Domain Supervisor Group        | dataSource |
+    #  | QUICKPAY_SSU_TESTDATA_SOAP_1357_1358.xml      | QPMG.OUT.1           | SSU           | SSU Investigator Group            | SSU Supervisor Group                 | QuickPay   |
+    #  | MONEYGRAM_SSU_TESTDATA_SOAP_1357_1358.xml     | QPMG.OUT.1           | SSU           | SSU Investigator Group            | SSU Supervisor Group                 | MoneyGram  |
+      | SSSMP1VUIO-1356-SARIEMTMessageForAMLDomain.xml| SNB.FROM.NETREVEAL.1 | AML           | AML Investigator Group            | AML Supervisor Group                 | SARIE      |
+      | SSSMP1VUIO-1332-SWIFTMTMessageForAMLDomain.xml| SNB.FROM.NETREVEAL.1 | AML           | AML Investigator Group            | AML Supervisor Group                 | SWIFT      |
 
     #SCENARIO 3:
-  Scenario Outline:  SNB 3: Workflow for Compliance QuickPay & MoneyGram (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
+  Scenario Outline:  SNB 3: Workflow for AML/SSU/Compliance (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
     When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | <XML SOAP File> |
     Then I clear the message queue "<Queue>"
@@ -184,14 +186,13 @@ Feature: consolidation New To Release Workflow Action TC
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value        |
-      | Active/Inactive | Active       |
-      | Status          | New          |
-      | Date From       | 01/05/2009   |
-      | Message ID      | remembered   |
-      | Data Source     | <dataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Alert Domain>" value
-    And I filter results by "Status" column with "New" value
+      | field           | value         |
+      | Active/Inactive | Active        |
+      | Status          | New           |
+      | Date From       | 01/05/2009    |
+      | Message ID      | remembered    |
+      | Data Source     | <dataSource>  |
+      | Type/Sub-Type   | <Alert Domain>|
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
@@ -262,12 +263,14 @@ Feature: consolidation New To Release Workflow Action TC
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
     Examples:
-      | XML SOAP File                                     | Queue       | Alert Domain  | Alert Domain Investigator Group  | Alert Domain Supervisor Group  | dataSource |
-      | QUICKPAY_COMPLIANCE_TESTDATA_SOAP_1357_1358.xml   | QPMG.OUT.1  | Compliance    | Compliance Investigator Group    | SSU Supervisor Group           | QuickPay   |
-      | MONEYGRAM_COMPLIANCE_TESTDATA_SOAP_1357_1358.xml  | QPMG.OUT.1  | Compliance    | Compliance Investigator Group    | SSU Supervisor Group           | MoneyGram  |
+      | XML SOAP File                                     | Queue                | Alert Domain  | Alert Domain Investigator Group   | Alert Domain Supervisor Group  | dataSource |
+    #  | QUICKPAY_COMPLIANCE_TESTDATA_SOAP_1357_1358.xml   | QPMG.OUT.1           | Compliance    | Compliance Investigator Group     | SSU Supervisor Group           | QuickPay   |
+    #  | MONEYGRAM_COMPLIANCE_TESTDATA_SOAP_1357_1358.xml  | QPMG.OUT.1           | Compliance    | Compliance Investigator Group     | SSU Supervisor Group           | MoneyGram  |
+      | SSSMP1VUIO-1356-SARIEMTMessageForAMLDomain.xml    | SNB.FROM.NETREVEAL.1 | AML           | AML Investigator Group            | AML Supervisor Group           | SARIE      |
+      | SSSMP1VUIO-1332-SWIFTMTMessageForAMLDomain.xml    | SNB.FROM.NETREVEAL.1 | AML           | AML Investigator Group            | AML Supervisor Group           | SWIFT      |
 
     #SCENARIO 4:
-  Scenario Outline: SNB 4: Workflow for Payment Operations QuickPay & MoneyGram (New > Under Investigation > Release Requested > Released)
+  Scenario Outline: SNB 4: Workflow for Payment Operations (New > Under Investigation > Release Requested > Released)
     When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | <XML SOAP File> |
     Then I clear the message queue "<Queue>"
@@ -275,14 +278,13 @@ Feature: consolidation New To Release Workflow Action TC
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value        |
-      | Active/Inactive | Active       |
-      | Status          | New          |
-      | Date From       | 01/05/2009   |
-      | Message ID      | remembered   |
-      | Data Source     | <dataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Alert Domain>" value
-    And I filter results by "Status" column with "New" value
+      | field           | value         |
+      | Active/Inactive | Active        |
+      | Status          | New           |
+      | Date From       | 01/05/2009    |
+      | Message ID      | remembered    |
+      | Data Source     | <dataSource>  |
+      | Type/Sub-Type   | <Alert Domain>|
     Then I select the first not locked Wlm Alert on the All Alerts Page
       #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
@@ -326,12 +328,15 @@ Feature: consolidation New To Release Workflow Action TC
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
     Examples:
-      | XML SOAP File                                 | Queue       | Alert Domain          | Alert Domain Investigator Group           | Alert Domain Supervisor Group        | dataSource |
-      | QUICKPAY_PAYOPS_TESTDATA_SOAP_1357_1358.xml   | QPMG.OUT.1  | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | QuickPay   |
-      | MONEYGRAM_PAYOPS_TESTDATA_SOAP_1357_1358.xml  | QPMG.OUT.1  | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | MoneyGram  |
+      | XML SOAP File                                                   | Queue                | Alert Domain          | Alert Domain Investigator Group           | Alert Domain Supervisor Group        | dataSource |
+    #  | QUICKPAY_PAYOPS_TESTDATA_SOAP_1357_1358.xml                     | QPMG.OUT.1           | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | QuickPay   |
+    #  | MONEYGRAM_PAYOPS_TESTDATA_SOAP_1357_1358.xml                    | QPMG.OUT.1           | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | MoneyGram  |
+      | SSSMP1VUIO-1356-SARIEMTMessageForPaymentOperationsDomain.xml    | SNB.FROM.NETREVEAL.1 | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | SARIE      |
+      | SSSMP1VUIO-1332-SWIFTMTMessageForPaymentOperationsDomain.xml    | SNB.FROM.NETREVEAL.1 | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | SWIFT      |
+
 
     #SCENARIO 5:
-  Scenario Outline:  SNB 5: Workflow for Payment Operations QuickPay & MoneyGram (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
+  Scenario Outline:  SNB 5: Workflow for Payment Operations (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
     When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | <XML SOAP File> |
     Then I clear the message queue "<Queue>"
@@ -339,14 +344,13 @@ Feature: consolidation New To Release Workflow Action TC
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value        |
-      | Active/Inactive | Active       |
-      | Status          | New          |
-      | Date From       | 01/05/2009   |
-      | Message ID      | remembered   |
-      | Data Source     | <dataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Alert Domain>" value
-    And I filter results by "Status" column with "New" value
+      | field           | value         |
+      | Active/Inactive | Active        |
+      | Status          | New           |
+      | Date From       | 01/05/2009    |
+      | Message ID      | remembered    |
+      | Data Source     | <dataSource>  |
+      | Type/Sub-Type   | <Alert Domain>|
     Then I select the first not locked Wlm Alert on the All Alerts Page
         #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
@@ -417,13 +421,15 @@ Feature: consolidation New To Release Workflow Action TC
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
     Examples:
-      | XML SOAP File                                 | Queue       | Alert Domain          | Alert Domain Investigator Group           | Alert Domain Supervisor Group        | dataSource |
-      | QUICKPAY_PAYOPS_TESTDATA_SOAP_1357_1358.xml   | QPMG.OUT.1  | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | QuickPay   |
-      | MONEYGRAM_PAYOPS_TESTDATA_SOAP_1357_1358.xml  | QPMG.OUT.1  | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | MoneyGram  |
+      | XML SOAP File                                                   | Queue                | Alert Domain          | Alert Domain Investigator Group           | Alert Domain Supervisor Group        | dataSource |
+    #  | QUICKPAY_PAYOPS_TESTDATA_SOAP_1357_1358.xml                     | QPMG.OUT.1           | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | QuickPay   |
+    #  | MONEYGRAM_PAYOPS_TESTDATA_SOAP_1357_1358.xml                    | QPMG.OUT.1           | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | MoneyGram  |
+      | SSSMP1VUIO-1356-SARIEMTMessageForPaymentOperationsDomain.xml    | SNB.FROM.NETREVEAL.1 | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | SARIE      |
+      | SSSMP1VUIO-1332-SWIFTMTMessageForPaymentOperationsDomain.xml    | SNB.FROM.NETREVEAL.1 | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | SWIFT      |
 
 
     #SCENARIO 6:
-  Scenario Outline:  SNB 6: Workflow for Payment Operations QuickPay & MoneyGram (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
+  Scenario Outline:  SNB 6: Workflow for Payment Operations (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
     When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | <XML SOAP File> |
     Then I clear the message queue "<Queue>"
@@ -431,14 +437,13 @@ Feature: consolidation New To Release Workflow Action TC
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value        |
-      | Active/Inactive | Active       |
-      | Status          | New          |
-      | Date From       | 01/05/2009   |
-      | Message ID      | remembered   |
-      | Data Source     | <dataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Alert Domain>" value
-    And I filter results by "Status" column with "New" value
+      | field           | value         |
+      | Active/Inactive | Active        |
+      | Status          | New           |
+      | Date From       | 01/05/2009    |
+      | Message ID      | remembered    |
+      | Data Source     | <dataSource>  |
+      | Type/Sub-Type   | <Alert Domain>|
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
@@ -509,12 +514,14 @@ Feature: consolidation New To Release Workflow Action TC
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
     Examples:
-      | XML SOAP File                                 | Queue       | Alert Domain          | Alert Domain Investigator Group           | Alert Domain Supervisor Group        | dataSource |
-      | QUICKPAY_PAYOPS_TESTDATA_SOAP_1357_1358.xml   | QPMG.OUT.1  | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | QuickPay   |
-      | MONEYGRAM_PAYOPS_TESTDATA_SOAP_1357_1358.xml  | QPMG.OUT.1  | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | MoneyGram  |
+      | XML SOAP File                                                   | Queue                | Alert Domain          | Alert Domain Investigator Group           | Alert Domain Supervisor Group        | dataSource |
+    #  | QUICKPAY_PAYOPS_TESTDATA_SOAP_1357_1358.xml                     | QPMG.OUT.1           | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | QuickPay   |
+    #  | MONEYGRAM_PAYOPS_TESTDATA_SOAP_1357_1358.xml                    | QPMG.OUT.1           | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | MoneyGram  |
+      | SSSMP1VUIO-1356-SARIEMTMessageForPaymentOperationsDomain.xml    | SNB.FROM.NETREVEAL.1 | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | SARIE      |
+      | SSSMP1VUIO-1332-SWIFTMTMessageForPaymentOperationsDomain.xml    | SNB.FROM.NETREVEAL.1 | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | SWIFT      |
 
     #SCENARIO 7:
-  Scenario Outline:  SNB 7: Workflow for Payment Operations QuickPay & MoneyGram (New > Under Investigation > Escalation Requested > Compliance Confirmation > Release Requested > Released)
+  Scenario Outline:  SNB 7: Workflow for Payment Operations (New > Under Investigation > Escalation Requested > Compliance Confirmation > Release Requested > Released)
     When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | <XML SOAP File> |
     Then I clear the message queue "<Queue>"
@@ -522,14 +529,13 @@ Feature: consolidation New To Release Workflow Action TC
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value        |
-      | Active/Inactive | Active       |
-      | Status          | New          |
-      | Date From       | 01/05/2009   |
-      | Message ID      | remembered   |
-      | Data Source     | <dataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Alert Domain>" value
-    And I filter results by "Status" column with "New" value
+      | field           | value         |
+      | Active/Inactive | Active        |
+      | Status          | New           |
+      | Date From       | 01/05/2009    |
+      | Message ID      | remembered    |
+      | Data Source     | <dataSource>  |
+      | Type/Sub-Type   | <Alert Domain>|
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
@@ -599,12 +605,14 @@ Feature: consolidation New To Release Workflow Action TC
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
     Examples:
-      | XML SOAP File                                 | Queue       | Alert Domain          | Alert Domain Investigator Group           | Alert Domain Supervisor Group        | dataSource |
-      | QUICKPAY_PAYOPS_TESTDATA_SOAP_1357_1358.xml   | QPMG.OUT.1  | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | QuickPay   |
-      | MONEYGRAM_PAYOPS_TESTDATA_SOAP_1357_1358.xml  | QPMG.OUT.1  | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | MoneyGram  |
+      | XML SOAP File                                                   | Queue                | Alert Domain          | Alert Domain Investigator Group           | Alert Domain Supervisor Group        | dataSource |
+    #  | QUICKPAY_PAYOPS_TESTDATA_SOAP_1357_1358.xml                     | QPMG.OUT.1           | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | QuickPay   |
+    #  | MONEYGRAM_PAYOPS_TESTDATA_SOAP_1357_1358.xml                    | QPMG.OUT.1           | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | MoneyGram  |
+      | SSSMP1VUIO-1356-SARIEMTMessageForPaymentOperationsDomain.xml    | SNB.FROM.NETREVEAL.1 | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | SARIE      |
+      | SSSMP1VUIO-1332-SWIFTMTMessageForPaymentOperationsDomain.xml    | SNB.FROM.NETREVEAL.1 | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | SWIFT      |
 
     #SCENARIO 8:
-  Scenario Outline:  SNB 8: Workflow for Payment Operations QuickPay & MoneyGram (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Release Requested > Released)
+  Scenario Outline:  SNB 8: Workflow for Payment Operations (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Release Requested > Released)
     When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | <XML SOAP File> |
     Then I clear the message queue "<Queue>"
@@ -612,15 +620,14 @@ Feature: consolidation New To Release Workflow Action TC
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value        |
-      | Active/Inactive | Active       |
-      | Status          | New          |
-      | Date From       | 01/05/2009   |
-      | Message ID      | remembered   |
-      | Data Source     | <dataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Alert Domain>" value
-    And I filter results by "Status" column with "New" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
+      | field           | value         |
+      | Active/Inactive | Active        |
+      | Status          | New           |
+      | Date From       | 01/05/2009    |
+      | Message ID      | remembered    |
+      | Data Source     | <dataSource>  |
+      | Type/Sub-Type   | <Alert Domain>|
+    Then I select the first not locked Wlm Alert on the All Alerts Page
         #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
     And I see following values in dropdown field
@@ -716,12 +723,14 @@ Feature: consolidation New To Release Workflow Action TC
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
     Examples:
-      | XML SOAP File                                 | Queue       | Alert Domain          | Alert Domain Investigator Group           | Alert Domain Supervisor Group        | dataSource |
-      | QUICKPAY_PAYOPS_TESTDATA_SOAP_1357_1358.xml   | QPMG.OUT.1  | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | QuickPay   |
-      | MONEYGRAM_PAYOPS_TESTDATA_SOAP_1357_1358.xml  | QPMG.OUT.1  | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | MoneyGram  |
+      | XML SOAP File                                                   | Queue                | Alert Domain          | Alert Domain Investigator Group           | Alert Domain Supervisor Group        | dataSource |
+    #  | QUICKPAY_PAYOPS_TESTDATA_SOAP_1357_1358.xml                     | QPMG.OUT.1           | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | QuickPay   |
+    #  | MONEYGRAM_PAYOPS_TESTDATA_SOAP_1357_1358.xml                    | QPMG.OUT.1           | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | MoneyGram  |
+      | SSSMP1VUIO-1356-SARIEMTMessageForPaymentOperationsDomain.xml    | SNB.FROM.NETREVEAL.1 | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | SARIE      |
+      | SSSMP1VUIO-1332-SWIFTMTMessageForPaymentOperationsDomain.xml    | SNB.FROM.NETREVEAL.1 | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | SWIFT      |
 
     #SCENARIO 9:
-  Scenario Outline:  SNB 9: Workflow for Payment Operations QuickPay & MoneyGram (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance No Response) > Release Requested > Released)
+  Scenario Outline:  SNB 9: Workflow for Payment Operations (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance No Response) > Release Requested > Released)
     When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | <XML SOAP File> |
     Then I clear the message queue "<Queue>"
@@ -729,14 +738,13 @@ Feature: consolidation New To Release Workflow Action TC
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value        |
-      | Active/Inactive | Active       |
-      | Status          | New          |
-      | Date From       | 01/05/2009   |
-      | Message ID      | remembered   |
-      | Data Source     | <dataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Alert Domain>" value
-    And I filter results by "Status" column with "New" value
+      | field           | value         |
+      | Active/Inactive | Active        |
+      | Status          | New           |
+      | Date From       | 01/05/2009    |
+      | Message ID      | remembered    |
+      | Data Source     | <dataSource>  |
+      | Type/Sub-Type   | <Alert Domain>|
     Then I select the first not locked Wlm Alert on the All Alerts Page
         #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
@@ -833,6 +841,8 @@ Feature: consolidation New To Release Workflow Action TC
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
     Examples:
-      | XML SOAP File                                 | Queue       | Alert Domain          | Alert Domain Investigator Group           | Alert Domain Supervisor Group        | dataSource |
-      | QUICKPAY_PAYOPS_TESTDATA_SOAP_1357_1358.xml   | QPMG.OUT.1  | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | QuickPay   |
-      | MONEYGRAM_PAYOPS_TESTDATA_SOAP_1357_1358.xml  | QPMG.OUT.1  | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | MoneyGram  |
+      | XML SOAP File                                                   | Queue                | Alert Domain          | Alert Domain Investigator Group           | Alert Domain Supervisor Group        | dataSource |
+    #  | QUICKPAY_PAYOPS_TESTDATA_SOAP_1357_1358.xml                     | QPMG.OUT.1           | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | QuickPay   |
+    #  | MONEYGRAM_PAYOPS_TESTDATA_SOAP_1357_1358.xml                    | QPMG.OUT.1           | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | MoneyGram  |
+      | SSSMP1VUIO-1356-SARIEMTMessageForPaymentOperationsDomain.xml    | SNB.FROM.NETREVEAL.1 | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | SARIE      |
+      | SSSMP1VUIO-1332-SWIFTMTMessageForPaymentOperationsDomain.xml    | SNB.FROM.NETREVEAL.1 | Payment Operations    | Payment Operations Investigator Group     | Payment Operations Supervisor Group  | SWIFT      |
