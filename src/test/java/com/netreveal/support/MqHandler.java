@@ -315,6 +315,7 @@ public class MqHandler {
             // Check if any of our sent messages ended up in DLQ
             java.util.List<String> foundInDlq = new java.util.ArrayList<>();
             for (String dlqMsg : dlqMessages) {
+                if (dlqMsg == null) { continue; } // Skip null messages
                 for (String msgId : messageIds) {
                     if (dlqMsg.contains(msgId)) {
                         foundInDlq.add(msgId);
@@ -458,4 +459,3 @@ public class MqHandler {
         }
     }
 }
-
