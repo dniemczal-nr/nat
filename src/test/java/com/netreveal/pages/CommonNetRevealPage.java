@@ -40,6 +40,12 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     private WebElement notificationMessage;
     @FindBy(xpath = "//nav[contains(@id,'mainMenu')]")
     private WebElement navigationMenu;
+    @FindBy(xpath = "//a[contains(@id,'import')]")
+    private WebElement importList;
+    @FindBy(xpath = "//a[contains(@id,'export')]")
+    private WebElement exportList;
+    @FindBy(xpath = "//a[contains(@id,'addrow')]")
+    private WebElement addRow;
 
     public static CommonNetRevealPage initCommonNetRevealPage() {
         return (CommonNetRevealPage) new CommonNetRevealPage().get();
@@ -195,5 +201,17 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
             logger.info("No element: " + submenuText);
         }
         return toReturn;
+    }
+
+    public void clickImportButton() {
+        waits.waitForElementToBeClickableAndClick(importList);
+    }
+
+    public void clickExportButton() {
+        waits.waitForElementToBeClickableAndClick(exportList);
+    }
+
+    public void clickAddRowButton() {
+        waits.waitForElementToBeClickableAndClick(addRow);
     }
 }
