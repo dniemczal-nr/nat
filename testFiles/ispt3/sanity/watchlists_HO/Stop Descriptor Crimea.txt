@@ -187,3 +187,4 @@ ID|LIST NAME|ACTIVATION FLAG|LAST NAME|FIRST NAME|ACTIVATION FROM|ACTIVATION TO|
 304||Y|||||%50_text%||||||||||||||||||||||||||||||
 305||Y||||||||||||||||||||||||||||||||||%51_bic%%51_bic11%|
 306||Y||||||||||||||||||||||||||||||||||%85_bic%%85_bic11%|
+307||Y||alotoftexttomakeitprettymuchimpossibleforfalsepositive|||||||||||||||||||||||||||||||||
