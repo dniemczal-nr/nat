@@ -26,15 +26,15 @@ Feature: SNBV8-2761 Automated Tests for acquisition of Historical Owners
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
     Then I see values in customer summary section:
-      | VALUE                               | FIELD                  |
-      | Emily Brown                         | CUST_NAME              |
-      | MIG_SR-OWN-0018EB                   | CUSTOMER_SOURCE_REF_ID |
-      | 200 King St, Toronto, Canada    UNK | ADDRESS_FULL           |
-      | +123 44455588                       | PHONE                  |
-      | SR-OWN-0018EB                       | TAX_NUMBER             |
-      | 13/11/1989                          | DATE_OF_BIRTH          |
-      | 13/06/2024                          | ACQUISITION_DATE       |
-      | Canada                              | NATIONALITY            |
+      | VALUE                              | FIELD                  |
+      | Emily Brown                        | CUST_NAME              |
+      | MIG_SR-OWN-0018EB                  | CUSTOMER_SOURCE_REF_ID |
+      | 200 King St, Toronto, Canada    CA | ADDRESS_FULL           |
+      | +123 44455588                      | PHONE                  |
+      | SR-OWN-0018EB                      | TAX_NUMBER             |
+      | 13/11/1989                         | DATE_OF_BIRTH          |
+      | 13/06/2024                         | ACQUISITION_DATE       |
+      | Canada                             | NATIONALITY            |
     When I click popup field by id: "EIM_CustomerTaxNumbersRO"
     Then I see following values in fields in popup section with name: "SNB_EIM_CustomerTaxNumbersROForm"
       | FIELD NAME                   | VALUE                   |
@@ -47,9 +47,22 @@ Feature: SNBV8-2761 Automated Tests for acquisition of Historical Owners
     When I click on tab with text: "Subjects"
     Then I see value: "SR-OWN-CUS-18" in column: "CIF" in row: "1" in table id: "EIM_CustomerAssociatedCustomers"
     And I see value: "Natsuki Hoshino" in column: "Name" in row: "1" in table id: "EIM_CustomerAssociatedCustomers"
-    And I see value: "Growth" in column: "Segment" in row: "1" in table id: "EIM_CustomerAssociatedCustomers"
     And I see value: "RETAIL" in column: "Customer Category" in row: "1" in table id: "EIM_CustomerAssociatedCustomers"
     And I see value: "Child Corporation" in column: "Parent/Child of main Subject" in row: "1" in table id: "EIM_CustomerAssociatedCustomers"
+    When I click on tab with text: "Alerts"
+    And I wait here for: "2" seconds
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
+    And I get Alert ID from main content on WLM Alert Details Page
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I search remembered Alert on All Alerts Page
+    And I select the first available alert on All Alerts Page
+    And I click on tab with label: "Subject Details"
+    Then I see following values in Subject Details on Alert Details screen
+      | FIELD_NAME         | VALUE             |
+      | SUBJECT_NAME       | Emily Brown       |
+      | SUBJECT_SRC_REF_ID | MIG_SR-OWN-0018EB |
+      | SUBJECT_TAX_NUMBER | SR-OWN-0018EB     |
 
     Examples:
       | user  | cust_id           |
@@ -74,15 +87,15 @@ Feature: SNBV8-2761 Automated Tests for acquisition of Historical Owners
     And I select the first available Customer on Customers Page with waits
     And I wait here for: "2" seconds
     Then I see values in customer summary section:
-      | VALUE                               | FIELD                  |
-      | Emily Brown                         | CUST_NAME              |
-      | MIG_CHG-OWN-0018EB                  | CUSTOMER_SOURCE_REF_ID |
-      | 200 King St, Toronto, Canada    UNK | ADDRESS_FULL           |
-      | +123 44455588                       | PHONE                  |
-      | SR-OWN-0018EB                       | TAX_NUMBER             |
-      | 13/11/1989                          | DATE_OF_BIRTH          |
-      | 13/06/2024                          | ACQUISITION_DATE       |
-      | Canada                              | NATIONALITY            |
+      | VALUE                              | FIELD                  |
+      | Emily Brown                        | CUST_NAME              |
+      | MIG_CHG-OWN-0018EB                 | CUSTOMER_SOURCE_REF_ID |
+      | 200 King St, Toronto, Canada    CA | ADDRESS_FULL           |
+      | +123 44455588                      | PHONE                  |
+      | SR-OWN-0018EB                      | TAX_NUMBER             |
+      | 13/11/1989                         | DATE_OF_BIRTH          |
+      | 13/06/2024                         | ACQUISITION_DATE       |
+      | Canada                             | NATIONALITY            |
     When I click popup field by id: "EIM_CustomerTaxNumbersRO"
     Then I see following values in fields in popup section with name: "SNB_EIM_CustomerTaxNumbersROForm"
       | FIELD NAME                   | VALUE                   |
@@ -95,7 +108,6 @@ Feature: SNBV8-2761 Automated Tests for acquisition of Historical Owners
     When I click on tab with text: "Subjects"
     Then I see value: "SR-OWN-CUS-18" in column: "CIF" in row: "1" in table id: "EIM_CustomerAssociatedCustomers"
     And I see value: "Natsuki Hoshino" in column: "Name" in row: "1" in table id: "EIM_CustomerAssociatedCustomers"
-    And I see value: "Growth" in column: "Segment" in row: "1" in table id: "EIM_CustomerAssociatedCustomers"
     And I see value: "RETAIL" in column: "Customer Category" in row: "1" in table id: "EIM_CustomerAssociatedCustomers"
     And I see value: "Child Corporation" in column: "Parent/Child of main Subject" in row: "1" in table id: "EIM_CustomerAssociatedCustomers"
     When I click on tab with text: "Alerts"

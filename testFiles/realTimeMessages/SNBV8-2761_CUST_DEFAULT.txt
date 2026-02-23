@@ -10,18 +10,18 @@
 				<OrgUnitCode>SNBAMLMAIN</OrgUnitCode>
 				<CustomerSourceRefId>MIG_SR-OWN-0018EB</CustomerSourceRefId>
 				<CustomerName>Emily Brown</CustomerName>
-				<CountryOfResidence>UNK</CountryOfResidence>
-				<CountryOfOrigin>UNK</CountryOfOrigin>
+				<CountryOfResidence>CA</CountryOfResidence>
+				<CountryOfOrigin>CA</CountryOfOrigin>
 				<NationalityCode>CA</NationalityCode>
 				<CustomerTypeCode>UNK</CustomerTypeCode>
-				<CustomerStatusCode>UNK</CustomerStatusCode>
+				<CustomerStatusCode>ACTIVE</CustomerStatusCode>
 				<PersonTitle>01</PersonTitle>
 				<FirstName>Emily</FirstName>
 				<MiddleNames></MiddleNames>
 				<LastName>Brown</LastName>
 				<Suffix/>
 				<CompanyName/>
-				<CompanyForm>001</CompanyForm>
+				<CompanyForm></CompanyForm>
 				<RegisteredNumber>SR-OWNER-UNN-4343434343</RegisteredNumber>
 				<IncorporationDate/>
 				<IncorporationCountryCode/>
@@ -36,7 +36,7 @@
 				<City/>
 				<PostalCode/>
 				<PlaceofBirth></PlaceofBirth>
-				<GenderCode/>
+				<GenderCode>GN0001</GenderCode>
 				<PrimeBranchId>00051</PrimeBranchId>
 				<RelationshipMgrId>99924</RelationshipMgrId>
 				<EmployeeFlag>N</EmployeeFlag>
@@ -90,7 +90,7 @@
 				<OwnAffiliateFlag/>
 				<MarketingServiceLevel/>
 				<SanctionedFlag/>
-				<PepType>N</PepType>
+				<PepType/>
 				<PepRelatedFlag>N</PepRelatedFlag>
 				<AddressValidFrom/>
 				<AddressValidTo/>
@@ -109,6 +109,26 @@
 				<BusinessClassificationSystem/>
 				<CustomerChannelRemoteFlag/>
 				<AdverseMediaFlag/>
+				<ConnectedParties>
+					<ConnectedParty>
+					<RunTimestamp>20241105035618</RunTimestamp>
+					<CustomerSourceUniqueId>SR-OWN-CUS-18</CustomerSourceUniqueId>
+					<CustomerSourceRefId>SR-OWN-CUS-18</CustomerSourceRefId>
+					<OrgUnitCode>SNBAMLMAIN</OrgUnitCode>
+					<CustomerName>Natsuki Hoshino</CustomerName>
+					<CustomerNameArabic></CustomerNameArabic>
+					<CountryOfResidence>JP</CountryOfResidence>
+					<CountryOfOrigin>JP</CountryOfOrigin>
+					<NationalityCode>JP</NationalityCode>
+					<CustomerTypeCode>P</CustomerTypeCode>
+					<CustomerStatusCode>ACTIVE</CustomerStatusCode>
+					<LinkType>Beneficiary</LinkType>
+					<PercentageOwnership>50</PercentageOwnership>
+					<UltimateBeneficialOwnerFlag>Y</UltimateBeneficialOwnerFlag>
+					<FromTimestamp></FromTimestamp>
+					<ToTimestamp></ToTimestamp>
+					</ConnectedParty>
+				</ConnectedParties>
 			</txn>
 		</Data>
 	</Message>
