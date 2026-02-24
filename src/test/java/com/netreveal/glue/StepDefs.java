@@ -141,6 +141,24 @@ public class StepDefs {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
     }
 
+    @When("I click on import button on Detection List Page")
+    public void iClickOnImportButtonOnDetectionListPage() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.clickImportButton();
+    }
+
+    @When("I click on export button on Detection List Page")
+    public void iClickOnExportButtonOnDetectionListPage() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.clickExportButton();
+    }
+
+    @When("I click on add a new row button on Detection List Page")
+    public void iClickOnAddNewRowButtonOnDetectionListPage() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.clickAddRowButton();
+    }
+
     @Then("I compare the actual menu items with expected")
     public void iCompareTheActualMenuItemsWithExpected(List<List<String>> givenMenuItems) {
 
@@ -211,5 +229,7 @@ public class StepDefs {
             scenarioDataContainer.putList("adhocAlertIds", adhocAlertIds);
             scenarioDataContainer.putValue("alertStatus", "Ready");
         }
+
     }
+
 }
