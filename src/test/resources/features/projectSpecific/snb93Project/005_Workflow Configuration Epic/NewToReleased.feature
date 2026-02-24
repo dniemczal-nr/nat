@@ -1,4 +1,4 @@
-​#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_dev93 -Dcucumber.filter.tags=@SSSMP1VUIO-consolidationNewToRelease -Dheadless=false
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_dev93 -Dcucumber.filter.tags=@SSSMP1VUIO-consolidationNewToRelease -Dheadless=false
 
 
 
@@ -264,8 +264,8 @@ Feature: consolidation New To Release Workflow Action TC
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
     Examples:
       | XML SOAP File                                    | Queue                | Alert Domain | Alert Domain Investigator Group | Alert Domain Supervisor Group | dataSource |
-      | QUICKPAY_COMPLIANCE_TESTDATA_SOAP_1357_1358.xml  | QPMG.OUT.1           | Compliance   | Compliance Investigator Group   | SSU Supervisor Group          | QuickPay   |
-      | MONEYGRAM_COMPLIANCE_TESTDATA_SOAP_1357_1358.xml | QPMG.OUT.1           | Compliance   | Compliance Investigator Group   | SSU Supervisor Group          | MoneyGram  |
+      | QUICKPAY_COMPLIANCE_TESTDATA_SOAP_1357_1358.xml  | QPMG.OUT.1           | Compliance   | Compliance Investigator Group   | Compliance Supervisor Group   | QuickPay   |
+      | MONEYGRAM_COMPLIANCE_TESTDATA_SOAP_1357_1358.xml | QPMG.OUT.1           | Compliance   | Compliance Investigator Group   | Compliance Supervisor Group   | MoneyGram  |
       | SSSMP1VUIO-1356-SARIEMTMessageForAMLDomain.xml   | SNB.FROM.NETREVEAL.1 | AML          | AML Investigator Group          | AML Supervisor Group          | SARIE      |
       | SSSMP1VUIO-1332-SWIFTMTMessageForAMLDomain.xml   | SNB.FROM.NETREVEAL.1 | AML          | AML Investigator Group          | AML Supervisor Group          | SWIFT      |
 
