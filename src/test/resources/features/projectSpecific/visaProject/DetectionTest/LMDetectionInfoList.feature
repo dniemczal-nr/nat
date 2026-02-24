@@ -305,7 +305,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
       | ListDisplayName              | jiraId |
       | B2BC_SanctionedCountriesList | VSAML-2452 |
 
-  @ValidateDetectionSharedListImport @Positive_Scenario @Visa_Smoke
+  @ValidateDetectionSharedListImport @Positive_Scenario
   Scenario Outline: Verify that the Info List data can be imported for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -361,7 +361,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
       | B2BC_Rejected_Entity_list     | VSAML-2455 |
       | B2BC_SanctionedCountriesList  | VSAML-2452 |
 
-  @ValidateColumnValueWithNull @Negative_Scenario @Visa_Smoke
+  @ValidateColumnValueWithNull @Negative_Scenario
   Scenario Outline: Verify message for Nullable = No columns for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -419,7 +419,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
       | B2BC_Prohibited_Industry_list | Row saved successfully | VSAML-2457 |
       | B2BC_Rejected_Entity_list     | Row saved successfully | VSAML-2455 |
 
-  @ValidateEditSaveForColumnReadOnlyNOForSactioned @Positive_Scenario @Visa_Smoke
+  @ValidateEditSaveForColumnReadOnlyNOForSactioned @Positive_Scenario
   Scenario Outline: Verify Sanctioned Countries List that Read Only = No - Such columns can be edited and saved for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
