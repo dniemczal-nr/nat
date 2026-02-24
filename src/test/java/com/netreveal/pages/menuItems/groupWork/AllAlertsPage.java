@@ -390,7 +390,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement alertDescriptionPopUpMessageButton;
 
 
-
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
