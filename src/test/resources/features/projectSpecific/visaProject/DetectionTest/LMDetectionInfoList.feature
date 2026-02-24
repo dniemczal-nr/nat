@@ -163,13 +163,13 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
       | TEXT                | shared_list_column_type       | 1          | Columns      |
       #| Will contain the OrgUnit defined for B2BC. This is part of the primary key, uniquely identifying a country in the list | shared_list_column_description | 1          | Columns      |
       | No                  | shared_list_column_allow_null | 1          | Columns      |
-      | No                  | shared_list_column_read_only  | 1          | Columns      |
+      | Yes                 | shared_list_column_read_only  | 1          | Columns      |
       | Yes                 | shared_list_column_key_column | 1          | Columns      |
       | ENTITY_NAICS_CD     | shared_list_column_name       | 2          | Columns      |
       | TEXT                | shared_list_column_type       | 2          | Columns      |
       #| NAICS codes for prohibited industry. Data will be matched with PaymentEntity.prmyIndustryClsfnCd. | shared_list_column_description | 2          | Columns      |
       | No                  | shared_list_column_allow_null | 2          | Columns      |
-      | No                  | shared_list_column_read_only  | 2          | Columns      |
+      | Yes                 | shared_list_column_read_only  | 2          | Columns      |
       | Yes                 | shared_list_column_key_column | 2          | Columns      |
       | EFFECTIVE_DATE_FROM | shared_list_column_name       | 3          | Columns      |
       | TEXT                | shared_list_column_type       | 3          | Columns      |
