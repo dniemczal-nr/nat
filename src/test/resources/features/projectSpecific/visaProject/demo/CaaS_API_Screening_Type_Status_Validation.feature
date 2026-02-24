@@ -1,6 +1,6 @@
 @Visa_CaaS
 @Visa_Sanity
-@Caas_Pojo
+@Visa_Regression
 Feature: CaaS response validation using POJOs
 
   Scenario Outline: Validate CaaS screening result for <screeningType> has status <screeningStatus>
