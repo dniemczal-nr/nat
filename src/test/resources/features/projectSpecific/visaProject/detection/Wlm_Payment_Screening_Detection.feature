@@ -9,7 +9,7 @@ Feature: Validate Detection for wlm payment screening
     Given I prepare request for wlm payment screening detection for field "<fieldName>" with value "<valueName>"
     When I send post request to caas API endpoint
     Then I validate status code is "200"
-    And I assert that status for Payment alert is "REJECTED" in response
+    And I assert that status for alert type "Payment" is "REJECTED" in response
     Given I open NetReveal Environment
     And I log into NetReveal as "test_b2bc_sm_02"
     When I am on Main Menu

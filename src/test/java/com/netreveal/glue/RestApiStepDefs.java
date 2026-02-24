@@ -3,6 +3,7 @@ package com.netreveal.glue;
 //import com.netreveal.enums.DetectionTestData;
 
 import com.netreveal.support.*;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -12,6 +13,8 @@ import org.junit.Assert;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import static com.google.common.truth.Truth.assertWithMessage;
@@ -125,12 +128,20 @@ public class RestApiStepDefs {
         }
     }
 
-    @Given("I prepare request for live monitoring screening detection")
-    public void iPrepareRequestForLiveMonitoringScreeningDetection() throws IOException {
-        String template = FileUtils.readFileToString(new java.io.File("testFiles/detactionRequest/Live_Monitoring_Screening.txt"), StandardCharsets.UTF_8);
-        String uniqueSuffix = "QA3_" + UUID.randomUUID().toString().replace("-", "").substring(0, 8);
-        String requestBody = template.replaceAll("QA3_327", uniqueSuffix);
+    @Given("I prepare request for live monitoring screening detection:")
+    public void iPrepareRequestForLiveMonitoringScreeningDetection(DataTable dataTable) throws IOException {
+        String requestBody = FileUtils.readFileToString(new java.io.File("testFiles/detactionRequest/Live_Monitoring_Screening.txt"), StandardCharsets.UTF_8);
+        List<Map<String, String>> fields = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> field : fields) {
+            String fieldName = field.get("fieldName");
+            String expectedValue = field.get("expectedValue");
+            requestBody = requestBody.replaceAll(fieldName, expectedValue);
+        }
+        String uniquePaymentId = UUID.randomUUID().toString().replace("-", "").substring(0, 8);
+        requestBody = requestBody.replace("uniquePaymentId", uniquePaymentId);
         ScenarioDataContainer.getInstance().putValue("requestBody", requestBody);
-        ScenarioDataContainer.getInstance().putValue("paymentId", "PAYID-" + uniqueSuffix);
+        ScenarioDataContainer.getInstance().putValue("paymentId", "PAYID-" + uniquePaymentId);
+
     }
+
 }

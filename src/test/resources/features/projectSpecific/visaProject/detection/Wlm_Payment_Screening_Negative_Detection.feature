@@ -5,7 +5,7 @@ Feature: Validate alert is not creating for wlm payment screening for negative s
     Given I prepare request for wlm payment screening detection for field "<fieldName>" with value "<valueName>"
     When I send post request to caas API endpoint
     Then I validate status code is "200"
-    And I assert that status for Payment alert is "APPROVED" in response
+    And I assert that status for alert type "Payment" is "APPROVED" in response
     Given I open NetReveal Environment
     And I log into NetReveal as "test_b2bc_sm_02"
     When I am on Main Menu
