@@ -329,6 +329,11 @@ public class Utils extends BasePage<Utils> {
         waits.waitForElementToBeClickable(menuElementToWaitFor);
     }
 
+    public void hoverActionForElement(WebElement element) {
+        Actions action = new Actions(driver);
+        action.moveToElement(element).perform();
+    }
+
     public String findMessage(String fileName, String messageToFind, String searchType) throws Throwable {
         StringWriter sw = new StringWriter();
         String xpath;

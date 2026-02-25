@@ -380,6 +380,16 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//button[@class='ui-datepicker-close ui-state-default ui-priority-primary ui-corner-all']")
     private WebElement datePickerDoneButton;
 
+    @FindBy(css = "#EIM_buttonSection_14_context_alertPF_ContextSwitch_Alert_PaymentFraudEIM_Toolbar_Item_ContextSwitch_Alert3_spanicon")
+    private WebElement selectFraudPaymentViewButton;
+
+    @FindBy(css = "#sectionContent-section3178")
+    private WebElement alertDescriptionPopUpMessage;
+
+    @FindBy(xpath = "//td[contains(@class, 'SHORT_DESCRIPTION')]//a")
+    private WebElement alertDescriptionPopUpMessageButton;
+
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
@@ -468,7 +478,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void fillWlmViewSearchCriteria(AllAlerts allAlerts, List<Map<String, String>> mapList) {
-        expandSupplementaryAttributesLabel();
+        //expandSupplementaryAttributesLabel();
         //expandAssignmentAttributesLabel();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
@@ -565,6 +575,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             waits.waitForElementToBeClickableAndClick(selectWatchListManagerViewButton);
         } else if (view.equals("Insurance")) {
             waits.waitForElementToBeClickableAndClick(selectInsuranceViewButton);
+        } else if (view.equals("Fraud - Payment")) {
+            waits.waitForElementToBeClickableAndClick(selectFraudPaymentViewButton);
         } else {
             logger.error("FAIL  {}", "There is no such view to choose");
         }
@@ -1499,4 +1511,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
+    public String getAlertDescriptionPopUpMessage() {
+        waits.waitForElementVisibility(alertDescriptionPopUpMessageButton);
+        utils.hoverActionForElement(alertDescriptionPopUpMessageButton);
+        waits.waitForElementToBeClickableAndClick(alertDescriptionPopUpMessage);
+        return alertDescriptionPopUpMessage.getText();
+    }
 }

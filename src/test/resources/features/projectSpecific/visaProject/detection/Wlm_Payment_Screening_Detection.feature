@@ -1,15 +1,13 @@
 #mvn clean verify -Dcucumber.filter.tags=@wlmPaymentScreening -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true "-Dmaven.surefire.debug=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.xcompiler=NONE" -Dapplication.environment=visa_azureqa3
 
-
 @wlmPaymentScreening @Visa_Regression
 Feature: Validate Detection for wlm payment screening
-
 
   Scenario Outline: Validate wlm payment screening detection for field "<fieldName>" with value "<valueName>" is working as expected for "<jiraId>"
     Given I prepare request for wlm payment screening detection for field "<fieldName>" with value "<valueName>"
     When I send post request to caas API endpoint
     Then I validate status code is "200"
-    And I assert that status for Payment alert is "REJECTED" in response
+    And I assert that status for alert type "Payment" is "REJECTED" in response
     Given I open NetReveal Environment
     And I log into NetReveal as "test_b2bc_sm_02"
     When I am on Main Menu
