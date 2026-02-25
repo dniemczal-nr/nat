@@ -140,7 +140,7 @@ Feature: Verify Monitoring Lists in Fraud Payment Lists
       | ListDisplayName       | jiraId |
       | AccountMonitoringList | VSAML-2459 |
 
-  @ValidateMonitoringListImport @Positive_Scenario
+  @ValidateMonitoringListImport @Positive_Scenario @Visa_Smoke
   Scenario Outline: Verify that the Info List data can be imported for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -156,6 +156,7 @@ Feature: Verify Monitoring Lists in Fraud Payment Lists
     When I click on link with text: "<ListDisplayName>"
     And I click button with label: "Manage Data"
     And I click on import button on Detection List Page
+    And I clck on Yes button on confirmation Page
     And I click browse button with id: "sharedListFileNameInput" and upload file: "<fileSourcePath>"
     And I click radio button with label: "Comma"
     Then I click button with label: "Import"
