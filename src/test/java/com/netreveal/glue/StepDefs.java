@@ -1,14 +1,24 @@
 package com.netreveal.glue;
 
-import com.netreveal.pages.*;
-import com.netreveal.support.*;
-import com.netreveal.support.helperRecords.*;
-import com.netreveal.support.pages.*;
-import io.cucumber.java.en.*;
+import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.pages.HomePage;
+import com.netreveal.pages.LoginPage;
+import com.netreveal.pages.MainMenuPage;
+import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.Waits;
+import com.netreveal.support.helperRecords.NrMenuItem;
+import com.netreveal.support.pages.MenuItemHelper;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import io.qameta.allure.Step;
+import org.openqa.selenium.WebDriver;
 
-import java.util.*;
-import java.util.stream.*;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
@@ -19,6 +29,8 @@ public class StepDefs {
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
     private SimpleSupport simpleSupport;
+    private WebDriver driver;
+    private Waits waits;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
