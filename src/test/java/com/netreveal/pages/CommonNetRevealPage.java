@@ -46,6 +46,20 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     private WebElement exportList;
     @FindBy(xpath = "//a[contains(@id,'addrow')]")
     private WebElement addRow;
+    @FindBy(xpath = "//table[contains(@class,'shared-list-data-table-wrapper')]//tbody/tr[1]//span[@title='Click to edit']")
+    private WebElement editFirstRowListPage;
+    @FindBy(xpath = "//a[contains(@id,'Yes')]")
+    private WebElement yesButtonOnConfirmationDialog;
+    @FindBy(xpath = "//a[contains(@id,'No')]")
+    private WebElement noButtonOnConfirmationDialog;
+    @FindBy(xpath = "//table[contains(@class,'data medium shared-list-data-table')]//tbody/tr[1]/td[1]")
+    private WebElement editFirstCellListPage;
+    @FindBy(xpath = "//table[contains(@class,'data medium shared-list-data-table')]//tbody/tr[1]/td[2]")
+    private WebElement editSecondCellListPage;
+    @FindBy(xpath = "//table[contains(@class,'data medium shared-list-data-table')]//tbody/tr[1]/td[3]")
+    private WebElement editThirdCellListPage;
+    @FindBy(xpath = "//table[contains(@class,'data medium shared-list-data-table')]//tbody/tr[1]/td[4]")
+    private WebElement editFourthCellListPage;
 
     public static CommonNetRevealPage initCommonNetRevealPage() {
         return (CommonNetRevealPage) new CommonNetRevealPage().get();
@@ -95,6 +109,46 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     public void clickBackButton() {
         waits.waitForElementToBeClickableAndClick(backButton);
         waits.waitForProcessingToFinish(processingTable);
+    }
+
+    public void clickImportButton() {
+        waits.waitForElementToBeClickableAndClick(importList);
+    }
+
+    public void clickExportButton() {
+        waits.waitForElementToBeClickableAndClick(exportList);
+    }
+
+    public void clickEditButtonFirstRow() {
+        waits.waitForElementToBeClickableAndClick(editFirstRowListPage);
+    }
+
+    public void clickAddRowButton() {
+        waits.waitForElementToBeClickableAndClick(addRow);
+    }
+
+    public void clickEditFirstCell() {
+        waits.waitForElementToBeClickableAndClick(editFirstCellListPage);
+    }
+
+    public void clickEditSecondCell() {
+        waits.waitForElementToBeClickableAndClick(editSecondCellListPage);
+    }
+
+    public void clickEditThirdCell() {
+        waits.waitForElementToBeClickableAndClick(editThirdCellListPage);
+    }
+
+    public void clickEditFourthCell() {
+        waits.waitForElementToBeClickableAndClick(editFourthCellListPage);
+    }
+
+    public void clickYesButton() {
+        waits.waitForElementToBeClickableAndClick(yesButtonOnConfirmationDialog);
+    }
+
+    public void clickNoButton() {
+        waits.waitForElementToBeClickableAndClick(noButtonOnConfirmationDialog);
     }
 
     public WebElement getBackButton() {
@@ -201,17 +255,5 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
             logger.info("No element: " + submenuText);
         }
         return toReturn;
-    }
-
-    public void clickImportButton() {
-        waits.waitForElementToBeClickableAndClick(importList);
-    }
-
-    public void clickExportButton() {
-        waits.waitForElementToBeClickableAndClick(exportList);
-    }
-
-    public void clickAddRowButton() {
-        waits.waitForElementToBeClickableAndClick(addRow);
     }
 }

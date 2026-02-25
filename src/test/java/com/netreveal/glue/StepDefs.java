@@ -141,6 +141,60 @@ public class StepDefs {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
     }
 
+    @When("I click on import button on Detection List Page")
+    public void iClickOnImportButtonOnDetectionListPage() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.clickImportButton();
+    }
+
+    @When("I click on export button on Detection List Page")
+    public void iClickOnExportButtonOnDetectionListPage() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.clickExportButton();
+    }
+
+    @When("I click on add a new row button on Detection List Page")
+    public void iClickOnAddNewRowButtonOnDetectionListPage() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.clickAddRowButton();
+    }
+
+    @When("I click on edit row button of first row on Detection List Page")
+    public void iClickOnEditFirstRowButtonOnDetectionListPage() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.clickEditButtonFirstRow();
+    }
+
+    @When("I clck on first cell on Detection List Page")
+    public void iClickFirstCellOnDetectionListPage() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.clickEditFirstCell();
+    }
+
+    @When("I clck on second cell on Detection List Page")
+    public void iClickSecondCellOnDetectionListPage() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.clickEditSecondCell();
+    }
+
+    @When("I clck on third cell on Detection List Page")
+    public void iClickThirdCellOnDetectionListPage() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.clickEditThirdCell();
+    }
+
+    @When("I clck on fourth cell on Detection List Page")
+    public void iClickFourthCellOnDetectionListPage() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.clickEditFourthCell();
+    }
+
+    @When("I clck on Yes button on confirmation Page")
+    public void iClickYesOnConfirmationPage() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.clickYesButton();
+    }
+
     @Then("I compare the actual menu items with expected")
     public void iCompareTheActualMenuItemsWithExpected(List<List<String>> givenMenuItems) {
 
@@ -213,21 +267,4 @@ public class StepDefs {
         }
     }
 
-    @When("I click on import button on Detection List Page")
-    public void iClickOnImportButtonOnDetectionListPage() {
-        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
-        commonNetRevealPage.clickImportButton();
-    }
-
-    @When("I click on export button on Detection List Page")
-    public void iClickOnExportButtonOnDetectionListPage() {
-        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
-        commonNetRevealPage.clickExportButton();
-    }
-
-    @When("I click on add a new row button on Detection List Page")
-    public void iClickOnAddNewRowButtonOnDetectionListPage() {
-        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
-        commonNetRevealPage.clickAddRowButton();
-    }
 }
