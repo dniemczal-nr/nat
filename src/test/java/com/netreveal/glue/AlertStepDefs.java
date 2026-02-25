@@ -443,4 +443,19 @@ public class AlertStepDefs {
         alertDetailsManualPage.selectValueFromCheckNameDropDown(checkName);
     }
 
+    @Then("I assert detection details for live monitoring on Alert Details Page:")
+    public void iAssertDetectionDetailsForLiveMonitoringInAlertDetailsPage(io.cucumber.datatable.DataTable dataTable) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        List<Map<String, String>> fields = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> field : fields) {
+            String fieldName = field.get("fieldName");
+            String expectedValue = field.get("expectedValue");
+            List<String> liveMonitoringField = alertDetailsManualPage.getDetectionDetailsForLiveMonitoring(fieldName);
+            if (Objects.equals(fieldName, "Detection Description")) {
+                expectedValue = expectedValue + " " + ScenarioDataContainer.getInstance().getValue("paymentId");
+            }
+            assertThat(liveMonitoringField).contains(expectedValue);
+        }
+    }
+
 }

@@ -156,6 +156,18 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickSearch();
     }
 
+    @When("I am providing and submitting a search criteria in on All Alerts with view type {string}")
+    public void iAmProvidingAndSubmittingASearchCriteriaInViewTypeOnAllAlerts(String viewType,DataTable dataTable) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.changeSearchView(viewType);
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAllAlerts(list);
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillWlmViewSearchCriteria(simpleSupport.getAllAlerts(), list);
+        allAlertsPage.clickSearch();
+    }
+
     @When("^I am providing and submitting a search criteria on All Minor Groups Page:$")
     public void iAmProvidingAndSubmittingASearchCriteriaOnAllMinorGroupsPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
@@ -2133,6 +2145,17 @@ public class GroupWorkStepDefs {
         }
     }
 
+    @When("I select key action {string} on Fraud Payment Alert Details Page")
+    public void iSelectKeyActionOnFraudPaymentAlertDetailsPage(String keyAction) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        if (keyAction.contains("->")) {
+            String[] keyActions = keyAction.split("->");
+            alertDetailsManualPage.selectFraudPaymentAlertKeyAction(keyActions[0].trim());
+        } else {
+            alertDetailsManualPage.selectFraudPaymentAlertKeyAction(keyAction);
+        }
+    }
+
     @When("I select key action {string} on AML Alert Details Page")
     public void iSelectKeyActionOnAmlAlertDetailsPage(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -2919,6 +2942,14 @@ public class GroupWorkStepDefs {
     @Then("I should see only alerts of type {string} orgUnit on All Alerts Page")
     public void iShouldSeeOnlyAlertsOforgUnitType(String type) {
         allAlertsPage.verifyAvailableOrgUnit(type);
+    }
+
+    @Then("I assert that description for a alert is coming as expected {string}")
+    public void iAssertAlertDescriptionPopupMessage(String alertDescriptionMessage) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        alertDescriptionMessage = alertDescriptionMessage + " " + ScenarioDataContainer.getInstance().getValue("paymentId");
+        System.out.println("Expected alert description message: " + allAlertsPage.getAlertDescriptionPopUpMessage());
+        assertThat(allAlertsPage.getAlertDescriptionPopUpMessage().equalsIgnoreCase(alertDescriptionMessage)).isTrue();
     }
 
 }
