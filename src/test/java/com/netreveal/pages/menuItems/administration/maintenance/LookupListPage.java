@@ -2,9 +2,8 @@ package com.netreveal.pages.menuItems.administration.maintenance;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.Waits;
+import com.netreveal.support.pages.LookupList;
 import org.openqa.selenium.By;
-//import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
@@ -14,7 +13,6 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Objects;
 import java.util.Set;
 
 public class LookupListPage extends CommonNetRevealPage<LookupListPage> {
@@ -313,34 +311,9 @@ public class LookupListPage extends CommonNetRevealPage<LookupListPage> {
     /**
      * Universal helper to get all code-description pairs from the lookup table.
      */
-    public List<Pair> getAllCodeDescriptionPairs() {
-        List<Pair> pairs = new ArrayList<>();
-        List<WebElement> rows = driver.findElements(By.xpath(ROW_XPATH));
-
-        for (WebElement row : rows) {
-            String code = "";
-            String desc = "";
-
-            try {
-                WebElement codeElem = row.findElement(By.xpath(CODE_COLUMN_XPATH));
-                code = codeElem.getText().trim();
-            } catch (Exception ignored) {
-                // Intentionally ignored to preserve existing behavior
-            }
-
-            try {
-                WebElement descElem = row.findElement(By.xpath(DESC_COLUMN_XPATH));
-                desc = descElem.getText().trim();
-            } catch (Exception ignored) {
-                // Intentionally ignored to preserve existing behavior
-            }
-
-            if (!code.isEmpty() && !desc.isEmpty()) {
-                pairs.add(new Pair(code, desc));
-            }
-        }
-
-        return pairs;
+    public java.util.List<LookupList.PairsOnLookupPage> getAllCodeDescriptionPairs() {
+        java.util.List<WebElement> rows = driver.findElements(By.xpath(ROW_XPATH));
+        return LookupList.getAllCodeDescriptionPairs(rows);
     }
 
     // endregion
@@ -357,33 +330,13 @@ public class LookupListPage extends CommonNetRevealPage<LookupListPage> {
     }
 
     private boolean isLookupTypePresentOnCurrentPage(String typeName) {
-        String expected = typeName == null ? "" : typeName.trim();
-
-        for (WebElement row : getAllLookupTypeRows()) {
-            try {
-                WebElement typeCell = row.findElement(LOOKUP_TYPE_CELL_CSS);
-                String actualType = typeCell.getText().trim();
-                if (actualType.equalsIgnoreCase(expected)) {
-                    return true;
-                }
-            } catch (Exception ignored) {
-                // Intentionally ignored to preserve existing behavior
-            }
-        }
-
-        return false;
+        java.util.List<WebElement> rows = getAllLookupTypeRows();
+        return LookupList.isLookupTypePresentInRows(typeName, rows);
     }
 
-    private void collectLookupTypesFromCurrentPage(List<String> accumulator) {
-        for (WebElement row : getAllLookupTypeRows()) {
-            try {
-                WebElement typeCell = row.findElement(LOOKUP_TYPE_CELL_CSS);
-                String actualType = typeCell.getText().trim();
-                accumulator.add(actualType);
-            } catch (Exception ignored) {
-                // Intentionally ignored to preserve existing behavior
-            }
-        }
+    private void collectLookupTypesFromCurrentPage(java.util.List<String> accumulator) {
+        java.util.List<WebElement> rows = getAllLookupTypeRows();
+        LookupList.collectLookupTypesFromRows(accumulator, rows);
     }
 
     private boolean clickNextUnvisitedPageButton(Set<String> visitedPages, Waits waits) {
@@ -680,119 +633,21 @@ public class LookupListPage extends CommonNetRevealPage<LookupListPage> {
 
     // endregion
 
-    // region Pair value object
-
-    // Helper to normalize code/description for comparison
-    public static String normalize(String s) {
-        if (s == null) {
-            return "";
-        }
-
-        return s.trim()
-                .replaceAll("\\s+", " ")      // single spaces
-                .replaceAll("\\s*-\\s*", "-") // remove spaces around '-'
-                .replaceAll("\\s*\\+\\s*", "+") // remove spaces around '+'
-                .replaceAll(",", "")
-                .replaceAll("months", "months")
-                .replaceAll("years", "years")
-                .replaceAll("\\s", "")       // remove all spaces
-                .toLowerCase();
-    }
-
-    public static class Pair {
-        public final String code;
-        public final String description;
-
-        public Pair(String code, String description) {
-            this.code = code;
-            this.description = description;
-        }
-
-        @Override
-        public boolean equals(Object o) {
-            if (this == o) {
-                return true;
-            }
-            if (o == null || getClass() != o.getClass()) {
-                return false;
-            }
-            Pair pair = (Pair) o;
-            return normalize(code).equals(normalize(pair.code))
-                    && normalize(description).equals(normalize(pair.description));
-        }
-
-        @Override
-        public int hashCode() {
-            return Objects.hash(normalize(code), normalize(description));
-        }
-
-        @Override
-        public String toString() {
-            return "[" + code + "] | [" + description + "]";
-        }
-    }
-
-    // endregion
-
     /**
-     * Universal method to click a row by value (code or description) in either lookup type or lookup details table.
-     *
-     * @param value     value to search for (code or description)
-     * @param tableType "type" for lookup type table, "details" for lookup details table
+     * Clicks a button by the visible span text (e.g. "Submit", "Save", "Delete") on the lookup edit screen.
+     * Public for use in step definitions.
      */
-    public void clickRowByValue(String value, String tableType) {
-        final String xpath;
-
-        if ("type".equalsIgnoreCase(tableType)) {
-            xpath =
-                    "//table[@id='EIM_Lookup_Type_List_listTable']/tbody/tr[.//td[contains(@class,'cell_EIM_Lookup_Type')]"
-                            +
-                            "//span[contains(@class,'ab-text-field') and normalize-space(text())='" + value + "']]";
-        } else if ("details".equalsIgnoreCase(tableType)) {
-            xpath =
-                    "//table[@id='EIM_Lookup_List_listTable']/tbody/tr[.//td[contains(@class,'cell_EIM_Lookup_Code')]"
-                            +
-                            "//span[contains(@class,'ab-text-field') and normalize-space(text())='" + value + "']"
-                            +
-                            " or .//td[contains(@class,'cell_EIM_Lookup_Desc')]//span[contains(@class,'ab-text-field') and normalize-space(text())='"
-                            +
-                            value
-                            +
-                            "']]";
-        } else {
-            throw new IllegalArgumentException("Unknown tableType: " + tableType);
-        }
-
-        WebElement row = driver.findElement(By.xpath(xpath));
-        row.click();
-    }
-
-    // new helper to click Save/Submit button on lookup edit screen
-    public void clickSaveButton() {
-        // try id 'save' first, then data-cspid, then button text
-        clickButtonByVisibleSpanText("Submit");
-    }
-
-    // Overloaded variant: click a button by the visible span text (e.g. "Submit", "Save", "Delete")
-    public void clickSaveButton(String visibleSpanText) {
-        clickButtonByVisibleSpanText(visibleSpanText);
-    }
-
-    // Generic helper to click an anchor/button which contains a span with the given visible text
     public void clickButtonByVisibleSpanText(String visibleSpanText) {
         if (visibleSpanText == null) {
             throw new IllegalArgumentException("visibleSpanText must not be null");
         }
-
         String text = visibleSpanText.trim();
-
         List<By> candidates = List.of(
                 By.id("save"),
                 By.cssSelector("a[data-cspid*='save_EIM_Lookup_Edit']"),
                 By.xpath(String.format("//a[.//span[normalize-space(text())='%s'] or normalize-space(.)='%s']", text, text)),
                 By.xpath(String.format("//span[normalize-space(text())='%s']/ancestor::a[1]", text))
         );
-
         for (By b : candidates) {
             try {
                 List<WebElement> els = driver.findElements(b);
@@ -807,9 +662,9 @@ public class LookupListPage extends CommonNetRevealPage<LookupListPage> {
                     }
                 }
             } catch (Exception ignored) {
+
             }
         }
-
         // As ultimate fallback, try matching by span text anywhere
         List<WebElement> spans = driver.findElements(By.xpath(String.format("//span[normalize-space(text())='%s']", text)));
         for (WebElement span : spans) {
@@ -818,8 +673,8 @@ public class LookupListPage extends CommonNetRevealPage<LookupListPage> {
                 try {
                     a = span.findElement(By.xpath("ancestor::a[1]"));
                 } catch (Exception ignored) {
-                }
 
+                }
                 if (a != null) {
                     try {
                         a.click();
@@ -830,112 +685,9 @@ public class LookupListPage extends CommonNetRevealPage<LookupListPage> {
                     }
                 }
             } catch (Exception ignored) {
+
             }
         }
-
         throw new IllegalStateException("Button with span text '" + text + "' not found on lookup edit screen");
-    }
-
-    // generic action-button click helper
-    public void clickActionButton(String visibleSpanText) {
-        if (visibleSpanText == null) {
-            throw new IllegalArgumentException("visibleSpanText must not be null");
-        }
-
-        String text = visibleSpanText.trim();
-
-        // Try ID first, then data-cspid, then button text
-        List<By> candidates = List.of(
-                By.id("save"),
-                By.cssSelector("a[data-cspid*='save_EIM_Lookup_Edit']"),
-                By.xpath(String.format("//a[.//span[normalize-space(text())='%s'] or normalize-space(.)='%s']", text, text)),
-                By.xpath(String.format("//span[normalize-space(text())='%s']/ancestor::a[1]", text))
-        );
-
-        for (By b : candidates) {
-            try {
-                List<WebElement> els = driver.findElements(b);
-                if (!els.isEmpty()) {
-                    WebElement el = els.get(0);
-                    try {
-                        el.click();
-                        return;
-                    } catch (Exception e) {
-                        ((org.openqa.selenium.JavascriptExecutor) driver).executeScript("arguments[0].click();", el);
-                        return;
-                    }
-                }
-            } catch (Exception ignored) {
-            }
-        }
-
-        // As ultimate fallback, try matching by span text anywhere
-        List<WebElement> spans = driver.findElements(By.xpath(String.format("//span[normalize-space(text())='%s']", text)));
-        for (WebElement span : spans) {
-            try {
-                WebElement a = null;
-                try {
-                    a = span.findElement(By.xpath("ancestor::a[1]"));
-                } catch (Exception ignored) {
-                }
-
-                if (a != null) {
-                    try {
-                        a.click();
-                        return;
-                    } catch (Exception e) {
-                        ((org.openqa.selenium.JavascriptExecutor) driver).executeScript("arguments[0].click();", a);
-                        return;
-                    }
-                }
-            } catch (Exception ignored) {
-            }
-        }
-
-        throw new IllegalStateException("Button with span text '" + text + "' not found");
-    }
-
-    /**
-     * Clicks a button on the lookup edit screen by its visible label.
-     * Supports buttons like "Submit", "Delete", "Add Lookup Type and Code".
-     * Throws IllegalStateException if not found.
-     */
-    public void clickButtonOnLookupEditScreen(String buttonLabel) {
-        // Try to find <a> or <span> with the label
-        WebElement button = null;
-        try {
-            // Try <a> with span containing label
-            button = driver.findElement(By.xpath(
-                "//a[.//span[contains(., '" + buttonLabel + "')]]"
-            ));
-        } catch (NoSuchElementException e) {
-            try {
-                // Try <span> directly
-                button = driver.findElement(By.xpath(
-                    "//span[contains(., '" + buttonLabel + "')]"
-                ));
-            } catch (NoSuchElementException ex) {
-                throw new IllegalStateException("Button with label '" + buttonLabel + "' not found on lookup edit screen");
-            }
-        }
-        button.click();
-    }
-
-    public void iClickButtonOnLookupEditScreen(String buttonName) {
-        LookupListPage lookupListPage = LookupListPage.initLookupListPage();
-        switch (buttonName.toLowerCase()) {
-            case "submit":
-                lookupListPage.clickSaveButton();
-                break;
-            case "delete":
-                lookupListPage.clickDeleteButton();
-                break;
-            default:
-                throw new IllegalArgumentException("Button with name " + buttonName + " is not supported.");
-        }
-    }
-
-    public void clickDeleteButton() {
-        clickButtonByVisibleSpanText("Delete");
     }
 }
