@@ -15,8 +15,6 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -37,24 +35,46 @@ public class CaasStepDefs {
         logger.info("Stored CaaS response JSON in ScenarioDataContainer under key 'caasResponseJson'");
     }
 
-
-    @Then("CaaS response structure and status rules are valid")
-    public void caasResponseStructureAndStatusRulesAreValid() throws Exception {
+    @Then("CaaS screening result for type {string} should have status {string}")
+    public void caasScreeningResultForTypeShouldHaveStatus(String screeningType, String screeningStatus)
+            throws Exception {
         String rawJson = scenarioDataContainer.getValue("caasResponseJson");
-        logger.debug("Validating CaaS response from ScenarioDataContainer: {}", rawJson);
+        logger.debug("Validating CaaS screening result for type '{}' expecting status '{}' from JSON: {}",
+                screeningType, screeningStatus, rawJson);
+
         validateRawJson(rawJson);
         String normalizedJson = normalizeCaasResponseJson(rawJson);
-        logger.debug("Normalized CaaS response JSON: {}", normalizedJson);
+        logger.debug("Normalized CaaS response JSON for type validation: {}", normalizedJson);
+
         CaasResponse response = objectMapper.readValue(normalizedJson, CaasResponse.class);
-        logger.info("Parsed CaaS response into CaasResponse POJO with messageId={} and refId={}",
-                response.getMessageId(), response.getRefId());
         validateBasicStructure(response);
+
+        ScreeningType typeEnum;
+        ScreeningStatus statusEnum;
+        try {
+            typeEnum = ScreeningType.valueOf(screeningType.toUpperCase());
+            statusEnum = ScreeningStatus.valueOf(screeningStatus.toUpperCase());
+        } catch (IllegalArgumentException ex) {
+            throw new IllegalArgumentException("Invalid screeningType or screeningStatus provided in feature: type="
+                    + screeningType + ", status=" + screeningStatus, ex);
+        }
+
         List<ScreeningResultItem> results = response.getScreeningResult();
-        validateScreeningResults(results);
+        assertThat(results)
+                .as("screeningResult list should not be null or empty")
+                .isNotNull()
+                .isNotEmpty();
+
+        // Run per-type validation rules based on values passed from Examples
+        validateScreeningResults(results, typeEnum, statusEnum);
+
+        // Also run generic error/warning validation to keep all CaaS checks in this step
         List<ErrorItem> errors = response.getErrors();
         List<WarningItem> warns = response.getWarnings();
         validateErrorsAndWarnings(errors, warns);
-        logger.info("CaaS response structure and status rules validation completed successfully");
+
+        logger.info("CaaS screening results for type '{}' all have status '{}' and errors/warnings are valid",
+                typeEnum.getValue(), statusEnum.getValue());
     }
 
     private void validateRawJson(String rawJson) {
@@ -81,62 +101,89 @@ public class CaasStepDefs {
                 .isNotEmpty();
     }
 
-    private void validateScreeningResults(List<ScreeningResultItem> results) {
-        Map<String, List<String>> statusByType = results.stream()
-                .collect(Collectors.groupingBy(
-                        ScreeningResultItem::getType,
-                        Collectors.mapping(
-                                r -> r.getStatus() == null ? "" : r.getStatus().toUpperCase(),
-                                Collectors.toList()
-                        )
-                ));
-
-        validateLiveMonitoringResults(results, statusByType);
-        validatePaymentResults(results, statusByType);
-        validateEntityResults(results);
+    private void validateScreeningResults(List<ScreeningResultItem> results,
+                                          ScreeningType typeEnum,
+                                          ScreeningStatus expectedStatus) {
+        if (ScreeningType.LIVEMONITORING.equals(typeEnum)) {
+            validateLiveMonitoringResults(results, expectedStatus);
+        } else if (ScreeningType.PAYMENT.equals(typeEnum)) {
+            validatePaymentResults(results, expectedStatus);
+        } else if (ScreeningType.ENTITY.equals(typeEnum)) {
+            validateEntityResults(results, expectedStatus);
+        } else {
+            throw new IllegalArgumentException("Unsupported screeningType: " + typeEnum);
+        }
     }
 
     private void validateLiveMonitoringResults(List<ScreeningResultItem> results,
-                                               Map<String, List<String>> statusByType) {
-        boolean liveMonitoringApproved = results.stream()
-                .anyMatch(r -> ScreeningType.LIVE_MONITORING.getValue().equals(r.getType())
-                        && ScreeningStatus.REJECTED.getValue().equalsIgnoreCase(r.getStatus()));
-        assertThat(liveMonitoringApproved)
-                .as("At least one LiveMonitoring entry should be ERROR")
-                .isTrue();
+                                               ScreeningStatus expectedStatus) {
+        boolean atLeastOneWithExpectedStatus = false;
 
-        statusByType.getOrDefault(ScreeningType.LIVE_MONITORING.getValue(), List.of())
-                .forEach(s -> assertThat(s).as("LiveMonitoring status")
-                        .isEqualTo(ScreeningStatus.REJECTED.getValue()));
+        for (ScreeningResultItem item : results) {
+            if (ScreeningType.LIVEMONITORING.getValue().equals(item.getType())) {
+                String status = item.getStatus();
+                assertThat(status)
+                        .as("LiveMonitoring status")
+                        .isNotNull()
+                        .isNotEmpty();
+                assertThat(status)
+                        .as("Status for type '%s'", ScreeningType.LIVEMONITORING.getValue())
+                        .isEqualToIgnoringCase(expectedStatus.getValue());
+                atLeastOneWithExpectedStatus = true;
+            }
+        }
+
+        assertThat(atLeastOneWithExpectedStatus)
+                .as("At least one LiveMonitoring entry should have status %s",
+                        expectedStatus.getValue())
+                .isTrue();
     }
 
     private void validatePaymentResults(List<ScreeningResultItem> results,
-                                        Map<String, List<String>> statusByType) {
-        boolean paymentApproved = results.stream()
-                .anyMatch(r -> ScreeningType.PAYMENT.getValue().equals(r.getType())
-                        && ScreeningStatus.APPROVED.getValue().equalsIgnoreCase(r.getStatus()));
-        assertThat(paymentApproved)
-                .as("At least one Payment entry should be APPROVED")
-                .isTrue();
+                                        ScreeningStatus expectedStatus) {
+        boolean atLeastOneWithExpectedStatus = false;
 
-        statusByType.getOrDefault(ScreeningType.PAYMENT.getValue(), List.of())
-                .forEach(s -> assertThat(s).as("Payment status")
-                        .isEqualTo(ScreeningStatus.APPROVED.getValue()));
+        for (ScreeningResultItem item : results) {
+            if (ScreeningType.PAYMENT.getValue().equals(item.getType())) {
+                String status = item.getStatus();
+                assertThat(status)
+                        .as("Payment status")
+                        .isNotNull()
+                        .isNotEmpty();
+                assertThat(status)
+                        .as("Status for type '%s'", ScreeningType.PAYMENT.getValue())
+                        .isEqualToIgnoringCase(expectedStatus.getValue());
+                atLeastOneWithExpectedStatus = true;
+            }
+        }
+
+        assertThat(atLeastOneWithExpectedStatus)
+                .as("At least one Payment entry should have status %s",
+                        expectedStatus.getValue())
+                .isTrue();
     }
 
-    private void validateEntityResults(List<ScreeningResultItem> results) {
-        boolean allEntityHaveStatus = results.stream()
-                .filter(r -> ScreeningType.ENTITY.getValue().equals(r.getType()))
-                .allMatch(r -> r.getStatus() != null);
+    private void validateEntityResults(List<ScreeningResultItem> results,
+                                       ScreeningStatus requiredStatus) {
+        boolean allEntityHaveStatus = true;
+        boolean hasRequiredStatus = false;
+
+        for (ScreeningResultItem item : results) {
+            if (ScreeningType.ENTITY.getValue().equals(item.getType())) {
+                if (item.getStatus() == null) {
+                    allEntityHaveStatus = false;
+                } else if (requiredStatus.getValue().equalsIgnoreCase(item.getStatus())) {
+                    hasRequiredStatus = true;
+                }
+            }
+        }
+
         assertThat(allEntityHaveStatus)
                 .as("All Entity entries must have a status")
                 .isTrue();
-
-        boolean hasEntityError = results.stream()
-                .filter(r -> ScreeningType.ENTITY.getValue().equals(r.getType()))
-                .anyMatch(r -> ScreeningStatus.ERROR.getValue().equalsIgnoreCase(r.getStatus()));
-        assertThat(hasEntityError)
-                .as("At least one Entity entry should have status ERROR")
+        assertThat(hasRequiredStatus)
+                .as("At least one Entity entry should have status %s",
+                        requiredStatus.getValue())
                 .isTrue();
     }
 
@@ -144,11 +191,12 @@ public class CaasStepDefs {
         assertThat(errors).isNotNull();
         assertThat(warns).isNotNull();
 
-        errors.forEach(e ->
-                assertThat(e.getCode()).as("error.code").isIn(null, "", "null")
-        );
-        warns.forEach(w ->
-                assertThat(w.getCode()).as("warning.code").isIn(null, "", "null")
-        );
+        for (ErrorItem e : errors) {
+            assertThat(e.getCode()).as("error.code").isIn(null, "", "null");
+        }
+
+        for (WarningItem w : warns) {
+            assertThat(w.getCode()).as("warning.code").isIn(null, "", "null");
+        }
     }
 }
