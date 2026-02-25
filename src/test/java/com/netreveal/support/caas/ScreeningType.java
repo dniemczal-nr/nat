@@ -1,7 +1,7 @@
 package com.netreveal.support.caas;
 
 public enum ScreeningType {
-    LIVE_MONITORING("LiveMonitoring"),
+    LIVEMONITORING("LiveMonitoring"),
     PAYMENT("Payment"),
     ENTITY("Entity");
 
