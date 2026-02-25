@@ -808,6 +808,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectFirstAvailableAlert() {
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", firstAvailableAlert);
         waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
     }
 

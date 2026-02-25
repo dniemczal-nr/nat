@@ -7,7 +7,7 @@ Feature: Verify Alert workflow with Mass Actions
     Given I open NetReveal Environment
 
   Scenario Outline: Verify Alert workflow mass action from "<From Status>" to "<To Status>"
-    Given I log into NetReveal as "<User>"
+    Given I log into NetReveal as "test_b2bc_cba_01"
     When I perform the complete alert creation for "3" alerts using adhoc lookup with the following fields:
       | field               | value                |
       | Processing Group    | WLM Processing Group |
@@ -21,6 +21,8 @@ Feature: Verify Alert workflow with Mass Actions
       | screeningchannel    | RT                   |
       | sanctionedflag      | Y                    |
       | subject_nationality | AFGHANISTAN          |
+    And I am logging out
+    And I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
@@ -32,10 +34,10 @@ Feature: Verify Alert workflow with Mass Actions
     Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action
 
     Examples:
-      | User                  | From Status            | To Status               | Organization | Alert Type        | Action                       | Reason                               | Comment      | Is Document Required |
-      | test_admin_wfa_all_01 | Ready                  | 2nd Level Review        | B2BC         | SANCTIONS AND PEP | 2nd Level Review Mass        | Additional Investigation Required    | Test Comment | false                |
-      | test_admin_wfa_all_01 | 2nd Level Review       | RFI Raised              | B2BC         | SANCTIONS AND PEP | RFI Raised Mass              | Information Required                 | Test Comment | true                 |
-      | test_admin_wfa_all_01 | RFI Raised             | 2nd Level Review        | B2BC         | SANCTIONS AND PEP | 2nd Level Review Mass        | Additional Investigation Required    | Test Comment | true                 |
-      | test_admin_wfa_all_01 | 2nd Level Review       | Enhanced Due Diligence  | B2BC         | SANCTIONS AND PEP | Enhanced Due Diligence Mass  | Match, Enhanced Due Diligence needed | Test Comment | true                 |
-      | test_admin_wfa_all_01 | Enhanced Due Diligence | 2nd Level Review        | B2BC         | SANCTIONS AND PEP | 2nd Level Review Mass        | Additional Investigation Required    | Test Comment | false                |
-      | test_admin_wfa_all_01 | 2nd Level Review       | Under Compliance Review | B2BC         | SANCTIONS AND PEP | Under Compliance Review Mass | Compliance Review needed             | Test Comment | true                 |
+      | User            | From Status            | To Status               | Organization | Alert Type        | Action                       | Reason                               | Comment      | Is Document Required |
+      | test_b2bc_sm_01 | Ready                  | 2nd Level Review        | B2BC         | SANCTIONS AND PEP | 2nd Level Review Mass        | Additional Investigation Required    | Test Comment | false                |
+      | test_b2bc_sm_01 | 2nd Level Review       | RFI Raised              | B2BC         | SANCTIONS AND PEP | RFI Raised Mass              | Information Required                 | Test Comment | true                 |
+      | test_b2bc_sm_01 | RFI Raised             | 2nd Level Review        | B2BC         | SANCTIONS AND PEP | 2nd Level Review Mass        | Additional Investigation Required    | Test Comment | true                 |
+      | test_b2bc_sm_01 | 2nd Level Review       | Enhanced Due Diligence  | B2BC         | SANCTIONS AND PEP | Enhanced Due Diligence Mass  | Match, Enhanced Due Diligence needed | Test Comment | true                 |
+      | test_b2bc_sm_01 | Enhanced Due Diligence | 2nd Level Review        | B2BC         | SANCTIONS AND PEP | 2nd Level Review Mass        | Additional Investigation Required    | Test Comment | false                |
+      | test_b2bc_sm_01 | 2nd Level Review       | Under Compliance Review | B2BC         | SANCTIONS AND PEP | Under Compliance Review Mass | Compliance Review needed             | Test Comment | true                 |
