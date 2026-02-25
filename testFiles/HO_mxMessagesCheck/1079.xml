@@ -476,7 +476,7 @@
                     <DbtrAgt>
                         <FinInstnId>
                             <BICFI>AB12CD34XYZ</BICFI>
-                            <Nm>under_debtor_agent_name_abafgsuya</Nm>
+                            <Nm>under_debtor_agent_name</Nm>
                             <PstlAdr>
                                 <AdrLine>debtor_agent_address_line_abafgsuya</AdrLine>
                             </PstlAdr>
