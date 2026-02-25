@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags=@SNBV8_2711 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SNBV8
-@SNBV8_2711
+@SNBv8_1607_AdditionalDeliverables
 
 Feature: SNBV8-1777 - Change Subject CIF to Client ID and map to Tax Number
 
