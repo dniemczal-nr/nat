@@ -87,7 +87,6 @@ public class Waits extends BasePage<Waits> {
         locator.click();
     }
 
-    // New overload to allow callers to specify a shorter or custom timeout (in seconds)
     public void waitForElementToBeClickableAndClick(WebElement locator, int timeout) {
         new WebDriverWait(driver, timeout)
                 .until(ExpectedConditions.elementToBeClickable(locator));

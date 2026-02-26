@@ -930,7 +930,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
         if (navigated) {
             try {
-                waits.waitForProcessingToFinish(processingTable, 1); // Reduced timeout
+                waits.waitForProcessingToFinish(processingTable);
             } catch (Exception ignored) {
             }
             try {
