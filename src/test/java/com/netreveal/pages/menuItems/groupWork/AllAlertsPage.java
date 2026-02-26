@@ -873,7 +873,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             Consumer<String> action = fieldActions.get(field);
             if (action != null) {
                 try {
+                    long fieldStart = System.nanoTime();
                     action.accept(value);
+                    long fieldEnd = System.nanoTime();
+                    System.out.println("PERF: field '" + field + "' took " + ((fieldEnd - fieldStart) / 1_000_000) + " ms");
                     System.out.println("DEBUG: Successfully set value for field: " + field);
                 } catch (Exception e) {
                     System.out.println("DEBUG: Error setting field " + field + ": " + e.getMessage());
