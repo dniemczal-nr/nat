@@ -892,12 +892,33 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void applyViewClearAndReset(String view) {
         long startTime = System.currentTimeMillis();
+        try {
+            String text = allAlertPageViewButton.getText();
+            if (text != null && text.contains(view)) {
+                try {
+                    clearButton.click();
+                } catch (Exception ignored) {
+                }
+                try {
+                    changeOrResetViewDropdown.click();
+                } catch (Exception ignored) {
+                }
+                try {
+                    resetResultViewButton.click();
+                } catch (Exception ignored) {
+                }
+                long endTime = System.currentTimeMillis();
+                System.out.println("PERF: applyViewClearAndReset (fast path) took " + (endTime - startTime) + " ms");
+                return;
+            }
+        } catch (Exception ignored) {
+        }
+
         String beforeUrl = null;
         try {
             beforeUrl = driver.getCurrentUrl();
         } catch (Exception ignored) {
         }
-
         try {
             String script =
                     "var dd = arguments[0]; var watch = arguments[1]; var generic = arguments[2]; var insurance = arguments[3]; var clear = arguments[4]; var reset = arguments[5]; var v = arguments[6];"
@@ -951,20 +972,19 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
 
         try {
-            waits.waitForElementVisibility(allAlertPageViewButton, 1); // Reduced timeout
             String text = allAlertPageViewButton.getText();
-            if (text == null || !text.contains(view.replace("Watch List Manager", "Watch List Manager"))) {
+            if (text == null || !text.contains(view)) {
                 changeSearchView(view);
                 try {
-                    waits.waitForElementToBeClickableAndClick(clearButton, 1); // Reduced timeout
+                    clearButton.click();
                 } catch (Exception ignored) {
                 }
                 try {
-                    waits.waitForElementToBeClickableAndClick(changeOrResetViewDropdown, 1); // Reduced timeout
+                    changeOrResetViewDropdown.click();
                 } catch (Exception ignored) {
                 }
                 try {
-                    waits.waitForElementToBeClickableAndClick(resetResultViewButton, 1); // Reduced timeout
+                    resetResultViewButton.click();
                 } catch (Exception ignored) {
                 }
             }
@@ -2067,4 +2087,3 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 .collect(Collectors.joining(","));
     }
 }
-
