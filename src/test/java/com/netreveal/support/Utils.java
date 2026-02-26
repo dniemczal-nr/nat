@@ -1215,6 +1215,10 @@ public class Utils extends BasePage<Utils> {
         return actualValue.equals(trimmedExpectedValue);
     }
 
+    public WebDriver getDriver() {
+        return this.driver;
+    }
+
     public static String generateRandomAlphanumeric(int length) {
         if (length < 1) {
             throw new IllegalArgumentException("length must be > 0");

@@ -8,7 +8,8 @@ import com.netreveal.pages.menuItems.administration.scheduler.*;
 import com.netreveal.pages.menuItems.administration.maintenance.LookupListPage;
 import com.netreveal.support.*;
 import com.netreveal.support.helperRecords.*;
-import com.netreveal.support.pages.*;
+import com.netreveal.support.pages.LookupList;
+import com.netreveal.support.pages.OrganisationalUnitsPageSupport;
 import com.util.*;
 import io.cucumber.java.en.*;
 
@@ -211,11 +212,11 @@ public class AdministrationStepDefs {
     @Then("I assert that following Code and Description pairs are present in the Lookups table:")
     public void theFollowingCodeAndDescriptionPairsArePresentInTheLookupsTable(io.cucumber.datatable.DataTable dataTable) {
         lookupListPage = LookupListPage.initLookupListPage();
-        List<LookupListPage.Pair> actualPairs = lookupListPage.getAllCodeDescriptionPairs();
+        List<LookupList.PairsOnLookupPage> actualPairs = lookupListPage.getAllCodeDescriptionPairs();
         List<List<String>> rows = dataTable.asLists(String.class);
-        List<LookupListPage.Pair> expectedPairs = new ArrayList<>();
-        for (int i = 1; i < rows.size(); i++) { // skip header
-            expectedPairs.add(new LookupListPage.Pair(rows.get(i).get(0), rows.get(i).get(1)));
+        List<LookupList.PairsOnLookupPage> expectedPairs = new ArrayList<>();
+        for (int i = 0; i < rows.size(); i++) {
+            expectedPairs.add(new LookupList.PairsOnLookupPage(rows.get(i).get(0), rows.get(i).get(1)));
         }
         assertThat(actualPairs).containsExactlyElementsIn(expectedPairs);
     }
@@ -228,6 +229,7 @@ public class AdministrationStepDefs {
     // New step: click Submit/other button on lookup edit screen (parameterised)
     @When("^I click \"([^\"]*)\" button on the lookup edit screen$")
     public void iClickButtonOnLookupEditScreen(String buttonLabel) {
-        LookupListPage.initLookupListPage().clickButtonOnLookupEditScreen(buttonLabel);
+        lookupListPage = LookupListPage.initLookupListPage();
+        lookupListPage.clickButtonByVisibleSpanText(buttonLabel);
     }
 }
