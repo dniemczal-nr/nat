@@ -15,7 +15,7 @@ Feature: SSSMP1VUIO-673 SWIFTMX pacs.004.001.11 Alert (status from New-to-Releas
   Scenario: Prepare test message
     When I prepare a raw WLM TF messages from SVN file "SSSMP1VUIO-673_pacs.004_testMessage.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I wait here for: "0.67" seconds
+    And I wait here for: "2" seconds
     And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" in memory
     Then I confirm HIT for unique messages Id from stored responses in memory
 
