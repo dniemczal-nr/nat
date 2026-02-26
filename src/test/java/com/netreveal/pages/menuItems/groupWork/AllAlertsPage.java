@@ -891,6 +891,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void applyViewClearAndReset(String view) {
+        long startTime = System.currentTimeMillis();
         String beforeUrl = null;
         try {
             beforeUrl = driver.getCurrentUrl();
@@ -929,7 +930,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
         if (navigated) {
             try {
-                waits.waitForProcessingToFinish(processingTable);
+                waits.waitForProcessingToFinish(processingTable, 1); // Reduced timeout
             } catch (Exception ignored) {
             }
             try {
@@ -944,24 +945,26 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 ((JavascriptExecutor) driver).executeScript("arguments[0].click();", resetResultViewButton);
             } catch (Exception ignored) {
             }
+            long endTime = System.currentTimeMillis();
+            System.out.println("PERF: applyViewClearAndReset took " + (endTime - startTime) + " ms");
             return;
         }
 
         try {
-            waits.waitForElementVisibility(allAlertPageViewButton, 3);
+            waits.waitForElementVisibility(allAlertPageViewButton, 1); // Reduced timeout
             String text = allAlertPageViewButton.getText();
             if (text == null || !text.contains(view.replace("Watch List Manager", "Watch List Manager"))) {
                 changeSearchView(view);
                 try {
-                    waits.waitForElementToBeClickableAndClick(clearButton);
+                    waits.waitForElementToBeClickableAndClick(clearButton, 1); // Reduced timeout
                 } catch (Exception ignored) {
                 }
                 try {
-                    waits.waitForElementToBeClickableAndClick(changeOrResetViewDropdown);
+                    waits.waitForElementToBeClickableAndClick(changeOrResetViewDropdown, 1); // Reduced timeout
                 } catch (Exception ignored) {
                 }
                 try {
-                    waits.waitForElementToBeClickableAndClick(resetResultViewButton);
+                    waits.waitForElementToBeClickableAndClick(resetResultViewButton, 1); // Reduced timeout
                 } catch (Exception ignored) {
                 }
             }
@@ -979,6 +982,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             } catch (Exception ignored) {
             }
         }
+        long endTime = System.currentTimeMillis();
+        System.out.println("PERF: applyViewClearAndReset took " + (endTime - startTime) + " ms");
     }
 
     private void setTextField(WebElement element, String value) {
