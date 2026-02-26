@@ -5,7 +5,6 @@ Feature: 07 WLM TF - 03 - WLM TF regression
   Background:
     Given I open NetReveal Environment
 
-@ignore
   Scenario: Sending an MX message using MQ, and checking the WLM response
     Given I clear the message queue "QLTNNI0.DATAGRAM.GWO.ISOHOUI1"
     When I send the mxMessages for HO with numbers in batches file "./test_numbers_HO_MX"
