@@ -76,15 +76,13 @@ public class GroupWorkStepDefs {
     @When("^I am providing and submitting a search criteria in WLM view on All Alerts:$")
     public void iAmProvidingAndSubmittingASearchCriteriaInWlmViewOnAllAlerts(DataTable dataTable) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.changeSearchView("Watch List Manager");
-        allAlertsPage.clickClearButtonToClearSearchCriteria();
-        allAlertsPage.resetResultView();
+        allAlertsPage.applyViewClearAndReset("Watch List Manager");
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         if (simpleSupport == null) {
             simpleSupport = new SimpleSupport();
         }
         simpleSupport.setAllAlerts(list);
-        allAlertsPage.fillWlmViewSearchCriteria(simpleSupport.getAllAlerts(), list);
+        allAlertsPage.fillWlmViewSearchCriteriaFaster(simpleSupport.getAllAlerts(), list);
         allAlertsPage.clickSearch();
     }
 
