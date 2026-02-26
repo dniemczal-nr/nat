@@ -22,7 +22,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
 
   Background:
     Given I open NetReveal Environment
-     there are already alerts in the correct domains
+#     there are already alerts in the correct domains
 
   Scenario: 1-Prepare test message
     When I send messages via SOAP API from files and return with "HIT"
