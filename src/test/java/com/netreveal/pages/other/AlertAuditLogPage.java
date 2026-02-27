@@ -41,9 +41,17 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
     @FindBy(xpath = "//td[contains(@class, 'cell_SNB_WLM_Domain')]")
     private WebElement domainValue;
 
+    @FindBy(xpath = "//div[@id='outerSectionWLM_AlertDetailsAllMatches_EimInt_v46']")
+    private WebElement alertDetailsSection;
 
+    @FindBy(xpath = "//span[@class='live_button minMaxButton ab-collapse']")
+    private WebElement minimizeButton;
 
+    @FindBy(xpath = "//div[@class='ab-tab-key hidden' and text()='Audit Log']")
+    private WebElement auditLogTab;
 
+    @FindBy(xpath = "//ul[@class='tabs multipleTabs nav nav-tabs cs-secondary-tabs ab-key']/li/a[@data-cspid='WLM_AlertDetailsAllMatches_EimInt_v46tab']")
+    private WebElement allMatchesTab;
 
     @FindBy(xpath = "//button[contains(text(), 'Done')]")
     private WebElement doneButton;
@@ -119,5 +127,21 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
         } catch (Exception ex) {
             nowButton.click();
         }
+    }
+
+    public void clickMinimizeButton() {
+        minimizeButton.click();
+    }
+
+    public void clickAuditLogTab() {
+        auditLogTab.click();
+    }
+
+    public void clickAllMatchesTab() {
+        allMatchesTab.click();
+    }
+
+    public boolean isAlertDetailsSectionDisplayed() {
+        return alertDetailsSection.isDisplayed();
     }
 }

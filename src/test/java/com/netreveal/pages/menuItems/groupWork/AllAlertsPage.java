@@ -1683,11 +1683,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementVisibility(searchAlertId, 10);
         String idsString = scenarioDataContainer.getValue("selectedAlertIds");
         List<String> alertIds = Arrays.asList(idsString.replaceAll("[\\[\\]\\s]", "").split(","));
+        System.out.println("DEBUG: Alert IDs available: " + alertIds); // Debug message added
         if (index < 1 || index > alertIds.size()) {
             throw new IllegalArgumentException("Alert index out of bounds: " + index);
         }
         String valueToPaste = alertIds.get(index - 1);
-        System.out.println("DEBUG: Pasting value into searchAlertId: " + valueToPaste);
+        System.out.println("DEBUG: Pasting value into searchAlertId: " + valueToPaste); // Debug message added
         searchAlertId.clear();
         searchAlertId.sendKeys(valueToPaste);
     }
@@ -2087,3 +2088,4 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 .collect(Collectors.joining(","));
     }
 }
+
