@@ -13,12 +13,11 @@
      Given I open NetReveal Environment
 
    Scenario: A test to check if RT messages sent from file are properly processed to generate alerts
-     When I prepare an unique WLM TF message from SVN file "SSSMP1VUIO-1404_testMessage.xml"
-     And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-     And I save all WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
-     And I save all responses to file "testFiles/MxMessages/sanity/messages/1404mxMessage.xml.out"
-     And I read the checks from the response file and confirm HIT for unique message Id in file "testFiles/MxMessages/sanity/messages/1404mxMessage.xml.out"
-     And I remember the transaction ID associated with unique message ID from the response file "testFiles/MxMessages/sanity/messages/1404mxMessage.xml.out"
+     When I prepare a unique WLM TF messages from SVN file "SSSMP1VUIO-1404_testMessage.xml"
+     And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
+     And I wait here for: "2" seconds
+     And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" in memory
+     Then I confirm HIT for unique messages Id from stored responses in memory
 
    Scenario Outline: Move First Alert To Released And Check No Second Response Is Sent
      When I log into NetReveal as "<users>"

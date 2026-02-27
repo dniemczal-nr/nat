@@ -353,7 +353,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     #Preparation of alert different then New status, that will be easily visible on Alert Search screen
     When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | SSSMP1VUIO#SWIFTMX#PAYOPS#1107.xml |
-      | SSSMP1VUIO#SWIFTMX#PAYOPS#1107.xml |
+#      | SSSMP1VUIO#SWIFTMX#PAYOPS#1107.xml |
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -387,6 +387,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I filter results by "Realtime Message ID" column with "SSSMP1VUIO#SWIFTMX#PayOps#1107" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I click button with label: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
+    And I wait for end of the processing
     And I click popup field by id: "popup_null__SNB_WLM_AlertDetails_PriorityFlag__SNB_WLM_Priority_Popup"
     And I wait for end of the processing
     And I select value: "Yes" from dropdown list name: "SNB_PRIORITY_FLAG" in the popup with id: "SNB_WLM_Priority_Popup"

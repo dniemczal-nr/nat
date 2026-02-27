@@ -7,14 +7,14 @@
 @snb_apps_93_002
 @snb_apps_93_mqe2e
 
-Feature: SSSMP1VUIO-795 SARIEMX pacs.001.001.09 Alert (status from New-to-Reject)
+Feature: SSSMP1VUIO-795 SARIEMX pain.001.001.09 Alert (status from New-to-Reject)
 
   Background:
     Given I open NetReveal Environment
 
   Scenario: Prepare test message
     When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
-      | SSSMP1VUIO-795_head.001_testMessage_SOAP.xml |
+      | SSSMP1VUIO-795_pain.001_testMessage_SOAP.xml |
 
   Scenario Outline: Test Alert from Hit New to Rejected
     When I log into NetReveal as "<users>"
@@ -36,6 +36,8 @@ Feature: SSSMP1VUIO-795 SARIEMX pacs.001.001.09 Alert (status from New-to-Reject
       | Name                            | Value                             |
       | header_msg_id                   | MSGID123456789                    |
       | endtoendid                      | E2EID123456                       |
+      | interbank_settlement_amount     | 2222.22                           |
+      | interbank_settlement_currency   | USD                               |
       | intermediary_agent_acc_currency | INTMAGT1CCY                       |
       | intermediary_agent_acc_currency | INTMAGT2CCY                       |
       | intermediary_agent_acc_currency | INTMAGT3CCY                       |

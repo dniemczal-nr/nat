@@ -26,7 +26,8 @@ Feature: SSSMP1VUIO-636-Import the list of internal BIC codes
     And I select first value from dropdown list with name: "LOAD_METHOD"
     And I click button with label: "Import"
     And I wait here for: "5" seconds
-    Then I assert that I can see any element with text "Importing Lists completed successfully"
+    Then I assert that I can see any element with the following texts
+      | Importing Lists completed successfully |
     When I click link with title: "List Name: Internal BIC Codes List"
     Then I enter value: "SWFT01" to text field with Id: "sys_wlm_section_QueryListData__sys_wlm_field_ListColumnValue"
     And I click button with label: "OK"

@@ -686,11 +686,19 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void filterResultsByColumnAndValue(String columnName, String filterValue) {
-        WebDriverWait wait = new WebDriverWait(driver, 2);
+        waitForTableProcessingToFinish();
+
+        try {
+            Thread.sleep(500);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
         int retries = 3;
         while (retries-- > 0) {
             try {
-                List<WebElement> inputs = driver.findElements(By.xpath("//input[@title='" + columnName + "' and not(ancestor::span[contains(@class,'ui-combobox')])]"));
+                List<WebElement> inputs = driver.findElements(By.xpath(
+                        "//input[@title='" + columnName + "' and not(ancestor::span[contains(@class,'ui-combobox')])]"));
                 WebElement filter = null;
                 for (WebElement input : inputs) {
                     if (input.isDisplayed()) {
@@ -700,7 +708,8 @@ public class Utils extends BasePage<Utils> {
                 }
 
                 if (filter == null) {
-                    List<WebElement> comboInputs = driver.findElements(By.xpath("//span[contains(@class,'ui-combobox')]//input[@title='" + columnName + "']"));
+                    List<WebElement> comboInputs = driver.findElements(By.xpath(
+                            "//span[contains(@class,'ui-combobox')]//input[@title='" + columnName + "']"));
                     for (WebElement comboInput : comboInputs) {
                         if (comboInput.isDisplayed()) {
                             filter = comboInput;
@@ -710,25 +719,37 @@ public class Utils extends BasePage<Utils> {
                 }
 
                 if (filter == null) {
-                    List<WebElement> selects = driver.findElements(By.xpath("//select[@title='" + columnName + "']"));
+                    List<WebElement> selects = driver.findElements(By.xpath(
+                            "//select[@title='" + columnName + "']"));
                     for (WebElement select : selects) {
-                        if (select.isDisplayed()) {
-                            new Select(select).selectByVisibleText(filterValue);
-                            waitForTableProcessingToFinish();
-                            return;
-                        } else {
-                            ((JavascriptExecutor) driver).executeScript(
-                                    "arguments[0].value = arguments[1]; arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
-                                    select, filterValue
-                            );
-                            waitForTableProcessingToFinish();
-                            return;
+                        try {
+                            if (select.isDisplayed()) {
+                                new Select(select).selectByVisibleText(filterValue);
+                                waitForTableProcessingToFinish();
+                                return;
+                            } else {
+                                ((JavascriptExecutor) driver).executeScript(
+                                        "arguments[0].value = arguments[1]; arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
+                                        select, filterValue
+                                );
+                                waitForTableProcessingToFinish();
+                                return;
+                            }
+                        } catch (Exception e) {
+                            // Try next select element
                         }
                     }
                 }
 
                 if (filter != null) {
-                    ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", filter);
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", filter);
+
+                    try {
+                        Thread.sleep(300);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+
                     filter.click();
                     filter.clear();
                     String trimmedValue = filterValue == null ? "" : filterValue.trim();
@@ -746,6 +767,11 @@ public class Utils extends BasePage<Utils> {
                 // retry
                 if (retries == 0) {
                     throw e;
+                }
+                try {
+                    Thread.sleep(500);
+                } catch (InterruptedException ie) {
+                    ie.printStackTrace();
                 }
             }
         }
@@ -1187,6 +1213,10 @@ public class Utils extends BasePage<Utils> {
         String actualValue = dataCells.get(0).getText().trim();
         String trimmedExpectedValue = expectedValue == null ? "" : expectedValue.trim();
         return actualValue.equals(trimmedExpectedValue);
+    }
+
+    public WebDriver getDriver() {
+        return this.driver;
     }
 
     public static String generateRandomAlphanumeric(int length) {

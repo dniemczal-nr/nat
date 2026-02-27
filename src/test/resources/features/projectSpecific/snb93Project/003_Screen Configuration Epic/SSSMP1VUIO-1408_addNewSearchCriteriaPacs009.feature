@@ -13,9 +13,11 @@ Feature: SSSMP1VUIO-1408-Ensure Pacs009 search criteria are added and mapped cor
     Given I open NetReveal Environment
 
   Scenario: Prepare test message
-    When I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1408_Pacs009MessageSearchCriteria.xml"
-    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+    When I prepare a raw WLM TF messages from SVN file "SSSMP1VUIO-1408_Pacs009MessageSearchCriteria.xml"
+    And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
+    And I wait here for: "2" seconds
+    And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
 
   Scenario Outline: 1-SNB Attributes test on Group Work All Alerts
     When I log into NetReveal as "<users>"

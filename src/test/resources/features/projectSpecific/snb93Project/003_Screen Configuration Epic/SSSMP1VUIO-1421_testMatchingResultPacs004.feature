@@ -13,7 +13,7 @@ Feature: SSSMP1VUIO-1421-Ensure Pacs004 fields are mapped correctly in matching 
     Given I open NetReveal Environment
 
   Scenario: Prepare test message
-    When I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1410_Pacs004MessageSearchCriteria.xml"
+    When I prepare a raw WLM TF messages from SVN file "SSSMP1VUIO-1410_Pacs004MessageSearchCriteria.xml"
     And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
 
@@ -35,7 +35,7 @@ Feature: SSSMP1VUIO-1421-Ensure Pacs004 fields are mapped correctly in matching 
 #    And I click button with label: "Search"
     And I filter results by "Realtime Message ID" column with "PACS004_MAP_00111" value
 #    And I filter results by "Status" column with "New" value
-#    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I filter results by "Type/Sub-Type" column with "AML" value
     #SNB Attributes CHECK
     #SNB Attributes in Matching Alerts section CHECK
     And I see value: "PACS00400111" in column: "Ref 20" in row: "1" in section name: "Matching Alerts"

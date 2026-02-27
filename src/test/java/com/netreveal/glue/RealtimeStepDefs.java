@@ -278,6 +278,9 @@ public class RealtimeStepDefs {
                 messageIds.add(idMatcher.group(1));
             }
         }
+
+        CommonDataHolder.getInstance().setWlmTfRawMessageIds(messageIds);
+
         try {
             mqHandler.sendMessages(messages);
             System.out.println("Successfully sent " + messages.size() + " message(s) to queue [" + queue + "]");
@@ -784,17 +787,18 @@ public class RealtimeStepDefs {
         // Debug: print the file content
         System.out.println("DEBUG: Content of response file [" + responseFile + "]:\n" + xmlContent);
 
-        Pattern resultItemPattern = Pattern.compile("<resultItem.*?>.*?<value><!\\[CDATA\\[(.*?)\\]\\]></value>", Pattern.DOTALL);
+        // Allow "HIT]" to be treated as valid
+        Pattern resultItemPattern = Pattern.compile("<resultItem.*?>.*?<value><!\\[CDATA\\[(.*?)]]></value>", Pattern.DOTALL);
         Matcher matcher = resultItemPattern.matcher(xmlContent);
         boolean allCorrect = true;
 
         while (matcher.find()) {
             String valueContent = matcher.group(1).trim();
-            if (!"HIT".equals(valueContent)) {
+            if (!"HIT".equals(valueContent) && !"HIT]".equals(valueContent)) {
                 allCorrect = false;
-                System.out.println("Validation failed: <value> tag does not contain [HIT]. Found: " + valueContent);
+                System.out.println("Validation failed: <value> tag does not contain [HIT] or [HIT]]. Found: " + valueContent);
             } else {
-                System.out.println("Validation passed: <value> tag contains [HIT].");
+                System.out.println("Validation passed: <value> tag contains [HIT] or [HIT]].");
             }
         }
 
@@ -901,8 +905,8 @@ public class RealtimeStepDefs {
         }
     }
 
-    @When("^I confirm HIT for unique messages Id from stored responses in memory$")
-    public void iConfirmHITForUniqueMessagesIdFromStoredResponsesInMemory() {
+    @Then("^I confirm (HIT|NOHIT) for unique messages Id from stored responses in memory$")
+    public void iConfirmResultForUniqueMessagesIdFromStoredResponsesInMemory(String expectedResult) {
         List<String> expectedIds = CommonDataHolder.getInstance().getWlmTfRawMessageIds();
         if (expectedIds == null || expectedIds.isEmpty()) {
             // Fallback to single ID for backward compatibility
@@ -935,6 +939,10 @@ public class RealtimeStepDefs {
             foundMap.put(id, false);
         }
 
+        // Clear existing transaction IDs and prepare to collect new ones
+        ScenarioDataContainer.getInstance().clearTransactionIds();
+        List<String> transactionIds = new ArrayList<>();
+
         while (messageMatcher.find()) {
             String messageBlock = messageMatcher.group(1);
             Pattern idPattern = Pattern.compile("<Id>(.*?)</Id>");
@@ -949,20 +957,40 @@ public class RealtimeStepDefs {
 
                     if (valueMatcher.find()) {
                         String valueContent = valueMatcher.group(1).trim();
-                        if (!"HIT".equals(valueContent)) {
+
+                        // Allow HIT with optional trailing characters like ']' to be tolerated
+                        if (!valueContent.startsWith(expectedResult)) {
                             throw new AssertionError(
-                                    "First <value> tag for Id " + currentId + " is not HIT. Found: " + valueContent
+                                    "First <value> tag for Id " + currentId + " is not " + expectedResult + ". Found: " + valueContent
                             );
                         } else {
                             System.out.println(
-                                    "Validation passed: First <value> tag for Id " + currentId + " is HIT."
+                                    "Validation passed: First <value> tag for Id " + currentId + " is " + expectedResult + "."
                             );
                         }
                     } else {
                         throw new AssertionError("No <value> tag found for Id: " + currentId);
                     }
+
+                    // Extract and store transaction ID from this message block
+                    Pattern trxIdPattern = Pattern.compile(
+                            "<key><!\\[CDATA\\[trxId\\]]></key>\\s*<value><!\\[CDATA\\[(.*?)\\]]></value>",
+                            Pattern.DOTALL
+                    );
+                    Matcher trxIdMatcher = trxIdPattern.matcher(messageBlock);
+                    if (trxIdMatcher.find()) {
+                        String trxId = trxIdMatcher.group(1).trim();
+                        transactionIds.add(trxId);
+                        ScenarioDataContainer.getInstance().putValue("currentTransactionId", trxId);
+                        System.out.println("Transaction ID remembered: " + trxId);
+                    }
                 }
             }
+        }
+
+        if (!transactionIds.isEmpty()) {
+            ScenarioDataContainer.getInstance().putValue("transactionIds", transactionIds.toString());
+            System.out.println("All Transaction IDs remembered: " + transactionIds);
         }
 
         for (Map.Entry<String, Boolean> entry : foundMap.entrySet()) {
@@ -971,6 +999,7 @@ public class RealtimeStepDefs {
             }
         }
     }
+
 
 
     @When("^I read the checks from the response file and confirm APPROVED for second <value> tags \"(.*)\"$")

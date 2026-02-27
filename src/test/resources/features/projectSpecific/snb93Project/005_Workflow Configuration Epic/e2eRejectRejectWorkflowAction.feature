@@ -3,14 +3,18 @@
 
 @snb_apps_93
 @snb_apps_93_2.02.0
+@snb_apps_93_2.03.0
 @SSSMP1VUIO-e2eRejectReject
 @snb_apps_93_005
+@SSSMP1VUIO-e2e
 
     #THIS FEATURES COVERS TICKETS:
     # 2265: MVP Create e2e NAT TC (Reject + Reject Use Case) 2nd resp for BT msg (BANKTRADE-UF-IN-SNB sequence) for transactions with multiple alerts
     # 2269: MVP Create e2e NAT TC (Reject + Reject Use Case) 2nd resp for MG message (MONEYGRAM-IN-SNB sequence) for transactions with multiple alerts
     # 2280: MVP Create e2e NAT TC (Reject + Reject Use Case) 2nd resp for QP msg (QUICKPAY-IN-SNB sequence) for transactions with multiple alerts
     # 2281: MVP Create e2e NAT TC (Reject + Reject Use Case) 2nd resp for QP msg (QUICKPAY-RMT-IN-SNB sequence) for transactions with multiple alerts
+    # 2288: MVP Create e2e NAT TC 2nd resp for SarieMT msg (SARIE-IN-SNB sequence) for transactions with multiple alerts (Reject + Reject Use Case)
+    # 2289: MVP Create e2e NAT TC 2nd resp for SarieMT msg (SARIE-PE-IN-SNB sequence) for transactions with multiple alerts (Reject + Reject Use Case)
     # 2296: MVP Create e2e NAT TC 2nd resp for SwiftMT msg (SWIFT-IN sequence) for transactions with multiple alerts (Reject + Reject Use Case)
     # 2297: MVP Create e2e NAT TC (Reject + Reject Use Case) 2nd resp for SwiftMT msg (SWIFT-IN sequence) for transactions with multiple alerts
 
@@ -63,7 +67,7 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
    And I am on Main Menu
    And I open menu item: "Group Work->Transaction Worklist"
    And I wait for end of the processing
-   And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
+#   And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
    And I search for the remembered transaction ID number 1 in the Message Id field
    And I should see "Open" in the "Response" column
 
@@ -104,7 +108,7 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
    And I am on Main Menu
    And I open menu item: "Group Work->Transaction Worklist"
    And I wait for end of the processing
-   And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
+#   And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
    And I search for the remembered transaction ID number 1 in the Message Id field
    And I wait for end of the processing
    And I assert that I can see any element with the following texts
@@ -123,20 +127,18 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
 
    Examples:
      | XML SOAP File                                 | 2nd Response Queue   | Output Path                                       | 1st Alert Domain   | 1st Alert Domain Investigator Group   | 1st Alert Domain Supervisor Group   | 2nd Alert Domain | 2nd Alert Domain Investigator Group | 2nd Alert Domain Supervisor Group | Output Path No Response                           |
-     #| SWIFT_IN_2ALERTS_TESTDATA_SOAP.xml              | BESS.OUT.2          | testFiles/MxMessages/SWIFTINMessage.xml.out        | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              | testFiles/MxMessages/SWIFTINMessage.xml.out|
+     | SWIFT_IN_2ALERTS_TESTDATA_SOAP.xml            | BESS.OUT.2           | testFiles/MxMessages/SWIFTINMessage.xml.out       | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/SWIFTINMessage.xml.out       |
      | MONEYGRAM_IN_SNB_2ALERTS_TESTDATA_SOAP.xml    | QPMG.OUT.2           | testFiles/MxMessages/MONEYGRAMINMessage.xml.out   | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/MONEYGRAMINMessage.xml.out   |
      | QUICKPAY_IN_SNB_2ALERTS_TESTDATA_SOAP.xml     | QPMG.OUT.2           | testFiles/MxMessages/QuickPayINMessage.xml.out    | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/QuickPayINMessage.xml.out    |
      | QUICKPAY_RMT_IN_SNB_2ALERTS_TESTDATA_SOAP.xml | QPMG.OUT.2           | testFiles/MxMessages/QuickPayRMBINMessage.xml.out | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/QuickPayRMBINMessage.xml.out |
      | SWIFT_PE_IN_SNB_2ALERTS_TESTDATA_SOAP.xml     | SNB.FROM.NETREVEAL.1 | testFiles/MxMessages/SwiftPEINMessage.xml.out     | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/SwiftPEINMessage.xml.out     |
+     | SARIE_PE_IN_SNB_2ALERTS_TESTDATA_SOAP.xml     | SNB.FROM.NETREVEAL.1 | testFiles/MxMessages/SariePEINMessage.xml.out     | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/SariePEINMessage.xml.out     |
 
   Scenario Outline: A test to check if RT messages sent from MQ are properly processed to generate alerts, send to final status and send 2nd Response message
-    When I clear the message queue "<1st Response Queue>"
-    And I prepare an unique WLM TF message from SVN file "<XML File>"
-    And I send the prepared WLM TF message for IMI CIB on queue "<Incoming Queue>"
-    And I save all WLM TF responses on queue "<1st Response Queue>"
-    And I save all responses to file "<Output Path>"
-    And I read the checks from the response file and confirm HIT for unique message Id in file "<Output Path>"
-    And I remember the transaction ID associated with unique message ID from the response file "<Output Path>"
+    When I prepare an unique WLM TF messages from SVN file "<XML File>"
+    And I send the prepared WLM TF messages for IMI CIB on queue "<Incoming Queue>"
+    And I save WLM TF responses for previously sent messages from queue "<1st Response Queue>" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
 
   #REJECT FIRST ALERT
     When I clear the message queue "<2nd Response Queue>"
@@ -180,7 +182,7 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
          #Check Transaction status not updated
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
-    And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
+#    And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
     And I search for the remembered transaction ID in the Message Id field
     And I should see "Open" in the "Response" column
 
@@ -223,7 +225,6 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
     And I wait for end of the processing
-    And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
     And I search for the remembered transaction ID in the Message Id field
     And I wait for end of the processing
     And I assert that I can see any element with the following texts
@@ -245,3 +246,4 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
     Examples:
       | XML File                              | Incoming Queue     | 1st Response Queue | 2nd Response Queue  | Output Path                                        | 1st Alert Domain    | 1st Alert Domain Investigator Group    |  1st Alert Domain Supervisor Group   | 2nd Alert Domain | 2nd Alert Domain Investigator Group  | 2nd Alert Domain Supervisor Group | Output Path No Response                            |
       | BANKTRADE_UF_IN_2ALERTS_TESTDATA.xml  | BTS.TO.SSS.REQUEST | SSS.TO.BTS.INITIAL | SSS.TO.BTS.FINAL    | testFiles/MxMessages/BANKTRADEUFINMessage.xml.out  | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              | testFiles/MxMessages/BANKTRADEUFINMessage.xml.out  |
+      | SARIE_IN_SNB_2ALERTS_TESTDATA.xml     | BESS.IN            | BESS.OUT.1         | BESS.OUT.2          | testFiles/MxMessages/SARIEINMessage.xml.out        | Payment Operations  | Payment Operations Investigator Group  | Payment Operations Supervisor Group  | SSU              | SSU Investigator Group               | SSU Supervisor Group              | testFiles/MxMessages/SARIEINMessage.xml.out        |

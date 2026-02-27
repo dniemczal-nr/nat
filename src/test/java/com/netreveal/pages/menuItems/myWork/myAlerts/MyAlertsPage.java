@@ -638,4 +638,109 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
             }
         }
     }
+
+    /**
+     * Filter results by column name and value on MyAlerts search results table
+     * This method handles the specific structure of MyAlerts filter row
+     */
+    public void filterResultsByColumnAndValue(String columnName, String filterValue) {
+        waits.waitForProcessingToFinish(processingTable);
+
+        try {
+            // Wait a bit for the table to be fully rendered
+            Thread.sleep(500);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        int retries = 3;
+        while (retries-- > 0) {
+            try {
+                WebElement filterElement = null;
+
+                // First, try to find a regular input with the title attribute
+                List<WebElement> inputs = driver.findElements(By.xpath(
+                        "//input[@title='" + columnName + "' and contains(@id, 'SNB_WLM_MyAlertsSearchResults_interactiveListTable')]"
+                ));
+
+                for (WebElement input : inputs) {
+                    if (input.isDisplayed() && !input.getAttribute("id").isEmpty()) {
+                        filterElement = input;
+                        break;
+                    }
+                }
+
+                // If not found, try to find combobox input
+                if (filterElement == null) {
+                    List<WebElement> comboInputs = driver.findElements(By.xpath(
+                            "//span[contains(@class,'ui-combobox')]//input[@title='" + columnName + "' and @autocomplete='off']"
+                    ));
+
+                    for (WebElement comboInput : comboInputs) {
+                        if (comboInput.isDisplayed()) {
+                            filterElement = comboInput;
+                            break;
+                        }
+                    }
+                }
+
+                // If still not found, try to find select element
+                if (filterElement == null) {
+                    List<WebElement> selects = driver.findElements(By.xpath(
+                            "//select[@title='" + columnName + "' and contains(@id, 'SNB_WLM_MyAlertsSearchResults_interactiveListTable')]"
+                    ));
+
+                    for (WebElement select : selects) {
+                        try {
+                            new org.openqa.selenium.support.ui.Select(select).selectByVisibleText(filterValue);
+                            waits.waitForProcessingToFinish(processingTable);
+                            return;
+                        } catch (Exception e) {
+                            // Try next select or throw error if last retry
+                        }
+                    }
+                }
+
+                if (filterElement != null) {
+                    // Scroll the element into view
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", filterElement);
+
+                    try {
+                        Thread.sleep(300);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+
+                    // Click and clear the field
+                    waits.waitForElementToBeClickable(filterElement);
+                    filterElement.click();
+                    filterElement.clear();
+
+                    // Send the filter value
+                    String trimmedValue = filterValue == null ? "" : filterValue.trim();
+                    filterElement.sendKeys(trimmedValue);
+
+                    // Trigger the filter
+                    filterElement.sendKeys(Keys.ENTER);
+
+                    // Wait for processing to finish
+                    waits.waitForProcessingToFinish(processingTable);
+                    return;
+                } else {
+                    throw new org.openqa.selenium.NoSuchElementException("No filter input/select found for column: " + columnName);
+                }
+
+            } catch (org.openqa.selenium.StaleElementReferenceException e) {
+                if (retries == 0) {
+                    throw new RuntimeException("Failed to filter by column '" + columnName + "' after retries due to stale element", e);
+                }
+                // Retry
+                try {
+                    Thread.sleep(500);
+                } catch (InterruptedException ie) {
+                    ie.printStackTrace();
+                }
+            }
+        }
+    }
 }

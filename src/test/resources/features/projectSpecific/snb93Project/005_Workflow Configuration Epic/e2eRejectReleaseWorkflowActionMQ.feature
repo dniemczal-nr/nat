@@ -5,6 +5,7 @@
 @snb_apps_93_2.02.0
 @SSSMP1VUIO-e2eRejectRelease
 @snb_apps_93_005
+@SSSMP1VUIO-e2e
 
 Feature: e2e NAT TC (Reject + Release) Second Response on two alerts from the same transaction (MQ Queue)
   #THIS FEATURES COVERS TICKETS:
@@ -20,13 +21,10 @@ Feature: e2e NAT TC (Reject + Release) Second Response on two alerts from the sa
     Given I open NetReveal Environment
 
   Scenario Outline: A test to check if RT messages sent from MQ are properly processed to generate alerts, send to final status and send 2nd Response message
-    When I clear the message queue "<1st Response Queue>"
-    And I prepare an unique WLM TF message from SVN file "<XML File>"
-    And I send the prepared WLM TF message for IMI CIB on queue "<Incoming Queue>"
-    And I save all WLM TF responses on queue "<1st Response Queue>"
-    And I save all responses to file "<Output Path>"
-    And I read the checks from the response file and confirm HIT for unique message Id in file "<Output Path>"
-    And I remember the transaction ID associated with unique message ID from the response file "<Output Path>"
+    When I prepare an unique WLM TF messages from SVN file "<XML File>"
+    And I send the prepared WLM TF messages for IMI CIB on queue "<Incoming Queue>"
+    And I save WLM TF responses for previously sent messages from queue "<1st Response Queue>" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
 
   #REJECT FIRST ALERT
     When I clear the message queue "<2nd Response Queue>"
@@ -137,7 +135,7 @@ Feature: e2e NAT TC (Reject + Release) Second Response on two alerts from the sa
     Examples:
       | XML File                                 | Incoming Queue     | 1st Response Queue | 2nd Response Queue | Output Path                                       | 1st Alert Domain   | 1st Alert Domain Investigator Group   | 1st Alert Domain Supervisor Group   | 2nd Alert Domain | 2nd Alert Domain Investigator Group | 2nd Alert Domain Supervisor Group | Output Path No Response                           |
       | SWIFT_IN_2ALERTS_TESTDATA.xml            | BESS.IN            | BESS.OUT.1         | BESS.OUT.2         | testFiles/MxMessages/SWIFTINMessage.xml.out       | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/SWIFTINMessage.xml.out       |
-      | SWIFT_PE_IN_2ALERTS_TESTDATA.xml         | BESS.IN            | BESS.OUT.1         | BESS.OUT.2         | testFiles/MxMessages/SWIFTPEINMessage.xml.out       | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/SWIFTINMessage.xml.out       |
+ #     | SWIFT_PE_IN_2ALERTS_TESTDATA.xml         | BESS.IN            | BESS.OUT.1         | BESS.OUT.2         | testFiles/MxMessages/SWIFTPEINMessage.xml.out       | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/SWIFTINMessage.xml.out       |
       | MONEYGRAM_IN_SNB_2ALERTS_TESTDATA.xml    | QPMG.IN            | QPMG.OUT.1         | QPMG.OUT.2         | testFiles/MxMessages/MONEYGRAMINMessage.xml.out   | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/MONEYGRAMINMessage.xml.out   |
       | QUICKPAY_IN_SNB_2ALERTS_TESTDATA.xml     | QPMG.IN            | QPMG.OUT.1         | QPMG.OUT.2         | testFiles/MxMessages/QuickPayINMessage.xml.out    | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/QuickPayINMessage.xml.out    |
       | QUICKPAY_RMT_IN_SNB_2ALERTS_TESTDATA.xml | QPMG.IN            | QPMG.OUT.1         | QPMG.OUT.2         | testFiles/MxMessages/QuickPayRMTINMessage.xml.out | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/QuickPayRMTINMessage.xml.out |

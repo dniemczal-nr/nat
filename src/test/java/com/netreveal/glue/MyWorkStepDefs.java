@@ -14,7 +14,6 @@ import com.netreveal.pages.menuItems.myWork.myTasks.OverduePage;
 import com.netreveal.pages.menuItems.myWork.myTasks.WeeklyViewPage;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
-import com.netreveal.support.Utils;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -111,8 +110,7 @@ public class MyWorkStepDefs {
     public void iFilterResultsByColumnWithValueOnMyAlertsPage(String columnName, String filterValue) {
         myAlertsPage = MyAlertsPage.initMyAlertsPage();
         myAlertsPage.resetResultView();
-        Utils utils = new Utils();
-        utils.filterResultsByColumnAndValue(columnName, filterValue);
+        myAlertsPage.filterResultsByColumnAndValue(columnName, filterValue);
     }
 
     @Then("^I double-check if the \"(.*)\" column can be added and deleted from my alerts$")

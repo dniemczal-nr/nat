@@ -1,6 +1,5 @@
 package com.netreveal.glue;
 
-import com.google.common.base.Splitter;
 import com.netreveal.pages.menuItems.watchlistManager.AdHocLookupPage;
 import com.netreveal.pages.menuItems.watchlistManager.Lists.ListsPage;
 import com.netreveal.pages.menuItems.watchlistManager.SendTestMessageWlmPage;
@@ -15,7 +14,6 @@ import io.cucumber.java.en.When;
 
 import java.io.File;
 import java.util.List;
-import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -25,8 +23,8 @@ public class WatchlistManagerStepDefs {
     private ModelRepositoryPage modelRepositoryPage;
 
     private ListsPage listsPage;
-    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
-    private Utils utils = new Utils();
+    private final ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+    private final Utils utils = new Utils();
     private SendTestMessageWlmPage sendTestMessageWlmPage;
 
     @When("^I change Data Source to \"(.*)\" on Ad Hoc Lookup Page$")
@@ -62,8 +60,7 @@ public class WatchlistManagerStepDefs {
     @When("^I enter following values to datasource fields on Ad Hoc Lookup Page: \"(.*)\"$")
     public void iEnterFollowingValuesToDatasourceFieldsOnAdHocLookupPage(String sMap) {
         adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
-        Map<String, String> fieldsValues = Splitter.on(",").withKeyValueSeparator(":").split(sMap);
-        adHocLookupPage.enterValuesToDataSourceFields(fieldsValues);
+        adHocLookupPage.enterDatasourceFieldsFromString(sMap);
     }
 
     @When("I click first Alert Icon in result table on Ad Hoc Lookup Page")
@@ -178,5 +175,18 @@ public class WatchlistManagerStepDefs {
         generic.validateTreeNodeStructure(containerLocator, structureRows);
         utils.checkTreeJavaScriptInitialization(containerLocator);
         System.out.println("Successfully validated tree structure for container: " + containerLocator);
+    }
+
+    @Then("I find element in List Groups table with column {string} and value {string}")
+    public void iFindElementInListGroupsTableWithColumnAndValue(String columnName, String value) {
+        listsPage = ListsPage.initListsPage();
+        String columnClass = listsPage.getColumnClassByName(columnName);
+        String xpath = listsPage.getListGroupsTableXpath(columnClass, value);
+        try {
+            java.util.List<org.openqa.selenium.WebElement> elements = utils.getDriver().findElements(org.openqa.selenium.By.xpath(xpath));
+            assertThat(elements.size()).isGreaterThan(0);
+        } catch (Exception e) {
+            throw new AssertionError("Element not found with xpath: " + xpath, e);
+        }
     }
 }
