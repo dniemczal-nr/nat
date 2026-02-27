@@ -3,6 +3,7 @@
 
 @snb_apps_93
 @snb_apps_93_2.02.0
+@snb_apps_93_2.03.0
 @SSSMP1VUIO-e2eRejectRelease
 @snb_apps_93_005
 @SSSMP1VUIO-e2e
@@ -16,6 +17,8 @@ Feature: e2e NAT TC (Reject + Release) Second Response on two alerts from the sa
   # 2284: MVP Create e2e NAT TC 2nd resp for SarieMT msg (SARIE-IN-SNB sequence) for transactions with multiple alerts (Reject + Release Use Case)
   # 2292: MVP Create e2e NAT TC 2nd resp for SwiftMT msg (SWIFT-IN sequence) for transactions with multiple alerts (Reject + Release Use Case)
   # 2293: MVP Create e2e NAT TC 2nd resp for SwiftMT msg (SWIFT-PE-IN-SNB sequence) for transactions with multiple alerts (Reject + Release Use Case)
+  # 2293: MVP Create e2e NAT TC 2nd resp for SwiftMT msg (SWIFT-PE-IN-SNB sequence) for transactions with multiple alerts (Reject + Release Use Case)
+  # 2047: Create e2e NAT TC 1st response for a SWIFT_MT msg
 
   Background:
     Given I open NetReveal Environment
@@ -141,3 +144,15 @@ Feature: e2e NAT TC (Reject + Release) Second Response on two alerts from the sa
       | QUICKPAY_RMT_IN_SNB_2ALERTS_TESTDATA.xml | QPMG.IN            | QPMG.OUT.1         | QPMG.OUT.2         | testFiles/MxMessages/QuickPayRMTINMessage.xml.out | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/QuickPayRMTINMessage.xml.out |
       | BANKTRADE_UF_IN_2ALERTS_TESTDATA.xml     | BTS.TO.SSS.REQUEST | SSS.TO.BTS.INITIAL | SSS.TO.BTS.FINAL   | testFiles/MxMessages/BANKTRADEUFINMessage.xml.out | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/BANKTRADEUFINMessage.xml.out |
       | SARIE_IN_SNB_2ALERTS_TESTDATA.xml        | BESS.IN            | BESS.OUT.1         | BESS.OUT.2         | testFiles/MxMessages/SARIEINMessage.xml.out       | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/SARIEINMessage.xml.out       |
+
+
+  Scenario Outline: A negative test to check that a SWIFT MT message with no HIT will not create a HIT and that no alert is generated
+    When I prepare a unique WLM TF messages from SVN file "<XML File>"
+    And I send the prepared WLM TF messages for IMI CIB on queue "<Incoming Queue>"
+    And I wait here for: "2" seconds
+    And I save WLM TF responses for previously sent messages from queue <1st Response Queue>" in memory
+    Then I confirm NOHIT for unique messages Id from stored responses in memory
+
+    Examples:
+      | XML File                               | Incoming Queue     | 1st Response Queue |
+      | SWIFT_IN_NoHIT_TESTDATA.xml            | BESS.IN            | BESS.OUT.1         |
