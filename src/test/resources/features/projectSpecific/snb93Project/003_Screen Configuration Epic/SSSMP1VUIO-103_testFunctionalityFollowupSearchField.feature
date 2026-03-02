@@ -3,7 +3,7 @@
 
 
 @snb_apps_93
-@SSSMP1VUIO-103x
+@SSSMP1VUIO-103
 @snb_apps_93_1.6.0
 @snb_apps_93_003
 
