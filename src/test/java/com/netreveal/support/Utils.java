@@ -826,19 +826,44 @@ public class Utils extends BasePage<Utils> {
     }
 
     private WebElement findVisibleElement(By locator) {
-        List<WebElement> elements = driver.findElements(locator);
-        return elements.stream()
-                .filter(WebElement::isDisplayed)
-                .findFirst()
-                .orElse(null);
+        // Save current implicit wait and set to 0 for fast element detection
+        long originalImplicitWait = 0; // We'll store the original value (though Selenium doesn't provide getter)
+        try {
+            // Set implicit wait to 0 to avoid waiting for non-existent elements
+            driver.manage().timeouts().implicitlyWait(0, java.util.concurrent.TimeUnit.MILLISECONDS);
+
+            List<WebElement> elements = driver.findElements(locator);
+            return elements.stream()
+                    .filter(el -> {
+                        try {
+                            return el.isDisplayed();
+                        } catch (Exception e) {
+                            return false;
+                        }
+                    })
+                    .findFirst()
+                    .orElse(null);
+        } finally {
+            // Restore implicit wait to default (5 seconds is common in this codebase)
+            // Note: This is a workaround since we can't retrieve the original value
+            driver.manage().timeouts().implicitlyWait(5, java.util.concurrent.TimeUnit.SECONDS);
+        }
     }
 
     private WebElement findSelectElement(String columnName) {
-        List<WebElement> selects = driver.findElements(By.xpath("//select[@title='" + columnName + "']"));
-        return selects.stream()
-                .filter(this::isElementAvailable)
-                .findFirst()
-                .orElse(null);
+        try {
+            // Set implicit wait to 0 to avoid waiting for non-existent elements
+            driver.manage().timeouts().implicitlyWait(0, java.util.concurrent.TimeUnit.MILLISECONDS);
+
+            List<WebElement> selects = driver.findElements(By.xpath("//select[@title='" + columnName + "']"));
+            return selects.stream()
+                    .filter(this::isElementAvailable)
+                    .findFirst()
+                    .orElse(null);
+        } finally {
+            // Restore implicit wait to default
+            driver.manage().timeouts().implicitlyWait(5, java.util.concurrent.TimeUnit.SECONDS);
+        }
     }
 
     private boolean isElementAvailable(WebElement element) {
