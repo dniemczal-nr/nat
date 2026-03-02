@@ -1700,6 +1700,7 @@ public class Utils extends BasePage<Utils> {
         }
         return null;
     }
+
     public static String extractTransactionId(String messageBlock) {
         java.util.regex.Pattern trxIdPattern = java.util.regex.Pattern.compile(
                 "<key><!\\[CDATA\\[trxId\\]]></key>\\s*<value><!\\[CDATA\\[(.*?)\\]]></value>",

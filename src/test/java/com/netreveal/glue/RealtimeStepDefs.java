@@ -408,7 +408,7 @@ public class RealtimeStepDefs {
         try {
             // Use MqHandler helper for intelligent response collection
             MqHandler.MqResponseCollectionResult result = responseHandler.collectResponsesWithRetry(
-                sentIds, responseQueue, maxAttempts, waitTime
+                    sentIds, responseQueue, maxAttempts, waitTime
             );
 
             // Print summary
@@ -980,13 +980,13 @@ public class RealtimeStepDefs {
 
         // Create validation result using SimpleSupport helper
         SimpleSupport.ValidationResult result = new SimpleSupport.ValidationResult(
-            expectedIds.size(),
-            matchedResponses.size(),
-            processedCount,
-            passedCount,
-            validationErrors,
-            missingIds,
-            transactionIds
+                expectedIds.size(),
+                matchedResponses.size(),
+                processedCount,
+                passedCount,
+                validationErrors,
+                missingIds,
+                transactionIds
         );
 
         // Print summary
