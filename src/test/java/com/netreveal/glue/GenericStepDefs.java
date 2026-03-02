@@ -242,7 +242,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I enter value: \"([^\"]*)\" to filter field: \"([^\"]*)\"$")
     public void iEnterValueToFilterField(String value, String shortFieldName) throws Throwable {
-        String xpath = ".//input[contains(@title,'" + shortFieldName +  "')][contains(@class, 'ui-autocomplete-input')]";
+        String xpath = ".//input[contains(@title,'" + shortFieldName + "')][contains(@class, 'ui-autocomplete-input')]";
         WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].value='" + utils.getOrConvertValue(value)
@@ -695,7 +695,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         File file = detector.getLocalFile(path);
 
         WebElement element = driver.findElement(By.id(id));
-        ((RemoteWebElement)element).setFileDetector(detector);
+        ((RemoteWebElement) element).setFileDetector(detector);
         element.sendKeys(file.getAbsolutePath());
     }
 
@@ -2551,6 +2551,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementToBeClickableAndClick(elementXpath);
     }
 
+    @When("I click first link with title: {string}")
+    public void iLinkClickFirstLinkWithTitle(String title) {
+        By elementXpath = By.xpath("(//a[contains(@title,'" + title + "')])[1]");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+    }
+
     @When("^I open section with text: \"([^\"]*)\" if it is not opened$")
     public void iOpenSectionWithTextIfItIsNotOpened(String text) {
         String expanded = "//a[contains(@class,'expanded')][contains(@id,'"
@@ -2576,12 +2582,28 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @Then("I assert that I can see any element with the following texts")
-    public void iAssertThatICanSeeAnyElementWithText(DataTable dataTable) {
+    public void iAssertThatICanSeeAnyElementWithTexts(DataTable dataTable) {
         List<String> texts = dataTable.asList();
         for (String text : texts) {
             By xpath = By.xpath("//*[contains(text(),'" + text + "')]");
             assertThat(utils.isElementPresent(xpath)).isTrue();
         }
+    }
+
+    @Then("I assert that I can see any element with text {string} exactly")
+    public void iAssertThatICanSeeAnyElementWithTextExactly(String text) {
+        By xpath = By.xpath("//*[text()='" + text + "']");
+        assertThat(utils.isElementPresent(xpath)).isTrue();
+    }
+
+    @Then("I assert that table {string} contains headers and rows:")
+    public void iAssertThatTableContainsHeadersAndRows(String tableIdentifier, DataTable dataTable) {
+        utils.assertTableContainsRows(tableIdentifier, dataTable);
+    }
+
+    @Then("I assert that there exist pairs label-value:")
+    public void iAssertThatThereExistPairsLabelValue(DataTable table) {
+        utils.assertPairs(table);
     }
 
     @Then("I assert that I cannot see any element with the following texts")

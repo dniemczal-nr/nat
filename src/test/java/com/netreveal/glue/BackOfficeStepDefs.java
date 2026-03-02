@@ -454,6 +454,14 @@ public class BackOfficeStepDefs {
         assertThat(historicalAlertDetailsPage.areHistoricalAlertDetailsFieldsAsExpected(list)).isTrue();
     }
 
+    @Then("I assert that there are following data presented in Historical FPFA Watchperson Details screen on Customer Details Page:")
+    public void iAsertThatThereAreFollowingDataPresentedInHistoricalMigratedWlmAlertDetailsOnCustomerDetailsPage(
+            DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        historicalAlertDetailsPage = HistoricalAlertDetailsPage.initHistoricalAlertDetailsPage();
+        assertThat(historicalAlertDetailsPage.areHistoricalAlertDetailsFieldsAsExpected(list)).isTrue();
+    }
+
     @Then("I assert that there are following data presented in Historical Case Details tab on Customer Details Page:")
     public void iAsertThatThereAreFollowingDataPresentedInHistoricalCaseDetailsTabOnCustomerDetailsPag(
             DataTable dataTable) {

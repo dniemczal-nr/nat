@@ -5,6 +5,7 @@ import com.frameworkium.core.ui.pages.BasePage;
 import com.ibm.msg.client.jms.JmsConnectionFactory;
 import com.ibm.msg.client.jms.JmsFactoryFactory;
 import com.ibm.msg.client.wmq.WMQConstants;
+import io.cucumber.datatable.DataTable;
 import io.qameta.allure.Allure;
 import net.lingala.zip4j.core.ZipFile;
 import net.lingala.zip4j.exception.ZipException;
@@ -1067,5 +1068,211 @@ public class Utils extends BasePage<Utils> {
     public void clickUsingJavascript(WebElement element) {
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].click();", element);
+    }
+
+    public void assertTableContainsRows(String tableIdentifier, DataTable gherkinTable) {
+        List<List<String>> cells = gherkinTable.cells();
+        if (cells.isEmpty()) {
+            throw new AssertionError("Empty Gherkin DataTable.");
+        }
+
+        List<String> expectedHeader = normalizeRow(cells.get(0));
+        List<List<String>> expectedRows = cells.subList(1, cells.size()).stream()
+                .map(this::normalizeRow)
+                .collect(Collectors.toList());
+
+        WebElement table = findTable(tableIdentifier);
+
+        // Headers
+        List<String> actualHeader = table.findElements(By.cssSelector("thead tr th")).stream()
+                .map(e -> normalize(e.getText()))
+                .collect(Collectors.toList());
+
+        if (!actualHeader.equals(expectedHeader)) {
+            throw new AssertionError("Headers do not match.\nExpected: " + expectedHeader + "\nActual: " + actualHeader);
+        }
+
+        // Body rows
+        List<List<String>> actualRows = table.findElements(By.cssSelector("tbody tr")).stream()
+                .map(tr -> tr.findElements(By.cssSelector("td")).stream()
+                        .map(e -> normalize(e.getText()))
+                        .collect(Collectors.toList()))
+                .collect(Collectors.toList());
+
+        for (List<String> expected : expectedRows) {
+            boolean match = actualRows.stream().anyMatch(actual -> rowsEqual(expected, actual));
+            if (!match) {
+                throw new AssertionError("Missing expected row: " + expected + "\nAvailable rows: " + actualRows);
+            }
+        }
+    }
+
+    public void assertTableEqualsInOrder(String tableIdentifier, DataTable gherkinTable) {
+        List<List<String>> cells = gherkinTable.cells();
+        if (cells.isEmpty()) {
+            throw new AssertionError("Empty Gherkin DataTable.");
+        }
+
+        List<String> expectedHeader = normalizeRow(cells.get(0));
+        List<List<String>> expectedRows = cells.subList(1, cells.size()).stream()
+                .map(this::normalizeRow)
+                .collect(Collectors.toList());
+
+        WebElement table = findTable(tableIdentifier);
+
+        List<String> actualHeader = table.findElements(By.cssSelector("thead tr th")).stream()
+                .map(e -> normalize(e.getText()))
+                .collect(Collectors.toList());
+        if (!actualHeader.equals(expectedHeader)) {
+            throw new AssertionError("Headers do not match.\nExpected: " + expectedHeader + "\nActual: " + actualHeader);
+        }
+
+        List<List<String>> actualRows = table.findElements(By.cssSelector("tbody tr")).stream()
+                .map(tr -> tr.findElements(By.cssSelector("td")).stream()
+                        .map(e -> normalize(e.getText()))
+                        .collect(Collectors.toList()))
+                .collect(Collectors.toList());
+
+        if (expectedRows.size() != actualRows.size()) {
+            throw new AssertionError("Row count mismatch. Expected: " + expectedRows.size() + ", actual: " + actualRows.size());
+        }
+
+        for (int i = 0; i < expectedRows.size(); i++) {
+            if (!rowsEqual(expectedRows.get(i), actualRows.get(i))) {
+                throw new AssertionError("Row " + (i + 1) + " does not match.\nExpected: " + expectedRows.get(i) + "\nActual: " + actualRows.get(i));
+            }
+        }
+    }
+
+    private WebElement findTable(String tableIdentifier) {
+        List<WebElement> list = driver.findElements(By.xpath("//table[caption[normalize-space()='" + tableIdentifier + "']]"));
+        if (!list.isEmpty()) {
+            return list.get(0);
+        }
+        // aria-label
+        list = driver.findElements(By.xpath("//table[@aria-label='" + tableIdentifier + "']"));
+        if (!list.isEmpty()) {
+            return list.get(0);
+        }
+        // id
+        list = driver.findElements(By.id(tableIdentifier));
+        if (!list.isEmpty()) {
+            return list.get(0);
+        }
+        // class tokens (e.g., "multi-value-field-table data ab-generic-list")
+        String[] tokens = tableIdentifier.trim().split("\\s+");
+        StringBuilder xp = new StringBuilder("//table");
+        for (String t : tokens) {
+            xp.append("[contains(concat(' ', normalize-space(@class), ' '), ' ").append(t).append(" ')]");
+        }
+        list = driver.findElements(By.xpath(xp.toString()));
+        if (!list.isEmpty()) {
+            return list.get(0);
+        }
+        wait.until(ExpectedConditions.presenceOfElementLocated(By.cssSelector("table")));
+        throw new NoSuchElementException("Table not found by identifier: " + tableIdentifier);
+    }
+
+    private String normalize(String s) {
+        if (s == null) {
+            return "";
+        }
+        return s.replace('\u00A0', ' ').trim();
+    }
+
+    private List<String> normalizeRow(List<String> row) {
+        return row.stream().map(this::normalize).collect(Collectors.toList());
+    }
+
+    // Row comparison: empty expected cell means the cell must be blank
+    private boolean rowsEqual(List<String> expected, List<String> actual) {
+        if (actual.size() < expected.size()) {
+            return false;
+        }
+        for (int i = 0; i < expected.size(); i++) {
+            String e = expected.get(i);
+            String a = actual.get(i);
+            if (e.isEmpty()) {
+                if (!a.isBlank()) {
+                    return false;
+                }
+            } else {
+                if (!e.equals(a)) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    public void assertPair(String labelText, String expectedValue) {
+        WebElement valueEl = findRightValueByLabel(labelText, null);
+        String actual = normalize(valueEl.getText());
+        String expected = normalize(expectedValue);
+        if (!expected.equals(actual)) {
+            throw new AssertionError("Value mismatch for label '" + labelText + "'. Expected: '" + expected + "', actual: '" + actual + "'");
+        }
+    }
+
+    public void assertPairs(DataTable gherkinTable) {
+        List<List<String>> rows = gherkinTable.cells();
+        if (rows.size() < 2) {
+            throw new AssertionError("DataTable must have a header and at least one pair row.");
+        }
+        for (int i = 1; i < rows.size(); i++) {
+            List<String> r = rows.get(i);
+            if (r.size() < 2) {
+                throw new AssertionError("Each row must have 2 columns: label and value. Row index: " + i);
+            }
+            String label = r.get(0);
+            String expected = r.get(1);
+            assertPair(label, expected);
+        }
+    }
+
+    public void assertPairsWithin(By containerLocator, DataTable gherkinTable) {
+        WebElement container = wait.until(ExpectedConditions.presenceOfElementLocated(containerLocator));
+        List<List<String>> rows = gherkinTable.cells();
+        if (rows.size() < 2) {
+            throw new AssertionError("DataTable must have a header and at least one pair row.");
+        }
+        for (int i = 1; i < rows.size(); i++) {
+            List<String> r = rows.get(i);
+            if (r.size() < 2) {
+                throw new AssertionError("Each row must have 2 columns: label and value. Row index: " + i);
+            }
+            String label = r.get(0);
+            String expected = normalize(r.get(1));
+            WebElement valueEl = findRightValueByLabel(label, container);
+            String actual = normalize(valueEl.getText());
+            if (!expected.equals(actual)) {
+                throw new AssertionError("Value mismatch for label '" + label + "' within container. Expected: '" + expected + "', actual: '" + actual + "'");
+            }
+        }
+    }
+
+    private WebElement findRightValueByLabel(String labelText, WebElement scope) {
+        String labelLiteral = toXPathLiteral(labelText);
+        String baseXpath =
+                "label[normalize-space()=" + labelLiteral + "]"
+                        + "/ancestor::*[contains(concat(' ', normalize-space(@class), ' '), ' pairLeft ')][1]"
+                        + "/following-sibling::*[contains(concat(' ', normalize-space(@class), ' '), ' pairRight ')][1]";
+        String xpath = (scope == null ? "//" : ".//") + baseXpath;
+        By locator = By.xpath(xpath);
+        if (scope == null) {
+            return wait.until(ExpectedConditions.presenceOfElementLocated(locator));
+        } else {
+            return wait.until(d -> scope.findElement(locator));
+        }
+    }
+
+    private String toXPathLiteral(String s) {
+        if (s.indexOf('\'') == -1) {
+            return "'" + s + "'";
+        } else if (s.indexOf('"') == -1) {
+            return "\"" + s + "\"";
+        } else {
+            return "concat('" + s.replace("'", "',\"'\",'") + "')";
+        }
     }
 }
