@@ -711,43 +711,54 @@ public class Utils extends BasePage<Utils> {
 
     private WebElement findFilterElement(String columnName) {
         final long startTime = System.currentTimeMillis();
-        logger.debug("Finding filter element for column: '{}'", columnName);
+        logger.info("Finding filter element for column: '{}'...", columnName);
 
         // Wait a bit for DOM to stabilize after previous filter
+        long stabilizeStart = System.currentTimeMillis();
         waits.waitForMilliseconds(200);
+        logger.debug("DOM stabilization wait: {} ms", System.currentTimeMillis() - stabilizeStart);
 
         // Try to find regular input (excluding combobox inputs)
         String regularInputXpath = "//input[@title='" + columnName + "' and not(ancestor::span[contains(@class,'ui-combobox')])]";
+        long attempt1Start = System.currentTimeMillis();
         logger.debug("Searching for regular input with xpath: {}", regularInputXpath);
         WebElement element = findVisibleElementWithRetry(By.xpath(regularInputXpath), 3);
         if (element != null) {
             long duration = System.currentTimeMillis() - startTime;
-            logger.debug("✓ Found regular input filter in {} ms", duration);
+            logger.info("✓ Found REGULAR INPUT filter for '{}' in {} ms (attempt took {} ms)",
+                       columnName, duration, System.currentTimeMillis() - attempt1Start);
             return element;
         }
-        logger.debug("✗ Regular input not found, trying combobox...");
+        logger.debug("✗ Regular input not found (took {} ms), trying combobox...",
+                    System.currentTimeMillis() - attempt1Start);
 
         // Try to find combobox input
         String comboboxXpath = "//span[contains(@class,'ui-combobox')]//input[@title='" + columnName + "']";
+        long attempt2Start = System.currentTimeMillis();
         logger.debug("Searching for combobox input with xpath: {}", comboboxXpath);
         element = findVisibleElementWithRetry(By.xpath(comboboxXpath), 3);
         if (element != null) {
             long duration = System.currentTimeMillis() - startTime;
-            logger.debug("✓ Found combobox input filter in {} ms", duration);
+            logger.info("✓ Found COMBOBOX INPUT filter for '{}' in {} ms (attempt took {} ms)",
+                       columnName, duration, System.currentTimeMillis() - attempt2Start);
             return element;
         }
-        logger.debug("✗ Combobox input not found, trying select dropdown...");
+        logger.debug("✗ Combobox input not found (took {} ms), trying select dropdown...",
+                    System.currentTimeMillis() - attempt2Start);
 
         // Try to find select dropdown
         String selectXpath = "//select[@title='" + columnName + "']";
+        long attempt3Start = System.currentTimeMillis();
         logger.debug("Searching for select dropdown with xpath: {}", selectXpath);
         element = findSelectElementWithRetry(columnName, 3);
         if (element != null) {
             long duration = System.currentTimeMillis() - startTime;
-            logger.debug("✓ Found select dropdown filter in {} ms", duration);
+            logger.info("✓ Found SELECT DROPDOWN filter for '{}' in {} ms (attempt took {} ms)",
+                       columnName, duration, System.currentTimeMillis() - attempt3Start);
             return element;
         }
-        logger.debug("✗ Select dropdown not found");
+        logger.debug("✗ Select dropdown not found (took {} ms)",
+                    System.currentTimeMillis() - attempt3Start);
 
         long duration = System.currentTimeMillis() - startTime;
         logger.error("❌ No filter element found for column '{}' after {} ms. Tried: regular input, combobox, select dropdown.",
@@ -771,16 +782,28 @@ public class Utils extends BasePage<Utils> {
     }
 
     private WebElement findVisibleElementWithRetry(By locator, int maxRetries) {
+        final long startTime = System.currentTimeMillis();
         for (int i = 0; i < maxRetries; i++) {
+            long attemptStart = System.currentTimeMillis();
             WebElement element = findVisibleElement(locator);
+            long attemptDuration = System.currentTimeMillis() - attemptStart;
+
             if (element != null) {
+                long totalDuration = System.currentTimeMillis() - startTime;
+                logger.debug("Element found on attempt {}/{} (attempt: {}ms, total: {}ms)",
+                           i + 1, maxRetries, attemptDuration, totalDuration);
                 return element;
             }
+
+            logger.debug("Element not found on attempt {}/{} (took {}ms)", i + 1, maxRetries, attemptDuration);
+
             if (i < maxRetries - 1) {
-                logger.debug("Element not found on attempt {}, retrying after 300ms...", i + 1);
+                logger.debug("Retrying after 300ms...");
                 waits.waitForMilliseconds(300);
             }
         }
+        long totalDuration = System.currentTimeMillis() - startTime;
+        logger.debug("Element not found after {} attempts (total: {}ms)", maxRetries, totalDuration);
         return null;
     }
 
@@ -825,20 +848,23 @@ public class Utils extends BasePage<Utils> {
     private void applyFilterValue(WebElement filterElement, String filterValue) {
         final long startTime = System.currentTimeMillis();
         String elementType = filterElement.getTagName();
-        logger.debug("Applying filter value '{}' to {} element", filterValue, elementType);
+        logger.info("Applying filter value '{}' to {} element...", filterValue, elementType);
 
+        long applyStart = System.currentTimeMillis();
         if (filterElement.getTagName().equalsIgnoreCase("select")) {
             handleSelectFilter(filterElement, filterValue);
         } else {
             handleInputFilter(filterElement, filterValue);
         }
+        long applyDuration = System.currentTimeMillis() - applyStart;
+        logger.info("Filter value applied in {} ms, now waiting for table processing...", applyDuration);
 
         long step2Start = System.currentTimeMillis();
         waitForTableProcessingToFinish();
         long step2Duration = System.currentTimeMillis() - step2Start;
 
         long totalDuration = System.currentTimeMillis() - startTime;
-        logger.debug("Applied filter value - waitForTableProcessingToFinish took {} ms, total apply time: {} ms",
+        logger.info("Filter applied - processing wait: {} ms, total apply time: {} ms",
                     step2Duration, totalDuration);
     }
 
@@ -855,15 +881,36 @@ public class Utils extends BasePage<Utils> {
     }
 
     private void handleInputFilter(WebElement inputElement, String value) {
-        scrollToElement(inputElement);
-        waits.waitForMilliseconds(300);
+        final long startTime = System.currentTimeMillis();
 
+        long scrollStart = System.currentTimeMillis();
+        scrollToElement(inputElement);
+        logger.debug("Scroll to element: {} ms", System.currentTimeMillis() - scrollStart);
+
+        waits.waitForMilliseconds(300);
+        logger.debug("Post-scroll wait (300ms): completed");
+
+        long clickStart = System.currentTimeMillis();
         inputElement.click();
+        logger.debug("Click element: {} ms", System.currentTimeMillis() - clickStart);
+
+        long clearStart = System.currentTimeMillis();
         inputElement.clear();
+        logger.debug("Clear element: {} ms", System.currentTimeMillis() - clearStart);
 
         String trimmedValue = value == null ? "" : value.trim();
+
+        long setValueStart = System.currentTimeMillis();
         setInputValueWithJS(inputElement, trimmedValue);
+        logger.debug("Set value with JS: {} ms", System.currentTimeMillis() - setValueStart);
+
+        long enterStart = System.currentTimeMillis();
         inputElement.sendKeys(Keys.ENTER);
+        long enterDuration = System.currentTimeMillis() - enterStart;
+
+        long totalDuration = System.currentTimeMillis() - startTime;
+        logger.info("Input filter handling completed in {} ms (sendKeys(ENTER) took {} ms)",
+                   totalDuration, enterDuration);
     }
 
     private void setValueWithJS(WebElement element, String value) {
