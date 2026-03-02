@@ -400,44 +400,31 @@ public class RealtimeStepDefs {
 
         MqHandler responseHandler =
                 new MqHandler(hostname, port, channel, queueManager, responseQueue, userId, userPwd);
-        java.util.List<String> matchedResponses = new java.util.ArrayList<>();
-        for (int attempt = 1; attempt <= 3; attempt++) {
-            java.util.List<String> allMessages;
-            try {
-                allMessages = responseHandler.getAllMessages(responseQueue);
-            } catch (javax.jms.JMSException e) {
-                throw new RuntimeException("Error while reading responses from MQ", e);
-            }
-            matchedResponses.clear();
-            for (String msg : allMessages) {
-                for (String id : sentIds) {
-                    if (msg.contains(id)) {
-                        matchedResponses.add(msg);
-                        break;
-                    }
-                }
-            }
-            if (!matchedResponses.isEmpty()) {
-                System.out.println("✅ Found " + matchedResponses.size() + " matching response(s) on attempt " + attempt);
-                break;
-            }
-            if (attempt < 3) {
-                System.out.println("⏳ No matching responses found on attempt " + attempt + ", waiting 3 seconds before retry...");
-                try {
-                    Thread.sleep(3000L);
-                } catch (InterruptedException ie) {
-                    Thread.currentThread().interrupt();
-                }
-            }
-        }
 
-        if (matchedResponses.isEmpty()) {
-            throw new RuntimeException("No matching responses found for " + sentIds.size() + " sent message(s) after 3 attempts. "
-                    + "Queue: " + responseQueue + ", Message IDs: " + sentIds);
-        }
+        // Calculate retry attempts based on message count
+        int maxAttempts = Utils.calculateRetryAttempts(sentIds.size());
+        int waitTime = 3000; // 3 seconds between attempts
 
-        CommonDataHolder.getInstance().setWlmTfMatchedResponses(matchedResponses);
-        System.out.println("Stored " + matchedResponses.size() + " matched WLM TF responses in memory.");
+        try {
+            // Use MqHandler helper for intelligent response collection
+            MqHandler.MqResponseCollectionResult result = responseHandler.collectResponsesWithRetry(
+                sentIds, responseQueue, maxAttempts, waitTime
+            );
+
+            // Print summary
+            result.printSummary();
+
+            if (result.getMatchedResponses().isEmpty()) {
+                throw new RuntimeException("No matching responses found for " + sentIds.size() + " sent message(s) after " + maxAttempts + " attempts. "
+                        + "Queue: " + responseQueue);
+            }
+
+            CommonDataHolder.getInstance().setWlmTfMatchedResponses(result.getMatchedResponses());
+            System.out.println("\n✅ Stored " + result.getFoundCount() + " matched WLM TF responses in memory.");
+
+        } catch (javax.jms.JMSException e) {
+            throw new RuntimeException("Error while reading responses from MQ queue: " + responseQueue, e);
+        }
     }
 
 
@@ -922,82 +909,95 @@ public class RealtimeStepDefs {
             throw new IllegalStateException("No matched responses stored in memory. Save responses before validation.");
         }
 
-        // Combine all responses into single XML content (same format as file would have)
+        System.out.println("\n🔍 VALIDATION STARTED");
+        System.out.println("   Expected result: " + expectedResult);
+        System.out.println("   Expected message IDs: " + expectedIds.size());
+        System.out.println("   Available responses: " + matchedResponses.size());
+
+        // Combine all responses into single XML content
         StringBuilder xmlContentBuilder = new StringBuilder();
         for (String resp : matchedResponses) {
             xmlContentBuilder.append(resp).append("\n");
         }
         String xmlContent = xmlContentBuilder.toString();
 
-        System.out.println("DEBUG: Content of stored responses in memory:\n" + xmlContent);
+        // Parse message blocks using Utils helper
+        Map<String, String> messageBlocks = Utils.parseMessageBlocks(xmlContent);
 
-        Pattern messagePattern = Pattern.compile("<Message>(.*?)</Message>", Pattern.DOTALL);
-        Matcher messageMatcher = messagePattern.matcher(xmlContent);
-
-        Map<String, Boolean> foundMap = new HashMap<>();
-        for (String id : expectedIds) {
-            foundMap.put(id, false);
-        }
-
-        // Clear existing transaction IDs and prepare to collect new ones
-        ScenarioDataContainer.getInstance().clearTransactionIds();
+        List<String> validationErrors = new ArrayList<>();
+        List<String> missingIds = new ArrayList<>();
         List<String> transactionIds = new ArrayList<>();
 
-        while (messageMatcher.find()) {
-            String messageBlock = messageMatcher.group(1);
-            Pattern idPattern = Pattern.compile("<Id>(.*?)</Id>");
-            Matcher idMatcher = idPattern.matcher(messageBlock);
+        // Clear existing transaction IDs
+        ScenarioDataContainer.getInstance().clearTransactionIds();
 
-            if (idMatcher.find()) {
-                String currentId = idMatcher.group(1).trim();
-                if (foundMap.containsKey(currentId)) {
-                    foundMap.put(currentId, true);
-                    Pattern valuePattern = Pattern.compile("<value><!\\[CDATA\\[(.*?)\\]\\]></value>");
-                    Matcher valueMatcher = valuePattern.matcher(messageBlock);
+        int processedCount = 0;
+        int passedCount = 0;
 
-                    if (valueMatcher.find()) {
-                        String valueContent = valueMatcher.group(1).trim();
+        // Validate each expected message
+        for (String expectedId : expectedIds) {
+            String messageBlock = messageBlocks.get(expectedId);
 
-                        // Allow HIT with optional trailing characters like ']' to be tolerated
-                        if (!valueContent.startsWith(expectedResult)) {
-                            throw new AssertionError(
-                                    "First <value> tag for Id " + currentId + " is not " + expectedResult + ". Found: " + valueContent
-                            );
-                        } else {
-                            System.out.println(
-                                    "Validation passed: First <value> tag for Id " + currentId + " is " + expectedResult + "."
-                            );
-                        }
-                    } else {
-                        throw new AssertionError("No <value> tag found for Id: " + currentId);
-                    }
+            if (messageBlock == null) {
+                missingIds.add(expectedId);
+                continue;
+            }
 
-                    // Extract and store transaction ID from this message block
-                    Pattern trxIdPattern = Pattern.compile(
-                            "<key><!\\[CDATA\\[trxId\\]]></key>\\s*<value><!\\[CDATA\\[(.*?)\\]]></value>",
-                            Pattern.DOTALL
-                    );
-                    Matcher trxIdMatcher = trxIdPattern.matcher(messageBlock);
-                    if (trxIdMatcher.find()) {
-                        String trxId = trxIdMatcher.group(1).trim();
-                        transactionIds.add(trxId);
-                        ScenarioDataContainer.getInstance().putValue("currentTransactionId", trxId);
-                        System.out.println("Transaction ID remembered: " + trxId);
-                    }
-                }
+            processedCount++;
+
+            // Extract and validate first value using Utils helper
+            String valueContent = Utils.extractFirstValue(messageBlock);
+
+            if (valueContent == null) {
+                String error = "❌ Id: " + expectedId + " - No <value> tag found";
+                validationErrors.add(error);
+                System.out.println(error);
+                continue;
+            }
+
+            // Validate result
+            if (!valueContent.startsWith(expectedResult)) {
+                String error = "❌ Id: " + expectedId + " - Expected: " + expectedResult + ", Found: " + valueContent;
+                validationErrors.add(error);
+                System.out.println(error);
+            } else {
+                passedCount++;
+                System.out.println("✅ Id: " + expectedId + " - Result: " + expectedResult);
+            }
+
+            // Extract transaction ID using Utils helper
+            String trxId = Utils.extractTransactionId(messageBlock);
+            if (trxId != null) {
+                transactionIds.add(trxId);
+                ScenarioDataContainer.getInstance().putValue("currentTransactionId", trxId);
             }
         }
 
+        // Store transaction IDs
         if (!transactionIds.isEmpty()) {
             ScenarioDataContainer.getInstance().putValue("transactionIds", transactionIds.toString());
-            System.out.println("All Transaction IDs remembered: " + transactionIds);
         }
 
-        for (Map.Entry<String, Boolean> entry : foundMap.entrySet()) {
-            if (!entry.getValue()) {
-                throw new AssertionError("No <Message> block found with Id: " + entry.getKey());
-            }
+        // Create validation result using SimpleSupport helper
+        SimpleSupport.ValidationResult result = new SimpleSupport.ValidationResult(
+            expectedIds.size(),
+            matchedResponses.size(),
+            processedCount,
+            passedCount,
+            validationErrors,
+            missingIds,
+            transactionIds
+        );
+
+        // Print summary
+        result.printSummary();
+
+        // Throw error if there were any failures
+        if (!result.isSuccess()) {
+            throw new AssertionError(result.buildErrorMessage());
         }
+
+        System.out.println("\n✅ ALL VALIDATIONS PASSED!\n");
     }
 
 

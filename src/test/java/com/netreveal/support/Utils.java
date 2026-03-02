@@ -1671,4 +1671,49 @@ public class Utils extends BasePage<Utils> {
 
         return report.toString();
     }
+
+    public static Map<String, String> parseMessageBlocks(String xmlContent) {
+        Map<String, String> messageBlocks = new HashMap<>();
+        java.util.regex.Pattern messagePattern = java.util.regex.Pattern.compile("<Message>(.*?)</Message>", java.util.regex.Pattern.DOTALL);
+        java.util.regex.Matcher messageMatcher = messagePattern.matcher(xmlContent);
+
+        while (messageMatcher.find()) {
+            String messageBlock = messageMatcher.group(1);
+            java.util.regex.Pattern idPattern = java.util.regex.Pattern.compile("<Id>(.*?)</Id>");
+            java.util.regex.Matcher idMatcher = idPattern.matcher(messageBlock);
+
+            if (idMatcher.find()) {
+                String messageId = idMatcher.group(1).trim();
+                messageBlocks.put(messageId, messageBlock);
+            }
+        }
+
+        return messageBlocks;
+    }
+
+    public static String extractFirstValue(String messageBlock) {
+        java.util.regex.Pattern valuePattern = java.util.regex.Pattern.compile("<value><!\\[CDATA\\[(.*?)\\]\\]></value>");
+        java.util.regex.Matcher valueMatcher = valuePattern.matcher(messageBlock);
+
+        if (valueMatcher.find()) {
+            return valueMatcher.group(1).trim();
+        }
+        return null;
+    }
+    public static String extractTransactionId(String messageBlock) {
+        java.util.regex.Pattern trxIdPattern = java.util.regex.Pattern.compile(
+                "<key><!\\[CDATA\\[trxId\\]]></key>\\s*<value><!\\[CDATA\\[(.*?)\\]]></value>",
+                java.util.regex.Pattern.DOTALL
+        );
+        java.util.regex.Matcher trxIdMatcher = trxIdPattern.matcher(messageBlock);
+
+        if (trxIdMatcher.find()) {
+            return trxIdMatcher.group(1).trim();
+        }
+        return null;
+    }
+
+    public static int calculateRetryAttempts(int messageCount) {
+        return Math.min(30, Math.max(15, messageCount / 10));
+    }
 }

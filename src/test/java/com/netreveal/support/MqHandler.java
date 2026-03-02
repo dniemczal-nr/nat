@@ -458,4 +458,153 @@ public class MqHandler {
             return false;  // Queue was not cleared
         }
     }
+
+    public MqResponseCollectionResult collectResponsesWithRetry(
+            java.util.List<String> sentIds,
+            String responseQueue,
+            int maxAttempts,
+            int waitTimeMs) throws JMSException {
+
+        System.out.println("📊 Expected to find responses for " + sentIds.size() + " sent message(s)");
+        System.out.println("🔍 Searching on queue: " + responseQueue);
+        System.out.println("⏱️ Will retry up to " + maxAttempts + " times with " + (waitTimeMs / 1000) + " seconds between attempts");
+
+        java.util.List<String> matchedResponses = new java.util.ArrayList<>();
+        java.util.Set<String> foundIds = new java.util.HashSet<>();
+        int previousCount = 0;
+
+        for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+            java.util.List<String> allMessages;
+            try {
+                allMessages = getAllMessages(responseQueue);
+            } catch (javax.jms.JMSException e) {
+                System.err.println("⚠️ Error reading from queue on attempt " + attempt + ": " + e.getMessage());
+                if (attempt < maxAttempts) {
+                    try {
+                        Thread.sleep(waitTimeMs);
+                    } catch (InterruptedException ie) {
+                        Thread.currentThread().interrupt();
+                    }
+                    continue;
+                }
+                throw e;
+            }
+
+            // Clear and rebuild matched responses
+            matchedResponses.clear();
+            foundIds.clear();
+
+            for (String msg : allMessages) {
+                for (String id : sentIds) {
+                    if (msg.contains("<Id>" + id + "</Id>")) {
+                        if (!foundIds.contains(id)) {
+                            matchedResponses.add(msg);
+                            foundIds.add(id);
+                        }
+                        break;
+                    }
+                }
+            }
+
+            int currentCount = matchedResponses.size();
+            boolean isComplete = currentCount == sentIds.size();
+            boolean isProgressing = currentCount > previousCount;
+
+            if (isComplete) {
+                System.out.println("✅ Found ALL " + currentCount + " matching response(s) on attempt " + attempt);
+                break;
+            } else if (isProgressing) {
+                System.out.println("📈 Found " + currentCount + "/" + sentIds.size() + " responses on attempt " + attempt + " (+" + (currentCount - previousCount) + " new)");
+                previousCount = currentCount;
+            } else if (currentCount > 0) {
+                System.out.println("⏸️ Found " + currentCount + "/" + sentIds.size() + " responses on attempt " + attempt + " (no new responses)");
+            } else {
+                System.out.println("⏳ No matching responses found on attempt " + attempt);
+            }
+
+            if (attempt < maxAttempts) {
+                try {
+                    Thread.sleep(waitTimeMs);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+        }
+
+        // Identify missing IDs
+        java.util.List<String> missingIds = new java.util.ArrayList<>();
+        for (String id : sentIds) {
+            if (!foundIds.contains(id)) {
+                missingIds.add(id);
+            }
+        }
+
+        return new MqResponseCollectionResult(matchedResponses, foundIds, missingIds, sentIds.size());
+    }
+
+    /**
+     * Result class for MQ response collection operations.
+     */
+    public static class MqResponseCollectionResult {
+        private final java.util.List<String> matchedResponses;
+        private final java.util.Set<String> foundIds;
+        private final java.util.List<String> missingIds;
+        private final int expectedCount;
+
+        public MqResponseCollectionResult(java.util.List<String> matchedResponses,
+                                         java.util.Set<String> foundIds,
+                                         java.util.List<String> missingIds,
+                                         int expectedCount) {
+            this.matchedResponses = matchedResponses;
+            this.foundIds = foundIds;
+            this.missingIds = missingIds;
+            this.expectedCount = expectedCount;
+        }
+
+        public java.util.List<String> getMatchedResponses() {
+            return matchedResponses;
+        }
+
+        public java.util.Set<String> getFoundIds() {
+            return foundIds;
+        }
+
+        public java.util.List<String> getMissingIds() {
+            return missingIds;
+        }
+
+        public int getExpectedCount() {
+            return expectedCount;
+        }
+
+        public int getFoundCount() {
+            return matchedResponses.size();
+        }
+
+        public int getMissingCount() {
+            return missingIds.size();
+        }
+
+        public boolean isComplete() {
+            return matchedResponses.size() == expectedCount;
+        }
+
+        public void printSummary() {
+            System.out.println("\n📋 COLLECTION SUMMARY:");
+            System.out.println("   Expected: " + expectedCount + " message(s)");
+            System.out.println("   Found:    " + getFoundCount() + " response(s)");
+            System.out.println("   Missing:  " + getMissingCount() + " response(s)");
+
+            if (!isComplete() && !missingIds.isEmpty()) {
+                System.out.println("\n⚠️ WARNING: Not all responses were found!");
+                System.out.println("   Missing message IDs (" + missingIds.size() + "):");
+                for (int i = 0; i < Math.min(20, missingIds.size()); i++) {
+                    System.out.println("      - " + missingIds.get(i));
+                }
+                if (missingIds.size() > 20) {
+                    System.out.println("      ... and " + (missingIds.size() - 20) + " more");
+                }
+            }
+        }
+    }
 }
