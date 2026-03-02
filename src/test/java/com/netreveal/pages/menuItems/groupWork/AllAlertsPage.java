@@ -917,12 +917,17 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         if (!viewAlreadyActive) {
             System.out.println("PERF: applyViewClearAndReset - STEP 2 (change view) starting...");
             try {
+                long changeViewStart = System.currentTimeMillis();
                 changeSearchView(view);
-                System.out.println("PERF: applyViewClearAndReset - View changed successfully");
+                long changeViewEnd = System.currentTimeMillis();
+                System.out.println("PERF: applyViewClearAndReset - View changed successfully in " + (changeViewEnd - changeViewStart) + "ms");
 
-                // Wait for page to stabilize after view change
+                // Wait for page to stabilize after view change - OPTIMIZED!
+                long stabilizeStart = System.currentTimeMillis();
                 try {
-                    waits.waitForProcessingToFinish(processingTable);
+                    waits.waitForProcessingToFinishOptimized(processingTable, 1, 30);
+                    long stabilizeEnd = System.currentTimeMillis();
+                    System.out.println("PERF: applyViewClearAndReset - STEP 2 stabilization took " + (stabilizeEnd - stabilizeStart) + "ms");
                 } catch (Exception ignored) {
                 }
             } catch (Exception e) {
@@ -948,24 +953,42 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         // STEP 4: Reset result view (opens dropdown + click reset)
         long step4Start = System.currentTimeMillis();
         try {
-            // Click dropdown to open menu
+            // Sub-step 4.1: Click dropdown to open menu
+            long dropdownClickStart = System.currentTimeMillis();
             changeOrResetViewDropdown.click();
-            waits.waitForMilliseconds(200); // Wait for dropdown to appear
+            long dropdownClickEnd = System.currentTimeMillis();
+            System.out.println("PERF: applyViewClearAndReset - STEP 4.1 (dropdown click) took " + (dropdownClickEnd - dropdownClickStart) + " ms");
 
-            // Click reset button
+            // Sub-step 4.2: Wait for dropdown to appear
+            long dropdownWaitStart = System.currentTimeMillis();
+            waits.waitForMilliseconds(200);
+            long dropdownWaitEnd = System.currentTimeMillis();
+            System.out.println("PERF: applyViewClearAndReset - STEP 4.2 (dropdown wait 200ms) took " + (dropdownWaitEnd - dropdownWaitStart) + " ms");
+
+            // Sub-step 4.3: Click reset button
+            long resetClickStart = System.currentTimeMillis();
             resetResultViewButton.click();
-            System.out.println("PERF: applyViewClearAndReset - Reset result view completed");
+            long resetClickEnd = System.currentTimeMillis();
+            System.out.println("PERF: applyViewClearAndReset - STEP 4.3 (reset button click) took " + (resetClickEnd - resetClickStart) + " ms");
 
-            // Wait for reset to complete (table re-initialization)
+            // Sub-step 4.4: Wait for reset to complete (table re-initialization) - OPTIMIZED!
+            long processingWaitStart = System.currentTimeMillis();
             try {
-                waits.waitForProcessingToFinish(processingTable);
-            } catch (Exception ignored) {
+                System.out.println("PERF: applyViewClearAndReset - STEP 4.4 (waitForProcessingToFinish) STARTING...");
+                // Use OPTIMIZED version: quick 1s check if processing appears, then wait max 30s for completion
+                // This prevents wasting 10s when table loads quickly and processing indicator never appears
+                waits.waitForProcessingToFinishOptimized(processingTable, 1, 30);
+                long processingWaitEnd = System.currentTimeMillis();
+                System.out.println("PERF: applyViewClearAndReset - STEP 4.4 (waitForProcessingToFinishOptimized) took " + (processingWaitEnd - processingWaitStart) + " ms");
+            } catch (Exception e) {
+                long processingWaitEnd = System.currentTimeMillis();
+                System.out.println("PERF: applyViewClearAndReset - STEP 4.4 (waitForProcessingToFinishOptimized) FAILED after " + (processingWaitEnd - processingWaitStart) + " ms: " + e.getMessage());
             }
         } catch (Exception e) {
-            System.out.println("PERF: applyViewClearAndReset - ERROR resetting result view: " + e.getMessage());
+            System.out.println("PERF: applyViewClearAndReset - ERROR in STEP 4: " + e.getMessage());
         }
         long step4End = System.currentTimeMillis();
-        System.out.println("PERF: applyViewClearAndReset - STEP 4 (reset result view) took " + (step4End - step4Start) + " ms");
+        System.out.println("PERF: applyViewClearAndReset - STEP 4 (reset result view) TOTAL took " + (step4End - step4Start) + " ms");
 
         // TOTAL
         final long endTime = System.currentTimeMillis();

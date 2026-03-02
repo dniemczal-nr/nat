@@ -117,6 +117,40 @@ public class Waits extends BasePage<Waits> {
         }
     }
 
+    /**
+     * Optimized version of waitForProcessingToFinish that checks quickly if processing indicator appears.
+     * If indicator doesn't appear within shortTimeout, assumes processing already completed.
+     * This prevents wasting 10 seconds when table loads quickly.
+     *
+     * @param processingField the processing indicator element
+     * @param shortTimeout quick check timeout in seconds (recommended: 0.5-1s)
+     * @param longTimeout max wait for processing to finish in seconds (recommended: 10-30s)
+     */
+    public void waitForProcessingToFinishOptimized(WebElement processingField, int shortTimeout, int longTimeout) {
+        long startTime = System.currentTimeMillis();
+        try {
+            // Quick check: does processing indicator appear?
+            System.out.println("PERF: waitForProcessingToFinishOptimized - Quick check if processing appears (timeout: " + shortTimeout + "s)...");
+            try {
+                waitForElementVisibility(processingField, shortTimeout);
+                long indicatorAppeared = System.currentTimeMillis();
+                System.out.println("PERF: waitForProcessingToFinishOptimized - Processing indicator APPEARED after " + (indicatorAppeared - startTime) + "ms, now waiting for it to disappear...");
+
+                // Processing started, now wait for it to finish
+                waitForElementInvisibility(processingField, longTimeout);
+                long processingFinished = System.currentTimeMillis();
+                System.out.println("PERF: waitForProcessingToFinishOptimized - Processing FINISHED after " + (processingFinished - indicatorAppeared) + "ms (total: " + (processingFinished - startTime) + "ms)");
+            } catch (TimeoutException e) {
+                // Processing indicator didn't appear within shortTimeout = table already loaded!
+                long endTime = System.currentTimeMillis();
+                System.out.println("PERF: waitForProcessingToFinishOptimized - Processing indicator NOT appeared in " + shortTimeout + "s (" + (endTime - startTime) + "ms) - table already loaded! ✅");
+            }
+        } catch (Exception e) {
+            long endTime = System.currentTimeMillis();
+            System.out.println("PERF: waitForProcessingToFinishOptimized - Exception after " + (endTime - startTime) + "ms: " + e.getMessage());
+        }
+    }
+
     public WebElement getElementWithWaitForElementVisibility(By locator) {
         try {
             return new WebDriverWait(driver, 10).until(ExpectedConditions.presenceOfElementLocated(locator));
