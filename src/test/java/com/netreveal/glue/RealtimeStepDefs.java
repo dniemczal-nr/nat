@@ -1028,49 +1028,26 @@ public class RealtimeStepDefs {
 
     @When("^I read the checks from the response file and confirm (APPROVED|DISAPPROVED) for second <value> tags for unique message Id in file \"(.*)\"$")
     public void iReadTheChecksFromTheResponseFileAndConfirmApprovedOrDisapprovedForUniqueId(String expectedCode, String responseFile) {
-        String expectedId = CommonDataHolder.getInstance().getWlmTfRawMessageId();
+        TestDataHandler testDataHandler = TestDataHandler.getInstance();
+        String expectedId = testDataHandler.getMessageIdFromCommonDataHolder();
         String xmlContent = FileReaderSupport.read(responseFile);
 
-        Pattern messagePattern = Pattern.compile("<Message>(.*?)</Message>", Pattern.DOTALL);
-        Matcher messageMatcher = messagePattern.matcher(xmlContent);
+        System.out.println("DEBUG: Checking for " + expectedCode + " in second response for message ID: " + expectedId);
+        System.out.println("DEBUG: File content: " + xmlContent);
 
-        boolean foundMessageBlock = false;
-        boolean foundResultItem = false;
-
-        while (messageMatcher.find()) {
-            String messageBlock = messageMatcher.group(1);
-            Pattern idPattern = Pattern.compile("<Id>(.*?)</Id>");
-            Matcher idMatcher = idPattern.matcher(messageBlock);
-
-            if (idMatcher.find() && expectedId.equals(idMatcher.group(1).trim())) {
-                foundMessageBlock = true;
-                Pattern resultItemPattern = Pattern.compile(
-                        "<resultItem.*?>.*?<id><!\\[CDATA\\[2\\]\\]></id>.*?<property>\\s*<key><!\\[CDATA\\[code\\]\\]></key>\\s*<value><!\\[CDATA\\[(.*?)\\]\\]></value>\\s*</property>",
-                        Pattern.DOTALL
-                );
-                Matcher resultItemMatcher = resultItemPattern.matcher(messageBlock);
-
-                if (resultItemMatcher.find()) {
-                    foundResultItem = true;
-                    String codeValue = resultItemMatcher.group(1).trim();
-                    if (!expectedCode.equals(codeValue)) {
-                        throw new AssertionError("Second <value> tag for Id " + expectedId + " is not " + expectedCode + ". Found: " + codeValue);
-                    } else {
-                        System.out.println("Validation passed: Second <value> tag for Id " + expectedId + " is " + expectedCode + ".");
-                    }
-                    return;
-                }
-                // If no <resultItem> with <id>2</id> found, skip this message block
-            }
+        String messageBlock = testDataHandler.findMessageBlockById(xmlContent, expectedId);
+        if (messageBlock == null) {
+            throw new AssertionError("No <Message> block found with Id: " + expectedId);
         }
 
-        if (foundMessageBlock && !foundResultItem) {
+        String codeValue = testDataHandler.extractSecondResponseCode(messageBlock);
+        if (codeValue == null) {
             System.out.println("No <resultItem> with <id>2</id> found for Id: " + expectedId + ". Skipping false negative.");
             return;
         }
-        if (!foundMessageBlock) {
-            throw new AssertionError("No <Message> block found with Id: " + expectedId);
-        }
+
+        testDataHandler.validateCodeValue(expectedCode, codeValue, expectedId);
+        System.out.println("Validation passed: Second <value> tag for Id " + expectedId + " is " + expectedCode + ".");
     }
 
     @When("^I read the checks from the response file and confirm DISAPPROVED for second <value> tags \"(.*)\"$")
@@ -1147,51 +1124,37 @@ public class RealtimeStepDefs {
 
     @When("^I confirm there is no second response for remembered unique message id in file \"(.*)\"$")
     public void iConfirmNoApprovedOrDisapprovedSecondResponseForUniqueId(String responseFile) {
-        String expectedId = CommonDataHolder.getInstance().getWlmTfRawMessageId();
+        TestDataHandler testDataHandler = TestDataHandler.getInstance();
+        String expectedId = testDataHandler.getMessageIdFromCommonDataHolder();
         String xmlContent = FileReaderSupport.read(responseFile);
 
-        Pattern messagePattern = Pattern.compile("<Message>(.*?)</Message>", Pattern.DOTALL);
-        Matcher messageMatcher = messagePattern.matcher(xmlContent);
+        System.out.println("DEBUG: Checking for no second response for message ID: " + expectedId);
+        System.out.println("DEBUG: File content: " + xmlContent);
 
-        while (messageMatcher.find()) {
-            String messageBlock = messageMatcher.group(1);
-            Pattern idPattern = Pattern.compile("<Id>(.*?)</Id>");
-            Matcher idMatcher = idPattern.matcher(messageBlock);
+        String messageBlock = testDataHandler.findMessageBlockById(xmlContent, expectedId);
 
-            if (idMatcher.find() && expectedId.equals(idMatcher.group(1).trim())) {
-                Pattern resultItemPattern = Pattern.compile(
-                        "<resultItem.*?>.*?<id><!\\[CDATA\\[2\\]\\]></id>.*?<property>\\s*<key><!\\[CDATA\\[code\\]\\]></key>\\s*<value><!\\[CDATA\\[(.*?)\\]\\]></value>\\s*</property>",
-                        Pattern.DOTALL
-                );
-                Matcher resultItemMatcher = resultItemPattern.matcher(messageBlock);
-
-                while (resultItemMatcher.find()) {
-                    String codeValue = resultItemMatcher.group(1).trim();
-                    if ("APPROVED".equals(codeValue) || "DISAPPROVED".equals(codeValue)) {
-                        System.out.println("Validation failed: Unexpected second response (" + codeValue + ") found for Id " + expectedId);
-                        throw new AssertionError("Unexpected second response (" + codeValue + ") was sent for Id: " + expectedId);
-                    }
-                }
-                System.out.println("Validation passed: No unexpected second response (APPROVED/DISAPPROVED) for Id " + expectedId);
-                return;
-            }
+        if (messageBlock == null) {
+            System.out.println("Validation passed: No <Message> block found with Id: " + expectedId);
+            return;
         }
-        System.out.println("Validation passed: No <Message> block found with Id: " + expectedId);
+
+        testDataHandler.validateNoSecondResponse(messageBlock, expectedId);
+        System.out.println("Validation passed: No unexpected second response (APPROVED/DISAPPROVED) for Id " + expectedId);
     }
 
     @When("^I remember the transaction ID from the response file \"([^\"]*)\"$")
     public void rememberTransactionId(String responseFile) {
-        transactionWorklistPage.rememberTrxIdFromResponseFile(responseFile);
+        TestDataHandler.getInstance().rememberTrxIdFromResponseFile(responseFile);
     }
 
     @When("^I remember the transaction ID associated with unique message ID from the response file \"([^\"]*)\"$")
     public void rememberTransactionIdUniqueId(String responseFile) {
-        transactionWorklistPage.rememberUniqueTrxIdFromResponseFile(responseFile);
+        TestDataHandler.getInstance().rememberUniqueTrxIdFromResponseFile(responseFile);
     }
 
     @When("^I remember the transactions IDs from the response file \"([^\"]*)\"$")
     public void rememberAllTransactionsId(String responseFile) {
-        transactionWorklistPage.rememberAllTrxIdsFromResponseFile(responseFile);
+        TestDataHandler.getInstance().rememberAllTrxIdsFromResponseFile(responseFile);
     }
 
     @When("^I search for the remembered transaction ID in the Message Id field$")

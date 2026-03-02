@@ -1,9 +1,9 @@
 package com.netreveal.glue;
 
-import com.netreveal.pages.menuItems.groupWork.TransactionWorklistPage;
 import com.netreveal.support.CommonDataHolder;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SvnClient;
+import com.netreveal.support.TestDataHandler;
 import com.util.Config;
 import io.cucumber.java.en.When;
 import org.apache.commons.lang3.StringEscapeUtils;
@@ -24,7 +24,6 @@ import java.util.List;
 import java.util.Objects;
 
 import static com.google.common.truth.Truth.assertThat;
-import static org.fusesource.jansi.AnsiConsole.out;
 
 public class SoapApiStepDefs {
 
@@ -73,11 +72,10 @@ public class SoapApiStepDefs {
     @When("I send messages via SOAP API from file {string} and return with {string} and remember transaction IDs")
     public void iSendMultipleSoapMessagesViaSOAPApiAndRememberTrxIds(String messageFiles, String HitNoHit) {
         try {
-            TransactionWorklistPage transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
             List<String> files = List.of(messageFiles.split(","));
 
             // Retrieve existing IDs from scenarioDataContainer, or start new list
-            String existingIdsStr = transactionWorklistPage.scenarioDataContainer.getValue("transactionIds");
+            String existingIdsStr = ScenarioDataContainer.getInstance().getValue("transactionIds");
             List<String> allTrxIds = new ArrayList<>();
             if (existingIdsStr != null && !existingIdsStr.isEmpty()) {
                 for (String id : existingIdsStr.replaceAll("[\\[\\]\\s]", "").split(",")) {
@@ -105,7 +103,7 @@ public class SoapApiStepDefs {
                 String responseFile = "./soap_response_" + System.currentTimeMillis() + ".xml";
                 Files.write(Paths.get(responseFile), message.getBytes());
 
-                List<String> trxIds = transactionWorklistPage.extractTrxIdsFromResponseFile(responseFile);
+                List<String> trxIds = TestDataHandler.getInstance().extractTrxIdsFromResponseFile(responseFile);
                 allTrxIds.addAll(trxIds);
 
                 if (Objects.equals(HitNoHit, "HIT")) {
@@ -117,7 +115,7 @@ public class SoapApiStepDefs {
                 soapConnection.close();
             }
             // Store all transaction IDs for this scenario
-            transactionWorklistPage.scenarioDataContainer.putValue(
+            ScenarioDataContainer.getInstance().putValue(
                     "transactionIds",
                     String.join(",", allTrxIds) // stores without brackets/spaces
             );
@@ -134,7 +132,6 @@ public class SoapApiStepDefs {
         ScenarioDataContainer.getInstance().putValue("transactionIds", "");
 
         List<String> files = dataTable.asList();
-        TransactionWorklistPage transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         List<String> allTrxIds = new ArrayList<>();
 
         SvnClient svnClient = new SvnClient();
@@ -158,7 +155,7 @@ public class SoapApiStepDefs {
                 Files.write(Paths.get(responseFile), message.getBytes());
 
                 // First try existing XML file extraction
-                List<String> trxIds = transactionWorklistPage.extractTrxIdsFromResponseFile(responseFile);
+                List<String> trxIds = TestDataHandler.getInstance().extractTrxIdsFromResponseFile(responseFile);
 
                 // Fallback: pipe-delimited ns5:return content
                 if (trxIds.isEmpty()) {
@@ -184,7 +181,7 @@ public class SoapApiStepDefs {
                 }
             }
         }
-        transactionWorklistPage.scenarioDataContainer.putValue("transactionIds", String.join(",", allTrxIds));
+        ScenarioDataContainer.getInstance().putValue("transactionIds", String.join(",", allTrxIds));
         System.out.println("DEBUG: All remembered transaction IDs so far: " + allTrxIds);
     }
 
@@ -194,7 +191,6 @@ public class SoapApiStepDefs {
         ScenarioDataContainer.getInstance().putValue("transactionIds", "");
 
         List<String> files = dataTable.asList();
-        TransactionWorklistPage transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         List<String> allTrxIds = new ArrayList<>();
         SvnClient svnClient = new SvnClient();
 
@@ -216,7 +212,7 @@ public class SoapApiStepDefs {
 
             for (String rawMessage : messageBlocks) {
                 String uniqueSuffix = java.util.UUID.randomUUID().toString().replaceAll("[^A-Za-z0-9]", "").substring(0, 4);
-                String uniqueId = null;
+                String uniqueId;
 
                 // Try to extract <soap:messageId>
                 java.util.regex.Matcher msgIdMatcher = java.util.regex.Pattern.compile("<soap:messageId>(.*?)</soap:messageId>").matcher(rawMessage);
@@ -251,7 +247,7 @@ public class SoapApiStepDefs {
                     String responseFile = "./soap_response_" + System.currentTimeMillis() + ".xml";
                     Files.write(Paths.get(responseFile), message.getBytes());
 
-                    List<String> trxIds = transactionWorklistPage.extractTrxIdsFromResponseFile(responseFile);
+                    List<String> trxIds = TestDataHandler.getInstance().extractTrxIdsFromResponseFile(responseFile);
                     if (trxIds.isEmpty()) {
                         trxIds = extractTrxIdsFromPipeDelimited(message);
                     }
@@ -277,7 +273,7 @@ public class SoapApiStepDefs {
                 System.out.println("Unique MessageId Value: " + uniqueId);
             }
         }
-        transactionWorklistPage.scenarioDataContainer.putValue("transactionIds", String.join(",", allTrxIds));
+        ScenarioDataContainer.getInstance().putValue("transactionIds", String.join(",", allTrxIds));
         System.out.println("DEBUG: All remembered transaction IDs so far: " + allTrxIds);
     }
 
