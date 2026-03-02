@@ -10,6 +10,8 @@ import com.netreveal.support.Utils;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.testng.Assert;
 
 import java.util.List;
@@ -19,6 +21,7 @@ import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
 
 public class GroupWorkStepDefs {
+    private static final Logger logger = LogManager.getLogger();
     private AlertDetailsManualPage alertDetailsManualPage;
     private AllAlertsPage allAlertsPage;
     private QueryTeamAlertsPage queryTeamAlertsPage;
@@ -417,8 +420,14 @@ public class GroupWorkStepDefs {
 
     @When("^I filter results by \"(.*)\" column with \"(.*)\" value$")
     public void iFilterResultsByColumnWithValue(String columnName, String filterValue) {
+        final long startTime = System.currentTimeMillis();
+        logger.info("Step Definition: Starting filter by column '{}' with value '{}'", columnName, filterValue);
+
         Utils utils = new Utils();
         utils.filterResultsByColumnAndValue(columnName, filterValue);
+
+        long totalDuration = System.currentTimeMillis() - startTime;
+        logger.info("Step Definition: Filter operation completed in {} ms", totalDuration);
     }
 
     @When("^I clear filtering in \"(.*)\" column$")

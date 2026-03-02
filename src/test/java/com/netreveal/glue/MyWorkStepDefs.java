@@ -17,6 +17,8 @@ import com.netreveal.support.SimpleSupport;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.util.List;
 import java.util.Map;
@@ -24,6 +26,7 @@ import java.util.Map;
 import static com.google.common.truth.Truth.assertThat;
 
 public class MyWorkStepDefs {
+    private static final Logger logger = LogManager.getLogger();
     private CreateAlertPage createAlertPage;
     private CreateCasePage createCasePage;
     private DailyViewPage dailyViewPage;
@@ -108,9 +111,23 @@ public class MyWorkStepDefs {
 
     @When("^I filter results by \"(.*)\" column with \"(.*)\" value on My Alerts Page$")
     public void iFilterResultsByColumnWithValueOnMyAlertsPage(String columnName, String filterValue) {
+        final long startTime = System.currentTimeMillis();
+        logger.info("Step Definition: Starting filter by column '{}' with value '{}' on My Alerts Page", columnName, filterValue);
+
         myAlertsPage = MyAlertsPage.initMyAlertsPage();
+
+        long resetStart = System.currentTimeMillis();
         myAlertsPage.resetResultView();
+        long resetDuration = System.currentTimeMillis() - resetStart;
+        logger.info("Step Definition: resetResultView took {} ms", resetDuration);
+
+        long filterStart = System.currentTimeMillis();
         myAlertsPage.filterResultsByColumnAndValue(columnName, filterValue);
+        long filterDuration = System.currentTimeMillis() - filterStart;
+        logger.info("Step Definition: filterResultsByColumnAndValue took {} ms", filterDuration);
+
+        long totalDuration = System.currentTimeMillis() - startTime;
+        logger.info("Step Definition: Total filter operation on My Alerts Page completed in {} ms", totalDuration);
     }
 
     @Then("^I double-check if the \"(.*)\" column can be added and deleted from my alerts$")
