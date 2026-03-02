@@ -1717,4 +1717,53 @@ public class Utils extends BasePage<Utils> {
     public static int calculateRetryAttempts(int messageCount) {
         return Math.min(30, Math.max(15, messageCount / 10));
     }
+
+
+    public List<WebElement> findElementsWithDiagnostics(String xpath, String columnClass, String expectedValue, int maxDebugElements) {
+        List<WebElement> elements = driver.findElements(By.xpath(xpath));
+
+        if (elements.isEmpty() && columnClass != null) {
+            // Log diagnostic information
+            String debugXpath = "//td[contains(@class,'" + columnClass + "')]//textarea";
+            List<WebElement> debugElements = driver.findElements(By.xpath(debugXpath));
+
+            if (!debugElements.isEmpty()) {
+                logger.info("Found " + debugElements.size()
+                        + " textarea elements in the column, but none matched the expected value.");
+                logger.info("First few actual values in the column:");
+                for (int i = 0; i < Math.min(maxDebugElements, debugElements.size()); i++) {
+                    String actualValue = debugElements.get(i).getText();
+                    String displayValue = actualValue.length() > 100
+                            ? actualValue.substring(0, 100) + "... (length: "
+                                    + actualValue.length() + ")"
+                            : actualValue;
+                    logger.info("  Value " + (i + 1) + ": " + displayValue);
+                }
+            } else {
+                logger.info("No textarea elements found in column with class: " + columnClass);
+            }
+        }
+
+        return elements;
+    }
+
+    public List<WebElement> findElementsWithDiagnostics(String xpath, String columnClass, String expectedValue) {
+        return findElementsWithDiagnostics(xpath, columnClass, expectedValue, 3);
+    }
+
+    public void assertElementsFound(String xpath, String columnName, String expectedValue, List<WebElement> elements) {
+        if (elements.isEmpty()) {
+            String valueDisplay = expectedValue.length() > 100
+                    ? expectedValue.substring(0, 100) + "... (total length: "
+                            + expectedValue.length() + ")"
+                    : expectedValue;
+
+            throw new AssertionError(
+                    "Element not found in column '" + columnName + "' with expected value. "
+                    + "Value: " + valueDisplay + ". "
+                    + "XPath used: " + xpath + ". "
+                    + "See logs for diagnostic details."
+            );
+        }
+    }
 }
