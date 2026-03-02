@@ -722,7 +722,7 @@ public class Utils extends BasePage<Utils> {
         String regularInputXpath = "//input[@title='" + columnName + "' and not(ancestor::span[contains(@class,'ui-combobox')])]";
         long attempt1Start = System.currentTimeMillis();
         logger.debug("Searching for regular input with xpath: {}", regularInputXpath);
-        WebElement element = findVisibleElementWithRetry(By.xpath(regularInputXpath), 3);
+        WebElement element = findVisibleElementWithRetry(By.xpath(regularInputXpath), 1); // Reduced from 3 to 1
         if (element != null) {
             long duration = System.currentTimeMillis() - startTime;
             logger.info("✓ Found REGULAR INPUT filter for '{}' in {} ms (attempt took {} ms)",
@@ -736,7 +736,7 @@ public class Utils extends BasePage<Utils> {
         String comboboxXpath = "//span[contains(@class,'ui-combobox')]//input[@title='" + columnName + "']";
         long attempt2Start = System.currentTimeMillis();
         logger.debug("Searching for combobox input with xpath: {}", comboboxXpath);
-        element = findVisibleElementWithRetry(By.xpath(comboboxXpath), 3);
+        element = findVisibleElementWithRetry(By.xpath(comboboxXpath), 1); // Reduced from 3 to 1
         if (element != null) {
             long duration = System.currentTimeMillis() - startTime;
             logger.info("✓ Found COMBOBOX INPUT filter for '{}' in {} ms (attempt took {} ms)",
@@ -750,7 +750,7 @@ public class Utils extends BasePage<Utils> {
         String selectXpath = "//select[@title='" + columnName + "']";
         long attempt3Start = System.currentTimeMillis();
         logger.debug("Searching for select dropdown with xpath: {}", selectXpath);
-        element = findSelectElementWithRetry(columnName, 3);
+        element = findSelectElementWithRetry(columnName, 1); // Reduced from 3 to 1
         if (element != null) {
             long duration = System.currentTimeMillis() - startTime;
             logger.info("✓ Found SELECT DROPDOWN filter for '{}' in {} ms (attempt took {} ms)",
@@ -783,14 +783,18 @@ public class Utils extends BasePage<Utils> {
 
     private WebElement findVisibleElementWithRetry(By locator, int maxRetries) {
         final long startTime = System.currentTimeMillis();
+        logger.debug("findVisibleElementWithRetry: Starting search with {} retries, locator: {}", maxRetries, locator);
+
         for (int i = 0; i < maxRetries; i++) {
             long attemptStart = System.currentTimeMillis();
+            logger.debug("Retry attempt {}/{} starting...", i + 1, maxRetries);
+
             WebElement element = findVisibleElement(locator);
             long attemptDuration = System.currentTimeMillis() - attemptStart;
 
             if (element != null) {
                 long totalDuration = System.currentTimeMillis() - startTime;
-                logger.debug("Element found on attempt {}/{} (attempt: {}ms, total: {}ms)",
+                logger.info("Element found on attempt {}/{} (attempt: {}ms, total: {}ms)",
                            i + 1, maxRetries, attemptDuration, totalDuration);
                 return element;
             }
@@ -803,7 +807,7 @@ public class Utils extends BasePage<Utils> {
             }
         }
         long totalDuration = System.currentTimeMillis() - startTime;
-        logger.debug("Element not found after {} attempts (total: {}ms)", maxRetries, totalDuration);
+        logger.warn("Element NOT FOUND after {} attempts (total: {}ms), locator: {}", maxRetries, totalDuration, locator);
         return null;
     }
 
