@@ -33,8 +33,8 @@ Feature: 05 SP Case IC Workflows - 02 - Assign a S&P Case functionality
       | user                        | status                 | assignToUser                | reason                           | currentUser                 |
       | 0100871_nm_l2_fiuac_ho_1    | Under Investigation L2 | 0100871_nm_l2_fiuac_ho_2    | Case Officer absent              | 0100871_nm_l2_fiuac_ho_1    |
       | 0100871_nm_l3_aml_officer_1 | Pending RFI            | 0100871_nm_l3_aml_officer_2 | Case officer left                | 0100871_nm_l3_aml_officer_1 |
-      | 0100871_nm_qa_team_1        | Stop Proposed L2      | 0100871_nm_qa_team_2        | Case officer return from absence | 0100871_nm_qa_team_1        |
-      | 0100871_nm_l2_fiuac_ho_1    | Stop Investigation L3 | 0100871_nm_l2_fiuac_ho_2    | Change in responsibility         | 0100871_nm_l2_fiuac_ho_1    |
+      | 0100871_nm_qa_team_1        | Stop Proposed L2       | 0100871_nm_qa_team_2        | Case officer return from absence | 0100871_nm_qa_team_1        |
+      | 0100871_nm_l2_fiuac_ho_1    | Stop Investigation L3  | 0100871_nm_l2_fiuac_ho_2    | Change in responsibility         | 0100871_nm_l2_fiuac_ho_1    |
       | 0100871_nm_l2_fiuac_ho_1    | Case QA                | 0100871_nm_l2_fiuac_ho_2    | Case officer left                | 0100871_nm_l2_fiuac_ho_1    |
       | 0100871_nm_l2_fiuac_ho_1    | To Be Escalated To L3  | 0100871_nm_l2_fiuac_ho_2    | Case officer return from absence | 0100871_nm_l2_fiuac_ho_1    |
       | 0100871_nm_l2_fiuac_ho_1    | Under Investigation L3 | 0100871_nm_l2_fiuac_ho_2    | Change in responsibility         | 0100871_nm_l2_fiuac_ho_1    |
@@ -53,22 +53,12 @@ Feature: 05 SP Case IC Workflows - 02 - Assign a S&P Case functionality
     And I assert that "Assign" action is absent or not clickable
 
     Examples:
-      | user                                 | status                 |
-      | 0100871_nm_l1_analyst_maker_1        | Under Investigation L2 |
-      | 0100871_nm_l1_analyst_maker_1        | Pending RFI            |
-      | 0100871_nm_l1_analyst_checker_1      | Stop Proposed L2      |
-      | 0100871_nm_l1_supervisor_1           | Stop Investigation L3 |
-      | nm_governance_2                      | Case QA                |
-      | 0100871_aml_compliance_audit_group_1 | To Be Escalated To L3  |
-      |  0100871_nm_l1_analyst_maker_1     | Under Investigation L3 |
+      | user                            | status                 |
+      | 0100871_nm_l1_analyst_maker_1   | Under Investigation L2 |
+      | 0100871_nm_l1_analyst_maker_1   | Pending RFI            |
+      | 0100871_nm_l1_analyst_checker_1 | Stop Proposed L2       |
+      | 0100871_nm_l1_supervisor_1      | Stop Investigation L3  |
+      | nm_governance_2                 | Case QA                |
+      | 0100871_aml_com_audit_group_1   | To Be Escalated To L3  |
+      | 0100871_nm_l1_analyst_maker_1   | Under Investigation L3 |
       
-#      | 0100871_nm_l1_analyst_maker_1   |
-#      | 0100871_nm_l1_analyst_checker_1 |
-#      | 0100871_nm_l1_supervisor_1      |
-#      | nm_governance_2                 |
-#      | 0100871_aml_com_audit_group_1   |
-#      
-#      | 0100871_nm_l2_fiuac_ho_1        |
-#      | 0100871_nm_l3_aml_officer_1     |
-#      | 0100871_nm_qa_team_1            |
-

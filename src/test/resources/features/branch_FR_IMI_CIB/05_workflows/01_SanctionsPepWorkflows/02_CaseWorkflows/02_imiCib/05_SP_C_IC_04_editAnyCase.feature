@@ -35,8 +35,8 @@ Feature: 05 SP Case IC Workflows - 04 - Edit a S&P Case functionality
       | user                     | status                 |
       | 0100871_nm_l2_fiuac_ho_1 | Under Investigation L2 |
       | 0100871_nm_l2_fiuac_ho_1 | Pending RFI            |
-      | 0100871_nm_l2_fiuac_ho_1 | Stop Proposed L2      |
-      | 0100871_nm_l2_fiuac_ho_1 | Stop Investigation L3 |
+      | 0100871_nm_l2_fiuac_ho_1 | Stop Proposed L2       |
+      | 0100871_nm_l2_fiuac_ho_1 | Stop Investigation L3  |
       | 0100871_nm_l2_fiuac_ho_1 | Case QA                |
       | 0100871_nm_l2_fiuac_ho_1 | To Be Escalated To L3  |
       | 0100871_nm_l2_fiuac_ho_1 | Under Investigation L3 |

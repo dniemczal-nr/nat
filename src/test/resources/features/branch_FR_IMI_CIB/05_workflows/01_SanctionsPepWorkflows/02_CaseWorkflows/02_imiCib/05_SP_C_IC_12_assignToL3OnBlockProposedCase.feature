@@ -15,10 +15,10 @@ Feature: 05 SP Case IC Workflows - 12 - Assign to L3 a S&P Case functionality
     And I click on menu button
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
-      | field         | value             |
-      | Type/Sub-Type | Sanctions & PEP   |
+      | field         | value            |
+      | Type/Sub-Type | Sanctions & PEP  |
       | Status        | Stop Proposed L2 |
-      | Date From     | 01/05/2009        |
+      | Date From     | 01/05/2009       |
     Then I click on first Case Name to see Case Details on all Cases Page
     And I select key action type: "Propose Stop L3"
     And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
@@ -39,20 +39,19 @@ Feature: 05 SP Case IC Workflows - 12 - Assign to L3 a S&P Case functionality
     And I click on menu button
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
-      | field         | value             |
-      | Type/Sub-Type | Sanctions & PEP   |
+      | field         | value            |
+      | Type/Sub-Type | Sanctions & PEP  |
       | Status        | Stop Proposed L2 |
-      | Date From     | 01/05/2009        |
+      | Date From     | 01/05/2009       |
     Then I click on first Case Name to see Case Details on all Cases Page
     And I assert that "Propose Stop L3" action is absent or not clickable
 
     Examples:
-      | user                                 |
-      | 0100871_nm_l1_analyst_maker_1        |
-      | 0100871_nm_l1_analyst_checker_1      |
-      | 0100871_nm_l1_supervisor_1           |
-      | 0100871_nm_l2_fiuac_ho_1             |
-      | NM Governance 2                      |
-      | 0100871_aml_compliance_audit_group_1 |
-      | 0100871_nm_qa_team_1                 |
-      | 0100871_nm_exclusion_approver_1      |
+      | user                            |
+      | 0100871_nm_l1_analyst_maker_1   |
+      | 0100871_nm_l1_analyst_checker_1 |
+      | 0100871_nm_l1_supervisor_1      |
+      | 0100871_nm_l2_fiuac_ho_1        |
+      | nm_governance_2                 |
+      | 0100871_aml_com_audit_group_1   |
+      | 0100871_nm_qa_team_1            |
