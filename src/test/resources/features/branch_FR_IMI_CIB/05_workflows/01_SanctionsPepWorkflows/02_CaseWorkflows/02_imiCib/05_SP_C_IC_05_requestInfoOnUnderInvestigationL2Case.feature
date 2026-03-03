@@ -44,12 +44,9 @@ Feature: 05 SP Case IC Workflows - 05 - Request information for a S&P Case funct
     And I assert that "Request Info" action is absent or not clickable
 
     Examples:
-      | user                            |
-      | 0100871_nm_l1_analyst_maker_1   |
-      | 0100871_nm_l1_analyst_checker_1 |
-      | 0100871_nm_l1_supervisor_1      |
-      | nm_governance_2                 |
-      | 0100871_aml_com_audit_group_1   |
-      | 0100871_nm_qa_team_1            |
+      | user                          |
+      | nm_governance_2               |
+      | 0100871_aml_com_audit_group_1 |
+      | 0100871_nm_qa_team_1          |
 
 

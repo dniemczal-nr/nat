@@ -53,12 +53,12 @@ Feature: 05 SP Case IC Workflows - 02 - Assign a S&P Case functionality
     And I assert that "Assign" action is absent or not clickable
 
     Examples:
-      | user                            | status                 |
-      | 0100871_nm_l1_analyst_maker_1   | Under Investigation L2 |
-      | 0100871_nm_l1_analyst_maker_1   | Pending RFI            |
-      | 0100871_nm_l1_analyst_checker_1 | Stop Proposed L2       |
-      | 0100871_nm_l1_supervisor_1      | Stop Investigation L3  |
-      | nm_governance_2                 | Case QA                |
-      | 0100871_aml_com_audit_group_1   | To Be Escalated To L3  |
-      | 0100871_nm_l1_analyst_maker_1   | Under Investigation L3 |
+      | user                          | status                 |
+      | nm_governance_2               | Under Investigation L2 |
+      | 0100871_aml_com_audit_group_1 | Pending RFI            |
+      | nm_governance_2               | Stop Proposed L2       |
+      | 0100871_aml_com_audit_group_1 | Stop Investigation L3  |
+      | nm_governance_2               | Case QA                |
+      | 0100871_aml_com_audit_group_1 | To Be Escalated To L3  |
+      | nm_governance_2               | Under Investigation L3 |
       

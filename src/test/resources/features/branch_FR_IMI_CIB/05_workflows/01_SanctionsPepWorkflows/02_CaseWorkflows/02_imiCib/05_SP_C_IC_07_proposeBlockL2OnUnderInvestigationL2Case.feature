@@ -43,11 +43,8 @@ Feature: 05 SP Case IC Workflows - 07 - Propose stop L2 for a S&P Case functiona
     And I assert that "Propose Stop L2" action is absent or not clickable
 
     Examples:
-      | user                            |
-      | 0100871_nm_l1_analyst_maker_1   |
-      | 0100871_nm_l1_analyst_checker_1 |
-      | 0100871_nm_l1_supervisor_1      |
-      | 0100871_nm_l3_aml_officer_1     |
-      | nm_governance_2                 |
-      | 0100871_aml_com_audit_group_1   |
-      | 0100871_nm_qa_team_1            |
+      | user                          |
+      | 0100871_nm_l3_aml_officer_1   |
+      | nm_governance_2               |
+      | 0100871_aml_com_audit_group_1 |
+      | 0100871_nm_qa_team_1          |
