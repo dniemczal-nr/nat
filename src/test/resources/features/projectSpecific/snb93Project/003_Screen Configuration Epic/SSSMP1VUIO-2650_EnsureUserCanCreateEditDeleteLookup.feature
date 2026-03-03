@@ -29,7 +29,6 @@ Feature: SSSMP1VUIO-2650-Lookup Create Edit and Delete actions
     And I open menu item: "Administration->Maintenance->Lookup List"
     And I open lookup type "AAALookup Test" from the lookup list
     Then I assert that following Code and Description pairs are present in the Lookups table:
-      | Code    | Description     |
       | Lookup | Lookup Test3     |
     Then I click "Edit Lookup" in the context menu for the first item on the lookup list
     And I enter value: "a" to text field with Id: "EIM_Lookup_Edit__EIM_Lookup_Desc"
