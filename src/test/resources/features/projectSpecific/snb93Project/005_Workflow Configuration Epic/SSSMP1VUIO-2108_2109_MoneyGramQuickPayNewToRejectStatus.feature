@@ -2,21 +2,20 @@
 
 
 
-@SSSMP1VUIO-2108
-@SSSMP1VUIO-2109
+@SSSMP1VUIO-2108_2109
 @snb_apps_93
 @snb_apps_93_2.03.0
 @snb_apps_93_005
 
-  #SNB 1: Workflow for AML/SSU/Compliance MoneyGram & QuickPay (New > Under Investigation > Release Requested > Rejected)
-  #SNB 2: Workflow for AML/SSU/Compliance MoneyGram & QuickPay (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Rejected)
-  #SNB 3: Workflow for AML/SSU/Compliance MoneyGram & QuickPay (New > Under Investigation > Information Requested > No Response > Release Requested > Rejected)
-  #SNB 4: Workflow for Payment Operations MoneyGram & QuickPay (New > Under Investigation > Release Requested > Rejected)
-  #SNB 5: Workflow for Payment Operations MoneyGram & QuickPay (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Rejected)
-  #SNB 6: Workflow for Payment Operations MoneyGram & QuickPay (New > Under Investigation > Information Requested > No Response > Release Requested > Rejected)
-  #SNB 7: Workflow for Payment Operations MoneyGram & QuickPay (New > Under Investigation > Escalation Requested > Compliance Confirmation > Release Requested > Rejected)
-  #SNB 8: Workflow for Payment Operations MoneyGram & QuickPay (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Release Requested > Rejected)
-  #SNB 9: Workflow for Payment Operations MoneyGram & QuickPay (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance No Response) > Release Requested > Rejected)
+  #SNB 1: Workflow for AML/SSU/Compliance MoneyGram & QuickPay (New > Under Investigation > Reject Requested > Rejected)
+  #SNB 2: Workflow for AML/SSU/Compliance MoneyGram & QuickPay (New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected)
+  #SNB 3: Workflow for AML/SSU/Compliance MoneyGram & QuickPay (New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected)
+  #SNB 4: Workflow for Payment Operations MoneyGram & QuickPay (New > Under Investigation > Reject Requested > Rejected)
+  #SNB 5: Workflow for Payment Operations MoneyGram & QuickPay (New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected)
+  #SNB 6: Workflow for Payment Operations MoneyGram & QuickPay (New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected)
+  #SNB 7: Workflow for Payment Operations MoneyGram & QuickPay (New > Under Investigation > Escalation Requested > Compliance Confirmation > Reject Requested > Rejected)
+  #SNB 8: Workflow for Payment Operations MoneyGram & QuickPay (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Reject Requested > Rejected)
+  #SNB 9: Workflow for Payment Operations MoneyGram & QuickPay (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance No Response) > Reject Requested > Rejected)
 
 Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to Rejected status
 
@@ -289,7 +288,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
       | MONEYGRAM_PAYOPS_TESTDATA_SOAP_1357_1358.xml |
     Then I clear the message queue "QPMG.OUT.1"
 
-  Scenario Outline: SNB 4: Workflow for Payment Operations New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected
+  Scenario Outline: SNB 4: Workflow for Payment Operations New > Under Investigation > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
