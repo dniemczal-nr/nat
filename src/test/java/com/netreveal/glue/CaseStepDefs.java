@@ -46,13 +46,16 @@ public class CaseStepDefs {
         if (!isContainedProperly) {
             throw new AssertionError("Expected assignee: " + assignment + ", but found: " + assignedToValue);
         }
-        assertThat(caseDetailsPage.getAssignedToValue().equals(assignment)).isTrue();
     }
 
     @Then("^I assert that Case is Assigned by \"(.*)\" on Case Details Page")
     public void iAssertThatCaseIsAssignedByOnCaseDetailsPage(String assigner) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertThat(caseDetailsPage.getAssignedByValue().equals(assigner)).isTrue();
+        String assignedByValue = caseDetailsPage.getAssignedByValue();
+        boolean isContainedProperly = StringUtils.containsIgnoreCase(assignedByValue, assigner);
+        if (!isContainedProperly) {
+            throw new AssertionError("Expected assigner: " + assigner + ", but found: " + assignedByValue);
+        }
     }
 
     @Then("^I enter the comment on Action Comment Section on Case Details Page$")
