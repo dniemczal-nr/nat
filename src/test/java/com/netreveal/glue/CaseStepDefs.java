@@ -11,6 +11,8 @@ import com.util.Config;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.apache.commons.lang.StringUtils;
+import org.apache.logging.log4j.LogManager;
 
 import java.util.List;
 import java.util.Map;
@@ -39,6 +41,11 @@ public class CaseStepDefs {
     public void iAssertThatCaseIsAssignedToOnCaseDetailsPage(String assignment) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.openCaseManagementSection();
+        String assignedToValue = caseDetailsPage.getAssignedToValue();
+        boolean isContainedProperly = StringUtils.containsIgnoreCase(assignedToValue, assignment);
+        if (!isContainedProperly) {
+            throw new AssertionError("Expected assignee: " + assignment + ", but found: " + assignedToValue);
+        }
         assertThat(caseDetailsPage.getAssignedToValue().equals(assignment)).isTrue();
     }
 
