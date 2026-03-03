@@ -141,13 +141,30 @@ public class SoapApiStepDefs {
                     Config.getSvnRealTimeTestMessagesDirectory(), messagesFileName.trim()
             );
 
+            System.out.println("DEBUG: SOAP message content length: " + soapMessageContent.length() + " characters");
+            System.out.println("DEBUG: First 500 chars of SOAP content: " + soapMessageContent.substring(0, Math.min(500, soapMessageContent.length())));
+
             // Extract message IDs from the SOAP content before sending
-            java.util.regex.Pattern idPattern = java.util.regex.Pattern.compile("<Id>(.*?)</Id>");
-            java.util.regex.Matcher idMatcher = idPattern.matcher(soapMessageContent);
-            while (idMatcher.find()) {
-                String messageId = idMatcher.group(1);
-                allMessageIds.add(messageId);
+            // Try multiple patterns to be more robust
+            java.util.regex.Pattern[] idPatterns = {
+                java.util.regex.Pattern.compile("<Id>(.*?)</Id>", java.util.regex.Pattern.CASE_INSENSITIVE),
+                java.util.regex.Pattern.compile("<soap:messageId>(.*?)</soap:messageId>", java.util.regex.Pattern.CASE_INSENSITIVE),
+                java.util.regex.Pattern.compile("<MessageId>(.*?)</MessageId>", java.util.regex.Pattern.CASE_INSENSITIVE)
+            };
+
+            int totalMatches = 0;
+            for (java.util.regex.Pattern pattern : idPatterns) {
+                java.util.regex.Matcher idMatcher = pattern.matcher(soapMessageContent);
+                while (idMatcher.find()) {
+                    String messageId = idMatcher.group(1).trim();
+                    if (!messageId.isEmpty() && !allMessageIds.contains(messageId)) {
+                        allMessageIds.add(messageId);
+                        totalMatches++;
+                        System.out.println("DEBUG: Extracted message ID #" + totalMatches + " using pattern " + pattern.pattern() + ": [" + messageId + "]");
+                    }
+                }
             }
+            System.out.println("DEBUG: Total unique message IDs found in SOAP content: " + allMessageIds.size());
 
             SOAPMessage soapMessage = createSOAPRequest(soapMessageContent);
             addBasicAuthHeader(soapMessage, Config.getSoapUsername(), Config.getSoapPassword());
