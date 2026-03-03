@@ -21,6 +21,7 @@ Feature: 01 Background - 04 - Update Sanctions and PEP cases
       | Released L2            |
       | Stop Investigation L3  |
       | Case QA                |
+      | Case QA L3             |
       | To Be Escalated To L3  |
       | Under Investigation L3 |
       | Released L3            |

@@ -23,7 +23,7 @@ Feature: 05 SP Case IC Workflows - 15 - Escalate to L3 a S&P Case functionality
     And I select key action type: "Escalate to L3"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
-    And I assert that Case status is "To Be Escalated to L3" on Case Details Page
+    And I assert that Case status is "To Be Escalated To L3" on Case Details Page
 
     Examples:
       | user                     | reason               |

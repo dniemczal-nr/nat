@@ -24,7 +24,7 @@ Feature: 05 SP Case IC Workflows - 12 - Assign to L3 a S&P Case functionality
     And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
-    And I assert that Case status is "Stop Investigation L3" on Case Details Page
+    And I assert that Case status is "Assign to L3 investigator" on Case Details Page
 #    And I assert that WLM Case Reason value is: "<reason>"
     And I assert that Case is Assigned to "<assignToUser>" on Case Details Page
     And I assert that Case is Assigned by "<currentUser>" on Case Details Page
@@ -44,7 +44,7 @@ Feature: 05 SP Case IC Workflows - 12 - Assign to L3 a S&P Case functionality
       | Status        | Stop Proposed L2 |
       | Date From     | 01/05/2009       |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I assert that "Propose Stop L3" action is absent or not clickable
+    And I assert that "Assign to L3 investigator" action is absent or not clickable
 
     Examples:
       | user                          |

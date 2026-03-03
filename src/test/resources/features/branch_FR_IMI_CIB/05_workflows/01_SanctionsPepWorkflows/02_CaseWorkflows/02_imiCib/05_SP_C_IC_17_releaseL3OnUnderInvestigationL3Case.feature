@@ -47,10 +47,10 @@ Feature: 05 SP Case IC Workflows - 17 - Release L3 a S&P Case functionality
     And I click on menu button
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
-      | field         | value                 |
-      | Type/Sub-Type | Sanctions & PEP       |
-      | Status        | To Be Escalated to L3 |
-      | Date From     | 01/05/2009            |
+      | field         | value                  |
+      | Type/Sub-Type | Sanctions & PEP        |
+      | Status        | Under Investigation L3 |
+      | Date From     | 01/05/2009             |
     Then I click on first Case Name to see Case Details on all Cases Page
     And I assert that "Release L3" action is absent or not clickable
 

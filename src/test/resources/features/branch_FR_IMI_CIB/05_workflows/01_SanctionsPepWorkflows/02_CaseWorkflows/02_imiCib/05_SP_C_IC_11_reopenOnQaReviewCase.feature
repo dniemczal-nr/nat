@@ -23,7 +23,7 @@ Feature: 05 SP Case IC Workflows - 11 - Reopen a S&P Case functionality
     And I select key action type: "Reopen"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
-    And I assert that Case status is "Released L2" on Case Details Page
+    And I assert that Case status is "Under Investigation L2" on Case Details Page
 
     Examples:
       | user                 | reason                                            |
