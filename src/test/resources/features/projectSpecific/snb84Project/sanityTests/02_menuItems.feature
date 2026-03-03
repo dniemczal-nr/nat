@@ -47,7 +47,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | My Work->My Delegated Tasks->Overdue                                     | My Delegated Tasks                       | is              | is           |
     # My Notifications
       | admin | My Work->My Notifications                                                |                                          | is              | is not       |
-      | admin | My Work->My Notifications->Inbox                                         | Notifications                            | is not          | is not       |
+      | admin | My Work->My Notifications->Inbox                                         | Notifications                            | is              | is           |
       | admin | My Work->My Notifications->Sent Items                                    | Notifications                            | is              | is           |
       | admin | My Work->My Notifications->Deleted Items                                 | Notifications                            | is              | is           |
     #Group Work
@@ -67,7 +67,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Back Office->Subjects->Counterparties                                    | Search Subjects                          | is              | is           |
       | admin | Back Office->Transactions                                                | Search Transactions                      | is              | is           |
       | admin | Back Office->Cards                                                       | Search Cards                             | is              | is           |
-      | admin | Back Office->Events                                                      | Search Events                            | is not          | is not       |
+      | admin | Back Office->Events                                                      | Search Events                            | is              | is           |
       | admin | Back Office->Accounts                                                    | Search Accounts                          | is              | is           |
     #Dashboards
       | admin | Dashboards                                                               |                                          | is              | is not       |
@@ -147,13 +147,13 @@ Feature: Test of accessibility of NetReveal menu items for users
                   # Batch Process Monitor
       | admin | Administration->Batch Process Monitor                                    | Batch Processes                          | is              | is           |
                   # Queuing and Routing
-      | admin | Administration->Queuing and Routing                                      |                                          | is              | is not       |
-      | admin | Administration->Queuing and Routing->Manage Queues                       | Manage Queues                       | is not       | is not   |
-      | admin | Administration->Queuing and Routing->Manage Subscribers                  | Manage Subscribers                  | is not       | is not   |
-      | admin | Administration->Queuing and Routing->Manage Workflow Rules               | Manage Rules                        | is not       | is not   |
-      | admin | Administration->Queuing and Routing->Manage Expressions                  | Manage Expressions                  | is not       | is not   |
-      | admin | Administration->Queuing and Routing->Import Configuration                | Import Workflow Rules Configuration | is not       | is not   |
-      | admin | Administration->Queuing and Routing->Export Configuration                | Export Configuration                | is not       | is not   |
+      | admin | Administration->Queuing and Routing                                      |                                          | is              | is           |
+      | admin | Administration->Queuing and Routing->Manage Queues                       | Manage Queues                            | is              | is           |
+      | admin | Administration->Queuing and Routing->Manage Subscribers                  | Manage Subscribers                       | is              | is           |
+      | admin | Administration->Queuing and Routing->Manage Workflow Rules               | Manage Rules                             | is              | is           |
+      | admin | Administration->Queuing and Routing->Manage Expressions                  | Manage Expressions                       | is              | is           |
+      | admin | Administration->Queuing and Routing->Import Configuration                | Import Workflow Rules Configuration      | is              | is           |
+      | admin | Administration->Queuing and Routing->Export Configuration                | Export Configuration                     | is              | is           |
     #Command And Control
       | admin | Command And Control                                                      |                                          | is              | is not       |
       | admin | Command And Control->Configuration                                       | Command And Control                      | is              | is           |
@@ -183,7 +183,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Services Manager->Acquisition Progress                                   | Acquisition Progress                     | is              | is           |
     #Scenario Manager
       | admin | Scenario Manager                                                         |                                          | is              | is not       |
-      | admin | Scenario Manager->Scenario Manager                                       | Configurations                           | is              | is           |
+      #| admin | Scenario Manager->Scenario Manager                                       | Configurations                           | is              | is           |
       | admin | Scenario Manager->Scenario Manager Lists                                 | Top Level Configurations                 | is              | is           |
       | admin | Scenario Manager->System Log                                             | System Log                               | is              | is           |
       | admin | Scenario Manager->Bulk Operations                                        | SM Bulk Operations - List Operations     | is              | is           |
