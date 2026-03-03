@@ -950,6 +950,20 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         long step3End = System.currentTimeMillis();
         System.out.println("PERF: applyViewClearAndReset - STEP 3 (clear) took " + (step3End - step3Start) + " ms");
 
+        // STEP 3.5: Wait for processing to finish after Clear (IMPORTANT!)
+        // This prevents "element click intercepted" error when clicking dropdown in STEP 4
+        long step35Start = System.currentTimeMillis();
+        long step35End;
+        try {
+            System.out.println("PERF: applyViewClearAndReset - STEP 3.5 (wait for processing after Clear) STARTING...");
+            waits.waitForProcessingToFinishOptimized(processingTable, 1, 30);
+            step35End = System.currentTimeMillis();
+            System.out.println("PERF: applyViewClearAndReset - STEP 3.5 took " + (step35End - step35Start) + " ms - ✅ Processing finished, dropdown is now clickable");
+        } catch (Exception e) {
+            step35End = System.currentTimeMillis();
+            System.out.println("PERF: applyViewClearAndReset - STEP 3.5 took " + (step35End - step35Start) + " ms - No processing indicator (table already loaded)");
+        }
+
         // STEP 4: Reset result view (opens dropdown + click reset)
         long step4Start = System.currentTimeMillis();
         try {
