@@ -38,22 +38,19 @@ public class StepDefs {
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
-        long startTime = System.currentTimeMillis();
-        logger.info("=== PERFORMANCE: iOpenNetRevealEnvironment() started ===");
+        final long startTime = System.currentTimeMillis();
+        logger.info("[PERF] iOpenNetRevealEnvironment() - START");
 
-        long beforeGetLoginURL = System.currentTimeMillis();
-        String loginURL = getLoginURL();
-        long afterGetLoginURL = System.currentTimeMillis();
-        logger.info("PERFORMANCE: getLoginURL() took {} ms, URL: {}", (afterGetLoginURL - beforeGetLoginURL), loginURL);
+        final String loginURL = getLoginURL();
+        logger.info("[PERF] URL: {}", loginURL);
 
-        long beforeLoginPageOpen = System.currentTimeMillis();
+        final long beforeOpen = System.currentTimeMillis();
         loginPage = LoginPage.open(loginURL);
-        long afterLoginPageOpen = System.currentTimeMillis();
-        logger.info("PERFORMANCE: LoginPage.open() took {} ms", (afterLoginPageOpen - beforeLoginPageOpen));
+        final long afterOpen = System.currentTimeMillis();
 
-        long endTime = System.currentTimeMillis();
-        long totalTime = endTime - startTime;
-        logger.info("=== PERFORMANCE: iOpenNetRevealEnvironment() completed in {} ms ({} seconds) ===", totalTime, totalTime / 1000.0);
+        final long totalTime = afterOpen - startTime;
+        logger.info("[PERF] iOpenNetRevealEnvironment() - DONE in {} ms ({} sec) - LoginPage.open took {} ms",
+                    totalTime, totalTime / 1000.0, (afterOpen - beforeOpen));
     }
 
     @Then("^I assert that I am on the NetReveal LoginPage$")

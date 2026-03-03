@@ -42,11 +42,6 @@ public class LoginPage extends BasePage<LoginPage> {
     protected Waits waits = new Waits();
     protected Utils utils = new Utils();
 
-    public LoginPage() {
-        super();
-        logger.debug(">>> PERFORMANCE: LoginPage constructor called");
-    }
-
     public static LoginPage initLoginPage() {
         return new LoginPage();
     }
@@ -68,22 +63,18 @@ public class LoginPage extends BasePage<LoginPage> {
     }
 
     public static LoginPage open(String website) {
-        long startTime = System.currentTimeMillis();
-        logger.info(">>> PERFORMANCE: LoginPage.open() started for URL: {}", website);
+        final long startTime = System.currentTimeMillis();
+        logger.info("[PERF] LoginPage.open() - navigating to: {}", website);
 
-        long beforeNewLoginPage = System.currentTimeMillis();
-        LoginPage loginPage = new LoginPage();
-        long afterNewLoginPage = System.currentTimeMillis();
-        logger.info(">>> PERFORMANCE: new LoginPage() took {} ms", (afterNewLoginPage - beforeNewLoginPage));
+        final LoginPage loginPage = new LoginPage();
 
-        long beforeGet = System.currentTimeMillis();
-        LoginPage result = loginPage.get(website);
-        long afterGet = System.currentTimeMillis();
-        logger.info(">>> PERFORMANCE: loginPage.get(website) took {} ms", (afterGet - beforeGet));
+        final long beforeGet = System.currentTimeMillis();
+        final LoginPage result = loginPage.get(website);
+        final long afterGet = System.currentTimeMillis();
 
-        long endTime = System.currentTimeMillis();
-        long totalTime = endTime - startTime;
-        logger.info(">>> PERFORMANCE: LoginPage.open() completed in {} ms ({} seconds)", totalTime, totalTime / 1000.0);
+        final long totalTime = afterGet - startTime;
+        logger.info("[PERF] LoginPage.open() - DONE in {} ms - get(website) took {} ms",
+                    totalTime, (afterGet - beforeGet));
 
         return result;
     }
