@@ -13,6 +13,8 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.qameta.allure.Step;
 import org.openqa.selenium.WebDriver;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.HashSet;
 import java.util.List;
@@ -24,6 +26,8 @@ import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
 
 public class StepDefs {
+    private static final Logger logger = LoggerFactory.getLogger(StepDefs.class);
+
     private CommonNetRevealPage commonNetRevealPage;
     private HomePage homePage;
     private LoginPage loginPage;
@@ -34,7 +38,22 @@ public class StepDefs {
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
-        loginPage = LoginPage.open(getLoginURL());
+        long startTime = System.currentTimeMillis();
+        logger.info("=== PERFORMANCE: iOpenNetRevealEnvironment() started ===");
+
+        long beforeGetLoginURL = System.currentTimeMillis();
+        String loginURL = getLoginURL();
+        long afterGetLoginURL = System.currentTimeMillis();
+        logger.info("PERFORMANCE: getLoginURL() took {} ms, URL: {}", (afterGetLoginURL - beforeGetLoginURL), loginURL);
+
+        long beforeLoginPageOpen = System.currentTimeMillis();
+        loginPage = LoginPage.open(loginURL);
+        long afterLoginPageOpen = System.currentTimeMillis();
+        logger.info("PERFORMANCE: LoginPage.open() took {} ms", (afterLoginPageOpen - beforeLoginPageOpen));
+
+        long endTime = System.currentTimeMillis();
+        long totalTime = endTime - startTime;
+        logger.info("=== PERFORMANCE: iOpenNetRevealEnvironment() completed in {} ms ({} seconds) ===", totalTime, totalTime / 1000.0);
     }
 
     @Then("^I assert that I am on the NetReveal LoginPage$")
