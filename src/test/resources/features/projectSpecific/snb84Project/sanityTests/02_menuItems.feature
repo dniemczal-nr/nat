@@ -187,3 +187,86 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Scenario Manager->Scenario Manager Lists                                 | Top Level Configurations                 | is              | is           |
       | admin | Scenario Manager->System Log                                             | System Log                               | is              | is           |
       | admin | Scenario Manager->Bulk Operations                                        | SM Bulk Operations - List Operations     | is              | is           |
+#    #Scenario Manager - IETWLMTF
+#      | admin | Scenario Manager - IETWLMTF                                              |                                          | is              | is not       |
+#      | admin | Scenario Manager - IETWLMTF->Scenario Manager                            | Configurations                           | is              | is           |
+#     | admin | Scenario Manager - IETWLMTF->Scenario Manager Lists                      | Top Level Configurations                 | is              | is           |
+#      | admin | Scenario Manager - IETWLMTF->System Log                                  | System Log                               | is              | is           |
+#    | admin | Scenario Manager - IETWLMTF->Bulk Operations                             | SM Bulk Operations - List Operations     | is              | is           |
+    #Application Builder
+      | admin | Application Builder                                                      |                                          | is              | is not       |
+      | admin | Application Builder->View All Applications                               | Application List                         | is              | is           |
+      | admin | Application Builder->New Application                                     | Application : Create                     | is              | is           |
+      | admin | Application Builder->Wizards->Section Generator                          | Generate Section                         | is              | is           |
+      | admin | Application Builder->Wizards->Field Generator                            | Generate Fields                          | is              | is           |
+      | admin | Application Builder->Import Application                                  | Upload                                   | is              | is           |
+      | admin | Application Builder->Application Parameters                              | Application Parameters                   | is              | is           |
+      | admin | Application Builder->Reload Applications                                 |                                          | is              | is not       |
+      | admin | Application Builder->Search->Recently Changed                            | Recently Changed                         | is              | is           |
+      | admin | Application Builder->Search->General Search                              | Screen Search                            | is              | is           |
+      | admin | Application Builder->Set up->Config Objects                              | Config Objects                           | is              | is           |
+      | admin | Application Builder->Set up->Config Params                               | Config Params                            | is              | is           |
+      | admin | Application Builder->Set up->App Config                                  | App Config                               | is              | is           |
+      | admin | Application Builder->Dashboard Manager                                   | Dashboard Manager                        | is              | is           |
+      | admin | Application Builder->SQL Test Results                                    | SQL Test Results                         | is              | is           |
+      | admin | Application Builder->FTS Entity Configuration                            | FTS Entity Configuration                 | is              | is           |
+      | admin | Application Builder->Procedures                                          | Procedures List                          | is              | is           |
+      | admin | Application Builder->Application Triggers                                | Application Triggers                     | is              | is           |
+    #Watchlist Manager
+                  # Lists
+      | admin | Watchlist Manager->Lists                                                 |                                          | is              | is not       |
+      | admin | Watchlist Manager->Lists->Standard Lists                                 | Standard List Manager                    | is              | is           |
+      | admin | Watchlist Manager->Lists->Worldcheck                                     | Worldcheck List Manager                  | is              | is           |
+      | admin | Watchlist Manager->Lists->DowJones PFA                                   | Dow Jones List Manager                   | is              | is           |
+      | admin | Watchlist Manager->Lists->Accuity                                        | Accuity List Manager                     | is              | is           |
+             # Administration
+      | admin | Watchlist Manager->Administration                                        |                                          | is              | is not       |
+      | admin | Watchlist Manager->Administration->WLM Indexes Metrics                   | WLM Metrics                              | is              | is           |
+      | admin | Watchlist Manager->Administration->WLM List Metrics                      | WLM Metrics List Report                  | is              | is           |
+      | admin | Watchlist Manager->Administration->Model Repository                      | Model Repository                         | is              | is           |
+      | admin | Watchlist Manager->Administration->Data Source Manager                   | DataSource Manager                       | is              | is           |
+      | admin | Watchlist Manager->Administration->Data Source Checks                    | Detection Check Manager                  | is              | is           |
+      | admin | Watchlist Manager->Administration->Data Labels                           | Data Label Manager                       | is              | is           |
+      | admin | Watchlist Manager->Administration->Detection Algorithm Manager           | Detection Algorithm Manager              | is              | is           |
+      | admin | Watchlist Manager->Administration->Export WLM Config                     | Export WLM Configuration                 | is not          | is not       |
+      | admin | Watchlist Manager->Administration->Import WLM Config                     | Import WLM Configuration                 | is not          | is not       |
+      | admin | Watchlist Manager->Administration->Check Reason Manager                  | Check Reason Manager                     | is              | is           |
+      | admin | Watchlist Manager->Administration->Text Normalization Rule Sets          | Normalization Rule Sets                  | is              | is           |
+      | admin | Watchlist Manager->Administration->Text Normalization Data Source Rules  | Text Normalization Data Source Rules     | is              | is           |
+      | admin | Watchlist Manager->Administration->Text Normalization Watch List Rules   | Text Normalization Watch List Rules      | is              | is           |
+      | admin | Watchlist Manager->Administration->Text Normalization Test               | Text Normalization Test                  | is              | is           |
+      | admin | Watchlist Manager->Administration->Normalization Manager                 | Normalization Manager                    | is              | is           |
+      | admin | Watchlist Manager->Administration->View Coverage Report                  | WLM Coverage Report                      | is              | is           |
+      | admin | Watchlist Manager->Administration->ReCalculate BO Screening Flag         | Calculate BO WLM Screening Flag          | is              | is           |
+                  # Match Exclusion
+      | admin | Watchlist Manager->Match Exclusion->Match Exclusion Rules                | Match Exclusion Rules                    | is              | is           |
+      | admin | Watchlist Manager->Match Exclusion->Recorded Match Exclusions            | Recorded Match Exclusions                | is              | is           |
+      | admin | Watchlist Manager->Match Exclusion->Match Exclusion Groups               | Match Exclusion Groups                   | is              | is           |
+      | admin | Watchlist Manager->Match Exclusion->Reload Match Exclusion Configuration |                                          | is              | is not       |
+      | admin | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | Export Match Exclusion Configuration     | is              | is           |
+      | admin | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | Import Match Exclusion Configuration     | is              | is           |
+      | admin | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | Match Exclusion Rule Checker             | is              | is           |
+                  # Synonyms
+      | admin | Watchlist Manager->Synonyms->Synonym Rules Manager                       | Synonym Rules                            | is              | is           |
+      | admin | Watchlist Manager->Synonyms->Import Synonyms                             | Import Synonyms Configuration            | is              | is           |
+      | admin | Watchlist Manager->Synonyms->Export Synonyms                             | Export Synonyms Configuration            | is              | is           |
+                  # Business Areas
+      | admin | Watchlist Manager->Business Areas->Business Area Listing                 | Business Area Listing                    | is              | is           |
+      | admin | Watchlist Manager->Business Areas->Create Business Area                  | Create Business Area                     | is              | is           |
+                  # Processing
+#      | admin | Watchlist Manager->Processing->Single Lookup                             | Single Lookup                            | is              | is           |
+      | admin | Watchlist Manager->Processing->Batch Processing                          | Batch Processing                         | is              | is           |
+      | admin | Watchlist Manager->Processing->Business Area processing                  | Business Area Processing                 | is              | is           |
+#      | admin | Watchlist Manager->Processing->WLM Validation->WLM Validation Processing | WLM Validation processing                | is              | is           |
+#      | admin | Watchlist Manager->Processing->WLM Validation->WLM Validation Results    | WLM Validation processing                | is              | is           |
+                  # Ad hoc Lookup
+      | admin | Watchlist Manager->Ad hoc Lookup                                         | Ad hoc Lookup                            | is              | is           |
+                  # Email Admin Table
+      | admin | Watchlist Manager->Email Admin Table                                     | Email Request Admin Table                | is              | is           |
+                  # Test Message
+      | admin | Watchlist Manager->Test Message                                          | Test Message                             | is              | is           |
+    #Compliance Simulation
+      | admin | Compliance Simulation                                                    |                                          | is              | is not       |
+#      | admin | Compliance Simulation->CDD Simulation                                    |                                          | is              | is not       |
+#      | admin | Compliance Simulation->CDD Simulation->Risk Model Simulation             | Risk Model Simulation - Risk Models List | is              | is           |
+#      | admin | Compliance Simulation->WLM Simulation                                    | WLM Simulation                           | is              | is           |
