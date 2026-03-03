@@ -12,7 +12,7 @@ Feature: 05 SP Case IC Workflows - 17 - Release L3 a S&P Case functionality
 
   Scenario Outline: Checking if the user with permissions can release a case on L3
     When I log into NetReveal as "<user>"
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
       | field         | value                  |
@@ -44,7 +44,7 @@ Feature: 05 SP Case IC Workflows - 17 - Release L3 a S&P Case functionality
 
   Scenario Outline: Checking if the user with insufficient permissions cannot assign a case
     When I log into NetReveal as "<user>"
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
       | field         | value                 |

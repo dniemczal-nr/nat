@@ -5,14 +5,14 @@
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_02_CaseWorkflows_02_imiCib_18
   #  DEL-07 Chapter: 2.6.3.19
   # Can be done by NM L3 AML Officer
-Feature: 05 SP Case IC Workflows - 18 - Block L3 a S&P Case functionality
+Feature: 05 SP Case IC Workflows - 18 - Stop L3 a S&P Case functionality
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if the user with permissions can block a case on L3
+  Scenario Outline: Checking if the user with permissions can stop a case on L3
     When I log into NetReveal as "<user>"
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
       | field         | value                  |
@@ -20,10 +20,10 @@ Feature: 05 SP Case IC Workflows - 18 - Block L3 a S&P Case functionality
       | Status        | Under Investigation L3 |
       | Date From     | 01/05/2009             |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I select key action type: "Block L3"
+    And I select key action type: "Stop L3"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
-    And I assert that Case status is "Blocked L3" on Case Details Page
+    And I assert that Case status is "Stopped L3" on Case Details Page
 
     Examples:
       | user                        | reason                |
@@ -32,7 +32,7 @@ Feature: 05 SP Case IC Workflows - 18 - Block L3 a S&P Case functionality
 
   Scenario Outline: Checking if the user with insufficient permissions cannot assign a case
     When I log into NetReveal as "<user>"
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
       | field         | value                  |
@@ -40,7 +40,7 @@ Feature: 05 SP Case IC Workflows - 18 - Block L3 a S&P Case functionality
       | Status        | Under Investigation L3 |
       | Date From     | 01/05/2009             |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I assert that "Block L3" action is absent or not clickable
+    And I assert that "Stop L3" action is absent or not clickable
 
     Examples:
       | user                                 |

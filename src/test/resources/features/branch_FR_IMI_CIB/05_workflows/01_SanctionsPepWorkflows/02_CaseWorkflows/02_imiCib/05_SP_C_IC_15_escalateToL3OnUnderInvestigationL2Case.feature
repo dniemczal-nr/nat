@@ -4,7 +4,7 @@
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_02_CaseWorkflows_02_imiCib
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_02_CaseWorkflows_02_imiCib_15
   #  DEL-07 Chapter: 2.6.3.16
-  # Can be done by NM L3 AML Officer
+  # Can be done by NM L2 FIUAC HO
 Feature: 05 SP Case IC Workflows - 15 - Escalate to L3 a S&P Case functionality
 
   Background:
@@ -12,7 +12,7 @@ Feature: 05 SP Case IC Workflows - 15 - Escalate to L3 a S&P Case functionality
 
   Scenario Outline: Checking if the user with permissions can escalate a case to L3
     When I log into NetReveal as "<user>"
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
       | field         | value                  |
@@ -32,7 +32,7 @@ Feature: 05 SP Case IC Workflows - 15 - Escalate to L3 a S&P Case functionality
 
   Scenario Outline: Checking if the user with insufficient permissions cannot assign a case
     When I log into NetReveal as "<user>"
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
       | field         | value                  |

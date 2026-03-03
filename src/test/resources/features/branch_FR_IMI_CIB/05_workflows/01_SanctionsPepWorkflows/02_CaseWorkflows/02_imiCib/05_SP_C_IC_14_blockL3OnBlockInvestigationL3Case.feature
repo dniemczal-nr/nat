@@ -12,18 +12,18 @@ Feature: 05 SP Case IC Workflows - 14 - Send back to L2 a S&P Case functionality
 
   Scenario Outline: Checking if the user with permissions can send back a case to L2
     When I log into NetReveal as "<user>"
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
       | field         | value                  |
       | Type/Sub-Type | Sanctions & PEP        |
-      | Status        | Block Investigation L3 |
+      | Status        | Stop Investigation L3 |
       | Date From     | 01/05/2009             |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I select key action type: "Block L3"
+    And I select key action type: "Stop L3"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
-    And I assert that Case status is "Blocked L3" on Case Details Page
+    And I assert that Case status is "Stopped L3" on Case Details Page
 
     Examples:
       | user                        | reason                |
@@ -32,12 +32,12 @@ Feature: 05 SP Case IC Workflows - 14 - Send back to L2 a S&P Case functionality
 
   Scenario Outline: Checking if the user with insufficient permissions cannot assign a case
     When I log into NetReveal as "<user>"
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
       | field         | value                  |
       | Type/Sub-Type | Sanctions & PEP        |
-      | Status        | Block Investigation L3 |
+      | Status        | Stop Investigation L3 |
       | Date From     | 01/05/2009             |
     Then I click on first Case Name to see Case Details on all Cases Page
     And I assert that "Send back to L2" action is absent or not clickable

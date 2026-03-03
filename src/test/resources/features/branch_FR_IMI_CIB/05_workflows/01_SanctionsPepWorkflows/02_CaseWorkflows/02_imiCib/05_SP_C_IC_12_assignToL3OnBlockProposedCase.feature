@@ -12,19 +12,19 @@ Feature: 05 SP Case IC Workflows - 12 - Assign to L3 a S&P Case functionality
 
   Scenario Outline: Checking if the user with permissions can assign to L3 a case
     When I log into NetReveal as "<user>"
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
       | field         | value             |
       | Type/Sub-Type | Sanctions & PEP   |
-      | Status        | Block Proposed L2 |
+      | Status        | Stop Proposed L2 |
       | Date From     | 01/05/2009        |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I select key action type: "Propose Block L3"
+    And I select key action type: "Propose Stop L3"
     And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
-    And I assert that Case status is "Block Investigation L3" on Case Details Page
+    And I assert that Case status is "Stop Investigation L3" on Case Details Page
     And I assert that WLM Case Reason value is: "<reason>"
     And I assert that Case is Assigned to "<assignToUser>" on Case Details Page
     And I assert that Case is Assigned by "<currentUser>" on Case Details Page
@@ -36,15 +36,15 @@ Feature: 05 SP Case IC Workflows - 12 - Assign to L3 a S&P Case functionality
 
   Scenario Outline: Checking if the user with insufficient permissions cannot assign a case
     When I log into NetReveal as "<user>"
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
       | field         | value             |
       | Type/Sub-Type | Sanctions & PEP   |
-      | Status        | Block Proposed L2 |
+      | Status        | Stop Proposed L2 |
       | Date From     | 01/05/2009        |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I assert that "Propose Block L3" action is absent or not clickable
+    And I assert that "Propose Stop L3" action is absent or not clickable
 
     Examples:
       | user                                 |
