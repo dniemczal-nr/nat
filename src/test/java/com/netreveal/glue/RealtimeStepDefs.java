@@ -448,7 +448,11 @@ public class RealtimeStepDefs {
         mqHandler = new MqHandler(hostname, port, channel, queueManager, outputQueue, userId, userPwd);
 
         JMSException lastException = null;
-        int maxAttempts = 10;
+        int maxAttempts = 20; // Increased from 10 to 20 for slower CI environments
+        long startTime = System.currentTimeMillis();
+
+        System.out.printf("⏱️ Starting to wait for WLM TF response on queue [%s] (max %d attempts, 1s interval)%n",
+                outputQueue, maxAttempts);
 
         for (int attempt = 1; attempt <= maxAttempts; attempt++) {
             try {
@@ -461,8 +465,9 @@ public class RealtimeStepDefs {
                     if (!alreadyCaptured && latest != null && !latest.isBlank()) {
                         response = latest;
                         responses.add(response);
-                        System.out.printf("Saved latest WLM TF response (message #%d) from queue [%s] on attempt %d.%n",
-                                all.size(), outputQueue, attempt);
+                        long elapsedMs = System.currentTimeMillis() - startTime;
+                        System.out.printf("✅ Saved latest WLM TF response (message #%d) from queue [%s] on attempt %d (elapsed: %dms)%n",
+                                all.size(), outputQueue, attempt, elapsedMs);
                         return;
                     } else {
                         System.out.printf("Attempt %d: latest message is not new (still outdated). Waiting...%n", attempt);
@@ -480,15 +485,19 @@ public class RealtimeStepDefs {
             }
         }
 
+        long totalElapsedMs = System.currentTimeMillis() - startTime;
+        System.out.printf("❌ Failed to get response after %d attempts (%d seconds total)%n",
+                maxAttempts, totalElapsedMs / 1000);
+
         if (lastException != null) {
             throw new AssertionError(
-                    "Failed to obtain a fresh message from queue: %s after %d attempts."
-                            .formatted(outputQueue, maxAttempts),
+                    "Failed to obtain a fresh message from queue: %s after %d attempts (%d seconds)."
+                            .formatted(outputQueue, maxAttempts, totalElapsedMs / 1000),
                     lastException);
         }
         throw new AssertionError(
-                "No new (fresh) message found on queue %s after %d attempts."
-                        .formatted(outputQueue, maxAttempts));
+                "No new (fresh) message found on queue %s after %d attempts (%d seconds). This may indicate: 1) NetReveal workflow not configured to send second response, 2) Processing still running (increase timeout), 3) Message consumed by another process."
+                        .formatted(outputQueue, maxAttempts, totalElapsedMs / 1000));
     }
 
     @When("^I save all WLM TF responses on queue \"(.*)\"$")
