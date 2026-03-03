@@ -1,5 +1,5 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=
-#snb_qa1 -Dcucumber.filter.tags=@SNBv8_NetRevealLoginWithSanity
+#snb_qa1 -Dcucumber.filter.tags=@SNBv8_MenuItems
 
 @SNBv8_MenuItems
 
@@ -8,7 +8,6 @@ Feature: Test of accessibility of NetReveal menu items for users
   Background:
     Given I open NetReveal Environment
 
-  @MenuItemsAreAvailableAsExpected
   Scenario Outline: A test for asserting that the menu item: "<page>" "<isItemAvailable>" available, as expected for user: "<user>"
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -16,8 +15,6 @@ Feature: Test of accessibility of NetReveal menu items for users
     When I open menu item: "<page>" - step "<isStepActive>" active
     Then I assert that the title of the page contains: "<title>" - step "<isStepActive>" active
 
-    @MenuItems_Admin
-    @OOTB_Permissions
     Examples:
       | user  | page                                                                     | title                                    | isItemAvailable | isStepActive |
   #My Work
