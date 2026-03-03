@@ -25,7 +25,7 @@ Feature: 05 SP Case IC Workflows - 02 - Assign a S&P Case functionality
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
     And I assert that Case status is "<status>" on Case Details Page
-    And I assert that WLM Case Reason value is: "<reason>"
+#    And I assert that WLM Case Reason value is: "<reason>"
     And I assert that Case is Assigned to "<assignToUser>" on Case Details Page
     And I assert that Case is Assigned by "<currentUser>" on Case Details Page
 

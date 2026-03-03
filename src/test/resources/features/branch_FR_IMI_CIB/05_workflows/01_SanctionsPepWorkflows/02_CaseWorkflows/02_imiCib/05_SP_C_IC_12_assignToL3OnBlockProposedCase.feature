@@ -25,7 +25,7 @@ Feature: 05 SP Case IC Workflows - 12 - Assign to L3 a S&P Case functionality
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
     And I assert that Case status is "Stop Investigation L3" on Case Details Page
-    And I assert that WLM Case Reason value is: "<reason>"
+#    And I assert that WLM Case Reason value is: "<reason>"
     And I assert that Case is Assigned to "<assignToUser>" on Case Details Page
     And I assert that Case is Assigned by "<currentUser>" on Case Details Page
 

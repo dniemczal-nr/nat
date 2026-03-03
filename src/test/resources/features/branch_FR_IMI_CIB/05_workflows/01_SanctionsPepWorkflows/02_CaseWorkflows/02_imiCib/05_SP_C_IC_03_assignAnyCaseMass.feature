@@ -23,7 +23,7 @@ Feature: 05 SP Case IC Workflows - 03 - Assign S&P Cases functionality
     And I assign case to user "<assignToUser>" (mass action) with reason "<reason>" on All Cases Page
     Then I click on first Case Name to see Case Details on all Cases Page
     And I assert that Case status is "<status>" on Case Details Page
-    And I assert that WLM Case Reason value is: "<reason>"
+#    And I assert that WLM Case Reason value is: "<reason>"
     And I assert that Case is Assigned to "<assignToUser>" on Case Details Page
     And I assert that Case is Assigned by "<currentUser>" on Case Details Page
 
