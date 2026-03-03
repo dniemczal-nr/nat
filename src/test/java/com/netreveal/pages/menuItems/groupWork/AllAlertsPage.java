@@ -1213,16 +1213,18 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void selectColumnToBeVisible(String column) {
         clickColumnIfNotSelectedOnPlusMinusDropdown(column);
         clickColumnOnPlusMinusDropdown(column);
-        String labelPath = "//div[text=\"" + column + "\"]";
+        String labelPath = "//div[text()=\"" + column + "\"]";
+        System.out.println("DEBUG: Waiting for column label to appear with XPath: " + labelPath);
         WebElement columnLabel = driver.findElement(By.xpath(labelPath));
         waits.waitForElementVisibility(columnLabel);
+        System.out.println("DEBUG: Column '" + column + "' is now visible");
         if (utils.isElementPresent(processingField)) {
             waits.waitForElementInvisibility(processingField, 10);
         }
     }
 
     public void selectColumnToBeInvisible(String column) {
-        String checkboxPath = "//span[text=\"" + column + "\"]/preceding-sibling::input";
+        String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input";
         WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
         waits.waitForElementToBeClickableAndClick(plusMinusColumns);
         try {
@@ -1237,7 +1239,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public boolean isColumnVisible(String column) {
-        String columnPath = "//div[text=\"" + column + "\"]";
+        String columnPath = "//div[text()=\"" + column + "\"]";
         return utils.isElementPresent(By.xpath(columnPath));
     }
 
