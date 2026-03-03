@@ -313,24 +313,46 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         System.out.println("DEBUG: Waiting for processing to finish...");
         waits.waitForProcessingToFinish(processingTable);
 
-        WebElement messageIdField;
-        try {
-            System.out.println("DEBUG: Attempting to find message ID field using primary XPath: " + XPATH_MESSAGE_ID_INPUT);
-            messageIdField = driver.findElement(By.xpath(XPATH_MESSAGE_ID_INPUT));
-            System.out.println("DEBUG: Successfully found message ID field using primary XPath");
-        } catch (NoSuchElementException e) {
-            System.out.println("DEBUG: Primary XPath failed, trying alternative XPath: " + XPATH_MESSAGE_ID_ALERT_SEARCH);
-            messageIdField = driver.findElement(By.xpath(XPATH_MESSAGE_ID_ALERT_SEARCH));
-            System.out.println("DEBUG: Successfully found message ID field using alternative XPath");
-        }
+        // Retry mechanism to handle StaleElementReferenceException
+        int maxAttempts = 3;
+        for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+            try {
+                System.out.println("DEBUG: Attempt " + attempt + " - Finding message ID field...");
 
-        System.out.println("DEBUG: Waiting for element visibility...");
-        waits.waitForElementVisibility(messageIdField);
-        System.out.println("DEBUG: Element is visible, clearing field...");
-        messageIdField.clear();
-        System.out.println("DEBUG: Inserting transaction ID: " + txnId);
-        messageIdField.sendKeys(txnId);
-        System.out.println("Remembered Message ID: " + txnId);
+                WebElement messageIdField;
+                try {
+                    System.out.println("DEBUG: Attempting to find message ID field using primary XPath: " + XPATH_MESSAGE_ID_INPUT);
+                    messageIdField = driver.findElement(By.xpath(XPATH_MESSAGE_ID_INPUT));
+                    System.out.println("DEBUG: Successfully found message ID field using primary XPath");
+                } catch (NoSuchElementException e) {
+                    System.out.println("DEBUG: Primary XPath failed, trying alternative XPath: " + XPATH_MESSAGE_ID_ALERT_SEARCH);
+                    messageIdField = driver.findElement(By.xpath(XPATH_MESSAGE_ID_ALERT_SEARCH));
+                    System.out.println("DEBUG: Successfully found message ID field using alternative XPath");
+                }
+
+                System.out.println("DEBUG: Waiting for element visibility...");
+                waits.waitForElementVisibility(messageIdField);
+
+                System.out.println("DEBUG: Element is visible, clearing field...");
+                messageIdField.clear();
+
+                System.out.println("DEBUG: Inserting transaction ID: " + txnId);
+                messageIdField.sendKeys(txnId);
+
+                System.out.println("✅ Successfully inserted transaction ID on attempt " + attempt);
+                System.out.println("Remembered Message ID: " + txnId);
+                return; // Success - exit method
+
+            } catch (org.openqa.selenium.StaleElementReferenceException e) {
+                System.out.println("⚠️ StaleElementReferenceException on attempt " + attempt + " - element became stale, retrying...");
+                if (attempt == maxAttempts) {
+                    System.out.println("❌ Failed after " + maxAttempts + " attempts due to stale element");
+                    throw new AssertionError("Failed to insert transaction ID after " + maxAttempts + " attempts - element keeps becoming stale", e);
+                }
+                // Wait a bit before retrying
+                waits.waitForMilliseconds(500);
+            }
+        }
     }
 
 
