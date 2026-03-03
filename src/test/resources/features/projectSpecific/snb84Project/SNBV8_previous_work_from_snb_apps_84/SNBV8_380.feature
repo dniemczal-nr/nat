@@ -25,8 +25,8 @@ Feature: SNBV8-380 - WLM S&P Screen Changes - Search criteria section / Result s
     Then I see column: "Customer CIF" in section: "Matching Alerts"
     But I do not see field: "Customer ID"
     When I reset results to default view
-    And I add the "Subject CIF" column to the result section on all alerts if not visible
-    Then I see column: "Subject CIF" in section: "Matching Alerts"
+    And I add the "Client ID" column to the result section on all alerts if not visible
+    Then I see column: "Client ID" in section: "Matching Alerts"
     But I do not see field: "Subject ID"
     When I click on popup icon in column: "Other Details" for row: "1" in section "Matching Alerts"
     Then I see value: "Main Customer CIF" in field: "pairLeft captionspan_EIM_AlertListOtherDetails_MainCustId"
@@ -39,6 +39,6 @@ Feature: SNBV8-380 - WLM S&P Screen Changes - Search criteria section / Result s
     And I change search view to "Generic" on All Alerts Page
     And I open section with text: "Linked To" if it is not opened
     Then I see following fields in section
-      | FIELD LABEL | SECTION NAME |
+      | FIELD LABEL       | SECTION NAME |
       | Main Customer CIF | Linked To    |
     But I do not see field: "Main Customer Id"

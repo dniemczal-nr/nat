@@ -112,8 +112,8 @@ Feature: SNBV8-1143 - Verifying Fields on All Alert Screen
     And I see column: "Input Data" in section: "Matching Alerts"
     And I see column: "Number of Matches" in section: "Matching Alerts"
     And I see column: "Related Alerts" in section: "Matching Alerts"
-    And I add the "Subject CIF" column to the result section on all alerts if not visible
-    And I see column: "Subject CIF" in section: "Matching Alerts"
+    And I add the "Client ID" column to the result section on all alerts if not visible
+    And I see column: "Client ID" in section: "Matching Alerts"
     And I add the "Customer CIF" column to the result section on all alerts if not visible
     And I see column: "Customer CIF" in section: "Matching Alerts"
     And I see column: "Realtime Message ID" in section: "Matching Alerts"
