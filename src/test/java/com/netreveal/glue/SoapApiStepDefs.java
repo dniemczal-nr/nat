@@ -133,12 +133,22 @@ public class SoapApiStepDefs {
 
         List<String> files = dataTable.asList();
         List<String> allTrxIds = new ArrayList<>();
+        List<String> allMessageIds = new ArrayList<>();
 
         SvnClient svnClient = new SvnClient();
         for (String messagesFileName : files) {
             String soapMessageContent = svnClient.getFileContentFromSvnRepository(
                     Config.getSvnRealTimeTestMessagesDirectory(), messagesFileName.trim()
             );
+
+            // Extract message IDs from the SOAP content before sending
+            java.util.regex.Pattern idPattern = java.util.regex.Pattern.compile("<Id>(.*?)</Id>");
+            java.util.regex.Matcher idMatcher = idPattern.matcher(soapMessageContent);
+            while (idMatcher.find()) {
+                String messageId = idMatcher.group(1);
+                allMessageIds.add(messageId);
+            }
+
             SOAPMessage soapMessage = createSOAPRequest(soapMessageContent);
             addBasicAuthHeader(soapMessage, Config.getSoapUsername(), Config.getSoapPassword());
             SOAPConnection soapConnection = null;
@@ -181,6 +191,13 @@ public class SoapApiStepDefs {
                 }
             }
         }
+
+        // Store message IDs in CommonDataHolder for later verification steps
+        if (!allMessageIds.isEmpty()) {
+            com.netreveal.support.CommonDataHolder.getInstance().setWlmTfRawMessageIds(allMessageIds);
+            System.out.println("DEBUG: Stored " + allMessageIds.size() + " message IDs in CommonDataHolder: " + allMessageIds);
+        }
+
         ScenarioDataContainer.getInstance().putValue("transactionIds", String.join(",", allTrxIds));
         System.out.println("DEBUG: All remembered transaction IDs so far: " + allTrxIds);
     }
@@ -192,6 +209,7 @@ public class SoapApiStepDefs {
 
         List<String> files = dataTable.asList();
         List<String> allTrxIds = new ArrayList<>();
+        List<String> allMessageIds = new ArrayList<>();
         SvnClient svnClient = new SvnClient();
 
         for (String messagesFileName : files) {
@@ -229,8 +247,10 @@ public class SoapApiStepDefs {
                     rawMessage = rawMessage.replaceFirst("(<Message>\\s*<Id>)(.*?)(</Id>)", "$1" + uniqueId + "$3");
                 }
 
+                // Store for later use (temporarily, will be overwritten until we collect all)
                 CommonDataHolder.getInstance().setWlmTfRawMessage(rawMessage);
                 CommonDataHolder.getInstance().setWlmTfRawMessageId(uniqueId);
+                allMessageIds.add(uniqueId);
 
                 SOAPMessage soapMessage = createSOAPRequest(rawMessage);
                 addBasicAuthHeader(soapMessage, Config.getSoapUsername(), Config.getSoapPassword());
@@ -273,6 +293,13 @@ public class SoapApiStepDefs {
                 System.out.println("Unique MessageId Value: " + uniqueId);
             }
         }
+
+        // Store all message IDs in CommonDataHolder for later verification steps
+        if (!allMessageIds.isEmpty()) {
+            CommonDataHolder.getInstance().setWlmTfRawMessageIds(allMessageIds);
+            System.out.println("DEBUG: Stored " + allMessageIds.size() + " message IDs in CommonDataHolder: " + allMessageIds);
+        }
+
         ScenarioDataContainer.getInstance().putValue("transactionIds", String.join(",", allTrxIds));
         System.out.println("DEBUG: All remembered transaction IDs so far: " + allTrxIds);
     }
