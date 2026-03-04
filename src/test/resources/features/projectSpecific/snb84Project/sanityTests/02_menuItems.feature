@@ -17,16 +17,18 @@ Feature: Test of accessibility of NetReveal menu items for users
 
     Examples:
       | user  | page                                                                     | title                                    | isItemAvailable | isStepActive |
-    #My Work
+  #My Work
       | admin | My Work->Home                                                            | Home Page                                | is              | is not       |
     # My Alerts
       | admin | My Work->My Alerts                                                       |                                          | is              | is not       |
       | admin | My Work->My Alerts->My Active Alerts                                     | My Alerts                                | is              | is           |
       | admin | My Work->My Alerts->Create Alert                                         | Create Alert                             | is              | is           |
-    # Get Next SP Alert
-      | admin | My Work->Get Next SP Alert                                               |                                          | is              | is           |
+    # Get Next Alert
+      | admin | My Work->Get Next Alert                                                  |                                          | is              | is           |
     # Get Next TF Alert
       | admin | My Work->Get Next TF Alert                                               |                                          | is              | is           |
+    # Get Next SP Alert
+      | admin | My Work->Get Next SP Alert                                               |                                          | is              | is           |
     # My Cases
       | admin | My Work->My Cases                                                        |                                          | is              | is not       |
       | admin | My Work->My Cases->My Active Cases                                       | My Cases                                 | is              | is           |
@@ -50,16 +52,20 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | My Work->My Notifications->Inbox                                         | Notifications                            | is              | is           |
       | admin | My Work->My Notifications->Sent Items                                    | Notifications                            | is              | is           |
       | admin | My Work->My Notifications->Deleted Items                                 | Notifications                            | is              | is           |
-    #Group Work
+  #Group Work
       | admin | Group Work                                                               |                                          | is              | is not       |
       | admin | Group Work->All Alerts                                                   | Search Alerts                            | is              | is           |
+      | admin | Group Work->Hibernated Alerts                                            | Search Alerts                            | is              | is           |
       | admin | Group Work->Alerting Subjects                                            | Alerting Subjects                        | is              | is           |
-      | admin | Group Work->All Screening Batches                                        | All Screening Batches                    | is              | is           |
-      #| admin | Group Work->Acquisition Progress                                         | Acquisition Progress                     | no              | is not       |
-      | admin | Group Work->All Minor Groups                                             | Search Minor Groups                      | is              | is           |
       | admin | Group Work->All Cases                                                    | Search All Cases                         | is              | is           |
+      | admin | Group Work->All Minor Groups                                             | Search Minor Groups                      | is              | is           |
+      | admin | Group Work->All E-files                                                  |                                          | is              | is not       |
       | admin | Group Work->Transaction Worklist                                         | Transaction Worklist                     | is              | is           |
-    #Back Office
+      | admin | Group Work->All Screening Batches                                        | All Screening Batches                    | is              | is           |
+      | admin | Group Work->Historical Data->Search for Historical Alerts                | Search Alerts                            | is              | is           |
+      | admin | Group Work->Historical Data->Search for Historical Cases                 | Search Alerts                            | is              | is           |
+      #| admin | Group Work->Acquisition Progress                                         | Acquisition Progress                     | no              | is not       |
+  #Back Office
     #Subjects
       | admin | Back Office                                                              |                                          | is              | is not       |
       | admin | Back Office->Subjects->Customers                                         | Search Subjects                          | is              | is           |
