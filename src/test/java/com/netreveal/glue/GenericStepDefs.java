@@ -224,18 +224,24 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I wait for end of the processing$")
     public void iWaitForProcessingEnd() throws Throwable {
-        iWaitHereForSeconds("2");
         List<WebElement> xpathToCheck = driver.findElements(By.xpath(
                 utils.getLocatorPropValue("XPATH_PROCESSING_BLOCK")));
         if (!xpathToCheck.isEmpty()) {
+            WebElement processingElement = xpathToCheck.get(0);
+            // Check if processing is visible first
+            if (processingElement.getAttribute("style").contains("display: none")) {
+                // Processing already finished, no need to wait
+                return;
+            }
+            // Processing is visible, wait for it to finish
             int counter = 0;
-            while (!xpathToCheck.get(0).getAttribute("style").contains("display: none")) {
+            while (!processingElement.getAttribute("style").contains("display: none")) {
                 if (logger.isDebugEnabled()) {
                     logger.debug(String.format("Generic.waitForProcessingEnd: counter - %d", counter));
                 }
                 counter++;
-                iWaitHereForSeconds("3");
-                if (counter == 10) {
+                iWaitHereForSeconds("1"); // Reduced from 3 to 1 second for faster detection
+                if (counter == 30) { // Adjusted to 30 iterations to maintain max 30 second timeout
                     logger.info("Generic.waitForProcessingEnd: Waited 30 seconds. Exit.");
                     break;
                 }
@@ -274,8 +280,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I click element by id: \"([^\"]*)\"$")
     public void iClickElementById(String elementId) throws Throwable {
-        waits.waitForElementVisibility(By.id(elementId));
-        driver.findElement(By.id(elementId)).click();
+        waits.waitForElementToBeClickableAndClick(By.id(elementId));
         iWaitForProcessingEnd();
     }
 

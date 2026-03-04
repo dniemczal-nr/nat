@@ -94,9 +94,9 @@ public class Waits extends BasePage<Waits> {
     }
 
     public void waitForElementToBeClickableAndClick(By locator) {
-        new WebDriverWait(driver, 10)
+        WebElement element = new WebDriverWait(driver, 10)
                 .until(ExpectedConditions.elementToBeClickable(locator));
-        driver.findElement(locator).click();
+        element.click();
     }
 
     public void waitForTextToBePresentInElement(WebElement locator, String text) {
