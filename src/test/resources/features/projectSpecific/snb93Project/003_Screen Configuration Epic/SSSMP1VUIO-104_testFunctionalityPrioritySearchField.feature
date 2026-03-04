@@ -6,6 +6,7 @@
 @SSSMP1VUIO-104
 @snb_apps_93_1.3.0
 @snb_apps_93_003
+@myalertsanity
 
 Feature: SSSMP1VUIO-104-Test functionality of Priority? search field. Test visibility of Priority pop up save button on Rejected/Released Alert statuses.
 
@@ -31,8 +32,8 @@ Feature: SSSMP1VUIO-104-Test functionality of Priority? search field. Test visib
 #    And I click element by id: "outerSectionSNB_WLM_MyAlertsSearch"
     And I am providing and submitting a search criteria on My Alerts:
       | field     | value |
-#      | Date From       | 01/05/2009 |
-#      | Active/Inactive | Active     |
+      | Date From       | 01/05/2009 |
+      | Active/Inactive | Active     |
       | Status    | New   |
       | Priority? | No    |
     And I assert that no Validation Error message is visible on All Alerts Page

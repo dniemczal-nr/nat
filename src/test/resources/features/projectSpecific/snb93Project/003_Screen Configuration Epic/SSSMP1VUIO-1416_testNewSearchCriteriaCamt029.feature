@@ -6,6 +6,7 @@
 @SSSMP1VUIO-1416
 @snb_apps_93_1.7.0
 @snb_apps_93_003
+@myalertsanity
 
 Feature: SSSMP1VUIO-1416-Ensure Camt 029 search criteria are added and mapped correctly
 
@@ -23,8 +24,6 @@ Feature: SSSMP1VUIO-1416-Ensure Camt 029 search criteria are added and mapped co
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
-    And I wait here for: "2" seconds
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                           | value                                                                                                              |
       | Active/Inactive                 | Active                                                                                                             |
@@ -69,17 +68,15 @@ Feature: SSSMP1VUIO-1416-Ensure Camt 029 search criteria are added and mapped co
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
-    And I click element by id: "SNB_WLM_MyAlertsSearchtab"
-    #Check search criteria fields
-#SNB Attributes CHECK
-    And I enter value: "Debtor Name" to text field with Id: "SNB_WLM_MyAlertsSearch__SNB_WLM_Requester_Name"
-    And I enter value: "W%" to text field with Id: "SNB_WLM_MyAlertsSearch__WLM_AlertsSearch_AlertID"
-    And I enter value: "AMLSrCustNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN" to text field with Id: "SNB_WLM_MyAlertsSearch__SNB_WLM_Receiver_Name"
-    And I enter value: "DEBTORBI" to text field with Id: "SNB_WLM_MyAlertsSearch__SNB_WLM_Sender_BIC"
-    And I enter value: "CREDITOR" to text field with Id: "SNB_WLM_MyAlertsSearch__SNB_WLM_Receiver_BIC"
-    And I enter value: "EFGHUS44" to text field with Id: "SNB_WLM_MyAlertsSearch__SNB_WLM_Third_Party_BIC"
-    And I click button with label: "Search"
+    #Check search criteria fields - SNB Attributes
+    And I am providing and submitting a search criteria on My Alerts:
+      | field           | value                                                                                                              |
+      | Requester Name  | Debtor Name                                                                                                        |
+      | Alert ID        | W%                                                                                                                 |
+      | Receiver Name   | AMLSrCustNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN               |
+      | Sender BIC      | DEBTORBI                                                                                                           |
+      | Receiver BIC    | CREDITOR                                                                                                           |
+      | Third Party BIC | EFGHUS44                                                                                                           |
     And I filter results by "Realtime Message ID" column with "CAMT029_MAP_00109" value
     And I assert that I can see any element with text "SNB Attributes"
     And I assert that I can see any element with the following texts

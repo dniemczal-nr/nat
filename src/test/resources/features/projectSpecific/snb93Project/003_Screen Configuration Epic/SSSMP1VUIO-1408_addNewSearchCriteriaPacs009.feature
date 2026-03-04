@@ -6,6 +6,7 @@
 @SSSMP1VUIO-1408
 @snb_apps_93_1.7.0
 @snb_apps_93_003
+@myalertsanity
 
 Feature: SSSMP1VUIO-1408-Ensure Pacs009 search criteria are added and mapped correctly
 
@@ -23,8 +24,6 @@ Feature: SSSMP1VUIO-1408-Ensure Pacs009 search criteria are added and mapped cor
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-#    And I change search view to "Watch List Manager" on All Alerts Page
-    And I wait here for: "2" seconds
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                           | value                  |
       | Transaction Reference 20        | PACS00900108           |
@@ -72,9 +71,6 @@ Feature: SSSMP1VUIO-1408-Ensure Pacs009 search criteria are added and mapped cor
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
-    And I click element by id: "SNB_WLM_MyAlertsSearchtab"
-    #Check search criteria fields
 #SNB Attributes CHECK
     And I am providing and submitting a search criteria on My Alerts:
       | field                           | value                  |

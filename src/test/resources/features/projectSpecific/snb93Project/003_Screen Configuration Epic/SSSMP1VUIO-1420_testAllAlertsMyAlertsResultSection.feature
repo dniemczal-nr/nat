@@ -6,6 +6,7 @@
 @snb_apps_93
 @snb_apps_93_1.9.0
 @snb_apps_93_003
+@myalertsanity
 
 Feature: SSSMP1VUIO-1420 Receive a SWIFT Message then make a search first on All Alerts, then on My Alerts, confirm the content of the fields
 

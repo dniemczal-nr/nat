@@ -6,6 +6,7 @@
 @SSSMP1VUIO-103
 @snb_apps_93_1.6.0
 @snb_apps_93_003
+@myalertsanity
 
 Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
 
@@ -218,8 +219,11 @@ Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
-    And I click element by id: "SNB_WLM_MyAlertsSearchtab"
+    And I am providing and submitting a search criteria on My Alerts:
+      | field       | value              |
+      | Date From   | 01/05/2009         |
+      | Alert ID    | %W%                |
+      | Data Source | GenericTransaction |
 #And I click element by id: "SNB_WLM_SNBSearchAttributes_Static"
     And I see value: "Follow-up" in field: "pairLeft captionspan_SNB_WLM_FollowUp"
   #Verify All Alerts screen

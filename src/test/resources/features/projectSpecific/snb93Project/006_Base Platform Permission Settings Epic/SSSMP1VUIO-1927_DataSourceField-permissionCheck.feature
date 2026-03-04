@@ -6,6 +6,7 @@
 @snb_apps_93_2.00.0
 @snb_apps_93_006
 @SanityMenuItems
+@myalertsanity
 
 Feature: SSSMP1VUIO-1927-Check if all users can access Data Source fields
 
@@ -32,6 +33,7 @@ Background:
 #MY ALERTS SCREEN - Testing
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I maximise SEARCH MY ALERTS section
 Then I see following values in dropdown field
       | VALUE               | DROPDOWN FIELD NAME         |
       | BankTrade           | AT_DATASOURCE_ID            |

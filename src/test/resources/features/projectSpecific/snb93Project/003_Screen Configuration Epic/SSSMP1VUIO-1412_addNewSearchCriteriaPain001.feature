@@ -6,6 +6,7 @@
 @SSSMP1VUIO-1412
 @snb_apps_93_1.7.0
 @snb_apps_93_003
+@myalertsanity
 
 Feature: SSSMP1VUIO-1412-Ensure Pain 001 search criteria are added and mapped correctly
 
