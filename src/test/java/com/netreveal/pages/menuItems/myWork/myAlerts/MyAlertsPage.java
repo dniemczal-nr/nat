@@ -13,6 +13,7 @@ import org.openqa.selenium.support.ui.Select;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 
 public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     public static MyAlertsPage initMyAlertsPage() {
@@ -91,12 +92,6 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
 
     @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
     private WebElement typeSubTypeDropDown;
-
-    //@FindBy(xpath = "//a[contains(@id,'MyAlertsLinkedTo')]")
-    //private WebElement linkedToSection;
-
-    @FindBy(xpath = "//a[contains(@id,'WLM_AlertsSearch_LinkedTo_Static')]")
-    private WebElement linkedToSection;
 
     @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
     private WebElement caseNameFieldInLinkedToSection;
@@ -212,9 +207,39 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//select[contains(@id, 'SNB_WLM_MyAlertsSearch__SNB_PRIORITY_FLAG')]")
     private WebElement priorityField;
 
+    // Panel labels for optimized expansion
+    @FindBy(xpath = "//a[contains(@id,'WLM_AlertsSearch_LinkedTo_Static')]")
+    private WebElement linkedToLabel;
+
+    @FindBy(xpath = "//a[contains(@id,'WLM_AlertsSearch_SupplementaryAttr_Static')]")
+    private WebElement supplementaryAttributesLabel;
+
+    @FindBy(xpath = "//a[contains(@id,'SNB_Attributes_Static')]")
+    private WebElement snbAttributesLabel;
+
     public void clickSearch() {
-        waits.waitForProcessingToFinish(processingTable);
-        waits.waitForElementToBeClickableAndClick(searchButton);
+        long startTime = System.nanoTime();
+
+        if (utils.isElementPresent(searchButton)) {
+            long clickStart = System.nanoTime();
+            try {
+                searchButton.click();
+            } catch (Exception e) {
+                // Fallback to JavaScript click if regular click fails
+                System.out.println("PERF: clickSearch - regular click failed, using JavaScript click");
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", searchButton);
+            }
+            long clickEnd = System.nanoTime();
+            System.out.println("PERF: clickSearch - actual click took " + ((clickEnd - clickStart) / 1_000_000) + " ms");
+
+            long waitStart = System.nanoTime();
+            waits.waitForProcessingToFinish(processingTable);
+            long waitEnd = System.nanoTime();
+            System.out.println("PERF: clickSearch - waitForProcessingToFinish took " + ((waitEnd - waitStart) / 1_000_000) + " ms");
+        }
+
+        long endTime = System.nanoTime();
+        System.out.println("PERF: clickSearch - TOTAL took " + ((endTime - startTime) / 1_000_000) + " ms");
     }
 
     public void selectColumnToBeVisible(String column) {
@@ -394,12 +419,12 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
 
     public void maximiseLinkedToSection() {
         if (!caseNameFieldInLinkedToSection.isDisplayed()) {
-            waits.waitForElementToBeClickableAndClick(linkedToSection);
+            waits.waitForElementToBeClickableAndClick(linkedToLabel);
         }
     }
 
     public boolean isSearchForMyAlertsMaximized() {
-        waits.waitForElementToBeClickable(linkedToSection);
+        waits.waitForElementToBeClickable(linkedToLabel);
         return (searchAlertId.isDisplayed()
                 && clearButton.isDisplayed()
                 && searchButton.isDisplayed()
@@ -741,6 +766,209 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
                     ie.printStackTrace();
                 }
             }
+        }
+    }
+
+    /**
+     * Optimized version of fillMyAlertsFields using functional programming approach
+     * This method reduces complexity and improves performance
+     */
+    public void fillMyAlertsFieldsFaster(MyAlerts myAlerts, Map<String, String> criteria) {
+        System.out.println("DEBUG: Starting to fill My Alerts search criteria (optimized)");
+
+        // First expand all panels concurrently (BIG PERFORMANCE WIN!)
+        long expandStart = System.nanoTime();
+        expandPanelsUsingHelper();
+        long expandEnd = System.nanoTime();
+        System.out.println("PERF: expandPanelsUsingHelper took " + ((expandEnd - expandStart) / 1_000_000) + " ms");
+
+        Map<String, Consumer<String>> fieldActions = new HashMap<>();
+        fieldActions.put("Alert ID", v -> setTextField(searchAlertId, v));
+        fieldActions.put("ALert ID", v -> setTextField(searchAlertId, v));
+        fieldActions.put("Message ID", v -> setTextField(messageId, v));
+        fieldActions.put("Unique Message Reference", v -> setTextField(uniqueMessageReferenceInput, v));
+        fieldActions.put("Transaction Reference 20", v -> setTextField(transactionReference20, v));
+        fieldActions.put("Transaction Reference 21", v -> setTextField(transactionReference21, v));
+        fieldActions.put("Date From", v -> setTextField(createdBetweenFrom, resolveToday(v)));
+        fieldActions.put("Date To", v -> setTextField(dateTo, resolveToday(v)));
+        fieldActions.put("Message Direction", v -> utils.chooseValueFromSelectDropdown(txnDirectionDropDown, v));
+        fieldActions.put("Assigned To", v -> setTextField(assignedToField, v));
+        fieldActions.put("Assigned By", v -> setTextField(assignedByField, v));
+        fieldActions.put("Active/Inactive", v -> utils.chooseValueFromSelectDropdown(activeFlag, v));
+        fieldActions.put("Status", this::fillStatusField);
+        fieldActions.put("Type/Sub-Type", v -> utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, v));
+        fieldActions.put("Data Source", v -> utils.chooseValueFromSelectDropdown(dataSourceDropDown, v));
+        fieldActions.put("Detection Check", v -> utils.chooseValueFromSelectDropdown(detectionCheckDropDown, v));
+        fieldActions.put("Amount Between", v -> setTextField(amountBetween, v));
+        fieldActions.put("Currency", v -> utils.chooseValueFromSelectDropdown(currencyValue, v));
+        fieldActions.put("Requester Account Number - IBAN", v -> setTextField(requesterAccountNumberIban, v));
+        fieldActions.put("Requester Account - IBAN", v -> setTextField(requesterAccountNumberIban, v));
+        fieldActions.put("Receiver Account Number - IBAN", v -> setTextField(receiverAccountNumberIban, v));
+        fieldActions.put("Receiver Account - IBAN", v -> setTextField(receiverAccountNumberIban, v));
+        fieldActions.put("Requester Name", v -> setTextField(requesterName, v));
+        fieldActions.put("Receiver Name", v -> setTextField(receiverName, v));
+        fieldActions.put("Receiver BIC", v -> setTextField(receiverBic, v));
+        fieldActions.put("Sender BIC", v -> setTextField(senderBic, v));
+        fieldActions.put("Third Party BIC", v -> setTextField(thirdpartyBic, v));
+        fieldActions.put("Information Requested?", this::fillInformationRequestedField);
+        fieldActions.put("Follow-up", v -> utils.chooseValueFromSelectDropdown(followUp, v));
+        fieldActions.put("Value Date", v -> setTextField(valueDate, v));
+        fieldActions.put("Priority?", v -> utils.chooseValueFromSelectDropdown(priorityField, v));
+
+        for (Map.Entry<String, String> entry : criteria.entrySet()) {
+            String field = entry.getKey();
+            String value = entry.getValue();
+
+            if ("field".equalsIgnoreCase(field) || "value".equalsIgnoreCase(field)) {
+                continue;
+            }
+
+            if (value == null) {
+                System.out.println("DEBUG: Skipping null value for field: " + field);
+                continue;
+            }
+
+            if ("remembered".equalsIgnoreCase(value)) {
+                value = resolveRememberedValue(field);
+                System.out.println("DEBUG: Resolved remembered value for " + field + ": " + value);
+                if (value == null) {
+                    System.out.println("DEBUG: No remembered value found for field: " + field);
+                    continue;
+                }
+            }
+
+            Consumer<String> action = fieldActions.get(field);
+            if (action != null) {
+                try {
+                    long fieldStart = System.nanoTime();
+                    action.accept(value);
+                    long fieldEnd = System.nanoTime();
+                    System.out.println("PERF: field '" + field + "' took " + ((fieldEnd - fieldStart) / 1_000_000) + " ms");
+                    System.out.println("DEBUG: Successfully set value for field: " + field);
+                } catch (Exception e) {
+                    System.out.println("DEBUG: Error setting field " + field + ": " + e.getMessage());
+                    throw e;
+                }
+            } else {
+                System.out.println("DEBUG: Unsupported field encountered: " + field);
+                throw new IllegalArgumentException("Unsupported field: " + field);
+            }
+        }
+        System.out.println("DEBUG: Completed filling My Alerts search criteria");
+    }
+
+    private void expandPanelsUsingHelper() {
+        MyAlerts.expandPanelsConcurrently(
+                () -> {
+                    try {
+                        // Expand main Search My Alerts section if collapsed
+                        if (!searchAlertId.isDisplayed()) {
+                            waits.waitForElementToBeClickableAndClick(searchMyAlertsExpandArrow, 2);
+                        }
+                    } catch (Exception ignored) {
+                        // Ignore
+                    }
+                },
+                () -> {
+                    try {
+                        waits.waitForElementToBeClickableAndClick(linkedToLabel, 2);
+                    } catch (Exception ignored) {
+                        // Ignore
+                    }
+                },
+                () -> {
+                    try {
+                        waits.waitForElementToBeClickableAndClick(supplementaryAttributesLabel, 2);
+                    } catch (Exception ignored) {
+                        // Ignore - this panel might not always be present or might be empty
+                    }
+                },
+                null, // SNB Attributes panel doesn't exist in My Alerts (only in All Alerts)
+                () -> {
+                    try {
+                        return searchAlertId != null && searchAlertId.isDisplayed();
+                    } catch (Exception e) {
+                        return false;
+                    }
+                },
+                () -> {
+                    try {
+                        return caseNameFieldInLinkedToSection != null && caseNameFieldInLinkedToSection.isDisplayed();
+                    } catch (Exception e) {
+                        return false;
+                    }
+                },
+                null, // Don't verify Supplementary Attributes - panel might be empty
+                null, // No SNB Attributes panel in My Alerts
+                2 // Reduced timeout from 5 to 2 seconds for faster execution
+        );
+    }
+
+    private void setTextField(WebElement element, String value) {
+        waits.waitForElementVisibility(element);
+        element.clear();
+        element.sendKeys(value);
+    }
+
+    private String resolveToday(String value) {
+        if ("<today>".equalsIgnoreCase(value)) {
+            return java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+        }
+        return value;
+    }
+
+    private String resolveRememberedValue(String field) {
+        if (field == null) {
+            return null;
+        }
+
+        switch (field) {
+            case "Alert ID":
+            case "ALert ID":
+                return scenarioDataContainer.getValue("alertId");
+
+            case "Message ID": {
+                String currentTxnId = scenarioDataContainer.getValue("currentTransactionId");
+                if (currentTxnId != null && !currentTxnId.isEmpty()) {
+                    System.out.println("DEBUG: Using current transaction ID: " + currentTxnId);
+                    return currentTxnId;
+                }
+
+                String txnIds = scenarioDataContainer.getValue("transactionIds");
+                if (txnIds != null && !txnIds.isEmpty()) {
+                    String[] ids = txnIds.replaceAll("[\\[\\]]", "").split(",");
+                    if (ids.length > 0) {
+                        String latestTxnId = ids[ids.length - 1].trim();
+                        System.out.println("DEBUG: Using latest transaction ID from list: " + latestTxnId);
+                        return latestTxnId;
+                    }
+                }
+
+                System.out.println("DEBUG: No transaction ID found");
+                return null;
+            }
+
+            default:
+                return null;
+        }
+    }
+
+    private void fillStatusField(String value) {
+        expandSearchMyAlertsSection();
+        WebElement input = alertStatus.findElement(By.cssSelector(".chosen-choices input.chosen-search-input"));
+        input.clear();
+        input.click();
+        input.sendKeys(value + Keys.ENTER);
+    }
+
+    private void fillInformationRequestedField(String value) {
+        Select infoRequestedSelect = new Select(informationRequested);
+        if ("Yes".equalsIgnoreCase(value)) {
+            infoRequestedSelect.selectByValue("Y");
+        } else if ("No".equalsIgnoreCase(value)) {
+            infoRequestedSelect.selectByValue("N");
+        } else {
+            infoRequestedSelect.selectByValue("");
         }
     }
 }

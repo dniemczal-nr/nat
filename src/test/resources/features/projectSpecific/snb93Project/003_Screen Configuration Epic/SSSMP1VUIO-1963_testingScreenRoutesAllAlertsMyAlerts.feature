@@ -37,7 +37,6 @@ Feature: SSSMP1VUIO-1963-Testing junction routing for GT Message and SWIFT MT me
     #Check My Alerts link
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I maximise SEARCH MY ALERTS section
     And I am providing and submitting a search criteria on My Alerts:
       | field       | value              |
       | Date From   | 01/05/2009         |
@@ -79,7 +78,6 @@ Feature: SSSMP1VUIO-1963-Testing junction routing for GT Message and SWIFT MT me
     #Check My Alerts link
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I maximise SEARCH MY ALERTS section
     And I am providing and submitting a search criteria on My Alerts:
       | field       | value      |
       | Date From   | 01/05/2009 |

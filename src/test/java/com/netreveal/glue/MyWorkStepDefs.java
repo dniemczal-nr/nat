@@ -22,6 +22,7 @@ import org.apache.logging.log4j.Logger;
 
 import java.util.List;
 import java.util.Map;
+import java.util.HashMap;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -49,11 +50,51 @@ public class MyWorkStepDefs {
 
     @When("^I am providing and submitting a search criteria on My Alerts:$")
     public void iAmProvidingAndSubmittingASearchCriteriaOnMyAlerts(DataTable dataTable) {
+        final long tStart = System.nanoTime();
+
+        long s0 = System.nanoTime();
         myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        long s1 = System.nanoTime();
+        System.out.println("PERF: initMyAlertsPage took " + ((s1 - s0) / 1_000_000) + " ms");
+
+        long s2 = System.nanoTime();
         myAlertsPage.resetResultView();
+        long s3 = System.nanoTime();
+        System.out.println("PERF: resetResultView took " + ((s3 - s2) / 1_000_000) + " ms");
+
+        long s4 = System.nanoTime();
         Map<String, String> criteria = dataTable.asMap(String.class, String.class);
-        myAlertsPage.fillMyAlertsFields(criteria);
+        long s5 = System.nanoTime();
+        System.out.println("PERF: dataTable.asMap parsing took " + ((s5 - s4) / 1_000_000) + " ms");
+
+        if (simpleSupport == null) {
+            simpleSupport = new SimpleSupport();
+        }
+        // Convert Map to List<Map> for compatibility with setMyAlertsList
+        long s6 = System.nanoTime();
+        List<Map<String, String>> listForSupport = new java.util.ArrayList<>();
+        for (Map.Entry<String, String> entry : criteria.entrySet()) {
+            Map<String, String> item = new HashMap<>();
+            item.put("field", entry.getKey());
+            item.put("value", entry.getValue());
+            listForSupport.add(item);
+        }
+        simpleSupport.setMyAlertsList(listForSupport);
+        long s7 = System.nanoTime();
+        System.out.println("PERF: simpleSupport.setMyAlertsList took " + ((s7 - s6) / 1_000_000) + " ms");
+
+        long s8 = System.nanoTime();
+        myAlertsPage.fillMyAlertsFieldsFaster(simpleSupport.getMyAlerts(), criteria);
+        long s9 = System.nanoTime();
+        System.out.println("PERF: fillMyAlertsFieldsFaster took " + ((s9 - s8) / 1_000_000) + " ms");
+
+        long s10 = System.nanoTime();
         myAlertsPage.clickSearch();
+        long s11 = System.nanoTime();
+        System.out.println("PERF: clickSearch took " + ((s11 - s10) / 1_000_000) + " ms");
+
+        long tEnd = System.nanoTime();
+        System.out.println("PERF: Total My Alerts search step took " + ((tEnd - tStart) / 1_000_000) + " ms");
     }
 
     @When("^I am providing and submitting a search criteria on Create Alert:$")
