@@ -179,6 +179,7 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void takeScreenshotAndAttachToTheCurrentStep(String screenshotName) {
+        waits.waitForProcessingToFinish(processingTable);
         byte[] screenshot = ((TakesScreenshot) driver)
                 .getScreenshotAs(OutputType.BYTES);
         Allure.addAttachment(screenshotName + "_" + getDateTimeStamp(), "image/png",
@@ -186,6 +187,7 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void takePageSourceAndAttachToTheCurrentStep(String pageSourceName) {
+        waits.waitForProcessingToFinish(processingTable);
         byte[] pageSource = get().driver.getPageSource().getBytes(StandardCharsets.UTF_8);
         Allure.addAttachment(pageSourceName + "_" + getDateTimeStamp(), "text/html",
                 new ByteArrayInputStream(pageSource), ".html");
