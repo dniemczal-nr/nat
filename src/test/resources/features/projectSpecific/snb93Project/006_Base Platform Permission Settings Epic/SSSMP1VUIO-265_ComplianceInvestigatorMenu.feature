@@ -6,6 +6,7 @@
 @SSSMP1VUIO-265Menu
 @snb_apps_93_1.3.0
 @snb_apps_93_006
+@SanityMenuItems
 
 Feature: SSSMP1VUIO-265-Compliance Investigator Menu permissions
   

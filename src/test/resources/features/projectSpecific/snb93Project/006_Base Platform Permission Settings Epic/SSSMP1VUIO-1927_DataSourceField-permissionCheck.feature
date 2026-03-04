@@ -5,6 +5,7 @@
 @SSSMP1VUIO-1927
 @snb_apps_93_2.00.0
 @snb_apps_93_006
+@SanityMenuItems
 
 Feature: SSSMP1VUIO-1927-Check if all users can access Data Source fields
 
@@ -22,7 +23,7 @@ Background:
       | BankTrade           | AT_DATASOURCE_ID            |
       | GenericTransaction  | AT_DATASOURCE_ID            |
       | MoneyGram           | AT_DATASOURCE_ID            |
-#      | PreScreening        | AT_DATASOURCE_ID            |
+      | PreScreening        | AT_DATASOURCE_ID            |
       | QuickPay            | AT_DATASOURCE_ID            |
       | SARIE               | AT_DATASOURCE_ID            |
       | SWIFT               | AT_DATASOURCE_ID            |
@@ -37,7 +38,7 @@ Background:
       | BankTrade           | AT_DATASOURCE_ID            |
       | GenericTransaction  | AT_DATASOURCE_ID            |
       | MoneyGram           | AT_DATASOURCE_ID            |
-#      | PreScreening        | AT_DATASOURCE_ID            |
+      | PreScreening        | AT_DATASOURCE_ID            |
       | QuickPay            | AT_DATASOURCE_ID            |
       | SARIE               | AT_DATASOURCE_ID            |
       | SWIFT               | AT_DATASOURCE_ID            |
