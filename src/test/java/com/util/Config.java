@@ -248,12 +248,17 @@ public class Config {
         return getProperty(sMqServerHost);
     }
 
+    public static String getRtLbServerHost() {
+        return getProperty(sRtLbServerHost);
+    }
+
     public static String getFullHostname(String host) {
         return switch (host) {
             case "BATCH" -> getBatchServerHost();
             case "RTDE" -> getRtdeServerHost();
             case "RT" -> getRtServerHost();
             case "RT2" -> getRt2ServerHost();
+            case "RT-LB" -> getRtLbServerHost();
             case "UI" -> getUiServerHost();
             case "UI2" -> getUi2ServerHost();
             case "MQ" -> getMqServerHost();

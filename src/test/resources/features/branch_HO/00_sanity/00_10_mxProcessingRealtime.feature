@@ -2,7 +2,6 @@
 
 @ISPT3_branch_HO_00_sanity
 @ISPT3_branch_HO_00_sanity_10
-  # not created yet
 
 Feature: 00 Sanity - 10 - Verification of MX message processing in real-time
 
