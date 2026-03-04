@@ -49,7 +49,6 @@
      And I assert that Alert status is "Release Requested"
      Then I clear the message queue "SNB.FROM.NETREVEAL.1"
      #Execute Release action
-     When I hove over Key Actions button
      And I select key action type: "Release"
      And I select value: "Others" from dropdown list with name: "REASON_CODE"
      And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNext__EIM_Comment"

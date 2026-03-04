@@ -50,7 +50,6 @@ Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the s
     And I search and select for "%System%" user in "<1st Alert Domain Supervisor Group>" group on the Search EIM User Page
     And I assert that Alert status is "Release Requested"
     #Execute Release action
-    When I hove over Key Actions button
     And I select key action type: "Release"
     And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNext__EIM_Comment"
     And I click radio button with label: "Stay on this alert"
@@ -167,7 +166,6 @@ Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the s
     And I search and select for "%System%" user in "<1st Alert Domain Supervisor Group>" group on the Search EIM User Page
     And I assert that Alert status is "Release Requested"
     #Execute Release action
-    When I hove over Key Actions button
     And I select key action type: "Release"
     And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNext__EIM_Comment"
     And I click radio button with label: "Stay on this alert"
@@ -214,7 +212,6 @@ Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the s
     And I search and select for "%System%" user in "<2nd Alert Domain Supervisor Group>" group on the Search EIM User Page
     And I assert that Alert status is "Release Requested"
     #Execute Release action
-    When I hove over Key Actions button
     And I select key action type: "Release"
     And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNext__EIM_Comment"
     And I click radio button with label: "Stay on this alert"

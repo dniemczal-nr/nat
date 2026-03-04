@@ -138,7 +138,6 @@ Feature: SSSMP1VUIO-702-Test Restriction of workflow action from Information Req
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
     #Execute Request Escalation action
-    When I hove over Key Actions button
     And I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "Payment Operations Supervisor Group" from dropdown list with name: "GROUP_ID"

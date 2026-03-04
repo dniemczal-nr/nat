@@ -294,7 +294,6 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
     #Execute Request Escalation action
-    When I hove over Key Actions button
     And I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "Export LC Supervisor Group" from dropdown list with name: "GROUP_ID"
@@ -456,7 +455,6 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
     #Execute Request Escalation action
-    When I hove over Key Actions button
     And I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "Export LC Supervisor Group" from dropdown list with name: "GROUP_ID"

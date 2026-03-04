@@ -59,7 +59,6 @@
      And I assert that Alert status is "Release Requested"
      Then I clear the message queue "BESS.OUT.2"
      #Execute Release action
-     When I hove over Key Actions button
      And I select key action type: "Release"
     # And I select value: "Part of Beneficiary Name" from dropdown list with name: "REASON_CODE"
      And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNext__EIM_Comment"
