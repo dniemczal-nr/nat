@@ -348,7 +348,7 @@ And I am providing and submitting a search criteria on My Alerts:
     #Preparation of alert different then New status, that will be easily visible on Alert Search screen
     When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | SSSMP1VUIO#SWIFTMX#PAYOPS#1107.xml |
-#      | SSSMP1VUIO#SWIFTMX#PAYOPS#1107.xml |
+      | SSSMP1VUIO#SWIFTMX#PAYOPS#1107.xml |
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
