@@ -224,27 +224,51 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I wait for end of the processing$")
     public void iWaitForProcessingEnd() throws Throwable {
-        List<WebElement> xpathToCheck = driver.findElements(By.xpath(
-                utils.getLocatorPropValue("XPATH_PROCESSING_BLOCK")));
+        By processingLocator = By.xpath(utils.getLocatorPropValue("XPATH_PROCESSING_BLOCK"));
+        List<WebElement> xpathToCheck = driver.findElements(processingLocator);
+
         if (!xpathToCheck.isEmpty()) {
-            WebElement processingElement = xpathToCheck.get(0);
             // Check if processing is visible first
-            if (processingElement.getAttribute("style").contains("display: none")) {
+            String styleAttribute = xpathToCheck.get(0).getAttribute("style");
+            if (styleAttribute != null && styleAttribute.contains("display: none")) {
                 // Processing already finished, no need to wait
                 return;
             }
+
             // Processing is visible, wait for it to finish
             int counter = 0;
-            while (!processingElement.getAttribute("style").contains("display: none")) {
-                if (logger.isDebugEnabled()) {
-                    logger.debug(String.format("Generic.waitForProcessingEnd: counter - %d", counter));
+            while (counter < 30) {
+                try {
+                    // Re-find element each iteration to avoid StaleElementReferenceException
+                    List<WebElement> elements = driver.findElements(processingLocator);
+                    if (elements.isEmpty()) {
+                        // Element disappeared, processing finished
+                        break;
+                    }
+
+                    String style = elements.get(0).getAttribute("style");
+                    if (style != null && style.contains("display: none")) {
+                        // Processing finished
+                        break;
+                    }
+
+                    if (logger.isDebugEnabled()) {
+                        logger.debug(String.format("Generic.waitForProcessingEnd: counter - %d", counter));
+                    }
+
+                    counter++;
+                    iWaitHereForSeconds("1"); // Reduced from 3 to 1 second for faster detection
+
+                } catch (org.openqa.selenium.StaleElementReferenceException e) {
+                    // Element became stale, re-find it in next iteration
+                    if (logger.isDebugEnabled()) {
+                        logger.debug("Processing element became stale, will re-find in next iteration");
+                    }
                 }
-                counter++;
-                iWaitHereForSeconds("1"); // Reduced from 3 to 1 second for faster detection
-                if (counter == 30) { // Adjusted to 30 iterations to maintain max 30 second timeout
-                    logger.info("Generic.waitForProcessingEnd: Waited 30 seconds. Exit.");
-                    break;
-                }
+            }
+
+            if (counter == 30) {
+                logger.info("Generic.waitForProcessingEnd: Waited 30 seconds. Exit.");
             }
         }
     }

@@ -56,7 +56,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
    #Execute Request Reject
-    When I hove over Key Actions button
     And I select key action type: "Request Reject"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "AML Supervisor Group" from dropdown list with name: "GROUP_ID"
@@ -69,7 +68,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
    #Execute Reject
-    When I hove over Key Actions button
     And I select key action type: "Reject"
     And I enter value: "<comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
@@ -122,7 +120,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
   #Execute Request Information
-    When I hove over Key Actions button
     And I select key action type: "Request Information"
     And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -138,7 +135,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Information Requested" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
   #Execute Information Received
-    When I hove over Key Actions button
     And I select key action type: "Information Received"
     And I see following values in dropdown field
       | VALUE                                 | DROPDOWN FIELD NAME |
@@ -153,7 +149,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
   #Execute Request Reject
-    When I hove over Key Actions button
     And I select key action type: "Request Reject"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "AML Supervisor Group" from dropdown list with name: "GROUP_ID"
@@ -166,7 +161,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
   #Execute Reject
-    When I hove over Key Actions button
     And I select key action type: "Reject"
     And I enter value: "<comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
@@ -218,7 +212,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
   #Execute Request Information
-    When I hove over Key Actions button
     And I select key action type: "Request Information"
     And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -234,7 +227,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Information Requested" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
   #Execute No Response
-    When I hove over Key Actions button
     And I select key action type: "No Response"
     And I add and save comment on the Reason and Comment page
     Then I see following values in dropdown field
@@ -249,7 +241,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "No Response" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
   #Execute Request Reject
-    When I hove over Key Actions button
     And I select key action type: "Request Reject"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "AML Supervisor Group" from dropdown list with name: "GROUP_ID"
@@ -262,7 +253,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
   #Execute Reject
-    When I hove over Key Actions button
     And I select key action type: "Reject"
     And I enter value: "<comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
@@ -315,7 +305,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     #Execute Request Reject
-    When I hove over Key Actions button
     And I select key action type: "Request Reject"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "Payment Operations Supervisor Group" from dropdown list with name: "GROUP_ID"
@@ -328,7 +317,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     #Execute Reject
-    When I hove over Key Actions button
     And I select key action type: "Reject"
     And I enter value: "<comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
@@ -381,7 +369,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     #Execute Request Information
-    When I hove over Key Actions button
     And I select key action type: "Request Information"
     And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -397,7 +384,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Information Requested" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     #Execute Information Received
-    When I hove over Key Actions button
     And I select key action type: "Information Received"
     Then I see following values in dropdown field
       | VALUE                                 | DROPDOWN FIELD NAME |
@@ -412,7 +398,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     #Execute Request Reject
-    When I hove over Key Actions button
     And I select key action type: "Request Reject"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "Payment Operations Supervisor Group" from dropdown list with name: "GROUP_ID"
@@ -425,7 +410,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     #Execute Reject
-    When I hove over Key Actions button
     And I select key action type: "Reject"
     And I enter value: "<comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
@@ -477,7 +461,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     #Execute Request Information
-    When I hove over Key Actions button
     And I select key action type: "Request Information"
     And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -493,7 +476,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Information Requested" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     #Execute No Response
-    When I hove over Key Actions button
     And I select key action type: "No Response"
     And I add and save comment on the Reason and Comment page
     Then I see following values in dropdown field
@@ -508,7 +490,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "No Response" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     #Execute Request Reject
-    When I hove over Key Actions button
     And I select key action type: "Request Reject"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "Payment Operations Supervisor Group" from dropdown list with name: "GROUP_ID"
@@ -521,7 +502,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     #Execute Reject
-    When I hove over Key Actions button
     And I select key action type: "Reject"
     And I enter value: "<comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
@@ -573,7 +553,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     #Execute Request Escalation
-    When I hove over Key Actions button
     And I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     Then I see only following values in dropdown field
@@ -588,7 +567,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Escalation Requested" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     #Execute Escalate to Compliance
-    When I hove over Key Actions button
     And I select key action type: "Escalate to Compliance"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     Then I see following values in dropdown field
@@ -603,7 +581,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Compliance Confirmation" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     #Execute Compliance Request Reject
-    When I hove over Key Actions button
     And I select key action type: "Compliance Request Reject"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "Compliance Supervisor Group" from dropdown list with name: "GROUP_ID"
@@ -616,7 +593,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
     #Execute Reject
-    When I hove over Key Actions button
     And I select key action type: "Reject"
     And I enter value: "<comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
@@ -668,7 +644,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     #Execute Request Escalation
-    When I hove over Key Actions button
     And I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     Then I see only following values in dropdown field
@@ -683,7 +658,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Escalation Requested" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     #Execute Escalate to Compliance
-    When I hove over Key Actions button
     And I select key action type: "Escalate to Compliance"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     Then I see following values in dropdown field
@@ -698,7 +672,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Compliance Confirmation" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     #Execute Compliance Request Information
-    When I hove over Key Actions button
     And I select key action type: "Compliance Request Information"
     And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -714,7 +687,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Information Requested" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
     #Execute Information Received
-    When I hove over Key Actions button
     And I select key action type: "Compliance Information Received"
     And I add and save comment on the Reason and Comment page
     Then I see following values in dropdown field
@@ -729,7 +701,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Compliance Confirmation" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
     #Execute Compliance Request Reject
-    When I hove over Key Actions button
     And I select key action type: "Compliance Request Reject"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "Compliance Supervisor Group" from dropdown list with name: "GROUP_ID"
@@ -742,7 +713,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
     #Execute Reject
-    When I hove over Key Actions button
     And I select key action type: "Reject"
     And I enter value: "<comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
@@ -794,7 +764,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     #Execute Request Escalation
-    When I hove over Key Actions button
     And I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     Then I see only following values in dropdown field
@@ -809,7 +778,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Escalation Requested" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     #Execute Escalate to Compliance
-    When I hove over Key Actions button
     And I select key action type: "Escalate to Compliance"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     Then I see following values in dropdown field
@@ -824,7 +792,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Compliance Confirmation" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     #Execute Compliance Request Information
-    When I hove over Key Actions button
     And I select key action type: "Compliance Request Information"
     And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -840,7 +807,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Information Requested" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
     #Execute No Response
-    When I hove over Key Actions button
     And I select key action type: "Compliance No Response"
     And I add and save comment on the Reason and Comment page
     Then I see following values in dropdown field
@@ -855,7 +821,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Compliance Confirmation" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
     #Execute Compliance Request Reject
-    When I hove over Key Actions button
     And I select key action type: "Compliance Request Reject"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "Compliance Supervisor Group" from dropdown list with name: "GROUP_ID"
@@ -868,7 +833,6 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
     #Execute Reject
-    When I hove over Key Actions button
     And I select key action type: "Reject"
     And I enter value: "<comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
