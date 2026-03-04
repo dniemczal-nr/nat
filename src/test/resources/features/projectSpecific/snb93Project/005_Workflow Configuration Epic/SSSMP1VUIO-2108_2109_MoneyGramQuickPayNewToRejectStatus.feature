@@ -50,7 +50,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I add and save comment on the Reason and Comment page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     Then I assert that Alert status is "Under Investigation"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Assign" is present on Alert Audit Log page
     And I assert that following from status: "New" is present on Alert Audit Log page
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
@@ -62,7 +62,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I search and select for "<username>" user in "AML Supervisor Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Reject Requested"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Request Reject" is present on Alert Audit Log page
     And I assert that following from status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
@@ -78,7 +78,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that Alert status is "Rejected"
     When I navigate to "Alert Details" tab on TF Alert Details Page
     Then I see value: "<name>" in field: "pairRight fieldspan_SNB_WLM_AlertDetails_RejectedBy"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Reject" is present on Alert Audit Log page
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
@@ -114,7 +114,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     When I search and select for "<username>" user in "AML Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Assign" is present on Alert Audit Log page
     And I assert that following from status: "New" is present on Alert Audit Log page
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
@@ -129,7 +129,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I search and select for "<username>" user in "Query Team Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Information Requested"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Request Information" is present on Alert Audit Log page
     And I assert that following from status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following to status: "Information Requested" is present on Alert Audit Log page
@@ -143,7 +143,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I add and save comment on the Reason and Comment page staying on the current Alert
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Under Investigation"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Information Received" is present on Alert Audit Log page
     And I assert that following from status: "Information Requested" is present on Alert Audit Log page
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
@@ -155,7 +155,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I search and select for "<username>" user in "AML Supervisor Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Reject Requested"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Request Reject" is present on Alert Audit Log page
     And I assert that following from status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
@@ -170,7 +170,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     Then I assert that Alert status is "Rejected"
     When I navigate to "Alert Details" tab on TF Alert Details Page
     Then I see value: "<name>" in field: "pairRight fieldspan_SNB_WLM_AlertDetails_RejectedBy"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Reject" is present on Alert Audit Log page
     Then I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     Then I assert that following to status: "Rejected" is present on Alert Audit Log page
@@ -206,7 +206,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I search and select for "<username>" user in "AML Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Assign" is present on Alert Audit Log page
     And I assert that following from status: "New" is present on Alert Audit Log page
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
@@ -221,7 +221,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     When I search and select for "<username>" user in "Query Team Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Information Requested"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Request Information" is present on Alert Audit Log page
     And I assert that following from status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following to status: "Information Requested" is present on Alert Audit Log page
@@ -235,7 +235,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     When I search and select for "<username>" user in "AML Investigator Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "No Response"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "No Response" is present on Alert Audit Log page
     And I assert that following from status: "Information Requested" is present on Alert Audit Log page
     And I assert that following to status: "No Response" is present on Alert Audit Log page
@@ -247,7 +247,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I search and select for "<username>" user in "AML Supervisor Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Reject Requested"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Request Reject" is present on Alert Audit Log page
     And I assert that following from status: "No Response" is present on Alert Audit Log page
     And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
@@ -262,7 +262,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     Then I assert that Alert status is "Rejected"
     When I navigate to "Alert Details" tab on TF Alert Details Page
     Then I see value: "<name>" in field: "pairRight fieldspan_SNB_WLM_AlertDetails_RejectedBy"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Reject" is present on Alert Audit Log page
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
@@ -299,7 +299,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I add and save comment on the Reason and Comment page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Under Investigation"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Assign" is present on Alert Audit Log page
     And I assert that following from status: "New" is present on Alert Audit Log page
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
@@ -327,7 +327,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that Alert status is "Rejected"
     And I navigate to "Alert Details" tab on TF Alert Details Page
     And I see value: "<name>" in field: "pairRight fieldspan_SNB_WLM_AlertDetails_RejectedBy"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Reject" is present on Alert Audit Log page
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
@@ -363,7 +363,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     When I search and select for "<username>" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Assign" is present on Alert Audit Log page
     And I assert that following from status: "New" is present on Alert Audit Log page
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
@@ -378,7 +378,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     When I search and select for "<username>" user in "Query Team Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Information Requested"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Request Information" is present on Alert Audit Log page
     And I assert that following from status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following to status: "Information Requested" is present on Alert Audit Log page
@@ -392,7 +392,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I add and save comment on the Reason and Comment page staying on the current Alert
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Under Investigation"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Information Received" is present on Alert Audit Log page
     And I assert that following from status: "Information Requested" is present on Alert Audit Log page
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
@@ -404,7 +404,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I search and select for "<username>" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Reject Requested"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Request Reject" is present on Alert Audit Log page
     And I assert that following from status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
@@ -419,7 +419,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     Then I assert that Alert status is "Rejected"
     When I navigate to "Alert Details" tab on TF Alert Details Page
     Then I see value: "<name>" in field: "pairRight fieldspan_SNB_WLM_AlertDetails_RejectedBy"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Reject" is present on Alert Audit Log page
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
@@ -455,7 +455,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     When I search and select for "<username>" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Assign" is present on Alert Audit Log page
     And I assert that following from status: "New" is present on Alert Audit Log page
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
@@ -470,7 +470,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     When I search and select for "<username>" user in "Query Team Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Information Requested"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Request Information" is present on Alert Audit Log page
     And I assert that following from status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following to status: "Information Requested" is present on Alert Audit Log page
@@ -484,7 +484,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     When I search and select for "<username>" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "No Response"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "No Response" is present on Alert Audit Log page
     And I assert that following from status: "Information Requested" is present on Alert Audit Log page
     And I assert that following to status: "No Response" is present on Alert Audit Log page
@@ -496,7 +496,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I search and select for "<username>" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Reject Requested"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Request Reject" is present on Alert Audit Log page
     And I assert that following from status: "No Response" is present on Alert Audit Log page
     And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
@@ -511,7 +511,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     Then I assert that Alert status is "Rejected"
     When I navigate to "Alert Details" tab on TF Alert Details Page
     Then I see value: "<name>" in field: "pairRight fieldspan_SNB_WLM_AlertDetails_RejectedBy"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Reject" is present on Alert Audit Log page
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
@@ -547,7 +547,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     When I search and select for "<username>" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Assign" is present on Alert Audit Log page
     And I assert that following from status: "New" is present on Alert Audit Log page
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
@@ -561,7 +561,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     When I search and select for "<username>" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Escalation Requested"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Request Escalation" is present on Alert Audit Log page
     And I assert that following from status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following to status: "Escalation Requested" is present on Alert Audit Log page
@@ -575,7 +575,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     When I search and select for "<username>" user in "Compliance Investigator Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Compliance Confirmation"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Escalate to Compliance" is present on Alert Audit Log page
     And I assert that following from status: "Escalation Requested" is present on Alert Audit Log page
     And I assert that following to status: "Compliance Confirmation" is present on Alert Audit Log page
@@ -587,7 +587,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I search and select for "<username>" user in "Compliance Supervisor Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Reject Requested"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Compliance Request Reject" is present on Alert Audit Log page
     And I assert that following from status: "Compliance Confirmation" is present on Alert Audit Log page
     And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
@@ -602,7 +602,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     Then I assert that Alert status is "Rejected"
     When I navigate to "Alert Details" tab on TF Alert Details Page
     Then I see value: "<name>" in field: "pairRight fieldspan_SNB_WLM_AlertDetails_RejectedBy"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Reject" is present on Alert Audit Log page
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
@@ -638,7 +638,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     When I search and select for "<username>" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Assign" is present on Alert Audit Log page
     And I assert that following from status: "New" is present on Alert Audit Log page
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
@@ -666,7 +666,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     When I search and select for "<username>" user in "Compliance Investigator Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Compliance Confirmation"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Escalate to Compliance" is present on Alert Audit Log page
     And I assert that following from status: "Escalation Requested" is present on Alert Audit Log page
     And I assert that following to status: "Compliance Confirmation" is present on Alert Audit Log page
@@ -695,7 +695,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     When I search and select for "<username>" user in "Compliance Investigator Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Compliance Confirmation"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Information Received" is present on Alert Audit Log page
     And I assert that following from status: "Information Requested" is present on Alert Audit Log page
     And I assert that following to status: "Compliance Confirmation" is present on Alert Audit Log page
@@ -707,7 +707,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I search and select for "<username>" user in "Compliance Supervisor Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Reject Requested"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Compliance Request Reject" is present on Alert Audit Log page
     And I assert that following from status: "Compliance Confirmation" is present on Alert Audit Log page
     And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
@@ -722,7 +722,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     Then I assert that Alert status is "Rejected"
     When I navigate to "Alert Details" tab on TF Alert Details Page
     Then I see value: "<name>" in field: "pairRight fieldspan_SNB_WLM_AlertDetails_RejectedBy"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Reject" is present on Alert Audit Log page
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
@@ -758,7 +758,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     When I search and select for "<username>" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Assign" is present on Alert Audit Log page
     And I assert that following from status: "New" is present on Alert Audit Log page
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
@@ -772,7 +772,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     When I search and select for "<username>" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Escalation Requested"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Request Escalation" is present on Alert Audit Log page
     And I assert that following from status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following to status: "Escalation Requested" is present on Alert Audit Log page
@@ -786,7 +786,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     When I search and select for "<username>" user in "Compliance Investigator Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Compliance Confirmation"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Escalate to Compliance" is present on Alert Audit Log page
     And I assert that following from status: "Escalation Requested" is present on Alert Audit Log page
     And I assert that following to status: "Compliance Confirmation" is present on Alert Audit Log page
@@ -801,7 +801,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     When I search and select for "<username>" user in "Query Team Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Information Requested"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Compliance Request Information" is present on Alert Audit Log page
     And I assert that following from status: "Compliance Confirmation" is present on Alert Audit Log page
     And I assert that following to status: "Information Requested" is present on Alert Audit Log page
@@ -815,7 +815,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     When I search and select for "<username>" user in "Compliance Investigator Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Compliance Confirmation"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Compliance No Response" is present on Alert Audit Log page
     And I assert that following from status: "Information Requested" is present on Alert Audit Log page
     And I assert that following to status: "Compliance Confirmation" is present on Alert Audit Log page
@@ -827,7 +827,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I search and select for "<username>" user in "Compliance Supervisor Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Reject Requested"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Compliance Request Reject" is present on Alert Audit Log page
     And I assert that following from status: "Compliance Confirmation" is present on Alert Audit Log page
     And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
@@ -842,7 +842,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     Then I assert that Alert status is "Rejected"
     When I navigate to "Alert Details" tab on TF Alert Details Page
     Then I see value: "<name>" in field: "pairRight fieldspan_SNB_WLM_AlertDetails_RejectedBy"
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    When I go to audit log on WLM alert
     Then I assert that following action: "Reject" is present on Alert Audit Log page
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page

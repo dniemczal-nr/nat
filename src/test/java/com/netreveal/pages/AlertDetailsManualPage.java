@@ -2911,6 +2911,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void clickTabOnAlertDetailsScreen(String tab) {
         switch (tab) {
             case "Audit Logs":
+                // Skip clicking if the Audit Log tab is already active
+                String classAttribute = auditLogsTabInAlertDetailsScreen.getAttribute("class");
+                if (classAttribute != null && classAttribute.contains("active")) {
+                    System.out.println("PERF: Audit Logs tab already active, skipping click");
+                    return;
+                }
                 waits.waitForElementToBeClickableAndClick(auditLogsTabInAlertDetailsScreen);
                 break;
             default:
@@ -3026,6 +3032,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void goToAuditLogPage() {
+        // Skip clicking if the Audit Log tab is already active
+        String classAttribute = auditLogsTabInAlertDetailsScreen.getAttribute("class");
+        if (classAttribute != null && classAttribute.contains("active")) {
+            return;
+        }
         waits.waitForElementToBeClickableAndClick(auditLogsTabInAlertDetailsScreen);
     }
 
@@ -3126,6 +3137,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void clickAuditLogWlmAlert() {
+        // Skip clicking if the Audit Log tab is already active
+        String classAttribute = auditLogsTabWlmAlert.getAttribute("class");
+        if (classAttribute != null && classAttribute.contains("active")) {
+            return;
+        }
         waits.waitForElementToBeClickableAndClick(auditLogsTabWlmAlert);
     }
 

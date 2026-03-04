@@ -226,7 +226,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iWaitForProcessingEnd() throws Throwable {
         long startTime = System.nanoTime();
         By processingLocator = By.xpath(utils.getLocatorPropValue("XPATH_PROCESSING_BLOCK"));
+
+        // Use implicit wait of 0 to quickly check if element exists
+        driver.manage().timeouts().implicitlyWait(0, java.util.concurrent.TimeUnit.MILLISECONDS);
         List<WebElement> xpathToCheck = driver.findElements(processingLocator);
+        // Restore default implicit wait
+        driver.manage().timeouts().implicitlyWait(3, java.util.concurrent.TimeUnit.SECONDS);
 
         if (!xpathToCheck.isEmpty()) {
             // Check if processing is visible first
