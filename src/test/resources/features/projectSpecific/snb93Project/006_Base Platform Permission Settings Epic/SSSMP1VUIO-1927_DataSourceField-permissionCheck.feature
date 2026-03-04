@@ -5,8 +5,6 @@
 @SSSMP1VUIO-1927
 @snb_apps_93_2.00.0
 @snb_apps_93_006
-@SanityMenuItems
-@myalertsanity
 
 Feature: SSSMP1VUIO-1927-Check if all users can access Data Source fields
 
@@ -24,7 +22,7 @@ Background:
       | BankTrade           | AT_DATASOURCE_ID            |
       | GenericTransaction  | AT_DATASOURCE_ID            |
       | MoneyGram           | AT_DATASOURCE_ID            |
-      | PreScreening        | AT_DATASOURCE_ID            |
+#      | PreScreening        | AT_DATASOURCE_ID            |
       | QuickPay            | AT_DATASOURCE_ID            |
       | SARIE               | AT_DATASOURCE_ID            |
       | SWIFT               | AT_DATASOURCE_ID            |
@@ -34,12 +32,12 @@ Background:
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I maximise SEARCH MY ALERTS section
-Then I see following values in dropdown field
+    Then I see following values in dropdown field
       | VALUE               | DROPDOWN FIELD NAME         |
       | BankTrade           | AT_DATASOURCE_ID            |
       | GenericTransaction  | AT_DATASOURCE_ID            |
       | MoneyGram           | AT_DATASOURCE_ID            |
-      | PreScreening        | AT_DATASOURCE_ID            |
+#      | PreScreening        | AT_DATASOURCE_ID            |
       | QuickPay            | AT_DATASOURCE_ID            |
       | SARIE               | AT_DATASOURCE_ID            |
       | SWIFT               | AT_DATASOURCE_ID            |

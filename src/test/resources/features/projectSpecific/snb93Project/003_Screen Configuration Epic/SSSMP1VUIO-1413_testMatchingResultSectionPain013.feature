@@ -6,7 +6,6 @@
 @SSSMP1VUIO-1413
 @snb_apps_93_1.9.0
 @snb_apps_93_003
-@myalertsanity
 
 Feature: SSSMP1VUIO-1413-Ensure Pain013 details alert in mathcing result section is mapped correctly
 
@@ -24,6 +23,8 @@ Feature: SSSMP1VUIO-1413-Ensure Pain013 details alert in mathcing result section
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I wait here for: "2" seconds
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                           | value                                                                                                              |
       | Active/Inactive                 | Active                                                                                                             |
@@ -63,12 +64,15 @@ Feature: SSSMP1VUIO-1413-Ensure Pain013 details alert in mathcing result section
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I am providing and submitting a search criteria on My Alerts:
-      | field       | value              |
-      | Date From   | 01/05/2009         |
-      | Alert ID    | %W%                |
-#SNB Attributes CHECK
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I click element by id: "SNB_WLM_MyAlertsSearchtab"
+    #Check search criteria fields
+    And I maximise SEARCH MY ALERTS section
+    #SNB Attributes CHECK
+    And I enter value: "%W%" to text field with Id: "SNB_WLM_MyAlertsSearch__WLM_AlertsSearch_AlertID"
+    And I click button with label: "Search"
     And I filter results by "Realtime Message ID" column with "PAIN013_MAP_00112" value
+#    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I see value: "PAIN01311" in column: "Ref 20" in row: "1" in section name: "My Alerts"
     And I see value: "CdtrPmtActvtnReq" in column: "Message Type" in row: "1" in section name: "My Alerts"
     And I do not see any value in column name: "Value Date" in section: "My Alerts"
