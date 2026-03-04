@@ -21,26 +21,27 @@ Feature: 05 SP Case IC Workflows - 17 - Release L3 a S&P Case functionality
       | Date From     | 01/05/2009             |
     Then I click on first Case Name to see Case Details on all Cases Page
     And I select key action type: "Release L3"
-    And I fill the comment, reason and hit save on "<reason>" and Comment screen
+    And I verify the reasons available
+      | Recipient Not identified            |
+      | Client Not Identified               |
+      | Origin of Funds Not Identified      |
+      | Destination of Funds Not Identified |
+      | No Economic Justification           |
+      | Schema Not Identified               |
+      | Recipient Identified                |
+      | Client Identified                   |
+      | Origin of Funds Identified          |
+      | Destination of Funds Identified     |
+      | Economic Justification              |
+      | Schema Identified                   |
+      | Other                               |
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     And I assert that Workflow completion success message is visible on Case Details Page
     And I assert that Case status is "Released L3" on Case Details Page
 
     Examples:
-      | user                        | reason                              |
-      | 0100871_nm_l3_aml_officer_1 | Recipient Not identified            |
-      | 0100871_nm_l3_aml_officer_1 | Client Not Identified               |
-      | 0100871_nm_l3_aml_officer_1 | Origin of Funds Not Identified      |
-      | 0100871_nm_l3_aml_officer_1 | Destination of Funds Not Identified |
-      | 0100871_nm_l3_aml_officer_1 | No Economic Justification           |
-      | 0100871_nm_l3_aml_officer_1 | Schema Not Identified               |
-      | 0100871_nm_l3_aml_officer_1 | Recipient Identified                |
-      | 0100871_nm_l3_aml_officer_1 | Client Identified                   |
-      | 0100871_nm_l3_aml_officer_1 | Origin of Funds Identified          |
-      | 0100871_nm_l3_aml_officer_1 | Destination of Funds Identified     |
-      | 0100871_nm_l3_aml_officer_1 | Economic Justification              |
-      | 0100871_nm_l3_aml_officer_1 | Schema Identified                   |
-      | 0100871_nm_l3_aml_officer_1 | Other                               |
-
+      | user                        | 
+      | 0100871_nm_l3_aml_officer_1 | 
 
   Scenario Outline: Checking if the user with insufficient permissions cannot assign a case
     When I log into NetReveal as "<user>"

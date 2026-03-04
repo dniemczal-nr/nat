@@ -10,8 +10,8 @@ Feature: 05 SP Case IC Workflows - 08 - Release L2 for a S&P Case functionality
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if the user with permissions can release a case
-    When I log into NetReveal as "<user>"
+  Scenario: Checking if the user with permissions can release a case
+    When I log into NetReveal as "0100871_nm_l2_fiuac_ho_1"
     And I click on menu button
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
@@ -21,26 +21,23 @@ Feature: 05 SP Case IC Workflows - 08 - Release L2 for a S&P Case functionality
       | Date From     | 01/05/2009             |
     Then I click on first Case Name to see Case Details on all Cases Page
     And I select key action type: "Release L2"
-    And I fill the comment, reason and hit save on "<reason>" and Comment screen
+    And I verify the reasons available
+      | Recipient Not identified            |
+      | Client Not Identified               |
+      | Origin of Funds Not Identified      |
+      | Destination of Funds Not Identified |
+      | No Economic Justification           |
+      | Schema Not Identified               |
+      | Recipient Identified                |
+      | Client Identified                   |
+      | Origin of Funds Identified          |
+      | Destination of Funds Identified     |
+      | Economic Justification              |
+      | Schema Identified                   |
+      | Other                               |
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     And I assert that Workflow completion success message is visible on Case Details Page
     And I assert that Case status is "Released L2" on Case Details Page
-
-    Examples:
-      | user                     | reason                              |
-      | 0100871_nm_l2_fiuac_ho_1 | Recipient Not identified            |
-      | 0100871_nm_l2_fiuac_ho_1 | Client Not Identified               |
-      | 0100871_nm_l2_fiuac_ho_1 | Origin of Funds Not Identified      |
-      | 0100871_nm_l2_fiuac_ho_1 | Destination of Funds Not Identified |
-      | 0100871_nm_l2_fiuac_ho_1 | No Economic Justification           |
-      | 0100871_nm_l2_fiuac_ho_1 | Schema Not Identified               |
-      | 0100871_nm_l2_fiuac_ho_1 | Recipient Identified                |
-      | 0100871_nm_l2_fiuac_ho_1 | Client Identified                   |
-      | 0100871_nm_l2_fiuac_ho_1 | Origin of Funds Identified          |
-      | 0100871_nm_l2_fiuac_ho_1 | Destination of Funds Identified     |
-      | 0100871_nm_l2_fiuac_ho_1 | Economic Justification              |
-      | 0100871_nm_l2_fiuac_ho_1 | Schema Identified                   |
-      | 0100871_nm_l2_fiuac_ho_1 | Other                               |
-
 
   Scenario Outline: Checking if the user with insufficient permissions cannot assign a case
     When I log into NetReveal as "<user>"

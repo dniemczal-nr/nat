@@ -10,8 +10,8 @@ Feature: 05 SP Case IC Workflows - 16 - Assign to L3 a S&P Case functionality (o
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if the user with permissions can assign to L3 a case
-    When I log into NetReveal as "<user>"
+  Scenario: Checking if the user with permissions can assign to L3 a case
+    When I log into NetReveal as "0100871_nm_l3_aml_officer_1"
     And I click on menu button
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
@@ -21,19 +21,15 @@ Feature: 05 SP Case IC Workflows - 16 - Assign to L3 a S&P Case functionality (o
       | Date From     | 01/05/2009            |
     Then I click on first Case Name to see Case Details on all Cases Page
     And I select key action type: "Assign to L3 investigator"
-    And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
-    And I fill the comment, reason and hit save on "<reason>" and Comment screen
+    And I search for "0100871_nm_l3_aml_officer_2" user and select it in group on the Search EIM User Page
+    And I verify the reasons available
+        | Additional Investigation Required |
+        | Other                             |
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     And I assert that Workflow completion success message is visible on Case Details Page
     And I assert that Case status is "Under Investigation L3" on Case Details Page
-#    And I assert that WLM Case Reason value is: "<reason>"
-    And I assert that Case is Assigned to "<assignToUser>" on Case Details Page
-    And I assert that Case is Assigned by "<currentUser>" on Case Details Page
-
-    Examples:
-      | user                        | assignToUser                | reason                            | currentUser                 |
-      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_2 | Additional Investigation Required | 0100871_nm_l3_aml_officer_1 |
-      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_2 | Other                             | 0100871_nm_l3_aml_officer_1 |
-
+    And I assert that Case is Assigned to "0100871_nm_l3_aml_officer_2" on Case Details Page
+    And I assert that Case is Assigned by "0100871_nm_l3_aml_officer_1" on Case Details Page
 
   Scenario Outline: Checking if the user with insufficient permissions cannot assign a case
     When I log into NetReveal as "<user>"

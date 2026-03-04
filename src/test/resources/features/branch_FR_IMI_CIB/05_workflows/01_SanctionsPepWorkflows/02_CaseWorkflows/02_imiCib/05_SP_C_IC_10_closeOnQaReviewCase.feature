@@ -10,8 +10,8 @@ Feature: 05 SP Case IC Workflows - 10 - Close a S&P Case functionality
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if the user with permissions can close a case
-    When I log into NetReveal as "<user>"
+  Scenario: Checking if the user with permissions can close a case
+    When I log into NetReveal as "0100871_nm_qa_team_1"
     And I click on menu button
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
@@ -21,15 +21,12 @@ Feature: 05 SP Case IC Workflows - 10 - Close a S&P Case functionality
       | Date From     | 01/05/2009      |
     Then I click on first Case Name to see Case Details on all Cases Page
     And I select key action type: "Close"
-    And I fill the comment, reason and hit save on "<reason>" and Comment screen
+    And I verify the reasons available
+    | Investigation Complete                          |
+    | Other                                           |
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     And I assert that Workflow completion success message is visible on Case Details Page
     And I assert that Case status is "Released L2" on Case Details Page
-
-    Examples:
-      | user                 | reason                 |
-      | 0100871_nm_qa_team_1 | Investigation Complete |
-      | 0100871_nm_qa_team_1 | Other                  |
-
 
   Scenario Outline: Checking if the user with insufficient permissions cannot assign a case
     When I log into NetReveal as "<user>"

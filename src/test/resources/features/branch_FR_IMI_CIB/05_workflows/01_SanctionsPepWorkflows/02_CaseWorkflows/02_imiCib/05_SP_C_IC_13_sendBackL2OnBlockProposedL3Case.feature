@@ -10,8 +10,8 @@ Feature: 05 SP Case IC Workflows - 13 - Send back to L2 a S&P Case functionality
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if the user with permissions can send back a case to L2
-    When I log into NetReveal as "<user>"
+  Scenario: Checking if the user with permissions can send back a case to L2
+    When I log into NetReveal as "0100871_nm_l3_aml_officer_1"
     And I click on menu button
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
@@ -21,17 +21,14 @@ Feature: 05 SP Case IC Workflows - 13 - Send back to L2 a S&P Case functionality
       | Date From     | 01/05/2009            |
     Then I click on first Case Name to see Case Details on all Cases Page
     And I select key action type: "Send back to L2"
-    And I fill the comment, reason and hit save on "<reason>" and Comment screen
+    And I verify the reasons available
+    | Additional Information Received From Other Source |
+    | Additional Information Received From Business     |
+    | Additional Alert                                  |
+    | Other                                             |
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     And I assert that Workflow completion success message is visible on Case Details Page
     And I assert that Case status is "Under Investigation L2" on Case Details Page
-
-    Examples:
-      | user                        | reason                                            |
-      | 0100871_nm_l3_aml_officer_1 | Additional Information Received From Other Source |
-      | 0100871_nm_l3_aml_officer_1 | Additional Information Received From Business     |
-      | 0100871_nm_l3_aml_officer_1 | Additional Alert                                  |
-      | 0100871_nm_l3_aml_officer_1 | Other                                             |
-
 
   Scenario Outline: Checking if the user with insufficient permissions cannot assign a case
     When I log into NetReveal as "<user>"
