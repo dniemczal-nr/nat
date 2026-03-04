@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@AUV9-761" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @AIB_HistoricalAlertDetails
-@AUV9-761
+@EAUV9-761
 
 Feature: Historical Key Matching Information - AUV9-761 - Check if Historical Key Matching Information displays values
 

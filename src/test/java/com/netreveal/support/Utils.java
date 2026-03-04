@@ -1073,6 +1073,7 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void assertTableContainsRows(String tableIdentifier, DataTable gherkinTable) {
+        waits.waitForProcessingToFinish(processingTable);
         List<List<String>> cells = gherkinTable.cells();
         if (cells.isEmpty()) {
             throw new AssertionError("Empty Gherkin DataTable.");
