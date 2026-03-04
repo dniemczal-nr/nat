@@ -1083,7 +1083,6 @@ public class Utils extends BasePage<Utils> {
 
         WebElement table = findTable(tableIdentifier);
 
-        // Headers
         List<String> actualHeader = table.findElements(By.cssSelector("thead tr th")).stream()
                 .map(e -> normalize(e.getText()))
                 .collect(Collectors.toList());
@@ -1091,8 +1090,6 @@ public class Utils extends BasePage<Utils> {
         if (!actualHeader.equals(expectedHeader)) {
             throw new AssertionError("Headers do not match.\nExpected: " + expectedHeader + "\nActual: " + actualHeader);
         }
-
-        // Body rows
         List<List<String>> actualRows = table.findElements(By.cssSelector("tbody tr")).stream()
                 .map(tr -> tr.findElements(By.cssSelector("td")).stream()
                         .map(e -> normalize(e.getText()))
@@ -1149,17 +1146,18 @@ public class Utils extends BasePage<Utils> {
         if (!list.isEmpty()) {
             return list.get(0);
         }
-        // aria-label
         list = driver.findElements(By.xpath("//table[@aria-label='" + tableIdentifier + "']"));
         if (!list.isEmpty()) {
             return list.get(0);
         }
-        // id
         list = driver.findElements(By.id(tableIdentifier));
         if (!list.isEmpty()) {
             return list.get(0);
         }
-        // class tokens (e.g., "multi-value-field-table data ab-generic-list")
+        list = driver.findElements(By.xpath("//table[contains(@id, '" + tableIdentifier + "')]"));
+        if (!list.isEmpty()) {
+            return list.get(0);
+        }
         String[] tokens = tableIdentifier.trim().split("\\s+");
         StringBuilder xp = new StringBuilder("//table");
         for (String t : tokens) {

@@ -3,12 +3,12 @@
 @AIB_HistoricalAlertDetails
 @AUV9-762
 
-Feature: Historical FPFA Watchperson Details - AUV9-762 - Check if Historical Alert Audit Log displays values
+Feature: Historical FPFA Watchperson Details - AUV9-762 - Check if Historical FPFA Watchperson Details displays values
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if there are proper fields values in Historical Alert Audit Log screen
+  Scenario Outline: Check if there are proper fields values in Historical FPFA Watchperson Details screen
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
