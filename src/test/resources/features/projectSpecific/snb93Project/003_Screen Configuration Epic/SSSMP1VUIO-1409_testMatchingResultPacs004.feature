@@ -67,8 +67,7 @@ Feature: SSSMP1VUIO-1409-Ensure Pacs004 fields are mapped correctly in matching 
     And I change search view to "Watch List Manager" on All Alerts Page
     And I click element by id: "SNB_WLM_MyAlertsSearchtab"
     #Check search criteria fields
-    And I maximise SEARCH MY ALERTS section
-    #SNB Attributes CHECK
+#SNB Attributes CHECK
     And I am providing and submitting a search criteria on My Alerts:
       | Transaction Reference 20 | PACS00400111       |
       | Requester Name           | Debtor Bank Name   |

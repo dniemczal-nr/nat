@@ -72,8 +72,7 @@ Feature: SSSMP1VUIO-1416-Ensure Camt 029 search criteria are added and mapped co
     And I change search view to "Watch List Manager" on All Alerts Page
     And I click element by id: "SNB_WLM_MyAlertsSearchtab"
     #Check search criteria fields
-    And I maximise SEARCH MY ALERTS section
-    #SNB Attributes CHECK
+#SNB Attributes CHECK
     And I enter value: "Debtor Name" to text field with Id: "SNB_WLM_MyAlertsSearch__SNB_WLM_Requester_Name"
     And I enter value: "W%" to text field with Id: "SNB_WLM_MyAlertsSearch__WLM_AlertsSearch_AlertID"
     And I enter value: "AMLSrCustNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN" to text field with Id: "SNB_WLM_MyAlertsSearch__SNB_WLM_Receiver_Name"

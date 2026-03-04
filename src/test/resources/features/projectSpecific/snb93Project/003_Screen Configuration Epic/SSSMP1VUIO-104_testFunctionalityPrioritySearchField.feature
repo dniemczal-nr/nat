@@ -28,7 +28,6 @@ Feature: SSSMP1VUIO-104-Test functionality of Priority? search field. Test visib
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I maximise SEARCH MY ALERTS section
 #    And I click element by id: "outerSectionSNB_WLM_MyAlertsSearch"
     And I am providing and submitting a search criteria on My Alerts:
       | field     | value |

@@ -73,8 +73,7 @@ Feature: SSSMP1VUIO-1414-Ensure Pain013 search criteria are added and mapped cor
     And I change search view to "Watch List Manager" on All Alerts Page
     And I click element by id: "SNB_WLM_MyAlertsSearchtab"
     #Check search criteria fields
-    And I maximise SEARCH MY ALERTS section
-    #SNB Attributes CHECK
+#SNB Attributes CHECK
     And I am providing and submitting a search criteria on My Alerts:
       | field                           | value                                                                                                              |
       | Requester Account Number - IBAN | DE21500105170123456789                                                                                             |

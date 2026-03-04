@@ -220,8 +220,7 @@ Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
     And I click element by id: "SNB_WLM_MyAlertsSearchtab"
-    And I maximise SEARCH MY ALERTS section
-    #And I click element by id: "SNB_WLM_SNBSearchAttributes_Static"
+#And I click element by id: "SNB_WLM_SNBSearchAttributes_Static"
     And I see value: "Follow-up" in field: "pairLeft captionspan_SNB_WLM_FollowUp"
   #Verify All Alerts screen
     And I am on Main Menu

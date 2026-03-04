@@ -62,8 +62,7 @@ Feature: SSSMP1VUIO-1411-Ensure Pain 001 matching result are added and mapped co
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I maximise SEARCH MY ALERTS section
-    #SNB Attributes CHECK
+#SNB Attributes CHECK
     And I am providing and submitting a search criteria on My Alerts:
       | field                    | value        |
       | Transaction Reference 20 | PAIN00100109 |

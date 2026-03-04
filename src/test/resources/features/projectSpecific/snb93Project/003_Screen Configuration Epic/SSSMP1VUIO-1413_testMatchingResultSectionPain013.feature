@@ -67,8 +67,7 @@ Feature: SSSMP1VUIO-1413-Ensure Pain013 details alert in mathcing result section
     And I change search view to "Watch List Manager" on All Alerts Page
     And I click element by id: "SNB_WLM_MyAlertsSearchtab"
     #Check search criteria fields
-    And I maximise SEARCH MY ALERTS section
-    #SNB Attributes CHECK
+#SNB Attributes CHECK
     And I enter value: "%W%" to text field with Id: "SNB_WLM_MyAlertsSearch__WLM_AlertsSearch_AlertID"
     And I click button with label: "Search"
     And I filter results by "Realtime Message ID" column with "PAIN013_MAP_00112" value

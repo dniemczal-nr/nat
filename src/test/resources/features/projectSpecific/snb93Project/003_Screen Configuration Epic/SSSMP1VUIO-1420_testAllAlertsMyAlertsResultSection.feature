@@ -69,8 +69,7 @@ Feature: SSSMP1VUIO-1420 Receive a SWIFT Message then make a search first on All
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I maximise SEARCH MY ALERTS section
-    And I am providing and submitting a search criteria on My Alerts:
+And I am providing and submitting a search criteria on My Alerts:
       | field                           | value                      |
       | Alert ID                        | %W%                        |
       | Unique Message Reference        | #13#2#3#4#1820             |

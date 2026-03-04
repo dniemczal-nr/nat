@@ -16,7 +16,6 @@ Feature: SSSMP1VUIO-361 Ensure Status dropdown on Search alert screens (Group Wo
     # Testing Status field on Search My Alerts section/screen
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I maximise SEARCH MY ALERTS section
 #    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Compliance Confirmation" from multi-choice dropdown list with name: "STATUS_ID"
     And I select value: "Escalation Requested" from multi-choice dropdown list with name: "STATUS_ID"

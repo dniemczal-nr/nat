@@ -56,8 +56,7 @@ Feature: SSSMP1VUIO-1403 SWIFT Message then make a search first on All Alerts, t
     And I wait here for: "1" seconds
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I maximise SEARCH MY ALERTS section
-    And I am providing and submitting a search criteria on My Alerts:
+And I am providing and submitting a search criteria on My Alerts:
       | field                           | value                      |
       | Alert ID                        | %W%                        |
       | Unique Message Reference        | #12#2#3#4#1575             |

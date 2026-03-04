@@ -32,8 +32,7 @@ Background:
 #MY ALERTS SCREEN - Testing
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I maximise SEARCH MY ALERTS section
-    Then I see following values in dropdown field
+Then I see following values in dropdown field
       | VALUE               | DROPDOWN FIELD NAME         |
       | BankTrade           | AT_DATASOURCE_ID            |
       | GenericTransaction  | AT_DATASOURCE_ID            |

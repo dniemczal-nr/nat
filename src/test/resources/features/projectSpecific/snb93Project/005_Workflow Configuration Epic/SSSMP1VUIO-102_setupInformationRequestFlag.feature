@@ -45,7 +45,6 @@ Feature: SSSMP1VUIO-102 Setup Information Request Flag
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
 #    And I change search view to "Watch List Manager" on All Alerts Page
-    And I maximise SEARCH MY ALERTS section
 #    And I select value: "Yes" from dropdown list with name: "SNB_INFORMATION_REQUESTED_FLAG"
     And I am providing and submitting a search criteria on My Alerts:
       | field                  | value      |

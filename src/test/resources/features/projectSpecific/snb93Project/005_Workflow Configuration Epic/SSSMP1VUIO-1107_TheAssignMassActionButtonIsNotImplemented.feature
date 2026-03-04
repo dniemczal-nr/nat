@@ -270,8 +270,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I assert that Workflow completion success message is visible on Confirmation page
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I maximise SEARCH MY ALERTS section
-    And I am providing and submitting a search criteria on My Alerts:
+And I am providing and submitting a search criteria on My Alerts:
       | field     | value      |
       | Date From | 01/05/2009 |
     And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
@@ -292,8 +291,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I maximise SEARCH MY ALERTS section
-    And I am providing and submitting a search criteria on My Alerts:
+And I am providing and submitting a search criteria on My Alerts:
       | field     | value      |
       | Date From | 01/05/2009 |
     And I filter results by following criteria

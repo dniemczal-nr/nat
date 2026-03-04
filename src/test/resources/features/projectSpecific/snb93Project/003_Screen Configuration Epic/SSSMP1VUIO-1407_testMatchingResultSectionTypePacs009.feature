@@ -71,8 +71,7 @@ Feature: SSSMP1VUIO-1407-Ensure Pacs009 details in matching result section is ma
     And I change search view to "Watch List Manager" on All Alerts Page
     And I click element by id: "SNB_WLM_MyAlertsSearchtab"
     #Check search criteria fields
-    And I maximise SEARCH MY ALERTS section
-    #SNB Attributes CHECK
+#SNB Attributes CHECK
     And I am providing and submitting a search criteria on My Alerts:
       | Transaction Reference 20 | PACS00900108           |
       | Value Date               | 25/10/2023             |
