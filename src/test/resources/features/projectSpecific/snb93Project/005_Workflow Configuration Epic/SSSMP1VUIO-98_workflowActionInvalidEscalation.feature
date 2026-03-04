@@ -31,7 +31,6 @@ Feature: SSSMP1VUIO-98-Workflow Action Invalid Escalation
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     #Request Escalation
-    And I hove over Key Actions button
     And I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
@@ -48,7 +47,6 @@ Feature: SSSMP1VUIO-98-Workflow Action Invalid Escalation
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "Compliance Confirmation"
      #Test Invalid escalation back to original investigator wizard screen
-    And I hove over Key Actions button
     And I select key action type: "Invalid Escalation"
     And I see following values in dropdown field
       | VALUE                                    | DROPDOWN FIELD NAME                |

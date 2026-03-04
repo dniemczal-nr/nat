@@ -31,7 +31,6 @@ Feature: SSSMP1VUIO-93-Workflow Action Compliance Information Received (from Inf
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     #Execute Request Escalation action
-    And I hove over Key Actions button
     And I select key action type: "Request Escalation"
     And I see following values in dropdown field
       | VALUE                            | DROPDOWN FIELD NAME |
@@ -45,7 +44,6 @@ Feature: SSSMP1VUIO-93-Workflow Action Compliance Information Received (from Inf
     And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
     And I see value: "System User" in field: "pairRight fieldspan_WLM_AlertDetails_AssignedTo"
     #Execute Escalate to Compliance action
-    And I hove over Key Actions button
     And I select key action type: "Escalate to Compliance"
     And I see following values in dropdown field
       | VALUE                       | DROPDOWN FIELD NAME |
@@ -59,7 +57,6 @@ Feature: SSSMP1VUIO-93-Workflow Action Compliance Information Received (from Inf
     And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
     And I see value: "System User" in field: "pairRight fieldspan_WLM_AlertDetails_AssignedTo"
     #Execute Compliance Requested Information action
-    And I hove over Key Actions button
     And I select key action type: "Compliance Request Information"
     And I see following values in dropdown field
       | VALUE                            | DROPDOWN FIELD NAME |
@@ -75,7 +72,6 @@ Feature: SSSMP1VUIO-93-Workflow Action Compliance Information Received (from Inf
     And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
     And I see value: "System User" in field: "pairRight fieldspan_WLM_AlertDetails_AssignedTo"
     #Execute Compliance Information Received action
-    And I hove over Key Actions button
     And I select key action type: "Compliance Information Received"
     And I see following values in dropdown field
       | VALUE                   | DROPDOWN FIELD NAME |

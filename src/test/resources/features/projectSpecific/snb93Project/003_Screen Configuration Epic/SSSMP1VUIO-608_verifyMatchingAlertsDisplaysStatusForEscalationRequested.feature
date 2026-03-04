@@ -34,7 +34,7 @@ Feature: SSSMP1VUIO-608-Ensure Matching Alerts Section Displays Statuses for Esc
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
   #Execute Request Escalation
-    And I hove over Key Actions button
+
     And I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field

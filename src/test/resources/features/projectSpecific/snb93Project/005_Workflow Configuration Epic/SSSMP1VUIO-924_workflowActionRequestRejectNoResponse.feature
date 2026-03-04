@@ -36,7 +36,6 @@ Feature: SSSMP1VUIO-924-Test Customized Workflow Action Request Reject from No R
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter test file: "testFiles/templates/test2000.txt" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
-    And I hove over Key Actions button
     #Execute No Response action
     And I select key action type: "No Response"
     And I add and save comment on the Reason and Comment page

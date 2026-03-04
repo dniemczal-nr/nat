@@ -146,7 +146,7 @@ Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series
 
      # Request Escalation action
 
-    And I hove over Key Actions button
+
     And I wait here for: "2" seconds
     And I select key action type: "Request Escalation"
     And I select value: "Require Compliance Investigation" from dropdown list with name: "REASON_CODE"
@@ -158,7 +158,7 @@ Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series
 
     # Compliance Confirmation action
 
-    And I hove over Key Actions button
+
     And I wait here for: "2" seconds
     And I select key action type: "Escalate to Compliance"
     And I select value: "More Investigation Required" from dropdown list with name: "REASON_CODE"
@@ -170,7 +170,7 @@ Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series
 
     # Compliance Request Reject action
 
-    And I hove over Key Actions button
+
     And I wait here for: "2" seconds
     And I select key action type: "Compliance Request Reject"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
@@ -183,7 +183,7 @@ Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series
     # Reject action
 
 #    And I clear the message queue "SNB.FROM.NETREVEAL.1"
-    And I hove over Key Actions button
+
     And I wait here for: "2" seconds
     And I select key action type: "Reject"
     And I see following values in dropdown field
@@ -356,7 +356,7 @@ Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series
 
     # Request Escalation action
 
-    And I hove over Key Actions button
+
     And I wait here for: "2" seconds
     And I select key action type: "Request Escalation"
     And I select value: "Require Compliance Investigation" from dropdown list with name: "REASON_CODE"
@@ -368,7 +368,7 @@ Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series
 
     # Escalate to Compliance action
 
-    And I hove over Key Actions button
+
     And I wait here for: "2" seconds
     And I select key action type: "Escalate to Compliance"
     And I select value: "More Investigation Required" from dropdown list with name: "REASON_CODE"
@@ -380,7 +380,7 @@ Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series
 
     # Compliance Request Release action
 
-    And I hove over Key Actions button
+
     And I wait here for: "2" seconds
     And I select key action type: "Compliance Request Release"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
@@ -392,7 +392,7 @@ Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series
 
     # Release action
 
-    And I hove over Key Actions button
+
     And I wait here for: "2" seconds
     And I select key action type: "Release"
     And I see following values in dropdown field

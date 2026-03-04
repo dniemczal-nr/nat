@@ -35,7 +35,6 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "System User" user in "<Group2>" group on the Search EIM User Page
     And I assert that Alert status is "Release Requested"
-    And I hove over Key Actions button
     And I select key action type: "Release"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -60,7 +59,6 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "System User" user in "<Group2>" group on the Search EIM User Page
     And I assert that Alert status is "Release Requested"
-    And I hove over Key Actions button
     And I select key action type: "Release"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert

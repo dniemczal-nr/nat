@@ -52,7 +52,6 @@ Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
     Then I assert that following to status: "Information Requested" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     #Execute No Response action to have access to the Request Information action again
-    And I hove over Key Actions button
     And I click button with label: "No Response"
     And I add and save comment on the Reason and Comment page
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
@@ -114,7 +113,6 @@ Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
     Then I assert that following to status: "Information Requested" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     #Execute Information Received action to have access to the Request Information action again
-    And I hove over Key Actions button
     And I click button with label: "Information Received"
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -189,7 +187,6 @@ Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
     Then I assert that following to status: "Information Requested" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
     #Execute Compliance Information Received action to have access to the Compliance Request Information action again
-    And I hove over Key Actions button
     And I click button with label: "Compliance Information Received"
     And I add and save comment on the Reason and Comment page
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page

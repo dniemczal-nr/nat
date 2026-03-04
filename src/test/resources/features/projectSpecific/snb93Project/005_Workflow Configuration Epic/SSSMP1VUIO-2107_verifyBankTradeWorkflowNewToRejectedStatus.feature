@@ -62,7 +62,6 @@ Feature: SSSMP1VUIO-2107 - Testing - Workflow - BankTrade New to Rejected status
     And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
     #Execute Reject
-    And I hove over Key Actions button
     And I select key action type: "Reject"
     And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
@@ -152,7 +151,6 @@ Feature: SSSMP1VUIO-2107 - Testing - Workflow - BankTrade New to Rejected status
     And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following domain: "SSU" is present on Alert Audit Log page
       #Execute Reject ACTION (Reject Requested > Reject)
-    And I hove over Key Actions button
     And I select key action type: "Reject"
     And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
@@ -242,7 +240,6 @@ Feature: SSSMP1VUIO-2107 - Testing - Workflow - BankTrade New to Rejected status
     And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
       #Execute Reject ACTION (Reject Requested > Reject)
-    And I hove over Key Actions button
     And I select key action type: "Reject"
     And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"

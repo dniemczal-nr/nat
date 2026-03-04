@@ -31,7 +31,6 @@ Feature: SSSMP1VUIO-96-Workflow Action Compliance Request Release
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     #Request Escalation
-    And I hove over Key Actions button
     And I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
@@ -48,7 +47,6 @@ Feature: SSSMP1VUIO-96-Workflow Action Compliance Request Release
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "Compliance Confirmation"
     #Test Compliance Request Release wizard screen
-    And I hove over Key Actions button
     And I select key action type: "Compliance Request Release"
     And I see following values in dropdown field
       | VALUE                                                   | DROPDOWN FIELD NAME |

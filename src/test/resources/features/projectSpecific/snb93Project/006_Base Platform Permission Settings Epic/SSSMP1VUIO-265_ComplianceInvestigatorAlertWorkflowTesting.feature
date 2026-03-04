@@ -226,7 +226,6 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     #Execute Compliance Request Release/Reject action
-    And I hove over Key Actions button
     And I select key action type: "<Action>"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%_%" user in "Compliance Supervisor Group" group on the Search EIM User Page
@@ -372,7 +371,6 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     #Execute Invalid Escalation Action
-    And I hove over Key Actions button
     And I select key action type: "Invalid Escalation"
     And I add and save comment on the Reason and Comment page
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page

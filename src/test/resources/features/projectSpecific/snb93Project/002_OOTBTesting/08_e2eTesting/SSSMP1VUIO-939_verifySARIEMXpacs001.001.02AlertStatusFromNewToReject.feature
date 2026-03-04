@@ -62,7 +62,7 @@ Feature: SSSMP1VUIO-939 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
 
      # Request Escalation action
 
-    And I hove over Key Actions button
+
     And I select key action type: "Request Escalation"
     And I select value: "Require Compliance Investigation" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -73,7 +73,7 @@ Feature: SSSMP1VUIO-939 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
 
     # Compliance Confirmation action
 
-    And I hove over Key Actions button
+
     And I wait here for: "2" seconds
     And I select key action type: "Escalate to Compliance"
     And I select value: "More Investigation Required" from dropdown list with name: "REASON_CODE"
@@ -85,7 +85,7 @@ Feature: SSSMP1VUIO-939 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
 
     # Compliance Request Reject action
 
-    And I hove over Key Actions button
+
     And I wait here for: "2" seconds
     And I select key action type: "Compliance Request Reject"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
@@ -97,7 +97,7 @@ Feature: SSSMP1VUIO-939 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
 
     # Reject action
 
-    And I hove over Key Actions button
+
     And I wait here for: "2" seconds
     And I select key action type: "Reject"
     And I see following values in dropdown field

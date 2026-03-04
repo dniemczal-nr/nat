@@ -42,7 +42,6 @@ Feature: SSSMP1VUIO-894-Workflow Action Escalation Requested (from No Response)
     And I click element by id: "Save"
     And I assert that Alert status is "Information Requested"
     #Execute No Response action
-    And I hove over Key Actions button
     And I click button with label: "No Response"
     And I add and save comment on the Reason and Comment page
     And I see following values in dropdown field
@@ -51,7 +50,6 @@ Feature: SSSMP1VUIO-894-Workflow Action Escalation Requested (from No Response)
     And I search and select for "%System%" user in "<Group>" group on the Search EIM User Page
     And I assert that Alert status is "No Response"
     #Execute Request Escalation action
-    And I hove over Key Actions button
     And I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field

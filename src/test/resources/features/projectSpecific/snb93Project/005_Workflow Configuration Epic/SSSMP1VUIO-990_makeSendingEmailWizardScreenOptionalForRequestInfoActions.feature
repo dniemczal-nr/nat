@@ -29,7 +29,6 @@ Feature: SSSMP1VUIO-990-Make sending email wizard screen as optional in all Requ
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
-    And I hove over Key Actions button
     And I select key action type: "Request Information"
     And I see following values in dropdown field
       | VALUE | DROPDOWN FIELD NAME |
@@ -69,7 +68,6 @@ Feature: SSSMP1VUIO-990-Make sending email wizard screen as optional in all Requ
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
-    And I hove over Key Actions button
     And I select key action type: "Request Information"
     And I see following values in dropdown field
       | VALUE | DROPDOWN FIELD NAME |
@@ -108,18 +106,15 @@ Feature: SSSMP1VUIO-990-Make sending email wizard screen as optional in all Requ
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
-    And I hove over Key Actions button
     And I select key action type: "Request Information"
     And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
     Then I assert that Alert status is "Information Requested"
-    And I hove over Key Actions button
     And I select key action type: "No Response"
     And I add and save comment on the Reason and Comment page
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     Then I assert that Alert status is "No Response"
-    And I hove over Key Actions button
     And I select key action type: "Request Information"
     And I see following values in dropdown field
       | VALUE | DROPDOWN FIELD NAME |
@@ -159,18 +154,15 @@ Feature: SSSMP1VUIO-990-Make sending email wizard screen as optional in all Requ
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
-    And I hove over Key Actions button
     And I select key action type: "Request Information"
     And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
     Then I assert that Alert status is "Information Requested"
-    And I hove over Key Actions button
     And I select key action type: "No Response"
     And I add and save comment on the Reason and Comment page
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     Then I assert that Alert status is "No Response"
-    And I hove over Key Actions button
     And I select key action type: "Request Information"
     And I see following values in dropdown field
       | VALUE | DROPDOWN FIELD NAME |
@@ -221,7 +213,6 @@ Feature: SSSMP1VUIO-990-Make sending email wizard screen as optional in all Requ
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     Then I assert that Alert status is "Compliance Confirmation"
-    And I hove over Key Actions button
     And I select key action type: "Compliance Request Information"
     And I see following values in dropdown field
       | VALUE | DROPDOWN FIELD NAME |
@@ -272,7 +263,6 @@ Feature: SSSMP1VUIO-990-Make sending email wizard screen as optional in all Requ
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     Then I assert that Alert status is "Compliance Confirmation"
-    And I hove over Key Actions button
     And I select key action type: "Compliance Request Information"
     And I see following values in dropdown field
       | VALUE | DROPDOWN FIELD NAME |

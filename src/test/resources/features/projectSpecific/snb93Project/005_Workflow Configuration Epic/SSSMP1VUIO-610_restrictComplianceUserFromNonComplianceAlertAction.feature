@@ -153,7 +153,7 @@ Feature: SSSMP1VUIO-610-Restrict Compliance user from executing action on non Co
     And I click element by id: "Save"
     And I assert that Alert status is "Information Requested"
     #Execute No Response action
-    And I hove over Key Actions button
+
     And I click button with label: "No Response"
     And I see following values in dropdown field
       | VALUE                       | DROPDOWN FIELD NAME              |
@@ -217,10 +217,8 @@ Feature: SSSMP1VUIO-610-Restrict Compliance user from executing action on non Co
     And I search remembered Alert on All Alerts Page
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Verify if Compliance Investigator cannot perform anything from Release/Reject Requested
-    And I hove over Key Actions button
     And I select key action type: "<Action2>"
     And I assert that Error message "SNB_Msg1 - You do not have permission to execute the action on this alert" is visible on Alert Details Page
-    And I hove over Key Actions button
     And I select key action type: "Investigation Required"
     And I assert that Error message "SNB_Msg1 - You do not have permission to execute the action on this alert" is visible on Alert Details Page
 
