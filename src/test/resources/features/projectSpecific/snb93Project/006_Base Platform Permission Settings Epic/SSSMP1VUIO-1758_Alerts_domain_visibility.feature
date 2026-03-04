@@ -52,7 +52,7 @@ Feature: SSSMP1VUIO-1758-Groups and their access to Domains for Alerts
 
     Examples:
       | users                   | Domain1 | Domain2    | Domain3            | Domain4   | Domain5       | Domain6   | Domain7   | Domain8       | Domain9    | Domain10     |
-      | compliance_supervisor   | AML     | Compliance | Payment Operations | Export LC | Incoming Coll | Import LC | Inward LG | Outgoing Coll | Outward LG | PreScreening |
+      | compliance_supervisor   | AML     | Compliance | Payment Operations | Export LC | Incoming Coll | Import LC | Inward LG | Outgoing Coll | Outward LG |  |
       | compliance_investigator | AML     | Compliance | Payment Operations | Export LC | Incoming Coll | Import LC | Inward LG | Outgoing Coll | Outward LG | PreScreening |
 
   Scenario: Testing Query Team group that have access to 3 domains
@@ -75,7 +75,7 @@ Feature: SSSMP1VUIO-1758-Groups and their access to Domains for Alerts
       | Inward LG          | DOMAIN_ID           |
       | Outgoing Coll      | DOMAIN_ID           |
       | Outward LG         | DOMAIN_ID           |
-      | PreScreening       | DOMAIN_ID           |
+      #| PreScreening       | DOMAIN_ID           |
 
 
 

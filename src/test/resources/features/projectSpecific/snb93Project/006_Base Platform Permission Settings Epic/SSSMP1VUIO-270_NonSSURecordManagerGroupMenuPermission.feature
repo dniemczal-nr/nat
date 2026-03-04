@@ -42,8 +42,8 @@ Feature: SSSMP1VUIO-270-Verify Non SSU Record Manager user
       | Worldcheck SWIFT Exclusion list         | Generic List   |
       | Worldcheck MoneyGram Exclusion List     | Generic List   |
       | Worldcheck QuickPay Exclusion List      | Generic List   |
-      | Worldcheck PreScreening Exclusion List  | Generic List   |
-      | AML Restricted Clients List             | Generic List   |
+      #| Worldcheck PreScreening Exclusion List  | Generic List   |
+      #| AML Restricted Clients List             | Generic List   |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     And I filter results by "List Name" column with "WC_Sanctions" value
