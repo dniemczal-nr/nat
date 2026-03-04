@@ -44,7 +44,7 @@ Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
     And I select value: "Yes" from dropdown list name: "SNB_FOLLOW_UP_FLAG" in the popup with id: "SNB_WLM_FollowUp_Popup"
     And I input text: "Inf_Req_FollowUp_Y" into comment field with id: "SNB_WLM_FollowUp_Popup__SNB_WLM_FollowUp_Comment" in popup with id: "SNB_WLM_FollowUp_Popup"
     And I click element by id: "SNB_WLM_FollowUp_PopupSNB_WLM_FollowUp_Popup_Save0"
-    And I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    And I go to audit log on WLM alert
     Then I assert that following action: "Set Follow-up Flag" is present on Alert Audit Log page
     Then I assert that following reason: "Require follow-up with the customer" is present on Alert Audit Log page
     Then I assert that following comment: "Inf_Req_FollowUp_Y" is present on Alert Audit Log page
@@ -105,7 +105,7 @@ Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
     And I select value: "Yes" from dropdown list name: "SNB_FOLLOW_UP_FLAG" in the popup with id: "SNB_WLM_FollowUp_Popup"
     And I input text: "Inf_Req_FollowUp_Y" into comment field with id: "SNB_WLM_FollowUp_Popup__SNB_WLM_FollowUp_Comment" in popup with id: "SNB_WLM_FollowUp_Popup"
     And I click element by id: "SNB_WLM_FollowUp_PopupSNB_WLM_FollowUp_Popup_Save0"
-    And I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    And I go to audit log on WLM alert
     Then I assert that following action: "Set Follow-up Flag" is present on Alert Audit Log page
     Then I assert that following reason: "Require follow-up with the customer" is present on Alert Audit Log page
     Then I assert that following comment: "Inf_Req_FollowUp_Y" is present on Alert Audit Log page
@@ -179,7 +179,7 @@ Feature: SSSMP1VUIO-103-Test functionality of Follow-up flag field.
     And I input text: "Inf_Req_FollowUp_Y" into comment field with id: "SNB_WLM_FollowUp_Popup__SNB_WLM_FollowUp_Comment" in popup with id: "SNB_WLM_FollowUp_Popup"
     And I click element by id: "SNB_WLM_FollowUp_PopupSNB_WLM_FollowUp_Popup_Save0"
     #And I click on tab with label: "Audit Log"
-    And I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    And I go to audit log on WLM alert
     Then I assert that following action: "Set Follow-up Flag" is present on Alert Audit Log page
     Then I assert that following reason: "Require follow-up with the customer" is present on Alert Audit Log page
     Then I assert that following comment: "Inf_Req_FollowUp_Y" is present on Alert Audit Log page
