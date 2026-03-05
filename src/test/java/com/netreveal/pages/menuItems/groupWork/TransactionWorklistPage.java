@@ -349,18 +349,47 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
                 System.out.println("DEBUG: Element is visible, scrolling into view...");
                 ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", messageIdField);
 
+                // Clear the field first
+                System.out.println("DEBUG: Clearing field first...");
+                ((JavascriptExecutor) driver).executeScript("arguments[0].value='';", messageIdField);
+
                 System.out.println("DEBUG: Setting transaction ID using JavaScript: " + txnId);
                 ((JavascriptExecutor) driver).executeScript("arguments[0].value=arguments[1];", messageIdField, txnId);
+
+                // Verify the value was set
+                String actualValue = (String) ((JavascriptExecutor) driver).executeScript("return arguments[0].value;", messageIdField);
+                System.out.println("DEBUG: Verified field value: " + actualValue);
+
+                if (!txnId.equals(actualValue)) {
+                    System.out.println("WARNING: Value mismatch! Expected: " + txnId + ", Got: " + actualValue);
+                }
 
                 System.out.println("DEBUG: Triggering input event to activate auto-filter...");
                 ((JavascriptExecutor) driver).executeScript(
                         "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));"
-                                + "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
+                                + "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));"
+                                + "arguments[0].dispatchEvent(new Event('keyup', { bubbles: true }));",
                         messageIdField
                 );
 
+                // Give the UI a moment to react to the events
+                System.out.println("DEBUG: Waiting 500ms for UI to react...");
+                try {
+                    Thread.sleep(500);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                }
+
                 System.out.println("DEBUG: Waiting for table processing after filter activation...");
                 waits.waitForProcessingToFinish(processingTable);
+
+                // Additional wait to ensure table is fully updated
+                System.out.println("DEBUG: Waiting additional 1 second for table to stabilize...");
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                }
 
                 System.out.println("✅ Successfully inserted and filtered for transaction ID on attempt " + attempt);
                 System.out.println("Inserted Message ID: " + txnId);
@@ -453,18 +482,47 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
                 System.out.println("DEBUG: Element is visible, scrolling into view...");
                 ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", messageIdField);
 
+                // Clear the field first
+                System.out.println("DEBUG: Clearing field first...");
+                ((JavascriptExecutor) driver).executeScript("arguments[0].value='';", messageIdField);
+
                 System.out.println("DEBUG: Setting transaction ID using JavaScript: " + txnId);
                 ((JavascriptExecutor) driver).executeScript("arguments[0].value=arguments[1];", messageIdField, txnId);
+
+                // Verify the value was set
+                String actualValue = (String) ((JavascriptExecutor) driver).executeScript("return arguments[0].value;", messageIdField);
+                System.out.println("DEBUG: Verified field value: " + actualValue);
+
+                if (!txnId.equals(actualValue)) {
+                    System.out.println("WARNING: Value mismatch! Expected: " + txnId + ", Got: " + actualValue);
+                }
 
                 System.out.println("DEBUG: Triggering input event to activate auto-filter...");
                 ((JavascriptExecutor) driver).executeScript(
                         "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));"
-                                + "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
+                                + "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));"
+                                + "arguments[0].dispatchEvent(new Event('keyup', { bubbles: true }));",
                         messageIdField
                 );
 
+                // Give the UI a moment to react to the events
+                System.out.println("DEBUG: Waiting 500ms for UI to react...");
+                try {
+                    Thread.sleep(500);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                }
+
                 System.out.println("DEBUG: Waiting for table processing after filter activation...");
                 waits.waitForProcessingToFinish(processingTable);
+
+                // Additional wait to ensure table is fully updated
+                System.out.println("DEBUG: Waiting additional 1 second for table to stabilize...");
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                }
 
                 System.out.println("✅ Successfully inserted and filtered for transaction ID on attempt " + attempt);
                 System.out.println("Remembered Message ID: " + txnId);

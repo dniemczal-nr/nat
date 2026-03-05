@@ -69,7 +69,6 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
 #   And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
    And I search for the remembered transaction ID number 1 in the Message Id field
    And I should see "Open" in the "Response" column
-
    When I clear the message queue "<2nd Response Queue>"
    And I am on Main Menu
    And I open menu item: "Group Work->All Alerts"
@@ -106,7 +105,7 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
    And I am on Main Menu
    And I open menu item: "Group Work->Transaction Worklist"
    And I wait for end of the processing
-#   And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
+   And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
    And I search for the remembered transaction ID number 1 in the Message Id field
    And I wait for end of the processing
    And I assert that I can see any element with the following texts
