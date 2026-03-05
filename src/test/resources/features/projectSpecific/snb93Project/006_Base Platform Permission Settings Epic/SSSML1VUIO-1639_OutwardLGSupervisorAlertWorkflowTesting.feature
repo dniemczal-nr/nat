@@ -5,7 +5,8 @@
 @snb_apps_93
 @SSSMP1VUIO-1639
 @snb_apps_93_2.02.0
-@snb_apps_93_006
+#moving to 005 for time savings
+@snb_apps_93_005
 
 
 Feature: SSSMP1VUIO-1639-Outward LG Supervisor Alert Workflow permissions
