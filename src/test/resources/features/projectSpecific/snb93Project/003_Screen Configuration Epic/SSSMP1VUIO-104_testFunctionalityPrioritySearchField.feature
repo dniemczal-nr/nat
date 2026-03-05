@@ -6,6 +6,7 @@
 @SSSMP1VUIO-104
 @snb_apps_93_1.3.0
 @snb_apps_93_003
+@afterfixtest
 
 Feature: SSSMP1VUIO-104-Test functionality of Priority? search field. Test visibility of Priority pop up save button on Rejected/Released Alert statuses.
 

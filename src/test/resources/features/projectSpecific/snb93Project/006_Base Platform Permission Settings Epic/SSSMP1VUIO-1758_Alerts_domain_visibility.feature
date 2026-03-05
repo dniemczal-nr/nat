@@ -6,6 +6,7 @@
 @SSSMP1VUIO-1758
 @snb_apps_93_1.8.0
 @snb_apps_93_006
+@afterfixtest
 
 
 Feature: SSSMP1VUIO-1758-Groups and their access to Domains for Alerts
