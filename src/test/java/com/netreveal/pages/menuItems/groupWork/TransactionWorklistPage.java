@@ -15,14 +15,11 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
     private static final String XPATH_SECTION_TO_EXPAND = "//span[contains(@class,'minMaxButton ab-collapse')]";
     private static final String XPATH_MESSAGE_ID_FILTER = "//input[@id='SNB_WLM_TransactionWorklist_SelectedActiveTransactions_interactiveListTable_WLM_SelectedTransactions_MessageID_filterCell_0']";
-    private static final String XPATH_MESSAGE_ID_FILTER_ALL_TRANSACTIONS = "//input[@id='SNB_WLM_TransactionWorklist_SelectedTransactions_interactiveListTable_WLM_SelectedTransactions_MessageID_filterCell_0']";
     private static final String XPATH_COLUMN_CHECKBOX_TEMPLATE = "//span[text()='%s']/preceding-sibling::input";
     private static final String XPATH_COLUMN_LABEL_TEMPLATE = "//div[text()=\"%s\"]";
     private static final String XPATH_NO_OF_ALERTS_FIRST = "(//td[@class='NO_OF_ALERTS sorting_1']/a)[1]";
     private static final String XPATH_NO_OF_ALERTS_BY_INDEX = "(//td[@class='NO_OF_ALERTS sorting_1']/a)[%d]";
     private static final String XPATH_ALERT_IDENTIFIER_BY_INDEX = "(//td[contains(@class,'ALERT_IDENTIFIER')]/a)[%d]";
-    private static final String XPATH_MESSAGE_ID_INPUT = "//input[contains(@title,'Message Id') or contains(@title,'Message ID')]";
-    private static final String XPATH_MESSAGE_ID_ALERT_SEARCH = "//input[@id='SNB_WLM_AlertsSearch__WLM_AlertsSearch_MessageID']";
     private static final String XPATH_TRANSACTION_LINK = "//td[contains(@class,'NO_OF_ALERTS')]/a[@convert-to-form and starts-with(@href, '/netreveal/screen/view.do') and @title]";
 
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
@@ -63,7 +60,6 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
     @FindBy(xpath = "(//td[contains(@class,'cell_WLM_SelectedTransaction_TransactionId')]/span)[1]")
     private WebElement firstAvailableTransactionId;
-
 
     public WebElement getDateFrom() {
         return dateFrom;
@@ -312,7 +308,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
                 // Try filter in All Transactions table first
                 try {
                     System.out.println("DEBUG: Attempting to find Message ID filter in All Transactions table");
-                    messageIdField = driver.findElement(By.xpath(XPATH_MESSAGE_ID_FILTER_ALL_TRANSACTIONS));
+                    messageIdField = driver.findElement(By.xpath("//input[@id='SNB_WLM_TransactionWorklist_SelectedTransactions_interactiveListTable_WLM_SelectedTransactions_MessageID_filterCell_0']"));
                     usedXPath = "XPATH_MESSAGE_ID_FILTER_ALL_TRANSACTIONS (table filter)";
                     System.out.println("DEBUG: Successfully found Message ID filter in All Transactions table");
                 } catch (NoSuchElementException e) {
@@ -328,13 +324,13 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
                         // Try parameter field (primary)
                         try {
-                            messageIdField = driver.findElement(By.xpath(XPATH_MESSAGE_ID_INPUT));
+                            messageIdField = driver.findElement(By.xpath("//input[contains(@title,'Message Id') or contains(@title,'Message ID')]"));
                             usedXPath = "XPATH_MESSAGE_ID_INPUT (parameter field)";
                             System.out.println("DEBUG: Successfully found message ID parameter field using primary XPath");
                         } catch (NoSuchElementException ex3) {
                             // Try parameter field (alternative)
                             System.out.println("DEBUG: Primary parameter field not found, trying alternative XPath");
-                            messageIdField = driver.findElement(By.xpath(XPATH_MESSAGE_ID_ALERT_SEARCH));
+                            messageIdField = driver.findElement(By.xpath("//input[@id='SNB_WLM_AlertsSearch__WLM_AlertsSearch_MessageID']"));
                             usedXPath = "XPATH_MESSAGE_ID_ALERT_SEARCH (alternative parameter field)";
                             System.out.println("DEBUG: Successfully found message ID field using alternative XPath");
                         }
@@ -466,7 +462,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
                 // Try filter in All Transactions table first
                 try {
                     System.out.println("DEBUG: Attempting to find Message ID filter in All Transactions table");
-                    messageIdField = driver.findElement(By.xpath(XPATH_MESSAGE_ID_FILTER_ALL_TRANSACTIONS));
+                    messageIdField = driver.findElement(By.xpath("//input[@id='SNB_WLM_TransactionWorklist_SelectedTransactions_interactiveListTable_WLM_SelectedTransactions_MessageID_filterCell_0']"));
                     usedXPath = "XPATH_MESSAGE_ID_FILTER_ALL_TRANSACTIONS (table filter)";
                     System.out.println("DEBUG: Successfully found Message ID filter in All Transactions table");
                 } catch (NoSuchElementException e) {
@@ -482,13 +478,13 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
                         // Try parameter field (primary)
                         try {
-                            messageIdField = driver.findElement(By.xpath(XPATH_MESSAGE_ID_INPUT));
+                            messageIdField = driver.findElement(By.xpath("//input[contains(@title,'Message Id') or contains(@title,'Message ID')]"));
                             usedXPath = "XPATH_MESSAGE_ID_INPUT (parameter field)";
                             System.out.println("DEBUG: Successfully found message ID parameter field using primary XPath");
                         } catch (NoSuchElementException ex3) {
                             // Try parameter field (alternative)
                             System.out.println("DEBUG: Primary parameter field not found, trying alternative XPath");
-                            messageIdField = driver.findElement(By.xpath(XPATH_MESSAGE_ID_ALERT_SEARCH));
+                            messageIdField = driver.findElement(By.xpath("//input[@id='SNB_WLM_AlertsSearch__WLM_AlertsSearch_MessageID']"));
                             usedXPath = "XPATH_MESSAGE_ID_ALERT_SEARCH (alternative parameter field)";
                             System.out.println("DEBUG: Successfully found message ID field using alternative XPath");
                         }
@@ -577,7 +573,11 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
                     throw new AssertionError("Failed to insert transaction ID after " + maxAttempts + " attempts - element keeps becoming stale", e);
                 }
                 // Wait a bit before retrying
-                waits.waitForMilliseconds(500);
+                try {
+                    Thread.sleep(500);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                }
             } catch (Exception e) {
                 System.out.println("❌ Unexpected error on attempt " + attempt + ": " + e.getMessage());
                 if (attempt == maxAttempts) {
