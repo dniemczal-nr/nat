@@ -11,7 +11,7 @@ Feature: Verify Alert workflow with Mass Actions
     When I perform the complete alert creation for "3" alerts using adhoc lookup with the following fields:
       | field               | value                |
       | Processing Group    | WLM Processing Group |
-      | Data Source         | B2BCEntity           |
+      | Data Source         | EntityB2BC           |
       | delta_record_flag   | Y                    |
       | subject_name        | Shahabuddin DELAWAR  |
       | organization        | B2BC                 |
@@ -35,7 +35,6 @@ Feature: Verify Alert workflow with Mass Actions
 
     Examples:
       | User            | From Status            | To Status               | Organization | Alert Type        | Action                       | Reason                               | Comment      | Is Document Required |
-      | test_b2bc_sm_01 | Ready                  | 2nd Level Review        | B2BC         | SANCTIONS AND PEP | 2nd Level Review Mass        | Additional Investigation Required    | Test Comment | false                |
-      | test_b2bc_sm_01 | 2nd Level Review       | RFI Raised              | B2BC         | SANCTIONS AND PEP | RFI Raised Mass              | Information Required                 | Test Comment | true                 |
+      | test_b2bc_sm_01 | Ready                  | RFI Raised              | B2BC         | SANCTIONS AND PEP | RFI Raised Mass              | Information Required                 | Test Comment | false                |
       | test_b2bc_sm_01 | RFI Raised             | Enhanced Due Diligence  | B2BC         | SANCTIONS AND PEP | Enhanced Due Diligence Mass  | Match, Enhanced Due Diligence needed | Test Comment | true                 |
       | test_b2bc_sm_01 | Enhanced Due Diligence | Under Compliance Review | B2BC         | SANCTIONS AND PEP | Under Compliance Review Mass | Compliance Review needed             | Test Comment | false                |

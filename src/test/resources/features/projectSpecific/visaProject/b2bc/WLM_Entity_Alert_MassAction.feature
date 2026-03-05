@@ -11,7 +11,7 @@ Feature: Verify Alert workflow with Mass Actions
     When I perform the complete alert creation for "3" alerts using adhoc lookup with the following fields:
       | field               | value                |
       | Processing Group    | WLM Processing Group |
-      | Data Source         | B2BCEntity           |
+      | Data Source         | EntityB2BC           |
       | delta_record_flag   | Y                    |
       | subject_name        | Shahabuddin DELAWAR  |
       | organization        | B2BC                 |

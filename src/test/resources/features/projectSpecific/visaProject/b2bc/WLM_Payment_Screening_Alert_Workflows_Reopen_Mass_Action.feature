@@ -9,7 +9,7 @@ Feature: Verify Alert workflow with Mass Actions
     When I perform the complete alert creation for "2" alerts using adhoc lookup with the following fields:
       | field               | value                |
       | Processing Group    | WLM Processing Group |
-      | Data Source         | B2BCPayment          |
+      | Data Source         | PaymentB2BC          |
       | businessunit        | B2BC                 |
       | caasmessagetype     | PaymentScanRequest   |
       | messageinstructions | Anthony George CENCI |
