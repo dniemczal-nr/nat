@@ -13,6 +13,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.stream.Collectors;
 
 public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManualPage> {
 
@@ -3280,6 +3281,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(checkNameTextBox);
         checkNameTextBox.sendKeys(checkName,Keys.ENTER);
         checkNameTextBox.click();
+    }
+
+    public List<String> getDetectionDetailsForLiveMonitoring(String fieldName) {
+        String columnName = String.format("//table[@id='PF__Detection_listTable']//tbody//tr/td[position() = count(//table[@id='PF__Detection_listTable']//thead//tr/th[a[normalize-space(text())='%s']]/preceding-sibling::th) + 1 ]", fieldName);
+        waits.waitForElementVisibility(By.xpath(columnName));
+        List<WebElement> liveMonitoringDetectionDetail = driver.findElements(By.xpath(columnName));
+        return liveMonitoringDetectionDetail.stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
 }

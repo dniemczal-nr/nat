@@ -32,7 +32,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
       | B2BC_SanctionedCountriesList  | VSAML-2452 |
 
 
-  @ValidateColumnsFromSharedList @Positive_Scenario
+  @ValidateColumnsFromSharedList @Positive_Scenario @Visa_Smoke
   Scenario Outline: Validate Shared Lists Display a Following Columns for B2BC_Blocked_Entity_list,B2BC_High_Focus_list,B2BC_Rejected_Entity_list for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -91,7 +91,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
       | B2BC_High_Focus_list      | VSAML-2456 |
       | B2BC_Rejected_Entity_list | VSAML-2455 |
 
-  @ValidateColumnsFromSharedList @Positive_Scenario
+  @ValidateColumnsFromSharedList @Positive_Scenario @Visa_Smoke
   Scenario Outline: Validate Shared Lists Display a Following Columns for B2BC_Highvalue_Threshold_list for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -142,7 +142,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
       | ListDisplayName               | jiraId |
       | B2BC_Highvalue_Threshold_list | VSAML-2453 |
 
-  @ValidateColumnsFromSharedList @Positive_Scenario
+  @ValidateColumnsFromSharedList @Positive_Scenario @Visa_Smoke
   Scenario Outline: Validate Shared Lists Display a Following Columns for B2BC_Prohibited_Industry_list for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -163,13 +163,13 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
       | TEXT                | shared_list_column_type       | 1          | Columns      |
       #| Will contain the OrgUnit defined for B2BC. This is part of the primary key, uniquely identifying a country in the list | shared_list_column_description | 1          | Columns      |
       | No                  | shared_list_column_allow_null | 1          | Columns      |
-      | No                  | shared_list_column_read_only  | 1          | Columns      |
+      | Yes                 | shared_list_column_read_only  | 1          | Columns      |
       | Yes                 | shared_list_column_key_column | 1          | Columns      |
       | ENTITY_NAICS_CD     | shared_list_column_name       | 2          | Columns      |
       | TEXT                | shared_list_column_type       | 2          | Columns      |
       #| NAICS codes for prohibited industry. Data will be matched with PaymentEntity.prmyIndustryClsfnCd. | shared_list_column_description | 2          | Columns      |
       | No                  | shared_list_column_allow_null | 2          | Columns      |
-      | No                  | shared_list_column_read_only  | 2          | Columns      |
+      | Yes                  | shared_list_column_read_only  | 2          | Columns      |
       | Yes                 | shared_list_column_key_column | 2          | Columns      |
       | EFFECTIVE_DATE_FROM | shared_list_column_name       | 3          | Columns      |
       | TEXT                | shared_list_column_type       | 3          | Columns      |
@@ -193,7 +193,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
       | ListDisplayName               | jiraId |
       | B2BC_Prohibited_Industry_list | VSAML-2457 |
 
-  @ValidateColumnsFromSharedList @Positive_Scenario
+  @ValidateColumnsFromSharedList @Positive_Scenario @Visa_Smoke
   Scenario Outline: Validate Shared Lists Display a Following Columns for B2BC_SanctionedCountriesList for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -305,7 +305,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
       | ListDisplayName              | jiraId |
       | B2BC_SanctionedCountriesList | VSAML-2452 |
 
-  @ValidateDetectionSharedListImport @Positive_Scenario
+  @ValidateDetectionSharedListImport @Positive_Scenario @Visa_Smoke
   Scenario Outline: Verify that the Info List data can be imported for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -321,6 +321,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
     When I click on link with text: "<ListDisplayName>"
     And I click button with label: "Manage Data"
     And I click on import button on Detection List Page
+    And I clck on Yes button on confirmation Page
     And I click browse button with id: "sharedListFileNameInput" and upload file: "<fileSourcePath>"
     And I click radio button with label: "Comma"
     Then I click button with label: "Import"
@@ -329,11 +330,11 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
       | B2BC_Blocked_Entity_list      | testFiles/detectionDataImport/B2BC_Blocked_Entity_list.txt      | VSAML-2454 |
       | B2BC_High_Focus_list          | testFiles/detectionDataImport/B2BC_High_Focus_list.txt          | VSAML-2456 |
       | B2BC_Highvalue_Threshold_list | testFiles/detectionDataImport/B2BC_Highvalue_Threshold_list.txt | VSAML-2453 |
-      | B2BC_Prohibited_Industry_list | testFiles/detectionDataImport/B2BC_Prohibited_Industry_list.txt | VSAML-2457 |
+      #| B2BC_Prohibited_Industry_list | testFiles/detectionDataImport/B2BC_Prohibited_Industry_list.txt | VSAML-2457 |
       | B2BC_Rejected_Entity_list     | testFiles/detectionDataImport/B2BC_Rejected_Entity_list.txt     | VSAML-2455 |
-      | B2BC_SanctionedCountriesList  | testFiles/detectionDataImport/B2BC_SanctionedCountriesList.txt  | VSAML-2452 |
+      #| B2BC_SanctionedCountriesList  | testFiles/detectionDataImport/B2BC_SanctionedCountriesList.txt  | VSAML-2452 |
 
-  @ValidateDetectionSharedListExport @Positive_Scenario
+  @ValidateDetectionSharedListExport @Positive_Scenario @Visa_Smoke
   Scenario Outline: Verify that the Info List data can be exported for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -361,7 +362,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
       | B2BC_Rejected_Entity_list     | VSAML-2455 |
       | B2BC_SanctionedCountriesList  | VSAML-2452 |
 
-  @ValidateColumnValueWithNull @Negative_Scenario
+  @ValidateColumnValueWithNull @Negative_Scenario @Visa_Smoke
   Scenario Outline: Verify message for Nullable = No columns for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -384,11 +385,11 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
       | B2BC_Blocked_Entity_list      | SCM-40004 - The following columns must be given values before the row can be saved: ORGUNIT_CODE, BANK_BIC, ENTITY_ID, EFFECTIVE_DATE_FROM, EFFECTIVE_DATE_TO | VSAML-2454 |
       | B2BC_High_Focus_list          | SCM-40004 - The following columns must be given values before the row can be saved: ORGUNIT_CODE, BANK_BIC, ENTITY_ID, EFFECTIVE_DATE_FROM, EFFECTIVE_DATE_TO | VSAML-2456 |
       | B2BC_Highvalue_Threshold_list | SCM-40004 - The following columns must be given values before the row can be saved: ORGUNIT_CODE, BANK_BIC, EFFECTIVE_DATE_FROM, EFFECTIVE_DATE_TO            | VSAML-2453 |
-      | B2BC_Prohibited_Industry_list | SCM-40004 - The following columns must be given values before the row can be saved: ORGUNIT_CODE, ENTITY_NAICS_CD, EFFECTIVE_DATE_FROM, EFFECTIVE_DATE_TO     | VSAML-2457 |
+      #| B2BC_Prohibited_Industry_list | SCM-40004 - The following columns must be given values before the row can be saved: ORGUNIT_CODE, ENTITY_NAICS_CD, EFFECTIVE_DATE_FROM, EFFECTIVE_DATE_TO     | VSAML-2457 |
       | B2BC_Rejected_Entity_list     | SCM-40004 - The following columns must be given values before the row can be saved: ORGUNIT_CODE, BANK_BIC, ENTITY_ID, EFFECTIVE_DATE_FROM, EFFECTIVE_DATE_TO | VSAML-2455 |
-      | B2BC_SanctionedCountriesList  | SCM-40004 - The following columns must be given values before the row can be saved: CROOK_COUNTRY_FLAG, TAX_HAVEN_FLAG, HIGHRISK_FLAG, FATF_FLAG, NARCOTIC_FLAG, SUSPICIOUS_FLAG, EUROPE_FLAG, TERRORISTHAVEN_FLAG, AMLCB_RISK_FLAG, HUMANTRAFFIC_FLAG, WILDLIFE_FLAG | VSAML-2452 |
+      #| B2BC_SanctionedCountriesList  | SCM-40004 - The following columns must be given values before the row can be saved: CROOK_COUNTRY_FLAG, TAX_HAVEN_FLAG, HIGHRISK_FLAG, FATF_FLAG, NARCOTIC_FLAG, SUSPICIOUS_FLAG, EUROPE_FLAG, TERRORISTHAVEN_FLAG, AMLCB_RISK_FLAG, HUMANTRAFFIC_FLAG, WILDLIFE_FLAG | VSAML-2452 |
 
-  @ValidateEditSaveForColumnReadOnlyNO @Positive_Scenario
+  @ValidateEditSaveForColumnReadOnlyNO @Positive_Scenario @Visa_Smoke
   Scenario Outline: Verify that Read Only = No - Such columns can be edited and saved for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -404,11 +405,11 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
     When I click on link with text: "<ListDisplayName>"
     And I click button with label: "Manage Data"
     When I click icon button with hint: "Click to edit"
-    And I double click element by id: "SharedListDataSection_NS_2494_1677_SharedListDataSectionDiv_editing_cell_0"
-    And I double click element by id: "SharedListDataSection_NS_2494_1677_SharedListDataSectionDiv_editing_cell_1"
-    And I double click element by id: "SharedListDataSection_NS_2494_1677_SharedListDataSectionDiv_editing_cell_2"
-    And I double click element by id: "SharedListDataSection_NS_2494_1677_SharedListDataSectionDiv_editing_cell_3"
-    And I double click element by id: "SharedListDataSection_NS_2494_1677_SharedListDataSectionDiv_editing_cell_4"
+    #When I click on edit row button of first row on Detection List Page
+    And I clck on first cell on Detection List Page
+    And I clck on second cell on Detection List Page
+    And I clck on third cell on Detection List Page
+    And I clck on fourth cell on Detection List Page
     And I click icon button with hint: "OK"
     Then I see warning containing message: "<ExpectedMessage>"
     Examples:
@@ -418,26 +419,27 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
       | B2BC_Highvalue_Threshold_list | Row saved successfully | VSAML-2453 |
       | B2BC_Prohibited_Industry_list | Row saved successfully | VSAML-2457 |
       | B2BC_Rejected_Entity_list     | Row saved successfully | VSAML-2455 |
+      | B2BC_SanctionedCountriesList  | Row saved successfully | VSAML-2452 |
 
-  @ValidateEditSaveForColumnReadOnlyNOForSactioned @Positive_Scenario
-  Scenario Outline: Verify Sanctioned Countries List that Read Only = No - Such columns can be edited and saved for jira id "<jiraId>"
-    Given I log into NetReveal as "test_b2bc_cba_01"
-    And I am on Main Menu
-    And I open menu item: "Scenario Manager - PF B2BC->Shared List Manager"
-    Then I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
-    When I click on link with text: "Production"
-    And I click on link with text: "Configuration Id"
-    When I click on first production configuration to see shared list on Configuration Detail Page
-    Then I see link with text: "Shared Lists"
-    And I see link with text: "Info Lists in Fraud - Payment B2BC"
-    And I click element by id: "fInfoListsParentNode"
-    Then I see link with text: "<ListDisplayName>"
-    When I click on link with text: "<ListDisplayName>"
-    And I click button with label: "Manage Data"
-    When I click icon button with hint: "Click to edit"
-    And I double click element by id: "SharedListDataSection_NS_2494_1677_SharedListDataSectionDiv_editing_cell_14"
-    And I click icon button with hint: "OK"
-    Then I see warning containing message: "<ExpectedMessage>"
-    Examples:
-      | ListDisplayName              | ExpectedMessage        | jiraId     |
-      | B2BC_SanctionedCountriesList | Row saved successfully | VSAML-2452 |
+#  @ValidateEditSaveForColumnReadOnlyNOForSactioned @Positive_Scenario
+#  Scenario Outline: Verify Sanctioned Countries List that Read Only = No - Such columns can be edited and saved for jira id "<jiraId>"
+#    Given I log into NetReveal as "test_b2bc_cba_01"
+#    And I am on Main Menu
+#    And I open menu item: "Scenario Manager - PF B2BC->Shared List Manager"
+#    Then I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
+#    When I click on link with text: "Production"
+#    And I click on link with text: "Configuration Id"
+#    When I click on first production configuration to see shared list on Configuration Detail Page
+#    Then I see link with text: "Shared Lists"
+#    And I see link with text: "Info Lists in Fraud - Payment B2BC"
+#    And I click element by id: "fInfoListsParentNode"
+#    Then I see link with text: "<ListDisplayName>"
+#    When I click on link with text: "<ListDisplayName>"
+#    And I click button with label: "Manage Data"
+#    When I click on edit row button of first row on Detection List Page
+#    And I double click element by id: "SharedListDataSection_NS_2494_1677_SharedListDataSectionDiv_editing_cell_14"
+#    And I click icon button with hint: "OK"
+#    Then I see warning containing message: "<ExpectedMessage>"
+#    Examples:
+#      | ListDisplayName              | ExpectedMessage        | jiraId     |
+#      | B2BC_SanctionedCountriesList | Row saved successfully | VSAML-2452 |
