@@ -349,47 +349,68 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
                 System.out.println("DEBUG: Element is visible, scrolling into view...");
                 ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", messageIdField);
 
-                // Clear the field first
-                System.out.println("DEBUG: Clearing field first...");
-                ((JavascriptExecutor) driver).executeScript("arguments[0].value='';", messageIdField);
+                // Try clearing and setting value using Selenium first (more reliable)
+                boolean valueSetSuccessfully = false;
+                try {
+                    System.out.println("DEBUG: Attempting to set value using Selenium sendKeys...");
+                    messageIdField.clear();
+                    Thread.sleep(300);
+                    messageIdField.sendKeys(txnId);
+                    Thread.sleep(300);
 
-                System.out.println("DEBUG: Setting transaction ID using JavaScript: " + txnId);
-                ((JavascriptExecutor) driver).executeScript("arguments[0].value=arguments[1];", messageIdField, txnId);
+                    String actualValue = messageIdField.getAttribute("value");
+                    System.out.println("DEBUG: Selenium approach - field value: " + actualValue);
 
-                // Verify the value was set
-                String actualValue = (String) ((JavascriptExecutor) driver).executeScript("return arguments[0].value;", messageIdField);
-                System.out.println("DEBUG: Verified field value: " + actualValue);
-
-                if (!txnId.equals(actualValue)) {
-                    System.out.println("WARNING: Value mismatch! Expected: " + txnId + ", Got: " + actualValue);
+                    if (txnId.equals(actualValue)) {
+                        System.out.println("✅ Value set successfully using Selenium sendKeys");
+                        valueSetSuccessfully = true;
+                    }
+                } catch (Exception e) {
+                    System.out.println("⚠️ Selenium sendKeys failed: " + e.getMessage());
                 }
 
-                System.out.println("DEBUG: Triggering input event to activate auto-filter...");
+                // Fallback to JavaScript if Selenium didn't work
+                if (!valueSetSuccessfully) {
+                    System.out.println("DEBUG: Falling back to JavaScript approach...");
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].value='';", messageIdField);
+                    Thread.sleep(200);
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].value=arguments[1];", messageIdField, txnId);
+
+                    String actualValue = (String) ((JavascriptExecutor) driver).executeScript("return arguments[0].value;", messageIdField);
+                    System.out.println("DEBUG: JavaScript approach - field value: " + actualValue);
+
+                    if (txnId.equals(actualValue)) {
+                        System.out.println("✅ Value set successfully using JavaScript");
+                        valueSetSuccessfully = true;
+                    }
+                }
+
+                if (!valueSetSuccessfully) {
+                    System.out.println("❌ FAILED to set value in field!");
+                    throw new AssertionError("Could not set transaction ID value in Message ID field");
+                }
+
+                // Trigger events to activate filter
+                System.out.println("DEBUG: Triggering filter activation events...");
                 ((JavascriptExecutor) driver).executeScript(
-                        "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));"
+                        "arguments[0].focus();"
+                                + "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));"
                                 + "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));"
-                                + "arguments[0].dispatchEvent(new Event('keyup', { bubbles: true }));",
+                                + "arguments[0].dispatchEvent(new Event('keyup', { bubbles: true }));"
+                                + "arguments[0].blur();",
                         messageIdField
                 );
 
-                // Give the UI a moment to react to the events
-                System.out.println("DEBUG: Waiting 500ms for UI to react...");
+                // Wait for filter to apply
+                System.out.println("DEBUG: Waiting 2 seconds for filter to apply...");
                 try {
-                    Thread.sleep(500);
+                    Thread.sleep(2000);
                 } catch (InterruptedException ie) {
                     Thread.currentThread().interrupt();
                 }
 
-                System.out.println("DEBUG: Waiting for table processing after filter activation...");
+                System.out.println("DEBUG: Waiting for table processing...");
                 waits.waitForProcessingToFinish(processingTable);
-
-                // Additional wait to ensure table is fully updated
-                System.out.println("DEBUG: Waiting additional 1 second for table to stabilize...");
-                try {
-                    Thread.sleep(1000);
-                } catch (InterruptedException ie) {
-                    Thread.currentThread().interrupt();
-                }
 
                 System.out.println("✅ Successfully inserted and filtered for transaction ID on attempt " + attempt);
                 System.out.println("Inserted Message ID: " + txnId);
@@ -482,47 +503,68 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
                 System.out.println("DEBUG: Element is visible, scrolling into view...");
                 ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", messageIdField);
 
-                // Clear the field first
-                System.out.println("DEBUG: Clearing field first...");
-                ((JavascriptExecutor) driver).executeScript("arguments[0].value='';", messageIdField);
+                // Try clearing and setting value using Selenium first (more reliable)
+                boolean valueSetSuccessfully = false;
+                try {
+                    System.out.println("DEBUG: Attempting to set value using Selenium sendKeys...");
+                    messageIdField.clear();
+                    Thread.sleep(300);
+                    messageIdField.sendKeys(txnId);
+                    Thread.sleep(300);
 
-                System.out.println("DEBUG: Setting transaction ID using JavaScript: " + txnId);
-                ((JavascriptExecutor) driver).executeScript("arguments[0].value=arguments[1];", messageIdField, txnId);
+                    String actualValue = messageIdField.getAttribute("value");
+                    System.out.println("DEBUG: Selenium approach - field value: " + actualValue);
 
-                // Verify the value was set
-                String actualValue = (String) ((JavascriptExecutor) driver).executeScript("return arguments[0].value;", messageIdField);
-                System.out.println("DEBUG: Verified field value: " + actualValue);
-
-                if (!txnId.equals(actualValue)) {
-                    System.out.println("WARNING: Value mismatch! Expected: " + txnId + ", Got: " + actualValue);
+                    if (txnId.equals(actualValue)) {
+                        System.out.println("✅ Value set successfully using Selenium sendKeys");
+                        valueSetSuccessfully = true;
+                    }
+                } catch (Exception e) {
+                    System.out.println("⚠️ Selenium sendKeys failed: " + e.getMessage());
                 }
 
-                System.out.println("DEBUG: Triggering input event to activate auto-filter...");
+                // Fallback to JavaScript if Selenium didn't work
+                if (!valueSetSuccessfully) {
+                    System.out.println("DEBUG: Falling back to JavaScript approach...");
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].value='';", messageIdField);
+                    Thread.sleep(200);
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].value=arguments[1];", messageIdField, txnId);
+
+                    String actualValue = (String) ((JavascriptExecutor) driver).executeScript("return arguments[0].value;", messageIdField);
+                    System.out.println("DEBUG: JavaScript approach - field value: " + actualValue);
+
+                    if (txnId.equals(actualValue)) {
+                        System.out.println("✅ Value set successfully using JavaScript");
+                        valueSetSuccessfully = true;
+                    }
+                }
+
+                if (!valueSetSuccessfully) {
+                    System.out.println("❌ FAILED to set value in field!");
+                    throw new AssertionError("Could not set transaction ID value in Message ID field");
+                }
+
+                // Trigger events to activate filter
+                System.out.println("DEBUG: Triggering filter activation events...");
                 ((JavascriptExecutor) driver).executeScript(
-                        "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));"
+                        "arguments[0].focus();"
+                                + "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));"
                                 + "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));"
-                                + "arguments[0].dispatchEvent(new Event('keyup', { bubbles: true }));",
+                                + "arguments[0].dispatchEvent(new Event('keyup', { bubbles: true }));"
+                                + "arguments[0].blur();",
                         messageIdField
                 );
 
-                // Give the UI a moment to react to the events
-                System.out.println("DEBUG: Waiting 500ms for UI to react...");
+                // Wait for filter to apply
+                System.out.println("DEBUG: Waiting 2 seconds for filter to apply...");
                 try {
-                    Thread.sleep(500);
+                    Thread.sleep(2000);
                 } catch (InterruptedException ie) {
                     Thread.currentThread().interrupt();
                 }
 
-                System.out.println("DEBUG: Waiting for table processing after filter activation...");
+                System.out.println("DEBUG: Waiting for table processing...");
                 waits.waitForProcessingToFinish(processingTable);
-
-                // Additional wait to ensure table is fully updated
-                System.out.println("DEBUG: Waiting additional 1 second for table to stabilize...");
-                try {
-                    Thread.sleep(1000);
-                } catch (InterruptedException ie) {
-                    Thread.currentThread().interrupt();
-                }
 
                 System.out.println("✅ Successfully inserted and filtered for transaction ID on attempt " + attempt);
                 System.out.println("Remembered Message ID: " + txnId);
