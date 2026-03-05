@@ -208,13 +208,13 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     private WebElement priorityField;
 
     // Panel labels for optimized expansion
-    @FindBy(xpath = "//a[contains(@id,'WLM_AlertsSearch_LinkedTo_Static')]")
+    @FindBy(xpath = "//a[contains(@id,'SNB_WLM_AlertsSearch__WLM_AlertsSearch_LinkedTo_Static')]")
     private WebElement linkedToLabel;
 
-    @FindBy(xpath = "//a[contains(@id,'WLM_AlertsSearch_SupplementaryAttr_Static')]")
+    @FindBy(xpath = "//a[contains(@id,'SNB_WLM_AlertsSearch__WLM_AlertsSearch_SupplementaryAttr_Static')]")
     private WebElement supplementaryAttributesLabel;
 
-    @FindBy(xpath = "//a[contains(@id,'SNB_Attributes_Static')]")
+    @FindBy(xpath = "//a[contains(@id,'SNB_WLM_AlertsSearch__SNB_Attributes_Static')]")
     private WebElement snbAttributesLabel;
 
     public void clickSearch() {
@@ -858,50 +858,79 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     }
 
     private void expandPanelsUsingHelper() {
-        MyAlerts.expandPanelsConcurrently(
-                () -> {
-                    try {
-                        // Expand main Search My Alerts section if collapsed
-                        if (!searchAlertId.isDisplayed()) {
-                            waits.waitForElementToBeClickableAndClick(searchMyAlertsExpandArrow, 2);
+        System.out.println("DEBUG: Starting expandPanelsUsingHelper for My Alerts (OPTIMIZED version)");
+        long startTime = System.currentTimeMillis();
+
+        // Based on working method from GenericStepDefs.iMaximiseSearchMyAlertsSection()
+        // Expand main section first
+        try {
+            String mainSectionXpath = "//*[@id=\"outerSectionSNB_WLM_MyAlertsSearch\"]/div[1]/span";
+            waits.waitForElementVisibility(By.xpath(mainSectionXpath), 2);
+            WebElement mainSection = driver.findElement(By.xpath(mainSectionXpath));
+            if (mainSection.getAttribute("class") != null && mainSection.getAttribute("class").contains("ab-collapse")) {
+                System.out.println("DEBUG: Expanding main Search My Alerts section");
+                mainSection.click();
+                // Short wait for animation - panel expansion doesn't trigger processing indicator
+                try {
+                    Thread.sleep(300);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("DEBUG: Main section already expanded or not found: " + e.getMessage());
+        }
+
+        // Expand sub-panels using the PROVEN approach with CSS class checking
+        String[] panelIds = {
+                "WLM_AlertsSearch_LinkedTo_Static",
+                "WLM_AlertsSearch_SupplementaryAttr_Static"
+        };
+
+        for (String panelId : panelIds) {
+            By panelBy = By.id(panelId);
+            int attempts = 0;
+            while (attempts < 3) {
+                try {
+                    System.out.println("DEBUG: Attempting to expand panel: " + panelId + " (attempt " + (attempts + 1) + ")");
+                    waits.waitForElementVisibility(panelBy, 2);
+                    WebElement panel = driver.findElement(panelBy);
+                    String panelClass = panel.getAttribute("class");
+                    System.out.println("DEBUG: Panel " + panelId + " class: " + panelClass);
+
+                    if (panelClass != null && panelClass.contains("collapsed")) {
+                        System.out.println("DEBUG: Panel " + panelId + " is collapsed, clicking to expand...");
+                        panel.click();
+                        // Short wait for CSS animation - panel expansion is instant, no processing needed
+                        try {
+                            Thread.sleep(200);
+                        } catch (InterruptedException ie) {
+                            Thread.currentThread().interrupt();
                         }
-                    } catch (Exception ignored) {
-                        // Ignore
+                        System.out.println("DEBUG: Panel " + panelId + " expanded successfully");
+                    } else {
+                        System.out.println("DEBUG: Panel " + panelId + " already expanded");
                     }
-                },
-                () -> {
-                    try {
-                        waits.waitForElementToBeClickableAndClick(linkedToLabel, 2);
-                    } catch (Exception ignored) {
-                        // Ignore
+                    break; // success
+                } catch (org.openqa.selenium.TimeoutException e) {
+                    attempts++;
+                    System.out.println("DEBUG: Panel " + panelId + " not found, attempt " + attempts + " of 3");
+                    if (attempts < 3) {
+                        try {
+                            Thread.sleep(300);
+                        } catch (InterruptedException ie) {
+                            Thread.currentThread().interrupt();
+                        }
                     }
-                },
-                () -> {
-                    try {
-                        waits.waitForElementToBeClickableAndClick(supplementaryAttributesLabel, 2);
-                    } catch (Exception ignored) {
-                        // Ignore - this panel might not always be present or might be empty
-                    }
-                },
-                null, // SNB Attributes panel doesn't exist in My Alerts (only in All Alerts)
-                () -> {
-                    try {
-                        return searchAlertId != null && searchAlertId.isDisplayed();
-                    } catch (Exception e) {
-                        return false;
-                    }
-                },
-                () -> {
-                    try {
-                        return caseNameFieldInLinkedToSection != null && caseNameFieldInLinkedToSection.isDisplayed();
-                    } catch (Exception e) {
-                        return false;
-                    }
-                },
-                null, // Don't verify Supplementary Attributes - panel might be empty
-                null, // No SNB Attributes panel in My Alerts
-                2 // Reduced timeout from 5 to 2 seconds for faster execution
-        );
+                } catch (Exception e) {
+                    System.out.println("DEBUG: Error expanding panel " + panelId + ": " + e.getMessage());
+                    break;
+                }
+            }
+        }
+
+        long endTime = System.currentTimeMillis();
+        System.out.println("DEBUG: expandPanelsUsingHelper completed (OPTIMIZED) in " + (endTime - startTime) + " ms");
     }
 
     private void setTextField(WebElement element, String value) {
@@ -972,3 +1001,4 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         }
     }
 }
+

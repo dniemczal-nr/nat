@@ -15,6 +15,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
     private static final String XPATH_SECTION_TO_EXPAND = "//span[contains(@class,'minMaxButton ab-collapse')]";
     private static final String XPATH_MESSAGE_ID_FILTER = "//input[@id='SNB_WLM_TransactionWorklist_SelectedActiveTransactions_interactiveListTable_WLM_SelectedTransactions_MessageID_filterCell_0']";
+    private static final String XPATH_MESSAGE_ID_FILTER_ALL_TRANSACTIONS = "//input[@id='SNB_WLM_TransactionWorklist_SelectedTransactions_interactiveListTable_WLM_SelectedTransactions_MessageID_filterCell_0']";
     private static final String XPATH_COLUMN_CHECKBOX_TEMPLATE = "//span[text()='%s']/preceding-sibling::input";
     private static final String XPATH_COLUMN_LABEL_TEMPLATE = "//div[text()=\"%s\"]";
     private static final String XPATH_NO_OF_ALERTS_FIRST = "(//td[@class='NO_OF_ALERTS sorting_1']/a)[1]";
@@ -305,33 +306,63 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
             try {
                 System.out.println("DEBUG: Attempt " + attempt + " - Finding message ID field...");
 
-                WebElement messageIdField;
+                WebElement messageIdField = null;
+                String usedXPath = "UNKNOWN";
+
+                // Try filter in All Transactions table first
                 try {
-                    System.out.println("DEBUG: Attempting to find message ID field using primary XPath: " + XPATH_MESSAGE_ID_INPUT);
-                    messageIdField = driver.findElement(By.xpath(XPATH_MESSAGE_ID_INPUT));
-                    System.out.println("DEBUG: Successfully found message ID field using primary XPath");
+                    System.out.println("DEBUG: Attempting to find Message ID filter in All Transactions table");
+                    messageIdField = driver.findElement(By.xpath(XPATH_MESSAGE_ID_FILTER_ALL_TRANSACTIONS));
+                    usedXPath = "XPATH_MESSAGE_ID_FILTER_ALL_TRANSACTIONS (table filter)";
+                    System.out.println("DEBUG: Successfully found Message ID filter in All Transactions table");
                 } catch (NoSuchElementException e) {
-                    System.out.println("DEBUG: Primary XPath failed, trying alternative XPath: " + XPATH_MESSAGE_ID_ALERT_SEARCH);
-                    messageIdField = driver.findElement(By.xpath(XPATH_MESSAGE_ID_ALERT_SEARCH));
-                    System.out.println("DEBUG: Successfully found message ID field using alternative XPath");
+                    System.out.println("DEBUG: All Transactions table filter not found, trying Active Transactions filter");
+
+                    // Try filter in Active Transactions table
+                    try {
+                        messageIdField = driver.findElement(By.xpath(XPATH_MESSAGE_ID_FILTER));
+                        usedXPath = "XPATH_MESSAGE_ID_FILTER (table filter)";
+                        System.out.println("DEBUG: Successfully found Message ID filter in Active Transactions table");
+                    } catch (NoSuchElementException ex2) {
+                        System.out.println("DEBUG: Active Transactions filter not found, trying parameter field");
+
+                        // Try parameter field (primary)
+                        try {
+                            messageIdField = driver.findElement(By.xpath(XPATH_MESSAGE_ID_INPUT));
+                            usedXPath = "XPATH_MESSAGE_ID_INPUT (parameter field)";
+                            System.out.println("DEBUG: Successfully found message ID parameter field using primary XPath");
+                        } catch (NoSuchElementException ex3) {
+                            // Try parameter field (alternative)
+                            System.out.println("DEBUG: Primary parameter field not found, trying alternative XPath");
+                            messageIdField = driver.findElement(By.xpath(XPATH_MESSAGE_ID_ALERT_SEARCH));
+                            usedXPath = "XPATH_MESSAGE_ID_ALERT_SEARCH (alternative parameter field)";
+                            System.out.println("DEBUG: Successfully found message ID field using alternative XPath");
+                        }
+                    }
                 }
+
+                System.out.println("DEBUG: Using XPath: " + usedXPath);
 
                 System.out.println("DEBUG: Waiting for element visibility...");
                 waits.waitForElementVisibility(messageIdField);
 
-                System.out.println("DEBUG: Element is visible, clearing field...");
-                messageIdField.clear();
+                System.out.println("DEBUG: Element is visible, scrolling into view...");
+                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", messageIdField);
 
-                System.out.println("DEBUG: Inserting transaction ID: " + txnId);
-                messageIdField.sendKeys(txnId);
+                System.out.println("DEBUG: Setting transaction ID using JavaScript: " + txnId);
+                ((JavascriptExecutor) driver).executeScript("arguments[0].value=arguments[1];", messageIdField, txnId);
 
-                System.out.println("DEBUG: Sending ENTER key to trigger search...");
-                messageIdField.sendKeys(Keys.ENTER);
+                System.out.println("DEBUG: Triggering input event to activate auto-filter...");
+                ((JavascriptExecutor) driver).executeScript(
+                        "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));"
+                                + "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
+                        messageIdField
+                );
 
-                System.out.println("DEBUG: Waiting for table processing after search...");
+                System.out.println("DEBUG: Waiting for table processing after filter activation...");
                 waits.waitForProcessingToFinish(processingTable);
 
-                System.out.println("✅ Successfully inserted and searched for transaction ID on attempt " + attempt);
+                System.out.println("✅ Successfully inserted and filtered for transaction ID on attempt " + attempt);
                 System.out.println("Inserted Message ID: " + txnId);
                 return; // Success - exit method
 
@@ -379,33 +410,63 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
             try {
                 System.out.println("DEBUG: Attempt " + attempt + " - Finding message ID field...");
 
-                WebElement messageIdField;
+                WebElement messageIdField = null;
+                String usedXPath = "UNKNOWN";
+
+                // Try filter in All Transactions table first
                 try {
-                    System.out.println("DEBUG: Attempting to find message ID field using primary XPath: " + XPATH_MESSAGE_ID_INPUT);
-                    messageIdField = driver.findElement(By.xpath(XPATH_MESSAGE_ID_INPUT));
-                    System.out.println("DEBUG: Successfully found message ID field using primary XPath");
+                    System.out.println("DEBUG: Attempting to find Message ID filter in All Transactions table");
+                    messageIdField = driver.findElement(By.xpath(XPATH_MESSAGE_ID_FILTER_ALL_TRANSACTIONS));
+                    usedXPath = "XPATH_MESSAGE_ID_FILTER_ALL_TRANSACTIONS (table filter)";
+                    System.out.println("DEBUG: Successfully found Message ID filter in All Transactions table");
                 } catch (NoSuchElementException e) {
-                    System.out.println("DEBUG: Primary XPath failed, trying alternative XPath: " + XPATH_MESSAGE_ID_ALERT_SEARCH);
-                    messageIdField = driver.findElement(By.xpath(XPATH_MESSAGE_ID_ALERT_SEARCH));
-                    System.out.println("DEBUG: Successfully found message ID field using alternative XPath");
+                    System.out.println("DEBUG: All Transactions table filter not found, trying Active Transactions filter");
+
+                    // Try filter in Active Transactions table
+                    try {
+                        messageIdField = driver.findElement(By.xpath(XPATH_MESSAGE_ID_FILTER));
+                        usedXPath = "XPATH_MESSAGE_ID_FILTER (table filter)";
+                        System.out.println("DEBUG: Successfully found Message ID filter in Active Transactions table");
+                    } catch (NoSuchElementException ex2) {
+                        System.out.println("DEBUG: Active Transactions filter not found, trying parameter field");
+
+                        // Try parameter field (primary)
+                        try {
+                            messageIdField = driver.findElement(By.xpath(XPATH_MESSAGE_ID_INPUT));
+                            usedXPath = "XPATH_MESSAGE_ID_INPUT (parameter field)";
+                            System.out.println("DEBUG: Successfully found message ID parameter field using primary XPath");
+                        } catch (NoSuchElementException ex3) {
+                            // Try parameter field (alternative)
+                            System.out.println("DEBUG: Primary parameter field not found, trying alternative XPath");
+                            messageIdField = driver.findElement(By.xpath(XPATH_MESSAGE_ID_ALERT_SEARCH));
+                            usedXPath = "XPATH_MESSAGE_ID_ALERT_SEARCH (alternative parameter field)";
+                            System.out.println("DEBUG: Successfully found message ID field using alternative XPath");
+                        }
+                    }
                 }
+
+                System.out.println("DEBUG: Using XPath: " + usedXPath);
 
                 System.out.println("DEBUG: Waiting for element visibility...");
                 waits.waitForElementVisibility(messageIdField);
 
-                System.out.println("DEBUG: Element is visible, clearing field...");
-                messageIdField.clear();
+                System.out.println("DEBUG: Element is visible, scrolling into view...");
+                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", messageIdField);
 
-                System.out.println("DEBUG: Inserting transaction ID: " + txnId);
-                messageIdField.sendKeys(txnId);
+                System.out.println("DEBUG: Setting transaction ID using JavaScript: " + txnId);
+                ((JavascriptExecutor) driver).executeScript("arguments[0].value=arguments[1];", messageIdField, txnId);
 
-                System.out.println("DEBUG: Sending ENTER key to trigger search...");
-                messageIdField.sendKeys(Keys.ENTER);
+                System.out.println("DEBUG: Triggering input event to activate auto-filter...");
+                ((JavascriptExecutor) driver).executeScript(
+                        "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));"
+                                + "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
+                        messageIdField
+                );
 
-                System.out.println("DEBUG: Waiting for table processing after search...");
+                System.out.println("DEBUG: Waiting for table processing after filter activation...");
                 waits.waitForProcessingToFinish(processingTable);
 
-                System.out.println("✅ Successfully inserted and searched for transaction ID on attempt " + attempt);
+                System.out.println("✅ Successfully inserted and filtered for transaction ID on attempt " + attempt);
                 System.out.println("Remembered Message ID: " + txnId);
                 return; // Success - exit method
 
