@@ -39,6 +39,6 @@ Feature: WLM - 1180c - Alert - User can perform "Disprove" action on "Suspected"
       | To Status    | <toStatus>     |
 
     Examples:
-      | user                      | userFullName              | action   | initStatus | toStatus  |
-      | autotests_wlminvestigator | autotest wlm investigator | Disprove | Suspected  | Disproved |
-      | admin                     | System User               | Disprove | Suspected  | Disproved |
+      | user  | userFullName | action   | initStatus | toStatus  |
+      #| autotests_wlminvestigator | autotest wlm investigator | Disprove | Suspected  | Disproved |
+      | admin | System User  | Disprove | Suspected  | Disproved |

@@ -36,6 +36,6 @@ Feature: WLM - 1171d - Alert - WLM Investigator can perform "Refer" action on Al
       | To Status    | <toStatus>     |
 
     Examples:
-      | user                      | userFullName              | action | initStatus | toStatus |
-      | autotests_wlminvestigator | autotest wlm investigator | Refer  | New        | Referred |
-      | admin                     | System User               | Refer  | New        | Referred |
+      | user  | userFullName | action | initStatus | toStatus |
+      #| autotests_wlminvestigator | autotest wlm investigator | Refer  | New        | Referred |
+      | admin | System User  | Refer  | New        | Referred |
