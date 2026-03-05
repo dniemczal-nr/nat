@@ -399,7 +399,13 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
                 System.out.println("DEBUG: Inserting transaction ID: " + txnId);
                 messageIdField.sendKeys(txnId);
 
-                System.out.println("✅ Successfully inserted transaction ID on attempt " + attempt);
+                System.out.println("DEBUG: Sending ENTER key to trigger search...");
+                messageIdField.sendKeys(Keys.ENTER);
+
+                System.out.println("DEBUG: Waiting for table processing after search...");
+                waits.waitForProcessingToFinish(processingTable);
+
+                System.out.println("✅ Successfully inserted and searched for transaction ID on attempt " + attempt);
                 System.out.println("Remembered Message ID: " + txnId);
                 return; // Success - exit method
 
@@ -411,6 +417,17 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
                 }
                 // Wait a bit before retrying
                 waits.waitForMilliseconds(500);
+            } catch (Exception e) {
+                System.out.println("❌ Unexpected error on attempt " + attempt + ": " + e.getMessage());
+                if (attempt == maxAttempts) {
+                    throw new AssertionError("Failed to insert transaction ID after " + maxAttempts + " attempts", e);
+                }
+                // Wait a bit before retrying
+                try {
+                    Thread.sleep(500);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                }
             }
         }
     }
