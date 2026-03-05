@@ -16,7 +16,6 @@ import org.openqa.selenium.WebDriver;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -188,8 +187,9 @@ public class StepDefs {
                 .collect(Collectors.toSet());
 
         MenuItemHelper menuHelper = MenuItemHelper.initMenuItemHelper();
-        boolean allPresent = menuHelper.checkForMenuItemsPresence(new HashSet<>(expectedMenuItems));
-        boolean allAbsent = menuHelper.checkForMenuItemsAbsence(new HashSet<>(unexpectedMenuItems));
+        CommonNetRevealPage commonPage = CommonNetRevealPage.initCommonNetRevealPage();
+        boolean allPresent = menuHelper.checkForMenuItemsPresence(commonPage, expectedMenuItems);
+        boolean allAbsent = menuHelper.checkForMenuItemsAbsence(commonPage, unexpectedMenuItems);
         assertThat(allPresent && allAbsent).isTrue();
     }
 }
