@@ -18,7 +18,6 @@ Feature: Historical Disclosure Section - AUV9-753 - Check if Historical Disclosu
     Then I assert that table "MigratedDisclosures" contains headers and rows:
       | Disclosure Number | Disclosure Date | Organization Unit | Case Number |
       | 9902              | 04/03/2026      | GB                | C250409902  |
-
     And I take screenshot and save page source named "Historical Disclosure Section" and attach it to allure report
 
     Examples:
