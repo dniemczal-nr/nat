@@ -17,6 +17,7 @@ Feature: Historical Key Matching Information - AUV9-761 - Check if Historical Ke
     And I navigate to "Historical Data" tab on Customer Details Page
     And I click alert by ID "A211000001000" in Historical Data tab on Customer Details Page
     And I navigate to "Historical Key Matching Information" tab on Customer Details Page
+    And I wait until the table containing "AllMatches" in its id disappears
     Then I assert that table "AlertKeyMatchingInformation" contains headers and rows:
       | Label Details     | Subject Details              | Watchperson Details |
       | NAME              | AIB18 TEST1-5                |                     |

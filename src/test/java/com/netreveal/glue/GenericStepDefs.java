@@ -2551,6 +2551,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementToBeClickableAndClick(elementXpath);
     }
 
+    @When("I wait until the table containing {string} in its id disappears")
+    public void iWaitUntilTableContainingInItsIdDisappears(String idPart) {
+        utils.waitUntilTableWithIdPartIsNotVisible(idPart);
+    }
+
     @When("I click first link with title: {string}")
     public void iLinkClickFirstLinkWithTitle(String title) {
         By elementXpath = By.xpath("(//a[contains(@title,'" + title + "')])[1]");

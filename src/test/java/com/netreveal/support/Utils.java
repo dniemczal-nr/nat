@@ -1073,7 +1073,6 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void assertTableContainsRows(String tableIdentifier, DataTable gherkinTable) {
-        waits.waitForProcessingToFinish(processingTable);
         List<List<String>> cells = gherkinTable.cells();
         if (cells.isEmpty()) {
             throw new AssertionError("Empty Gherkin DataTable.");
@@ -1179,6 +1178,11 @@ public class Utils extends BasePage<Utils> {
             return "";
         }
         return s.replace('\u00A0', ' ').trim();
+    }
+
+    public boolean waitUntilTableWithIdPartIsNotVisible(String idFragment) {
+        By tableLocator = By.xpath("//table[contains(@id,'" + idFragment + "')]");
+        return wait.until(ExpectedConditions.invisibilityOfElementLocated(tableLocator));
     }
 
     private List<String> normalizeRow(List<String> row) {
