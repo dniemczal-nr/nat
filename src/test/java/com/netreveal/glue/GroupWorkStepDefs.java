@@ -160,6 +160,7 @@ public class GroupWorkStepDefs {
         simpleSupport.setAllAlerts(list);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillWlmViewSearchCriteria(simpleSupport.getAllAlerts(), list);
+        allAlertsPage.collapseSupplementaryAttributesLabel();
         allAlertsPage.clickSearch();
     }
 
@@ -1754,6 +1755,7 @@ public class GroupWorkStepDefs {
                 iAttachDocumentOnAlertDetailsPage();
                 comeBackToAllAlertsPage();
             }
+            allAlertsPage.clearFiltersFromMatchingAlertsTable();
         }
     }
 

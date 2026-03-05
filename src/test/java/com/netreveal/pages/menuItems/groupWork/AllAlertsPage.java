@@ -728,6 +728,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
+    public void collapseSupplementaryAttributesLabel() {
+        if (activeFlag.isDisplayed()) {
+            waits.waitForElementToBeClickableAndClick(supplementaryAttributesLabel);
+            waits.waitForElementInvisibility(activeFlag);
+        }
+    }
+
     private void expandAssignmentAttributesLabel() {
         if (!unassignedRadioButton.isDisplayed()) {
             waits.waitForElementToBeClickableAndClick(assignmentAttributesLabel);
