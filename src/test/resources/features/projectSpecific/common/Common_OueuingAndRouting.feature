@@ -46,13 +46,12 @@ Feature: [COMMON][P2][DNBPLATMIG-4625] Common - Oueuing and Routing
       | text            |
       | DNBPLATMIG-4625 |
 
-
   @DNBPLATMIG-4625_2
   Scenario Outline: Manage Expressions
     When I log into application by login: "<user>" and password: "password"
     And I select menu option: "Administration->Queuing and Routing->Manage Expressions" to call screen
     Then I see page with title: "Manage Expressions"
-    When I click icon button with hint: "Add new expression"
+    When I click button with label: "Add new expression" in section name: "Matching Expressions"
     And I enter random value to text field: "NAME" in popup section
     And I select value: "cmentity.WL_Trx_Alert.resource-key" from dropdown list with name: "CASE_MANAGEMENT_ENTITY_ID" in popup section
     And I click button with label: "Save" in popup section

@@ -15,12 +15,12 @@ Feature: AML - prerequirements
     When I log into application by login: "<user>" and password: "<password>"
     And I create new Alert with alertDescription: "<description>", type: "<type>", organizationUnit: "<orgUnit>", score: "99"
     And I logout from application
-
+#Dissable users that shouldn't be able to create alerts
     Examples:
       | user                           | password  | description       | type                      | orgUnit        |
       | dnb_aml_analyst                | Password1 | DNBPLATMIG-787    | AML - Manual              | Norway Eiendom |
       | dnb_aml_analyst                | Password1 | DNBPLATMIG-787    | AML - Manual              | Norway Eiendom |
-      | dnb_norwegian_aml_controller   | Password1 | DNBPLATMIG-2856   | AML - Suspicious Activity | Norway Eiendom |
+#      | dnb_norwegian_aml_controller   | Password1 | DNBPLATMIG-2856   | AML - Suspicious Activity | Norway Eiendom |
       | admin                          | password  | DNBPLATMIG-389    | AML - Manual              | Norway Eiendom |
       | admin                          | password  | DNBPLATMIG-1051   | AML - Suspicious Activity | Norway Eiendom |
       | admin                          | password  | DNBPLATMIG-529    | AML - Manual              | Norway Eiendom |
@@ -28,10 +28,10 @@ Feature: AML - prerequirements
       | admin                          | password  | DNBPLATMIG-760-2  | AML - Manual              | Norway Eiendom |
       | admin                          | password  | DNBPLATMIG-760-3  | AML - Manual              | Norway Eiendom |
       | admin                          | password  | DNBPLATMIG-1115   | AML - Suspicious Activity | Norway LC      |
-      | dnb_norwegian_aml_investigator | Password1 | DNBPLATMIG-493    | AML - Manual              | Norway Eiendom |
+#      | dnb_norwegian_aml_investigator | Password1 | DNBPLATMIG-493    | AML - Manual              | Norway Eiendom |
       | admin                          | password  | DNBPLATMIG-1068-1 | AML - Suspicious Activity | Norway LC      |
       | admin                          | password  | DNBPLATMIG-1068-2 | AML - Suspicious Activity | Norway LC      |
-      | dnb_aml_uk_invest              | Password1 | DNBPLATMIG-486    | AML - Manual              | UK SME         |
+#      | dnb_aml_uk_invest              | Password1 | DNBPLATMIG-486    | AML - Manual              | UK SME         |
       | admin                          | password  | DNBPLATMIG-2945   | AML - Manual              | Norway Eiendom |
 
   @aml_CreateCase

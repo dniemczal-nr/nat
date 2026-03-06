@@ -6405,4 +6405,27 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             }
         }
     }
+
+    @When("^I scroll to element with id: \"([^\"]*)\"$")
+    public void iScrollToElementWithId(String elementId) {
+        By locator = By.id(elementId);
+        WebElement element = utils.waitForElementVisibility(locator);
+
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        try {
+            js.executeScript("arguments[0].scrollIntoView({block:'center', inline:'nearest'});", element);
+        } catch (StaleElementReferenceException | JavascriptException e) {
+            // Re-acquire the element and try again
+            element = driver.findElement(locator);
+            try {
+                js.executeScript("arguments[0].scrollIntoView({block:'center', inline:'nearest'});", element);
+            } catch (Exception ex) {
+                // Fallback to Actions if JS still fails
+                new Actions(driver).moveToElement(element).perform();
+            }
+        } catch (ElementNotInteractableException e) {
+            // Fallback to Actions if the element isn't interactable
+            new Actions(driver).moveToElement(element).perform();
+        }
+    }
 }
