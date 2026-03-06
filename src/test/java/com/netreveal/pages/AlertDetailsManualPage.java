@@ -5,7 +5,9 @@ import com.util.Config;
 import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -947,7 +949,29 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void selectAlertAction(String action) {
         String path = "//span[text()='" + action + "']";
-        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+        By actionLocator = By.xpath(path);
+
+        // Try to click directly first (action might be already visible)
+        try {
+            WebElement actionElement = new WebDriverWait(driver, 2)
+                    .until(ExpectedConditions.elementToBeClickable(actionLocator));
+            actionElement.click();
+            return; // Success, no hover needed
+        } catch (TimeoutException e) {
+            // Action not immediately clickable, need to hover over Key Actions button first
+            logger.debug("Action not immediately visible, hovering over Key Actions button");
+        }
+
+        // Hover over Key Actions button to make dropdown visible
+        String keyActionsXpath = utils.getLocatorPropValue("XPATH_KEY_ACTION_BUTTON");
+        WebElement keyActionsButton = driver.findElement(By.xpath(keyActionsXpath));
+        new Actions(driver)
+                .moveToElement(keyActionsButton)
+                .pause(500) // Reduced from 3000ms to 500ms - just enough for dropdown to appear
+                .perform();
+
+        // Now click the action
+        waits.waitForElementToBeClickableAndClick(actionLocator);
     }
 
     private void keyAction(WebElement action) {
@@ -2887,6 +2911,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void clickTabOnAlertDetailsScreen(String tab) {
         switch (tab) {
             case "Audit Logs":
+                // Skip clicking if the Audit Log tab is already active
+                String classAttribute = auditLogsTabInAlertDetailsScreen.getAttribute("class");
+                if (classAttribute != null && classAttribute.contains("active")) {
+                    System.out.println("PERF: Audit Logs tab already active, skipping click");
+                    return;
+                }
                 waits.waitForElementToBeClickableAndClick(auditLogsTabInAlertDetailsScreen);
                 break;
             default:
@@ -3002,6 +3032,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void goToAuditLogPage() {
+        // Skip clicking if the Audit Log tab is already active
+        String classAttribute = auditLogsTabInAlertDetailsScreen.getAttribute("class");
+        if (classAttribute != null && classAttribute.contains("active")) {
+            return;
+        }
         waits.waitForElementToBeClickableAndClick(auditLogsTabInAlertDetailsScreen);
     }
 
@@ -3102,6 +3137,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void clickAuditLogWlmAlert() {
+        // Skip clicking if the Audit Log tab is already active
+        String classAttribute = auditLogsTabWlmAlert.getAttribute("class");
+        if (classAttribute != null && classAttribute.contains("active")) {
+            return;
+        }
         waits.waitForElementToBeClickableAndClick(auditLogsTabWlmAlert);
     }
 

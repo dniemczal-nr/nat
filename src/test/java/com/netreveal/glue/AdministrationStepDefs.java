@@ -5,9 +5,11 @@ import com.netreveal.pages.menuItems.administration.authentication.*;
 import com.netreveal.pages.menuItems.administration.authorisation.*;
 import com.netreveal.pages.menuItems.administration.configManagement.*;
 import com.netreveal.pages.menuItems.administration.scheduler.*;
+import com.netreveal.pages.menuItems.administration.maintenance.LookupListPage;
 import com.netreveal.support.*;
 import com.netreveal.support.helperRecords.*;
-import com.netreveal.support.pages.*;
+import com.netreveal.support.pages.LookupList;
+import com.netreveal.support.pages.OrganisationalUnitsPageSupport;
 import com.util.*;
 import io.cucumber.java.en.*;
 
@@ -24,6 +26,7 @@ public class AdministrationStepDefs {
     private UsersPage usersPage;
     private ImportConfigurationPage importConfigurationPage;
     private JobSchedulesPage jobSchedulesPage;
+    private LookupListPage lookupListPage;
 
     @When("I search group {string} on Groups Page")
     public void iSearchGroupOnGroupPage(String expectedGroupName) {
@@ -148,5 +151,85 @@ public class AdministrationStepDefs {
         } else {
             assertThat(actualDomain).isEqualTo(expectedDomain);
         }
+    }
+
+
+    @Given("^I am on the Lookup List page$")
+    public void iAmOnTheLookupListPage() {
+        lookupListPage = LookupListPage.initLookupListPage();
+    }
+
+    @Then("^I can see the lookup type \"(.*)\" in the list$")
+    public void iCanSeeTheLookupTypeInTheList(String typeName) {
+        lookupListPage = LookupListPage.initLookupListPage();
+        boolean found = lookupListPage.isLookupTypePresentAcrossPages(typeName);
+        if (!found) {
+            List<String> allTypes = lookupListPage.getAllLookupTypesAcrossPages();
+            System.err.println("Lookup type not found: " + typeName + ". Types found: " + allTypes);
+        }
+        assertThat(found).isTrue();
+    }
+
+    @Then("^I assert the count for lookup type \"(.*)\" is (\\d+)$")
+    public void iAssertTheCountForLookupTypeIs(String typeName, int expectedCount) {
+        lookupListPage = LookupListPage.initLookupListPage();
+        org.openqa.selenium.WebElement row = lookupListPage.findRowByLookupTypeNameAcrossPages(typeName);
+        assertThat(row).isNotNull();
+        org.openqa.selenium.WebElement countCell = row.findElement(org.openqa.selenium.By.xpath(".//td[contains(@class,'cell_EIM_Lookup_Count')]//span[contains(@class,'ab-text-field')]"));
+        int actualCount = Integer.parseInt(countCell.getText().trim());
+        assertThat(actualCount).isEqualTo(expectedCount);
+    }
+
+    @Then("^I assert the lookup types visible are:")
+    public void iAssertTheLookupTypesVisibleAre(io.cucumber.datatable.DataTable dataTable) {
+        lookupListPage = LookupListPage.initLookupListPage();
+        List<String> expected = dataTable.asList(String.class);
+        List<String> actual = new ArrayList<>();
+        for (org.openqa.selenium.WebElement row : lookupListPage.getAllLookupTypeRows()) {
+            try {
+                org.openqa.selenium.WebElement typeCell = row.findElement(org.openqa.selenium.By.xpath(".//td[contains(@class,'cell_EIM_Lookup_Type')]//span[contains(@class,'ab-text-field')]"));
+                actual.add(typeCell.getText().trim());
+            } catch (Exception ignored) {
+
+            }
+        }
+        assertThat(actual).containsExactlyElementsIn(expected);
+    }
+
+    @When("^I open lookup type \"([^\"]*)\" from the lookup list$")
+    public void iOpenLookupTypeFromLookupListInAdministration(String typeName) {
+        lookupListPage = LookupListPage.initLookupListPage();
+        lookupListPage.openLookupType(typeName);
+    }
+
+    @Then("^I assert that lookup header matches \"(.*)\"$")
+    public void iAssertThatLookupHeaderMatches(String expectedHeader) {
+        lookupListPage = LookupListPage.initLookupListPage();
+        String actualHeader = lookupListPage.getLookupHeaderText();
+        assertThat(actualHeader).isEqualTo(expectedHeader);
+    }
+
+    @Then("I assert that following Code and Description pairs are present in the Lookups table:")
+    public void theFollowingCodeAndDescriptionPairsArePresentInTheLookupsTable(io.cucumber.datatable.DataTable dataTable) {
+        lookupListPage = LookupListPage.initLookupListPage();
+        List<LookupList.PairsOnLookupPage> actualPairs = lookupListPage.getAllCodeDescriptionPairs();
+        List<List<String>> rows = dataTable.asLists(String.class);
+        List<LookupList.PairsOnLookupPage> expectedPairs = new ArrayList<>();
+        for (int i = 0; i < rows.size(); i++) {
+            expectedPairs.add(new LookupList.PairsOnLookupPage(rows.get(i).get(0), rows.get(i).get(1)));
+        }
+        assertThat(actualPairs).containsExactlyElementsIn(expectedPairs);
+    }
+
+    @Then("^I click \"([^\"]*)\" in the context menu for the first item on the lookup list$")
+    public void iClickActionInContextMenuOnLookupList(String action) {
+        LookupListPage.initLookupListPage().clickContextMenuAction(action);
+    }
+
+    // New step: click Submit/other button on lookup edit screen (parameterised)
+    @When("^I click \"([^\"]*)\" button on the lookup edit screen$")
+    public void iClickButtonOnLookupEditScreen(String buttonLabel) {
+        lookupListPage = LookupListPage.initLookupListPage();
+        lookupListPage.clickButtonByVisibleSpanText(buttonLabel);
     }
 }

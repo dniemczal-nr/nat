@@ -32,7 +32,6 @@ Feature: SSSMP1VUIO-90-Workflow Action Escalate to Compliance
     And I assert that Alert status is "Under Investigation"
     Then I wait for end of the processing
     #Request Escalation
-    And I hove over Key Actions button
     And I wait here for: "2" seconds
     And I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -42,7 +41,6 @@ Feature: SSSMP1VUIO-90-Workflow Action Escalate to Compliance
     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Escalation Requested"
     #Test Compliance escalation wizard screen
-    And I hove over Key Actions button
     And I wait here for: "2" seconds
     And I select key action type: "Escalate to Compliance"
     And I add and save comment on the Reason and Comment page staying on the current Alert

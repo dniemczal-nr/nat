@@ -6,6 +6,7 @@
 @SSSMP1VUIO-1964
 @snb_apps_93_2.01.0
 @snb_apps_93_003
+@afterfixtest
 
 Feature: SSSMP1VUIO-1964-Check the main alert search screens if junctions work correctly for all available DataSources
 
@@ -44,8 +45,7 @@ Feature: SSSMP1VUIO-1964-Check the main alert search screens if junctions work c
 #My alerts screen test
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I maximise SEARCH MY ALERTS section
-    And I am providing and submitting a search criteria on My Alerts:
+And I am providing and submitting a search criteria on My Alerts:
       | field       | value        |
       | Date From   | 01/05/2009   |
       | Data Source | <DataSource> |

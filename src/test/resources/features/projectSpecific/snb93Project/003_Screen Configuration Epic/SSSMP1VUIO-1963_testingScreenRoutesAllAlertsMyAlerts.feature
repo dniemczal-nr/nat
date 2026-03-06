@@ -6,6 +6,7 @@
 @snb_apps_93_1.1.0
 @SSSMP1VUIO-1963
 @snb_apps_93_003
+@myalertsanity
 
 Feature: SSSMP1VUIO-1963-Testing junction routing for GT Message and SWIFT MT message
   
@@ -37,12 +38,10 @@ Feature: SSSMP1VUIO-1963-Testing junction routing for GT Message and SWIFT MT me
     #Check My Alerts link
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I maximise SEARCH MY ALERTS section
     And I am providing and submitting a search criteria on My Alerts:
       | field       | value              |
       | Date From   | 01/05/2009         |
       | Alert ID    | %W%                |
-      | Data Source | GenericTransaction |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "1" seconds
     Then I assert that I can see any element with the following texts
@@ -79,7 +78,6 @@ Feature: SSSMP1VUIO-1963-Testing junction routing for GT Message and SWIFT MT me
     #Check My Alerts link
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I maximise SEARCH MY ALERTS section
     And I am providing and submitting a search criteria on My Alerts:
       | field       | value      |
       | Date From   | 01/05/2009 |

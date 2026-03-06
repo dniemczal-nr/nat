@@ -6,6 +6,7 @@
 @SSSMP1VUIO-1410
 @snb_apps_93_1.7.0
 @snb_apps_93_003
+@myalertsanity
 
 Feature: SSSMP1VUIO-1410-Ensure Pacs004 search criteria are added and mapped correctly
 
@@ -13,12 +14,11 @@ Feature: SSSMP1VUIO-1410-Ensure Pacs004 search criteria are added and mapped cor
     Given I open NetReveal Environment
 
   Scenario: Prepare test message
-    When I prepare an unique WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1410_Pacs004MessageSearchCriteria.xml"
-    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I save all WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
-    And I save all responses to file "testFiles/MxMessages/sanity/messages/1410mxMessage.xml.out"
-    And I read the checks from the response file and confirm HIT for unique message Id in file "testFiles/MxMessages/sanity/messages/1410mxMessage.xml.out"
-    And I remember the transaction ID associated with unique message ID from the response file "testFiles/MxMessages/sanity/messages/1410mxMessage.xml.out"
+    When I prepare a raw WLM TF messages from SVN file "SSSMP1VUIO-1410_Pacs004MessageSearchCriteria.xml"
+    And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
+    And I wait here for: "2" seconds
+    And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
 
   Scenario Outline: 1-SNB Attributes test on Group Work All Alerts
     When I log into NetReveal as "<users>"
@@ -68,12 +68,8 @@ Feature: SSSMP1VUIO-1410-Ensure Pacs004 search criteria are added and mapped cor
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
-    And I click element by id: "SNB_WLM_MyAlertsSearchtab"
     #Check search criteria fields
-    And I maximise SEARCH MY ALERTS section
-    And I am providing and submitting a search criteria on My Alerts:
-    #SNB Attributes CHECK
+And I am providing and submitting a search criteria on My Alerts:
       | field                           | value                |
       | Transaction Reference 20        | PACS00400111         |
       | Requester Account Number - IBAN | DEBTOR-ACCOUNT-001   |

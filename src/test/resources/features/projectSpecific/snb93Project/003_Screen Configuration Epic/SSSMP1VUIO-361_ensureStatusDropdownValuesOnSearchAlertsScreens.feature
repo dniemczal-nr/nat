@@ -4,6 +4,7 @@
 @snb_apps_93_1.2.0
 @SSSMP1VUIO-361
 @snb_apps_93_003
+@myalertsanity
 
 Feature: SSSMP1VUIO-361 Ensure Status dropdown on Search alert screens (Group Work and My Work) only contain SNB statuses
 

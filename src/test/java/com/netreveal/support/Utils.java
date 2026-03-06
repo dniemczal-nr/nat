@@ -686,67 +686,308 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void filterResultsByColumnAndValue(String columnName, String filterValue) {
-        WebDriverWait wait = new WebDriverWait(driver, 2);
-        int retries = 3;
+        final long startTime = System.currentTimeMillis();
+        logger.info("Starting filterResultsByColumnAndValue for column: '{}', value: '{}'", columnName, filterValue);
+
+        long step1Start = System.currentTimeMillis();
+        waitForTableProcessingToFinish();
+        long step1Duration = System.currentTimeMillis() - step1Start;
+        logger.info("Step 1 - waitForTableProcessingToFinish took: {} ms", step1Duration);
+
+        waits.waitForMilliseconds(500);
+        logger.info("Step 2 - Additional 500ms wait completed");
+
+        long step3Start = System.currentTimeMillis();
+        executeWithRetry(() -> {
+            WebElement filterElement = findFilterElement(columnName);
+            applyFilterValue(filterElement, filterValue);
+        }, 3, 500);
+        long step3Duration = System.currentTimeMillis() - step3Start;
+        logger.info("Step 3 - executeWithRetry (find + apply filter) took: {} ms", step3Duration);
+
+        long totalDuration = System.currentTimeMillis() - startTime;
+        logger.info("Total filterResultsByColumnAndValue duration: {} ms", totalDuration);
+    }
+
+    private WebElement findFilterElement(String columnName) {
+        final long startTime = System.currentTimeMillis();
+        logger.info("Finding filter element for column: '{}'...", columnName);
+
+        // Wait a bit for DOM to stabilize after previous filter
+        long stabilizeStart = System.currentTimeMillis();
+        waits.waitForMilliseconds(200);
+        logger.debug("DOM stabilization wait: {} ms", System.currentTimeMillis() - stabilizeStart);
+
+        // Try to find regular input (excluding combobox inputs)
+        String regularInputXpath = "//input[@title='" + columnName + "' and not(ancestor::span[contains(@class,'ui-combobox')])]";
+        long attempt1Start = System.currentTimeMillis();
+        logger.debug("Searching for regular input with xpath: {}", regularInputXpath);
+        WebElement element = findVisibleElementWithRetry(By.xpath(regularInputXpath), 1); // Reduced from 3 to 1
+        if (element != null) {
+            long duration = System.currentTimeMillis() - startTime;
+            logger.info("✓ Found REGULAR INPUT filter for '{}' in {} ms (attempt took {} ms)",
+                       columnName, duration, System.currentTimeMillis() - attempt1Start);
+            return element;
+        }
+        logger.debug("✗ Regular input not found (took {} ms), trying combobox...",
+                    System.currentTimeMillis() - attempt1Start);
+
+        // Try to find combobox input
+        String comboboxXpath = "//span[contains(@class,'ui-combobox')]//input[@title='" + columnName + "']";
+        long attempt2Start = System.currentTimeMillis();
+        logger.debug("Searching for combobox input with xpath: {}", comboboxXpath);
+        element = findVisibleElementWithRetry(By.xpath(comboboxXpath), 1); // Reduced from 3 to 1
+        if (element != null) {
+            long duration = System.currentTimeMillis() - startTime;
+            logger.info("✓ Found COMBOBOX INPUT filter for '{}' in {} ms (attempt took {} ms)",
+                       columnName, duration, System.currentTimeMillis() - attempt2Start);
+            return element;
+        }
+        logger.debug("✗ Combobox input not found (took {} ms), trying select dropdown...",
+                    System.currentTimeMillis() - attempt2Start);
+
+        // Try to find select dropdown
+        String selectXpath = "//select[@title='" + columnName + "']";
+        long attempt3Start = System.currentTimeMillis();
+        logger.debug("Searching for select dropdown with xpath: {}", selectXpath);
+        element = findSelectElementWithRetry(columnName, 1); // Reduced from 3 to 1
+        if (element != null) {
+            long duration = System.currentTimeMillis() - startTime;
+            logger.info("✓ Found SELECT DROPDOWN filter for '{}' in {} ms (attempt took {} ms)",
+                       columnName, duration, System.currentTimeMillis() - attempt3Start);
+            return element;
+        }
+        logger.debug("✗ Select dropdown not found (took {} ms)",
+                    System.currentTimeMillis() - attempt3Start);
+
+        long duration = System.currentTimeMillis() - startTime;
+        logger.error("❌ No filter element found for column '{}' after {} ms. Tried: regular input, combobox, select dropdown.",
+                    columnName, duration);
+        logger.error("Available filter columns on page may be different. Column name is case-sensitive!");
+
+        // List all available filter inputs for debugging
+        try {
+            List<WebElement> allInputs = driver.findElements(By.xpath("//input[@title]"));
+            List<String> titles = allInputs.stream()
+                    .map(el -> el.getAttribute("title"))
+                    .filter(t -> t != null && !t.isEmpty())
+                    .distinct()
+                    .collect(java.util.stream.Collectors.toList());
+            logger.error("Available filter input titles: {}", titles);
+        } catch (Exception e) {
+            logger.debug("Could not list available filters: {}", e.getMessage());
+        }
+
+        throw new NoSuchElementException("No filter input/select found for column: " + columnName);
+    }
+
+    private WebElement findVisibleElementWithRetry(By locator, int maxRetries) {
+        final long startTime = System.currentTimeMillis();
+        logger.debug("findVisibleElementWithRetry: Starting search with {} retries, locator: {}", maxRetries, locator);
+
+        for (int i = 0; i < maxRetries; i++) {
+            long attemptStart = System.currentTimeMillis();
+            logger.debug("Retry attempt {}/{} starting...", i + 1, maxRetries);
+
+            WebElement element = findVisibleElement(locator);
+            long attemptDuration = System.currentTimeMillis() - attemptStart;
+
+            if (element != null) {
+                long totalDuration = System.currentTimeMillis() - startTime;
+                logger.info("Element found on attempt {}/{} (attempt: {}ms, total: {}ms)",
+                           i + 1, maxRetries, attemptDuration, totalDuration);
+                return element;
+            }
+
+            logger.debug("Element not found on attempt {}/{} (took {}ms)", i + 1, maxRetries, attemptDuration);
+
+            if (i < maxRetries - 1) {
+                logger.debug("Retrying after 300ms...");
+                waits.waitForMilliseconds(300);
+            }
+        }
+        long totalDuration = System.currentTimeMillis() - startTime;
+        logger.warn("Element NOT FOUND after {} attempts (total: {}ms), locator: {}", maxRetries, totalDuration, locator);
+        return null;
+    }
+
+    private WebElement findSelectElementWithRetry(String columnName, int maxRetries) {
+        for (int i = 0; i < maxRetries; i++) {
+            WebElement element = findSelectElement(columnName);
+            if (element != null) {
+                return element;
+            }
+            if (i < maxRetries - 1) {
+                logger.debug("Select element not found on attempt {}, retrying after 300ms...", i + 1);
+                waits.waitForMilliseconds(300);
+            }
+        }
+        return null;
+    }
+
+    private WebElement findVisibleElement(By locator) {
+        // Save current implicit wait and set to 0 for fast element detection
+        long originalImplicitWait = 0; // We'll store the original value (though Selenium doesn't provide getter)
+        try {
+            // Set implicit wait to 0 to avoid waiting for non-existent elements
+            driver.manage().timeouts().implicitlyWait(0, java.util.concurrent.TimeUnit.MILLISECONDS);
+
+            List<WebElement> elements = driver.findElements(locator);
+            return elements.stream()
+                    .filter(el -> {
+                        try {
+                            return el.isDisplayed();
+                        } catch (Exception e) {
+                            return false;
+                        }
+                    })
+                    .findFirst()
+                    .orElse(null);
+        } finally {
+            // Restore implicit wait to default (5 seconds is common in this codebase)
+            // Note: This is a workaround since we can't retrieve the original value
+            driver.manage().timeouts().implicitlyWait(5, java.util.concurrent.TimeUnit.SECONDS);
+        }
+    }
+
+    private WebElement findSelectElement(String columnName) {
+        try {
+            // Set implicit wait to 0 to avoid waiting for non-existent elements
+            driver.manage().timeouts().implicitlyWait(0, java.util.concurrent.TimeUnit.MILLISECONDS);
+
+            List<WebElement> selects = driver.findElements(By.xpath("//select[@title='" + columnName + "']"));
+            return selects.stream()
+                    .filter(this::isElementAvailable)
+                    .findFirst()
+                    .orElse(null);
+        } finally {
+            // Restore implicit wait to default
+            driver.manage().timeouts().implicitlyWait(5, java.util.concurrent.TimeUnit.SECONDS);
+        }
+    }
+
+    private boolean isElementAvailable(WebElement element) {
+        try {
+            return element.isDisplayed() || element.isEnabled();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private void applyFilterValue(WebElement filterElement, String filterValue) {
+        final long startTime = System.currentTimeMillis();
+        String elementType = filterElement.getTagName();
+        logger.info("Applying filter value '{}' to {} element...", filterValue, elementType);
+
+        long applyStart = System.currentTimeMillis();
+        if (filterElement.getTagName().equalsIgnoreCase("select")) {
+            handleSelectFilter(filterElement, filterValue);
+        } else {
+            handleInputFilter(filterElement, filterValue);
+        }
+        long applyDuration = System.currentTimeMillis() - applyStart;
+        logger.info("Filter value applied in {} ms, now waiting for table processing...", applyDuration);
+
+        long step2Start = System.currentTimeMillis();
+        waitForTableProcessingToFinish();
+        long step2Duration = System.currentTimeMillis() - step2Start;
+
+        long totalDuration = System.currentTimeMillis() - startTime;
+        logger.info("Filter applied - processing wait: {} ms, total apply time: {} ms",
+                    step2Duration, totalDuration);
+    }
+
+    private void handleSelectFilter(WebElement selectElement, String value) {
+        try {
+            if (selectElement.isDisplayed()) {
+                new Select(selectElement).selectByVisibleText(value);
+            } else {
+                setValueWithJS(selectElement, value);
+            }
+        } catch (Exception e) {
+            setValueWithJS(selectElement, value);
+        }
+    }
+
+    private void handleInputFilter(WebElement inputElement, String value) {
+        final long startTime = System.currentTimeMillis();
+
+        long scrollStart = System.currentTimeMillis();
+        scrollToElement(inputElement);
+        logger.debug("Scroll to element: {} ms", System.currentTimeMillis() - scrollStart);
+
+        waits.waitForMilliseconds(300);
+        logger.debug("Post-scroll wait (300ms): completed");
+
+        long clickStart = System.currentTimeMillis();
+        inputElement.click();
+        logger.debug("Click element: {} ms", System.currentTimeMillis() - clickStart);
+
+        long clearStart = System.currentTimeMillis();
+        inputElement.clear();
+        logger.debug("Clear element: {} ms", System.currentTimeMillis() - clearStart);
+
+        String trimmedValue = value == null ? "" : value.trim();
+
+        long setValueStart = System.currentTimeMillis();
+        setInputValueWithJS(inputElement, trimmedValue);
+        logger.debug("Set value with JS: {} ms", System.currentTimeMillis() - setValueStart);
+
+        long enterStart = System.currentTimeMillis();
+        inputElement.sendKeys(Keys.ENTER);
+        long enterDuration = System.currentTimeMillis() - enterStart;
+
+        long totalDuration = System.currentTimeMillis() - startTime;
+        logger.info("Input filter handling completed in {} ms (sendKeys(ENTER) took {} ms)",
+                   totalDuration, enterDuration);
+    }
+
+    private void setValueWithJS(WebElement element, String value) {
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].value = arguments[1]; arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
+                element, value);
+    }
+
+    private void setInputValueWithJS(WebElement element, String value) {
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].value = arguments[1]; "
+                        +
+                "arguments[0].dispatchEvent(new Event('input', { bubbles: true })); "
+                        +
+                "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
+                element, value);
+    }
+
+    private void scrollToElement(WebElement element) {
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", element);
+    }
+
+    private void executeWithRetry(Runnable action, int maxRetries, long waitBetweenRetries) {
+        final long startTime = System.currentTimeMillis();
+        int retries = maxRetries;
+        int attemptNumber = 0;
+
         while (retries-- > 0) {
+            attemptNumber++;
+            long attemptStart = System.currentTimeMillis();
+
             try {
-                List<WebElement> inputs = driver.findElements(By.xpath("//input[@title='" + columnName + "' and not(ancestor::span[contains(@class,'ui-combobox')])]"));
-                WebElement filter = null;
-                for (WebElement input : inputs) {
-                    if (input.isDisplayed()) {
-                        filter = input;
-                        break;
-                    }
-                }
-
-                if (filter == null) {
-                    List<WebElement> comboInputs = driver.findElements(By.xpath("//span[contains(@class,'ui-combobox')]//input[@title='" + columnName + "']"));
-                    for (WebElement comboInput : comboInputs) {
-                        if (comboInput.isDisplayed()) {
-                            filter = comboInput;
-                            break;
-                        }
-                    }
-                }
-
-                if (filter == null) {
-                    List<WebElement> selects = driver.findElements(By.xpath("//select[@title='" + columnName + "']"));
-                    for (WebElement select : selects) {
-                        if (select.isDisplayed()) {
-                            new Select(select).selectByVisibleText(filterValue);
-                            waitForTableProcessingToFinish();
-                            return;
-                        } else {
-                            ((JavascriptExecutor) driver).executeScript(
-                                    "arguments[0].value = arguments[1]; arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
-                                    select, filterValue
-                            );
-                            waitForTableProcessingToFinish();
-                            return;
-                        }
-                    }
-                }
-
-                if (filter != null) {
-                    ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", filter);
-                    filter.click();
-                    filter.clear();
-                    String trimmedValue = filterValue == null ? "" : filterValue.trim();
-                    ((JavascriptExecutor) driver).executeScript(
-                            "arguments[0].value = arguments[1]; arguments[0].dispatchEvent(new Event('input', { bubbles: true })); arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
-                            filter, trimmedValue
-                    );
-                    filter.sendKeys(Keys.ENTER);
-                    waitForTableProcessingToFinish();
-                } else {
-                    throw new NoSuchElementException("No filter input/select found for column: " + columnName);
-                }
+                logger.debug("Executing retry attempt {}/{}", attemptNumber, maxRetries);
+                action.run();
+                long attemptDuration = System.currentTimeMillis() - attemptStart;
+                long totalDuration = System.currentTimeMillis() - startTime;
+                logger.debug("Retry succeeded on attempt {} - attempt took {} ms, total retry time: {} ms",
+                            attemptNumber, attemptDuration, totalDuration);
                 return;
             } catch (StaleElementReferenceException e) {
-                // retry
+                long attemptDuration = System.currentTimeMillis() - attemptStart;
                 if (retries == 0) {
+                    logger.error("All {} retry attempts failed - last attempt took {} ms", maxRetries, attemptDuration);
                     throw e;
                 }
+                logger.warn("Retry attempt {} failed with StaleElementReferenceException after {} ms, {} retries remaining",
+                           attemptNumber, attemptDuration, retries);
+                waits.waitForMilliseconds(waitBetweenRetries);
             }
         }
     }
@@ -1023,11 +1264,59 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void waitForTableProcessingToFinish() {
+        final long startTime = System.currentTimeMillis();
         String tableProcessing = ".//div[contains(@class, 'dataTables_processing')]";
+
         try {
-            waits.waitForElementVisibility(By.xpath(tableProcessing), 5);
-            waits.waitForElementInvisibility(By.xpath(tableProcessing));
-        } catch (Exception ignored) {
+            // Quick instant check - is processing indicator visible right now?
+            long checkStart = System.currentTimeMillis();
+            List<WebElement> elements = driver.findElements(By.xpath(tableProcessing));
+            boolean isProcessingVisible = elements.stream().anyMatch(el -> {
+                try {
+                    return el.isDisplayed();
+                } catch (Exception e) {
+                    return false;
+                }
+            });
+            long checkDuration = System.currentTimeMillis() - checkStart;
+
+            if (isProcessingVisible) {
+                // Processing is VISIBLE - wait for it to disappear
+                logger.info("Table processing indicator is visible (checked in {}ms), waiting for it to disappear...", checkDuration);
+                waits.waitForElementInvisibility(By.xpath(tableProcessing));
+                long totalDuration = System.currentTimeMillis() - startTime;
+                logger.info("Table processing finished (total: {} ms)", totalDuration);
+            } else {
+                // Processing is NOT visible - table might be already loaded OR will start processing soon
+                // Wait a SHORT time (200ms) to see if processing starts
+                logger.debug("Table processing not visible (checked in {}ms), brief wait to see if it starts...", checkDuration);
+                waits.waitForMilliseconds(200);
+
+                // Check again after brief wait
+                elements = driver.findElements(By.xpath(tableProcessing));
+                boolean appearedNow = elements.stream().anyMatch(el -> {
+                    try {
+                        return el.isDisplayed();
+                    } catch (Exception e) {
+                        return false;
+                    }
+                });
+
+                if (appearedNow) {
+                    // Processing started during our brief wait - wait for it to finish
+                    logger.info("Table processing started, waiting for it to disappear...");
+                    waits.waitForElementInvisibility(By.xpath(tableProcessing));
+                    long totalDuration = System.currentTimeMillis() - startTime;
+                    logger.info("Table processing finished (total: {} ms)", totalDuration);
+                } else {
+                    // Still not visible - table is already loaded!
+                    long totalDuration = System.currentTimeMillis() - startTime;
+                    logger.info("Table already loaded, no processing needed ({} ms)", totalDuration);
+                }
+            }
+        } catch (Exception e) {
+            long totalDuration = System.currentTimeMillis() - startTime;
+            logger.warn("waitForTableProcessingToFinish error after {} ms: {}", totalDuration, e.getMessage());
         }
     }
 
@@ -1187,6 +1476,10 @@ public class Utils extends BasePage<Utils> {
         String actualValue = dataCells.get(0).getText().trim();
         String trimmedExpectedValue = expectedValue == null ? "" : expectedValue.trim();
         return actualValue.equals(trimmedExpectedValue);
+    }
+
+    public WebDriver getDriver() {
+        return this.driver;
     }
 
     public static String generateRandomAlphanumeric(int length) {
@@ -1640,5 +1933,100 @@ public class Utils extends BasePage<Utils> {
         }
 
         return report.toString();
+    }
+
+    public static Map<String, String> parseMessageBlocks(String xmlContent) {
+        Map<String, String> messageBlocks = new HashMap<>();
+        java.util.regex.Pattern messagePattern = java.util.regex.Pattern.compile("<Message>(.*?)</Message>", java.util.regex.Pattern.DOTALL);
+        java.util.regex.Matcher messageMatcher = messagePattern.matcher(xmlContent);
+
+        while (messageMatcher.find()) {
+            String messageBlock = messageMatcher.group(1);
+            java.util.regex.Pattern idPattern = java.util.regex.Pattern.compile("<Id>(.*?)</Id>");
+            java.util.regex.Matcher idMatcher = idPattern.matcher(messageBlock);
+
+            if (idMatcher.find()) {
+                String messageId = idMatcher.group(1).trim();
+                messageBlocks.put(messageId, messageBlock);
+            }
+        }
+
+        return messageBlocks;
+    }
+
+    public static String extractFirstValue(String messageBlock) {
+        java.util.regex.Pattern valuePattern = java.util.regex.Pattern.compile("<value><!\\[CDATA\\[(.*?)\\]\\]></value>");
+        java.util.regex.Matcher valueMatcher = valuePattern.matcher(messageBlock);
+
+        if (valueMatcher.find()) {
+            return valueMatcher.group(1).trim();
+        }
+        return null;
+    }
+
+    public static String extractTransactionId(String messageBlock) {
+        java.util.regex.Pattern trxIdPattern = java.util.regex.Pattern.compile(
+                "<key><!\\[CDATA\\[trxId\\]]></key>\\s*<value><!\\[CDATA\\[(.*?)\\]]></value>",
+                java.util.regex.Pattern.DOTALL
+        );
+        java.util.regex.Matcher trxIdMatcher = trxIdPattern.matcher(messageBlock);
+
+        if (trxIdMatcher.find()) {
+            return trxIdMatcher.group(1).trim();
+        }
+        return null;
+    }
+
+    public static int calculateRetryAttempts(int messageCount) {
+        return Math.min(30, Math.max(15, messageCount / 10));
+    }
+
+
+    public List<WebElement> findElementsWithDiagnostics(String xpath, String columnClass, String expectedValue, int maxDebugElements) {
+        List<WebElement> elements = driver.findElements(By.xpath(xpath));
+
+        if (elements.isEmpty() && columnClass != null) {
+            // Log diagnostic information
+            String debugXpath = "//td[contains(@class,'" + columnClass + "')]//textarea";
+            List<WebElement> debugElements = driver.findElements(By.xpath(debugXpath));
+
+            if (!debugElements.isEmpty()) {
+                logger.info("Found " + debugElements.size()
+                        + " textarea elements in the column, but none matched the expected value.");
+                logger.info("First few actual values in the column:");
+                for (int i = 0; i < Math.min(maxDebugElements, debugElements.size()); i++) {
+                    String actualValue = debugElements.get(i).getText();
+                    String displayValue = actualValue.length() > 100
+                            ? actualValue.substring(0, 100) + "... (length: "
+                                    + actualValue.length() + ")"
+                            : actualValue;
+                    logger.info("  Value " + (i + 1) + ": " + displayValue);
+                }
+            } else {
+                logger.info("No textarea elements found in column with class: " + columnClass);
+            }
+        }
+
+        return elements;
+    }
+
+    public List<WebElement> findElementsWithDiagnostics(String xpath, String columnClass, String expectedValue) {
+        return findElementsWithDiagnostics(xpath, columnClass, expectedValue, 3);
+    }
+
+    public void assertElementsFound(String xpath, String columnName, String expectedValue, List<WebElement> elements) {
+        if (elements.isEmpty()) {
+            String valueDisplay = expectedValue.length() > 100
+                    ? expectedValue.substring(0, 100) + "... (total length: "
+                            + expectedValue.length() + ")"
+                    : expectedValue;
+
+            throw new AssertionError(
+                    "Element not found in column '" + columnName + "' with expected value. "
+                    + "Value: " + valueDisplay + ". "
+                    + "XPath used: " + xpath + ". "
+                    + "See logs for diagnostic details."
+            );
+        }
     }
 }

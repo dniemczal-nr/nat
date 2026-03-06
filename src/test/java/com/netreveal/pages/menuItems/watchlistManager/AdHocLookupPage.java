@@ -2,6 +2,7 @@ package com.netreveal.pages.menuItems.watchlistManager;
 
 import com.google.common.base.Splitter;
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.pages.menuItems.watchlistManager.Lists.ListsPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
@@ -188,5 +189,10 @@ public class AdHocLookupPage extends CommonNetRevealPage<AdHocLookupPage> {
 
     public boolean isAlertLinkVisibleOnListOfAlertsPopup() {
         return utils.isElementPresent(linkToAlertFromPopup);
+    }
+
+    public void enterDatasourceFieldsFromString(String sMap) {
+        Map<String, String> fieldsValues = ListsPage.initListsPage().parseKeyValueString(sMap);
+        enterValuesToDataSourceFields(fieldsValues);
     }
 }

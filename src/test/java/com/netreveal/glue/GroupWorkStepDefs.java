@@ -10,6 +10,8 @@ import com.netreveal.support.Utils;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.testng.Assert;
 
 import java.util.List;
@@ -19,6 +21,7 @@ import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
 
 public class GroupWorkStepDefs {
+    private static final Logger logger = LogManager.getLogger();
     private AlertDetailsManualPage alertDetailsManualPage;
     private AllAlertsPage allAlertsPage;
     private QueryTeamAlertsPage queryTeamAlertsPage;
@@ -75,17 +78,43 @@ public class GroupWorkStepDefs {
 
     @When("^I am providing and submitting a search criteria in WLM view on All Alerts:$")
     public void iAmProvidingAndSubmittingASearchCriteriaInWlmViewOnAllAlerts(DataTable dataTable) {
+        final long tStart = System.nanoTime();
+
+        long s0 = System.nanoTime();
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.changeSearchView("Watch List Manager");
-        allAlertsPage.clickClearButtonToClearSearchCriteria();
-        allAlertsPage.resetResultView();
+        long s1 = System.nanoTime();
+        System.out.println("PERF: initAllAlertsPage took " + ((s1 - s0) / 1_000_000) + " ms");
+
+        long s2 = System.nanoTime();
+        allAlertsPage.applyViewClearAndReset("Watch List Manager");
+        long s3 = System.nanoTime();
+        System.out.println("PERF: applyViewClearAndReset took " + ((s3 - s2) / 1_000_000) + " ms");
+
+        long s4 = System.nanoTime();
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        long s5 = System.nanoTime();
+        System.out.println("PERF: dataTable.asMaps parsing took " + ((s5 - s4) / 1_000_000) + " ms");
+
+        long s6 = System.nanoTime();
         if (simpleSupport == null) {
             simpleSupport = new SimpleSupport();
         }
         simpleSupport.setAllAlerts(list);
-        allAlertsPage.fillWlmViewSearchCriteria(simpleSupport.getAllAlerts(), list);
+        long s7 = System.nanoTime();
+        System.out.println("PERF: simpleSupport.setAllAlerts took " + ((s7 - s6) / 1_000_000) + " ms");
+
+        long s8 = System.nanoTime();
+        allAlertsPage.fillWlmViewSearchCriteriaFaster(simpleSupport.getAllAlerts(), list);
+        long s9 = System.nanoTime();
+        System.out.println("PERF: fillWlmViewSearchCriteriaFaster took " + ((s9 - s8) / 1_000_000) + " ms");
+
+        long s10 = System.nanoTime();
         allAlertsPage.clickSearch();
+        long s11 = System.nanoTime();
+        System.out.println("PERF: clickSearch took " + ((s11 - s10) / 1_000_000) + " ms");
+
+        long tEnd = System.nanoTime();
+        System.out.println("PERF: Total WLM step took " + ((tEnd - tStart) / 1_000_000) + " ms");
     }
 
     @When("^I am providing and submitting a search criteria on All Minor Groups Page:$")
@@ -391,8 +420,14 @@ public class GroupWorkStepDefs {
 
     @When("^I filter results by \"(.*)\" column with \"(.*)\" value$")
     public void iFilterResultsByColumnWithValue(String columnName, String filterValue) {
+        final long startTime = System.currentTimeMillis();
+        logger.info("Step Definition: Starting filter by column '{}' with value '{}'", columnName, filterValue);
+
         Utils utils = new Utils();
         utils.filterResultsByColumnAndValue(columnName, filterValue);
+
+        long totalDuration = System.currentTimeMillis() - startTime;
+        logger.info("Step Definition: Filter operation completed in {} ms", totalDuration);
     }
 
     @When("^I clear filtering in \"(.*)\" column$")

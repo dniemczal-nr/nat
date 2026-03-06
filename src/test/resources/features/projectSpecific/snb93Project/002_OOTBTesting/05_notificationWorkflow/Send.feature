@@ -5,7 +5,8 @@
 @snb_apps_93
 @Permission-OOTB
 @snb_apps_93_1.3.0
-@snb_apps_93_002
+#moving to 003 for time saving
+@snb_apps_93_003
 
 Feature:  Permissions - 180 - Notifications - Send
 

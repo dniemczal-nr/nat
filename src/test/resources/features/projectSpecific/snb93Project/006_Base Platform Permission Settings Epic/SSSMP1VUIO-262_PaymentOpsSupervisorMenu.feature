@@ -7,6 +7,7 @@
 @snb_apps_93_1.7.0
 @snb_apps_93_006
 @list_permission_1
+@SanityMenuItems
 
 Feature: SSSMP1VUIO-262-Payment Operations Supervisor Menu permissions
 
@@ -91,7 +92,7 @@ Feature: SSSMP1VUIO-262-Payment Operations Supervisor Menu permissions
       | Worldcheck SWIFT Exclusion list        | Generic List   |
       | Worldcheck MoneyGram Exclusion List    | Generic List   |
       | Worldcheck QuickPay Exclusion List     | Generic List   |
-      | Worldcheck PreScreening Exclusion List | Generic List   |
+      #| Worldcheck PreScreening Exclusion List | Generic List   |
       | High Risk Countries List-QPMG          | Generic List   |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"

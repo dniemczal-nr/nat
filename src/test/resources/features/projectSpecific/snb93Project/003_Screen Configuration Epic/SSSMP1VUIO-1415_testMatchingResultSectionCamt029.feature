@@ -6,6 +6,7 @@
 @SSSMP1VUIO-1415
 @snb_apps_93_1.7.0
 @snb_apps_93_003
+@myalertsanity
 
 Feature: SSSMP1VUIO-1415-Ensure Camt 029 details alert in mathcing result section is mapped correctly
 
@@ -13,25 +14,26 @@ Feature: SSSMP1VUIO-1415-Ensure Camt 029 details alert in mathcing result sectio
     Given I open NetReveal Environment
 
   Scenario: Prepare test message
-    When I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1416_Camt029MessageSearchCriteria.xml"
-    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+    When I prepare a raw WLM TF messages from SVN file "SSSMP1VUIO-1416_Camt029MessageSearchCriteria.xml"
+    And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
+    And I wait here for: "2" seconds
+    And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
 
   Scenario Outline: 1-SNB Attributes test on Group Work All Alerts
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
-    And I wait here for: "2" seconds
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                           | value                                                                                                              |
       | Active/Inactive                 | Active                                                                                                             |
       | Status                          | New                                                                                                                |
       | Alert ID                        | W%                                                                                                                 |
-    And I click button with label: "Search"
-    And I filter results by "Realtime Message ID" column with "CAMT029_MAP_00109" value
-#    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
-    And I filter results by "Message Type" column with "CstmrPmtCxlReq" value
+    And I filter results by following criteria
+      | column               | value              |
+      | Realtime Message ID  | CAMT029_MAP_00109  |
+      | Type/Sub-Type        | AML                |
+      | Message Type         | CstmrPmtCxlReq     |
     #SNB Attributes CHECK
     And I do not see any value in column name: "Ref 20" in section: "Matching Alerts"
     And I see value: "CstmrPmtCxlReq" in column: "Message Type" in row: "1" in section name: "Matching Alerts"
@@ -62,13 +64,12 @@ Feature: SSSMP1VUIO-1415-Ensure Camt 029 details alert in mathcing result sectio
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
-    And I click element by id: "SNB_WLM_MyAlertsSearchtab"
+    And I am providing and submitting a search criteria on My Alerts:
+      | field       | value              |
+      | Date From   | 01/05/2009         |
+      | Alert ID    | %W%                |
     #Check search criteria fields
-    And I maximise SEARCH MY ALERTS section
-    #SNB Attributes CHECK
-    And I enter value: "%W%" to text field with Id: "SNB_WLM_MyAlertsSearch__WLM_AlertsSearch_AlertID"
-    And I click button with label: "Search"
+#SNB Attributes CHECK
     And I filter results by "Realtime Message ID" column with "CAMT029_MAP_00109" value
 #    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I do not see any value in column name: "Ref 20" in section: "My Alerts"

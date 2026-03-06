@@ -4,6 +4,7 @@
 @snb_apps_93
 @SSSMP1VUIO-608
 @AllAlertsScreenCheck
+@snb_apps_93_2.02.0
 @snb_apps_93_003
 
 Feature: SSSMP1VUIO-608-Ensure Matching Alerts Section Displays Statuses for Escalation Requested
@@ -33,7 +34,7 @@ Feature: SSSMP1VUIO-608-Ensure Matching Alerts Section Displays Statuses for Esc
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
   #Execute Request Escalation
-    And I hove over Key Actions button
+
     And I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
@@ -49,7 +50,6 @@ Feature: SSSMP1VUIO-608-Ensure Matching Alerts Section Displays Statuses for Esc
       | Date From       | 01/05/2009           |
       | Active/Inactive | Active               |
       | Status          | Escalation Requested |
-    And I scroll to element with id: "SNB_WLM_AlertsSearchResults"
     And I see values: "Escalation Requested" in field: "STATUS_CODE"
 
 

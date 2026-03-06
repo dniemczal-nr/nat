@@ -53,7 +53,6 @@ Feature: SSSMP1VUIO-2266 e2e (Release + Release Use Case) 2nd resp for MG messag
     And I search and select for "%System%" user in "AML Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Release Requested"
     #Execute Release action
-    When I hove over Key Actions button
     And I select key action type: "Release"
     And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNext__EIM_Comment"
     And I click radio button with label: "Stay on this alert"
@@ -103,7 +102,6 @@ Feature: SSSMP1VUIO-2266 e2e (Release + Release Use Case) 2nd resp for MG messag
     And I search and select for "%System%" user in "Compliance Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Release Requested"
     #Execute Release action
-    And I hove over Key Actions button
     And I select key action type: "Release"
     And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNext__EIM_Comment"
     And I click radio button with label: "Stay on this alert"

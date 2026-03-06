@@ -6,6 +6,7 @@
 @SSSMP1VUIO-764
 @snb_apps_93_1.7.0
 @snb_apps_93_003
+@myalertsanity
 
 Feature: SSSMP1VUIO-764-Ensure Pacs008 search criteria are added and mapped correctly
 
@@ -13,9 +14,11 @@ Feature: SSSMP1VUIO-764-Ensure Pacs008 search criteria are added and mapped corr
     Given I open NetReveal Environment
 
   Scenario: Prepare test message
-    When I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-764_Pacs008MessageSearchCriteria.xml"
-    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+    When I prepare a raw WLM TF messages from SVN file "SSSMP1VUIO-764_Pacs008MessageSearchCriteria.xml"
+    And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
+    And I wait here for: "2" seconds
+    And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
 
   Scenario Outline: 1-SNB Attributes test on Group Work All Alerts
     When I log into NetReveal as "<users>"
@@ -68,9 +71,6 @@ Feature: SSSMP1VUIO-764-Ensure Pacs008 search criteria are added and mapped corr
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I maximise SEARCH MY ALERTS section
-#    And I change search view to "Watch List Manager" on All Alerts Page
-#    And I click element by id: "SNB_WLM_MyAlertsSearchtab"
     #Check search criteria fields
     #SNB Attributes CHECK
     And I am providing and submitting a search criteria on My Alerts:

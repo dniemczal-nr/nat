@@ -6,6 +6,7 @@
 @SSSMP1VUIO-1409
 @snb_apps_93_1.7.0
 @snb_apps_93_003
+@myalertsanity
 
 Feature: SSSMP1VUIO-1409-Ensure Pacs004 fields are mapped correctly in matching alert section
 
@@ -13,19 +14,16 @@ Feature: SSSMP1VUIO-1409-Ensure Pacs004 fields are mapped correctly in matching 
     Given I open NetReveal Environment
 
   Scenario: Prepare test message
-    When I prepare a raw WLM TF message from path "testFiles/MxMessages/SSSMP1VUIO-1410_Pacs004MessageSearchCriteria.xml"
-    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
-    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
-    And I save the responses to file "testFiles/MxMessages/sanity/messages/mxMessage1410.xml.out"
-    And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/mxMessage1410.xml.out"
-    Then I remember the transactions IDs from the response file "testFiles/MxMessages/sanity/messages/mxMessage1410.xml.out"
+    When I prepare a raw WLM TF messages from SVN file "SSSMP1VUIO-1410_Pacs004MessageSearchCriteria.xml"
+    And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
+    And I wait here for: "2" seconds
+    And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" in memory
+    Then I confirm HIT for unique messages Id from stored responses in memory
 
   Scenario Outline: 1-SNB Attributes test on Group Work All Alerts
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-#    And I change search view to "Watch List Manager" on All Alerts Page
-#    And I wait here for: "2" seconds
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value        |
       | Alert ID                 | W%           |
@@ -34,7 +32,7 @@ Feature: SSSMP1VUIO-1409-Ensure Pacs004 fields are mapped correctly in matching 
       | Status                   | New          |
       | Alert ID                 | W%           |
     And I filter results by "Realtime Message ID" column with "PACS004_MAP_00111" value
-#    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I filter results by "Type/Sub-Type" column with "AML" value
     #SNB Attributes CHECK
     #SNB Attributes in Matching Alerts section CHECK
     And I see value: "PACS00400111" in column: "Ref 20" in row: "1" in section name: "Matching Alerts"
@@ -65,11 +63,8 @@ Feature: SSSMP1VUIO-1409-Ensure Pacs004 fields are mapped correctly in matching 
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
-    And I click element by id: "SNB_WLM_MyAlertsSearchtab"
     #Check search criteria fields
-    And I maximise SEARCH MY ALERTS section
-    #SNB Attributes CHECK
+#SNB Attributes CHECK
     And I am providing and submitting a search criteria on My Alerts:
       | Transaction Reference 20 | PACS00400111       |
       | Requester Name           | Debtor Bank Name   |

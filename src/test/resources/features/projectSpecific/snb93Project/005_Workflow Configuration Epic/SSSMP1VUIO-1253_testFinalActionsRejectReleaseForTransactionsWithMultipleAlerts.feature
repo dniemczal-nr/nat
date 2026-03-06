@@ -47,7 +47,7 @@
      And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
      And I assert that Alert status is "Reject Requested"
      #Execute Reject action
-     And I hove over Key Actions button
+
      And I select key action type: "Reject"
      And I see following values in dropdown field
        | VALUE                                  | DROPDOWN FIELD NAME |
@@ -124,7 +124,7 @@
      And I search and select for "%System%" user in "AML Supervisor Group" group on the Search EIM User Page
      And I assert that Alert status is "Reject Requested"
      #Execute Reject action
-     And I hove over Key Actions button
+
      And I select key action type: "Reject"
      And I see following values in dropdown field
        | VALUE                                  | DROPDOWN FIELD NAME |

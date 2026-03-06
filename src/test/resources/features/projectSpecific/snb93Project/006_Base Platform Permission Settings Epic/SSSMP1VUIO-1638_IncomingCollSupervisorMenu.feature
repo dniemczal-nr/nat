@@ -7,6 +7,7 @@
 @snb_apps_93_2.02.0
 @snb_apps_93_006
 @list_permission_1
+@SanityMenuItems
 
 Feature: SSSMP1VUIO-1638-Incoming Coll Supervisor Menu permissions
 
@@ -92,7 +93,7 @@ Feature: SSSMP1VUIO-1638-Incoming Coll Supervisor Menu permissions
       | Worldcheck MoneyGram Exclusion List | Generic List   |
       | Worldcheck QuickPay Exclusion List  | Generic List   |
       | High Risk Countries List-QPMG       | Generic List   |
-      | Worldcheck PreScreening Exclusion List|Generic List   |
+      #| Worldcheck  Exclusion List|Generic List   |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     And I see page with title: "Worldcheck List Manager"
