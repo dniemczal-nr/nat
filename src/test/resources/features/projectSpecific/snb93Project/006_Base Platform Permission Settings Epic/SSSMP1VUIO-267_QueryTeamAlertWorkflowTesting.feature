@@ -215,7 +215,6 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I select the first Wlm Alert on the Query Alerts Search Page
     And I wait for end of the processing
     #Execute No Response Action
-    And I hove over Key Actions button
     And I select key action type: "No Response"
     And I add and save comment on the Reason and Comment page
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page

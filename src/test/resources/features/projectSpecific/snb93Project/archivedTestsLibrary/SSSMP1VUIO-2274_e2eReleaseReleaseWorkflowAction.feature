@@ -50,7 +50,6 @@ Feature: SSSMP1VUIO-2274 Second Response From New to Rejected on two alerts from
     And I click button with label: "Search"
     And I search and select for "%System%" user in "Compliance Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Release Requested"
-    And I hove over Key Actions button
     And I select key action type: "Release"
     And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNext__EIM_Comment"
     And I click radio button with label: "Stay on this alert"
@@ -94,7 +93,6 @@ Feature: SSSMP1VUIO-2274 Second Response From New to Rejected on two alerts from
     And I click button with label: "Search"
     And I search and select for "%System%" user in "AML Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Release Requested"
-    And I hove over Key Actions button
     And I select key action type: "Release"
     And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNext__EIM_Comment"
     And I click radio button with label: "Stay on this alert"

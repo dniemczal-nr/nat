@@ -4,15 +4,14 @@
 @snb_apps_93
 @SSSMP1VUIO-1107
 @snb_apps_93_2.00.0
-#moving to 005 for time saving
-@snb_apps_93_005
+@snb_apps_93_006
 
 
 Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
-  
+
   Background:
     Given I open NetReveal Environment
-  
+
   Scenario Outline: Preparing inactive alerts for Compliance, SSU, AML and Payment Operations
     When I log into NetReveal as "admin"
     #1st alert
@@ -36,7 +35,6 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "System User" user in "<Group2>" group on the Search EIM User Page
     And I assert that Alert status is "Release Requested"
-    And I hove over Key Actions button
     And I select key action type: "Release"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -61,21 +59,20 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "System User" user in "<Group2>" group on the Search EIM User Page
     And I assert that Alert status is "Release Requested"
-    And I hove over Key Actions button
     And I select key action type: "Release"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I click button with label: "Confirm"
     And I assert that Alert status is "Released"
     Then I am logging out
-    
+
     Examples:
       | domain             | Group1                                | Group2                              | RealtimeMsgID    |
       | Compliance         | Compliance Investigator Group         | Compliance Supervisor Group         | BEAST_DM_COMPL_1 |
       | AML                | AML Investigator Group                | AML Supervisor Group                | %                |
       | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | %                |
       | SSU                | SSU Investigator Group                | SSU Supervisor Group                | %                |
-  
+
   Scenario Outline: Verify if Inactive Alerts cannot be actioned as a part of Mass Assign Action
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -101,7 +98,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | payment_ops_supervisor   | Payment Operations |
       | ssu_investigator         | SSU                |
       | ssu_supervisor           | SSU                |
-  
+
   Scenario Outline: Verify if Alerts with different domains cannot be actioned as a part of Mass Assign Action
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -120,12 +117,12 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I click button with label: "Assign"
     And I assert that Error message "WRN5602 - Selected alerts are in different domains. Please select alerts from the same domain to proceed." is visible on Alert Details Page
     Then I am logging out
-    
+
     Examples:
       | users                   | RealtimeMsgID  | Status |
       | compliance_investigator | BEAST_DM_MIX_1 | New    |
       | compliance_supervisor   | BEAST_DM_MIX_1 | New    |
-  
+
   Scenario Outline: Verify if Alerts with the same domain With status New can be actioned as a part of Mass Assign Action from All Alerts screen and change status to Under Investigation.
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -170,7 +167,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
     And I assert that following domain: "<domain>" is present on Alert Audit Log page
     Then I am logging out
-    
+
     Examples:
       | users                    | Action               | Comment          | AuditFromStatus1 | AuditToStatus1      | Reason                           | domain             | Group                                 | RealtimeMsgID        |
       | compliance_investigator  | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | Compliance         | Compliance Investigator Group         | BEAST_DM_COMPL_2_INV |
@@ -181,7 +178,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | payment_ops_supervisor   | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | Payment Operations | Payment Operations Supervisor Group   | BEAST_DM_PO_1_SUP    |
       | ssu_investigator         | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | SSU                | SSU Investigator Group                | BEAST_DM_SSU_1_INV   |
       | ssu_supervisor           | Assign (Mass Action) | Autotest Comment | New              | Under Investigation | Investigation Initial Assignment | SSU                | SSU Supervisor Group                  | BEAST_DM_SSU_1_SUP   |
-  
+
   Scenario Outline: Verify if multiple Alerts with the same domain can be actioned as a part of Mass Assign Action from All Alerts screen.
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -225,7 +222,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
     And I assert that following domain: "<domain>" is present on Alert Audit Log page
     Then I am logging out
-    
+
     Examples:
       | users                    | Action               | Comment          | AuditFromStatus1    | AuditToStatus1      | Reason                    | domain             | Group                                 | AssignTo                | RealtimeMsgID        |
       | compliance_investigator  | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | Compliance         | Compliance Investigator Group         | compliance_investigator | BEAST_DM_COMPL_2_INV |
@@ -236,7 +233,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | payment_ops_supervisor   | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | Payment Operations | Payment Operations Supervisor Group   | Operations Supervisor   | BEAST_DM_PO_1_SUP    |
       | ssu_investigator         | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | SSU                | SSU Investigator Group                | ssu_investigator        | BEAST_DM_SSU_1_INV   |
       | ssu_supervisor           | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | SSU                | SSU Supervisor Group                  | ssu_supervisor          | BEAST_DM_SSU_1_SUP   |
-  
+
   Scenario Outline: Verify if Alerts with different domains cannot be actioned as a part of Mass Assign Action from My Active Alerts screen
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -273,8 +270,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I assert that Workflow completion success message is visible on Confirmation page
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I maximise SEARCH MY ALERTS section
-    And I am providing and submitting a search criteria on My Alerts:
+And I am providing and submitting a search criteria on My Alerts:
       | field     | value      |
       | Date From | 01/05/2009 |
     And I filter results by "Realtime Message ID" column with "<RealtimeMsgID>" value
@@ -284,19 +280,18 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     And I click button with label: "Assign"
     And I assert that Error message "WRN5602 - Selected alerts are in different domains. Please select alerts from the same domain to proceed." is visible on Alert Details Page
     Then I am logging out
-    
+
     Examples:
       | users                   | Group                         | RealtimeMsgID  | Status | Status2             | User                      |
       | compliance_investigator | Compliance Investigator Group | BEAST_DM_MIX_1 | New    | Under Investigation | %compliance_investigator% |
       | compliance_supervisor   | Compliance Supervisor Group   | BEAST_DM_MIX_2 | New    | Under Investigation | %compliance_supervisor%   |
-  
-  
+
+
   Scenario Outline: Verify if My Active Alerts can be actioned as a part of Mass Assign Action from My Active Alerts screen
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I maximise SEARCH MY ALERTS section
-    And I am providing and submitting a search criteria on My Alerts:
+And I am providing and submitting a search criteria on My Alerts:
       | field     | value      |
       | Date From | 01/05/2009 |
     And I filter results by following criteria
@@ -336,7 +331,7 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
     Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
     And I assert that following domain: "<domain>" is present on Alert Audit Log page
     Then I am logging out
-    
+
     Examples:
       | users                    | Action               | Comment          | AuditFromStatus1    | AuditToStatus1      | Reason                    | domain             | Group                                 | Status              | RealtimeMsgID        |
       | compliance_investigator  | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | Compliance         | Compliance Investigator Group         | Under Investigation | BEAST_DM_COMPL_2_INV |
@@ -347,8 +342,8 @@ Feature: SSSMP1VUIO-1107 - The Assign mass action button is not implemented
       | payment_ops_supervisor   | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | Payment Operations | Payment Operations Supervisor Group   | Under Investigation | BEAST_DM_PO_1_SUP    |
       | ssu_investigator         | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | SSU                | SSU Investigator Group                | Under Investigation | BEAST_DM_SSU_1_INV   |
       | ssu_supervisor           | Assign (Mass Action) | Autotest Comment | Under Investigation | Under Investigation | Alert Ready For Treatment | SSU                | SSU Supervisor Group                  | Under Investigation | BEAST_DM_SSU_1_SUP   |
-  
-  
+
+
   Scenario: Verify if Alerts with 2 different statuses will have different reasons
     #Preparation of alert different then New status, that will be easily visible on Alert Search screen
     When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs

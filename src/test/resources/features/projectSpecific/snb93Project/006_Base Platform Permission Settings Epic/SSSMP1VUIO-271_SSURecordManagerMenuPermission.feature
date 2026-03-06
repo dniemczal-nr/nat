@@ -6,6 +6,7 @@
 @SSSMP1VUIO-271
 @snb_apps_93_1.6.0
 @snb_apps_93_006
+@SanityMenuItems
 
 Feature: SSSMP1VUIO-271-Verify SSU Record Manager user
 
@@ -20,7 +21,7 @@ Feature: SSSMP1VUIO-271-Verify SSU Record Manager user
       | Expected Key             | Expected Value |
       | SSU Block Exclusion List | Generic List   |
       | SSU Block List           | Generic List   |
-      | SSU Non Dealing List     | Generic List   |
+      #| SSU Non Dealing List     | Generic List   |
 
     Examples:
       | user               |

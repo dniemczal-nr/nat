@@ -135,7 +135,6 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I click element by id: "Save"
     And I assert that Alert status is "Information Requested"
     #Execute No Response action
-    And I hove over Key Actions button
     And I click button with label: "No Response"
     And I see following values in dropdown field
       | VALUE                   | DROPDOWN FIELD NAME |
@@ -311,7 +310,6 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     #execute Reject action
-    And I hove over Key Actions button
     And I select key action type: "Reject"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
@@ -371,7 +369,6 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     #Release Action
-    And I hove over Key Actions button
     And I select key action type: "<FinalAction>"
     And I select value: "<Reason>" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert

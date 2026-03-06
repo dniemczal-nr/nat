@@ -49,7 +49,6 @@ Feature: SSSMP1VUIO-2107 - Testing - Workflow - BankTrade New to Rejected status
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
     #Execute Request Reject
-    When I hove over Key Actions button
     And I select key action type: "Request Reject"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "AML Supervisor Group" from dropdown list with name: "GROUP_ID"
@@ -62,7 +61,6 @@ Feature: SSSMP1VUIO-2107 - Testing - Workflow - BankTrade New to Rejected status
     And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
     #Execute Reject
-    And I hove over Key Actions button
     And I select key action type: "Reject"
     And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
@@ -112,7 +110,6 @@ Feature: SSSMP1VUIO-2107 - Testing - Workflow - BankTrade New to Rejected status
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "SSU" is present on Alert Audit Log page
       #Execute REQUEST INFORMATION ACTION (Under Investigation > Information Requested)
-    When I hove over Key Actions button
     And I select key action type: "Request Information"
     And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -126,7 +123,6 @@ Feature: SSSMP1VUIO-2107 - Testing - Workflow - BankTrade New to Rejected status
     And I assert that following to status: "Information Requested" is present on Alert Audit Log page
     And I assert that following domain: "SSU" is present on Alert Audit Log page
       #Execute INFORMATION RECEIVED (Information Requested > Under Investigation)
-    When I hove over Key Actions button
     And I select key action type: "Information Received"
     And I search and select for "<username>" user in "SSU Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -139,7 +135,6 @@ Feature: SSSMP1VUIO-2107 - Testing - Workflow - BankTrade New to Rejected status
     Then I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "SSU" is present on Alert Audit Log page
     #Execute REQUEST Reject ACTION (Under Investigation > Request Reject)
-    When I hove over Key Actions button
     And I select key action type: "Request Reject"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "<username>" user in "SSU Supervisor Group" group on the Search EIM User Page
@@ -152,7 +147,6 @@ Feature: SSSMP1VUIO-2107 - Testing - Workflow - BankTrade New to Rejected status
     And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following domain: "SSU" is present on Alert Audit Log page
       #Execute Reject ACTION (Reject Requested > Reject)
-    And I hove over Key Actions button
     And I select key action type: "Reject"
     And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
@@ -202,7 +196,6 @@ Feature: SSSMP1VUIO-2107 - Testing - Workflow - BankTrade New to Rejected status
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
       #Execute REQUEST INFORMATION ACTION (Under Investigation > Information Requested)
-    When I hove over Key Actions button
     And I select key action type: "Request Information"
     And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -216,7 +209,6 @@ Feature: SSSMP1VUIO-2107 - Testing - Workflow - BankTrade New to Rejected status
     And I assert that following to status: "Information Requested" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
       #Execute No Response (Information Requested > No Response)
-    When I hove over Key Actions button
     And I select key action type: "No Response"
     And I add and save comment on the Reason and Comment page
     And I search and select for "<username>" user in "Compliance Investigator Group" group on the Search EIM User Page
@@ -229,7 +221,6 @@ Feature: SSSMP1VUIO-2107 - Testing - Workflow - BankTrade New to Rejected status
     Then I assert that following to status: "No Response" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
     #Execute REQUEST Reject ACTION (No Response > Request Reject)
-    When I hove over Key Actions button
     And I select key action type: "Request Reject"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "<username>" user in "Compliance Supervisor Group" group on the Search EIM User Page
@@ -242,7 +233,6 @@ Feature: SSSMP1VUIO-2107 - Testing - Workflow - BankTrade New to Rejected status
     And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
       #Execute Reject ACTION (Reject Requested > Reject)
-    And I hove over Key Actions button
     And I select key action type: "Reject"
     And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"

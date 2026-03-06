@@ -11,6 +11,7 @@ import com.util.Config;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.openqa.selenium.WebElement;
 
 import java.io.File;
 import java.util.List;
@@ -182,11 +183,9 @@ public class WatchlistManagerStepDefs {
         listsPage = ListsPage.initListsPage();
         String columnClass = listsPage.getColumnClassByName(columnName);
         String xpath = listsPage.getListGroupsTableXpath(columnClass, value);
-        try {
-            java.util.List<org.openqa.selenium.WebElement> elements = utils.getDriver().findElements(org.openqa.selenium.By.xpath(xpath));
-            assertThat(elements.size()).isGreaterThan(0);
-        } catch (Exception e) {
-            throw new AssertionError("Element not found with xpath: " + xpath, e);
-        }
+        List<WebElement> elements = utils.findElementsWithDiagnostics(xpath, columnClass, value);
+        utils.assertElementsFound(xpath, columnName, value, elements);
+        assertThat(elements.size()).isGreaterThan(0);
     }
 }
+

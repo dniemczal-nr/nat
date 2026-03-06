@@ -56,7 +56,6 @@ Feature: SSSMP1VUIO-2277 e2e NAT TC (Reject + Release Use Case) 2nd resp for QP 
     And I search and select for "%System%" user in "AML Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Reject Requested"
     #Execute Reject action
-    And I hove over Key Actions button
     And I select key action type: "Reject"
     And I wait for end of the processing
     And I click radio button with label: "Stay on this alert"
@@ -106,7 +105,6 @@ Feature: SSSMP1VUIO-2277 e2e NAT TC (Reject + Release Use Case) 2nd resp for QP 
     And I search and select for "%System%" user in "Compliance Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Release Requested"
     #Execute Release action
-    And I hove over Key Actions button
     And I select key action type: "Release"
     And I wait for end of the processing
     And I click radio button with label: "Stay on this alert"

@@ -184,8 +184,6 @@ Feature: SSSMP1VUIO-795 SARIEMX pain.001.001.09 Alert (status from New-to-Reject
     And I assert that Alert status is "Under Investigation"
 
      # Request Escalation action
-
-    And I hove over Key Actions button
     And I wait here for: "2" seconds
     And I select key action type: "Request Escalation"
     And I select value: "Require Compliance Investigation" from dropdown list with name: "REASON_CODE"
@@ -196,8 +194,6 @@ Feature: SSSMP1VUIO-795 SARIEMX pain.001.001.09 Alert (status from New-to-Reject
     And I assert that Alert status is "Escalation Requested"
 
     # Compliance Confirmation action
-
-    And I hove over Key Actions button
     And I wait here for: "2" seconds
     And I select key action type: "Escalate to Compliance"
     And I select value: "More Investigation Required" from dropdown list with name: "REASON_CODE"
@@ -208,8 +204,6 @@ Feature: SSSMP1VUIO-795 SARIEMX pain.001.001.09 Alert (status from New-to-Reject
     And I assert that Alert status is "Compliance Confirmation"
 
     # Compliance Request Reject action
-
-    And I hove over Key Actions button
     And I wait here for: "2" seconds
     And I select key action type: "Compliance Request Reject"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
@@ -220,8 +214,6 @@ Feature: SSSMP1VUIO-795 SARIEMX pain.001.001.09 Alert (status from New-to-Reject
     And I assert that Alert status is "Reject Requested"
 
     # Reject action
-
-    And I hove over Key Actions button
     And I wait here for: "2" seconds
     And I select key action type: "Reject"
     And I see following values in dropdown field

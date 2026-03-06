@@ -31,7 +31,6 @@ Feature: SSSMP1VUIO-94 New action: Compliance Investigation Required
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
   #Execute Request Escalation
-    When I hove over Key Actions button
     And I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "Payment Operations Supervisor Group" from dropdown list with name: "GROUP_ID"

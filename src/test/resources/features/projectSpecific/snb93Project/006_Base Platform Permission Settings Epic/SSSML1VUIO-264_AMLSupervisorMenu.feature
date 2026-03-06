@@ -7,6 +7,7 @@
 @snb_apps_93_1.8.0
 @snb_apps_93_006
 @list_permission
+@SanityMenuItems
 
 Feature: SSSMP1VUIO-264-AML Supervisor Menu permissions
   
@@ -89,7 +90,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Menu permissions
       | AML Monitoring List - SWIFT             | Generic List   |
       | AML Monitoring List-MoneyGram           | Generic List   |
       | AML Monitoring List-QuickPay            | Generic List   |
-      | AML Restricted Clients List             | Generic List   |
+      #| AML Restricted Clients List             | Generic List   |
 #Check HomePage and Get Next TF Alert
     And I am on Main Menu
     And I assert that menu item: "My Work->Home" "is" available

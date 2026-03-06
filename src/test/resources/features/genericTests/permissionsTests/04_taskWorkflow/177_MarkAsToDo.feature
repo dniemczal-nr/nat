@@ -5,6 +5,7 @@
 @All
 @OOTB_EIM
 @GEN_177_MarkTaskAsToDo
+@myalertsanity
 
 Feature:  Permissions - 177 - Tasks - Mark as To Do
 

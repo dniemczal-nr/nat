@@ -74,7 +74,7 @@ Feature: SSSMP1VUIO-1030-Email body test for SSU alert will have no auto-populat
     And I click element by id: "Save"
     And I assert that Alert status is "Information Requested"
     #Execute No Response action
-    And I hove over Key Actions button
+
     And I click button with label: "No Response"
     And I add and save comment on the Reason and Comment page
     And I search and select for "%System%" user in "SSU Investigator Group" group on the Search EIM User Page

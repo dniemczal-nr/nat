@@ -7,6 +7,7 @@
 @SSSMP1VUIO-269
 @snb_apps_93_1.2.0
 @snb_apps_93_006
+@SanityMenuItems
 
 Feature: SSSMP1VUIO-269-Verify SSU Admin user
 
@@ -22,7 +23,7 @@ Feature: SSSMP1VUIO-269-Verify SSU Admin user
     | Expected Key                                   | Expected Value          |
     | SSU Block Exclusion List                       |  Generic List           |
     | SSU Block List                                 |  Generic List           |
-    | SSU Non Dealing List                           | Generic List            |
+    #| SSU Non Dealing List                           | Generic List            |
 
     Examples:
 

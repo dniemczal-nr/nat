@@ -5,6 +5,7 @@
 @SSSMP1VUIO-206
 @MyActiveAlertsScreenCheck
 @snb_apps_93_003
+@myalertsanity
 
 Feature: SSSMP1VUIO-206-Ensure My Works My Active Alerts contain expected OOTB fields
 
@@ -15,11 +16,13 @@ Feature: SSSMP1VUIO-206-Ensure My Works My Active Alerts contain expected OOTB f
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
-    And I click element by id: "SNB_WLM_MyAlertsSearchtab"
+      And I am providing and submitting a search criteria on My Alerts:
+          | field       | value              |
+          | Date From   | 01/05/2009         |
+          | Alert ID    | %W%                |
+
     #Check search criteria fields
-    And I maximise SEARCH MY ALERTS section
-    And I see value: "Alert ID" in field: "pairLeft captionspan_WLM_AlertsSearch_AlertID"
+And I see value: "Alert ID" in field: "pairLeft captionspan_WLM_AlertsSearch_AlertID"
     And I see value: "Created Between" in field: "pairLeft captionspan_WLM_AlertsSearch_CreatedBetween"
     And I see value: "Last Updated Between" in field: "pairLeft captionspan_WLM_AlertsSearch_LastUpdatedBetween"
     And I see value: "Assigned By" in field: "pairLeft captionspan_WLM_MyAlertsSearch_AssignedBy"

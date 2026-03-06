@@ -95,7 +95,6 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
  #3 Moving alerts to Information Requested statuses
-    And I hove over Key Actions button
     And I select key action type: "<Action>"
     And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -134,7 +133,6 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     And I filter results by "Type/Sub-Type" column with "AML" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
-    And I hove over Key Actions button
     And I select key action type: "No Response"
     And I add and save comment on the Reason and Comment page
     And I see following values in dropdown field
@@ -295,7 +293,6 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I hove over Key Actions button
     And I select key action type: "Reject"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
@@ -351,7 +348,6 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     #Release Action
-    And I hove over Key Actions button
     And I select key action type: "<FinalAction>"
     And I select value: "<Reason>" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert

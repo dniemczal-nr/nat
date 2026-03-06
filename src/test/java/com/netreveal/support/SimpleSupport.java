@@ -237,4 +237,113 @@ public class SimpleSupport {
     public LoginHelper getLoginHelper() {
         return new LoginHelper();
     }
+
+    public static class ValidationResult {
+        private final int expectedCount;
+        private final int receivedCount;
+        private final int processedCount;
+        private final int passedCount;
+        private final List<String> validationErrors;
+        private final List<String> missingIds;
+        private final List<String> transactionIds;
+
+        public ValidationResult(int expectedCount, int receivedCount, int processedCount, int passedCount,
+                              List<String> validationErrors, List<String> missingIds, List<String> transactionIds) {
+            this.expectedCount = expectedCount;
+            this.receivedCount = receivedCount;
+            this.processedCount = processedCount;
+            this.passedCount = passedCount;
+            this.validationErrors = validationErrors;
+            this.missingIds = missingIds;
+            this.transactionIds = transactionIds;
+        }
+
+        public int getExpectedCount() {
+            return expectedCount;
+        }
+
+        public int getReceivedCount() {
+            return receivedCount;
+        }
+
+        public int getProcessedCount() {
+            return processedCount;
+        }
+
+        public int getPassedCount() {
+            return passedCount;
+        }
+
+        public int getFailedCount() {
+            return validationErrors.size();
+        }
+
+        public int getMissingCount() {
+            return missingIds.size();
+        }
+
+        public List<String> getValidationErrors() {
+            return validationErrors;
+        }
+
+        public List<String> getMissingIds() {
+            return missingIds;
+        }
+
+        public List<String> getTransactionIds() {
+            return transactionIds;
+        }
+
+        public boolean isSuccess() {
+            return validationErrors.isEmpty() && missingIds.isEmpty();
+        }
+
+        public void printSummary() {
+            System.out.println("\n📊 VALIDATION SUMMARY");
+            System.out.println("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+            System.out.println("   Total Expected:       " + expectedCount);
+            System.out.println("   Responses Received:   " + receivedCount);
+            System.out.println("   Processed:            " + processedCount);
+            System.out.println("   ✅ Passed:            " + passedCount);
+            System.out.println("   ❌ Failed:            " + getFailedCount());
+            System.out.println("   ⚠️  Missing:           " + getMissingCount());
+            System.out.println("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+
+            if (!missingIds.isEmpty()) {
+                System.out.println("\n⚠️ MISSING RESPONSES (" + missingIds.size() + "):");
+                for (int i = 0; i < Math.min(20, missingIds.size()); i++) {
+                    System.out.println("   - " + missingIds.get(i));
+                }
+                if (missingIds.size() > 20) {
+                    System.out.println("   ... and " + (missingIds.size() - 20) + " more");
+                }
+            }
+
+            if (!validationErrors.isEmpty()) {
+                System.out.println("\n❌ VALIDATION ERRORS (" + validationErrors.size() + "):");
+                for (int i = 0; i < Math.min(20, validationErrors.size()); i++) {
+                    System.out.println("   " + validationErrors.get(i));
+                }
+                if (validationErrors.size() > 20) {
+                    System.out.println("   ... and " + (validationErrors.size() - 20) + " more errors");
+                }
+            }
+
+            if (!transactionIds.isEmpty()) {
+                System.out.println("\n💾 Remembered " + transactionIds.size() + " transaction ID(s)");
+            }
+        }
+
+        public String buildErrorMessage() {
+            StringBuilder errorMessage = new StringBuilder();
+            errorMessage.append("Validation failed!\n");
+            errorMessage.append("  Expected: ").append(expectedCount).append(" messages\n");
+            errorMessage.append("  Received: ").append(receivedCount).append(" responses\n");
+            errorMessage.append("  Passed: ").append(passedCount).append("\n");
+            errorMessage.append("  Failed: ").append(getFailedCount()).append("\n");
+            errorMessage.append("  Missing: ").append(getMissingCount()).append("\n");
+            errorMessage.append("\nSee detailed output above for specific failures.");
+            return errorMessage.toString();
+        }
+    }
 }
