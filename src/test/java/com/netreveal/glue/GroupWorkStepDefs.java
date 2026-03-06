@@ -2884,6 +2884,7 @@ public class GroupWorkStepDefs {
             allAlertsPage.provideActionComment();
             comeBackToAllAlertsPage();
         }
+        allAlertsPage.clearFiltersFromMatchingAlertsTable();
     }
 
     @When("^I change alert status from \"RFI Raised\" to \"([^\"]*)\" on Payment Screening Alert Details page$")
@@ -2921,6 +2922,7 @@ public class GroupWorkStepDefs {
             allAlertsPage.provideActionComment();
             comeBackToAllAlertsPage();
         }
+        allAlertsPage.clearFiltersFromMatchingAlertsTable();
     }
 
     @When("I perform \"Ready\" to \"RFI Raised\" mass action on selected alerts")
