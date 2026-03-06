@@ -458,4 +458,20 @@ public class AlertStepDefs {
         }
     }
 
+    @Then("I assert detection details for live monitoring Sanctioned on Alert Details Page:")
+    public void iAssertDetectionDetailsForLiveMonitoringInSanctionedAlertDetailsPage(io.cucumber.datatable.DataTable dataTable) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        List<Map<String, String>> fields = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> field : fields) {
+            String fieldName = field.get("fieldName");
+            String expectedValue = field.get("expectedValue");
+            List<String> liveMonitoringField = alertDetailsManualPage.getDetectionDetailsForLiveMonitoringSanction(fieldName);
+            System.out.println("Live monitoring field value: " + liveMonitoringField);
+            if (Objects.equals(fieldName, "Detection Description")) {
+                expectedValue = expectedValue;
+            }
+            assertThat(liveMonitoringField.toString()).contains(expectedValue);
+        }
+    }
+
 }

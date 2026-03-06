@@ -3281,4 +3281,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return liveMonitoringDetectionDetail.stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
+    public List<String> getDetectionDetailsForLiveMonitoringSanction(String fieldName) {
+        String columnName = String.format("//table[@id='PF__Detection_listTable']//tbody//tr//td[4]", fieldName);
+        waits.waitForElementVisibility(By.xpath(columnName));
+        List<WebElement> liveMonitoringDetectionDetail = driver.findElements(By.xpath(columnName));
+        return liveMonitoringDetectionDetail.stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
 }

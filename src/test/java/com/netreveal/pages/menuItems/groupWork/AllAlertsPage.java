@@ -1517,4 +1517,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(alertDescriptionPopUpMessage);
         return alertDescriptionPopUpMessage.getText();
     }
+
+    public String getAlertDescriptionPopUp() {
+        waits.waitForElementVisibility(alertDescriptionPopUpMessageButton);
+        utils.hoverActionForElement(alertDescriptionPopUpMessageButton);
+        waits.waitForElementToBeClickableAndClick(alertDescriptionPopUpMessage);
+        return alertDescriptionPopUpMessage.getText().split("-")[0].trim();
+    }
 }
