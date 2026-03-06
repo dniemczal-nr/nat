@@ -439,30 +439,28 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         System.out.println("DEBUG: clickResetToDefaultView - attempting to reset results table view");
         try {
             // Primary: try the resetSettingsButton (@FindBy element)
-            // Use short timeout (2s) - if button isn't visible quickly, it doesn't exist yet (no results)
-            if (utils.isElementPresent(resetToDefaultViewButton)) {
+            // Use try-catch directly to avoid implicit wait on isElementPresent
+            try {
+                // Try direct click first (fast path)
+                resetToDefaultViewButton.click();
+                System.out.println("DEBUG: clickResetToDefaultView - resetSettingsButton clicked successfully");
+                waits.waitForProcessingToFinish(processingTable);
+                return;
+            } catch (org.openqa.selenium.NoSuchElementException | org.openqa.selenium.ElementNotInteractableException e) {
+                System.out.println("DEBUG: clickResetToDefaultView - resetSettingsButton not available: " + e.getClass().getSimpleName());
+            } catch (Exception e) {
+                System.out.println("DEBUG: clickResetToDefaultView - direct click failed, trying JS: " + e.getMessage());
                 try {
-                    // Try direct click first (fast path)
-                    resetToDefaultViewButton.click();
-                    System.out.println("DEBUG: clickResetToDefaultView - resetSettingsButton clicked successfully");
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].click();", resetToDefaultViewButton);
                     waits.waitForProcessingToFinish(processingTable);
+                    System.out.println("DEBUG: clickResetToDefaultView - resetSettingsButton JS click succeeded");
                     return;
-                } catch (Exception e) {
-                    System.out.println("DEBUG: clickResetToDefaultView - direct click failed, trying JS: " + e.getMessage());
-                    try {
-                        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", resetToDefaultViewButton);
-                        waits.waitForProcessingToFinish(processingTable);
-                        System.out.println("DEBUG: clickResetToDefaultView - resetSettingsButton JS click succeeded");
-                        return;
-                    } catch (Exception jsEx) {
-                        System.out.println("DEBUG: clickResetToDefaultView - resetSettingsButton JS click also failed: " + jsEx.getMessage());
-                    }
+                } catch (Exception jsEx) {
+                    System.out.println("DEBUG: clickResetToDefaultView - resetSettingsButton JS click also failed: " + jsEx.getMessage());
                 }
-            } else {
-                System.out.println("DEBUG: clickResetToDefaultView - resetSettingsButton not present (results table likely doesn't exist yet)");
             }
 
-            // Fallback: try finding the ab-icon-reset button
+            // Fallback: try finding the ab-icon-reset button using findElements (no implicit wait)
             List<WebElement> resetIcons = driver.findElements(By.xpath(
                     "//a[contains(@class,'ab-icon-reset') and contains(@title,'Reset')]"
             ));
@@ -502,57 +500,39 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         System.out.println("DEBUG: clickClearSearchForm - attempting to clear search form");
         try {
             // Primary: click the Clear button anchor (<a id="clear">)
-            if (utils.isElementPresent(clearButtonAnchor)) {
+            // Use try-catch directly to avoid implicit wait on @FindBy elements
+            try {
+                clearButtonAnchor.click();
+                System.out.println("DEBUG: clickClearSearchForm - Clear anchor clicked successfully");
                 try {
-                    clearButtonAnchor.click();
-                    System.out.println("DEBUG: clickClearSearchForm - Clear anchor clicked successfully");
+                    Thread.sleep(300);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                }
+                return;
+            } catch (org.openqa.selenium.NoSuchElementException | org.openqa.selenium.ElementNotInteractableException e) {
+                System.out.println("DEBUG: clickClearSearchForm - Clear anchor not available: " + e.getClass().getSimpleName());
+            } catch (Exception e) {
+                System.out.println("DEBUG: clickClearSearchForm - Clear anchor click failed, trying JS: " + e.getMessage());
+                // Try JS click on the anchor
+                try {
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].click();", clearButtonAnchor);
+                    System.out.println("DEBUG: clickClearSearchForm - Clear anchor JS click succeeded");
                     try {
                         Thread.sleep(300);
                     } catch (InterruptedException ie) {
                         Thread.currentThread().interrupt();
                     }
                     return;
-                } catch (Exception e) {
-                    System.out.println("DEBUG: clickClearSearchForm - Clear anchor click failed, trying JS: " + e.getMessage());
-                    // Try JS click on the anchor
-                    try {
-                        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", clearButtonAnchor);
-                        System.out.println("DEBUG: clickClearSearchForm - Clear anchor JS click succeeded");
-                        try {
-                            Thread.sleep(300);
-                        } catch (InterruptedException ie) {
-                            Thread.currentThread().interrupt();
-                        }
-                        return;
-                    } catch (Exception jsEx) {
-                        System.out.println("DEBUG: clickClearSearchForm - Clear anchor JS click also failed: " + jsEx.getMessage());
-                    }
+                } catch (Exception jsEx) {
+                    System.out.println("DEBUG: clickClearSearchForm - Clear anchor JS click also failed: " + jsEx.getMessage());
                 }
             }
 
             // Secondary: try the span inside the clear button
-            if (utils.isElementPresent(clearButton)) {
-                try {
-                    clearButton.click();
-                    System.out.println("DEBUG: clickClearSearchForm - Clear span clicked successfully");
-                    try {
-                        Thread.sleep(300);
-                    } catch (InterruptedException ie) {
-                        Thread.currentThread().interrupt();
-                    }
-                    return;
-                } catch (Exception e) {
-                    System.out.println("DEBUG: clickClearSearchForm - Clear span click failed: " + e.getMessage());
-                }
-            }
-
-            // Tertiary: try finding the clear button by data-cspid
             try {
-                WebElement clearByCspId = driver.findElement(By.xpath(
-                        "//a[@data-cspid='clear_SNB_WLM_MyAlertsSearch_left_bottom']"
-                ));
-                clearByCspId.click();
-                System.out.println("DEBUG: clickClearSearchForm - Clear by data-cspid clicked successfully");
+                clearButton.click();
+                System.out.println("DEBUG: clickClearSearchForm - Clear span clicked successfully");
                 try {
                     Thread.sleep(300);
                 } catch (InterruptedException ie) {
@@ -560,7 +540,22 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
                 }
                 return;
             } catch (Exception e) {
-                System.out.println("DEBUG: clickClearSearchForm - Clear by data-cspid failed: " + e.getMessage());
+                System.out.println("DEBUG: clickClearSearchForm - Clear span click failed: " + e.getMessage());
+            }
+
+            // Tertiary: try finding the clear button by data-cspid using findElements (no implicit wait)
+            List<WebElement> clearButtons = driver.findElements(By.xpath(
+                    "//a[@data-cspid='clear_SNB_WLM_MyAlertsSearch_left_bottom']"
+            ));
+            if (!clearButtons.isEmpty()) {
+                clearButtons.get(0).click();
+                System.out.println("DEBUG: clickClearSearchForm - Clear by data-cspid clicked successfully");
+                try {
+                    Thread.sleep(300);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                }
+                return;
             }
 
             // Last resort fallback: manually clear text fields using JS
