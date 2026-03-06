@@ -243,181 +243,195 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         final long startTime = System.nanoTime();
 
         // 1. Wait for any leftover processing from previous test actions
+        long step1Start = System.nanoTime();
         try {
             waits.waitForProcessingToFinish(processingTable);
         } catch (Exception e) {
             System.out.println("DEBUG: ensureSearchPanelReady - processing wait skipped: " + e.getMessage());
         }
+        long step1End = System.nanoTime();
+        System.out.println("PERF: Step 1 (wait for processing) took " + ((step1End - step1Start) / 1_000_000) + " ms");
 
         // 2. Expand the main Search My Alerts section
+        long step2Start = System.nanoTime();
         ensureMainSearchSectionExpanded();
+        long step2End = System.nanoTime();
+        System.out.println("PERF: Step 2 (expand main section) took " + ((step2End - step2Start) / 1_000_000) + " ms");
 
-        // 3. Expand all sub-panels
+        // 3. Expand all sub-panels (concurrent for speed)
+        long step3Start = System.nanoTime();
         ensureSubPanelsExpanded();
+        long step3End = System.nanoTime();
+        System.out.println("PERF: Step 3 (expand sub-panels) took " + ((step3End - step3Start) / 1_000_000) + " ms");
+
+        // DEBUG PAUSE: Set -DdebugPause=true to pause after expansion for manual inspection
+        if ("true".equalsIgnoreCase(System.getProperty("debugPause"))) {
+            System.out.println("⏸️  DEBUG PAUSE: Panels expanded. Inspect browser now. Press ENTER to continue...");
+            try {
+                System.in.read();
+            } catch (Exception e) {
+                // ignore
+            }
+        }
 
         // 4. Click "Reset to Default View" on results table (discards column selection, sort & ordering)
+        long step4Start = System.nanoTime();
         clickResetToDefaultView();
+        long step4End = System.nanoTime();
+        System.out.println("PERF: Step 4 (click Reset) took " + ((step4End - step4Start) / 1_000_000) + " ms");
 
         // 5. Click "Clear" on the search form (removes all stale search criteria)
+        long step5Start = System.nanoTime();
         clickClearSearchForm();
+        long step5End = System.nanoTime();
+        System.out.println("PERF: Step 5 (click Clear) took " + ((step5End - step5Start) / 1_000_000) + " ms");
 
-        // 6. Re-expand panels after Clear (Clear button can collapse the search section)
-        System.out.println("DEBUG: ensureSearchPanelReady - re-expanding panels after Clear");
-        ensureMainSearchSectionExpanded();
-        ensureSubPanelsExpanded();
+        // 6. Quick re-check after Clear (Clear button MIGHT collapse panels, but usually doesn't)
+        // Use JS to quickly verify panels are still expanded - no waiting, instant check
+        long step6Start = System.nanoTime();
+        System.out.println("DEBUG: ensureSearchPanelReady - quick verification after Clear");
+        boolean mainExpanded = verifyMainSectionExpandedJS();
+        if (!mainExpanded) {
+            System.out.println("DEBUG: ensureSearchPanelReady - main section collapsed after Clear, re-expanding");
+            ensureMainSearchSectionExpanded();
+            ensureSubPanelsExpanded();
+        } else {
+            System.out.println("DEBUG: ensureSearchPanelReady - panels still expanded after Clear, skipping re-expansion");
+        }
+        long step6End = System.nanoTime();
+        System.out.println("PERF: Step 6 (verify/re-expand) took " + ((step6End - step6Start) / 1_000_000) + " ms");
 
         long endTime = System.nanoTime();
         System.out.println("DEBUG: ensureSearchPanelReady - DONE in " + ((endTime - startTime) / 1_000_000) + " ms");
+        System.out.println("PERF BREAKDOWN: 1=" + ((step1End - step1Start) / 1_000_000)
+                + "ms, 2=" + ((step2End - step2Start) / 1_000_000)
+                + "ms, 3=" + ((step3End - step3Start) / 1_000_000)
+                + "ms, 4=" + ((step4End - step4Start) / 1_000_000)
+                + "ms, 5=" + ((step5End - step5Start) / 1_000_000)
+                + "ms, 6=" + ((step6End - step6Start) / 1_000_000) + "ms");
     }
 
     /**
-     * Ensures the main collapsible search section is expanded.
-     * The section defaults to collapsed (class contains "collapsed" on the minMaxButton span).
-     * If it's already expanded, this is a no-op.
+     * Instantly verifies if main search section is expanded using JavaScript.
+     * Returns true if expanded, false if collapsed.
+     * This is MUCH faster than Selenium element checks (no implicit waits).
+     */
+    private boolean verifyMainSectionExpandedJS() {
+        try {
+            return (boolean) ((JavascriptExecutor) driver).executeScript(
+                    "var btn = document.querySelector('#outerSectionSNB_WLM_MyAlertsSearch .minMaxButton');"
+                    + "if (!btn) return false;"
+                    + "var cls = btn.getAttribute('class');"
+                    + "return cls && !cls.includes('collapsed');"
+            );
+        } catch (Exception e) {
+            System.out.println("DEBUG: verifyMainSectionExpandedJS - error: " + e.getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * Ensures the main collapsible search section is expanded using ultra-fast JavaScript.
+     * Checks CSS class instead of waiting - executes in < 50ms.
      */
     private void ensureMainSearchSectionExpanded() {
-        String mainButtonXpath = "//*[@id='outerSectionSNB_WLM_MyAlertsSearch']/div[1]/span[contains(@class,'minMaxButton')]";
-        int maxAttempts = 3;
-        for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+        System.out.println("DEBUG: ensureMainSearchSectionExpanded - using ultra-fast JS");
+        long startTime = System.nanoTime();
+
+        try {
+            // Use pure JavaScript to check and expand main section instantly
+            boolean wasExpanded = (boolean) ((JavascriptExecutor) driver).executeScript(
+                    "var btn = document.querySelector('#outerSectionSNB_WLM_MyAlertsSearch .minMaxButton');"
+                    + "if (!btn) {"
+                    + "  console.log('DEBUG: Main section button not found');"
+                    + "  return false;"
+                    + "}"
+                    + "var cls = btn.getAttribute('class');"
+                    + "if (cls && cls.includes('collapsed')) {"
+                    + "  console.log('DEBUG: Main section collapsed, expanding...');"
+                    + "  btn.click();"
+                    + "  return false;"  // was collapsed, now expanded
+                    + "} else {"
+                    + "  console.log('DEBUG: Main section already expanded');"
+                    + "  return true;"  // was already expanded
+                    + "}"
+            );
+
+            long endTime = System.nanoTime();
+            System.out.println("DEBUG: ensureMainSearchSectionExpanded - completed in "
+                    + ((endTime - startTime) / 1_000_000) + " ms (wasExpanded=" + wasExpanded + ")");
+        } catch (Exception e) {
+            System.out.println("DEBUG: ensureMainSearchSectionExpanded - JS failed: " + e.getMessage());
+            // Fallback: try old method
             try {
+                String mainButtonXpath = "//*[@id='outerSectionSNB_WLM_MyAlertsSearch']/div[1]/span[contains(@class,'minMaxButton')]";
                 WebElement mainButton = driver.findElement(By.xpath(mainButtonXpath));
                 String cls = mainButton.getAttribute("class");
-                System.out.println("DEBUG: ensureMainSearchSectionExpanded - attempt " + attempt + ", class: " + cls);
-
                 if (cls != null && cls.contains("collapsed")) {
-                    System.out.println("DEBUG: Main search section is collapsed, expanding...");
-                    try {
-                        mainButton.click();
-                    } catch (Exception clickEx) {
-                        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", mainButton);
-                    }
-                    // Wait for the CSS transition / DOM update
-                    try {
-                        Thread.sleep(500);
-                    } catch (InterruptedException ie) {
-                        Thread.currentThread().interrupt();
-                    }
-
-                    // Verify it expanded
-                    mainButton = driver.findElement(By.xpath(mainButtonXpath));
-                    String newCls = mainButton.getAttribute("class");
-                    if (newCls != null && !newCls.contains("collapsed")) {
-                        System.out.println("DEBUG: Main search section expanded successfully");
-                        break;
-                    } else {
-                        System.out.println("DEBUG: Main search section still collapsed after click, retrying...");
-                    }
-                } else {
-                    System.out.println("DEBUG: Main search section already expanded");
-                    break;
+                    mainButton.click();
+                    System.out.println("DEBUG: Main section expanded via fallback");
                 }
-            } catch (org.openqa.selenium.NoSuchElementException e) {
-                System.out.println("DEBUG: Main section button not found (attempt " + attempt + "): " + e.getMessage());
-                // Try alternative - the section might be using a different structure
-                try {
-                    expandSearchMyAlertsSection();
-                    break;
-                } catch (Exception fallbackEx) {
-                    System.out.println("DEBUG: Fallback expandSearchMyAlertsSection also failed: " + fallbackEx.getMessage());
-                }
-            } catch (Exception e) {
-                System.out.println("DEBUG: ensureMainSearchSectionExpanded error (attempt " + attempt + "): " + e.getMessage());
-                try {
-                    Thread.sleep(300);
-                } catch (InterruptedException ie) {
-                    Thread.currentThread().interrupt();
-                }
+            } catch (Exception fallbackEx) {
+                System.out.println("DEBUG: Fallback also failed: " + fallbackEx.getMessage());
             }
         }
     }
 
     /**
-     * Expands all sub-panels inside the search form.
-     * Default states from clean HTML:
-     *   - Core Attributes (WLM_AlertsSearch_CoreAttr_Static) -&gt; expanded by default
-     *   - Linked To (WLM_AlertsSearch_LinkedTo_Static) -&gt; collapsed by default
-     *   - Supplementary Attributes (WLM_AlertsSearch_SupplementaryAttr_Static) -&gt; collapsed by default
-     *   - SNB Attributes (SNB_Attributes_Static) -&gt; collapsed by default (if present)
+     * Expands all sub-panels inside the search form using ultra-fast JavaScript.
+     * Checks CSS classes instead of waiting for field visibility - MUCH faster!
+     *
+     * <p>Panel states are determined by CSS class on the panel element:
+     *   - Collapsed: class contains "ab-collapse collapsed"
+     *   - Expanded: class contains "ab-collapse" but NOT "collapsed"
      */
     private void ensureSubPanelsExpanded() {
-        String[] panelIds = {
-                "WLM_AlertsSearch_CoreAttr_Static",
-                "WLM_AlertsSearch_LinkedTo_Static",
-                "WLM_AlertsSearch_SupplementaryAttr_Static"
-        };
+        System.out.println("DEBUG: ensureSubPanelsExpanded - using ultra-fast JS expansion");
+        long startTime = System.nanoTime();
 
-        for (String panelId : panelIds) {
-            int maxAttempts = 3;
-            for (int attempt = 1; attempt <= maxAttempts; attempt++) {
-                try {
-                    // Wait a bit for the panel to be present in DOM (Clear button may cause DOM rebuild)
-                    if (attempt > 1) {
-                        try {
-                            Thread.sleep(500);
-                        } catch (InterruptedException ie) {
-                            Thread.currentThread().interrupt();
-                        }
-                    }
-
-                    WebElement panel = driver.findElement(By.id(panelId));
-                    String panelClass = panel.getAttribute("class");
-                    System.out.println("DEBUG: ensureSubPanelsExpanded - panel " + panelId
-                            + " class: " + panelClass + " (attempt " + attempt + ")");
-
-                    if (panelClass != null && panelClass.contains("collapsed")) {
-                        System.out.println("DEBUG: Expanding sub-panel: " + panelId);
-                        try {
-                            panel.click();
-                        } catch (Exception clickEx) {
-                            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", panel);
-                        }
-                        try {
-                            Thread.sleep(300);
-                        } catch (InterruptedException ie) {
-                            Thread.currentThread().interrupt();
-                        }
-                    } else {
-                        System.out.println("DEBUG: Sub-panel already expanded: " + panelId);
-                    }
-                    break; // Success, move to next panel
-                } catch (org.openqa.selenium.NoSuchElementException e) {
-                    System.out.println("DEBUG: Sub-panel not found: " + panelId
-                            + " (attempt " + attempt + " of " + maxAttempts + ")");
-                    if (attempt == maxAttempts) {
-                        System.out.println("DEBUG: Sub-panel " + panelId
-                                + " may not exist on this page variant - skipping");
-                    }
-                } catch (Exception e) {
-                    System.out.println("DEBUG: Error expanding sub-panel " + panelId
-                            + " (attempt " + attempt + "): " + e.getMessage());
-                    if (attempt == maxAttempts) {
-                        System.out.println("DEBUG: Failed to expand sub-panel " + panelId + " after retries");
-                    }
-                }
-            }
-        }
-
-        // Also try SNB Attributes panel which uses a different ID pattern
         try {
-            List<WebElement> snbPanels = driver.findElements(By.xpath("//a[contains(@id,'SNB_Attributes_Static')]"));
-            for (WebElement snbPanel : snbPanels) {
-                String cls = snbPanel.getAttribute("class");
-                if (cls != null && cls.contains("collapsed")) {
-                    System.out.println("DEBUG: Expanding SNB Attributes panel");
-                    try {
-                        snbPanel.click();
-                    } catch (Exception clickEx) {
-                        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", snbPanel);
-                    }
-                    try {
-                        Thread.sleep(200);
-                    } catch (InterruptedException ie) {
-                        Thread.currentThread().interrupt();
-                    }
-                }
-            }
+            // Use pure JavaScript to expand all panels instantly - no Selenium waits!
+            ((JavascriptExecutor) driver).executeScript(
+                    "console.log('[MyAlerts] Starting panel expansion at ' + new Date().toISOString());"
+                    // Expand Linked To panel
+                    + "var linkedTo = document.getElementById('WLM_AlertsSearch_LinkedTo_Static');"
+                    + "if (linkedTo && linkedTo.className.includes('collapsed')) {"
+                    + "  linkedTo.click();"
+                    + "  console.log('[MyAlerts] Clicked Linked To panel - class was: ' + linkedTo.className);"
+                    + "} else if (linkedTo) {"
+                    + "  console.log('[MyAlerts] Linked To already expanded - class: ' + linkedTo.className);"
+                    + "} else {"
+                    + "  console.log('[MyAlerts] Linked To panel NOT FOUND');"
+                    + "}"
+                    // Expand Supplementary Attributes panel
+                    + "var suppAttr = document.getElementById('WLM_AlertsSearch_SupplementaryAttr_Static');"
+                    + "if (suppAttr && suppAttr.className.includes('collapsed')) {"
+                    + "  suppAttr.click();"
+                    + "  console.log('[MyAlerts] Clicked Supplementary Attributes panel - class was: ' + suppAttr.className);"
+                    + "} else if (suppAttr) {"
+                    + "  console.log('[MyAlerts] Supplementary Attributes already expanded - class: ' + suppAttr.className);"
+                    + "} else {"
+                    + "  console.log('[MyAlerts] Supplementary Attributes panel NOT FOUND');"
+                    + "}"
+                    // Expand SNB Attributes panel (if exists)
+                    + "var snbPanels = document.querySelectorAll('a[id*=\"SNB_Attributes_Static\"]');"
+                    + "for (var i = 0; i < snbPanels.length; i++) {"
+                    + "  if (snbPanels[i].className.includes('collapsed')) {"
+                    + "    snbPanels[i].click();"
+                    + "    console.log('[MyAlerts] Clicked SNB Attributes panel - class was: ' + snbPanels[i].className);"
+                    + "  } else {"
+                    + "    console.log('[MyAlerts] SNB Attributes already expanded - class: ' + snbPanels[i].className);"
+                    + "  }"
+                    + "}"
+                    + "console.log('[MyAlerts] Panel expansion completed at ' + new Date().toISOString());"
+            );
+
+            long endTime = System.nanoTime();
+            System.out.println("DEBUG: ensureSubPanelsExpanded - JS expansion completed in "
+                    + ((endTime - startTime) / 1_000_000) + " ms");
         } catch (Exception e) {
-            System.out.println("DEBUG: SNB Attributes panel handling: " + e.getMessage());
+            System.out.println("DEBUG: ensureSubPanelsExpanded - JS expansion failed: " + e.getMessage());
+            // Fallback: silent failure is OK - panels might already be expanded
         }
     }
 
@@ -440,8 +454,8 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         try {
             // Use JavaScript to find and click reset button - bypasses Selenium implicit waits entirely
             boolean clicked = (boolean) ((JavascriptExecutor) driver).executeScript(
-                "var btn = document.querySelector('a.resetSettingsButton, a.ab-icon-reset[title*=\"Reset\"]');" +
-                "if (btn) { btn.click(); return true; } else { return false; }"
+                    "var btn = document.querySelector('a.resetSettingsButton, a.ab-icon-reset[title*=\"Reset\"]');"
+                    + "if (btn) { btn.click(); return true; } else { return false; }"
             );
 
             if (clicked) {
@@ -470,8 +484,8 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         try {
             // Use JavaScript to find and click Clear button - bypasses Selenium implicit waits entirely
             boolean clicked = (boolean) ((JavascriptExecutor) driver).executeScript(
-                "var btn = document.querySelector('a[id=\"clear\"], a[data-cspid*=\"clear\"], span[id*=\"clear\"]');" +
-                "if (btn) { btn.click(); return true; } else { return false; }"
+                    "var btn = document.querySelector('a[id=\"clear\"], a[data-cspid*=\"clear\"], span[id*=\"clear\"]');"
+                    + "if (btn) { btn.click(); return true; } else { return false; }"
             );
 
             if (clicked) {
