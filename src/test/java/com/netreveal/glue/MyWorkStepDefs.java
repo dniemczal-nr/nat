@@ -52,16 +52,25 @@ public class MyWorkStepDefs {
     public void iAmProvidingAndSubmittingASearchCriteriaOnMyAlerts(DataTable dataTable) {
         final long tStart = System.nanoTime();
 
+        // 1. Initialize the page object
         long s0 = System.nanoTime();
         myAlertsPage = MyAlertsPage.initMyAlertsPage();
         long s1 = System.nanoTime();
         System.out.println("PERF: initMyAlertsPage took " + ((s1 - s0) / 1_000_000) + " ms");
 
+        // 2. Ensure search panels are fully expanded, reset and cleared for input.
+        //    This is the KEY robustness step - it handles any leftover state from prior tests:
+        //    a) waits for any pending processing to finish
+        //    b) expands main search section if collapsed (default state = collapsed)
+        //    c) expands all sub-panels (Linked To, Supplementary Attributes, etc.)
+        //    d) clicks "Reset to Default View" on results table (discards column/sort changes)
+        //    e) clicks "Clear" button on search form (removes all stale criteria values)
         long s2 = System.nanoTime();
-        myAlertsPage.resetResultView();
+        myAlertsPage.ensureSearchPanelReady();
         long s3 = System.nanoTime();
-        System.out.println("PERF: resetResultView took " + ((s3 - s2) / 1_000_000) + " ms");
+        System.out.println("PERF: ensureSearchPanelReady took " + ((s3 - s2) / 1_000_000) + " ms");
 
+        // 3. Parse the DataTable
         long s4 = System.nanoTime();
         Map<String, String> criteria = dataTable.asMap(String.class, String.class);
         long s5 = System.nanoTime();
@@ -83,11 +92,13 @@ public class MyWorkStepDefs {
         long s7 = System.nanoTime();
         System.out.println("PERF: simpleSupport.setMyAlertsList took " + ((s7 - s6) / 1_000_000) + " ms");
 
+        // 4. Fill in the search criteria (panels are guaranteed to be expanded by ensureSearchPanelReady)
         long s8 = System.nanoTime();
         myAlertsPage.fillMyAlertsFieldsFaster(simpleSupport.getMyAlerts(), criteria);
         long s9 = System.nanoTime();
         System.out.println("PERF: fillMyAlertsFieldsFaster took " + ((s9 - s8) / 1_000_000) + " ms");
 
+        // 5. Click Search and wait for results
         long s10 = System.nanoTime();
         myAlertsPage.clickSearch();
         long s11 = System.nanoTime();
