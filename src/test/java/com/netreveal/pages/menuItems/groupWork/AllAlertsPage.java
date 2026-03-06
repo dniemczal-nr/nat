@@ -487,7 +487,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void fillWlmViewSearchCriteria(AllAlerts allAlerts, List<Map<String, String>> mapList) {
-        //expandSupplementaryAttributesLabel();
+        expandSupplementaryAttributesLabel();
         //expandAssignmentAttributesLabel();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");

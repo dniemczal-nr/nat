@@ -11,7 +11,7 @@ Feature: Verify Alert workflow with Mass Actions
     When I perform the complete alert creation for "3" alerts using adhoc lookup with the following fields:
       | field               | value                |
       | Processing Group    | WLM Processing Group |
-      | Data Source         | B2BCPayment          |
+      | Data Source         | PaymentB2BC          |
       | businessunit        | B2BC                 |
       | caasmessagetype     | PaymentScanRequest   |
       | messageinstructions | Anthony George CENCI |
@@ -23,7 +23,11 @@ Feature: Verify Alert workflow with Mass Actions
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
-    And I am searching default alerts
+    And I am providing and submitting a search criteria in Generic view on All Alerts:
+      | field             | value                 |
+      | Type/Sub-Type     | Transaction Filtering |
+      | Organization Unit | <Organization>        |
+    And I am searching for all alerts created today
     And I navigate and attach document to alerts for mass action if document attach is required "<Is Document Required>"
     And I select multiple Alerts raised by Mass Action on All Alerts
     And I click appropriate Mass Action for "<Organization>" and "<Alert Type>" on All Alerts
