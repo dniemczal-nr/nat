@@ -54,7 +54,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
     #Execute Request Release
-    When I hove over Key Actions button
     And I select key action type: "Request Release"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "<Alert Domain Supervisor Group>" from dropdown list with name: "GROUP_ID"
@@ -67,7 +66,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Release Requested" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
     #Execute Release
-    When I hove over Key Actions button
     And I select key action type: "Release"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I click button with label: "Confirm"
@@ -118,7 +116,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
       #Execute REQUEST INFORMATION ACTION (Under Investigation > Information Requested)
-    When I hove over Key Actions button
     And I select key action type: "Request Information"
     And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -132,7 +129,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Information Requested" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
       #Execute INFORMATION RECEIVED (Information Requested > Under Investigation)
-    When I hove over Key Actions button
     And I select key action type: "Information Received"
     And I search and select for "%System User%" user in "<Alert Domain Investigator Group>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -145,7 +141,6 @@ Feature: New To Release Workflow Action TC
     Then I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
     #Execute REQUEST RELEASE ACTION (Under Investigation > Request Release)
-    When I hove over Key Actions button
     And I select key action type: "Request Release"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System User%" user in "<Alert Domain Supervisor Group>" group on the Search EIM User Page
@@ -158,7 +153,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Release Requested" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
       #Execute RELEASE ACTION (Release Requested > Release)
-    When I hove over Key Actions button
     And I select key action type: "Release"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I click button with label: "Confirm"
@@ -210,7 +204,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
      #Execute REQUEST INFORMATION ACTION (Under Investigation > Information Requested)
-    When I hove over Key Actions button
     And I select key action type: "Request Information"
     And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -224,7 +217,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Information Requested" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
      #Execute No Response (Information Requested > No Response)
-    When I hove over Key Actions button
     And I select key action type: "No Response"
     And I add and save comment on the Reason and Comment page
     And I search and select for "%System User%" user in "<Alert Domain Investigator Group>" group on the Search EIM User Page
@@ -237,7 +229,6 @@ Feature: New To Release Workflow Action TC
     Then I assert that following to status: "No Response" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
    #Execute REQUEST RELEASE ACTION (No Response > Request Release)
-    When I hove over Key Actions button
     And I select key action type: "Request Release"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System User%" user in "<Alert Domain Supervisor Group>" group on the Search EIM User Page
@@ -250,7 +241,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Release Requested" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
      #Execute RELEASE ACTION (Release Requested > Release)
-    When I hove over Key Actions button
     And I select key action type: "Release"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I click button with label: "Confirm"
@@ -302,7 +292,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
   #Execute REQUEST RELEASE ACTION (Under Investigation > Request Release)
-    When I hove over Key Actions button
     And I select key action type: "Request Release"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System User%" user in "<Alert Domain Supervisor Group>" group on the Search EIM User Page
@@ -315,7 +304,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Release Requested" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
     #Execute RELEASE ACTION (Release Requested > Release)
-    When I hove over Key Actions button
     And I select key action type: "Release"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I click button with label: "Confirm"
@@ -367,7 +355,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
      #Execute REQUEST INFORMATION ACTION (Under Investigation > Information Requested)
-    When I hove over Key Actions button
     And I select key action type: "Request Information"
     And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -381,7 +368,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Information Requested" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
      #Execute INFORMATION RECEIVED (Information Requested > Under Investigation)
-    When I hove over Key Actions button
     And I select key action type: "Information Received"
     And I search and select for "%System User%" user in "<Alert Domain Investigator Group>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -394,7 +380,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
    #Execute REQUEST RELEASE ACTION (Under Investigation > Request Release)
-    When I hove over Key Actions button
     And I select key action type: "Request Release"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System User%" user in "<Alert Domain Supervisor Group>" group on the Search EIM User Page
@@ -407,7 +392,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Release Requested" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
      #Execute RELEASE ACTION (Release Requested > Release)
-    When I hove over Key Actions button
     And I select key action type: "Release"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I click button with label: "Confirm"
@@ -459,7 +443,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
      #Execute REQUEST INFORMATION ACTION (Under Investigation > Information Requested)
-    When I hove over Key Actions button
     And I select key action type: "Request Information"
     And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -473,7 +456,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Information Requested" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
      #Execute No Response (Information Requested > No Response)
-    When I hove over Key Actions button
     And I select key action type: "No Response"
     And I add and save comment on the Reason and Comment page
     And I search and select for "%System User%" user in "<Alert Domain Investigator Group>" group on the Search EIM User Page
@@ -486,7 +468,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "No Response" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
    #Execute REQUEST RELEASE ACTION (No Response > Request Release)
-    When I hove over Key Actions button
     And I select key action type: "Request Release"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System User%" user in "<Alert Domain Supervisor Group>" group on the Search EIM User Page
@@ -499,7 +480,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Release Requested" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
      #Execute RELEASE ACTION (Release Requested > Release)
-    When I hove over Key Actions button
     And I select key action type: "Release"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I click button with label: "Confirm"
@@ -551,7 +531,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
      #Execute REQUEST ESCALATION ACTION (Under Investigation > Escalation Requested)
-    When I hove over Key Actions button
     And I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System User%" user in "<Alert Domain Supervisor Group>" group on the Search EIM User Page
@@ -564,7 +543,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Escalation Requested" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
      #Execute ESCALATE TO COMPLIANCE ACTION (Escalation Requested > Compliance Confirmation)
-    When I hove over Key Actions button
     And I select key action type: "Escalate to Compliance"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System User%" user in "Compliance Investigator Group" group on the Search EIM User Page
@@ -577,7 +555,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Compliance Confirmation" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
    #Execute COMPLIANCE REQUEST RELEASE ACTION (Compliance Confirmation > Request Release)
-    When I hove over Key Actions button
     And I select key action type: "Compliance Request Release"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System User%" user in "Compliance Supervisor Group" group on the Search EIM User Page
@@ -590,7 +567,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Release Requested" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
      #Execute RELEASE ACTION (Release Requested > Release)
-    When I hove over Key Actions button
     And I select key action type: "Release"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I click button with label: "Confirm"
@@ -642,7 +618,6 @@ Feature: New To Release Workflow Action TC
     Then I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
      #Execute REQUEST ESCALATION ACTION (Under Investigation > Escalation Requested)
-    When I hove over Key Actions button
     Then I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System User%" user in "<Alert Domain Supervisor Group>" group on the Search EIM User Page
@@ -655,7 +630,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Escalation Requested" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
      #Execute ESCALATE TO COMPLIANCE ACTION (Escalation Requested > Compliance Confirmation)
-    When I hove over Key Actions button
     And I select key action type: "Escalate to Compliance"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System User%" user in "Compliance Investigator Group" group on the Search EIM User Page
@@ -668,7 +642,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Compliance Confirmation" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
       #Execute COMPLIANCE REQUEST INFORMATION ACTION (Compliance Confirmation > Compliance Request Information)
-    When I hove over Key Actions button
     And I select key action type: "Compliance Request Information"
     And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -682,7 +655,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Information Requested" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
    #Execute COMPLIANCE INFORMATION RECEIVED (Compliance Request Information > Compliance Confirmation (via Compliance Information Received))
-    When I hove over Key Actions button
     And I select key action type: "Compliance Information Received"
     And I add and save comment on the Reason and Comment page
     And I search and select for "%System User%" user in "Compliance Investigator Group" group on the Search EIM User Page
@@ -695,7 +667,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Compliance Confirmation" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
    #Execute COMPLIANCE REQUEST RELEASE ACTION (Compliance Confirmation > Request Release)
-    When I hove over Key Actions button
     And I select key action type: "Compliance Request Release"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System User%" user in "Compliance Supervisor Group" group on the Search EIM User Page
@@ -708,7 +679,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Release Requested" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
      #Execute RELEASE ACTION (Release Requested > Release)
-    When I hove over Key Actions button
     And I select key action type: "Release"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I click button with label: "Confirm"
@@ -760,7 +730,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
       #Execute REQUEST ESCALATION ACTION (Under Investigation > Escalation Requested)
-    When I hove over Key Actions button
     And I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System User%" user in "<Alert Domain Supervisor Group>" group on the Search EIM User Page
@@ -773,7 +742,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Escalation Requested" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
       #Execute ESCALATE TO COMPLIANCE ACTION (Escalation Requested > Compliance Confirmation)
-    When I hove over Key Actions button
     And I select key action type: "Escalate to Compliance"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System User%" user in "Compliance Investigator Group" group on the Search EIM User Page
@@ -786,7 +754,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Compliance Confirmation" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
        #Execute COMPLIANCE REQUEST INFORMATION ACTION (Compliance Confirmation > Compliance Request Information)
-    When I hove over Key Actions button
     Then I select key action type: "Compliance Request Information"
     And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -800,7 +767,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Information Requested" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
     #Execute COMPLIANCE NO RESPONSE (Compliance Request Information > Compliance Confirmation (via Compliance No Response))
-    When I hove over Key Actions button
     And I select key action type: "Compliance No Response"
     And I add and save comment on the Reason and Comment page
     And I search and select for "%System User%" user in "Compliance Investigator Group" group on the Search EIM User Page
@@ -813,7 +779,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Compliance Confirmation" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
     #Execute COMPLIANCE REQUEST RELEASE ACTION (Compliance Confirmation > Request Release)
-    When I hove over Key Actions button
     And I select key action type: "Compliance Request Release"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System User%" user in "Compliance Supervisor Group" group on the Search EIM User Page
@@ -826,7 +791,6 @@ Feature: New To Release Workflow Action TC
     And I assert that following to status: "Release Requested" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
       #Execute RELEASE ACTION (Release Requested > Release)
-    When I hove over Key Actions button
     And I select key action type: "Release"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I click button with label: "Confirm"

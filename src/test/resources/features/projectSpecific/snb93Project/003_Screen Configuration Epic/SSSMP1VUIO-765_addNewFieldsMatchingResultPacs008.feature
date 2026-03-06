@@ -6,6 +6,7 @@
 @SSSMP1VUIO-765
 @snb_apps_93_1.7.0
 @snb_apps_93_003
+@myalertsanity
 
 Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapped correctly
 
@@ -61,11 +62,8 @@ Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapp
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
-    And I click element by id: "SNB_WLM_MyAlertsSearchtab"
     #Check search criteria fields
-    And I maximise SEARCH MY ALERTS section
-    #SNB Attributes CHECK
+#SNB Attributes CHECK
     And I am providing and submitting a search criteria on My Alerts:
       | field                           | value                                                                                                |
       | Transaction Reference 20        | PACS00800109                                                                                         |
@@ -125,7 +123,7 @@ Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapp
     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Reject Requested"
      #Execute Reject action
-    And I hove over Key Actions button
+
     And I select key action type: "Reject"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
@@ -189,7 +187,7 @@ Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapp
     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Release Requested"
      #Execute Reject action
-    And I hove over Key Actions button
+
     And I select key action type: "Release"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert

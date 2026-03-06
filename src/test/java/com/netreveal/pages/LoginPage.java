@@ -6,8 +6,11 @@ import com.netreveal.support.Waits;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class LoginPage extends BasePage<LoginPage> {
+    private static final Logger logger = LoggerFactory.getLogger(LoginPage.class);
 
     @FindBy(xpath = "//input[@name = 'username']")
     private WebElement usernameField;
@@ -60,7 +63,20 @@ public class LoginPage extends BasePage<LoginPage> {
     }
 
     public static LoginPage open(String website) {
-        return new LoginPage().get(website);
+        final long startTime = System.currentTimeMillis();
+        logger.info("[PERF] LoginPage.open() - navigating to: {}", website);
+
+        final LoginPage loginPage = new LoginPage();
+
+        final long beforeGet = System.currentTimeMillis();
+        final LoginPage result = loginPage.get(website);
+        final long afterGet = System.currentTimeMillis();
+
+        final long totalTime = afterGet - startTime;
+        logger.info("[PERF] LoginPage.open() - DONE in {} ms - get(website) took {} ms",
+                    totalTime, (afterGet - beforeGet));
+
+        return result;
     }
 
     public String getLoginButtonText() {

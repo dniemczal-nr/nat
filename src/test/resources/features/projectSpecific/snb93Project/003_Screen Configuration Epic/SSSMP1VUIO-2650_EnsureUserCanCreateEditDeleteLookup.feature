@@ -3,7 +3,7 @@
 
 @snb_apps_93
 @SSSMP1VUIO-2650
-@snb_apps_93_2.0.3
+@snb_apps_93_2.03.0
 @snb_apps_93_003
 
 
@@ -40,7 +40,6 @@ Feature: SSSMP1VUIO-2650-Lookup Create Edit and Delete actions
     Then I click "Delete Lookup" in the context menu for the first item on the lookup list
     Then I click "Delete" button on the lookup edit screen
 
-    Examples:
-      | users |
-      | snb_it_admin |
-
+        Examples:
+            | users |
+            | snb_it_admin |

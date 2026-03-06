@@ -31,7 +31,6 @@ Feature: SSSMP1VUIO-693-Workflow Action Information Received (from Information R
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     #Execute Request Information action
-    And I hove over Key Actions button
     And I select key action type: "Request Information"
     And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -39,7 +38,6 @@ Feature: SSSMP1VUIO-693-Workflow Action Information Received (from Information R
     And I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Information Requested"
     #Execute Information Received action
-    And I hove over Key Actions button
     And I select key action type: "Information Received"
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page staying on the current Alert

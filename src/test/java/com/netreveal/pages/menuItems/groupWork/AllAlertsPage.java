@@ -891,119 +891,126 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void applyViewClearAndReset(String view) {
-        long startTime = System.currentTimeMillis();
-        try {
-            String text = allAlertPageViewButton.getText();
-            if (text != null && text.contains(view)) {
-                try {
-                    clearButton.click();
-                } catch (Exception ignored) {
-                }
-                try {
-                    changeOrResetViewDropdown.click();
-                } catch (Exception ignored) {
-                }
-                try {
-                    resetResultViewButton.click();
-                } catch (Exception ignored) {
-                }
-                long endTime = System.currentTimeMillis();
-                System.out.println("PERF: applyViewClearAndReset (fast path) took " + (endTime - startTime) + " ms");
-                return;
-            }
-        } catch (Exception ignored) {
-        }
+        final long startTime = System.currentTimeMillis();
+        System.out.println("PERF: applyViewClearAndReset - START for view: '" + view + "'");
 
-        String beforeUrl = null;
+        // STEP 1: Check if we're already on the correct view
+        long step1Start = System.currentTimeMillis();
+        boolean viewAlreadyActive = false;
+        String currentViewText = null;
         try {
-            beforeUrl = driver.getCurrentUrl();
-        } catch (Exception ignored) {
-        }
-        try {
-            String script =
-                    "var dd = arguments[0]; var watch = arguments[1]; var generic = arguments[2]; var insurance = arguments[3]; var clear = arguments[4]; var reset = arguments[5]; var v = arguments[6];"
-                            + "try{ if(dd) dd.click(); }catch(e){};"
-                            + "if(v==='Watch List Manager'){ try{ if(watch) watch.click(); } catch(e){} }"
-                            + "else if(v==='Generic'){ try{ if(generic) generic.click(); } catch(e){} }"
-                            + "else if(v==='Insurance'){ try{ if(insurance) insurance.click(); } catch(e){} }"
-                            + "try{ if(clear) clear.click(); }catch(e){};"
-                            + "try{ if(reset) reset.click(); }catch(e){}; return true;";
-
-            ((JavascriptExecutor) driver).executeScript(script,
-                    chooseViewDropdown,
-                    selectWatchListManagerViewButton,
-                    selectGenericViewButton,
-                    selectInsuranceViewButton,
-                    clearButton,
-                    resetResultViewButton,
-                    view);
-        } catch (Exception ignored) {
-        }
-
-        boolean navigated = false;
-        try {
-            String afterUrl = driver.getCurrentUrl();
-            if (beforeUrl != null && !beforeUrl.equals(afterUrl)) {
-                navigated = true;
-            }
-        } catch (Exception ignored) {
-        }
-
-        if (navigated) {
-            try {
-                waits.waitForProcessingToFinish(processingTable);
-            } catch (Exception ignored) {
-            }
-            try {
-                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", clearButton);
-            } catch (Exception ignored) {
-            }
-            try {
-                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", changeOrResetViewDropdown);
-            } catch (Exception ignored) {
-            }
-            try {
-                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", resetResultViewButton);
-            } catch (Exception ignored) {
-            }
-            long endTime = System.currentTimeMillis();
-            System.out.println("PERF: applyViewClearAndReset took " + (endTime - startTime) + " ms");
-            return;
-        }
-
-        try {
-            String text = allAlertPageViewButton.getText();
-            if (text == null || !text.contains(view)) {
-                changeSearchView(view);
-                try {
-                    clearButton.click();
-                } catch (Exception ignored) {
-                }
-                try {
-                    changeOrResetViewDropdown.click();
-                } catch (Exception ignored) {
-                }
-                try {
-                    resetResultViewButton.click();
-                } catch (Exception ignored) {
-                }
+            currentViewText = allAlertPageViewButton.getText();
+            if (currentViewText != null && currentViewText.contains(view)) {
+                viewAlreadyActive = true;
+                System.out.println("PERF: applyViewClearAndReset - View '" + view + "' already active (current: '" + currentViewText + "')");
+            } else {
+                System.out.println("PERF: applyViewClearAndReset - View change needed from '" + currentViewText + "' to '" + view + "'");
             }
         } catch (Exception e) {
-            try {
-                changeSearchView(view);
-            } catch (Exception ignored) {
-            }
-            try {
-                clickClearButtonToClearSearchCriteria();
-            } catch (Exception ignored) {
-            }
-            try {
-                resetResultView();
-            } catch (Exception ignored) {
-            }
+            System.out.println("PERF: applyViewClearAndReset - Could not check current view: " + e.getMessage());
         }
-        long endTime = System.currentTimeMillis();
-        System.out.println("PERF: applyViewClearAndReset took " + (endTime - startTime) + " ms");
+        long step1End = System.currentTimeMillis();
+        System.out.println("PERF: applyViewClearAndReset - STEP 1 (view check) took " + (step1End - step1Start) + " ms");
+
+        // STEP 2: Change view if needed (SKIP if already active - BIG PERFORMANCE WIN!)
+        long step2Start = System.currentTimeMillis();
+        if (!viewAlreadyActive) {
+            System.out.println("PERF: applyViewClearAndReset - STEP 2 (change view) starting...");
+            try {
+                long changeViewStart = System.currentTimeMillis();
+                changeSearchView(view);
+                long changeViewEnd = System.currentTimeMillis();
+                System.out.println("PERF: applyViewClearAndReset - View changed successfully in " + (changeViewEnd - changeViewStart) + "ms");
+
+                // Wait for page to stabilize after view change - OPTIMIZED!
+                long stabilizeStart = System.currentTimeMillis();
+                try {
+                    waits.waitForProcessingToFinishOptimized(processingTable, 1, 30);
+                    long stabilizeEnd = System.currentTimeMillis();
+                    System.out.println("PERF: applyViewClearAndReset - STEP 2 stabilization took " + (stabilizeEnd - stabilizeStart) + "ms");
+                } catch (Exception ignored) {
+                }
+            } catch (Exception e) {
+                System.out.println("PERF: applyViewClearAndReset - ERROR changing view: " + e.getMessage());
+            }
+        } else {
+            System.out.println("PERF: applyViewClearAndReset - STEP 2 (change view) SKIPPED - already on correct view");
+        }
+        long step2End = System.currentTimeMillis();
+        System.out.println("PERF: applyViewClearAndReset - STEP 2 (change view) took " + (step2End - step2Start) + " ms");
+
+        // STEP 3: Click Clear button
+        long step3Start = System.currentTimeMillis();
+        try {
+            clearButton.click();
+            System.out.println("PERF: applyViewClearAndReset - Clear button clicked");
+        } catch (Exception e) {
+            System.out.println("PERF: applyViewClearAndReset - ERROR clicking Clear: " + e.getMessage());
+        }
+        long step3End = System.currentTimeMillis();
+        System.out.println("PERF: applyViewClearAndReset - STEP 3 (clear) took " + (step3End - step3Start) + " ms");
+
+        // STEP 3.5: Wait for processing to finish after Clear (IMPORTANT!)
+        // This prevents "element click intercepted" error when clicking dropdown in STEP 4
+        long step35Start = System.currentTimeMillis();
+        long step35End;
+        try {
+            System.out.println("PERF: applyViewClearAndReset - STEP 3.5 (wait for processing after Clear) STARTING...");
+            waits.waitForProcessingToFinishOptimized(processingTable, 1, 30);
+            step35End = System.currentTimeMillis();
+            System.out.println("PERF: applyViewClearAndReset - STEP 3.5 took " + (step35End - step35Start) + " ms - ✅ Processing finished, dropdown is now clickable");
+        } catch (Exception e) {
+            step35End = System.currentTimeMillis();
+            System.out.println("PERF: applyViewClearAndReset - STEP 3.5 took " + (step35End - step35Start) + " ms - No processing indicator (table already loaded)");
+        }
+
+        // STEP 4: Reset result view (opens dropdown + click reset)
+        long step4Start = System.currentTimeMillis();
+        try {
+            // Sub-step 4.1: Click dropdown to open menu
+            long dropdownClickStart = System.currentTimeMillis();
+            changeOrResetViewDropdown.click();
+            long dropdownClickEnd = System.currentTimeMillis();
+            System.out.println("PERF: applyViewClearAndReset - STEP 4.1 (dropdown click) took " + (dropdownClickEnd - dropdownClickStart) + " ms");
+
+            // Sub-step 4.2: Wait for dropdown to appear
+            long dropdownWaitStart = System.currentTimeMillis();
+            waits.waitForMilliseconds(200);
+            long dropdownWaitEnd = System.currentTimeMillis();
+            System.out.println("PERF: applyViewClearAndReset - STEP 4.2 (dropdown wait 200ms) took " + (dropdownWaitEnd - dropdownWaitStart) + " ms");
+
+            // Sub-step 4.3: Click reset button
+            long resetClickStart = System.currentTimeMillis();
+            resetResultViewButton.click();
+            long resetClickEnd = System.currentTimeMillis();
+            System.out.println("PERF: applyViewClearAndReset - STEP 4.3 (reset button click) took " + (resetClickEnd - resetClickStart) + " ms");
+
+            // Sub-step 4.4: Wait for reset to complete (table re-initialization) - OPTIMIZED!
+            long processingWaitStart = System.currentTimeMillis();
+            try {
+                System.out.println("PERF: applyViewClearAndReset - STEP 4.4 (waitForProcessingToFinish) STARTING...");
+                // Use OPTIMIZED version: quick 1s check if processing appears, then wait max 30s for completion
+                // This prevents wasting 10s when table loads quickly and processing indicator never appears
+                waits.waitForProcessingToFinishOptimized(processingTable, 1, 30);
+                long processingWaitEnd = System.currentTimeMillis();
+                System.out.println("PERF: applyViewClearAndReset - STEP 4.4 (waitForProcessingToFinishOptimized) took " + (processingWaitEnd - processingWaitStart) + " ms");
+            } catch (Exception e) {
+                long processingWaitEnd = System.currentTimeMillis();
+                System.out.println("PERF: applyViewClearAndReset - STEP 4.4 (waitForProcessingToFinishOptimized) FAILED after " + (processingWaitEnd - processingWaitStart) + " ms: " + e.getMessage());
+            }
+        } catch (Exception e) {
+            System.out.println("PERF: applyViewClearAndReset - ERROR in STEP 4: " + e.getMessage());
+        }
+        long step4End = System.currentTimeMillis();
+        System.out.println("PERF: applyViewClearAndReset - STEP 4 (reset result view) TOTAL took " + (step4End - step4Start) + " ms");
+
+        // TOTAL
+        final long endTime = System.currentTimeMillis();
+        final long totalDuration = endTime - startTime;
+        System.out.println("PERF: applyViewClearAndReset - TOTAL took " + totalDuration + " ms");
+        System.out.println("PERF: applyViewClearAndReset - BREAKDOWN: step1=" + (step1End - step1Start)
+                         + "ms, step2=" + (step2End - step2Start) + "ms, step3=" + (step3End - step3Start)
+                         + "ms, step4=" + (step4End - step4Start) + "ms");
     }
 
     private void setTextField(WebElement element, String value) {
@@ -1220,16 +1227,18 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void selectColumnToBeVisible(String column) {
         clickColumnIfNotSelectedOnPlusMinusDropdown(column);
         clickColumnOnPlusMinusDropdown(column);
-        String labelPath = "//div[text=\"" + column + "\"]";
+        String labelPath = "//div[text()=\"" + column + "\"]";
+        System.out.println("DEBUG: Waiting for column label to appear with XPath: " + labelPath);
         WebElement columnLabel = driver.findElement(By.xpath(labelPath));
         waits.waitForElementVisibility(columnLabel);
+        System.out.println("DEBUG: Column '" + column + "' is now visible");
         if (utils.isElementPresent(processingField)) {
             waits.waitForElementInvisibility(processingField, 10);
         }
     }
 
     public void selectColumnToBeInvisible(String column) {
-        String checkboxPath = "//span[text=\"" + column + "\"]/preceding-sibling::input";
+        String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input";
         WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
         waits.waitForElementToBeClickableAndClick(plusMinusColumns);
         try {
@@ -1244,7 +1253,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public boolean isColumnVisible(String column) {
-        String columnPath = "//div[text=\"" + column + "\"]";
+        String columnPath = "//div[text()=\"" + column + "\"]";
         return utils.isElementPresent(By.xpath(columnPath));
     }
 
@@ -1683,11 +1692,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementVisibility(searchAlertId, 10);
         String idsString = scenarioDataContainer.getValue("selectedAlertIds");
         List<String> alertIds = Arrays.asList(idsString.replaceAll("[\\[\\]\\s]", "").split(","));
+        System.out.println("DEBUG: Alert IDs available: " + alertIds); // Debug message added
         if (index < 1 || index > alertIds.size()) {
             throw new IllegalArgumentException("Alert index out of bounds: " + index);
         }
         String valueToPaste = alertIds.get(index - 1);
-        System.out.println("DEBUG: Pasting value into searchAlertId: " + valueToPaste);
+        System.out.println("DEBUG: Pasting value into searchAlertId: " + valueToPaste); // Debug message added
         searchAlertId.clear();
         searchAlertId.sendKeys(valueToPaste);
     }

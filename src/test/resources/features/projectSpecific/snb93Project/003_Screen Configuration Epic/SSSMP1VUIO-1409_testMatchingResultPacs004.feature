@@ -6,6 +6,7 @@
 @SSSMP1VUIO-1409
 @snb_apps_93_1.7.0
 @snb_apps_93_003
+@myalertsanity
 
 Feature: SSSMP1VUIO-1409-Ensure Pacs004 fields are mapped correctly in matching alert section
 
@@ -23,8 +24,6 @@ Feature: SSSMP1VUIO-1409-Ensure Pacs004 fields are mapped correctly in matching 
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-#    And I change search view to "Watch List Manager" on All Alerts Page
-#    And I wait here for: "2" seconds
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value        |
       | Alert ID                 | W%           |
@@ -64,11 +63,8 @@ Feature: SSSMP1VUIO-1409-Ensure Pacs004 fields are mapped correctly in matching 
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
-    And I click element by id: "SNB_WLM_MyAlertsSearchtab"
     #Check search criteria fields
-    And I maximise SEARCH MY ALERTS section
-    #SNB Attributes CHECK
+#SNB Attributes CHECK
     And I am providing and submitting a search criteria on My Alerts:
       | Transaction Reference 20 | PACS00400111       |
       | Requester Name           | Debtor Bank Name   |

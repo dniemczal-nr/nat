@@ -39,7 +39,6 @@ Feature: SSSMP1VUIO-1646-Outgoing Coll Investigator Alert Workflow permissions
     And I search and select for "%System%" user in "Outgoing Coll Supervisor Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Reject Requested"
-    And I hove over Key Actions button
     And I assert that Key Action "Compliance Investigation Required" is not present on Alert Details Page
     And I assert that Key Action "Reject" is not present on Alert Details Page
     And I assert that Key Action "Investigation Required" is not present on Alert Details Page
@@ -73,7 +72,6 @@ Feature: SSSMP1VUIO-1646-Outgoing Coll Investigator Alert Workflow permissions
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
     And I assert that Alert status is "Information Requested"
-    And I hove over Key Actions button
     And I assert that Key Action "Information Received" is not present on Alert Details Page
     And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
     And I select key action type: "No Response"
@@ -86,7 +84,6 @@ Feature: SSSMP1VUIO-1646-Outgoing Coll Investigator Alert Workflow permissions
     And I search and select for "%System%" user in "Outgoing Coll Supervisor Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Reject Requested"
-    And I hove over Key Actions button
     And I assert that Key Action "Compliance Investigation Required" is not present on Alert Details Page
     And I assert that Key Action "Reject" is not present on Alert Details Page
     And I assert that Key Action "Investigation Required" is not present on Alert Details Page
@@ -116,7 +113,6 @@ Feature: SSSMP1VUIO-1646-Outgoing Coll Investigator Alert Workflow permissions
     And I search and select for "%System%" user in "Outgoing Coll Supervisor Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Release Requested"
-    And I hove over Key Actions button
     And I assert that Key Action "Compliance Investigation Required" is not present on Alert Details Page
     And I assert that Key Action "Release" is not present on Alert Details Page
     And I assert that Key Action "Investigation Required" is not present on Alert Details Page
@@ -151,7 +147,6 @@ Feature: SSSMP1VUIO-1646-Outgoing Coll Investigator Alert Workflow permissions
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
     And I assert that Alert status is "Information Requested"
-    And I hove over Key Actions button
     And I assert that Key Action "Information Received" is not present on Alert Details Page
     And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
     And I select key action type: "No Response"
@@ -164,7 +159,6 @@ Feature: SSSMP1VUIO-1646-Outgoing Coll Investigator Alert Workflow permissions
     And I search and select for "%System%" user in "Outgoing Coll Supervisor Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Release Requested"
-    And I hove over Key Actions button
     And I assert that Key Action "Compliance Investigation Required" is not present on Alert Details Page
     And I assert that Key Action "Release" is not present on Alert Details Page
     And I assert that Key Action "Investigation Required" is not present on Alert Details Page
@@ -206,7 +200,6 @@ Feature: SSSMP1VUIO-1646-Outgoing Coll Investigator Alert Workflow permissions
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
     And I assert that Alert status is "Information Requested"
-    And I hove over Key Actions button
     And I assert that Key Action "Information Received" is not present on Alert Details Page
     And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
     #No Response from Information Requested
@@ -246,7 +239,6 @@ Feature: SSSMP1VUIO-1646-Outgoing Coll Investigator Alert Workflow permissions
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
     And I assert that Alert status is "Information Requested"
-    And I hove over Key Actions button
     And I assert that Key Action "Information Received" is not present on Alert Details Page
     And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
     And I select key action type: "No Response"
@@ -265,7 +257,6 @@ Feature: SSSMP1VUIO-1646-Outgoing Coll Investigator Alert Workflow permissions
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
     And I assert that Alert status is "Information Requested"
-    And I hove over Key Actions button
     And I assert that Key Action "Information Received" is not present on Alert Details Page
     And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
     
@@ -297,13 +288,11 @@ Feature: SSSMP1VUIO-1646-Outgoing Coll Investigator Alert Workflow permissions
     And I assert that Alert status is "Under Investigation"
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I wait for end of the processing
-    And I hove over Key Actions button
     And I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System%" user in "Outgoing Coll Supervisor Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Escalation Requested"
-    And I hove over Key Actions button
     And I assert that Key Action "Escalate to Compliance" is not present on Alert Details Page
     And I assert that Key Action "Investigation Required" is not present on Alert Details Page
     #Request Escalation from No Response
@@ -336,7 +325,6 @@ Feature: SSSMP1VUIO-1646-Outgoing Coll Investigator Alert Workflow permissions
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
     And I assert that Alert status is "Information Requested"
-    And I hove over Key Actions button
     And I assert that Key Action "Information Received" is not present on Alert Details Page
     And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
     And I select key action type: "No Response"
@@ -344,13 +332,11 @@ Feature: SSSMP1VUIO-1646-Outgoing Coll Investigator Alert Workflow permissions
     And I search and select for "%System%" user in "Outgoing Coll Investigator Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "No Response"
-    And I hove over Key Actions button
     And I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System%" user in "Outgoing Coll Supervisor Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Escalation Requested"
-    And I hove over Key Actions button
     And I assert that Key Action "Escalate to Compliance" is not present on Alert Details Page
     And I assert that Key Action "Investigation Required" is not present on Alert Details Page
     

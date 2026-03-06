@@ -224,22 +224,99 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I wait for end of the processing$")
     public void iWaitForProcessingEnd() throws Throwable {
-        iWaitHereForSeconds("2");
-        List<WebElement> xpathToCheck = driver.findElements(By.xpath(
-                utils.getLocatorPropValue("XPATH_PROCESSING_BLOCK")));
+        long startTime = System.nanoTime();
+        By processingLocator = By.xpath(utils.getLocatorPropValue("XPATH_PROCESSING_BLOCK"));
+
+        // Use implicit wait of 0 to quickly check if element exists
+        driver.manage().timeouts().implicitlyWait(0, java.util.concurrent.TimeUnit.MILLISECONDS);
+        List<WebElement> xpathToCheck = driver.findElements(processingLocator);
+        // Restore default implicit wait
+        driver.manage().timeouts().implicitlyWait(3, java.util.concurrent.TimeUnit.SECONDS);
+
         if (!xpathToCheck.isEmpty()) {
+            // Check if processing is visible first
+            String styleAttribute = xpathToCheck.get(0).getAttribute("style");
+            if (styleAttribute != null && styleAttribute.contains("display: none")) {
+                // Processing already finished, no need to wait
+                long endTime = System.nanoTime();
+                System.out.println("PERF: iWaitForProcessingEnd - processing already hidden, took "
+                                 + ((endTime - startTime) / 1_000_000) + " ms");
+                return;
+            }
+
+            // Processing is visible, wait for it to finish
+            System.out.println("PERF: iWaitForProcessingEnd - processing visible, starting wait loop");
             int counter = 0;
-            while (!xpathToCheck.get(0).getAttribute("style").contains("display: none")) {
-                if (logger.isDebugEnabled()) {
-                    logger.debug(String.format("Generic.waitForProcessingEnd: counter - %d", counter));
-                }
-                counter++;
-                iWaitHereForSeconds("3");
-                if (counter == 10) {
-                    logger.info("Generic.waitForProcessingEnd: Waited 30 seconds. Exit.");
+            long loopStart = System.nanoTime();
+
+            // Reduced max iterations from 30 to 20 (20 seconds max instead of 30)
+            // Reduced sleep from 1000ms to 200ms for faster detection (5 checks per second)
+            int maxIterations = 100; // 100 × 200ms = 20 seconds max
+            int sleepMs = 200; // 200ms between checks (was 1000ms)
+
+            while (counter < maxIterations) {
+                try {
+                    // Re-find element each iteration to avoid StaleElementReferenceException
+                    List<WebElement> elements = driver.findElements(processingLocator);
+                    if (elements.isEmpty()) {
+                        // Element disappeared, processing finished
+                        long endTime = System.nanoTime();
+                        System.out.println("PERF: iWaitForProcessingEnd - element disappeared after "
+                                         + counter + " iterations, took "
+                                         + ((endTime - loopStart) / 1_000_000) + " ms");
+                        break;
+                    }
+
+                    String style = elements.get(0).getAttribute("style");
+                    if (style != null && style.contains("display: none")) {
+                        // Processing finished
+                        long endTime = System.nanoTime();
+                        System.out.println("PERF: iWaitForProcessingEnd - processing hidden after "
+                                         + counter + " iterations, took "
+                                         + ((endTime - loopStart) / 1_000_000) + " ms");
+                        break;
+                    }
+
+                    if (logger.isDebugEnabled() && counter % 5 == 0) {
+                        // Log every 5th iteration (every 1 second) instead of every iteration
+                        logger.debug(String.format("Generic.waitForProcessingEnd: counter - %d (elapsed: %d ms)",
+                                                  counter, (System.nanoTime() - loopStart) / 1_000_000));
+                    }
+
+                    counter++;
+                    Thread.sleep(sleepMs); // 200ms instead of calling iWaitHereForSeconds("1")
+
+                } catch (org.openqa.selenium.StaleElementReferenceException e) {
+                    // Element became stale, re-find it in next iteration
+                    if (logger.isDebugEnabled()) {
+                        logger.debug("Processing element became stale, will re-find in next iteration");
+                    }
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                    System.out.println("PERF: iWaitForProcessingEnd - interrupted after "
+                                     + counter + " iterations");
                     break;
                 }
             }
+
+            if (counter >= maxIterations) {
+                long endTime = System.nanoTime();
+                System.out.println("PERF: iWaitForProcessingEnd - TIMEOUT after "
+                                 + maxIterations + " iterations ("
+                                 + (maxIterations * sleepMs / 1000) + " seconds), took "
+                                 + ((endTime - loopStart) / 1_000_000) + " ms");
+                logger.warn("Generic.waitForProcessingEnd: Timeout after " + maxIterations
+                          + " iterations (" + (maxIterations * sleepMs / 1000) + " seconds). Exit.");
+            }
+
+            long totalEnd = System.nanoTime();
+            System.out.println("PERF: iWaitForProcessingEnd - COMPLETE, total time: "
+                             + ((totalEnd - startTime) / 1_000_000) + " ms");
+        } else {
+            // No processing element found at all
+            long endTime = System.nanoTime();
+            System.out.println("PERF: iWaitForProcessingEnd - no processing element found, took "
+                             + ((endTime - startTime) / 1_000_000) + " ms");
         }
     }
 
@@ -274,9 +351,57 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I click element by id: \"([^\"]*)\"$")
     public void iClickElementById(String elementId) throws Throwable {
-        waits.waitForElementVisibility(By.id(elementId));
-        driver.findElement(By.id(elementId)).click();
+        try {
+            WebElement element = driver.findElement(By.id(elementId));
+
+            // Quick check if element is already clickable (most common case)
+            long clickStart = System.nanoTime();
+            if (element.isDisplayed() && element.isEnabled()) {
+                try {
+                    element.click();
+                    long clickEnd = System.nanoTime();
+                    System.out.println("PERF: iClickElementById('" + elementId
+                                     + "') - quick click took "
+                                     + ((clickEnd - clickStart) / 1_000_000) + " ms");
+                } catch (Exception e) {
+                    // Element intercepted or stale, use JavaScript click
+                    System.out.println("PERF: iClickElementById('" + elementId
+                                     + "') - regular click failed, using JavaScript");
+                    ((org.openqa.selenium.JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+                    long clickEnd = System.nanoTime();
+                    System.out.println("PERF: iClickElementById('" + elementId
+                                     + "') - JavaScript click took "
+                                     + ((clickEnd - clickStart) / 1_000_000) + " ms");
+                }
+            } else {
+                // Element not immediately clickable, wait up to 3 seconds (reduced from 10)
+                System.out.println("PERF: iClickElementById('" + elementId
+                                 + "') - waiting for clickable state");
+                waits.waitForElementToBeClickableAndClick(element, 3);
+                long clickEnd = System.nanoTime();
+                System.out.println("PERF: iClickElementById('" + elementId
+                                 + "') - wait + click took "
+                                 + ((clickEnd - clickStart) / 1_000_000) + " ms");
+            }
+        } catch (org.openqa.selenium.NoSuchElementException e) {
+            // Element doesn't exist yet, use original approach with timeout
+            System.out.println("PERF: iClickElementById('" + elementId
+                             + "') - element not found, waiting");
+            waits.waitForElementToBeClickableAndClick(By.id(elementId));
+        }
+
+        long startTime = System.nanoTime();
+        long beforeWait = System.nanoTime();
         iWaitForProcessingEnd();
+        long afterWait = System.nanoTime();
+        System.out.println("PERF: iClickElementById('" + elementId
+                         + "') - iWaitForProcessingEnd took "
+                         + ((afterWait - beforeWait) / 1_000_000) + " ms");
+
+        long endTime = System.nanoTime();
+        System.out.println("PERF: iClickElementById('" + elementId
+                         + "') - TOTAL took "
+                         + ((endTime - startTime) / 1_000_000) + " ms");
     }
 
     @When("^I click on link with text: \"([^\"]*)\"$")

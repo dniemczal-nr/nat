@@ -17,13 +17,17 @@ import com.netreveal.support.SimpleSupport;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.util.List;
 import java.util.Map;
+import java.util.HashMap;
 
 import static com.google.common.truth.Truth.assertThat;
 
 public class MyWorkStepDefs {
+    private static final Logger logger = LogManager.getLogger();
     private CreateAlertPage createAlertPage;
     private CreateCasePage createCasePage;
     private DailyViewPage dailyViewPage;
@@ -46,11 +50,62 @@ public class MyWorkStepDefs {
 
     @When("^I am providing and submitting a search criteria on My Alerts:$")
     public void iAmProvidingAndSubmittingASearchCriteriaOnMyAlerts(DataTable dataTable) {
+        final long tStart = System.nanoTime();
+
+        // 1. Initialize the page object
+        long s0 = System.nanoTime();
         myAlertsPage = MyAlertsPage.initMyAlertsPage();
-        myAlertsPage.resetResultView();
+        long s1 = System.nanoTime();
+        System.out.println("PERF: initMyAlertsPage took " + ((s1 - s0) / 1_000_000) + " ms");
+
+        // 2. Ensure search panels are fully expanded, reset and cleared for input.
+        //    This is the KEY robustness step - it handles any leftover state from prior tests:
+        //    a) waits for any pending processing to finish
+        //    b) expands main search section if collapsed (default state = collapsed)
+        //    c) expands all sub-panels (Linked To, Supplementary Attributes, etc.)
+        //    d) clicks "Reset to Default View" on results table (discards column/sort changes)
+        //    e) clicks "Clear" button on search form (removes all stale criteria values)
+        long s2 = System.nanoTime();
+        myAlertsPage.ensureSearchPanelReady();
+        long s3 = System.nanoTime();
+        System.out.println("PERF: ensureSearchPanelReady took " + ((s3 - s2) / 1_000_000) + " ms");
+
+        // 3. Parse the DataTable
+        long s4 = System.nanoTime();
         Map<String, String> criteria = dataTable.asMap(String.class, String.class);
-        myAlertsPage.fillMyAlertsFields(criteria);
+        long s5 = System.nanoTime();
+        System.out.println("PERF: dataTable.asMap parsing took " + ((s5 - s4) / 1_000_000) + " ms");
+
+        if (simpleSupport == null) {
+            simpleSupport = new SimpleSupport();
+        }
+        // Convert Map to List<Map> for compatibility with setMyAlertsList
+        long s6 = System.nanoTime();
+        List<Map<String, String>> listForSupport = new java.util.ArrayList<>();
+        for (Map.Entry<String, String> entry : criteria.entrySet()) {
+            Map<String, String> item = new HashMap<>();
+            item.put("field", entry.getKey());
+            item.put("value", entry.getValue());
+            listForSupport.add(item);
+        }
+        simpleSupport.setMyAlertsList(listForSupport);
+        long s7 = System.nanoTime();
+        System.out.println("PERF: simpleSupport.setMyAlertsList took " + ((s7 - s6) / 1_000_000) + " ms");
+
+        // 4. Fill in the search criteria (panels are guaranteed to be expanded by ensureSearchPanelReady)
+        long s8 = System.nanoTime();
+        myAlertsPage.fillMyAlertsFieldsFaster(simpleSupport.getMyAlerts(), criteria);
+        long s9 = System.nanoTime();
+        System.out.println("PERF: fillMyAlertsFieldsFaster took " + ((s9 - s8) / 1_000_000) + " ms");
+
+        // 5. Click Search and wait for results
+        long s10 = System.nanoTime();
         myAlertsPage.clickSearch();
+        long s11 = System.nanoTime();
+        System.out.println("PERF: clickSearch took " + ((s11 - s10) / 1_000_000) + " ms");
+
+        long tEnd = System.nanoTime();
+        System.out.println("PERF: Total My Alerts search step took " + ((tEnd - tStart) / 1_000_000) + " ms");
     }
 
     @When("^I am providing and submitting a search criteria on Create Alert:$")
@@ -108,9 +163,23 @@ public class MyWorkStepDefs {
 
     @When("^I filter results by \"(.*)\" column with \"(.*)\" value on My Alerts Page$")
     public void iFilterResultsByColumnWithValueOnMyAlertsPage(String columnName, String filterValue) {
+        final long startTime = System.currentTimeMillis();
+        logger.info("Step Definition: Starting filter by column '{}' with value '{}' on My Alerts Page", columnName, filterValue);
+
         myAlertsPage = MyAlertsPage.initMyAlertsPage();
+
+        long resetStart = System.currentTimeMillis();
         myAlertsPage.resetResultView();
+        long resetDuration = System.currentTimeMillis() - resetStart;
+        logger.info("Step Definition: resetResultView took {} ms", resetDuration);
+
+        long filterStart = System.currentTimeMillis();
         myAlertsPage.filterResultsByColumnAndValue(columnName, filterValue);
+        long filterDuration = System.currentTimeMillis() - filterStart;
+        logger.info("Step Definition: filterResultsByColumnAndValue took {} ms", filterDuration);
+
+        long totalDuration = System.currentTimeMillis() - startTime;
+        logger.info("Step Definition: Total filter operation on My Alerts Page completed in {} ms", totalDuration);
     }
 
     @Then("^I double-check if the \"(.*)\" column can be added and deleted from my alerts$")

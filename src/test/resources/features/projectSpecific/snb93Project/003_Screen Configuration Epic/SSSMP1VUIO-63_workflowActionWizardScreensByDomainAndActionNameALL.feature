@@ -40,7 +40,7 @@ Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-
     And I search and select for "%System%" user in "AML Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Reject Requested"
     #Go back to Under Investigation status
-    And I hove over Key Actions button
+
     And I select key action type: "Investigation Required"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see only following values in dropdown field
@@ -49,7 +49,7 @@ Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-
     And I search and select for "%System%" user in "AML Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "Under Investigation"
     #Checking Query Team Wizard Screen
-    And I hove over Key Actions button
+
     And I select key action type: "Request Information"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see only following values in dropdown field
@@ -94,7 +94,7 @@ Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-
     And I search and select for "%System%" user in "Compliance Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Reject Requested"
     #Go back to Under Investigation status
-    And I hove over Key Actions button
+
     And I select key action type: "Investigation Required"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see only following values in dropdown field
@@ -103,7 +103,7 @@ Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "Under Investigation"
     #Checking Query Team Wizard Screen
-    And I hove over Key Actions button
+
     And I select key action type: "Request Information"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see only following values in dropdown field
@@ -155,7 +155,7 @@ Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I assert that Alert status is "Under Investigation"
     #Request Escalation - wrong order
-    And I hove over Key Actions button
+
     And I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see only following values in dropdown field
@@ -172,7 +172,7 @@ Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "Compliance Confirmation"
     #Test Invalid escalation back to original investigator wizard screen
-    And I hove over Key Actions button
+
     And I select key action type: "Invalid Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see only following values in dropdown field
@@ -214,7 +214,7 @@ Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-
     And I search and select for "%System%" user in "SSU Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Reject Requested"
     #Go back to Under Investigation status
-    And I hove over Key Actions button
+
     And I select key action type: "Investigation Required"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see only following values in dropdown field
@@ -223,7 +223,7 @@ Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-
     And I search and select for "%System%" user in "SSU Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "Under Investigation"
     #Checking Query Team Wizard Screen
-    And I hove over Key Actions button
+
     And I select key action type: "Request Information"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see only following values in dropdown field

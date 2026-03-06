@@ -44,7 +44,6 @@ Feature: SSSMP1VUIO-343-Workflow Action No-Response From Information-Requested
     And I click element by id: "Save"
     And I assert that Alert status is "Information Requested"
     #Execute No Response action
-    And I hove over Key Actions button
     And I click button with label: "No Response"
     And I see following values in dropdown field
       | VALUE                       | DROPDOWN FIELD NAME              |

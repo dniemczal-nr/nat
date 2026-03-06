@@ -53,7 +53,6 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
    And I search and select for "%System%" user in "<1st Alert Domain Supervisor Group>" group on the Search EIM User Page
    And I assert that Alert status is "Reject Requested"
    #Execute Reject action
-   And I hove over Key Actions button
    And I select key action type: "Reject"
    And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
    And I click radio button with label: "Stay on this alert"
@@ -70,7 +69,6 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
 #   And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
    And I search for the remembered transaction ID number 1 in the Message Id field
    And I should see "Open" in the "Response" column
-
    When I clear the message queue "<2nd Response Queue>"
    And I am on Main Menu
    And I open menu item: "Group Work->All Alerts"
@@ -97,7 +95,6 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
    And I search and select for "%System%" user in "<2nd Alert Domain Supervisor Group>" group on the Search EIM User Page
    And I assert that Alert status is "Reject Requested"
    #Execute Reject action
-   And I hove over Key Actions button
    And I select key action type: "Reject"
    And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
    And I click radio button with label: "Stay on this alert"
@@ -108,7 +105,7 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
    And I am on Main Menu
    And I open menu item: "Group Work->Transaction Worklist"
    And I wait for end of the processing
-#   And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
+   And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactions"
    And I search for the remembered transaction ID number 1 in the Message Id field
    And I wait for end of the processing
    And I assert that I can see any element with the following texts
@@ -168,7 +165,6 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
     And I search and select for "%System%" user in "<1st Alert Domain Supervisor Group>" group on the Search EIM User Page
     And I assert that Alert status is "Reject Requested"
     #Execute Reject action
-    And I hove over Key Actions button
     And I select key action type: "Reject"
     And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
@@ -213,7 +209,6 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
     And I search and select for "%System%" user in "<2nd Alert Domain Supervisor Group>" group on the Search EIM User Page
     And I assert that Alert status is "Reject Requested"
     #Execute Reject action
-    And I hove over Key Actions button
     And I select key action type: "Reject"
     And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"

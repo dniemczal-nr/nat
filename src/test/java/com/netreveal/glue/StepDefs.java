@@ -13,8 +13,9 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.qameta.allure.Step;
 import org.openqa.selenium.WebDriver;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -24,6 +25,8 @@ import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
 
 public class StepDefs {
+    private static final Logger logger = LoggerFactory.getLogger(StepDefs.class);
+
     private CommonNetRevealPage commonNetRevealPage;
     private HomePage homePage;
     private LoginPage loginPage;
@@ -34,7 +37,19 @@ public class StepDefs {
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
-        loginPage = LoginPage.open(getLoginURL());
+        final long startTime = System.currentTimeMillis();
+        logger.info("[PERF] iOpenNetRevealEnvironment() - START");
+
+        final String loginURL = getLoginURL();
+        logger.info("[PERF] URL: {}", loginURL);
+
+        final long beforeOpen = System.currentTimeMillis();
+        loginPage = LoginPage.open(loginURL);
+        final long afterOpen = System.currentTimeMillis();
+
+        final long totalTime = afterOpen - startTime;
+        logger.info("[PERF] iOpenNetRevealEnvironment() - DONE in {} ms ({} sec) - LoginPage.open took {} ms",
+                    totalTime, totalTime / 1000.0, (afterOpen - beforeOpen));
     }
 
     @Then("^I assert that I am on the NetReveal LoginPage$")
@@ -172,8 +187,9 @@ public class StepDefs {
                 .collect(Collectors.toSet());
 
         MenuItemHelper menuHelper = MenuItemHelper.initMenuItemHelper();
-        boolean allPresent = menuHelper.checkForMenuItemsPresence(new HashSet<>(expectedMenuItems));
-        boolean allAbsent = menuHelper.checkForMenuItemsAbsence(new HashSet<>(unexpectedMenuItems));
+        CommonNetRevealPage commonPage = CommonNetRevealPage.initCommonNetRevealPage();
+        boolean allPresent = menuHelper.checkForMenuItemsPresence(commonPage, expectedMenuItems);
+        boolean allAbsent = menuHelper.checkForMenuItemsAbsence(commonPage, unexpectedMenuItems);
         assertThat(allPresent && allAbsent).isTrue();
     }
 }

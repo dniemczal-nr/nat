@@ -44,7 +44,6 @@ Feature: SSSMP1VUIO-76-Workflow Action Request Release From No-Response
     And I click element by id: "Save"
     And I assert that Alert status is "Information Requested"
     #Execute No Response action
-    And I hove over Key Actions button
     And I click button with label: "No Response"
     And I add and save comment on the Reason and Comment page
     And I see following values in dropdown field
@@ -56,7 +55,6 @@ Feature: SSSMP1VUIO-76-Workflow Action Request Release From No-Response
     And I see value: "System User" in field: "pairRight fieldspan_WLM_AlertDetails_AssignedTo"
     And I navigate to "Audit Log" tab on TF Alert Details Page
     #Execute Request Release action
-    And I hove over Key Actions button
     And I click button with label: "Request Release"
     And I see only following values in dropdown field
       | VALUE                                                   | DROPDOWN FIELD NAME |

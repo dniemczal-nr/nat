@@ -13,6 +13,7 @@ import org.openqa.selenium.support.ui.Select;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 
 public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     public static MyAlertsPage initMyAlertsPage() {
@@ -53,6 +54,12 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//span[contains(@id,'clear')]")
     private WebElement clearButton;
 
+    @FindBy(xpath = "//a[contains(@id,'clear')]")
+    private WebElement clearButtonAnchor;
+
+    @FindBy(xpath = "//a[contains(@class,'resetSettingsButton')]")
+    private WebElement resetToDefaultViewButton;
+
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable_processing')]")
     private WebElement processingField;
 
@@ -91,12 +98,6 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
 
     @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
     private WebElement typeSubTypeDropDown;
-
-    //@FindBy(xpath = "//a[contains(@id,'MyAlertsLinkedTo')]")
-    //private WebElement linkedToSection;
-
-    @FindBy(xpath = "//a[contains(@id,'WLM_AlertsSearch_LinkedTo_Static')]")
-    private WebElement linkedToSection;
 
     @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
     private WebElement caseNameFieldInLinkedToSection;
@@ -212,9 +213,348 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//select[contains(@id, 'SNB_WLM_MyAlertsSearch__SNB_PRIORITY_FLAG')]")
     private WebElement priorityField;
 
+    // Panel labels for optimized expansion
+    @FindBy(xpath = "//a[contains(@id,'SNB_WLM_AlertsSearch__WLM_AlertsSearch_LinkedTo_Static')]")
+    private WebElement linkedToLabel;
+
+    @FindBy(xpath = "//a[contains(@id,'SNB_WLM_AlertsSearch__WLM_AlertsSearch_SupplementaryAttr_Static')]")
+    private WebElement supplementaryAttributesLabel;
+
+    @FindBy(xpath = "//a[contains(@id,'SNB_WLM_AlertsSearch__SNB_Attributes_Static')]")
+    private WebElement snbAttributesLabel;
+
+    /**
+     * Ensures the My Alerts search panel is fully open and ready for interaction,
+     * regardless of what state previous tests may have left it in.
+     * This method is idempotent - calling it multiple times is safe.
+     *
+     * <p>Steps:
+     * 1. Wait for any pending processing to finish.
+     * 2. Expand the main "Search My Alerts" collapsible section if collapsed.
+     * 3. Expand all sub-panels (Core Attributes, Linked To, Supplementary Attributes, SNB Attributes).
+     * 4. Click "Reset to Default View" on the results table (resets column selection, sort, ordering, sizing).
+     * 5. Click "Clear" on the search form (removes all search criteria values).
+     *
+     * <p>Steps 4 and 5 MUST happen AFTER panels are expanded (so buttons are visible and clickable)
+     * but BEFORE filling new search criteria.
+     */
+    public void ensureSearchPanelReady() {
+        System.out.println("DEBUG: ensureSearchPanelReady - START");
+        final long startTime = System.nanoTime();
+
+        // 1. Wait for any leftover processing from previous test actions
+        long step1Start = System.nanoTime();
+        try {
+            waits.waitForProcessingToFinish(processingTable);
+        } catch (Exception e) {
+            System.out.println("DEBUG: ensureSearchPanelReady - processing wait skipped: " + e.getMessage());
+        }
+        long step1End = System.nanoTime();
+        System.out.println("PERF: Step 1 (wait for processing) took " + ((step1End - step1Start) / 1_000_000) + " ms");
+
+        // 2. Expand the main Search My Alerts section
+        long step2Start = System.nanoTime();
+        ensureMainSearchSectionExpanded();
+        long step2End = System.nanoTime();
+        System.out.println("PERF: Step 2 (expand main section) took " + ((step2End - step2Start) / 1_000_000) + " ms");
+
+        // 3. Expand all sub-panels (concurrent for speed)
+        long step3Start = System.nanoTime();
+        ensureSubPanelsExpanded();
+        long step3End = System.nanoTime();
+        System.out.println("PERF: Step 3 (expand sub-panels) took " + ((step3End - step3Start) / 1_000_000) + " ms");
+
+        // DEBUG PAUSE: Set -DdebugPause=true to pause after expansion for manual inspection
+        if ("true".equalsIgnoreCase(System.getProperty("debugPause"))) {
+            System.out.println("⏸️  DEBUG PAUSE: Panels expanded. Inspect browser now. Press ENTER to continue...");
+            try {
+                System.in.read();
+            } catch (Exception e) {
+                // ignore
+            }
+        }
+
+        // 4. Click "Reset to Default View" on results table (discards column selection, sort & ordering)
+        long step4Start = System.nanoTime();
+        clickResetToDefaultView();
+        long step4End = System.nanoTime();
+        System.out.println("PERF: Step 4 (click Reset) took " + ((step4End - step4Start) / 1_000_000) + " ms");
+
+        // 5. Click "Clear" on the search form (removes all stale search criteria)
+        long step5Start = System.nanoTime();
+        clickClearSearchForm();
+        long step5End = System.nanoTime();
+        System.out.println("PERF: Step 5 (click Clear) took " + ((step5End - step5Start) / 1_000_000) + " ms");
+
+        // 6. Quick re-check after Clear (Clear button MIGHT collapse panels, but usually doesn't)
+        // Use JS to quickly verify panels are still expanded - no waiting, instant check
+        long step6Start = System.nanoTime();
+        System.out.println("DEBUG: ensureSearchPanelReady - quick verification after Clear");
+        boolean mainExpanded = verifyMainSectionExpandedJS();
+        if (!mainExpanded) {
+            System.out.println("DEBUG: ensureSearchPanelReady - main section collapsed after Clear, re-expanding");
+            ensureMainSearchSectionExpanded();
+            ensureSubPanelsExpanded();
+        } else {
+            System.out.println("DEBUG: ensureSearchPanelReady - panels still expanded after Clear, skipping re-expansion");
+        }
+        long step6End = System.nanoTime();
+        System.out.println("PERF: Step 6 (verify/re-expand) took " + ((step6End - step6Start) / 1_000_000) + " ms");
+
+        long endTime = System.nanoTime();
+        System.out.println("DEBUG: ensureSearchPanelReady - DONE in " + ((endTime - startTime) / 1_000_000) + " ms");
+        System.out.println("PERF BREAKDOWN: 1=" + ((step1End - step1Start) / 1_000_000)
+                + "ms, 2=" + ((step2End - step2Start) / 1_000_000)
+                + "ms, 3=" + ((step3End - step3Start) / 1_000_000)
+                + "ms, 4=" + ((step4End - step4Start) / 1_000_000)
+                + "ms, 5=" + ((step5End - step5Start) / 1_000_000)
+                + "ms, 6=" + ((step6End - step6Start) / 1_000_000) + "ms");
+    }
+
+    /**
+     * Instantly verifies if main search section is expanded using JavaScript.
+     * Returns true if expanded, false if collapsed.
+     * This is MUCH faster than Selenium element checks (no implicit waits).
+     */
+    private boolean verifyMainSectionExpandedJS() {
+        try {
+            return (boolean) ((JavascriptExecutor) driver).executeScript(
+                    "var btn = document.querySelector('#outerSectionSNB_WLM_MyAlertsSearch .minMaxButton');"
+                    + "if (!btn) return false;"
+                    + "var cls = btn.getAttribute('class');"
+                    + "return cls && !cls.includes('collapsed');"
+            );
+        } catch (Exception e) {
+            System.out.println("DEBUG: verifyMainSectionExpandedJS - error: " + e.getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * Ensures the main collapsible search section is expanded using ultra-fast JavaScript.
+     * Checks CSS class instead of waiting - executes in < 50ms.
+     */
+    private void ensureMainSearchSectionExpanded() {
+        System.out.println("DEBUG: ensureMainSearchSectionExpanded - using ultra-fast JS");
+        long startTime = System.nanoTime();
+
+        try {
+            // Use pure JavaScript to check and expand main section instantly
+            boolean wasExpanded = (boolean) ((JavascriptExecutor) driver).executeScript(
+                    "var btn = document.querySelector('#outerSectionSNB_WLM_MyAlertsSearch .minMaxButton');"
+                    + "if (!btn) {"
+                    + "  console.log('DEBUG: Main section button not found');"
+                    + "  return false;"
+                    + "}"
+                    + "var cls = btn.getAttribute('class');"
+                    + "if (cls && cls.includes('collapsed')) {"
+                    + "  console.log('DEBUG: Main section collapsed, expanding...');"
+                    + "  btn.click();"
+                    + "  return false;"  // was collapsed, now expanded
+                    + "} else {"
+                    + "  console.log('DEBUG: Main section already expanded');"
+                    + "  return true;"  // was already expanded
+                    + "}"
+            );
+
+            long endTime = System.nanoTime();
+            System.out.println("DEBUG: ensureMainSearchSectionExpanded - completed in "
+                    + ((endTime - startTime) / 1_000_000) + " ms (wasExpanded=" + wasExpanded + ")");
+        } catch (Exception e) {
+            System.out.println("DEBUG: ensureMainSearchSectionExpanded - JS failed: " + e.getMessage());
+            // Fallback: try old method
+            try {
+                String mainButtonXpath = "//*[@id='outerSectionSNB_WLM_MyAlertsSearch']/div[1]/span[contains(@class,'minMaxButton')]";
+                WebElement mainButton = driver.findElement(By.xpath(mainButtonXpath));
+                String cls = mainButton.getAttribute("class");
+                if (cls != null && cls.contains("collapsed")) {
+                    mainButton.click();
+                    System.out.println("DEBUG: Main section expanded via fallback");
+                }
+            } catch (Exception fallbackEx) {
+                System.out.println("DEBUG: Fallback also failed: " + fallbackEx.getMessage());
+            }
+        }
+    }
+
+    /**
+     * Expands all sub-panels inside the search form using ultra-fast JavaScript.
+     * Checks CSS classes instead of waiting for field visibility - MUCH faster!
+     *
+     * <p>Panel states are determined by CSS class on the panel element:
+     *   - Collapsed: class contains "ab-collapse collapsed"
+     *   - Expanded: class contains "ab-collapse" but NOT "collapsed"
+     */
+    private void ensureSubPanelsExpanded() {
+        System.out.println("DEBUG: ensureSubPanelsExpanded - using ultra-fast JS expansion");
+        long startTime = System.nanoTime();
+
+        try {
+            // Use pure JavaScript to expand all panels instantly - no Selenium waits!
+            ((JavascriptExecutor) driver).executeScript(
+                    "console.log('[MyAlerts] Starting panel expansion at ' + new Date().toISOString());"
+                    // Expand Linked To panel
+                    + "var linkedTo = document.getElementById('WLM_AlertsSearch_LinkedTo_Static');"
+                    + "if (linkedTo && linkedTo.className.includes('collapsed')) {"
+                    + "  linkedTo.click();"
+                    + "  console.log('[MyAlerts] Clicked Linked To panel - class was: ' + linkedTo.className);"
+                    + "} else if (linkedTo) {"
+                    + "  console.log('[MyAlerts] Linked To already expanded - class: ' + linkedTo.className);"
+                    + "} else {"
+                    + "  console.log('[MyAlerts] Linked To panel NOT FOUND');"
+                    + "}"
+                    // Expand Supplementary Attributes panel
+                    + "var suppAttr = document.getElementById('WLM_AlertsSearch_SupplementaryAttr_Static');"
+                    + "if (suppAttr && suppAttr.className.includes('collapsed')) {"
+                    + "  suppAttr.click();"
+                    + "  console.log('[MyAlerts] Clicked Supplementary Attributes panel - class was: ' + suppAttr.className);"
+                    + "} else if (suppAttr) {"
+                    + "  console.log('[MyAlerts] Supplementary Attributes already expanded - class: ' + suppAttr.className);"
+                    + "} else {"
+                    + "  console.log('[MyAlerts] Supplementary Attributes panel NOT FOUND');"
+                    + "}"
+                    // Expand SNB Attributes panel (if exists)
+                    + "var snbPanels = document.querySelectorAll('a[id*=\"SNB_Attributes_Static\"]');"
+                    + "for (var i = 0; i < snbPanels.length; i++) {"
+                    + "  if (snbPanels[i].className.includes('collapsed')) {"
+                    + "    snbPanels[i].click();"
+                    + "    console.log('[MyAlerts] Clicked SNB Attributes panel - class was: ' + snbPanels[i].className);"
+                    + "  } else {"
+                    + "    console.log('[MyAlerts] SNB Attributes already expanded - class: ' + snbPanels[i].className);"
+                    + "  }"
+                    + "}"
+                    + "console.log('[MyAlerts] Panel expansion completed at ' + new Date().toISOString());"
+            );
+
+            long endTime = System.nanoTime();
+            System.out.println("DEBUG: ensureSubPanelsExpanded - JS expansion completed in "
+                    + ((endTime - startTime) / 1_000_000) + " ms");
+        } catch (Exception e) {
+            System.out.println("DEBUG: ensureSubPanelsExpanded - JS expansion failed: " + e.getMessage());
+            // Fallback: silent failure is OK - panels might already be expanded
+        }
+    }
+
+    /**
+     * Clicks the "Reset to Default View" button on the results table.
+     * This discards column selection, sort, column ordering and sizing
+     * that may have been changed by previous tests.
+     *
+     * <p>HTML element:
+     * &lt;a class="DTTT_button ui-button templateButton resetSettingsButton"
+     *    id="ToolTables_SNB_WLM_MyAlertsSearchResults_interactiveListTable_4"
+     *    title="Discard column selection, sort and column ordering and sizing"&gt;
+     *    &lt;span&gt;Reset to Default View&lt;/span&gt;
+     * &lt;/a&gt;
+     * &lt;a class="resetButton ilInputButton iconbutton ab-icon ab-icon-reset"
+     *    title="Reset to default view settings"&gt;&lt;/a&gt;
+     */
+    private void clickResetToDefaultView() {
+        System.out.println("DEBUG: clickResetToDefaultView - attempting to reset results table view");
+        try {
+            // Use JavaScript to find and click reset button - bypasses Selenium implicit waits entirely
+            boolean clicked = (boolean) ((JavascriptExecutor) driver).executeScript(
+                    "var btn = document.querySelector('a.resetSettingsButton, a.ab-icon-reset[title*=\"Reset\"]');"
+                    + "if (btn) { btn.click(); return true; } else { return false; }"
+            );
+
+            if (clicked) {
+                System.out.println("DEBUG: clickResetToDefaultView - reset button clicked via JS");
+            } else {
+                System.out.println("DEBUG: clickResetToDefaultView - no reset button found (results table may not be visible yet, this is OK)");
+            }
+        } catch (Exception e) {
+            System.out.println("DEBUG: clickResetToDefaultView - skipped: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Clicks the "Clear" button on the search form to remove all search criteria.
+     *
+     * <p>HTML element:
+     * &lt;a type="button" role="button" class="textbutton left" id="clear"
+     *    data-cspid="clear_SNB_WLM_MyAlertsSearch_left_bottom"&gt;
+     *    &lt;span id="clear_spanicon"&gt;Clear&lt;/span&gt;
+     * &lt;/a&gt;
+     *
+     * <p>If the Clear button is not clickable, falls back to JavaScript form reset.
+     */
+    private void clickClearSearchForm() {
+        System.out.println("DEBUG: clickClearSearchForm - attempting to clear search form");
+        try {
+            // Use JavaScript to find and click Clear button - bypasses Selenium implicit waits entirely
+            boolean clicked = (boolean) ((JavascriptExecutor) driver).executeScript(
+                    "var btn = document.querySelector('a[id=\"clear\"], a[data-cspid*=\"clear\"], span[id*=\"clear\"]');"
+                    + "if (btn) { btn.click(); return true; } else { return false; }"
+            );
+
+            if (clicked) {
+                System.out.println("DEBUG: clickClearSearchForm - Clear button clicked via JS");
+                try {
+                    Thread.sleep(300);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                }
+            } else {
+                // Last resort fallback: manually clear text fields using JS
+                System.out.println("DEBUG: clickClearSearchForm - Clear button not found, falling back to JS form reset");
+                ((JavascriptExecutor) driver).executeScript(
+                        "var form = document.querySelector('form[name=\"SNB_WLM_MyAlertsSearchForm\"]');"
+                        + "if (form) {"
+                        + "  var inputs = form.querySelectorAll('input[type=\"text\"], input.ab-value');"
+                        + "  for (var i = 0; i < inputs.length; i++) {"
+                        + "    if (inputs[i].type !== 'hidden') { inputs[i].value = ''; }"
+                        + "  }"
+                        + "  var selects = form.querySelectorAll('select');"
+                        + "  for (var i = 0; i < selects.length; i++) {"
+                        + "    if (!selects[i].multiple) { selects[i].selectedIndex = 0; }"
+                        + "  }"
+                        + "}"
+                );
+            }
+        } catch (Exception e) {
+            System.out.println("DEBUG: clickClearSearchForm - error: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Safely resets the result view. If the dropdown/button is not accessible
+     * (e.g. section is collapsed or element is stale), it catches the error gracefully.
+     */
+    public void safeResetResultView() {
+        try {
+            waits.waitForProcessingToFinish(processingTable);
+            waits.waitForElementToBeClickableAndClick(changeOrResetViewDropdown);
+            waits.waitForElementToBeClickableAndClick(resetResultViewButton);
+            System.out.println("DEBUG: safeResetResultView - completed successfully");
+        } catch (Exception e) {
+            System.out.println("DEBUG: safeResetResultView - could not reset (this is OK if results section is not yet visible): " + e.getMessage());
+        }
+    }
+
     public void clickSearch() {
-        waits.waitForProcessingToFinish(processingTable);
-        waits.waitForElementToBeClickableAndClick(searchButton);
+        long startTime = System.nanoTime();
+
+        if (utils.isElementPresent(searchButton)) {
+            long clickStart = System.nanoTime();
+            try {
+                searchButton.click();
+            } catch (Exception e) {
+                // Fallback to JavaScript click if regular click fails
+                System.out.println("PERF: clickSearch - regular click failed, using JavaScript click");
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", searchButton);
+            }
+            long clickEnd = System.nanoTime();
+            System.out.println("PERF: clickSearch - actual click took " + ((clickEnd - clickStart) / 1_000_000) + " ms");
+
+            long waitStart = System.nanoTime();
+            waits.waitForProcessingToFinish(processingTable);
+            long waitEnd = System.nanoTime();
+            System.out.println("PERF: clickSearch - waitForProcessingToFinish took " + ((waitEnd - waitStart) / 1_000_000) + " ms");
+        }
+
+        long endTime = System.nanoTime();
+        System.out.println("PERF: clickSearch - TOTAL took " + ((endTime - startTime) / 1_000_000) + " ms");
     }
 
     public void selectColumnToBeVisible(String column) {
@@ -394,12 +734,12 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
 
     public void maximiseLinkedToSection() {
         if (!caseNameFieldInLinkedToSection.isDisplayed()) {
-            waits.waitForElementToBeClickableAndClick(linkedToSection);
+            waits.waitForElementToBeClickableAndClick(linkedToLabel);
         }
     }
 
     public boolean isSearchForMyAlertsMaximized() {
-        waits.waitForElementToBeClickable(linkedToSection);
+        waits.waitForElementToBeClickable(linkedToLabel);
         return (searchAlertId.isDisplayed()
                 && clearButton.isDisplayed()
                 && searchButton.isDisplayed()
@@ -743,4 +1083,242 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
             }
         }
     }
+
+    /**
+     * Optimized version of fillMyAlertsFields using functional programming approach
+     * This method reduces complexity and improves performance
+     */
+    public void fillMyAlertsFieldsFaster(MyAlerts myAlerts, Map<String, String> criteria) {
+        System.out.println("DEBUG: Starting to fill My Alerts search criteria (optimized)");
+
+        // NOTE: Panel expansion is now handled by ensureSearchPanelReady() before this method is called.
+        // We removed expandPanelsUsingHelper() because it had buggy logic that could collapse panels.
+
+        Map<String, Consumer<String>> fieldActions = new HashMap<>();
+        fieldActions.put("Alert ID", v -> setTextField(searchAlertId, v));
+        fieldActions.put("ALert ID", v -> setTextField(searchAlertId, v));
+        fieldActions.put("Message ID", v -> setTextField(messageId, v));
+        fieldActions.put("Unique Message Reference", v -> setTextField(uniqueMessageReferenceInput, v));
+        fieldActions.put("Transaction Reference 20", v -> setTextField(transactionReference20, v));
+        fieldActions.put("Transaction Reference 21", v -> setTextField(transactionReference21, v));
+        fieldActions.put("Date From", v -> setTextField(createdBetweenFrom, resolveToday(v)));
+        fieldActions.put("Date To", v -> setTextField(dateTo, resolveToday(v)));
+        fieldActions.put("Message Direction", v -> utils.chooseValueFromSelectDropdown(txnDirectionDropDown, v));
+        fieldActions.put("Assigned To", v -> setTextField(assignedToField, v));
+        fieldActions.put("Assigned By", v -> setTextField(assignedByField, v));
+        fieldActions.put("Active/Inactive", v -> utils.chooseValueFromSelectDropdown(activeFlag, v));
+        fieldActions.put("Status", this::fillStatusField);
+        fieldActions.put("Type/Sub-Type", v -> utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, v));
+        fieldActions.put("Data Source", v -> utils.chooseValueFromSelectDropdown(dataSourceDropDown, v));
+        fieldActions.put("Detection Check", v -> utils.chooseValueFromSelectDropdown(detectionCheckDropDown, v));
+        fieldActions.put("Amount Between", v -> setTextField(amountBetween, v));
+        fieldActions.put("Currency", v -> utils.chooseValueFromSelectDropdown(currencyValue, v));
+        fieldActions.put("Requester Account Number - IBAN", v -> setTextField(requesterAccountNumberIban, v));
+        fieldActions.put("Requester Account - IBAN", v -> setTextField(requesterAccountNumberIban, v));
+        fieldActions.put("Receiver Account Number - IBAN", v -> setTextField(receiverAccountNumberIban, v));
+        fieldActions.put("Receiver Account - IBAN", v -> setTextField(receiverAccountNumberIban, v));
+        fieldActions.put("Requester Name", v -> setTextField(requesterName, v));
+        fieldActions.put("Receiver Name", v -> setTextField(receiverName, v));
+        fieldActions.put("Receiver BIC", v -> setTextField(receiverBic, v));
+        fieldActions.put("Sender BIC", v -> setTextField(senderBic, v));
+        fieldActions.put("Third Party BIC", v -> setTextField(thirdpartyBic, v));
+        fieldActions.put("Information Requested?", this::fillInformationRequestedField);
+        fieldActions.put("Follow-up", v -> utils.chooseValueFromSelectDropdown(followUp, v));
+        fieldActions.put("Value Date", v -> setTextField(valueDate, v));
+        fieldActions.put("Priority?", v -> utils.chooseValueFromSelectDropdown(priorityField, v));
+
+        for (Map.Entry<String, String> entry : criteria.entrySet()) {
+            String field = entry.getKey();
+            String value = entry.getValue();
+
+            if ("field".equalsIgnoreCase(field) || "value".equalsIgnoreCase(field)) {
+                continue;
+            }
+
+            if (value == null) {
+                System.out.println("DEBUG: Skipping null value for field: " + field);
+                continue;
+            }
+
+            if ("remembered".equalsIgnoreCase(value)) {
+                value = resolveRememberedValue(field);
+                System.out.println("DEBUG: Resolved remembered value for " + field + ": " + value);
+                if (value == null) {
+                    System.out.println("DEBUG: No remembered value found for field: " + field);
+                    continue;
+                }
+            }
+
+            Consumer<String> action = fieldActions.get(field);
+            if (action != null) {
+                try {
+                    long fieldStart = System.nanoTime();
+                    action.accept(value);
+                    long fieldEnd = System.nanoTime();
+                    System.out.println("PERF: field '" + field + "' took " + ((fieldEnd - fieldStart) / 1_000_000) + " ms");
+                    System.out.println("DEBUG: Successfully set value for field: " + field);
+                } catch (Exception e) {
+                    System.out.println("DEBUG: Error setting field " + field + ": " + e.getMessage());
+                    throw e;
+                }
+            } else {
+                System.out.println("DEBUG: Unsupported field encountered: " + field);
+                throw new IllegalArgumentException("Unsupported field: " + field);
+            }
+        }
+        System.out.println("DEBUG: Completed filling My Alerts search criteria");
+    }
+
+    /**
+     * DEPRECATED: This method is obsolete and should NOT be used.
+     * It has buggy logic that can collapse panels instead of expanding them.
+     * Use ensureSearchPanelReady() instead, which properly handles panel state.
+     *
+     * @deprecated Replaced by ensureSearchPanelReady() which is called before fillMyAlertsFieldsFaster()
+     */
+    @Deprecated
+    private void expandPanelsUsingHelper() {
+        System.out.println("DEBUG: Starting expandPanelsUsingHelper for My Alerts (OPTIMIZED version)");
+        long startTime = System.currentTimeMillis();
+
+        // Based on working method from GenericStepDefs.iMaximiseSearchMyAlertsSection()
+        // Expand main section first
+        try {
+            String mainSectionXpath = "//*[@id=\"outerSectionSNB_WLM_MyAlertsSearch\"]/div[1]/span";
+            waits.waitForElementVisibility(By.xpath(mainSectionXpath), 2);
+            WebElement mainSection = driver.findElement(By.xpath(mainSectionXpath));
+            if (mainSection.getAttribute("class") != null && mainSection.getAttribute("class").contains("ab-collapse")) {
+                System.out.println("DEBUG: Expanding main Search My Alerts section");
+                mainSection.click();
+                // Short wait for animation - panel expansion doesn't trigger processing indicator
+                try {
+                    Thread.sleep(300);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("DEBUG: Main section already expanded or not found: " + e.getMessage());
+        }
+
+        // Expand sub-panels using the PROVEN approach with CSS class checking
+        String[] panelIds = {
+                "WLM_AlertsSearch_LinkedTo_Static",
+                "WLM_AlertsSearch_SupplementaryAttr_Static"
+        };
+
+        for (String panelId : panelIds) {
+            By panelBy = By.id(panelId);
+            int attempts = 0;
+            while (attempts < 3) {
+                try {
+                    System.out.println("DEBUG: Attempting to expand panel: " + panelId + " (attempt " + (attempts + 1) + ")");
+                    waits.waitForElementVisibility(panelBy, 2);
+                    WebElement panel = driver.findElement(panelBy);
+                    String panelClass = panel.getAttribute("class");
+                    System.out.println("DEBUG: Panel " + panelId + " class: " + panelClass);
+
+                    if (panelClass != null && panelClass.contains("collapsed")) {
+                        System.out.println("DEBUG: Panel " + panelId + " is collapsed, clicking to expand...");
+                        panel.click();
+                        // Short wait for CSS animation - panel expansion is instant, no processing needed
+                        try {
+                            Thread.sleep(200);
+                        } catch (InterruptedException ie) {
+                            Thread.currentThread().interrupt();
+                        }
+                        System.out.println("DEBUG: Panel " + panelId + " expanded successfully");
+                    } else {
+                        System.out.println("DEBUG: Panel " + panelId + " already expanded");
+                    }
+                    break; // success
+                } catch (org.openqa.selenium.TimeoutException e) {
+                    attempts++;
+                    System.out.println("DEBUG: Panel " + panelId + " not found, attempt " + attempts + " of 3");
+                    if (attempts < 3) {
+                        try {
+                            Thread.sleep(300);
+                        } catch (InterruptedException ie) {
+                            Thread.currentThread().interrupt();
+                        }
+                    }
+                } catch (Exception e) {
+                    System.out.println("DEBUG: Error expanding panel " + panelId + ": " + e.getMessage());
+                    break;
+                }
+            }
+        }
+
+        long endTime = System.currentTimeMillis();
+        System.out.println("DEBUG: expandPanelsUsingHelper completed (OPTIMIZED) in " + (endTime - startTime) + " ms");
+    }
+
+    private void setTextField(WebElement element, String value) {
+        waits.waitForElementVisibility(element);
+        element.clear();
+        element.sendKeys(value);
+    }
+
+    private String resolveToday(String value) {
+        if ("<today>".equalsIgnoreCase(value)) {
+            return java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+        }
+        return value;
+    }
+
+    private String resolveRememberedValue(String field) {
+        if (field == null) {
+            return null;
+        }
+
+        switch (field) {
+            case "Alert ID":
+            case "ALert ID":
+                return scenarioDataContainer.getValue("alertId");
+
+            case "Message ID": {
+                String currentTxnId = scenarioDataContainer.getValue("currentTransactionId");
+                if (currentTxnId != null && !currentTxnId.isEmpty()) {
+                    System.out.println("DEBUG: Using current transaction ID: " + currentTxnId);
+                    return currentTxnId;
+                }
+
+                String txnIds = scenarioDataContainer.getValue("transactionIds");
+                if (txnIds != null && !txnIds.isEmpty()) {
+                    String[] ids = txnIds.replaceAll("[\\[\\]]", "").split(",");
+                    if (ids.length > 0) {
+                        String latestTxnId = ids[ids.length - 1].trim();
+                        System.out.println("DEBUG: Using latest transaction ID from list: " + latestTxnId);
+                        return latestTxnId;
+                    }
+                }
+
+                System.out.println("DEBUG: No transaction ID found");
+                return null;
+            }
+
+            default:
+                return null;
+        }
+    }
+
+    private void fillStatusField(String value) {
+        expandSearchMyAlertsSection();
+        WebElement input = alertStatus.findElement(By.cssSelector(".chosen-choices input.chosen-search-input"));
+        input.clear();
+        input.click();
+        input.sendKeys(value + Keys.ENTER);
+    }
+
+    private void fillInformationRequestedField(String value) {
+        Select infoRequestedSelect = new Select(informationRequested);
+        if ("Yes".equalsIgnoreCase(value)) {
+            infoRequestedSelect.selectByValue("Y");
+        } else if ("No".equalsIgnoreCase(value)) {
+            infoRequestedSelect.selectByValue("N");
+        } else {
+            infoRequestedSelect.selectByValue("");
+        }
+    }
 }
+

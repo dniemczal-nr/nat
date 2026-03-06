@@ -6,6 +6,7 @@
 @SSSMP1VUIO-1411
 @snb_apps_93_1.7.0
 @snb_apps_93_003
+@myalertsanity
 
 Feature: SSSMP1VUIO-1411-Ensure Pain 001 matching result are added and mapped correctly
 
@@ -31,7 +32,7 @@ Feature: SSSMP1VUIO-1411-Ensure Pain 001 matching result are added and mapped co
       | Status                   | New          |
     And I filter results by "Realtime Message ID" column with "PAIN001_MAP_00109" value
     And I filter results by "Status" column with "New" value
-#    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I filter results by "Type/Sub-Type" column with "AML" value
     #SNB Attributes CHECK
     #SNB Attributes in Matching Alerts section CHECK
     And I see value: "PAIN00100109" in column: "Ref 20" in row: "1" in section name: "Matching Alerts"
@@ -62,7 +63,6 @@ Feature: SSSMP1VUIO-1411-Ensure Pain 001 matching result are added and mapped co
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I maximise SEARCH MY ALERTS section
     #SNB Attributes CHECK
     And I am providing and submitting a search criteria on My Alerts:
       | field                    | value        |

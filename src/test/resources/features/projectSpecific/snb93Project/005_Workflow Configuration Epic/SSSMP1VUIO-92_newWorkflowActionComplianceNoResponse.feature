@@ -31,7 +31,6 @@ Feature: SSSMP1VUIO-92 New action: Compliance No Response
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
   #Execute Request Escalation action
-    When I hove over Key Actions button
     And I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page

@@ -275,6 +275,9 @@ public class CommonDataHolder {
 
     public void setWlmTfRawMessageIds(List<String> ids) {
         this.wlmTfRawMessageIds = ids;
+        if (ids != null && !ids.isEmpty()) {
+            this.wlmTfRawMessageId = ids.get(0);
+        }
     }
 
     public List<String> getWlmTfRawMessageIds() {

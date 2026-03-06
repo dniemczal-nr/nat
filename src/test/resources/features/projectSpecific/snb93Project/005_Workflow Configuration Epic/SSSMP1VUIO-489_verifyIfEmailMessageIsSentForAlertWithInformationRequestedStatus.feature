@@ -71,7 +71,7 @@ Feature: SSSMP1VUIO-489-Confirm if an email message is sent for alerts with 'Inf
     And I filter results by "Realtime Message ID" column with "<RT>" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
-    And I hove over Key Actions button
+
     #Execute No Response action
     And I select key action type: "<Action>"
     And I add and save comment on the Reason and Comment page
@@ -81,7 +81,7 @@ Feature: SSSMP1VUIO-489-Confirm if an email message is sent for alerts with 'Inf
     #Check audit log
     Then I assert that following action: "No Response" is present on Alert Audit Log page
     And I assert that following reason: "No Information Provided" is present on Alert Audit Log page
-    And I hove over Key Actions button
+
      #MAKING REQUEST INFORMATION ACTION ON ALERT
     And I select key action type: "<Action1>"
     And I add and save comment on the Reason and Comment page staying on the current Alert

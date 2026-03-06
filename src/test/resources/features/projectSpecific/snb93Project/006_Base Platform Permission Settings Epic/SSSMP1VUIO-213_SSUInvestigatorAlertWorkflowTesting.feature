@@ -37,7 +37,6 @@ Feature: SSSMP1VUIO-213-SSU Investigator Alert Workflow permissions
     And I assert that Alert status is "Under Investigation"
     Then I assert that Workflow completion success message is visible on Alert Details Page
     #MAKING REQUEST REJECT/Release ACTION ON ALERT
-    When I hove over Key Actions button
     And I select key action type: "<Action1>"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System%" user in "<GroupName2>" group on the Search EIM User Page

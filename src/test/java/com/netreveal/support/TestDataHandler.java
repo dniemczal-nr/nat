@@ -16,6 +16,7 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.*;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import javax.xml.parsers.DocumentBuilder;
@@ -2338,4 +2339,245 @@ public class TestDataHandler {
             throw new RuntimeException(e);
         }
     }
+
+    public void getTransactionIdFromSecondValueTag(String responseFile) {
+        String xmlContent = FileReaderSupport.read(responseFile);
+        Pattern resultItemPattern = Pattern.compile(
+                "<resultItem.*?>.*?<value><!\\[CDATA\\[(.*?)\\]\\]></value>.*?<value><!\\[CDATA\\[(.*?)\\]\\]></value>",
+                Pattern.DOTALL);
+        Matcher matcher = resultItemPattern.matcher(xmlContent);
+
+        while (matcher.find()) {
+            String secondValueContent = matcher.group(2).trim();
+            if (!secondValueContent.isEmpty()
+                    && !"APPROVED".equalsIgnoreCase(secondValueContent)
+                    && !"DISAPPROVED".equalsIgnoreCase(secondValueContent)) {
+                scenarioDataContainer.putValue("transactionId", secondValueContent);
+                System.out.println("Transaction ID remembered: " + secondValueContent);
+                return;
+            }
+        }
+        throw new AssertionError("No transaction ID found in the second <value> tag of any <resultItem> block.");
+    }
+
+    /**
+     * Remembers transaction ID from response file by extracting trxId.
+     * Stores the ID in scenarioDataContainer as 'currentTransactionId'.
+     * @param responseFile Path to the response file
+     */
+    public void rememberTrxIdFromResponseFile(String responseFile) {
+        ScenarioDataContainer.clearTransactionIds();
+        String xmlContent = FileReaderSupport.read(responseFile);
+
+        System.out.println("DEBUG: Content of response file [" + responseFile + "]:\n" + xmlContent);
+
+        Pattern pattern = Pattern.compile(
+                "<key><!\\[CDATA\\[trxId\\]\\]></key>\\s*<value><!\\[CDATA\\[(.*?)\\]\\]></value>",
+                Pattern.DOTALL
+        );
+        Matcher matcher = pattern.matcher(xmlContent);
+
+        if (matcher.find()) {
+            String trxId = matcher.group(1).trim();
+            scenarioDataContainer.putValue("currentTransactionId", trxId);
+            System.out.println("Transaction ID remembered: " + trxId);
+        } else {
+            throw new AssertionError("No trxId found after <key><![CDATA[trxId]]></key> in response file.");
+        }
+    }
+
+    /**
+     * Remembers unique transaction ID from response file based on remembered message ID.
+     * Searches for the message block matching the stored message ID and extracts its trxId.
+     * @param responseFile Path to the response file
+     */
+    public void rememberUniqueTrxIdFromResponseFile(String responseFile) {
+        ScenarioDataContainer.clearTransactionIds();
+        String xmlContent = FileReaderSupport.read(responseFile);
+
+        String rememberedMessageId = CommonDataHolder.getInstance().getWlmTfRawMessageId();
+
+        System.out.println("DEBUG: Content of response file [" + responseFile + "]:\n" + xmlContent);
+        System.out.println("DEBUG: Remembered MessageID: " + rememberedMessageId);
+
+        Pattern messagePattern = Pattern.compile("<Message>(.*?)</Message>", Pattern.DOTALL);
+        Matcher messageMatcher = messagePattern.matcher(xmlContent);
+
+        while (messageMatcher.find()) {
+            String messageBlock = messageMatcher.group(1);
+
+            Pattern idPattern = Pattern.compile("<Id>(.*?)</Id>");
+            Matcher idMatcher = idPattern.matcher(messageBlock);
+
+            if (idMatcher.find() && rememberedMessageId.equals(idMatcher.group(1).trim())) {
+                Pattern trxIdPattern = Pattern.compile(
+                        "<key><!\\[CDATA\\[trxId\\]\\]></key>\\s*<value><!\\[CDATA\\[(.*?)\\]\\]></value>",
+                        Pattern.DOTALL
+                );
+                Matcher trxIdMatcher = trxIdPattern.matcher(messageBlock);
+
+                if (trxIdMatcher.find()) {
+                    String trxId = trxIdMatcher.group(1).trim();
+                    scenarioDataContainer.putValue("currentTransactionId", trxId);
+                    System.out.println("Transaction ID remembered: " + trxId);
+                    return;
+                } else {
+                    throw new AssertionError("No trxId found for remembered MessageID in response file.");
+                }
+            }
+        }
+        throw new AssertionError("No <Message> block found with remembered MessageID: " + rememberedMessageId);
+    }
+
+    /**
+     * Remembers all transaction IDs from response file.
+     * Stores them as comma-separated string in scenarioDataContainer as 'transactionIds'.
+     * @param responseFile Path to the response file
+     */
+    public void rememberAllTrxIdsFromResponseFile(String responseFile) {
+        ScenarioDataContainer.clearTransactionIds();
+        String xmlContent = FileReaderSupport.read(responseFile);
+        Pattern pattern = Pattern.compile(
+                "<key><!\\[CDATA\\[trxId\\]\\]></key>\\s*<value><!\\[CDATA\\[(.*?)\\]\\]></value>",
+                Pattern.DOTALL
+        );
+        Matcher matcher = pattern.matcher(xmlContent);
+        List<String> trxIds = new ArrayList<>();
+
+        while (matcher.find()) {
+            String trxId = matcher.group(1).trim();
+            if (!trxId.isEmpty()) {
+                trxIds.add(trxId);
+            }
+        }
+
+        if (trxIds.isEmpty()) {
+            throw new AssertionError("No trxId found in response file.");
+        }
+
+        scenarioDataContainer.putValue("transactionIds", String.join(",", trxIds));
+        System.out.println("All Transaction IDs remembered: " + trxIds);
+    }
+
+    /**
+     * Extracts all transaction IDs from response file and returns them as a list.
+     * @param responseFile Path to the response file
+     * @return List of transaction IDs
+     */
+    public List<String> extractTrxIdsFromResponseFile(String responseFile) {
+        String xmlContent = FileReaderSupport.read(responseFile);
+        Pattern pattern = Pattern.compile(
+                "<key><!\\[CDATA\\[trxId\\]\\]></key>\\s*<value><!\\[CDATA\\[(.*?)\\]\\]></value>",
+                Pattern.DOTALL
+        );
+        Matcher matcher = pattern.matcher(xmlContent);
+        List<String> trxIds = new ArrayList<>();
+        while (matcher.find()) {
+            trxIds.add(matcher.group(1).trim());
+        }
+        return trxIds;
+    }
+
+    // ==================== XML Response Validation Methods ====================
+
+    /**
+     * Retrieves the message ID from CommonDataHolder, checking both singular and list fields.
+     * @return The message ID
+     * @throws AssertionError if no message ID is found
+     */
+    public String getMessageIdFromCommonDataHolder() {
+        String messageId = CommonDataHolder.getInstance().getWlmTfRawMessageId();
+
+        if (messageId == null || messageId.isEmpty()) {
+            List<String> messageIds = CommonDataHolder.getInstance().getWlmTfRawMessageIds();
+            if (messageIds != null && !messageIds.isEmpty()) {
+                messageId = messageIds.get(0);
+                System.out.println("DEBUG: Retrieved message ID from list: " + messageId);
+            }
+        } else {
+            System.out.println("DEBUG: Retrieved message ID from singular field: " + messageId);
+        }
+
+        if (messageId == null || messageId.isEmpty()) {
+            throw new AssertionError("No message ID found in CommonDataHolder (neither singular nor list)");
+        }
+
+        return messageId;
+    }
+
+    /**
+     * Finds a message block in XML content by message ID.
+     * @param xmlContent The XML content to search
+     * @param messageId The message ID to find
+     * @return The message block content, or null if not found
+     */
+    public String findMessageBlockById(String xmlContent, String messageId) {
+        Pattern messagePattern = Pattern.compile("<Message>(.*?)</Message>", Pattern.DOTALL);
+        Matcher messageMatcher = messagePattern.matcher(xmlContent);
+
+        while (messageMatcher.find()) {
+            String messageBlock = messageMatcher.group(1);
+            Pattern idPattern = Pattern.compile("<Id>(.*?)</Id>");
+            Matcher idMatcher = idPattern.matcher(messageBlock);
+
+            if (idMatcher.find() && messageId.equals(idMatcher.group(1).trim())) {
+                return messageBlock;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Extracts the code value from the second response (resultItem with id=2).
+     * @param messageBlock The message block to search
+     * @return The code value, or null if not found
+     */
+    public String extractSecondResponseCode(String messageBlock) {
+        Pattern resultItemPattern = Pattern.compile(
+                "<resultItem.*?>.*?<id><!\\[CDATA\\[2\\]\\]></id>.*?<property>\\s*<key><!\\[CDATA\\[code\\]\\]></key>\\s*<value><!\\[CDATA\\[(.*?)\\]\\]></value>\\s*</property>",
+                Pattern.DOTALL
+        );
+        Matcher resultItemMatcher = resultItemPattern.matcher(messageBlock);
+
+        if (resultItemMatcher.find()) {
+            return resultItemMatcher.group(1).trim();
+        }
+        return null;
+    }
+
+    /**
+     * Validates that the code value matches the expected code.
+     * @param expectedCode The expected code value
+     * @param actualCode The actual code value
+     * @param messageId The message ID being validated
+     * @throws AssertionError if the codes don't match
+     */
+    public void validateCodeValue(String expectedCode, String actualCode, String messageId) {
+        if (!expectedCode.equals(actualCode)) {
+            throw new AssertionError("Second <value> tag for Id " + messageId + " is not " + expectedCode + ". Found: " + actualCode);
+        }
+    }
+
+    /**
+     * Checks if a message block contains an unexpected second response (APPROVED/DISAPPROVED).
+     * @param messageBlock The message block to check
+     * @param messageId The message ID being validated
+     * @throws AssertionError if an unexpected second response is found
+     */
+    public void validateNoSecondResponse(String messageBlock, String messageId) {
+        Pattern resultItemPattern = Pattern.compile(
+                "<resultItem.*?>.*?<id><!\\[CDATA\\[2\\]\\]></id>.*?<property>\\s*<key><!\\[CDATA\\[code\\]\\]></key>\\s*<value><!\\[CDATA\\[(.*?)\\]\\]></value>\\s*</property>",
+                Pattern.DOTALL
+        );
+        Matcher resultItemMatcher = resultItemPattern.matcher(messageBlock);
+
+        while (resultItemMatcher.find()) {
+            String codeValue = resultItemMatcher.group(1).trim();
+            if ("APPROVED".equals(codeValue) || "DISAPPROVED".equals(codeValue)) {
+                System.out.println("Validation failed: Unexpected second response (" + codeValue + ") found for Id " + messageId);
+                throw new AssertionError("Unexpected second response (" + codeValue + ") was sent for Id: " + messageId);
+            }
+        }
+    }
 }
+
