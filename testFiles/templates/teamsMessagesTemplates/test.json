@@ -1,0 +1,41 @@
+{
+  "type": "message",
+  "attachments": [
+    {
+      "contentType": "application/vnd.microsoft.card.adaptive",
+      "content": {
+        "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+        "type": "AdaptiveCard",
+        "version": "1.2",
+        "body": [
+          {
+            "type": "TextBlock",
+            "text": "✅ Build SUCCESS",
+            "weight": "Bolder",
+            "size": "Medium"
+          },
+          {
+            "type": "FactSet",
+            "facts": [
+              {
+                "title": "Job:",
+                "value": "message testing"
+              },
+              {
+                "title": "Build:",
+                "value": "message testing"
+              }
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "type": "Action.OpenUrl",
+            "title": "Open Build",
+            "url": "http://aibv9jboss.qa.ui.1.fs.caws.local:9090/job/NAT-AIB-Regression-Full-Pack/93/allure/"
+          }
+        ]
+      }
+    }
+  ]
+}
