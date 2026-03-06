@@ -6406,7 +6406,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @And("^I scroll to element with id: \"([^\"]*)\"$")
+    @When("^I scroll to element with id: \"([^\"]*)\"$")
     public void iScrollToElementWithId(String elementId) {
         By locator = By.id(elementId);
         WebElement element = utils.waitForElementVisibility(locator);
