@@ -120,9 +120,9 @@ Feature: Verify WLM Payment Screening Alert workflows
     Then I assert that following reason: "<reason>" is present on Alert Audit Log page
 
     Examples:
-      | user                  | From Status    | To Status        | reason           | outcome                                                                                 | documentAttached | assignedUser |
-      | test_b2bc_sm_01 | Ready          | False Positive   | False Positive . | FM - Hits in the message field, no other parts of the message relate to the hit content | true             | true         |
-      | test_b2bc_sm_02 | False Positive | Payment Released | False Positive   |                                                                                         | false            | false        |
+      | user            | From Status    | To Status        | reason         | outcome                                                                                 | documentAttached | assignedUser |
+      | test_b2bc_sm_01 | Ready          | False Positive   | False Positive | FM - Hits in the message field, no other parts of the message relate to the hit content | true             | true         |
+      | test_b2bc_sm_02 | False Positive | Payment Released | False Positive |                                                                                         | false            | false        |
 
   Scenario Outline: Verify Alert workflow from "<From Status>" to "<To Status>"
     Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
