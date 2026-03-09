@@ -16,35 +16,35 @@ Feature: Testing Links to high risk sectors risk scenario
     And I assert that "Links to high risk sectors Risk" is contributing for saved customer with "<value>"
 
     Examples:
-      | orgUnit | sector         | expected      | value | Type |
-      | 80026   | 4781           | KAFKA-REQUEST | 0     | C    |
-      | 80026   | 4777           | KAFKA-REQUEST | 0     | P    |
-      | 80026   | 4777           | KAFKA-REQUEST | 55000 | C    |
-      | 80026   | 4781,4782,4778 | KAFKA-REQUEST | 3     | C    |
-      | 80007   | 4781           | KAFKA-REQUEST | 0     | C    |
-      | 80007   | 4777           | KAFKA-REQUEST | 0     | P    |
-      | 80007   | 4777           | KAFKA-REQUEST | 55000 | C    |
-      | 80007   | 4781,4782,4778 | KAFKA-REQUEST | 4     | C    |
-      | 80031   | 4781           | KAFKA-REQUEST | 0     | C    |
-      | 80031   | 4777           | KAFKA-REQUEST | 0     | P    |
-      | 80031   | 4777           | KAFKA-REQUEST | 55000 | C    |
-      | 80031   | 4781,4782,4778 | KAFKA-REQUEST | 3     | C    |
-      | 00038   | 4781           | KAFKA-REQUEST | 1     | C    |
-      | 00038   | 4777           | KAFKA-REQUEST | 0     | P    |
-      | 00038   | 4777           | KAFKA-REQUEST | 55000 | C    |
-      | 00038   | 4781,4782,4778 | KAFKA-REQUEST | 3     | C    |
-      | 80030   | 4781           | KAFKA-REQUEST | 0     | C    |
-      | 80030   | 4777           | KAFKA-REQUEST | 0     | P    |
-      | 80030   | 4777           | KAFKA-REQUEST | 55000 | C    |
-      | 80030   | 4781,4782,4778 | KAFKA-REQUEST | 3     | C    |
-      | 00037   | 4781           | KAFKA-REQUEST | 0     | C    |
-      | 00037   | 4777           | KAFKA-REQUEST | 0     | P    |
-      | 00037   | 4777           | KAFKA-REQUEST | 55000 | C    |
-      | 00037   | 4781,4782,4778 | KAFKA-REQUEST | 3     | C    |
-      | 80061   | 4781           | KAFKA-REQUEST | 0     | C    |
-      | 80061   | 4777           | KAFKA-REQUEST | 0     | P    |
-      | 80061   | 4777           | KAFKA-REQUEST | 55000 | C    |
-      | 80061   | 4781,4782,4778 | KAFKA-REQUEST | 3     | C    |
+      | orgUnit | sector         | expected      | value  | Type |
+      | 80026   | 4781           | KAFKA-REQUEST | 0      | C    |
+      | 80026   | 4777           | KAFKA-REQUEST | 0      | P    |
+      | 80026   | 4777           | KAFKA-REQUEST | 55000  | C    |
+      | 80026   | 4781,4782,4778 | KAFKA-REQUEST | 3      | C    |
+      | 80007   | 4781           | KAFKA-REQUEST | 0      | C    |
+      | 80007   | 4777           | KAFKA-REQUEST | 0      | P    |
+      | 80007   | 4777           | KAFKA-REQUEST | 55000  | C    |
+      | 80007   | 4781,4782,4778 | KAFKA-REQUEST | 4      | C    |
+      | 80031   | 4781           | KAFKA-REQUEST | 0      | C    |
+      | 80031   | 4777           | KAFKA-REQUEST | 0      | P    |
+      | 80031   | 4777           | KAFKA-REQUEST | 55000  | C    |
+      | 80031   | 4781,4782,4778 | KAFKA-REQUEST | 3      | C    |
+      | 00038   | 4781           | KAFKA-REQUEST | 1      | C    |
+      | 00038   | 4777           | KAFKA-REQUEST | 0      | P    |
+      | 00038   | 4777           | KAFKA-REQUEST | 5000   | C    |
+      | 00038   | 4781,4782,4778 | KAFKA-REQUEST | 3      | C    |
+      | 80030   | 4781           | KAFKA-REQUEST | 0      | C    |
+      | 80030   | 4777           | KAFKA-REQUEST | 0      | P    |
+      | 80030   | 4777           | KAFKA-REQUEST | 55000  | C    |
+      | 80030   | 4781,4782,4778 | KAFKA-REQUEST | 3      | C    |
+      | 00037   | 4781           | KAFKA-REQUEST | 0      | C    |
+      | 00037   | 4777           | KAFKA-REQUEST | 0      | P    |
+      | 00037   | 4777           | KAFKA-REQUEST | 150000 | C    |
+      | 00037   | 4781,4782,4778 | KAFKA-REQUEST | 3      | C    |
+      | 80061   | 4781           | KAFKA-REQUEST | 0      | C    |
+      | 80061   | 4777           | KAFKA-REQUEST | 0      | P    |
+      | 80061   | 4777           | KAFKA-REQUEST | 5000   | C    |
+      | 80061   | 4781,4782,4778 | KAFKA-REQUEST | 3      | C    |
 
 
 

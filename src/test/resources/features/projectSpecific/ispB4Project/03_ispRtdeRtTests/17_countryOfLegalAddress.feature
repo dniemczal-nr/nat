@@ -16,28 +16,28 @@ Feature: Testing Country of legal address risk scenario
     And I assert that "Country of legal address Risk" is contributing for saved customer with "<value>"
 
     Examples:
-      | orgUnit | resCntry | expected      | value | Type |
-      | 80026   | FR       | KAFKA-REQUEST | 0     | P    |
-      | 80026   | AF       | KAFKA-REQUEST | 0     | P    |
-      | 80026   | AF       | KAFKA-REQUEST | 55000 | C    |
-      | 80007   | FR       | KAFKA-REQUEST | 0     | P    |
-      | 80007   | AG       | KAFKA-REQUEST | 0     | P    |
-      | 80007   | AG       | KAFKA-REQUEST | 55000 | C    |
-      | 80031   | FR       | KAFKA-REQUEST | 0     | P    |
-      | 80031   | AF       | KAFKA-REQUEST | 0     | P    |
-      | 80031   | AF       | KAFKA-REQUEST | 55000 | C    |
-      | 00038   | FR       | KAFKA-REQUEST | 0     | P    |
-      | 00038   | AF       | KAFKA-REQUEST | 0     | P    |
-      | 00038   | AF       | KAFKA-REQUEST | 55000 | C    |
-      | 80030   | FR       | KAFKA-REQUEST | 0     | P    |
-      | 80030   | AF       | KAFKA-REQUEST | 0     | P    |
-      | 80030   | AF       | KAFKA-REQUEST | 55000 | C    |
-      | 00037   | FR       | KAFKA-REQUEST | 0     | P    |
-      | 00037   | AF       | KAFKA-REQUEST | 0     | P    |
-      | 00037   | AF       | KAFKA-REQUEST | 55000 | C    |
-      | 80061   | FR       | KAFKA-REQUEST | 0     | P    |
-      | 80061   | AF       | KAFKA-REQUEST | 0     | P    |
-      | 80061   | AF       | KAFKA-REQUEST | 55000 | C    |
+      | orgUnit | resCntry | expected      | value  | Type |
+      | 80026   | FR       | KAFKA-REQUEST | 0      | P    |
+      | 80026   | AF       | KAFKA-REQUEST | 0      | P    |
+      | 80026   | AF       | KAFKA-REQUEST | 55000  | C    |
+      | 80007   | FR       | KAFKA-REQUEST | 0      | P    |
+      | 80007   | AG       | KAFKA-REQUEST | 0      | P    |
+      | 80007   | AG       | KAFKA-REQUEST | 1500   | C    |
+      | 80031   | FR       | KAFKA-REQUEST | 0      | P    |
+      | 80031   | AF       | KAFKA-REQUEST | 0      | P    |
+      | 80031   | AF       | KAFKA-REQUEST | 55000  | C    |
+      | 00038   | FR       | KAFKA-REQUEST | 0      | P    |
+      | 00038   | AF       | KAFKA-REQUEST | 0      | P    |
+      | 00038   | AF       | KAFKA-REQUEST | 150000 | C    |
+      | 80030   | FR       | KAFKA-REQUEST | 0      | P    |
+      | 80030   | AF       | KAFKA-REQUEST | 0      | P    |
+      | 80030   | AF       | KAFKA-REQUEST | 150000 | C    |
+      | 00037   | FR       | KAFKA-REQUEST | 0      | P    |
+      | 00037   | AF       | KAFKA-REQUEST | 0      | P    |
+      | 00037   | AF       | KAFKA-REQUEST | 150000  | C    |
+      | 80061   | FR       | KAFKA-REQUEST | 0      | P    |
+      | 80061   | AF       | KAFKA-REQUEST | 0      | P    |
+      | 80061   | AF       | KAFKA-REQUEST | 150000  | C    |
 
 
 

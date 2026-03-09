@@ -16,35 +16,35 @@ Feature: Testing Relevant links risk scenario
     And I assert that "Relevant Links Risk" is contributing for saved customer with "<value>"
 
     Examples:
-      | orgUnit | rLinks      | expected      | value | Type |
-      | 80026   | AF          | KAFKA-REQUEST | 55000 | P    |
-      | 80026   | AF          | KAFKA-REQUEST | 55000 | C    |
-      | 80026   | FR          | KAFKA-REQUEST | 0     | P    |
-      | 80026   | FR,AF,IT,PL | KAFKA-REQUEST | 55000 | C    |
-      | 80007   | AG          | KAFKA-REQUEST | 55000 | P    |
-      | 80007   | AG          | KAFKA-REQUEST | 55000 | C    |
-      | 80007   | FR          | KAFKA-REQUEST | 0     | P    |
-      | 80007   | FR,AR,IS,AG | KAFKA-REQUEST | 55000 | C    |
-      | 80031   | AF          | KAFKA-REQUEST | 55000 | P    |
-      | 80031   | AF          | KAFKA-REQUEST | 55000 | C    |
-      | 80031   | FR          | KAFKA-REQUEST | 0     | P    |
-      | 80031   | FR,AF,IT,PL | KAFKA-REQUEST | 55000 | C    |
-      | 00038   | AF          | KAFKA-REQUEST | 55000 | P    |
-      | 00038   | AF          | KAFKA-REQUEST | 55000 | C    |
-      | 00038   | FR          | KAFKA-REQUEST | 0     | P    |
-      | 00038   | FR,AF,IT,PL | KAFKA-REQUEST | 55000 | C    |
-      | 80030   | AF          | KAFKA-REQUEST | 55000 | P    |
-      | 80030   | AF          | KAFKA-REQUEST | 55000 | C    |
-      | 80030   | FR          | KAFKA-REQUEST | 0     | P    |
-      | 80030   | FR,AF,IT,PL | KAFKA-REQUEST | 55000 | C    |
-      | 00037   | AF          | KAFKA-REQUEST | 55000 | P    |
-      | 00037   | AF          | KAFKA-REQUEST | 55000 | C    |
-      | 00037   | FR          | KAFKA-REQUEST | 0     | P    |
-      | 00037   | FR,AF,IT,PL | KAFKA-REQUEST | 55000 | C    |
-      | 80061   | AF          | KAFKA-REQUEST | 55000 | P    |
-      | 80061   | AF          | KAFKA-REQUEST | 55000 | C    |
-      | 80061   | FR          | KAFKA-REQUEST | 0     | P    |
-      | 80061   | FR,AF,IT,PL | KAFKA-REQUEST | 55000 | C    |
+      | orgUnit | rLinks      | expected      | value  | Type |
+      | 80026   | AF          | KAFKA-REQUEST | 55000  | P    |
+      | 80026   | AF          | KAFKA-REQUEST | 55000  | C    |
+      | 80026   | FR          | KAFKA-REQUEST | 0      | P    |
+      | 80026   | FR,AF,IT,PL | KAFKA-REQUEST | 55000  | C    |
+      | 80007   | AG          | KAFKA-REQUEST | 1500   | P    |
+      | 80007   | AG          | KAFKA-REQUEST | 1500   | C    |
+      | 80007   | FR          | KAFKA-REQUEST | 0      | P    |
+      | 80007   | FR,AR,IS,AG | KAFKA-REQUEST | 1500   | C    |
+      | 80031   | AF          | KAFKA-REQUEST | 55000  | P    |
+      | 80031   | AF          | KAFKA-REQUEST | 55000  | C    |
+      | 80031   | FR          | KAFKA-REQUEST | 0      | P    |
+      | 80031   | FR,AF,IT,PL | KAFKA-REQUEST | 55000  | C    |
+      | 00038   | AF          | KAFKA-REQUEST | 150000 | P    |
+      | 00038   | AF          | KAFKA-REQUEST | 150000 | C    |
+      | 00038   | FR          | KAFKA-REQUEST | 0      | P    |
+      | 00038   | FR,AF,IT,PL | KAFKA-REQUEST | 150000 | C    |
+      | 80030   | AF          | KAFKA-REQUEST | 150000 | P    |
+      | 80030   | AF          | KAFKA-REQUEST | 150000 | C    |
+      | 80030   | FR          | KAFKA-REQUEST | 0      | P    |
+      | 80030   | FR,AF,IT,PL | KAFKA-REQUEST | 150000 | C    |
+      | 00037   | AF          | KAFKA-REQUEST | 150000 | P    |
+      | 00037   | AF          | KAFKA-REQUEST | 150000 | C    |
+      | 00037   | FR          | KAFKA-REQUEST | 0      | P    |
+      | 00037   | FR,AF,IT,PL | KAFKA-REQUEST | 150000 | C    |
+      | 80061   | AF          | KAFKA-REQUEST | 150000 | P    |
+      | 80061   | AF          | KAFKA-REQUEST | 150000 | C    |
+      | 80061   | FR          | KAFKA-REQUEST | 0      | P    |
+      | 80061   | FR,AF,IT,PL | KAFKA-REQUEST | 150000 | C    |
 
 
 
