@@ -9,9 +9,12 @@ import com.netreveal.support.*;
 import com.netreveal.support.helperRecords.*;
 import com.netreveal.support.pages.*;
 import com.util.*;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.*;
 
 import java.util.*;
+import java.util.stream.Collectors;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import static com.google.common.truth.Truth.*;
 
@@ -24,6 +27,7 @@ public class AdministrationStepDefs {
     private UsersPage usersPage;
     private ImportConfigurationPage importConfigurationPage;
     private JobSchedulesPage jobSchedulesPage;
+    private RolesPage rolesPage;
 
     @When("I search group {string} on Groups Page")
     public void iSearchGroupOnGroupPage(String expectedGroupName) {
@@ -151,12 +155,12 @@ public class AdministrationStepDefs {
     }
 
     @Then("I check for presence of the following Parent OrgUnits on edit orgUnit screen")
-    public void verifyParentOrgUnits(io.cucumber.datatable.DataTable dataTable) {
+    public void verifyParentOrgUnits(DataTable dataTable) {
         OrganisationalUnitsPage.initOrganisationalUnitsPage().verifyParentOrgUnitsTable(dataTable.asLists(String.class));
     }
 
     @Then("I check for presence of the following Child OrgUnits on edit orgUnit screen")
-    public void verifyChildOrgUnits(io.cucumber.datatable.DataTable dataTable) {
+    public void verifyChildOrgUnits(DataTable dataTable) {
         OrganisationalUnitsPage.initOrganisationalUnitsPage().verifyChildOrgUnitsTable(dataTable.asLists(String.class));
     }
 
@@ -166,5 +170,46 @@ public class AdministrationStepDefs {
         var editOrgUnitpage = EditOrgUnitPage.initEditOrgUnitPage();
         Orgunit actualorgunit = editOrgUnitpage.getOrgUnitInformation();
         assertThat(actualorgunit).isEqualTo(expectedOrgUnit);
+    }
+
+    @When("^I search for role \"(.*)\" on Roles Page$")
+    public void iSearchRoleOnRolesPage(String roleName) {
+        rolesPage = RolesPage.initRolesPage();
+        rolesPage.searchRoleWithName(roleName);
+    }
+
+    @When("^I select a role with name: \"(.*)\" on Roles Page$")
+    public void iSelectRoleWithNameOnRolesPage(String roleName) {
+        rolesPage = RolesPage.initRolesPage();
+        rolesPage.selectRoleWithName(roleName);
+    }
+
+    @Then("^Validate Assigned permissions exactly match with expected permissions for role: \"(.*)\"$")
+    public void validateAssignedPermissions(String role) {
+        rolesPage = RolesPage.initRolesPage();
+
+        String filePath;
+        if (role.contains("B2BC")) {
+            filePath = "./testFiles/rbac/visaB2bcRoleToPermissionMapping.json";
+        } else if (role.contains("VPL")) {
+            filePath = "./testFiles/rbac/visaVplRoleToPermissionMapping.json";
+        } else {
+            throw new IllegalArgumentException("Following role does not belong to either VPL or B2BC: " + role);
+        }
+
+        List<String> expectedPermissions = RolesPermissionReader.getPermissionsForRole(role,filePath);
+        List<String> actualPermissions = rolesPage.getAssignedPermissions();
+
+        List<String> normalizedExpectedPermissions = expectedPermissions.stream()
+                .map(p -> p.trim().toLowerCase().replaceFirst("^/",""))
+                .collect(Collectors.toList());
+
+        List<String> normalizedActualPermissions = actualPermissions.stream()
+                .map(p -> p.trim().toLowerCase().replaceFirst("^/",""))
+                .collect(Collectors.toList());
+
+        assertThat(normalizedActualPermissions)
+                .as("Assigned permissions do not match expected permissions for role: " + role)
+                .containsExactlyInAnyOrderElementsOf(normalizedExpectedPermissions);
     }
 }
