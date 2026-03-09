@@ -2952,4 +2952,12 @@ public class GroupWorkStepDefs {
         assertThat(allAlertsPage.getAlertDescriptionPopUpMessage().equalsIgnoreCase(alertDescriptionMessage)).isTrue();
     }
 
+    @Then("I assert that description for a alert message is coming as expected {string}")
+    public void iAssertAlertDescriptionPopup(String alertDescriptionMessage) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        System.out.println("Expected alert description message: " + alertDescriptionMessage);
+        System.out.println("Actual alert description message: " + allAlertsPage.getAlertDescriptionPopUp());
+        assertThat(allAlertsPage.getAlertDescriptionPopUp().equalsIgnoreCase(alertDescriptionMessage)).isTrue();
+    }
+
 }
