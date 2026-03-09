@@ -10,7 +10,7 @@ Feature: AML - prerequirements
   Background:
     Given I open environment
 
-  @aml_CreateAlert
+    @aml_CreateAlert
   Scenario Outline: Create alert
     When I log into application by login: "<user>" and password: "<password>"
     And I create new Alert with alertDescription: "<description>", type: "<type>", organizationUnit: "<orgUnit>", score: "99"
@@ -18,8 +18,8 @@ Feature: AML - prerequirements
 #Dissable users that shouldn't be able to create alerts
     Examples:
       | user                           | password  | description       | type                      | orgUnit        |
-      | dnb_aml_analyst                | Password1 | DNBPLATMIG-787    | AML - Manual              | Norway Eiendom |
-      | dnb_aml_analyst                | Password1 | DNBPLATMIG-787    | AML - Manual              | Norway Eiendom |
+#      | dnb_aml_analyst                | Password1 | DNBPLATMIG-787    | AML - Manual              | Norway Eiendom |
+#      | dnb_aml_analyst                | Password1 | DNBPLATMIG-787    | AML - Manual              | Norway Eiendom |
 #      | dnb_norwegian_aml_controller   | Password1 | DNBPLATMIG-2856   | AML - Suspicious Activity | Norway Eiendom |
       | admin                          | password  | DNBPLATMIG-389    | AML - Manual              | Norway Eiendom |
       | admin                          | password  | DNBPLATMIG-1051   | AML - Suspicious Activity | Norway Eiendom |
