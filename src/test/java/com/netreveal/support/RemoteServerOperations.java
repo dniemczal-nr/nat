@@ -48,8 +48,9 @@ public class RemoteServerOperations {
         }
         try {
             session.connect();
+            scenarioDataContainer.putValue(host, "connected");
         } catch (JSchException e) {
-            throw new RuntimeException(e.getMessage());
+            logger.error("Host: " + host + " Failed to establish session connection: " + e.getMessage());
         }
     }
 
@@ -70,10 +71,9 @@ public class RemoteServerOperations {
             session.connect();
             scenarioDataContainer.putValue(host, "connected");
         } catch (JSchException e) {
-            throw new RuntimeException("Failed to connect SSH session: " + e.getMessage(), e);
+            logger.error("Host: " + host + " Failed to establish session connection: " + e.getMessage());
         }
     }
-
 
     public void disconnectSession() {
         session.disconnect();
@@ -330,7 +330,7 @@ public class RemoteServerOperations {
                             Config.getAppHostName(), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
                             Config.getServerPrivateKeyLocalPath(batchServerNo));
                 } else {
-                    logger.error("Connection method is not specified properly. Use 'batchServerConnectingMethod' variable"
+                    logger.error("Connection method is not specified properly. Use 'serverConnectingMethod' variable"
                             + " in <this_environment>.properties file to specify this.");
                 }
                 break;
@@ -345,7 +345,7 @@ public class RemoteServerOperations {
                             Config.getRtServerHost(), Integer.parseInt(Config.getRtServerPort()),
                             Config.getServerPrivateKeyLocalPath(batchServerNo));
                 } else {
-                    logger.error("Connection method is not specified properly. Use 'batchServerConnectingMethod' variable"
+                    logger.error("Connection method is not specified properly. Use 'serverConnectingMethod' variable"
                             + " in <this_environment>.properties file to specify this.");
                 }
                 break;
@@ -360,7 +360,7 @@ public class RemoteServerOperations {
                             Config.getBatchServerHost(batchServerNo), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
                             Config.getServerPrivateKeyLocalPath(batchServerNo));
                 } else {
-                    logger.error("Connection method is not specified properly. Use 'batchServerConnectingMethod' variable"
+                    logger.error("Connection method is not specified properly. Use 'serverConnectingMethod' variable"
                             + " in <this_environment>.properties file to specify this.");
                 }
                 break;
@@ -375,7 +375,7 @@ public class RemoteServerOperations {
                             Config.getSmbdServerHost(), Integer.parseInt(Config.getSmbdServerPort()),
                             Config.getServerPrivateKeyLocalPath(batchServerNo));
                 } else {
-                    logger.error("Connection method is not specified properly. Use 'batchServerConnectingMethod' variable"
+                    logger.error("Connection method is not specified properly. Use 'serverConnectingMethod' variable"
                             + " in <this_environment>.properties file to specify this.");
                 }
                 break;
@@ -438,7 +438,7 @@ public class RemoteServerOperations {
                             Config.getRtServerHost(), Integer.parseInt(Config.getRtServerPort()),
                             Config.getServerPrivateKeyLocalPath(batchServerNo));
                 } else {
-                    logger.error("Connection method is not specified properly. Use 'batchServerConnectingMethod' variable"
+                    logger.error("Connection method is not specified properly. Use 'serverConnectingMethod' variable"
                             + " in <this_environment>.properties file to specify this.");
                 }
                 nodeLoc = "NetReveal_RT_PROC_1";
@@ -454,7 +454,7 @@ public class RemoteServerOperations {
                             Config.getBatchServerHost(batchServerNo), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
                             Config.getServerPrivateKeyLocalPath(batchServerNo));
                 } else {
-                    logger.error("Connection method is not specified properly. Use 'batchServerConnectingMethod' variable"
+                    logger.error("Connection method is not specified properly. Use 'serverConnectingMethod' variable"
                             + " in <this_environment>.properties file to specify this.");
                 }
                 nodeLoc = "NetReveal_BATCH_1";
@@ -514,7 +514,7 @@ public class RemoteServerOperations {
                     Config.getAppHostName(), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
                     Config.getServerPrivateKeyLocalPath(batchServerNo));
         } else {
-            logger.error("Connection method is not specified properly. Use 'batchServerConnectingMethod' variable"
+            logger.error("Connection method is not specified properly. Use 'serverConnectingMethod' variable"
                     + " in <this_environment>.properties file to specify this.");
         }
         try {

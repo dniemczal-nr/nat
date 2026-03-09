@@ -51,8 +51,7 @@ public class RemoteServerStepDefs {
             remoteServerOperations.setConnectionUsingPassword(Config.getBatchServerUserName(batchServerNo),
                     Config.getBatchServerHost(batchServerNo), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
                     Config.getBatchServerPassword(batchServerNo));
-        }
-        if (connectionMethod.equals("key")) {
+        } else if (connectionMethod.equals("key")) {
             remoteServerOperations.setConnectionUsingSshKey(Config.getBatchServerUserName(batchServerNo),
                     Config.getBatchServerHost(batchServerNo), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
                     Config.getServerPrivateKeyLocalPath(batchServerNo));
@@ -69,8 +68,7 @@ public class RemoteServerStepDefs {
             remoteServerOperations.setConnectionUsingPassword(Config.getRtServerUserName(),
                     Config.getRtServerHost(), Integer.parseInt(Config.getRtServerPort()),
                     Config.getRtServerPassword());
-        }
-        if (connectionMethod.equals("key")) {
+        } else if (connectionMethod.equals("key")) {
             remoteServerOperations.setConnectionUsingSshKey(Config.getRtServerUserName(),
                     Config.getRtServerHost(), Integer.parseInt(Config.getRtServerPort()),
                     Config.getServerPrivateKeyLocalPath(1));
@@ -87,8 +85,7 @@ public class RemoteServerStepDefs {
             remoteServerOperations.setConnectionUsingPassword(Config.getSmbdServerUserName(),
                     Config.getSmbdServerHost(), Integer.parseInt(Config.getSmbdServerPort()),
                     Config.getSmbdServerPassword());
-        }
-        if (connectionMethod.equals("key")) {
+        } else if (connectionMethod.equals("key")) {
             remoteServerOperations.setConnectionUsingSshKey(Config.getSmbdServerUserName(),
                     Config.getSmbdServerHost(), Integer.parseInt(Config.getSmbdServerPort()),
                     Config.getServerPrivateKeyLocalPath(1));
@@ -417,22 +414,28 @@ public class RemoteServerStepDefs {
         boolean result = true;
         StringBuilder message = new StringBuilder("Established connections: \n");
         if (scenarioDataContainer.getValue("BATCH").equals("connection required")) {
-            message.append("BATCH: SUCCESS\n");
-        } else {
-            message.append("BATCH: FAIL\n");
-            result = false;
+            if (scenarioDataContainer.getValue(Config.getBatchServerHost(1)).equals("connected")) {
+                message.append("BATCH: SUCCESS\n");
+            } else {
+                message.append("BATCH: FAIL\n");
+                result = false;
+            }
         }
         if (scenarioDataContainer.getValue("RT").equals("connection required")) {
-            message.append("RT: SUCCESS\n");
-        } else {
-            message.append("RT: FAIL\n");
-            result = false;
+            if (scenarioDataContainer.getValue(Config.getRtServerHost()).equals("connected")) {
+                message.append("RT: SUCCESS\n");
+            } else {
+                message.append("RT: FAIL\n");
+                result = false;
+            }
         }
         if (scenarioDataContainer.getValue("SMBD").equals("connection required")) {
-            message.append("SMBD: SUCCESS\n");
-        } else {
-            message.append("SMBD: FAIL\n");
-            result = false;
+            if (scenarioDataContainer.getValue(Config.getSmbdServerHost()).equals("connected")) {
+                message.append("SMBD: SUCCESS\n");
+            } else {
+                message.append("SMBD: FAIL\n");
+                result = false;
+            }
         }
         logger.info(message);
         Allure.addAttachment("Servers connections details", message.toString());

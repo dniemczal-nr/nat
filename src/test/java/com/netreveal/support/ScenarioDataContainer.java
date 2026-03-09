@@ -48,7 +48,8 @@ public class ScenarioDataContainer {
 
     public String getValue(String key) {
         Thread currentThread = Thread.currentThread();
-        return valueContainer.get(key + currentThread.getId());
+        String value = valueContainer.get(key + currentThread.getId());
+        return value == null ? "null" : value;
     }
 
     public void putUsers(List<User> userList) {
