@@ -22,6 +22,8 @@ Feature: Project Specific - 411 - IDV Interface Process Customer
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "Under Investigation (IDV)" from dropdown list with name: "STATUS_ID"
     And I am searching for all alerts on All Alerts Page
+    And I select the first available alert on All Alerts Page
+    Then I see link with text: "Under Investigation (IDV): Key Actions"
 
     Examples:
       | user  | id         |

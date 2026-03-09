@@ -21,6 +21,10 @@ Feature: Project Specific - 412 - KYB New 3 Rejected Reasons
     And I select value: "CDD - KYB" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I am searching for all alerts on All Alerts Page
+    And I select the first available alert on All Alerts Page
+    And I click element by text: "Close - Fail"
+    And I enter value: "test" to text field with Id: "EIM_ReasonAndCommentEdit__EIM_Comment"
+    And I click element by id: "Save"
 
     Examples:
       | user  |
