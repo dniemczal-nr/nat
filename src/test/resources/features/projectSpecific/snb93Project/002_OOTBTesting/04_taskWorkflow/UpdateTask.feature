@@ -17,19 +17,19 @@ Feature:  Permissions - 178 - Tasks - Update
     And I am on Main Menu
     And I open menu item: "My Work->My Tasks->Daily View"
     And I create a new Daily Task if there is no Daily Task assigned to "<actionUser>" added on Daily Tasks Page
-    And I access first Task assigned to "<actionUser>" by clicking Task description on Daily Tasks Page
+    And I access created Task by clicking Task description on Daily Tasks Page
     And I update Task description on Daily Tasks Page
     Then I assert that task description contains text entered during updating on Daily Tasks Page
     When I am on Main Menu
     And I open menu item: "My Work->My Tasks->Weekly View"
     And I create a new Weekly Task on Weekly Tasks Page
-    And I access remembered Weekly Task by clicking Task description on Weekly Tasks Page
+    And I access created Weekly Task by clicking Task description on Weekly Tasks Page
     And I update Weekly Task description on Weekly Tasks Page
     Then I assert that first Weekly task description contains text entered during updating on Weekly Tasks Page
     When I am on Main Menu
     And I open menu item: "My Work->My Tasks->Overdue"
     And I create a new Overdue Task if there is no Overdue Task assigned to "<actionUser>" added on Overdue Tasks Page
-    And I access first Overdue Task assigned to "<actionUser>" by clicking Task description on Overdue Tasks Page
+    And I access created Overdue Task by clicking Task description on Overdue Tasks Page
     And I update Overdue Task description on Overdue Tasks Page
     Then I assert that first Overdue task description contains text entered during updating on Overdue Tasks Page
     Then I am logging out

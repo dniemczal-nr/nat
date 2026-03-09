@@ -225,6 +225,57 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
         }
     }
 
+    public void deleteCreatedTask() {
+        String createdTaskText = scenarioDataContainer.getValue("sampleText");
+
+        // Monday
+        String mondayCheckboxPath = "//table[contains(@id,'EIM_ListTaskMondays_listTable')]//td/a[contains(text(),'"
+                + createdTaskText + "')]/ancestor::tr//label";
+        if (utils.isElementPresent(By.xpath(mondayCheckboxPath))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(mondayCheckboxPath));
+            waits.waitForElementToBeClickableAndClick(mondayTrash);
+            return;
+        }
+
+        // Tuesday
+        String tuesdayCheckboxPath = "//table[contains(@id,'EIM_ListTaskTuesday_listTable')]//td/a[contains(text(),'"
+                + createdTaskText + "')]/ancestor::tr//label";
+        if (utils.isElementPresent(By.xpath(tuesdayCheckboxPath))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(tuesdayCheckboxPath));
+            waits.waitForElementToBeClickableAndClick(tuesdayTrash);
+            return;
+        }
+
+        // Wednesday
+        String wednesdayCheckboxPath = "//table[contains(@id,'EIM_ListTaskWednesday_listTable')]//td/a[contains(text(),'"
+                + createdTaskText + "')]/ancestor::tr//label";
+        if (utils.isElementPresent(By.xpath(wednesdayCheckboxPath))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(wednesdayCheckboxPath));
+            waits.waitForElementToBeClickableAndClick(wednesdayTrash);
+            return;
+        }
+
+        // Thursday
+        String thursdayCheckboxPath = "//table[contains(@id,'EIM_ListTaskThursday_listTable')]//td/a[contains(text(),'"
+                + createdTaskText + "')]/ancestor::tr//label";
+        if (utils.isElementPresent(By.xpath(thursdayCheckboxPath))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(thursdayCheckboxPath));
+            waits.waitForElementToBeClickableAndClick(thursdayTrash);
+            return;
+        }
+
+        // Friday
+        String fridayCheckboxPath = "//table[contains(@id,'EIM_ListTaskFriday_listTable')]//td/a[contains(text(),'"
+                + createdTaskText + "')]/ancestor::tr//label";
+        if (utils.isElementPresent(By.xpath(fridayCheckboxPath))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(fridayCheckboxPath));
+            waits.waitForElementToBeClickableAndClick(fridayTrash);
+            return;
+        }
+
+        System.out.println("Created task not found.");
+    }
+
     public void getTaskDescriptionFromFirstAvailableTask() {
         String taskDescription;
         if (utils.isElementPresent(firstMondayTask)) {
@@ -289,6 +340,57 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
         }
     }
 
+    public void markCreatedTaskAsDone() {
+        String createdTaskText = scenarioDataContainer.getValue("sampleText");
+
+        // Monday
+        String mondayCheckboxPath = "//table[contains(@id,'EIM_ListTaskMondays_listTable')]//td/a[contains(text(),'"
+                + createdTaskText + "')]/ancestor::tr//label";
+        if (utils.isElementPresent(By.xpath(mondayCheckboxPath))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(mondayCheckboxPath));
+            waits.waitForElementToBeClickableAndClick(mondayMarkAsDoneHyperlink);
+            return;
+        }
+
+        // Tuesday
+        String tuesdayCheckboxPath = "//table[contains(@id,'EIM_ListTaskTuesday_listTable')]//td/a[contains(text(),'"
+                + createdTaskText + "')]/ancestor::tr//label";
+        if (utils.isElementPresent(By.xpath(tuesdayCheckboxPath))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(tuesdayCheckboxPath));
+            waits.waitForElementToBeClickableAndClick(tuesdayMarkAsDoneHyperlink);
+            return;
+        }
+
+        // Wednesday
+        String wednesdayCheckboxPath = "//table[contains(@id,'EIM_ListTaskWednesday_listTable')]//td/a[contains(text(),'"
+                + createdTaskText + "')]/ancestor::tr//label";
+        if (utils.isElementPresent(By.xpath(wednesdayCheckboxPath))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(wednesdayCheckboxPath));
+            waits.waitForElementToBeClickableAndClick(wednesdayMarkAsDoneHyperlink);
+            return;
+        }
+
+        // Thursday
+        String thursdayCheckboxPath = "//table[contains(@id,'EIM_ListTaskThursday_listTable')]//td/a[contains(text(),'"
+                + createdTaskText + "')]/ancestor::tr//label";
+        if (utils.isElementPresent(By.xpath(thursdayCheckboxPath))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(thursdayCheckboxPath));
+            waits.waitForElementToBeClickableAndClick(thursdayMarkAsDoneHyperlink);
+            return;
+        }
+
+        // Friday
+        String fridayCheckboxPath = "//table[contains(@id,'EIM_ListTaskFriday_listTable')]//td/a[contains(text(),'"
+                + createdTaskText + "')]/ancestor::tr//label";
+        if (utils.isElementPresent(By.xpath(fridayCheckboxPath))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(fridayCheckboxPath));
+            waits.waitForElementToBeClickableAndClick(fridayMarkAsDoneHyperlink);
+            return;
+        }
+
+        System.out.println("Created task not found.");
+    }
+
     public void accessFirstTaskDetails() {
         if (utils.isElementPresent(firstMondayTask)) {
             waits.waitForElementToBeClickableAndClick(firstMondayTaskDescription);
@@ -303,6 +405,52 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
         } else {
             System.out.println("Action not found.");
         }
+    }
+
+    public void accessCreatedTaskDetails() {
+        String createdTaskText = scenarioDataContainer.getValue("sampleText");
+
+        // Monday
+        String mondayPath = "//table[contains(@id,'EIM_ListTaskMondays_listTable')]//td/a[contains(text(),'"
+                + createdTaskText + "')]";
+        if (utils.isElementPresent(By.xpath(mondayPath))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(mondayPath));
+            return;
+        }
+
+        // Tuesday
+        String tuesdayPath = "//table[contains(@id,'EIM_ListTaskTuesday_listTable')]//td/a[contains(text(),'"
+                + createdTaskText + "')]";
+        if (utils.isElementPresent(By.xpath(tuesdayPath))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(tuesdayPath));
+            return;
+        }
+
+        // Wednesday
+        String wednesdayPath = "//table[contains(@id,'EIM_ListTaskWednesday_listTable')]//td/a[contains(text(),'"
+                + createdTaskText + "')]";
+        if (utils.isElementPresent(By.xpath(wednesdayPath))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(wednesdayPath));
+            return;
+        }
+
+        // Thursday
+        String thursdayPath = "//table[contains(@id,'EIM_ListTaskThursday_listTable')]//td/a[contains(text(),'"
+                + createdTaskText + "')]";
+        if (utils.isElementPresent(By.xpath(thursdayPath))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(thursdayPath));
+            return;
+        }
+
+        // Friday
+        String fridayPath = "//table[contains(@id,'EIM_ListTaskFriday_listTable')]//td/a[contains(text(),'"
+                + createdTaskText + "')]";
+        if (utils.isElementPresent(By.xpath(fridayPath))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(fridayPath));
+            return;
+        }
+
+        System.out.println("Created task not found.");
     }
 
 
@@ -348,6 +496,57 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
         } else {
             System.out.println("Action not found.");
         }
+    }
+
+    public void markCreatedTaskAsToDo() {
+        String createdTaskText = scenarioDataContainer.getValue("sampleText");
+
+        // Monday
+        String mondayCheckboxPath = "//table[contains(@id,'EIM_ListTaskMondays_listTable')]//td/a[contains(text(),'"
+                + createdTaskText + "')]/ancestor::tr//label";
+        if (utils.isElementPresent(By.xpath(mondayCheckboxPath))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(mondayCheckboxPath));
+            waits.waitForElementToBeClickableAndClick(mondayMarkAsToDoHyperlink);
+            return;
+        }
+
+        // Tuesday
+        String tuesdayCheckboxPath = "//table[contains(@id,'EIM_ListTaskTuesday_listTable')]//td/a[contains(text(),'"
+                + createdTaskText + "')]/ancestor::tr//label";
+        if (utils.isElementPresent(By.xpath(tuesdayCheckboxPath))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(tuesdayCheckboxPath));
+            waits.waitForElementToBeClickableAndClick(tuesdayMarkAsToDoHyperlink);
+            return;
+        }
+
+        // Wednesday
+        String wednesdayCheckboxPath = "//table[contains(@id,'EIM_ListTaskWednesday_listTable')]//td/a[contains(text(),'"
+                + createdTaskText + "')]/ancestor::tr//label";
+        if (utils.isElementPresent(By.xpath(wednesdayCheckboxPath))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(wednesdayCheckboxPath));
+            waits.waitForElementToBeClickableAndClick(wednesdayMarkAsToDoHyperlink);
+            return;
+        }
+
+        // Thursday
+        String thursdayCheckboxPath = "//table[contains(@id,'EIM_ListTaskThursday_listTable')]//td/a[contains(text(),'"
+                + createdTaskText + "')]/ancestor::tr//label";
+        if (utils.isElementPresent(By.xpath(thursdayCheckboxPath))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(thursdayCheckboxPath));
+            waits.waitForElementToBeClickableAndClick(thursdayMarkAsToDoHyperlink);
+            return;
+        }
+
+        // Friday
+        String fridayCheckboxPath = "//table[contains(@id,'EIM_ListTaskFriday_listTable')]//td/a[contains(text(),'"
+                + createdTaskText + "')]/ancestor::tr//label";
+        if (utils.isElementPresent(By.xpath(fridayCheckboxPath))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(fridayCheckboxPath));
+            waits.waitForElementToBeClickableAndClick(fridayMarkAsToDoHyperlink);
+            return;
+        }
+
+        System.out.println("Created task not found.");
     }
 
     public boolean isWorkflowActionCompletedLabelPreent() {

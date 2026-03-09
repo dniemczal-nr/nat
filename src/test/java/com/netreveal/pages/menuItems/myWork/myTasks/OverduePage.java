@@ -113,6 +113,13 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
         waits.waitForElementToBeClickableAndClick(firstTaskCheckbox);
     }
 
+    public void selectCreatedTask() {
+        String createdTaskText = scenarioDataContainer.getValue("sampleText");
+        String checkboxPath = "//td[contains(@class,'overdueUrlLink')]/a[contains(text(),'" + createdTaskText
+                + "')]/ancestor::tr//label";
+        waits.waitForElementToBeClickableAndClick(By.xpath(checkboxPath));
+    }
+
     public void clickTrashIcon() {
         waits.waitForElementToBeClickableAndClick(trashIcon);
     }
@@ -134,6 +141,12 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
 
     public void accessTaskDetails() {
         waits.waitForElementToBeClickableAndClick(firstTaskDescription);
+    }
+
+    public void accessCreatedTaskDetails() {
+        String createdTaskText = scenarioDataContainer.getValue("sampleText");
+        String taskPath = "//td[contains(@class,'overdueUrlLink')]/a[contains(text(),'" + createdTaskText + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(taskPath));
     }
 
     public boolean isCorrectStatusPresent(String status) {

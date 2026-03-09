@@ -102,6 +102,13 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
         waits.waitForElementToBeClickableAndClick(firstTaskCheckbox);
     }
 
+    public void selectCreatedTask() {
+        String createdTaskText = scenarioDataContainer.getValue("sampleText");
+        String checkboxPath = "//td[contains(@class,'TaskDaily')]/a[contains(text(),'" + createdTaskText
+                + "')]/ancestor::tr//label";
+        waits.waitForElementToBeClickableAndClick(By.xpath(checkboxPath));
+    }
+
     public void clickTrashIcon() {
         waits.waitForElementToBeClickableAndClick(trashIcon);
     }
@@ -129,6 +136,12 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
 
     public void accessFirstTaskDetails() {
         waits.waitForElementToBeClickableAndClick(firstTaskDescription);
+    }
+
+    public void accessCreatedTaskDetails() {
+        String createdTaskText = scenarioDataContainer.getValue("sampleText");
+        String taskPath = "//td[contains(@class,'TaskDaily')]/a[contains(text(),'" + createdTaskText + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(taskPath));
     }
 
     public void accessFirstTaskDetailsOfTaskAssignedToUser(String user) {
