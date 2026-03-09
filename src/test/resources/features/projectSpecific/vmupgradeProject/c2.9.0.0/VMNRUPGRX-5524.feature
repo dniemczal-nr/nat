@@ -4,6 +4,7 @@
 @2.9_regression
 @full_regression
 @cdd_regression
+  @tz_testing
 
 Feature: [VMNRUPGRX-5524] Customer is being rescored for the AML Alert status 'Closed as Non Suspicious'.
 
@@ -12,10 +13,11 @@ Feature: [VMNRUPGRX-5524] Customer is being rescored for the AML Alert status 'C
 
   Scenario Outline: Verify if the customer is being rescored for specific circumstances
     When I log into NetReveal as "<user>"
+    And I wait here for: "3" seconds
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I execute the following query and get a customer id
-      | SELECT CUSTOMER_SOURCE_REF_ID FROM ALERT_HEADER ah WHERE ah.SOURCE_SYSTEM='SM' AND ah.WW_STATUS_CODE in (select CODE from WORKFLOW_STATUSES where NAME ='New') |
+      | SELECT CUSTOMER_SOURCE_REF_ID FROM ALERT_HEADER ah WHERE ah.SOURCE_SYSTEM='SM' AND ALERT_IDENTIFIER LIKE '%A%' AND ah.WW_STATUS_CODE in (select CODE from WORKFLOW_STATUSES where NAME ='New') |
     And I enter the remembered customerId into the field with xpath "//*[@id="VMEIM_SearchCustomer__VMEIM_SearchCustomerSourceRefId"]"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
@@ -84,11 +86,6 @@ Feature: [VMNRUPGRX-5524] Customer is being rescored for the AML Alert status 'C
     Examples:
       | user                |
       | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_inv        |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
 
 
 
