@@ -42,7 +42,7 @@ public class StepDefs {
         versionDetailsPage.refreshPage();
     }
 
-    @Then("^I assert that I am on the NetReveal LoginPage$")
+    @Then("I assert that I am on the NetReveal LoginPage")
     public void iAssertThatIAmOnTheNetRevealLoginPage() {
         assertThat(loginPage.getLoginButtonText())
                 .contains("Login");
