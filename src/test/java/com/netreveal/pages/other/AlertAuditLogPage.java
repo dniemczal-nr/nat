@@ -22,7 +22,7 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
     private WebElement thirdLastComment;
     @FindBy(xpath = "//input[contains(@title, 'Date From')]")
     private WebElement dateFrom;
-    @FindBy(xpath = "(//td[contains(@class, 'AuditReason')])[1]/span")
+    @FindBy(xpath = "(//td[contains(@class, ' REASON_RESOURCE_KEY')])[1]")
     private WebElement lastReason;
     @FindBy(xpath = "(//td[contains(@class, 'AuditReason')])[1]/span")
     private WebElement secondLastReason;
@@ -34,11 +34,11 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
     private WebElement secondLastAction;
     @FindBy(xpath = "(//td[contains(@class, 'cell_EIM_AuditAction') and not(contains(@class, 'Date'))])[3]/span")
     private WebElement thirdLastAction;
-    @FindBy(xpath = "//td[contains(@class, 'cell_EIM_AuditFromStatus')]")
+    @FindBy(xpath = "(//td[contains(@class, ' FROM_STATUS_RESOURCE_KEY')])[1]")
     private WebElement lastFromAlertStatus;
-    @FindBy(xpath = "//td[contains(@class, 'cell_EIM_AuditToStatus')]")
+    @FindBy(xpath = "(//td[contains(@class, ' TO_STATUS_RESOURCE_KEY')])[1]")
     private WebElement lastToAlertStatus;
-    @FindBy(xpath = "//td[contains(@class, 'cell_SNB_WLM_Domain')]")
+    @FindBy(xpath = "(//td[contains(@class, ' TO_STATUS_RESOURCE_KEY')])[1]")
     private WebElement domainValue;
     @FindBy(xpath = "//button[contains(text(), 'Done')]")
     private WebElement doneButton;

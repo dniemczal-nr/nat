@@ -2965,6 +2965,15 @@ public class GroupWorkStepDefs {
         allAlertsPage.verifyAvailableOrgUnit(type);
     }
 
+    @When("I navigate and attach document on Alert Details Page if document attach is required {string} for live monitoring")
+    public void iAttachDocumentOnAlertDetailsPageForLiveMonitoring(String isDocumentAttach) {
+        if (isDocumentAttach.equalsIgnoreCase("true")) {
+            alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+            alertDetailsManualPage.clickOnSelectDropdownAllMatchesTabOnAlertDetailPage();
+            iAttachDocumentOnAlertDetailsPage();
+        }
+    }
+
     @Then("I assert that description for a alert is coming as expected {string}")
     public void iAssertAlertDescriptionPopupMessage(String alertDescriptionMessage) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
