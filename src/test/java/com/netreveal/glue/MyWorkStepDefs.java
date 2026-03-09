@@ -371,11 +371,11 @@ public class MyWorkStepDefs {
         String createdTaskText = scenarioDataContainer.getValue("sampleText");
         // Check all days of the week
         String[] tables = {
-            "EIM_ListTaskMondays_listTable",
-            "EIM_ListTaskTuesday_listTable",
-            "EIM_ListTaskWednesday_listTable",
-            "EIM_ListTaskThursday_listTable",
-            "EIM_ListTaskFriday_listTable"
+                "EIM_ListTaskMondays_listTable",
+                "EIM_ListTaskTuesday_listTable",
+                "EIM_ListTaskWednesday_listTable",
+                "EIM_ListTaskThursday_listTable",
+                "EIM_ListTaskFriday_listTable"
         };
         for (String table : tables) {
             String taskPath = "//table[contains(@id,'" + table + "')]//td/a[contains(text(),'" + createdTaskText + "')]";
