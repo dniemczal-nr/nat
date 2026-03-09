@@ -3,7 +3,6 @@
 @Live_Monitoring_Detection @Visa_Regression
 Feature: Validate live monitoring detection test
 
-@Visa_Smoketest
 @Positive
 Scenario Outline: Validate Live monitoring detection is working as Expected for Jira id "<jiraId>".
   Given I prepare request for live monitoring screening detection:
@@ -70,7 +69,7 @@ Scenario Outline: Validate Live monitoring detection is working as Expected for 
 
 
 @Live_Monitoring_Detection @Visa_Regression
-@Visa_Smoketest
+@Visa_Smoke
 @Positive
 Scenario Outline: Validate Live monitoring Person to Person detection is working as Expected for Jira id "<jiraId>".
 Given I prepare request for live monitoring screening Person to Person detection:
@@ -111,7 +110,7 @@ Given I prepare request for live monitoring screening Person to Person detection
       | VSAML-2189 | B2BCLM07 Person to person Payment | 9800.0  | Person to Person Payment (P2P) 9800.0 -  | Original              | S2A               | 9800.00       | false                 | false                   | Beneficiary      | ENTITY009 | 2025-08-03        | UNKNOWN             |
 
 @Live_Monitoring_Detection @Visa_Regression
-@Visa_Smoketest
+@Visa_Smoke
 @Positive
 Scenario Outline: Validate Live monitoring Sanctioned Countries detection is working as Expected for Jira id "<jiraId>".
 Given I prepare request for live monitoring screening Sanctioned Countries detection:
@@ -155,7 +154,7 @@ Given I prepare request for live monitoring screening Sanctioned Countries detec
 
 
 @Live_Monitoring_Detection @Visa_Regression
-@Visa_Smoketest
+@Visa_Smoke
 @Positive
 Scenario Outline: Validate Live monitoring Prohibited Industry detection is working as Expected for Jira id "<jiraId>".
 Given I prepare request for live monitoring screening Prohibited Industry detection:
@@ -190,12 +189,12 @@ Given I prepare request for live monitoring screening Prohibited Industry detect
       | Detection Description | <detectionDescription> |
 
     Examples:
-      | jiraId     | scenarioName                  | score   | detectionDescription                                                                             | uniqueTransactionType | uniquePaymentType | uniqueBaseAmt | uniqueRescreeningFlag | uniqueContraPaymentFlag | uniqueEntityType | uniqueId  | uniquePaymentDate | uniqueprmyIndustryClsfnCd |
-      | VSAML-2204 | B2BCLM09 Prohibited industry  | 10001.0 | Primary industry classification code of the entity is on the prohibited_industry_list 10000.99 - | Original              | P2A               | 10000.99      | false                 | false                   | Payer            | ENTITY011 | 2025-08-01        | 111419                    |
-      | VSAML-2205 | [B2BCLM09 Prohibited industry | 5001.0  | Primary industry classification code of the entity is on the prohibited_industry_list 5000.99 -  | Original              | S2A               | 5000.99       | false                 | false                   | Originator       | ENTITY012 | 2025-08-02        | 713990                    |
-      | VSAML-2206 | [B2BCLM09 Prohibited industry | 2501.0  | Primary industry classification code of the entity is on the prohibited_industry_list 2500.99 -  | Original              | P2A               | 2500.99       | false                 | false                   | Beneficiary      | ENTITY013 | 2025-08-03        | 812990                    |
-      | VSAML-2207 | [B2BCLM09 Prohibited industry | 1001.0  | Primary industry classification code of the entity is on the prohibited_industry_list 1000.99 -  | Original              | S2A               | 1000.99       | false                 | false                   | Collections      | ENTITY014 | 2025-08-04        | 453998                    |
-      | VSAML-2208 | [B2BCLM09 Prohibited industry | 501.0   | Primary industry classification code of the entity is on the prohibited_industry_list 500.99 -   | Original              | P2A               | 500.99        | false                 | false                   | CorporateOBO     | ENTITY015 | 2025-08-05        | 522320                    |
-      | VSAML-2209 | [B2BCLM09 Prohibited industry | 251.0   | Primary industry classification code of the entity is on the prohibited_industry_list 250.99 -   | Original              | S2A               | 250.99        | false                 | false                   | UltimateDebtor   | ENTITY016 | 2025-08-06        | 451120                    |
-      | VSAML-2210 | [B2BCLM09 Prohibited industry | 101.0   | Primary industry classification code of the entity is on the prohibited_industry_list 100.99 -   | Original              | P2A               | 100.99        | false                 | false                   | WalletOperator   | ENTITY017 | 2025-08-07        | 522390                    |
+      | jiraId     | scenarioName                 | score   | detectionDescription                                                                             | uniqueTransactionType | uniquePaymentType | uniqueBaseAmt | uniqueRescreeningFlag | uniqueContraPaymentFlag | uniqueEntityType | uniqueId  | uniquePaymentDate | uniqueprmyIndustryClsfnCd |
+      | VSAML-2204 | B2BCLM09 Prohibited industry | 10001.0 | Primary industry classification code of the entity is on the prohibited_industry_list 10000.99 - | Original              | P2A               | 10000.99      | false                 | false                   | Payer            | ENTITY011 | 2025-08-01        | 111419                    |
+      | VSAML-2205 | B2BCLM09 Prohibited industry | 5001.0  | Primary industry classification code of the entity is on the prohibited_industry_list 5000.99 -  | Original              | S2A               | 5000.99       | false                 | false                   | Originator       | ENTITY012 | 2025-08-02        | 713990                    |
+      | VSAML-2206 | B2BCLM09 Prohibited industry | 2501.0  | Primary industry classification code of the entity is on the prohibited_industry_list 2500.99 -  | Original              | P2A               | 2500.99       | false                 | false                   | Beneficiary      | ENTITY013 | 2025-08-03        | 812990                    |
+      | VSAML-2207 | B2BCLM09 Prohibited industry | 1001.0  | Primary industry classification code of the entity is on the prohibited_industry_list 1000.99 -  | Original              | S2A               | 1000.99       | false                 | false                   | Collections      | ENTITY014 | 2025-08-04        | 453998                    |
+      | VSAML-2208 | B2BCLM09 Prohibited industry | 501.0   | Primary industry classification code of the entity is on the prohibited_industry_list 500.99 -   | Original              | P2A               | 500.99        | false                 | false                   | CorporateOBO     | ENTITY015 | 2025-08-05        | 522320                    |
+      | VSAML-2209 | B2BCLM09 Prohibited industry | 251.0   | Primary industry classification code of the entity is on the prohibited_industry_list 250.99 -   | Original              | S2A               | 250.99        | false                 | false                   | UltimateDebtor   | ENTITY016 | 2025-08-06        | 451120                    |
+      | VSAML-2210 | B2BCLM09 Prohibited industry | 101.0   | Primary industry classification code of the entity is on the prohibited_industry_list 100.99 -   | Original              | P2A               | 100.99        | false                 | false                   | WalletOperator   | ENTITY017 | 2025-08-07        | 522390                    |
 
