@@ -7,13 +7,14 @@
 @snb_apps_93_1.3.0
 #moving to 003 for time saving
 @snb_apps_93_003
+@hutapoligon
 
 Feature:  OOTB - Tasks - Create Task
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user with permissions can create a Daily TaskR
+  Scenario Outline: Checking if user with permissions can create a Daily Task
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "My Work->My Tasks->Daily View"
