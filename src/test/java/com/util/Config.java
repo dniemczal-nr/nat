@@ -272,6 +272,8 @@ public class Config {
         return getProperty(sMqServerHost, false);
     }
 
+    public static String getRtLbServerHost() { return getProperty(sRtLbServerHost, false);
+    }
     public static String getFullHostname(String host) {
         switch (host) {
             case "BATCH":
@@ -282,6 +284,8 @@ public class Config {
                 return getRtServerHost();
             case "RT2":
                 return getRt2ServerHost();
+            case "RT-LB":
+                return getRtLbServerHost();
             case "UI":
                 return getUiServerHost();
             case "UI2":
@@ -332,7 +336,6 @@ public class Config {
     public static String getCusMainOneQueueName() {
         return getProperty(sCusMainOneQueueName, false);
     }
-
 
 
     public static String getMqUserId() {
