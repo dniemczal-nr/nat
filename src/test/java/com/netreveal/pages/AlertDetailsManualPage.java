@@ -2625,6 +2625,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "RFI Raised":
                 keyAction(rfiRaisedKeyActionButton);
                 break;
+            case "Payment Released":
+                keyAction(paymentReleasedKeyActionButton);
+                break;
+            case "Payment Rejected":
+                keyAction(paymentRejectedKeyActionButton);
+                break;
+            case "Payment Blocked":
+                keyAction(paymentBlockedActionButton);
+                break;
             default:
                 System.out.println("Action not found");
                 break;
@@ -3276,6 +3285,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public List<String> getDetectionDetailsForLiveMonitoring(String fieldName) {
         String columnName = String.format("//table[@id='PF__Detection_listTable']//tbody//tr/td[position() = count(//table[@id='PF__Detection_listTable']//thead//tr/th[a[normalize-space(text())='%s']]/preceding-sibling::th) + 1 ]", fieldName);
+        waits.waitForElementVisibility(By.xpath(columnName));
+        List<WebElement> liveMonitoringDetectionDetail = driver.findElements(By.xpath(columnName));
+        return liveMonitoringDetectionDetail.stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    public List<String> getDetectionDetailsForLiveMonitoringSanction(String fieldName) {
+        String columnName = String.format("//table[@id='PF__Detection_listTable']//tbody//tr//td[4]", fieldName);
         waits.waitForElementVisibility(By.xpath(columnName));
         List<WebElement> liveMonitoringDetectionDetail = driver.findElements(By.xpath(columnName));
         return liveMonitoringDetectionDetail.stream().map(WebElement::getText).collect(Collectors.toList());
