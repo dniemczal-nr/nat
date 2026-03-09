@@ -135,7 +135,7 @@ public class RestApiStepDefs {
         for (Map<String, String> field : fields) {
             String fieldName = field.get("fieldName");
             String expectedValue = field.get("expectedValue");
-            requestBody = requestBody.replaceAll(fieldName, expectedValue);
+            requestBody = requestBody.replace(fieldName, expectedValue);
         }
         String uniquePaymentId = UUID.randomUUID().toString().replace("-", "").substring(0, 8);
         requestBody = requestBody.replace("uniquePaymentId", uniquePaymentId);
@@ -151,7 +151,7 @@ public class RestApiStepDefs {
         for (Map<String, String> field : fields) {
             String fieldName = field.get("fieldName");
             String expectedValue = field.get("expectedValue");
-            requestBody = requestBody.replaceAll(fieldName, expectedValue);
+            requestBody = requestBody.replace(fieldName, expectedValue);
         }
         String uniquePaymentId = UUID.randomUUID().toString().replace("-", "").substring(0, 8);
         requestBody = requestBody.replace("uniquePaymentId", uniquePaymentId);
@@ -183,7 +183,7 @@ public class RestApiStepDefs {
         for (Map<String, String> field : fields) {
             String fieldName = field.get("fieldName");
             String expectedValue = field.get("expectedValue");
-            requestBody = requestBody.replaceAll(fieldName, expectedValue);
+            requestBody = requestBody.replace(fieldName, expectedValue);
         }
         String uniquePaymentId = UUID.randomUUID().toString().replace("-", "").substring(0, 8);
         requestBody = requestBody.replace("uniquePaymentId", uniquePaymentId);
