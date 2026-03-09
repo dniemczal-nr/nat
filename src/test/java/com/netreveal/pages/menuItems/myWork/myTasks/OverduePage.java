@@ -73,13 +73,10 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     @FindBy(xpath = "//span[contains(@class,'chevron-right')]")
     private WebElement nextPageButton;
 
-    public void createNewOverdueTask() {
-        waits.waitForElementToBeClickableAndClick(newTaskButton);
-        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
-        descriptionField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("sampleText", uniqueText);
-        waits.waitForElementToBeClickableAndClick(saveButton);
-    }
+    @FindBy(xpath = "//span[contains(@class,'chevron-left')]")
+    private WebElement previousPageButton;
+
+    // ...existing code...
 
     public boolean isNewTaskPresent() throws InterruptedException {
         String sampleText = scenarioDataContainer.getValue("sampleText");
@@ -101,23 +98,37 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
             return true;
         }
 
-        // Check if pagination button exists before attempting to use it
-        if (!utils.isElementPresent(nextPageButton)) {
-            return false;  // No next page button found, task not found on any page
-        }
-
-        // Iterate through pagination pages to find the task
-        while (true) {
+        // Check previous pages first (in case we're on a later page)
+        while (utils.isElementPresent(previousPageButton) && previousPageButton.isDisplayed()) {
             try {
-                // Verify button is displayed and accessible before clicking
-                if (!nextPageButton.isDisplayed()) {
-                    break;
+                previousPageButton.click();
+                Thread.sleep(1000);
+
+                if (utils.isElementPresent(By.xpath(path)) || utils.isElementPresent(By.xpath(generalPath))) {
+                    return true;
                 }
 
-                nextPageButton.click();
-                Thread.sleep(2000);
+                // If we reach the first page and still haven't found the task, start going forward
+                if (!utils.isElementPresent(previousPageButton) || !previousPageButton.isDisplayed()) {
+                    break;
+                }
+            } catch (Exception e) {
+                // If error occurs while going backwards, stop and start forward search
+                break;
+            }
+        }
 
-                // Check both XPath patterns on the new page
+        // Now search forward from current position
+        if (!utils.isElementPresent(nextPageButton)) {
+            return false;  // No pagination at all, task not found
+        }
+
+        // Check next pages
+        while (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
+            try {
+                nextPageButton.click();
+                Thread.sleep(1000);
+
                 if (utils.isElementPresent(By.xpath(path)) || utils.isElementPresent(By.xpath(generalPath))) {
                     return true;
                 }
@@ -127,7 +138,7 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
                     break;
                 }
             } catch (Exception e) {
-                // Stop pagination if any error occurs (element not clickable, not found, etc.)
+                // Stop pagination if any error occurs
                 break;
             }
         }

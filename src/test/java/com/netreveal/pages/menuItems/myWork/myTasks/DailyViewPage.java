@@ -61,20 +61,13 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     @FindBy(xpath = "//a[@title='Go To Next Page']")
     private WebElement nextPageButton;
 
+    @FindBy(xpath = "//a[@title='Go To Previous Page']")
+    private WebElement previousPageButton;
+
     @FindBy(xpath = "//div[@id='load']")
     private WebElement loading;
 
-    public static DailyViewPage initMyTasksDailyViewPage() {
-        return new DailyViewPage().get();
-    }
-
-    public void createNewTask() {
-        waits.waitForElementToBeClickableAndClick(newTaskButton);
-        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
-        descriptionField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("sampleText", uniqueText);
-        waits.waitForElementToBeClickableAndClick(saveButton);
-    }
+    // ...existing code...
 
     public boolean isNewTaskPresent() {
         String sampleText = scenarioDataContainer.getValue("sampleText");
@@ -96,23 +89,37 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
             return true;
         }
 
-        // Check if pagination button exists before attempting to use it
-        if (!utils.isElementPresent(nextPageButton)) {
-            return false;  // No next page button found, task not found on any page
-        }
-
-        // Iterate through pagination pages to find the task
-        while (true) {
+        // Check previous pages first (in case we're on a later page)
+        while (utils.isElementPresent(previousPageButton) && previousPageButton.isDisplayed()) {
             try {
-                // Verify button is displayed and accessible before clicking
-                if (!nextPageButton.isDisplayed()) {
-                    break;
+                previousPageButton.click();
+                waits.waitForElementInvisibility(loading);
+
+                if (utils.isElementPresent(By.xpath(path)) || utils.isElementPresent(By.xpath(generalPath))) {
+                    return true;
                 }
 
+                // If we reach the first page and still haven't found the task, start going forward
+                if (!utils.isElementPresent(previousPageButton) || !previousPageButton.isDisplayed()) {
+                    break;
+                }
+            } catch (Exception e) {
+                // If error occurs while going backwards, stop and start forward search
+                break;
+            }
+        }
+
+        // Now search forward from current position
+        if (!utils.isElementPresent(nextPageButton)) {
+            return false;  // No pagination at all, task not found
+        }
+
+        // Check next pages
+        while (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
+            try {
                 nextPageButton.click();
                 waits.waitForElementInvisibility(loading);
 
-                // Check both XPath patterns on the new page
                 if (utils.isElementPresent(By.xpath(path)) || utils.isElementPresent(By.xpath(generalPath))) {
                     return true;
                 }
@@ -122,7 +129,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
                     break;
                 }
             } catch (Exception e) {
-                // Stop pagination if any error occurs (element not clickable, not found, etc.)
+                // Stop pagination if any error occurs
                 break;
             }
         }
