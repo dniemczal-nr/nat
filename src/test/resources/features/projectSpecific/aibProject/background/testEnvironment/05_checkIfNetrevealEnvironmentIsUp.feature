@@ -1,6 +1,5 @@
 #mvn clean verify -Dcucumber.filter.tags="@provideAutoTestFolderStructureInSvn" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@TestBuildPreparing
 @AIB_EnvAvailabilityCheck
 
 Feature: Check if NetReveal environment is available
