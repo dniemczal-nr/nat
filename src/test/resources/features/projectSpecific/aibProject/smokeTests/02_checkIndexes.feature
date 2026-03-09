@@ -2,7 +2,7 @@
 
 @AIB_SmokeTests
 
-Feature: 02 - Smoke - Check if indexing is finished
+Feature: Smoke - 02 - Check if indexing is finished
 
   Background:
     Given I open NetReveal Environment

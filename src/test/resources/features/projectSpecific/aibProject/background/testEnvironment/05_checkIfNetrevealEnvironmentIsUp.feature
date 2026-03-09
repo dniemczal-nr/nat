@@ -1,9 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags="@provideAutoTestFolderStructureInSvn" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@TestBuildPreparing
 @AIB_EnvAvailabilityCheck
 
-Feature: Check if NetReveal environment is available
+Feature: Background - 00 - Check if NetReveal environment is available
 
   Scenario: Check if NetReveal environment is available
     Given I set connection with 1 BATCH server using proper method according to environment

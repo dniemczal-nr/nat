@@ -2,7 +2,7 @@
 
 @provideAutoTestFolderStructureInSvn
 
-Feature: Provide AutoTest Folder Structure in SVN and locally
+Feature: Background - 01 - Provide AutoTest Folder Structure in SVN and locally
 
   Scenario: Provide AutoTest Folder Structure In SVN
     #When I create new directory with "automationTestsWorkspace" as name in SVN "Test Data" folder if it does not exist

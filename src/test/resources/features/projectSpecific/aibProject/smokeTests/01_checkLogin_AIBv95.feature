@@ -3,7 +3,7 @@
 @AIB_SmokeTests
 @AIB_NetRevealLogin
 
-Feature: 01 - Smoke - NetReveal login check
+Feature: Smoke - 01 - NetReveal login check
 
   Background:
     Given I open NetReveal Environment

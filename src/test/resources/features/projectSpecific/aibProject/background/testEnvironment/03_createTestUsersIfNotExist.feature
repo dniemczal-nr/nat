@@ -3,7 +3,7 @@
 @AIB_Background
 @createTestUsers
 
-Feature: Background - 01 - Users - Create Test User if it does not exist
+Feature: Background - 03 - Users - Create Test User if it does not exist
 
   Background:
     Given I open NetReveal Environment

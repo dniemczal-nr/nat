@@ -3,7 +3,7 @@
 @AIB_SmokeTests
 @testt
 
-Feature: 05 - Smoke - Check Application.Log for node errors
+Feature: Smoke - 05 - Check Application.Log for node errors
 
   Background:
     Given I open NetReveal Environment

@@ -3,7 +3,7 @@
 @AIB_Background
 @ensureSufficientDiscSpace
 
-Feature: Ensure that there is sufficient free space on BATCH server
+Feature: Background - 02 - Ensure that there is sufficient free space on BATCH server
 
   Scenario: Check if there is sufficient free space on BATCH server
     When I set connection with 1 BATCH server using proper method according to environment

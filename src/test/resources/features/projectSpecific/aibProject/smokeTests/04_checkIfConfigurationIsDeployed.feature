@@ -3,7 +3,7 @@
 @AIB_SmokeTests
 @AIB_nds_version
 
-Feature: 04 - Smoke - Verify if configuration is deployed - compare version between "version.properties" and "nds_installer package"
+Feature: Smoke - 04 - Verify if configuration is deployed - compare version between "version.properties" and "nds_installer package"
 
   Scenario Outline: Check if file with proper version are existing on UI
     When I check and remember core version from SVN
