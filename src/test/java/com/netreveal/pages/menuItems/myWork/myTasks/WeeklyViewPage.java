@@ -133,10 +133,22 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
         String output = today.substring(0, 1).toUpperCase() + today.substring(1);
         String newTaskButton = "//span[contains(@id,'TaskCreateNew')][contains(@id,'" + output + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(newTaskButton));
-        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
-        descriptionField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("sampleText", uniqueText);
+        // Generate random 8-character code for task identification
+        String randomCode = generateRandomCode(8);
+        descriptionField.sendKeys(randomCode);
+        scenarioDataContainer.putValue("sampleText", randomCode);
         waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    // Helper method to generate random alphanumeric code
+    private String generateRandomCode(int length) {
+        String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        StringBuilder code = new StringBuilder();
+        java.util.Random random = new java.util.Random();
+        for (int i = 0; i < length; i++) {
+            code.append(chars.charAt(random.nextInt(chars.length())));
+        }
+        return code.toString();
     }
 
     public void clickDescriptionSort() throws InterruptedException {
@@ -156,52 +168,127 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     }
 
     public boolean isNewTaskPresent() throws InterruptedException {
+        long startTime = System.currentTimeMillis();
         String today = java.time.LocalDateTime.now().getDayOfWeek().toString().toLowerCase();
-        String output = today.substring(0, 1).toUpperCase() + today.substring(1);
-        if (output.equals("Monday")) {
-            output += "s";
+        String dayName = today.substring(0, 1).toUpperCase() + today.substring(1);
+        if (dayName.equals("Monday")) {
+            dayName += "s";
         }
-        String id = "EIM_ListTask" + output + "_sort1";
-        String myElementXPath = "//a[contains(@id, '" + id + "')]";
-        String todayNextButton = "//form[contains(@onsubmit,'" + output + "')]//span[contains(@class,'chevron-right')]";
-        String path = "//td[contains(@class,'Task')]//a[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
 
-        boolean isTaskFound = false;
+        String sampleText = scenarioDataContainer.getValue("sampleText");
 
-        for (int i = 1; i <= 3 && !isTaskFound; i++) {
-            if (utils.isElementPresent(By.xpath(myElementXPath))) {
-                waits.waitForElementToBeClickableAndClick(By.xpath(myElementXPath));
-                try {
-                    Thread.sleep(2000);
-                } catch (InterruptedException e) {
-                    throw new RuntimeException(e);
-                }
+        System.out.println("[PERF] Weekly.isNewTaskPresent() - START");
+        System.out.println("[PERF] Weekly.isNewTaskPresent() - Day: " + dayName);
+        System.out.println("[PERF] Weekly.isNewTaskPresent() - Looking for task with text: '" + sampleText + "'");
 
-                boolean isNextPagePresent = utils.isElementPresent(By.xpath(todayNextButton));
-                if (!isNextPagePresent) {
-                    isTaskFound = utils.isElementPresent(By.xpath(path));
-                } else {
-                    while (isNextPagePresent) {
-                        boolean found = utils.isElementPresent(By.xpath(path));
-                        if (found) {
-                            isTaskFound = true;
-                            break;
-                        } else if (utils.isElementPresent(By.xpath(todayNextButton))) {
-                            waits.waitForElementToBeClickableAndClick(By.xpath(todayNextButton));
-                            Thread.sleep(2000);
-                        }
-                        isNextPagePresent = utils.isElementPresent(By.xpath(todayNextButton));
-                    }
-                }
+        // Wait for workflow action completed message (CFG-20009)
+        System.out.println("[PERF] Weekly.isNewTaskPresent() - waiting for 'Workflow action completed' message...");
+        try {
+            String workflowMessageXPath = "//div[contains(@class,'success')]//p[contains(text(),'Workflow action completed')] | //div[contains(@class,'success')][contains(text(),'Workflow action completed')]";
+            waits.waitForElementVisibility(By.xpath(workflowMessageXPath), 10);
+            System.out.println("[PERF] Weekly.isNewTaskPresent() - ✓ Workflow action completed message appeared");
+        } catch (Exception e) {
+            System.out.println("[PERF] Weekly.isNewTaskPresent() - warning: workflow message not found, continuing search");
+        }
 
-                if (!isTaskFound) {
-                    isTaskFound = utils.isElementPresent(By.xpath(path));
-                }
+        // Wait a bit more for page to refresh
+        try {
+            Thread.sleep(500);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+
+        // Try sorting first
+        System.out.println("[PERF] Weekly.isNewTaskPresent() - attempting sort strategy...");
+        boolean foundAfterSort = attemptSort(dayName, sampleText);
+        if (foundAfterSort) {
+            long endTime = System.currentTimeMillis();
+            System.out.println("[PERF] Weekly.isNewTaskPresent() - ✓ FOUND after sort: " + (endTime - startTime) + "ms");
+            return true;
+        }
+
+        // Fallback: try pagination through pages
+        System.out.println("[PERF] Weekly.isNewTaskPresent() - sort failed, attempting fallback pagination strategy...");
+        boolean foundInPagination = attemptPagination(dayName, sampleText);
+        if (foundInPagination) {
+            long endTime = System.currentTimeMillis();
+            System.out.println("[PERF] Weekly.isNewTaskPresent() - ✓ FOUND via pagination: " + (endTime - startTime) + "ms");
+            return true;
+        }
+
+        long endTime = System.currentTimeMillis();
+        System.out.println("[PERF] Weekly.isNewTaskPresent() - ✗ NOT FOUND: " + (endTime - startTime) + "ms");
+        System.out.println("[PERF] Weekly.isNewTaskPresent() - searched for: '" + sampleText + "' in day: " + dayName);
+        return false;
+    }
+
+    private boolean attemptSort(String dayName, String sampleText) {
+        // Sort by Description header for the specific day - do it 3 times to ensure task is visible
+        for (int sortIteration = 1; sortIteration <= 3; sortIteration++) {
+            System.out.println("[PERF] Weekly.attemptSort() - iteration " + sortIteration);
+            try {
+                String sortButtonXPath = "//a[contains(@id,'EIM_ListTask" + dayName + "_sort1')]";
+                waits.waitForElementToBeClickableAndClick(By.xpath(sortButtonXPath));
+                System.out.println("[PERF] Weekly.attemptSort() - clicked sort header for " + dayName);
+
+                // Wait longer for sort to complete
+                Thread.sleep(1500);
+            } catch (Exception e) {
+                System.out.println("[PERF] Weekly.attemptSort() - warning: iteration " + sortIteration + " failed");
+            }
+
+            // Search for task after each sort attempt
+            String taskPath = "//table[contains(@id,'EIM_ListTask" + dayName + "_listTable')]//a[contains(text(),'" + sampleText + "')]";
+            if (utils.isElementPresent(By.xpath(taskPath))) {
+                System.out.println("[PERF] Weekly.attemptSort() - ✓ FOUND after iteration " + sortIteration);
+                return true;
             }
         }
 
-        return isTaskFound;
+        System.out.println("[PERF] Weekly.attemptSort() - task not found after 3 sort attempts");
+        return false;
+    }
+
+    private boolean attemptPagination(String dayName, String sampleText) {
+        int pageNum = 1;
+        int maxPages = 50;
+
+        System.out.println("[PERF] Weekly.attemptPagination() - navigating through pages for " + dayName + "...");
+        while (pageNum <= maxPages) {
+            // Try to click on page number (2, 3, 4, etc)
+            if (pageNum > 1) {
+                try {
+                    String pageButtonXPath = "//a[contains(@data-cspid,'link_EIM_ListTask" + dayName + "_GoToPage" + pageNum + "_id')]";
+                    long clickStart = System.currentTimeMillis();
+                    waits.waitForElementToBeClickableAndClick(By.xpath(pageButtonXPath));
+                    long clickEnd = System.currentTimeMillis();
+                    System.out.println("[PERF] Weekly.attemptPagination() - clicked page " + pageNum + ": " + (clickEnd - clickStart) + "ms");
+
+                    // Wait for page to fully load - wait for table to be visible
+                    try {
+                        waits.waitForElementVisibility(By.xpath("//table[contains(@id,'EIM_ListTask" + dayName + "_listTable')]"), 10);
+                    } catch (Exception e) {
+                        System.out.println("[PERF] Weekly.attemptPagination() - warning: table not visible after page click");
+                    }
+                } catch (Exception e) {
+                    System.out.println("[PERF] Weekly.attemptPagination() - page " + pageNum + " button not found, reached last page");
+                    break;
+                }
+            }
+
+            // Search for task on current page
+            String taskPath = "//table[contains(@id,'EIM_ListTask" + dayName + "_listTable')]//a[contains(text(),'" + sampleText + "')]";
+            if (utils.isElementPresent(By.xpath(taskPath))) {
+                System.out.println("[PERF] Weekly.attemptPagination() - ✓ FOUND on page " + pageNum);
+                return true;
+            }
+
+            System.out.println("[PERF] Weekly.attemptPagination() - task not found on page " + pageNum);
+            pageNum++;
+        }
+
+        System.out.println("[PERF] Weekly.attemptPagination() - task not found on any page");
+        return false;
     }
 
     public void deleteFirstAvailableTask() {

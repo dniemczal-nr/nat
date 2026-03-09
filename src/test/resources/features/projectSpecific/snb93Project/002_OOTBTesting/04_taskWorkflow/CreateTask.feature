@@ -6,8 +6,6 @@
 @Permission-OOTB
 @snb_apps_93_1.3.0
 #moving to 003 for time saving
-@snb_apps_93_003
-@hutapoligon
 
 Feature:  OOTB - Tasks - Create Task
 

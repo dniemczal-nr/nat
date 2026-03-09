@@ -76,113 +76,148 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     @FindBy(xpath = "//span[contains(@class,'chevron-left')]")
     private WebElement previousPageButton;
 
+    @FindBy(xpath = "//div[@id='load']")
+    private WebElement loading;
+
     public void createNewOverdueTask() {
         waits.waitForElementToBeClickableAndClick(newTaskButton);
-        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
-        descriptionField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("sampleText", uniqueText);
+        // Generate random 8-character code for task identification
+        String randomCode = generateRandomCode(8);
+        descriptionField.sendKeys(randomCode);
+        scenarioDataContainer.putValue("sampleText", randomCode);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
+    // Helper method to generate random alphanumeric code
+    private String generateRandomCode(int length) {
+        String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        StringBuilder code = new StringBuilder();
+        java.util.Random random = new java.util.Random();
+        for (int i = 0; i < length; i++) {
+            code.append(chars.charAt(random.nextInt(chars.length())));
+        }
+        return code.toString();
+    }
+
     public boolean isNewTaskPresent() throws InterruptedException {
+        long startTime = System.currentTimeMillis();
         String sampleText = scenarioDataContainer.getValue("sampleText");
 
-        // Wait for page to load - ensure loader disappears
-        Thread.sleep(1000);
+        System.out.println("[PERF] Overdue.isNewTaskPresent() - START");
+        System.out.println("[PERF] Overdue.isNewTaskPresent() - Looking for task with text: '" + sampleText + "'");
 
-        // Wait a bit more to ensure DOM is fully rendered
-        Thread.sleep(500);
+        // Wait for workflow action completed message (CFG-20009)
+        System.out.println("[PERF] Overdue.isNewTaskPresent() - waiting for 'Workflow action completed' message...");
+        try {
+            String workflowMessageXPath = "//div[contains(@class,'success')]//p[contains(text(),'Workflow action completed')] | //div[contains(@class,'success')][contains(text(),'Workflow action completed')]";
+            waits.waitForElementVisibility(By.xpath(workflowMessageXPath), 10);
+            System.out.println("[PERF] Overdue.isNewTaskPresent() - ✓ Workflow action completed message appeared");
+        } catch (Exception e) {
+            System.out.println("[PERF] Overdue.isNewTaskPresent() - warning: workflow message not found, continuing search");
+        }
 
-        // More precise XPath targeting Overdue Tasks specifically
-        String path = "//td[contains(@class,'overdueUrlLink')]//a[contains(text(),'" + sampleText + "')]";
+        // Wait a bit more for page to refresh
+        try {
+            Thread.sleep(500);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
 
-        // First check current page with precise XPath - wait for element to be visible
-        if (utils.isElementPresent(By.xpath(path))) {
+        // Try sorting first
+        System.out.println("[PERF] Overdue.isNewTaskPresent() - attempting sort strategy...");
+        boolean foundAfterSort = attemptSort(sampleText);
+        if (foundAfterSort) {
+            long endTime = System.currentTimeMillis();
+            System.out.println("[PERF] Overdue.isNewTaskPresent() - ✓ FOUND after sort: " + (endTime - startTime) + "ms");
+            return true;
+        }
+
+        // Fallback: try pagination through pages
+        System.out.println("[PERF] Overdue.isNewTaskPresent() - sort failed, attempting fallback pagination strategy...");
+        boolean foundInPagination = attemptPagination(sampleText);
+        if (foundInPagination) {
+            long endTime = System.currentTimeMillis();
+            System.out.println("[PERF] Overdue.isNewTaskPresent() - ✓ FOUND via pagination: " + (endTime - startTime) + "ms");
+            return true;
+        }
+
+        long endTime = System.currentTimeMillis();
+        System.out.println("[PERF] Overdue.isNewTaskPresent() - ✗ NOT FOUND: " + (endTime - startTime) + "ms");
+        System.out.println("[PERF] Overdue.isNewTaskPresent() - searched for: '" + sampleText + "'");
+        return false;
+    }
+
+    private boolean attemptSort(String sampleText) {
+        // Sort by Description column - do it 2 times to ensure task is visible
+        for (int sortIteration = 1; sortIteration <= 2; sortIteration++) {
+            System.out.println("[PERF] Overdue.attemptSort() - iteration " + sortIteration);
             try {
-                waits.waitForElementVisibility(By.xpath(path));
+                // Click Description column to select it
+                String sortLinkXPath = "//a[contains(@data-cspid,'_DESCRIPTION')]";
+                waits.waitForElementToBeClickableAndClick(By.xpath(sortLinkXPath));
+                System.out.println("[PERF] Overdue.attemptSort() - clicked Description column");
+
+                Thread.sleep(300);
+
+                // Click Sort button
+                String sortButtonXPath = "//a[contains(@id,'sort') and contains(@id,'SortButton')]";
+                waits.waitForElementToBeClickableAndClick(By.xpath(sortButtonXPath));
+                System.out.println("[PERF] Overdue.attemptSort() - clicked Sort button");
+
+                // Wait for sort to complete
+                Thread.sleep(700);
+            } catch (Exception e) {
+                System.out.println("[PERF] Overdue.attemptSort() - warning: iteration " + sortIteration + " failed");
+            }
+        }
+
+        // Search for task on current page (after sorting)
+        System.out.println("[PERF] Overdue.attemptSort() - searching on current page after sort");
+        String taskPath = "//table[contains(@id,'EIM_OverdueTasks_listTable')]//a[contains(text(),'" + sampleText + "')]";
+        System.out.println("[PERF] Overdue.attemptSort() - XPath: " + taskPath);
+
+        return utils.isElementPresent(By.xpath(taskPath));
+    }
+
+    private boolean attemptPagination(String sampleText) {
+        int pageNum = 1;
+        int maxPages = 50;
+
+        System.out.println("[PERF] Overdue.attemptPagination() - navigating through pages...");
+        while (pageNum <= maxPages) {
+            // Try to click on page number (2, 3, 4, etc)
+            if (pageNum > 1) {
+                try {
+                    String pageButtonXPath = "//a[contains(@data-cspid,'link_EIM_OverdueTasks_GoToPage" + pageNum + "_id')]";
+                    long clickStart = System.currentTimeMillis();
+                    waits.waitForElementToBeClickableAndClick(By.xpath(pageButtonXPath));
+                    long clickEnd = System.currentTimeMillis();
+                    System.out.println("[PERF] Overdue.attemptPagination() - clicked page " + pageNum + ": " + (clickEnd - clickStart) + "ms");
+
+                    // Wait for page to fully load - wait for table to be visible
+                    try {
+                        waits.waitForElementVisibility(By.xpath("//table[contains(@id,'EIM_OverdueTasks_listTable')]"), 10);
+                    } catch (Exception e) {
+                        System.out.println("[PERF] Overdue.attemptPagination() - warning: table not visible after page click");
+                    }
+                } catch (Exception e) {
+                    System.out.println("[PERF] Overdue.attemptPagination() - page " + pageNum + " button not found, reached last page");
+                    break;
+                }
+            }
+
+            // Search for task on current page
+            String taskPath = "//table[contains(@id,'EIM_OverdueTasks_listTable')]//a[contains(text(),'" + sampleText + "')]";
+            if (utils.isElementPresent(By.xpath(taskPath))) {
+                System.out.println("[PERF] Overdue.attemptPagination() - ✓ FOUND on page " + pageNum);
                 return true;
-            } catch (Exception e) {
-                // Element found but not visible yet, continue searching
             }
+
+            System.out.println("[PERF] Overdue.attemptPagination() - task not found on page " + pageNum);
+            pageNum++;
         }
 
-        // Fallback to more general XPath if specific one doesn't work
-        String generalPath = "//td[contains(@class,'Task')]//a[contains(text(),'" + sampleText + "')]";
-        if (utils.isElementPresent(By.xpath(generalPath))) {
-            try {
-                waits.waitForElementVisibility(By.xpath(generalPath));
-                return true;
-            } catch (Exception e) {
-                // Element found but not visible yet, continue searching
-            }
-        }
-
-        // Check previous pages first (in case we're on a later page)
-        while (utils.isElementPresent(previousPageButton)) {
-            try {
-                if (!previousPageButton.isDisplayed()) {
-                    break;
-                }
-
-                previousPageButton.click();
-                Thread.sleep(1000);
-                Thread.sleep(500);
-
-                if (utils.isElementPresent(By.xpath(path))) {
-                    waits.waitForElementVisibility(By.xpath(path));
-                    return true;
-                }
-
-                if (utils.isElementPresent(By.xpath(generalPath))) {
-                    waits.waitForElementVisibility(By.xpath(generalPath));
-                    return true;
-                }
-
-                // If we reach the first page, start going forward
-                if (!utils.isElementPresent(previousPageButton) || !previousPageButton.isDisplayed()) {
-                    break;
-                }
-            } catch (Exception e) {
-                // Error while going backwards, start forward search
-                break;
-            }
-        }
-
-        // Now search forward from current position
-        if (!utils.isElementPresent(nextPageButton)) {
-            return false;
-        }
-
-        // Check next pages
-        while (utils.isElementPresent(nextPageButton)) {
-            try {
-                if (!nextPageButton.isDisplayed()) {
-                    break;
-                }
-
-                nextPageButton.click();
-                Thread.sleep(1000);
-                Thread.sleep(500);
-
-                if (utils.isElementPresent(By.xpath(path))) {
-                    waits.waitForElementVisibility(By.xpath(path));
-                    return true;
-                }
-
-                if (utils.isElementPresent(By.xpath(generalPath))) {
-                    waits.waitForElementVisibility(By.xpath(generalPath));
-                    return true;
-                }
-
-                // Check if button still exists
-                if (!utils.isElementPresent(nextPageButton) || !nextPageButton.isDisplayed()) {
-                    break;
-                }
-            } catch (Exception e) {
-                break;
-            }
-        }
-
+        System.out.println("[PERF] Overdue.attemptPagination() - task not found on any page");
         return false;
     }
 
