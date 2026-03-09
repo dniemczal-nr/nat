@@ -67,69 +67,117 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     @FindBy(xpath = "//div[@id='load']")
     private WebElement loading;
 
-    // ...existing code...
+    public static DailyViewPage initMyTasksDailyViewPage() {
+        return new DailyViewPage().get();
+    }
+
+    public void createNewTask() {
+        waits.waitForElementToBeClickableAndClick(newTaskButton);
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
+        descriptionField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
 
     public boolean isNewTaskPresent() {
         String sampleText = scenarioDataContainer.getValue("sampleText");
 
-        // Wait for page to load before checking for task
+        // Wait for page to load - ensure loader disappears
         waits.waitForElementInvisibility(loading);
+
+        // Wait a bit more to ensure DOM is fully rendered
+        try {
+            Thread.sleep(500);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
 
         // More precise XPath targeting Daily Tasks specifically
         String path = "//td[contains(@class,'TaskDaily')]//a[contains(text(),'" + sampleText + "')]";
 
-        // First check current page with precise XPath
+        // First check current page with precise XPath - wait for element to be visible
         if (utils.isElementPresent(By.xpath(path))) {
-            return true;
+            try {
+                waits.waitForElementVisibility(By.xpath(path));
+                return true;
+            } catch (Exception e) {
+                // Element found but not visible yet, continue searching
+            }
         }
 
         // Fallback to more general XPath if specific one doesn't work
         String generalPath = "//td[contains(@class,'Task')]//a[contains(text(),'" + sampleText + "')]";
         if (utils.isElementPresent(By.xpath(generalPath))) {
-            return true;
+            try {
+                waits.waitForElementVisibility(By.xpath(generalPath));
+                return true;
+            } catch (Exception e) {
+                // Element found but not visible yet, continue searching
+            }
         }
 
         // Check previous pages first (in case we're on a later page)
-        while (utils.isElementPresent(previousPageButton) && previousPageButton.isDisplayed()) {
+        while (utils.isElementPresent(previousPageButton)) {
             try {
+                if (!previousPageButton.isDisplayed()) {
+                    break;
+                }
+
                 previousPageButton.click();
                 waits.waitForElementInvisibility(loading);
+                Thread.sleep(500);
 
-                if (utils.isElementPresent(By.xpath(path)) || utils.isElementPresent(By.xpath(generalPath))) {
+                if (utils.isElementPresent(By.xpath(path))) {
+                    waits.waitForElementVisibility(By.xpath(path));
                     return true;
                 }
 
-                // If we reach the first page and still haven't found the task, start going forward
+                if (utils.isElementPresent(By.xpath(generalPath))) {
+                    waits.waitForElementVisibility(By.xpath(generalPath));
+                    return true;
+                }
+
+                // If we reach the first page, start going forward
                 if (!utils.isElementPresent(previousPageButton) || !previousPageButton.isDisplayed()) {
                     break;
                 }
             } catch (Exception e) {
-                // If error occurs while going backwards, stop and start forward search
+                // Error while going backwards, start forward search
                 break;
             }
         }
 
         // Now search forward from current position
         if (!utils.isElementPresent(nextPageButton)) {
-            return false;  // No pagination at all, task not found
+            return false;
         }
 
         // Check next pages
-        while (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
+        while (utils.isElementPresent(nextPageButton)) {
             try {
+                if (!nextPageButton.isDisplayed()) {
+                    break;
+                }
+
                 nextPageButton.click();
                 waits.waitForElementInvisibility(loading);
+                Thread.sleep(500);
 
-                if (utils.isElementPresent(By.xpath(path)) || utils.isElementPresent(By.xpath(generalPath))) {
+                if (utils.isElementPresent(By.xpath(path))) {
+                    waits.waitForElementVisibility(By.xpath(path));
                     return true;
                 }
 
-                // Verify pagination button still exists before next iteration
-                if (!utils.isElementPresent(nextPageButton)) {
+                if (utils.isElementPresent(By.xpath(generalPath))) {
+                    waits.waitForElementVisibility(By.xpath(generalPath));
+                    return true;
+                }
+
+                // Check if button still exists
+                if (!utils.isElementPresent(nextPageButton) || !nextPageButton.isDisplayed()) {
                     break;
                 }
             } catch (Exception e) {
-                // Stop pagination if any error occurs
                 break;
             }
         }
