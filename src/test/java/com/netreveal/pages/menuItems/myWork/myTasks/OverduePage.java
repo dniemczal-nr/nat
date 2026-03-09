@@ -84,13 +84,13 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     public boolean isNewTaskPresent() throws InterruptedException {
         String sampleText = scenarioDataContainer.getValue("sampleText");
 
-        // Wait for page to load
+        // Wait for page to load before checking for task
         Thread.sleep(1000);
 
-        // More precise XPath for Overdue Tasks
+        // More precise XPath targeting Overdue Tasks specifically
         String path = "//td[contains(@class,'overdueUrlLink')]//a[contains(text(),'" + sampleText + "')]";
 
-        // First check current page
+        // First check current page with precise XPath
         if (utils.isElementPresent(By.xpath(path))) {
             return true;
         }
@@ -101,17 +101,33 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
             return true;
         }
 
-        // Then check next pages if they exist
-        while (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
+        // Check if pagination button exists before attempting to use it
+        if (!utils.isElementPresent(nextPageButton)) {
+            return false;  // No next page button found, task not found on any page
+        }
+
+        // Iterate through pagination pages to find the task
+        while (true) {
             try {
+                // Verify button is displayed and accessible before clicking
+                if (!nextPageButton.isDisplayed()) {
+                    break;
+                }
+
                 nextPageButton.click();
                 Thread.sleep(2000);
 
+                // Check both XPath patterns on the new page
                 if (utils.isElementPresent(By.xpath(path)) || utils.isElementPresent(By.xpath(generalPath))) {
                     return true;
                 }
+
+                // Verify pagination button still exists before next iteration
+                if (!utils.isElementPresent(nextPageButton)) {
+                    break;
+                }
             } catch (Exception e) {
-                // If click fails, stop pagination
+                // Stop pagination if any error occurs (element not clickable, not found, etc.)
                 break;
             }
         }
