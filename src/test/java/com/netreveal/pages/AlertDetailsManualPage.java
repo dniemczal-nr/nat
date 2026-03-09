@@ -2625,6 +2625,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "RFI Raised":
                 keyAction(rfiRaisedKeyActionButton);
                 break;
+            case "Payment Released":
+                keyAction(paymentReleasedKeyActionButton);
+                break;
+            case "Payment Rejected":
+                keyAction(paymentRejectedKeyActionButton);
+                break;
+            case "Payment Blocked":
+                keyAction(paymentBlockedActionButton);
+                break;
             default:
                 System.out.println("Action not found");
                 break;

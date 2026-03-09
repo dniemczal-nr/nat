@@ -54,6 +54,13 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickSearch();
     }
 
+    @When("I am searching for all alerts created today")
+    public void iAmSearchingAllTodayAlerts() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectCreatedBetweenFromToday();
+        allAlertsPage.clickSearch();
+    }
+
     @Then("^I see at least: \"(.*)\" rows in All Alerts section$")
     public void iSeeAtLeastRowsInAllAlertsSection(String rowNumber) {
         assertThat(allAlertsPage.getListOfAlertsSearchResults().size()).isAtLeast(Integer.parseInt(rowNumber));
@@ -153,6 +160,7 @@ public class GroupWorkStepDefs {
         simpleSupport.setAllAlerts(list);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillWlmViewSearchCriteria(simpleSupport.getAllAlerts(), list);
+        allAlertsPage.collapseSupplementaryAttributesLabel();
         allAlertsPage.clickSearch();
     }
 
@@ -404,11 +412,9 @@ public class GroupWorkStepDefs {
 
     @When("^I select multiple Alerts raised by Mass Action on All Alerts$")
     public void iSelectMultipleAlertsRaisedByMassActionOnAllAlerts() {
-        Utils utils = new Utils();
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         List<String> adhocAlertIds = scenarioDataContainer.getList("adhocAlertIds");
-        //utils.filterResultsByColumnAndValue("Alert Identifier", adhocAlertIds.get(0).substring(0, adhocAlertIds.get(0).length() - 1));
-        allAlertsPage.clickSortAlertIdentifierColumn();
+        allAlertsPage.sortAlertIdentifierColumnDescending();
         for (String alertId : adhocAlertIds) {
             allAlertsPage.selectSpecificAlertIdCheckboxes("//td[contains(@class,\"ALERT_IDENTIFIER\")]/a[contains(@title,\"" + alertId + "\")]/parent::*/parent::*/td[1]/label");
         }
@@ -1761,6 +1767,7 @@ public class GroupWorkStepDefs {
                 iAttachDocumentOnAlertDetailsPage();
                 comeBackToAllAlertsPage();
             }
+            allAlertsPage.clearFiltersFromMatchingAlertsTable();
         }
     }
 
@@ -2820,6 +2827,7 @@ public class GroupWorkStepDefs {
             allAlertsPage.provideActionComment();
             comeBackToAllAlertsPage();
         }
+        allAlertsPage.clearFiltersFromMatchingAlertsTable();
     }
 
     @When("I perform \"Ready\" to \"2nd Level Review\" mass action on selected alerts")
@@ -2833,7 +2841,7 @@ public class GroupWorkStepDefs {
             allAlertsPage = AllAlertsPage.initAllAlertsPage();
             allAlertsPage.clickMenuToSelectAppropriateMassAction(Organization, AlertType);
             String action = "2nd Level Review Mass";
-            String reason = "Additional Investigation Required";
+            String reason = data.get("Reason");
             String comment = "Automated Test - Ready to 2nd Level Review";
             iEnterMassActionDetailsOnAllAlerts(action, reason, comment);
             iAssertAlertStatusOnAllAlertsPageAfterMassAction("2nd Level Review");
@@ -2876,6 +2884,7 @@ public class GroupWorkStepDefs {
             allAlertsPage.provideActionComment();
             comeBackToAllAlertsPage();
         }
+        allAlertsPage.clearFiltersFromMatchingAlertsTable();
     }
 
     @When("^I change alert status from \"RFI Raised\" to \"([^\"]*)\" on Payment Screening Alert Details page$")
@@ -2913,6 +2922,7 @@ public class GroupWorkStepDefs {
             allAlertsPage.provideActionComment();
             comeBackToAllAlertsPage();
         }
+        allAlertsPage.clearFiltersFromMatchingAlertsTable();
     }
 
     @When("I perform \"Ready\" to \"RFI Raised\" mass action on selected alerts")

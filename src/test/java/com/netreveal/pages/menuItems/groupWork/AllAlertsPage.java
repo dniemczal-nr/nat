@@ -318,6 +318,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id, 'CreatedBetween__FROM')]")
     private WebElement createdBetweenFromInput;
 
+    @FindBy(xpath = "//button[@data-handler='today']")
+    private WebElement todayButton;
+
+    @FindBy(xpath = "//a[contains(@title, 'clear or hide/show filters')]")
+    private WebElement clearOrHideShowFiltersButton;
+
+    @FindBy(xpath = "//span[text()='Clear Filters']/parent::a")
+    private WebElement clearFiltersButton;
+
     @FindBy(xpath = "//a[contains(text(), 'Assign to me')][1]")
     private WebElement assignToMeLink;
 
@@ -478,7 +487,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void fillWlmViewSearchCriteria(AllAlerts allAlerts, List<Map<String, String>> mapList) {
-        //expandSupplementaryAttributesLabel();
+        expandSupplementaryAttributesLabel();
         //expandAssignmentAttributesLabel();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
@@ -731,6 +740,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
+    public void collapseSupplementaryAttributesLabel() {
+        if (activeFlag.isDisplayed()) {
+            waits.waitForElementToBeClickableAndClick(supplementaryAttributesLabel);
+            waits.waitForElementInvisibility(activeFlag);
+        }
+    }
+
     private void expandAssignmentAttributesLabel() {
         if (!unassignedRadioButton.isDisplayed()) {
             waits.waitForElementToBeClickableAndClick(assignmentAttributesLabel);
@@ -820,6 +836,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectFirstAvailableAlert() {
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", firstAvailableAlert);
         waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
     }
 
@@ -1174,6 +1191,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectSpecificAlertIdCheckboxes(String xPath) {
+        waits.waitForElementToBeClickable(By.xpath(xPath));
         WebElement alertcbx = driver.findElement(By.xpath(xPath));
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].scrollIntoView(true);", alertcbx);
@@ -1358,6 +1376,28 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         executor.executeScript("arguments[0].scrollIntoView(true);", alertIdentifierSearchResultSortButton);
         waits.waitForElementToBeClickableAndClick(alertIdentifierSearchResultSortButton);
         waits.waitForProcessingToFinish(processingTable);
+    }
+
+    public void sortAlertIdentifierColumnDescending() {
+        String ariaSort = alertIdentifierSearchResultSortButton.getAttribute("aria-sort");
+        if ("ascending".equalsIgnoreCase(ariaSort)) {
+            resetResultView();
+            waits.waitForSeconds(5);
+            JavascriptExecutor executor = (JavascriptExecutor) driver;
+            executor.executeScript("arguments[0].scrollIntoView(true);", alertIdentifierSearchResultSortButton);
+            waits.waitForElementToBeClickableAndClick(alertIdentifierSearchResultSortButton);
+            waits.waitForProcessingToFinish(processingTable);
+        }
+    }
+
+    public void clearFiltersFromMatchingAlertsTable() {
+        waits.waitForElementToBeClickableAndClick(clearOrHideShowFiltersButton);
+        waits.waitForElementToBeClickableAndClick(clearFiltersButton);
+    }
+
+    public void selectCreatedBetweenFromToday() {
+        waits.waitForElementToBeClickableAndClick(createdBetweenFromInput);
+        waits.waitForElementToBeClickableAndClick(todayButton);
     }
 
     public void sendNotification() {
