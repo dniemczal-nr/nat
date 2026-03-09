@@ -8,6 +8,7 @@ import com.util.Config;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import io.qameta.allure.Allure;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -33,7 +34,7 @@ public class RemoteServerStepDefs {
     public void iSetConnectionWithBatchServer(int batchServerNo) {
         remoteServerOperations.setConnectionUsingSshKey(Config.getBatchServerUserName(batchServerNo),
                 Config.getBatchServerHost(batchServerNo), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
-                Config.getBatchServerPrivateKeyLocalPath(batchServerNo));
+                Config.getServerPrivateKeyLocalPath(batchServerNo));
     }
 
     @Given("I set connection with {int} BATCH server using username and password")
@@ -54,12 +55,49 @@ public class RemoteServerStepDefs {
         if (connectionMethod.equals("key")) {
             remoteServerOperations.setConnectionUsingSshKey(Config.getBatchServerUserName(batchServerNo),
                     Config.getBatchServerHost(batchServerNo), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
-                    Config.getBatchServerPrivateKeyLocalPath(batchServerNo));
+                    Config.getServerPrivateKeyLocalPath(batchServerNo));
         } else {
-            logger.error("Connection method is not specified properly. Use 'batchServerConnectingMethod' variable"
+            logger.error("Connection method is not specified properly. Use 'serverConnectingMethod' variable"
                     + " in <this_environment>.properties file to specify this.");
         }
     }
+
+    @Given("I set connection with RT server using proper method according to environment")
+    public void iSetConnectionWithRtServerUsingMethodAccordingToEnvironment() {
+        String connectionMethod = Config.getServerConnectingMethod();
+        if (connectionMethod.equals("password")) {
+            remoteServerOperations.setConnectionUsingPassword(Config.getRtServerUserName(),
+                    Config.getRtServerHost(), Integer.parseInt(Config.getRtServerPort()),
+                    Config.getRtServerPassword());
+        }
+        if (connectionMethod.equals("key")) {
+            remoteServerOperations.setConnectionUsingSshKey(Config.getRtServerUserName(),
+                    Config.getRtServerHost(), Integer.parseInt(Config.getRtServerPort()),
+                    Config.getServerPrivateKeyLocalPath(1));
+        } else {
+            logger.error("Connection method is not specified properly. Use 'serverConnectingMethod' variable"
+                    + " in <this_environment>.properties file to specify this.");
+        }
+    }
+
+    @Given("I set connection with SMBD server using proper method according to environment")
+    public void iSetConnectionWithSmbdServerUsingMethodAccordingToEnvironment() {
+        String connectionMethod = Config.getServerConnectingMethod();
+        if (connectionMethod.equals("password")) {
+            remoteServerOperations.setConnectionUsingPassword(Config.getSmbdServerUserName(),
+                    Config.getSmbdServerHost(), Integer.parseInt(Config.getSmbdServerPort()),
+                    Config.getSmbdServerPassword());
+        }
+        if (connectionMethod.equals("key")) {
+            remoteServerOperations.setConnectionUsingSshKey(Config.getSmbdServerUserName(),
+                    Config.getSmbdServerHost(), Integer.parseInt(Config.getSmbdServerPort()),
+                    Config.getServerPrivateKeyLocalPath(1));
+        } else {
+            logger.error("Connection method is not specified properly. Use 'serverConnectingMethod' variable"
+                    + " in <this_environment>.properties file to specify this.");
+        }
+    }
+
 
     @Given("I set connection with SMBD server")
     public void iSetConnectionWithSmbdServer() {
@@ -372,5 +410,32 @@ public class RemoteServerStepDefs {
         boolean fileDisappeared = remoteServerOperations.waitForFileToDisappearInRemoteDirectory(remoteDirectoryPath,
                 fileName, seconds);
         assertWithMessage("File " + fileName + " still EXISTS.").that(fileDisappeared).isTrue();
+    }
+
+    @Then("I assert that all required server connections were established")
+    public void iAssertThatAllRequiredServerConnectionsWereEstablished() {
+        boolean result = true;
+        StringBuilder message = new StringBuilder("Established connections: \n");
+        if (scenarioDataContainer.getValue("BATCH").equals("connection required")) {
+            message.append("BATCH: SUCCESS\n");
+        } else {
+            message.append("BATCH: FAIL\n");
+            result = false;
+        }
+        if (scenarioDataContainer.getValue("RT").equals("connection required")) {
+            message.append("RT: SUCCESS\n");
+        } else {
+            message.append("RT: FAIL\n");
+            result = false;
+        }
+        if (scenarioDataContainer.getValue("SMBD").equals("connection required")) {
+            message.append("SMBD: SUCCESS\n");
+        } else {
+            message.append("SMBD: FAIL\n");
+            result = false;
+        }
+        logger.info(message);
+        Allure.addAttachment("Servers connections details", message.toString());
+        assertWithMessage(String.valueOf(message)).that(result).isTrue();
     }
 }

@@ -601,7 +601,7 @@ public class TestFilesStepDefs {
     @Given("I set connection with BATCH server")
     public void iSetConnectionWithBatchServer() {
         remoteServerOperations.setConnectionUsingSshKey(Config.getBatchServerUserName(1), Config.getBatchServerHost(1),
-                Integer.parseInt(Config.getBatchServerPort(1)), Config.getBatchServerPrivateKeyLocalPath(1));
+                Integer.parseInt(Config.getBatchServerPort(1)), Config.getServerPrivateKeyLocalPath(1));
     }
 
     @Given("I set SFTP Channel connection with BATCH server")

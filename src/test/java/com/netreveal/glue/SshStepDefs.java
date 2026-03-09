@@ -22,7 +22,7 @@ public class SshStepDefs {
     private String username = Config.getBatchServerUserName(1);
     private String host = Config.getBatchServerHost(1);
     private int port = Integer.parseInt(Config.getBatchServerPort(1));
-    private String privateKeyPath = Config.getBatchServerPrivateKeyLocalPath(1);
+    private String privateKeyPath = Config.getServerPrivateKeyLocalPath(1);
     private String response;
 
     /**

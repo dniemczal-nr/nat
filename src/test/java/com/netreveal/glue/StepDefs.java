@@ -57,6 +57,11 @@ public class StepDefs {
         versionDetailsPage.saveAllVersionDetailsToScenarioDataContainer();
     }
 
+    @When("I store key {string} with value {string} in Scenario Data Container")
+    public void iStoreKeyWithValueInScenarioDataContainer(String key, String value) {
+        scenarioDataContainer.putValue(key, value);
+    }
+
     @Then("I assert that Home header is available")
     public void iAssertThatHomeHeaderIsAvailable() {
         homePage = HomePage.initHomePage();
@@ -100,7 +105,7 @@ public class StepDefs {
             list.add(dbDate);
             list.add(clientBuildDate);
             list.add(coreBuildDate);
-            String theYoungestDate = utils.getYoungestDate(list).substring(0,16);
+            String theYoungestDate = utils.getYoungestDate(list).substring(0, 16);
             scenarioDataContainer.putValue("dateOfLastQaBuild", theYoungestDate);
             logger.info("Last NetReveal environment date build: " + theYoungestDate);
             Allure.addAttachment("Last NetReveal environment date build", theYoungestDate);

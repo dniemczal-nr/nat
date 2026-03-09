@@ -68,6 +68,7 @@ public class RemoteServerOperations {
 
         try {
             session.connect();
+            scenarioDataContainer.putValue(host, "connected");
         } catch (JSchException e) {
             throw new RuntimeException("Failed to connect SSH session: " + e.getMessage(), e);
         }
@@ -327,7 +328,7 @@ public class RemoteServerOperations {
                 if (connectionMethod.equals("key")) {
                     setConnectionUsingSshKey(Config.getBatchServerUserName(batchServerNo),
                             Config.getAppHostName(), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
-                            Config.getBatchServerPrivateKeyLocalPath(batchServerNo));
+                            Config.getServerPrivateKeyLocalPath(batchServerNo));
                 } else {
                     logger.error("Connection method is not specified properly. Use 'batchServerConnectingMethod' variable"
                             + " in <this_environment>.properties file to specify this.");
@@ -335,14 +336,14 @@ public class RemoteServerOperations {
                 break;
             case "RT":
                 if (connectionMethod.equals("password")) {
-                    setConnectionUsingPassword(Config.getBatchServerUserName(batchServerNo),
-                            Config.getRtHostName(), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
-                            Config.getBatchServerPassword(batchServerNo));
+                    setConnectionUsingPassword(Config.getRtServerUserName(),
+                            Config.getRtServerHost(), Integer.parseInt(Config.getRtServerPort()),
+                            Config.getRtServerPassword());
                 }
                 if (connectionMethod.equals("key")) {
-                    setConnectionUsingSshKey(Config.getBatchServerUserName(batchServerNo),
-                            Config.getRtHostName(), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
-                            Config.getBatchServerPrivateKeyLocalPath(batchServerNo));
+                    setConnectionUsingSshKey(Config.getRtServerUserName(),
+                            Config.getRtServerHost(), Integer.parseInt(Config.getRtServerPort()),
+                            Config.getServerPrivateKeyLocalPath(batchServerNo));
                 } else {
                     logger.error("Connection method is not specified properly. Use 'batchServerConnectingMethod' variable"
                             + " in <this_environment>.properties file to specify this.");
@@ -357,7 +358,7 @@ public class RemoteServerOperations {
                 if (connectionMethod.equals("key")) {
                     setConnectionUsingSshKey(Config.getBatchServerUserName(batchServerNo),
                             Config.getBatchServerHost(batchServerNo), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
-                            Config.getBatchServerPrivateKeyLocalPath(batchServerNo));
+                            Config.getServerPrivateKeyLocalPath(batchServerNo));
                 } else {
                     logger.error("Connection method is not specified properly. Use 'batchServerConnectingMethod' variable"
                             + " in <this_environment>.properties file to specify this.");
@@ -365,14 +366,14 @@ public class RemoteServerOperations {
                 break;
             case "SMBD":
                 if (connectionMethod.equals("password")) {
-                    setConnectionUsingPassword(Config.getBatchServerUserName(batchServerNo),
-                            Config.getSmbdServerHost(), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
-                            Config.getBatchServerPassword(batchServerNo));
+                    setConnectionUsingPassword(Config.getSmbdServerUserName(),
+                            Config.getSmbdServerHost(), Integer.parseInt(Config.getSmbdServerPort()),
+                            Config.getSmbdServerPassword());
                 }
                 if (connectionMethod.equals("key")) {
-                    setConnectionUsingSshKey(Config.getBatchServerUserName(batchServerNo),
-                            Config.getSmbdServerHost(), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
-                            Config.getBatchServerPrivateKeyLocalPath(batchServerNo));
+                    setConnectionUsingSshKey(Config.getSmbdServerUserName(),
+                            Config.getSmbdServerHost(), Integer.parseInt(Config.getSmbdServerPort()),
+                            Config.getServerPrivateKeyLocalPath(batchServerNo));
                 } else {
                     logger.error("Connection method is not specified properly. Use 'batchServerConnectingMethod' variable"
                             + " in <this_environment>.properties file to specify this.");
@@ -428,14 +429,14 @@ public class RemoteServerOperations {
         switch (nodeName) {
             case "RT":
                 if (connectionMethod.equals("password")) {
-                    setConnectionUsingPassword(Config.getBatchServerUserName(batchServerNo),
-                            Config.getRtHostName(), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
-                            Config.getBatchServerPassword(batchServerNo));
+                    setConnectionUsingPassword(Config.getRtServerUserName(),
+                            Config.getRtServerHost(), Integer.parseInt(Config.getRtServerPort()),
+                            Config.getRtServerPassword());
                 }
                 if (connectionMethod.equals("key")) {
-                    setConnectionUsingSshKey(Config.getBatchServerUserName(batchServerNo),
-                            Config.getRtHostName(), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
-                            Config.getBatchServerPrivateKeyLocalPath(batchServerNo));
+                    setConnectionUsingSshKey(Config.getRtServerUserName(),
+                            Config.getRtServerHost(), Integer.parseInt(Config.getRtServerPort()),
+                            Config.getServerPrivateKeyLocalPath(batchServerNo));
                 } else {
                     logger.error("Connection method is not specified properly. Use 'batchServerConnectingMethod' variable"
                             + " in <this_environment>.properties file to specify this.");
@@ -451,7 +452,7 @@ public class RemoteServerOperations {
                 if (connectionMethod.equals("key")) {
                     setConnectionUsingSshKey(Config.getBatchServerUserName(batchServerNo),
                             Config.getBatchServerHost(batchServerNo), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
-                            Config.getBatchServerPrivateKeyLocalPath(batchServerNo));
+                            Config.getServerPrivateKeyLocalPath(batchServerNo));
                 } else {
                     logger.error("Connection method is not specified properly. Use 'batchServerConnectingMethod' variable"
                             + " in <this_environment>.properties file to specify this.");
@@ -511,7 +512,7 @@ public class RemoteServerOperations {
         if (connectionMethod.equals("key")) {
             setConnectionUsingSshKey(Config.getBatchServerUserName(batchServerNo),
                     Config.getAppHostName(), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
-                    Config.getBatchServerPrivateKeyLocalPath(batchServerNo));
+                    Config.getServerPrivateKeyLocalPath(batchServerNo));
         } else {
             logger.error("Connection method is not specified properly. Use 'batchServerConnectingMethod' variable"
                     + " in <this_environment>.properties file to specify this.");

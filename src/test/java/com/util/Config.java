@@ -290,8 +290,20 @@ public class Config {
         return appPort != null ? appPort : getProperty(sAppPort, false);
     }
 
-    public static String getRtHostName() {
+    public static String getRtServerHost() {
         return getProperty(sRtServerHost, false);
+    }
+
+    public static String getRtServerUserName() {
+        return getProperty(sRtServerUserName, false);
+    }
+
+    public static String getRtServerPassword() {
+        return getProperty(sRtServerPassword, false);
+    }
+
+    public static String getSmbdServerPassword() {
+        return getProperty(sSmbdServerPassword, false);
     }
 
 
@@ -423,13 +435,13 @@ public class Config {
         return getProperty(sSmbdServerHost, false);
     }
 
-    public static String getBatchServerPrivateKeyLocalPath(int batchServerNo) {
-        switch (batchServerNo) {
+    public static String getServerPrivateKeyLocalPath(int serverNo) {
+        switch (serverNo) {
             case 2:
                 return getProperty(sBatchServerPrivateKeyLocalPath2, false);
             case 1:
             default:
-                return getProperty(sBatchServerPrivateKeyLocalPath, false);
+                return getProperty(sServerPrivateKeyLocalPath, false);
         }
     }
 
@@ -455,6 +467,10 @@ public class Config {
             default:
                 return getProperty(sBatchServerPort, false);
         }
+    }
+
+    public static String getRtServerPort() {
+        return getProperty(sRtServerPort, false);
     }
 
     public static String getSmbdServerPort() {

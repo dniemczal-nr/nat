@@ -60,7 +60,7 @@ public class Constants {
     public static final String sServerConnectingMethod = "serverConnectingMethod";
     public static final String sBatchServerUserName = "batchServerUserName";
     public static final String sBatchServerHost = "batchServerHost";
-    public static final String sBatchServerPrivateKeyLocalPath = "batchServerPrivateKeyLocalPath";
+    public static final String sServerPrivateKeyLocalPath = "serverPrivateKeyLocalPath";
     public static final String sBatchServerPassword = "sBatchServerPassword";
     public static final String sBatchServerPassword2 = "sBatchServerPassword2";
     public static final String sBatchServerPort = "batchServerPort";
@@ -81,11 +81,17 @@ public class Constants {
     public static final String sBatchServerPort3 = "batchServerPort3";
 
     public static final String sRtServerHost = "rtServerHost";
+    public static final String sRtServerUserName = "rtServerUserName";
+
+    public static final String sRtServerPassword = "rtServerPassword";
+
+    public static final String sSmbdServerPassword = "smbdServerPassword";
 
     public static final String sSmbdServerUserName = "smbdServerUserName";
     public static final String sSmbdServerHost = "smbdServerHost";
     public static final String sSmbdServerPrivateKeyLocalPath = "smbdServerPrivateKeyLocalPath";
     public static final String sSmbdServerPort = "smbdServerPort";
+    public static final String sRtServerPort = "rtServerPort";
 
     public static final String sIgsServerUserName = "igsServerUserName";
     public static final String sIgsServerHost = "igsServerHost";
@@ -118,7 +124,6 @@ public class Constants {
     public static final String sEnvironmentDependentDataFolderPath = sTestDataFolderPath + "/environmentDependentData";
     public static final String sInsuranceAmlDetectionFolderPath = "/amlDetection/insuranceAmlDetection";
     public static final String sHomeDir = "/home";
-
 
 
     //CROSS ENVIRONMENT DATA
