@@ -4,7 +4,6 @@
 @2.9_regression
 @full_regression
 @cdd_regression
-  @tz_testing
 
 Feature: [VMNRUPGRX-5524] Customer is being rescored for the AML Alert status 'Closed as Non Suspicious'.
 
