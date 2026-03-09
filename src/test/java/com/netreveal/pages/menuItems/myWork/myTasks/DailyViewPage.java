@@ -79,23 +79,28 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     public boolean isNewTaskPresent() {
         String sampleText = scenarioDataContainer.getValue("sampleText");
         String path = "//td[contains(@class,'Task')]//a[contains(text(),'" + sampleText + "')]";
-        boolean isNextPagePresent = utils.isElementPresent(nextPageButton);
-        if (!isNextPagePresent) {
-            return utils.isElementPresent(By.xpath(path));
-        } else {
-            while (isNextPagePresent) {
-                utils.isElementPresent(By.xpath(path));
+
+        // First check current page
+        if (utils.isElementPresent(By.xpath(path))) {
+            return true;
+        }
+
+        // Then check next pages if they exist
+        while (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
+            try {
+                nextPageButton.click();
+                waits.waitForElementInvisibility(loading);
+
                 if (utils.isElementPresent(By.xpath(path))) {
-                    return utils.isElementPresent(By.xpath(path));
+                    return true;
                 }
-                if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
-                    nextPageButton.click();
-                    waits.waitForElementInvisibility(loading);
-                }
-                isNextPagePresent = utils.isElementPresent(nextPageButton);
+            } catch (Exception e) {
+                // If click fails, stop pagination
+                break;
             }
         }
-        return utils.isElementPresent(By.xpath(path));
+
+        return false;
     }
 
     public void selectFirstAvailableTask() {

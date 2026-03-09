@@ -85,22 +85,27 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
         String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
 
-        boolean isNextPagePresent = utils.isElementPresent(nextPageButton);
-        if (!isNextPagePresent) {
-            return utils.isElementPresent(By.xpath(path));
-        } else {
-            while (isNextPagePresent) {
+        // First check current page
+        if (utils.isElementPresent(By.xpath(path))) {
+            return true;
+        }
+
+        // Then check next pages if they exist
+        while (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
+            try {
+                nextPageButton.click();
+                Thread.sleep(2000);
+
                 if (utils.isElementPresent(By.xpath(path))) {
-                    return utils.isElementPresent(By.xpath(path));
+                    return true;
                 }
-                if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
-                    nextPageButton.click();
-                    Thread.sleep(2000);
-                }
-                isNextPagePresent = utils.isElementPresent(nextPageButton);
+            } catch (Exception e) {
+                // If click fails, stop pagination
+                break;
             }
         }
-        return utils.isElementPresent(By.xpath(path));
+
+        return false;
     }
 
     public void getTaskDescriptionFromFirstAvailableTask() {
