@@ -82,11 +82,22 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     }
 
     public boolean isNewTaskPresent() throws InterruptedException {
-        String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+        String sampleText = scenarioDataContainer.getValue("sampleText");
+
+        // Wait for page to load
+        Thread.sleep(1000);
+
+        // More precise XPath for Overdue Tasks
+        String path = "//td[contains(@class,'overdueUrlLink')]//a[contains(text(),'" + sampleText + "')]";
 
         // First check current page
         if (utils.isElementPresent(By.xpath(path))) {
+            return true;
+        }
+
+        // Fallback to more general XPath if specific one doesn't work
+        String generalPath = "//td[contains(@class,'Task')]//a[contains(text(),'" + sampleText + "')]";
+        if (utils.isElementPresent(By.xpath(generalPath))) {
             return true;
         }
 
@@ -96,7 +107,7 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
                 nextPageButton.click();
                 Thread.sleep(2000);
 
-                if (utils.isElementPresent(By.xpath(path))) {
+                if (utils.isElementPresent(By.xpath(path)) || utils.isElementPresent(By.xpath(generalPath))) {
                     return true;
                 }
             } catch (Exception e) {

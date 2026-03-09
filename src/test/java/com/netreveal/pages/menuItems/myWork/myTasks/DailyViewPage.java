@@ -78,10 +78,21 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
 
     public boolean isNewTaskPresent() {
         String sampleText = scenarioDataContainer.getValue("sampleText");
-        String path = "//td[contains(@class,'Task')]//a[contains(text(),'" + sampleText + "')]";
+
+        // Wait for page to load
+        waits.waitForElementInvisibility(loading);
+
+        // More precise XPath for Daily Tasks
+        String path = "//td[contains(@class,'TaskDaily')]//a[contains(text(),'" + sampleText + "')]";
 
         // First check current page
         if (utils.isElementPresent(By.xpath(path))) {
+            return true;
+        }
+
+        // Fallback to more general XPath if specific one doesn't work
+        String generalPath = "//td[contains(@class,'Task')]//a[contains(text(),'" + sampleText + "')]";
+        if (utils.isElementPresent(By.xpath(generalPath))) {
             return true;
         }
 
@@ -91,7 +102,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
                 nextPageButton.click();
                 waits.waitForElementInvisibility(loading);
 
-                if (utils.isElementPresent(By.xpath(path))) {
+                if (utils.isElementPresent(By.xpath(path)) || utils.isElementPresent(By.xpath(generalPath))) {
                     return true;
                 }
             } catch (Exception e) {
