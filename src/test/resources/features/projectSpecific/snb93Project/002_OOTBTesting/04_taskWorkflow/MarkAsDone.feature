@@ -16,17 +16,17 @@ Feature:  Permissions - 174 - Tasks - Mark as Done
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "My Work->My Tasks->Daily View"
-    And I create a new Daily Task if there is no Daily Task added on Daily Tasks Page
+    And I create a new Daily Task on Daily Tasks Page
     And I mark created task as done on Daily Tasks Page
     Then I assert that created task is marked as "Done" on Daily Tasks Page
     When I am on Main Menu
     And I open menu item: "My Work->My Tasks->Weekly View"
-    And I create a new Weekly Task if there is no Weekly Task added on Weekly Tasks Page
+    And I create a new Weekly Task on Weekly Tasks Page
     And I mark created Weekly task as done on Weekly Tasks Page
     Then I assert that created Weekly Task is marked as "Done" on Weekly Tasks Page
     When I am on Main Menu
     And I open menu item: "My Work->My Tasks->Overdue"
-    And I create a new Overdue Task if there is no Overdue Task added on Overdue Tasks Page
+    And I create a new Overdue Task on Overdue Tasks Page
     And I mark created overdue task as done on Overdue Tasks Page
     Then I assert that created task is deleted on Overdue Task Page
     Then I am logging out

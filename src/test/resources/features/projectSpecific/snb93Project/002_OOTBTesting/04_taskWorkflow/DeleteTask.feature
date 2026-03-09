@@ -17,17 +17,17 @@ Feature:  Permissions - 175 - Tasks - Delete Task
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "My Work->My Tasks->Daily View"
-    And I create a new Daily Task if there is no Daily Task added on Daily Tasks Page
+    And I create a new Daily Task on Daily Tasks Page
     And I delete created task using trash icon on Daily Task Page
     Then I assert that created task is deleted on Daily Task Page
     When I am on Main Menu
     And I open menu item: "My Work->My Tasks->Weekly View"
-    And I create a new Weekly Task if there is no Weekly Task added on Weekly Tasks Page
+    And I create a new Weekly Task on Weekly Tasks Page
     And I delete created task using trash icon on Weekly Task Page
-    Then I assert that task is deleted on Weekly Task Page
+    Then I assert that created task is deleted on Weekly Task Page
     When I am on Main Menu
     And I open menu item: "My Work->My Tasks->Overdue"
-    And I create a new Overdue Task if there is no Overdue Task added on Overdue Tasks Page
+    And I create a new Overdue Task on Overdue Tasks Page
     And I delete created task using trash icon on Overdue Task Page
     Then I assert that created task is deleted on Overdue Task Page
     Then I am logging out
