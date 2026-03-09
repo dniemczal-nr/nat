@@ -272,8 +272,10 @@ public class Config {
         return getProperty(sMqServerHost, false);
     }
 
-    public static String getRtLbServerHost() { return getProperty(sRtLbServerHost, false);
+    public static String getRtLbServerHost() {
+        return getProperty(sRtLbServerHost, false);
     }
+
     public static String getFullHostname(String host) {
         switch (host) {
             case "BATCH":
