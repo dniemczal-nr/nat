@@ -3,7 +3,7 @@
 @Live_Monitoring_Detection @Visa_Regression
 Feature: Validate live monitoring detection test
 
-@Visa_Smoke
+@Visa_Smoketest
 @Positive
 Scenario Outline: Validate Live monitoring detection is working as Expected for Jira id "<jiraId>".
   Given I prepare request for live monitoring screening detection:
@@ -70,7 +70,7 @@ Scenario Outline: Validate Live monitoring detection is working as Expected for 
 
 
 @Live_Monitoring_Detection @Visa_Regression
-@Visa_Smoke
+@Visa_Smoketest
 @Positive
 Scenario Outline: Validate Live monitoring Person to Person detection is working as Expected for Jira id "<jiraId>".
 Given I prepare request for live monitoring screening Person to Person detection:
@@ -107,11 +107,11 @@ Given I prepare request for live monitoring screening Person to Person detection
     Examples:
       | jiraId     | scenarioName                      | score   | detectionDescription                     | uniqueTransactionType | uniquePaymentType | uniqueBaseAmt | uniqueRescreeningFlag | uniqueContraPaymentFlag | uniqueEntityType | uniqueId  | uniquePaymentDate | uniqueEntitySubType |
       | VSAML-2187 | B2BCLM07 Person to person Payment | 20000.0 | Person to Person Payment (P2P) 20000.0 - | Original              | P2A               | 20000.00      | false                 | false                   | Payer            | ENTITY001 | 2025-08-01        | INDIVIDUAL          |
-      #| VSAML-2188 | B2BCLM07 Person to person Payment | 50000.0 | Person to Person Payment (P2P) 50000.0 - | Original              | P2W               | 50000.00      | true                  | false                   | Originator       | ENTITY009 | 2025-08-02        | INDIVIDUAL          |
-      #| VSAML-2189 | B2BCLM07 Person to person Payment | 9800.0  | Person to Person Payment (P2P) 9800.0 -  | Original              | S2A               | 9800.00       | false                 | false                   | Beneficiary      | ENTITY009 | 2025-08-03        | UNKNOWN             |
+      | VSAML-2188 | B2BCLM07 Person to person Payment | 50000.0 | Person to Person Payment (P2P) 50000.0 - | Original              | P2W               | 50000.00      | true                  | false                   | Originator       | ENTITY009 | 2025-08-02        | INDIVIDUAL          |
+      | VSAML-2189 | B2BCLM07 Person to person Payment | 9800.0  | Person to Person Payment (P2P) 9800.0 -  | Original              | S2A               | 9800.00       | false                 | false                   | Beneficiary      | ENTITY009 | 2025-08-03        | UNKNOWN             |
 
 @Live_Monitoring_Detection @Visa_Regression
-@Visa_Smoke
+@Visa_Smoketest
 @Positive
 Scenario Outline: Validate Live monitoring Sanctioned Countries detection is working as Expected for Jira id "<jiraId>".
 Given I prepare request for live monitoring screening Sanctioned Countries detection:
@@ -155,7 +155,7 @@ Given I prepare request for live monitoring screening Sanctioned Countries detec
 
 
 @Live_Monitoring_Detection @Visa_Regression
-@Visa_Smoke
+@Visa_Smoketest
 @Positive
 Scenario Outline: Validate Live monitoring Prohibited Industry detection is working as Expected for Jira id "<jiraId>".
 Given I prepare request for live monitoring screening Prohibited Industry detection:
