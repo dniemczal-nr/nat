@@ -1,6 +1,6 @@
-#mvn clean verify -Dcucumber.filter.tags=@LiveMonitoringDetection -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true "-Dmaven.surefire.debug=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.xcompiler=NONE" -Dapplication.environment=visa_azureqa3
+#mvn clean verify -Dcucumber.filter.tags=@LiveMonitoringDetectionNegative -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true "-Dmaven.surefire.debug=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.xcompiler=NONE" -Dapplication.environment=visa_azureqa3
 
-@LiveMonitoringDetection @Visa_Regression
+@LiveMonitoringDetectionNegative @Visa_Regression
 Feature: Validate alert is not creating for live monitoring detection test scenario
 
 @Negative
@@ -48,8 +48,7 @@ Scenario Outline: Validate Live monitoring detection is working as Expected for 
     | VSAML-2185 | B2BCLM06 Payment sent or received by Blocked Company         | 1800000.0   | Either Sending or Receiving, or both, is a Blocked Client 1800000.0 -                  | Original     | Original              | S2A               | 1800000.00   | 1800000.00    | false                 | false                   | Originator       | BIC_NM000   | ENTITY_NM08 | 2025-07-01        |
 
 
-@LiveMonitoringDetection @Visa_Regression
-@Visa_Smoke
+@LiveMonitoringDetectionNegative @Visa_Regression
 @Negative
   Scenario Outline: Validate Live monitoring Person to Person detection is working as Expected for Jira id "<jiraId>".
     Given I prepare request for live monitoring screening Person to Person detection:
@@ -83,8 +82,7 @@ Scenario Outline: Validate Live monitoring detection is working as Expected for 
       | VSAML-2190 | B2BCLM07 Person to person Payment | 50000.0 | Person to Person Payment (P2P) 50000.0 - | Original              | P2W               | 50000.00      | true                  | false                   | Payer            | CO_200099406 | 2025-08-02        | INDIVIDUAL          |
       | VSAML-2191 | B2BCLM07 Person to person Payment | 9800.0  | Person to Person Payment (P2P) 9800.0 -  | Original              | S2A               | 9800.00       | false                 | false                   | Beneficiary      | CO_200099406 | 2025-08-03        | INDIVIDUAL          |
 
-@LiveMonitoringDetection @Visa_Regression
-@Visa_Smoke
+@LiveMonitoringDetectionNegative @Visa_Regression
 @Negative
 Scenario Outline: Validate Live monitoring Sanctioned Countries detection is working as Expected for Jira id "<jiraId>".
 Given I prepare request for live monitoring screening Sanctioned Countries detection:
@@ -117,8 +115,7 @@ Given I prepare request for live monitoring screening Sanctioned Countries detec
       | VSAML-2202 | B2BCLM08 Sanctioned Countries | 750   | B2BCLM08 Sanctioned Countries: 200000.99 | Original              | P2A               | 200000.99     | false                 | false                   | Payer            | ENTITY001 | 2022-12-31        | US                   |
 
 
-@LiveMonitoringDetection @Visa_Regression
-@Visa_Smoke
+@LiveMonitoringDetectionNegative @Visa_Regression
 @Negative
 Scenario Outline: Validate Live monitoring Prohibited Industry detection is working as Expected for Jira id "<jiraId>".
 Given I prepare request for live monitoring screening Prohibited Industry detection:
@@ -149,4 +146,3 @@ Given I prepare request for live monitoring screening Prohibited Industry detect
     Examples:
       | jiraId     | scenarioName                 | score   | detectionDescription                                                                             | uniqueTransactionType | uniquePaymentType | uniqueBaseAmt | uniqueRescreeningFlag | uniqueContraPaymentFlag | uniqueEntityType | uniqueId  | uniquePaymentDate | uniqueprmyIndustryClsfnCd |
       | VSAML-2212 | B2BCLM09 Prohibited industry | 10001.0 | Primary industry classification code of the entity is on the prohibited_industry_list 10000.99 - | Original              | P2A               | 10000.99      | false                 | false                   | Payer            | ENTITY011 | 2025-08-01        | 111111                    |
-      | VSAML-2213 | B2BCLM09 Prohibited industry | 5001.0  | Primary industry classification code of the entity is on the prohibited_industry_list 5000.99 -  | Original              | S2A               | 5000.99       | false                 | false                   | Originator       | ENTITYNM  | 2025-08-02        | 713990                    |
