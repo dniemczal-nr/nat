@@ -11,6 +11,7 @@ import com.util.Config;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import io.qameta.allure.Allure;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -416,7 +417,9 @@ public class TestFilesStepDefs {
             content = content.equals("CURRENT LOCAL TIME") ? now : content;
             String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
             testDataHandler.createNewTextFile(localTestFilesPath, fileName, content);
-            logger.info(">>> Flag file created: " + fileName + " <<<");
+            String msg = ">>> Flag file created: " + fileName + " <<<";
+            Allure.addAttachment("details", msg);
+            logger.info(msg);
         }
     }
 
