@@ -3,7 +3,7 @@
 #@AIB_WLM_Screens_Regression
 @EAUV9-1191c
 
-Feature: WLM - 1191c - Alert - "Disprove" action on "Under Investigation" Alert Alert Page
+Feature: WLM workflow - 1191c - Alert - "Disprove" action on "Under Investigation" Alert Alert Page
 
   Background:
     Given I open NetReveal Environment

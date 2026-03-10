@@ -3,7 +3,7 @@
 #@AIB_WLM_Screens_Regression
 @EAUV9-1191
 
-Feature: WLM - 1191 - Alert - User can perform "Match" and "Confirm" action on Alert Page
+Feature: WLM workflow - 1191 - Alert - User can perform "Match" and "Confirm" action on Alert Page
 
   Background:
     Given I open NetReveal Environment

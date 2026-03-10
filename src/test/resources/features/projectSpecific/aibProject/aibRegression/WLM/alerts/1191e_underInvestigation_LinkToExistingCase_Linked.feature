@@ -3,7 +3,7 @@
 #@AIB_WLM_Screens_Regression
 @EAUV9-1191e
 
-Feature: WLM - 1191e - Alert - User can perform "Link to Existing Case" action on "Under Investigation" Alert Page
+Feature: WLM workflow - 1191e - Alert - User can perform "Link to Existing Case" action on "Under Investigation" Alert Page
 
   Background:
     Given I open NetReveal Environment

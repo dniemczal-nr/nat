@@ -4,7 +4,7 @@
 @EAUV9-1171a
 #@temporaryTag_aib
 
-Feature: WLM - 1171a - Alert - "Disprove", "Match", "Refer", "Assign" actions visibility on "New" Alert Page
+Feature: WLM workflow - 1171a - Alert - "Disprove", "Match", "Refer", "Assign" actions visibility on "New" Alert Page
 
   Background:
     Given I open NetReveal Environment

@@ -3,7 +3,7 @@
 @AIB_WLM_Screens_Regression
 @EAUV9-1171b
 
-Feature: WLM - 1171b - Alert - "Disprove" action on "New" Alert Alert Page
+Feature: WLM workflow - 1171b - Alert - "Disprove" action on "New" Alert Alert Page
 
   Background:
     Given I open NetReveal Environment

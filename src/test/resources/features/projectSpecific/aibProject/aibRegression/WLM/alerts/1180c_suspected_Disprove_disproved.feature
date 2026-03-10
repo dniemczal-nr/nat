@@ -3,7 +3,7 @@
 @AIB_WLM_Screens_Regression
 @EAUV9-1180c
 
-Feature: WLM - 1180c - Alert - User can perform "Disprove" action on "Suspected" Alert Page
+Feature: WLM workflow - 1180c - Alert - User can perform "Disprove" action on "Suspected" Alert Page
 
   Background:
     Given I open NetReveal Environment

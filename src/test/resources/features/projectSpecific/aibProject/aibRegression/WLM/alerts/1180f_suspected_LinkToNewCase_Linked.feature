@@ -3,7 +3,7 @@
 @AIB_WLM_Screens_Regression
 @EAUV9-1180f
 
-Feature: WLM - 1180f - Alert - User can perform "Link to New Case" action on "Suspected" Alert Page
+Feature: WLM workflow - 1180f - Alert - User can perform "Link to New Case" action on "Suspected" Alert Page
 
   Background:
     Given I open NetReveal Environment

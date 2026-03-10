@@ -3,7 +3,7 @@
 @AIB_WLM_Screens_Regression
 @EAUV9-1171e
 
-Feature: WLM - 1171e - Alert - User can perform "Assign" action on Alert Page
+Feature: WLM workflow - 1171e - Alert - User can perform "Assign" action on Alert Page
 
   Background:
     Given I open NetReveal Environment

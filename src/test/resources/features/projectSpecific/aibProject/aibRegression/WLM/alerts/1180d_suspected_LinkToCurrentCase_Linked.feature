@@ -3,7 +3,7 @@
 @AIB_WLM_Screens_Regression
 @EAUV9-1180d
 
-Feature: WLM - 1180d - Alert - User can perform "Link to Current Case" action on "Suspected" Alert Page
+Feature: WLM workflow - 1180d - Alert - User can perform "Link to Current Case" action on "Suspected" Alert Page
 
   Background:
     Given I open NetReveal Environment

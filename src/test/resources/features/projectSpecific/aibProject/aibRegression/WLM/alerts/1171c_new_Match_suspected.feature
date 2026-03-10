@@ -3,7 +3,7 @@
 @AIB_WLM_Screens_Regression
 @EAUV9-1171c
 
-Feature: WLM - 1171c - Alert - User can perform "Match" action on "New" Alert Page
+Feature: WLM workflow - 1171c - Alert - User can perform "Match" action on "New" Alert Page
 
   Background:
     Given I open NetReveal Environment

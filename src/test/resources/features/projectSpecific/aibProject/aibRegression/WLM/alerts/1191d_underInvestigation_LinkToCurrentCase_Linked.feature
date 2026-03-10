@@ -3,7 +3,7 @@
 #@AIB_WLM_Screens_Regression
 @EAUV9-1191d
 
-Feature: WLM - 1191d - Alert - User can perform "Link to Current Case" action on "Under Investigation" Alert Page
+Feature: WLM workflow - 1191d - Alert - User can perform "Link to Current Case" action on "Under Investigation" Alert Page
 
   Background:
     Given I open NetReveal Environment

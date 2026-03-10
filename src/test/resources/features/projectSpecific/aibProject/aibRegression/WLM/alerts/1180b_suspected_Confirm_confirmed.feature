@@ -3,7 +3,7 @@
 @AIB_WLM_Screens_Regression
 @EAUV9-1180b
 
-Feature: WLM - 1180b - Alert - User can perform "Confirm" action on "Suspected" Alert Page
+Feature: WLM workflow - 1180b - Alert - User can perform "Confirm" action on "Suspected" Alert Page
 
   Background:
     Given I open NetReveal Environment

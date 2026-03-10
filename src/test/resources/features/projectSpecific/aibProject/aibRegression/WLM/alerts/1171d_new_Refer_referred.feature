@@ -3,7 +3,7 @@
 @AIB_WLM_Screens_Regression
 @EAUV9-1171d
 
-Feature: WLM - 1171d - Alert - WLM Investigator can perform "Refer" action on Alert Page
+Feature: WLM workflow - 1171d - Alert - WLM Investigator can perform "Refer" action on Alert Page
 
   Background:
     Given I open NetReveal Environment

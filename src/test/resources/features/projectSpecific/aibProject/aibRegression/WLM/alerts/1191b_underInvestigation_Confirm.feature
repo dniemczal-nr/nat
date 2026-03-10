@@ -3,7 +3,7 @@
 #@AIB_WLM_Screens_Regression
 @EAUV9-1191b
 
-Feature: WLM - 1191b - Alert - User can perform "Confirm" action on "Under Investigation" Alert Page
+Feature: WLM workflow - 1191b - Alert - User can perform "Confirm" action on "Under Investigation" Alert Page
 
   Background:
     Given I open NetReveal Environment

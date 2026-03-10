@@ -3,7 +3,7 @@
 @AIB_WLM_Screens_Regression
 @prepareWlmAlerts
 
-Feature: WLM - 0 - Alert - Prepare initial alerts statuses
+Feature: WLM workflow - 0 - Alert - Prepare initial alerts statuses
 
   Background:
     Given I open NetReveal Environment

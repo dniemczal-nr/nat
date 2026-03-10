@@ -3,7 +3,7 @@
 @AIB_WLM_Screens_Regression
 @EAUV9-1180a
 
-Feature: WLM - 1180a - Alert - "Disprove", "Link to Current Case", "Link to Existing Case", "Link to New Case", "Confirm" actions visibility on "Suspected" Alert Page
+Feature: WLM workflow - 1180a - Alert - "Disprove", "Link to Current Case", "Link to Existing Case", "Link to New Case", "Confirm" actions visibility on "Suspected" Alert Page
 
   Background:
     Given I open NetReveal Environment
