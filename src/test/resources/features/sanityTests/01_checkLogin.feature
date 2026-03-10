@@ -3,6 +3,7 @@
 @NetReveal
 @NetRevealSanity
 @NetRevealLogin
+@Test123
 
 Feature: NetReveal login permission procedure tests per user
 
@@ -17,5 +18,6 @@ Feature: NetReveal login permission procedure tests per user
 
     @OOTB_Sanity
     Examples:
-      | user  |
-      | admin |
+      | user      |
+      | admin     |
+      | test_aml1 |
