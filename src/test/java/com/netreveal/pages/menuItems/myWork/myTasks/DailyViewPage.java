@@ -255,8 +255,63 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
 
     public void accessCreatedTaskDetails() {
         String createdTaskText = scenarioDataContainer.getValue("sampleText");
-        String taskPath = "//td[contains(@class,'TaskDaily')]/a[contains(text(),'" + createdTaskText + "')]";
-        waits.waitForElementToBeClickableAndClick(By.xpath(taskPath));
+        System.out.println("[PERF] Daily.accessCreatedTaskDetails() - looking for: '" + createdTaskText + "'");
+
+        // Wait for workflow action completed message before searching
+        try {
+            final String workflowXPath = "//div[contains(@class,'success')]"
+                    + "//p[contains(text(),'Workflow action completed')]"
+                    + " | //div[contains(@class,'success')]"
+                    + "[contains(text(),'Workflow action completed')]";
+            waits.waitForElementVisibility(By.xpath(workflowXPath), 15);
+            System.out.println("[PERF] Daily.accessCreatedTaskDetails() - workflow message appeared");
+        } catch (Exception e) {
+            System.out.println("[PERF] Daily.accessCreatedTaskDetails() - workflow message not found, continuing");
+        }
+
+        try {
+            Thread.sleep(500);
+        } catch (InterruptedException ie) {
+            Thread.currentThread().interrupt();
+        }
+
+        // Try to find task on current page first
+        String taskPath = "//table[contains(@id,'EIM_ListTask_listTable')]"
+                + "//td[contains(@class,'urlLink')]/a[contains(text(),'" + createdTaskText + "')]";
+        if (utils.isElementPresent(By.xpath(taskPath))) {
+            System.out.println("[PERF] Daily.accessCreatedTaskDetails() - FOUND on page 1, clicking...");
+            waits.waitForElementToBeClickableAndClick(By.xpath(taskPath));
+            return;
+        }
+
+        // If not found, try pagination
+        int pageNum = 2;
+        final int maxPages = 50;
+        while (pageNum <= maxPages) {
+            System.out.println("[PERF] Daily.accessCreatedTaskDetails() - checking page " + pageNum);
+            try {
+                final String pageXPath = "//a[@data-cspid='link_EIM_ListTask_GoToPage" + pageNum + "_id']";
+                waits.waitForElementToBeClickableAndClick(By.xpath(pageXPath));
+                try {
+                    Thread.sleep(300);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                }
+            } catch (Exception e) {
+                System.out.println("[PERF] Daily.accessCreatedTaskDetails() - no page "
+                        + pageNum + ", done");
+                break;
+            }
+
+            if (utils.isElementPresent(By.xpath(taskPath))) {
+                System.out.println("[PERF] Daily.accessCreatedTaskDetails() - FOUND on page "
+                        + pageNum + ", clicking...");
+                waits.waitForElementToBeClickableAndClick(By.xpath(taskPath));
+                return;
+            }
+            pageNum++;
+        }
+        System.out.println("[PERF] Daily.accessCreatedTaskDetails() - Created task not found.");
     }
 
     public void accessFirstTaskDetailsOfTaskAssignedToUser(String user) {

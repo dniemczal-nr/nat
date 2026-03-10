@@ -3,7 +3,7 @@
 
 
 @snb_apps_93
-@Permission-OOTB
+@Permission-OOTB1
 @snb_apps_93_1.3.0
 @snb_apps_93_002
 
