@@ -12,6 +12,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.Base64;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 
@@ -28,6 +29,7 @@ public class CheckRtTokensStepDefs {
     public void enableValidation() {
         validationEnabled = true;
         logger.debug("RT tokens validation enabled");
+        System.out.println("RT tokens validation enabled");
     }
 
     @When("I request an access token from RT1")
@@ -35,6 +37,7 @@ public class CheckRtTokensStepDefs {
         if (validationEnabled) {
             rt1Token = getTokenFromRt(Config.getRtServerHost(), Config.getRestApiLoginName(), Config.getRestApiPassword());
             logger.debug("RT1 token: {}", rt1Token);
+            System.out.println("RT1 token:" + rt1Token);
         }
     }
 
@@ -43,6 +46,7 @@ public class CheckRtTokensStepDefs {
         if (validationEnabled) {
             rt2Token = getTokenFromRt(Config.getRt2ServerHost(), Config.getRestApiLoginName(), Config.getRestApiPassword());
             logger.debug("RT2 token: {}", rt2Token);
+            System.out.println("RT2 token:" + rt2Token);
         }
     }
 
@@ -51,6 +55,7 @@ public class CheckRtTokensStepDefs {
         if (validationEnabled) {
             rtLbToken = getTokenFromRt(Config.getRtLbServerHost(), Config.getRestApiLoginName(), Config.getRestApiPassword());
             logger.debug("RL-LB token: {}", rtLbToken);
+            System.out.println("RL-LB token:" + rtLbToken);
         }
     }
 
