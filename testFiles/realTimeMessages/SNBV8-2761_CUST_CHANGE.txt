@@ -109,26 +109,6 @@
 				<BusinessClassificationSystem/>
 				<CustomerChannelRemoteFlag/>
 				<AdverseMediaFlag/>
-				<ConnectedParties>
-					<ConnectedParty>
-					<RunTimestamp>20241105035618</RunTimestamp>
-					<CustomerSourceUniqueId>SR-OWN-CUS-18</CustomerSourceUniqueId>
-					<CustomerSourceRefId>SR-OWN-CUS-18</CustomerSourceRefId>
-					<OrgUnitCode>SNBAMLMAIN</OrgUnitCode>
-					<CustomerName>Natsuki Hoshino</CustomerName>
-					<CustomerNameArabic></CustomerNameArabic>
-					<CountryOfResidence>JP</CountryOfResidence>
-					<CountryOfOrigin>JP</CountryOfOrigin>
-					<NationalityCode>JP</NationalityCode>
-					<CustomerTypeCode>P</CustomerTypeCode>
-					<CustomerStatusCode>ACTIVE</CustomerStatusCode>
-					<LinkType>Beneficiary</LinkType>
-					<PercentageOwnership>50</PercentageOwnership>
-					<UltimateBeneficialOwnerFlag>Y</UltimateBeneficialOwnerFlag>
-					<FromTimestamp></FromTimestamp>
-					<ToTimestamp></ToTimestamp>
-					</ConnectedParty>
-				</ConnectedParties>
 			</txn>
 		</Data>
 	</Message>
