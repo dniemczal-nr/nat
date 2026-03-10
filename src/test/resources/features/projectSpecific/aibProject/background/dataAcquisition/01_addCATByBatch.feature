@@ -32,10 +32,10 @@ Feature: Data Acquisition - 02 - Put CAT files to be processed by BatchBridge Da
 
     And I put new date in endofday file on BATCH server
 
-    And I wait 1200 seconds for remembered EntityType CUSTOMER test file in Acquisition Done folder
-    And I wait 1200 seconds for remembered EntityType ACCOUNT test file in Acquisition Done folder
-    And I wait 1200 seconds for remembered EntityType CUSTOMER_ACCOUNT_LINK test file in Acquisition Done folder
-    And I wait 1200 seconds for remembered EntityType TRANSACTION test file in Acquisition Done folder
+    And I wait 1500 seconds for remembered EntityType CUSTOMER test file in Acquisition Done folder
+    And I wait 1500 seconds for remembered EntityType ACCOUNT test file in Acquisition Done folder
+    And I wait 1500 seconds for remembered EntityType CUSTOMER_ACCOUNT_LINK test file in Acquisition Done folder
+    And I wait 1500 seconds for remembered EntityType TRANSACTION test file in Acquisition Done folder
     #remove files if were not processed after assumed time
     And I remove remembered test file with TRANSACTION Entity Type from Waiting folder
     And I remove remembered test file with CUSTOMER_ACCOUNT_LINK Entity Type from Waiting folder

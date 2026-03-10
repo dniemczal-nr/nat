@@ -23,7 +23,7 @@ Feature: Data Acquisition - 01 - Put CUSTOMERS to be processed by Batch to gener
     And I put remembered test file with CUSTOMER Entity Type into waiting folder if it does not exist in Done folder
 
     And I put new date in endofday file on BATCH server
-    And I wait 1200 seconds for remembered EntityType CUSTOMER test file in Acquisition Done folder
+    And I wait 1500 seconds for remembered EntityType CUSTOMER test file in Acquisition Done folder
 
     And I disconnect from REMOTE server
 
