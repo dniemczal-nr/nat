@@ -50,7 +50,7 @@ public class CheckRtTokensStepDefs {
     public void requestTokenFromRtLb() {
         if (validationEnabled) {
             rtLbToken = getTokenFromRt(Config.getRtLbServerHost(), Config.getRestApiLoginName(), Config.getRestApiPassword());
-            logger.debug("RT2 token: {}", rt2Token);
+            logger.debug("RT-LB token: {}", rtLbToken);
         }
     }
 
