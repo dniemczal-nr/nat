@@ -176,6 +176,17 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickSearch();
     }
 
+
+    @When("I am providing and submitting a search criteria in Fraud-Payment view on All Alerts:")
+    public void iAmProvidingAndSubmittingASearchCriteriaInFraudPaymentViewOnAllAlerts(DataTable dataTable) {
+        final String viewType = "Fraud - Payment";
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.changeSearchView(viewType);
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        // Fraud - Payment is non-WLM: use generic All Alerts field filling allAlertsPage.fillAllAlertsFields(list);
+        allAlertsPage.clickSearch();
+    }
+
     @When("^I am providing and submitting a search criteria on All Minor Groups Page:$")
     public void iAmProvidingAndSubmittingASearchCriteriaOnAllMinorGroupsPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
@@ -2960,6 +2971,14 @@ public class GroupWorkStepDefs {
         alertDescriptionMessage = alertDescriptionMessage + " " + ScenarioDataContainer.getInstance().getValue("paymentId");
         System.out.println("Expected alert description message: " + allAlertsPage.getAlertDescriptionPopUpMessage());
         assertThat(allAlertsPage.getAlertDescriptionPopUpMessage().equalsIgnoreCase(alertDescriptionMessage)).isTrue();
+    }
+
+    @Then("I assert that description for a alert message is coming as expected {string}")
+    public void iAssertAlertDescriptionPopup(String alertDescriptionMessage) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        System.out.println("Expected alert description message: " + alertDescriptionMessage);
+        System.out.println("Actual alert description message: " + allAlertsPage.getAlertDescriptionPopUp());
+        assertThat(allAlertsPage.getAlertDescriptionPopUp().equalsIgnoreCase(alertDescriptionMessage)).isTrue();
     }
 
 }
