@@ -2,7 +2,7 @@
 
 @LiveMonitoringDetection @Visa_Regression
 Feature: Validate live monitoring detection test
-@Visa_Smoketest
+
   @Positive
   Scenario Outline: Validate Live monitoring detection is working as Expected for Jira id "<jiraId>".
     Given I prepare request for live monitoring screening detection:
@@ -69,7 +69,7 @@ Feature: Validate live monitoring detection test
 
 
   @LiveMonitoringDetection @Visa_Regression
-  @Visa_Smoketest
+  @Visa_Smoke
   @Positive
   Scenario Outline: Validate Live monitoring Person to Person detection is working as Expected for Jira id "<jiraId>".
     Given I prepare request for live monitoring screening Person to Person detection:
@@ -110,7 +110,7 @@ Feature: Validate live monitoring detection test
       | VSAML-2189 | B2BCLM07 Person to person Payment | 9800.0  | Person to Person Payment (P2P) 9800.0 -  | Original              | S2A               | 9800.00       | false                 | false                   | Beneficiary      | ENTITY009 | 2025-08-03        | UNKNOWN             |
 
   @LiveMonitoringDetection @Visa_Regression
-  @Visa_Smoketest
+
   @Positive
   Scenario Outline: Validate Live monitoring Sanctioned Countries detection is working as Expected for Jira id "<jiraId>".
     Given I prepare request for live monitoring screening Sanctioned Countries detection:
@@ -154,7 +154,7 @@ Feature: Validate live monitoring detection test
 
 
   @LiveMonitoringDetection @Visa_Regression
-  @Visa_Smoketest
+
   @Positive
   Scenario Outline: Validate Live monitoring Prohibited Industry detection is working as Expected for Jira id "<jiraId>".
     Given I prepare request for live monitoring screening Prohibited Industry detection:
