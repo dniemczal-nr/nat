@@ -50,6 +50,9 @@ public class AdHocLookupPage extends CommonNetRevealPage<AdHocLookupPage> {
     @FindBy(xpath = "//input[@name='storeAlert'][@value='TRUE']//following-sibling::label[text()='Yes']")
     private WebElement storeAlertYes;
 
+    @FindBy(xpath = "//span[@class='cs-icon cs-icon-delete']")
+    private WebElement closeButtonOnAlertIdPopup;
+
     public static AdHocLookupPage initAdHocLookupPage() {
         return new AdHocLookupPage().get();
     }
@@ -196,5 +199,9 @@ public class AdHocLookupPage extends CommonNetRevealPage<AdHocLookupPage> {
 
     public boolean isAlertLinkVisibleOnListOfAlertsPopup() {
         return utils.isElementPresent(linkToAlertFromPopup);
+    }
+
+    public void closeAlertIdPopUp() {
+        waits.waitForElementToBeClickableAndClick(closeButtonOnAlertIdPopup);
     }
 }

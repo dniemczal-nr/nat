@@ -2982,6 +2982,15 @@ public class GroupWorkStepDefs {
         assertThat(allAlertsPage.getAlertDescriptionPopUpMessage().equalsIgnoreCase(alertDescriptionMessage)).isTrue();
     }
 
+    @Then("I assert alert id display on Alert Management tab")
+    public void iAssertAlertIdDisplayOnAlertManagementTab() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.getAlertIdFromMainContent();
+        String actualAlertId = ScenarioDataContainer.getInstance().getValue("alertId");
+        String expectedAlertId = ScenarioDataContainer.getInstance().getValue("adhocAlertId");
+        assertThat(actualAlertId.equalsIgnoreCase(expectedAlertId)).isTrue();
+    }
+
     @Then("I assert that description for a alert message is coming as expected {string}")
     public void iAssertAlertDescriptionPopup(String alertDescriptionMessage) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();

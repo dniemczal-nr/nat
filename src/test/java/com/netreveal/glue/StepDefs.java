@@ -234,6 +234,8 @@ public class StepDefs {
             By locator = By.xpath("//td[contains(@class, 'AlertsListPopUp_AlertIdentifier')]/a");
             String text = utils.getTextFromElement(locator);
             scenarioDataContainer.putValue("adhocAlertId", text);
+            adHocLookupPage.closeAlertIdPopUp();
+
         }
     }
 
