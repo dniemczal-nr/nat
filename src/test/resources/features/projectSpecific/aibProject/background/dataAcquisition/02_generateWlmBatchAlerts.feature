@@ -2,7 +2,7 @@
 
 @AIB_GenerateAlerts
 
-Feature: Put data to be processed by BatchBridge Data Acquisition
+Feature: Data Acquisition - 01 - Put CUSTOMERS to be processed by Batch to generate WLM alerts
 
   Scenario Outline: Put CUSTOMERS files to be processed by BatchBridge Data Acquisition
     Given I set connection with 1 BATCH server using proper method according to environment

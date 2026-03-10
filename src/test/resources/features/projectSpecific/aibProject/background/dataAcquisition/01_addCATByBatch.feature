@@ -2,7 +2,7 @@
 
 @BatchAcquisitionAib
 
-Feature: Put data to be processed by BatchBridge Data Acquisition
+Feature: Data Acquisition - 02 - Put CAT files to be processed by BatchBridge Data Acquisition
 
   Scenario Outline: Put CAT files to be processed by BatchBridge Data Acquisition
     Given I get and store in Scenario Container all currently NetReveal Version Details
