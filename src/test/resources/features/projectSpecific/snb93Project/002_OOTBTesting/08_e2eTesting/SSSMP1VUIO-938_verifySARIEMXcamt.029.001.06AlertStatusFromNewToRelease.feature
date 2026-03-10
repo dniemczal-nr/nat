@@ -98,7 +98,7 @@ Feature: SSSMP1VUIO-938 SARIEMX camt.029.001.06 Alert (status from New-to-Releas
       | other_field_values                           | E2EID123                         |
       | other_field_values                           | UETR-456789                      |
       | other_field_values                           | ThrdRmbrAg1 FININST              |
-      | other_field_values                           | SHINING PATH                     |
+      | other_field_values                           | NATIONAL LIBERATION ARMY         |
       | other_field_values                           | OTHERCREDAGT123                  |
       | other_field_values                           | Creditor Main Name               |
       | other_field_values                           | Creditor Contact Name            |

@@ -170,7 +170,7 @@ Feature: SSSMP1VUIO-797 SARIEMX pacs.008.001.09 Alert (status from New-to-Reject
       | debtor_ctryofres                             | SA                                                  |
       | debtor_iban                                  | SA0380000000608010945005                            |
       | debtor_iso2                                  | 94                                                  |
-      | debtor_name                                  | REVOLUTIONARY ORGANIZATION 17 NOVEMBER              |
+      | debtor_name                                  | NATIONAL LIBERATION ARMY                            |
       | debtor_name                                  | SSSMP1VUIO-797 Debtor Contact                       |
       | creditor_agent_acc_currency                  | SAR                                                 |
       | creditor_agent_acc_name                      | SSSMP1VUIO-797 Creditor Agent Account               |
