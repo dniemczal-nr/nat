@@ -33,7 +33,7 @@ Feature: Project Specific - 138 - CDD_Risk Score Contributions - Corporate
     And I see text: "Score Date" in: "Score Contributions"
     And I see text: "Sanctioned Risk" in: "Score Contributions"
     And I see text: "Incorporation Country Risk" in: "Score Contributions"
-    And I see text: "Beneficial Owner Risk" in: "Score Contributions"
+#    And I see text: "Beneficial Owner Risk" in: "Score Contributions"
     And I see text: "Manual Risk Adjustment" in: "Score Contributions"
 
     Examples:

@@ -52,8 +52,8 @@ Feature: Project Specific - 170 - QC WLM Alert - updates to Assign workflow acti
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
     When I click icon button with hint: "Alert Audit Log"
     Then I assert that following keys and values are present in audit log entries on Case Audit Log page:
-      | Action       | Performed By       | Status Before    | Status After           |
-      | Assign       | <performed by>     | New              | New                    |
+      | Action | Performed By       | Status Before | Status After |
+      | Assign | test-wlmsupervisor | New           | New          |
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I make sure that select view is set to "Watch List Manager" on All Alerts Page
@@ -82,5 +82,5 @@ Feature: Project Specific - 170 - QC WLM Alert - updates to Assign workflow acti
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
 
     Examples:
-      | user               | id | performed by       | status | key actions      |
-      | test-wlmsupervisor |    | test-wlmsupervisor | New    | New: Key Actions |
+      | user               | id | status | key actions      |
+      | test-wlmsupervisor |    | New    | New: Key Actions |

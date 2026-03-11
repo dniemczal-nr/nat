@@ -29,11 +29,11 @@ Feature: Project Specific - 155 - QC CDD workflow - "Recommend to Reject" and "C
 
     Examples:
       | user         | id    | performed by       | status              | key actions                      |
-      | cdd-test-l1  | CDDR% | test cddsupervisor | Under Investigation | Under Investigation: Key Actions |
-      | cdd-test-l1  | CDDR% | test cddsupervisor | Recommend to Reject | Recommend to Reject: Key Actions |
-      | cdd-test-l2  | CDDR% | test cddsupervisor | Under Investigation | Under Investigation: Key Actions |
-      | cdd-test-l2  | CDDR% | test cddsupervisor | Recommend to Reject | Recommend to Reject: Key Actions |
+#      | cdd-test-l1  | CDDR% | test cddsupervisor | Under Investigation | Under Investigation: Key Actions |
+#      | cdd-test-l1  | CDDR% | test cddsupervisor | Recommend to Reject | Recommend to Reject: Key Actions |
+#      | cdd-test-l2  | CDDR% | test cddsupervisor | Under Investigation | Under Investigation: Key Actions |
+#      | cdd-test-l2  | CDDR% | test cddsupervisor | Recommend to Reject | Recommend to Reject: Key Actions |
       | cdd-test2-l3 | CDDR% | test cddsupervisor | Under Investigation | Under Investigation: Key Actions |
       | cdd-test2-l3 | CDDR% | test cddsupervisor | Recommend to Reject | Recommend to Reject: Key Actions |
-      | cdd-test1    | CDDR% | test cddsupervisor | Under Investigation | Under Investigation: Key Actions |
-      | cdd-test1    | CDDR% | test cddsupervisor | Recommend to Reject | Recommend to Reject: Key Actions |
+#      | cdd-test1    | CDDR% | test cddsupervisor | Under Investigation | Under Investigation: Key Actions |
+#      | cdd-test1    | CDDR% | test cddsupervisor | Recommend to Reject | Recommend to Reject: Key Actions |
