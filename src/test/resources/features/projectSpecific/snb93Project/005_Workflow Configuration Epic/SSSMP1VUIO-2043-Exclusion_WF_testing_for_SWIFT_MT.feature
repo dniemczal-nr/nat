@@ -17,25 +17,6 @@ Feature: SSSMP1VUIO-2043-Exclusion WF testing for SWIFT-MT
 
   Scenario Outline: Find the Alert created in the previous step, and perform Exclude workflow action to the match
 
-#    #Filter an alert against specific detection check
-#    When I log into NetReveal as "admin"
-#    And I am on Main Menu
-#    And I open menu item: "Group Work->All Alerts"
-#    And I am providing and submitting a search criteria in WLM view on All Alerts:
-#      | field                      | value                    |
-#      | Date From                  | <today>                  |
-#      | Active/Inactive            | Active                   |
-#      | Status                     | New                      |
-#      | Data Source                | SWIFT                    |
-#      | Type/Sub-Type              | Payment Operations       |
-#      | Message ID                 | remembered               |
-#      | Unique Message Reference   | SSSMP1VUIO-2043_#1#2#3#  |
-#
-#    Then I select the first not locked Wlm Alert on the All Alerts Page
-#    And I select the Alert Details subpage on the Alert Details page
-#    And I get Alert ID from main content on Alert Details Page
-#    Then I am logging out
-
     #Log into supervisors and continue with remembered Alert ID
     When I log into NetReveal as "<users>"
     And I am on Main Menu
