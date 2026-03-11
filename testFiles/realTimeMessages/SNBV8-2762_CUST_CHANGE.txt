@@ -1,6 +1,5 @@
-
 	<Message>
-		<Id>MSG_SC_DEFAULT</Id>
+		<Id>MSG_SC_CHANGE</Id>
 		<Type>CDDSI_XMLObjectGraph</Type>
 		<Sequence>CDDSI_ApplicationRequestProcessor</Sequence>
 		<Data>
@@ -9,7 +8,7 @@
 				<RequestType>ODD</RequestType>
 				<CustomerSourceUniqueId>MIG_SR-SP-00013</CustomerSourceUniqueId>
 				<OrgUnitCode>SNBAMLMAIN</OrgUnitCode>
-				<CustomerSourceRefId>MIG_SR-SP-00013</CustomerSourceRefId>
+				<CustomerSourceRefId>CHG_MIG-SP-00013</CustomerSourceRefId>
 				<CustomerName>Mikko Nieminen</CustomerName>
 				<CountryOfResidence>UNK</CountryOfResidence>
 				<CountryOfOrigin>UNK</CountryOfOrigin>
@@ -23,16 +22,16 @@
 				<Suffix/>
 				<CompanyName/>
 				<CompanyForm>001</CompanyForm>
-				<RegisteredNumber>CHANGED-UNN-00013</RegisteredNumber>
+				<RegisteredNumber>SR-SP-UNN-00013</RegisteredNumber>
 				<IncorporationDate/>
 				<IncorporationCountryCode/>
 				<BusinessType/>
 				<BusinessSegment1/>
 				<BusinessSegment2/>
 				<Initials/>
-				<DateOfBirth>19871111</DateOfBirth>
+				<DateOfBirth>19870504</DateOfBirth>
 				<NameOfBirth/>
-				<Address>13 Teststreet, Helsinki, Finland</Address>
+				<Address>5 Mannerheimintie, Helsinki, Finland</Address>
 				<Zone/>
 				<City/>
 				<PostalCode/>
@@ -100,12 +99,12 @@
 				<EmailValidTo/>
 				<CountryCode/>
 				<AreaCode/>
-				<PhoneNumber>+358 791234467</PhoneNumber>
+				<PhoneNumber>+358 91234567</PhoneNumber>
 				<PhoneExtension/>
 				<PhoneValidFrom/>
 				<PhoneValidTo/>
 				<AlternateName/>
-				<TaxNumberType>Passport</TaxNumberType>
+				<TaxNumberType>Driver License</TaxNumberType>
 				<BusinessClassificationCode/>
 				<BusinessClassificationSystem/>
 				<CustomerChannelRemoteFlag/>

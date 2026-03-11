@@ -66,6 +66,12 @@ public class BackOfficeStepDefs {
         customersPage.accessFirstAvailableCustomer();
     }
 
+    @When("^I select the first available Customer on Customers Page with waits$")
+    public void iSelectTheFirstAvailableCustomerOnCustomersPageWithWaits() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.accessFirstAvailableCustomerWithTries();
+    }
+
     @When("^I assure that in Open AML Alerts Tab has at least one record on Customer Page$")
     public void iAssureThatInOpenAMLAlertsTabHasAtLeastOneRecordOnCustomerPage() {
         customersPage = CustomersPage.initCustomersPage();

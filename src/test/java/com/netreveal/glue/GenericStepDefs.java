@@ -569,6 +569,31 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I click button with label name: \"([^\"]*)\"$")
+    public void iClickButtonWithLabelName(String label) throws Throwable {
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), label);
+        By button = By.xpath(xpath);
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(button));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'});", element);
+        wait.until(ExpectedConditions.elementToBeClickable(element));
+        try {
+            element.click();
+        } catch (ElementClickInterceptedException e) {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+        } catch (StaleElementReferenceException e) {
+            element = wait.until(ExpectedConditions.elementToBeClickable(button));
+            try {
+                element.click();
+            } catch (ElementClickInterceptedException ie) {
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+            }
+        }
+        iWaitForProcessingEnd();
+    }
+
+
+
     @When("^I enter unique value including: \"([^\"]*)\" to text field: \"([^\"]*)\"$")
     public void iEnterUniqueValueIncludingToTextField(String value, String fieldName) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_TEXT_FIELD"), fieldName);
@@ -903,6 +928,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click on tab with label: \"([^\"]*)\"$")
     public void iClickOnTabWithLabel(String label) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_TAB"), label);
+        waits.waitForElementVisibility(By.xpath(xpath));
+        driver.findElement(By.xpath(xpath)).click();
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I click on tab with text: \"([^\"]*)\"$")
+    public void iClickOnTabWithText(String label) throws Throwable {
+        String xpath = String.format("//a[(normalize-space(text())='%s') and (@data-toggle='tab' or ancestor::ul[contains(@class,'tabs')])]", label);
         waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
         iWaitForProcessingEnd();
@@ -1977,6 +2010,25 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @Then("^I see following values in Subject Details on Alert Details screen$")
+    public void iSeeFollowingValuesInSubjectDetailsOnAlertDetailsScreen(List<Map<String, String>> valueList) throws Throwable {
+        WebElement section = driver.findElement(By.id("SNB_WLM_SubjectAlertDetails_Section"));
+        for (Map<String, String> row : valueList) {
+            String fieldName = row.get("FIELD_NAME");
+            String expectedValue = row.get("VALUE");
+            List<WebElement> inputs = section.findElements(By.xpath(".//input[@name='" + fieldName + "']"));
+            if (inputs.isEmpty()) {
+                throw new AssertionError("Field '" + fieldName + "' not found in section!");
+            }
+            String actualValue = inputs.get(0).getAttribute("value");
+            if (!expectedValue.equals(actualValue)) {
+                throw new AssertionError(
+                        "Expected value '" + expectedValue + "' for field '" + fieldName + "', but found '" + actualValue + "'.");
+            }
+        }
+        iWaitForProcessingEnd();
+    }
+
     @Then("^I see following values in fields in popup section with name: \"([^\"]*)\"$")
     public void iSeeValuesInFieldsInPopupSectionWithName(String sectionName, List<Map<String, String>> valueList) throws Throwable {
         // Wait for popup(s) to be present and visible if necessary
@@ -2910,6 +2962,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement cell = row.findElement(By.xpath("./td[" + (columnIndex + 1) + "]"));
         WebElement popupIcon = cell.findElement(By.xpath(".//a[img[contains(@class,'ab-image') and @alt='" + columnName + "']]"));
         popupIcon.click();
+    }
+
+    @Then("I see customer information: \"([^\"]*)\" in Associated Information section$")
+    public void iSeeCustomerInformationInAssociatedInformationSection(String value) {
+        WebElement section = driver.findElement(By.id("sectionContent-section3531"));
+        assertTrue(section.getText().contains(value));
     }
 
 }

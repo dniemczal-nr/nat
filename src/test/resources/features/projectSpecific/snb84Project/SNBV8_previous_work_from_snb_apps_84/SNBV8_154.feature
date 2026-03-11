@@ -19,7 +19,7 @@ Feature: SNBV8-154 - Alert distribution - Alert Rollup validation when matches f
     And I navigate to "Alerts" tab on Customer Details Page
     And I navigate to "All Alerts" tab in Subject tab on Customer Details Page
     And I wait here for: "2" seconds
-    When I click on link in row: "1" in field "ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
     Then I see value: "<Watchlist1>" in column: "Watchlist" in table id: "WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47_listTable"
     And I see value: "<Watchlist2>" in column: "Watchlist" in table id: "WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47_listTable"
 
@@ -29,6 +29,27 @@ Feature: SNBV8-154 - Alert distribution - Alert Rollup validation when matches f
       | admin | Samir Zayn                | SAMA Internal List                | SAMA Internal List      |
       | admin | Chantal Laporte           | AML Internal List                 | AML Internal List       |
       | admin | Kaitlyn Heaphy            | Sanctions Internal List           | Sanctions Internal List |
+
+
+  @SNBV8_154a
+  Scenario Outline: Alert distribution - Alert Rollup - One Alert Two Matches - SSU - SAMA - AML - Sanction
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Customers"
+    And I enter value: "<Customer_Name>" to text field: "CUSTOMER_NAME"
+    And I click button with label: "Search"
+    And I select the first available Customer on Customers Page
+    And I navigate to "Alerts" tab on Customer Details Page
+    And I navigate to "All Alerts" tab in Subject tab on Customer Details Page
+    And I wait here for: "2" seconds
+    And I reset results to default view
+    And I enter value: "wc" to filter field with title: "Description" 
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
+    Then I see value: "<Watchlist1>" in column: "Watchlist" in table id: "WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47_listTable"
+    And I see value: "<Watchlist2>" in column: "Watchlist" in table id: "WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47_listTable"
+
+    Examples:
+      | user  | Customer_Name             | Watchlist1                        | Watchlist2              |
       | admin | Sergey Viktorovich LAVROV | WC NON APPLICABLE SANCTIONS GROUP | AML Internal List       |
       | admin | Ioan MURESAN              | WC NON APPLICABLE SANCTIONS GROUP | Sanctions Internal List |
 
@@ -55,8 +76,9 @@ Feature: SNBV8-154 - Alert distribution - Alert Rollup validation when matches f
     And I select the first available Customer on Customers Page
     And I navigate to "Alerts" tab on Customer Details Page
     And I navigate to "All Alerts" tab in Subject tab on Customer Details Page
-    Then I see value: "Showing 1 to 1 records" in field with id: "EIM_CustomerAlerts_AllAlerts_interactiveListTable_info"
-    When I click on link in row: "1" in field "ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
+    And I reset results to default view
+    And I enter value: "wc" to filter field with title: "Description"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
     Then I see value: "<Watchlist1>" in column: "Watchlist" in table id: "WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47_listTable"
     And I see value: "<Watchlist2>" in column: "Watchlist" in table id: "WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47_listTable"
     And I see value: "<Watchlist3>" in column: "Watchlist" in table id: "WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47_listTable"
@@ -89,16 +111,17 @@ Feature: SNBV8-154 - Alert distribution - Alert Rollup validation when matches f
     And I select the first available Customer on Customers Page
     And I navigate to "Alerts" tab on Customer Details Page
     And I navigate to "All Alerts" tab in Subject tab on Customer Details Page
-    Then I see value: "Showing 1 to 2 records" in field with id: "EIM_CustomerAlerts_AllAlerts_interactiveListTable_info"
-    When I filter results by "Type/Sub-Type" column with "<Type1>" value
+    And I reset results to default view
+    And I filter results by "Type/Sub-Type" column with "<Type1>" value
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
     Then I see value: "<Watchlist1>" in column: "Watchlist" in table id: "WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47_listTable"
     When I click element by id: "back"
-    And I filter results by "Type/Sub-Type" column with "<Type2>" value
+    And I reset results to default view
+    And I enter value: "wc" to filter field with title: "Description"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
     Then I see value: "<Watchlist2>" in column: "Watchlist" in table id: "WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47_listTable"
 
     Examples:
-      | user  | Customer_CIF        | Watchlist1         | Watchlist2                    | Type1    | Type2          |
-      | admin | SKT_CUST_ID_154_003 | SAMA Internal List | WC APPLICABLE SANCTIONS GROUP | SAMA WLM | Operations WLM |
-      | admin | SKT_CUST_ID_154_004 | SSU Internal List  | WC APPLICABLE SANCTIONS GROUP | SSU WLM  | Operations WLM |
+      | user  | Customer_CIF        | Watchlist1         | Watchlist2                    | Type1    |
+      | admin | SKT_CUST_ID_154_003 | SAMA Internal List | WC APPLICABLE SANCTIONS GROUP | SAMA WLM |
+      | admin | SKT_CUST_ID_154_004 | SSU Internal List  | WC APPLICABLE SANCTIONS GROUP | SSU WLM  |

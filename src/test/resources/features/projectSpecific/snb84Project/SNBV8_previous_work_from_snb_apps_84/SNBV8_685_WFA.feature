@@ -72,6 +72,7 @@ Feature: SNBV8-685 - Base Platform Configuration - Opssupervisor WFA
     And I see value: "SNB Operations Supervisor Test User" in text field with class: "ASSIGNED_BY"
     And I see value: "SNB Operations Supervisor Test User" in text field with class: "WW_LATEST_ACTION_USERNAME"
 
+  @CreateAlertInCloseRequestedStatusRT
   @SNBV8_685_WFA3
   Scenario: Add new role - Operations Supervisor - Close Requested - Escalate to sanctions / Real Time
     When I am providing and submitting a search criteria on All Alerts:
@@ -100,6 +101,7 @@ Feature: SNBV8-685 - Base Platform Configuration - Opssupervisor WFA
     And I add and save comment on the Reason and Comment page
     Then I see page with title: "Search Alerts - WLM View"
 
+  @CreateAlertInCloseRequestedStatusRT
   @SNBV8_685_WFA4
   Scenario: Add new role - Operations Supervisor - Close Requested - Investigation Required / Real Time
     When I am providing and submitting a search criteria on All Alerts:
@@ -132,6 +134,7 @@ Feature: SNBV8-685 - Base Platform Configuration - Opssupervisor WFA
     And I see value: "SNB Operations Supervisor Test User" in text field with class: "ASSIGNED_BY"
     And I see value: "SNB Operations Supervisor Test User" in text field with class: "WW_LATEST_ACTION_USERNAME"
 
+  @CreateAlertInCloseRequestedStatusRT
   @SNBV8_685_WFA5
   Scenario: Add new role - Operations Supervisor - Close Requested - Close without Exclusion / Real Time
     When I am providing and submitting a search criteria on All Alerts:
@@ -223,6 +226,7 @@ Feature: SNBV8-685 - Base Platform Configuration - Opssupervisor WFA
     And I see value: "SNB Operations Supervisor Test User" in text field with class: "ASSIGNED_BY"
     And I see value: "SNB Operations Supervisor Test User" in text field with class: "WW_LATEST_ACTION_USERNAME"
 
+  @CreateAlertInCloseRequestedStatusSL
   @SNBV8_685_WFA8
   Scenario: Add new role - Operations Supervisor - Close Requested - Escalate to sanctions / Single Lookup
     When I am providing and submitting a search criteria on All Alerts:
@@ -251,6 +255,7 @@ Feature: SNBV8-685 - Base Platform Configuration - Opssupervisor WFA
     And I add and save comment on the Reason and Comment page
     Then I see page with title: "Search Alerts - WLM View"
 
+  @CreateAlertInCloseRequestedStatusSL
   @SNBV8_685_WFA9
   Scenario: Add new role - Operations Supervisor - Close Requested - Investigation Required / Single Lookup
     When I am providing and submitting a search criteria on All Alerts:
@@ -283,6 +288,7 @@ Feature: SNBV8-685 - Base Platform Configuration - Opssupervisor WFA
     And I see value: "SNB Operations Supervisor Test User" in text field with class: "ASSIGNED_BY"
     And I see value: "SNB Operations Supervisor Test User" in text field with class: "WW_LATEST_ACTION_USERNAME"
 
+  @CreateAlertInCloseRequestedStatusSL
   @SNBV8_685_WFA10
   Scenario: Add new role - Operations Supervisor - Close Requested - Close without Exclusion / Single Lookup
     When I am providing and submitting a search criteria on All Alerts:

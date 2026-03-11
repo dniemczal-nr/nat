@@ -10,12 +10,11 @@ Feature: SNBV8-378 - WLM S&P Screen Changes - My Open Alerts
     When I log into NetReveal as "opssupervisor"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I reset result view on All Alerts Page
     And I click element with label: "Reset to Default View"
-    And I click link with title: "Select to hide or show columns"
-    And I click element with label: "Subject CIF"
-    Then I see value: "Subject CIF" in field: "DataTables_sort_wrapper"
+    And I add the "Client ID" column to the result section on all alerts if not visible
+    Then I see value: "Client ID" in field: "DataTables_sort_wrapper"
     And I do not see field: "Main Subject Tax Number"
-    And I see value: "Subject CIF" in field: "DataTables_sort_wrapper"
     And I do not see field: "Main Subject Tax Number Type"
-    And I logout
+    And I do not see field: "Subject CIF"
