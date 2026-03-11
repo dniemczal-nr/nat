@@ -230,10 +230,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I enter value: \"([^\"]*)\" to text field with Id: \"([^\"]*)\"$")
     public void iEnterValueToTextFieldWithId(String value, String fieldId) throws Throwable {
-        // waits.waitForElementVisibility(By.id(fieldId));
+        System.out.println("DEBUG iEnterValueToTextFieldWithId: value='" + value + "', fieldId='" + fieldId + "'");
+        String convertedValue = utils.getOrConvertValue(value);
+        System.out.println("DEBUG iEnterValueToTextFieldWithId: after getOrConvertValue, value='" + convertedValue + "'");
         driver.findElement(By.id(fieldId)).clear();
-        driver.findElement(By.id(fieldId)).sendKeys(utils.getOrConvertValue(value));
-        // iWaitForProcessingEnd();
+        driver.findElement(By.id(fieldId)).sendKeys(convertedValue);
     }
 
     @When("^I enter random value to text field with Id: \"([^\"]*)\" and store it$")
@@ -243,8 +244,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         field.clear();
         field.sendKeys(random);
         ScenarioDataContainer.getInstance().putValue(fieldId, random);
-        ScenarioDataContainer.getInstance().putValue("REMEMBERED", random);
-        logger.info("Stored random value '" + random + "' under key '" + fieldId + "' and REMEMBERED");
+        ScenarioDataContainer.getInstance().putValue("REMEMBERED_RANDOM_VALUE", random);
+        utils.putVariable("REMEMBERED_RANDOM_VALUE", random);
+        logger.info("Stored random value '" + random + "' under key '" + fieldId + "' and REMEMBERED_RANDOM_VALUE");
     }
 
     @When("^I enter test file: \"([^\"]*)\" to text field with Id: \"([^\"]*)\"$")
@@ -3098,4 +3100,5 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
 }
+
 

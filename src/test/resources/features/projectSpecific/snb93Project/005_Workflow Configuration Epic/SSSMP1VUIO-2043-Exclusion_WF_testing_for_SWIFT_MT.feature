@@ -17,8 +17,27 @@ Feature: SSSMP1VUIO-2043-Exclusion WF testing for SWIFT-MT
 
   Scenario Outline: Find the Alert created in the previous step, and perform Exclude workflow action to the match
 
-    #Filter an alert against specific detection check
-    When I log into NetReveal as "admin"
+#    #Filter an alert against specific detection check
+#    When I log into NetReveal as "admin"
+#    And I am on Main Menu
+#    And I open menu item: "Group Work->All Alerts"
+#    And I am providing and submitting a search criteria in WLM view on All Alerts:
+#      | field                      | value                    |
+#      | Date From                  | <today>                  |
+#      | Active/Inactive            | Active                   |
+#      | Status                     | New                      |
+#      | Data Source                | SWIFT                    |
+#      | Type/Sub-Type              | Payment Operations       |
+#      | Message ID                 | remembered               |
+#      | Unique Message Reference   | SSSMP1VUIO-2043_#1#2#3#  |
+#
+#    Then I select the first not locked Wlm Alert on the All Alerts Page
+#    And I select the Alert Details subpage on the Alert Details page
+#    And I get Alert ID from main content on Alert Details Page
+#    Then I am logging out
+
+    #Log into supervisors and continue with remembered Alert ID
+    When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -30,19 +49,8 @@ Feature: SSSMP1VUIO-2043-Exclusion WF testing for SWIFT-MT
       | Type/Sub-Type              | Payment Operations       |
       | Message ID                 | remembered               |
       | Unique Message Reference   | SSSMP1VUIO-2043_#1#2#3#  |
-
-    Then I select the first not locked Wlm Alert on the All Alerts Page
-    And I select the Alert Details subpage on the Alert Details page
-    And I get Alert ID from main content on Alert Details Page
-    Then I am logging out
-
-    #Log into supervisors and continue with remembered Alert ID
-    When I log into NetReveal as "<users>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I search remembered Alert on All Alerts Page
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I filter results by "Check Name" column with "<check>" value on My Alerts Page
+    And I filter results by "Check Name" column with "<check>" value
     And I select first matching Alert checkbox on Alert Details Page
 
     #Perform Exclusion action
@@ -83,7 +91,7 @@ Feature: SSSMP1VUIO-2043-Exclusion WF testing for SWIFT-MT
     #Ensure the data entered in the previous steps (both pre-populated & populated by NAT) appears in the expected columns of the Exclusion List
     And I click element by id: "sys_wlm_section_QueryListDatatab"
     And I select value: "SP_NAME" from dropdown list with name: "COLUMN_NAME"
-    And I enter value: "REMEMBERED" to text field with Id: "sys_wlm_section_QueryListData__sys_wlm_field_ListColumnValue"
+    And I enter value: "REMEMBERED_RANDOM_VALUE" to text field with Id: "sys_wlm_section_QueryListData__sys_wlm_field_ListColumnValue"
     And I click button with label: "OK"
     And I click element by id: "sys_wlm_section_ListData_StdListtab"
     And I see value: "Val_59_acc" in column: "ACCOUNT" in row: "1" in section name: "List Data"
