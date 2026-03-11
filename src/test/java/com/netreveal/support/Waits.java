@@ -8,6 +8,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.util.List;
+
 public class Waits extends BasePage<Waits> {
 
     public void waitForElementVisibility(WebElement locator) {
@@ -189,5 +191,104 @@ public class Waits extends BasePage<Waits> {
         }
     }
 
+    /**
+     * Checks if processing element exists and is visible in the current frame.
+     * Re-finds element each time to avoid StaleElementReferenceException.
+     *
+     * @param locator the processing indicator locator
+     * @return true if processing element exists, false otherwise
+     */
+    public boolean doesProcessingElementExist(By locator) {
+        try {
+            driver.manage().timeouts().implicitlyWait(0, java.util.concurrent.TimeUnit.MILLISECONDS);
+            List<WebElement> elements = driver.findElements(locator);
+            driver.manage().timeouts().implicitlyWait(3, java.util.concurrent.TimeUnit.SECONDS);
+            return !elements.isEmpty();
+        } catch (Exception e) {
+            driver.manage().timeouts().implicitlyWait(3, java.util.concurrent.TimeUnit.SECONDS);
+            return false;
+        }
+    }
+
+    /**
+     * Checks if processing has finished (element is hidden or missing).
+     * Handles StaleElementReferenceException by re-finding the element.
+     *
+     * @param locator the processing indicator locator
+     * @return true if processing has finished (element hidden or removed), false if still processing
+     */
+    public boolean isProcessingFinished(By locator) {
+        try {
+            driver.manage().timeouts().implicitlyWait(0, java.util.concurrent.TimeUnit.MILLISECONDS);
+            List<WebElement> elements = driver.findElements(locator);
+            driver.manage().timeouts().implicitlyWait(3, java.util.concurrent.TimeUnit.SECONDS);
+
+            if (elements.isEmpty()) {
+                return true; // Element disappeared, processing finished
+            }
+
+            String style = elements.get(0).getAttribute("style");
+            return style != null && style.contains("display: none"); // Processing hidden
+
+        } catch (org.openqa.selenium.StaleElementReferenceException e) {
+            // Element became stale, assume it's being redrawn, not finished
+            return false;
+        } catch (Exception e) {
+            driver.manage().timeouts().implicitlyWait(3, java.util.concurrent.TimeUnit.SECONDS);
+            return true; // On error, assume processing is done
+        }
+    }
+
+    /**
+     * Waits for processing to finish with stale element handling and performance monitoring.
+     * Uses polling instead of WebDriverWait to have finer control over StaleElementReferenceException.
+     *
+     * @param locator the processing indicator locator (By object)
+     * @param maxWaitSeconds maximum time to wait for processing to finish
+     * @param pollIntervalMs polling interval in milliseconds
+     */
+    public void waitForProcessingToFinishWithPolling(By locator, int maxWaitSeconds, int pollIntervalMs) {
+        long startTime = System.nanoTime();
+
+        if (!doesProcessingElementExist(locator)) {
+            System.out.println("PERF: waitForProcessingToFinishWithPolling - no processing element found, took "
+                    + ((System.nanoTime() - startTime) / 1_000_000) + " ms");
+            return;
+        }
+
+        System.out.println("PERF: waitForProcessingToFinishWithPolling - processing element found, starting wait loop");
+
+        int maxIterations = (maxWaitSeconds * 1000) / pollIntervalMs;
+        int counter = 0;
+
+        while (counter < maxIterations) {
+            if (isProcessingFinished(locator)) {
+                long endTime = System.nanoTime();
+                System.out.println("PERF: waitForProcessingToFinishWithPolling - finished after "
+                        + counter + " iterations, took " + ((endTime - startTime) / 1_000_000) + " ms");
+                return;
+            }
+
+            if (logger.isDebugEnabled() && counter % 5 == 0) {
+                logger.debug("Processing poll: counter=" + counter + ", elapsed="
+                        + ((System.nanoTime() - startTime) / 1_000_000) + " ms");
+            }
+
+            counter++;
+            try {
+                Thread.sleep(pollIntervalMs);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                System.out.println("PERF: waitForProcessingToFinishWithPolling - interrupted after " + counter + " iterations");
+                return;
+            }
+        }
+
+        long endTime = System.nanoTime();
+        System.out.println("PERF: waitForProcessingToFinishWithPolling - TIMEOUT after "
+                + maxIterations + " iterations (" + maxWaitSeconds + "s), took "
+                + ((endTime - startTime) / 1_000_000) + " ms");
+        logger.warn("Processing did not finish within " + maxWaitSeconds + " seconds");
+    }
 
 }
