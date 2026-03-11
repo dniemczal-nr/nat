@@ -1,9 +1,13 @@
 package com.netreveal.pages.menuItems.administration.authentication;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.GroupToRoleMapping;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class GroupsPage extends CommonNetRevealPage<GroupsPage> {
     @FindBy(xpath = "//table[contains(@id, 'interactiveListTable')]")
@@ -60,5 +64,26 @@ public class GroupsPage extends CommonNetRevealPage<GroupsPage> {
     public String logSuccessfulGroupSearch(String groupName) {
         logger.info("SUCCESS -> Group '" + groupName + "' EXISTS and IS ENABLED");
         return "SUCCESS -> Group '" + groupName + "' EXISTS and IS ENABLED";
+    }
+
+    public void selectTabInGroupDetails(String tabName) {
+        waits.waitForElementToBeClickableAndClick(
+                driver.findElement(By.xpath("//a[@data-toggle='tab' and text()='" + tabName + "']"))
+        );
+    }
+
+    public List<GroupToRoleMapping> getActualGroupToRoleMappings() {
+        waits.waitForElementVisibility(groupsTableBody);
+
+        List<GroupToRoleMapping> mappings = new ArrayList<>();
+        List<WebElement> rows = groupsTableBody.findElements(By.tagName("tr"));
+
+        for (WebElement row : rows) {
+            String role = row.findElement(By.xpath(".//td[contains(@class, 'ROLE_NAME')]")).getText().trim();
+            String domain = row.findElement(By.xpath(".//td[contains(@class, 'DOMAIN_NAME')]")).getText().trim();
+            String organizationUnit = row.findElement(By.xpath(".//td[contains(@class, 'ORG_NAME')]")).getText().trim();
+            mappings.add(new GroupToRoleMapping(role, domain, organizationUnit));
+        }
+        return mappings;
     }
 }
