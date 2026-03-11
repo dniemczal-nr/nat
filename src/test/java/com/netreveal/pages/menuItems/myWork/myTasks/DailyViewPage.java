@@ -61,6 +61,9 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     @FindBy(xpath = "//a[@title='Go To Next Page']")
     private WebElement nextPageButton;
 
+    @FindBy(xpath = "//a[@title='Go To Previous Page']")
+    private WebElement previousPageButton;
+
     @FindBy(xpath = "//div[@id='load']")
     private WebElement loading;
 
@@ -70,36 +73,155 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
 
     public void createNewTask() {
         waits.waitForElementToBeClickableAndClick(newTaskButton);
-        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
-        descriptionField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("sampleText", uniqueText);
+        // Generate random 8-character code for task identification
+        String randomCode = generateRandomCode(8);
+        descriptionField.sendKeys(randomCode);
+        scenarioDataContainer.putValue("sampleText", randomCode);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
+    // Helper method to generate random alphanumeric code
+    private String generateRandomCode(int length) {
+        String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        StringBuilder code = new StringBuilder();
+        java.util.Random random = new java.util.Random();
+        for (int i = 0; i < length; i++) {
+            code.append(chars.charAt(random.nextInt(chars.length())));
+        }
+        return code.toString();
+    }
+
     public boolean isNewTaskPresent() {
+        long startTime = System.currentTimeMillis();
         String sampleText = scenarioDataContainer.getValue("sampleText");
-        String path = "//td[contains(@class,'Task')]//a[contains(text(),'" + sampleText + "')]";
-        boolean isNextPagePresent = utils.isElementPresent(nextPageButton);
-        if (!isNextPagePresent) {
-            return utils.isElementPresent(By.xpath(path));
-        } else {
-            while (isNextPagePresent) {
-                utils.isElementPresent(By.xpath(path));
-                if (utils.isElementPresent(By.xpath(path))) {
-                    return utils.isElementPresent(By.xpath(path));
-                }
-                if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
-                    nextPageButton.click();
-                    waits.waitForElementInvisibility(loading);
-                }
-                isNextPagePresent = utils.isElementPresent(nextPageButton);
+
+        System.out.println("[PERF] Daily.isNewTaskPresent() - START");
+        System.out.println("[PERF] Daily.isNewTaskPresent() - Looking for task with text: '" + sampleText + "'");
+
+        // Wait for workflow action completed message (CFG-20009)
+        System.out.println("[PERF] Daily.isNewTaskPresent() - waiting for 'Workflow action completed' message...");
+        try {
+            String workflowMessageXPath = "//div[contains(@class,'success')]//p[contains(text(),'Workflow action completed')] | //div[contains(@class,'success')][contains(text(),'Workflow action completed')]";
+            waits.waitForElementVisibility(By.xpath(workflowMessageXPath), 10);
+            System.out.println("[PERF] Daily.isNewTaskPresent() - ✓ Workflow action completed message appeared");
+        } catch (Exception e) {
+            System.out.println("[PERF] Daily.isNewTaskPresent() - warning: workflow message not found, continuing search");
+        }
+
+        // Wait a bit more for page to refresh
+        try {
+            Thread.sleep(500);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+
+        // Try sorting first
+        System.out.println("[PERF] Daily.isNewTaskPresent() - attempting sort strategy...");
+        boolean foundAfterSort = attemptSort(sampleText);
+        if (foundAfterSort) {
+            long endTime = System.currentTimeMillis();
+            System.out.println("[PERF] Daily.isNewTaskPresent() - ✓ FOUND after sort: " + (endTime - startTime) + "ms");
+            return true;
+        }
+
+        // Fallback: try pagination through pages
+        System.out.println("[PERF] Daily.isNewTaskPresent() - sort failed, attempting fallback pagination strategy...");
+        boolean foundInPagination = attemptPagination(sampleText);
+        if (foundInPagination) {
+            long endTime = System.currentTimeMillis();
+            System.out.println("[PERF] Daily.isNewTaskPresent() - ✓ FOUND via pagination: " + (endTime - startTime) + "ms");
+            return true;
+        }
+
+        long endTime = System.currentTimeMillis();
+        System.out.println("[PERF] Daily.isNewTaskPresent() - ✗ NOT FOUND: " + (endTime - startTime) + "ms");
+        System.out.println("[PERF] Daily.isNewTaskPresent() - searched for: '" + sampleText + "'");
+        return false;
+    }
+
+    private boolean attemptSort(String sampleText) {
+        // Sort by Description column - do it 2 times to ensure task is visible
+        for (int sortIteration = 1; sortIteration <= 2; sortIteration++) {
+            System.out.println("[PERF] Daily.attemptSort() - iteration " + sortIteration);
+            try {
+                // Click Description column to select it
+                String sortLinkXPath = "//a[contains(@data-cspid,'_DESCRIPTION')]";
+                waits.waitForElementToBeClickableAndClick(By.xpath(sortLinkXPath));
+                System.out.println("[PERF] Daily.attemptSort() - clicked Description column");
+
+                Thread.sleep(300);
+
+                // Click Sort button
+                String sortButtonXPath = "//a[contains(@id,'sort') and contains(@id,'SortButton')]";
+                waits.waitForElementToBeClickableAndClick(By.xpath(sortButtonXPath));
+                System.out.println("[PERF] Daily.attemptSort() - clicked Sort button");
+
+                // Wait for sort to complete
+                Thread.sleep(700);
+            } catch (Exception e) {
+                System.out.println("[PERF] Daily.attemptSort() - warning: iteration " + sortIteration + " failed");
             }
         }
-        return utils.isElementPresent(By.xpath(path));
+
+        // Search for task on current page (after sorting)
+        System.out.println("[PERF] Daily.attemptSort() - searching on current page after sort");
+        String taskPath = "//table[contains(@id,'EIM_ListTask_listTable')]//a[contains(text(),'" + sampleText + "')]";
+        System.out.println("[PERF] Daily.attemptSort() - XPath: " + taskPath);
+
+        return utils.isElementPresent(By.xpath(taskPath));
+    }
+
+    private boolean attemptPagination(String sampleText) {
+        int pageNum = 1;
+        int maxPages = 50;
+
+        System.out.println("[PERF] Daily.attemptPagination() - navigating through pages...");
+        while (pageNum <= maxPages) {
+            // Try to click on page number (2, 3, 4, etc)
+            if (pageNum > 1) {
+                try {
+                    String pageButtonXPath = "//a[contains(@data-cspid,'link_EIM_ListTask_GoToPage" + pageNum + "_id')]";
+                    long clickStart = System.currentTimeMillis();
+                    waits.waitForElementToBeClickableAndClick(By.xpath(pageButtonXPath));
+                    long clickEnd = System.currentTimeMillis();
+                    System.out.println("[PERF] Daily.attemptPagination() - clicked page " + pageNum + ": " + (clickEnd - clickStart) + "ms");
+
+                    // Wait for page to fully load - wait for table to be visible
+                    try {
+                        waits.waitForElementVisibility(By.xpath("//table[contains(@id,'EIM_ListTask_listTable')]"), 10);
+                    } catch (Exception e) {
+                        System.out.println("[PERF] Daily.attemptPagination() - warning: table not visible after page click");
+                    }
+                } catch (Exception e) {
+                    System.out.println("[PERF] Daily.attemptPagination() - page " + pageNum + " button not found, reached last page");
+                    break;
+                }
+            }
+
+            // Search for task on current page
+            String taskPath = "//table[contains(@id,'EIM_ListTask_listTable')]//a[contains(text(),'" + sampleText + "')]";
+            if (utils.isElementPresent(By.xpath(taskPath))) {
+                System.out.println("[PERF] Daily.attemptPagination() - ✓ FOUND on page " + pageNum);
+                return true;
+            }
+
+            System.out.println("[PERF] Daily.attemptPagination() - task not found on page " + pageNum);
+            pageNum++;
+        }
+
+        System.out.println("[PERF] Daily.attemptPagination() - task not found on any page");
+        return false;
     }
 
     public void selectFirstAvailableTask() {
         waits.waitForElementToBeClickableAndClick(firstTaskCheckbox);
+    }
+
+    public void selectCreatedTask() {
+        String createdTaskText = scenarioDataContainer.getValue("sampleText");
+        String checkboxPath = "//td[contains(@class,'TaskDaily')]/a[contains(text(),'" + createdTaskText
+                + "')]/ancestor::tr//label";
+        waits.waitForElementToBeClickableAndClick(By.xpath(checkboxPath));
     }
 
     public void clickTrashIcon() {
@@ -129,6 +251,67 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
 
     public void accessFirstTaskDetails() {
         waits.waitForElementToBeClickableAndClick(firstTaskDescription);
+    }
+
+    public void accessCreatedTaskDetails() {
+        String createdTaskText = scenarioDataContainer.getValue("sampleText");
+        System.out.println("[PERF] Daily.accessCreatedTaskDetails() - looking for: '" + createdTaskText + "'");
+
+        // Wait for workflow action completed message before searching
+        try {
+            final String workflowXPath = "//div[contains(@class,'success')]"
+                    + "//p[contains(text(),'Workflow action completed')]"
+                    + " | //div[contains(@class,'success')]"
+                    + "[contains(text(),'Workflow action completed')]";
+            waits.waitForElementVisibility(By.xpath(workflowXPath), 15);
+            System.out.println("[PERF] Daily.accessCreatedTaskDetails() - workflow message appeared");
+        } catch (Exception e) {
+            System.out.println("[PERF] Daily.accessCreatedTaskDetails() - workflow message not found, continuing");
+        }
+
+        try {
+            Thread.sleep(500);
+        } catch (InterruptedException ie) {
+            Thread.currentThread().interrupt();
+        }
+
+        // Try to find task on current page first
+        String taskPath = "//table[contains(@id,'EIM_ListTask_listTable')]"
+                + "//td[contains(@class,'urlLink')]/a[contains(text(),'" + createdTaskText + "')]";
+        if (utils.isElementPresent(By.xpath(taskPath))) {
+            System.out.println("[PERF] Daily.accessCreatedTaskDetails() - FOUND on page 1, clicking...");
+            waits.waitForElementToBeClickableAndClick(By.xpath(taskPath));
+            return;
+        }
+
+        // If not found, try pagination
+        int pageNum = 2;
+        final int maxPages = 50;
+        while (pageNum <= maxPages) {
+            System.out.println("[PERF] Daily.accessCreatedTaskDetails() - checking page " + pageNum);
+            try {
+                final String pageXPath = "//a[@data-cspid='link_EIM_ListTask_GoToPage" + pageNum + "_id']";
+                waits.waitForElementToBeClickableAndClick(By.xpath(pageXPath));
+                try {
+                    Thread.sleep(300);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                }
+            } catch (Exception e) {
+                System.out.println("[PERF] Daily.accessCreatedTaskDetails() - no page "
+                        + pageNum + ", done");
+                break;
+            }
+
+            if (utils.isElementPresent(By.xpath(taskPath))) {
+                System.out.println("[PERF] Daily.accessCreatedTaskDetails() - FOUND on page "
+                        + pageNum + ", clicking...");
+                waits.waitForElementToBeClickableAndClick(By.xpath(taskPath));
+                return;
+            }
+            pageNum++;
+        }
+        System.out.println("[PERF] Daily.accessCreatedTaskDetails() - Created task not found.");
     }
 
     public void accessFirstTaskDetailsOfTaskAssignedToUser(String user) {

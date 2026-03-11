@@ -19,6 +19,8 @@ public class DatabaseStepDefs {
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
+    private NetRevealDatabase netRevealDatabase = NetRevealDatabase.getInstance();
+    private SvnClient svnClient = new SvnClient();
     private Utils utils = new Utils();
 
     @Given("I get and store NetReveal users data from DB")
@@ -237,6 +239,71 @@ public class DatabaseStepDefs {
                 result instanceof String && result.equals("1011"));
 
         Assert.assertTrue(allDataValid, "Not all values from the database query equal '1011'");
+    }
+
+    @When("I execute SQL query from file {string} from SVN")
+    public void iExecuteSqlQueryFromSvnFile(String fileName) {
+        String sqlQuery = svnClient.getFileContentFromSvnRepository(
+                Config.getSvnSqlFilesDirectory(), fileName
+        );
+
+        if (sqlQuery == null || sqlQuery.trim().isEmpty()) {
+            throw new IllegalArgumentException("SQL file '" + fileName + "' is empty or null. Please provide a valid SQL query.");
+        }
+
+        if (isSelectQuery(sqlQuery)) {
+            netRevealDatabase.loadQueryResultSet(sqlQuery);
+        } else {
+            // Split multiple SQL statements by semicolon and execute them individually
+            executeSqlStatements(sqlQuery);
+        }
+    }
+
+    @When("I execute SQL query from file {string} from SVN and store results in {string}")
+    public void iExecuteSqlQueryFromSvnFileAndStoreResults(String fileName, String storageName) {
+        String sqlQuery = svnClient.getFileContentFromSvnRepository(
+                Config.getSvnSqlFilesDirectory(), fileName
+        );
+
+        if (sqlQuery == null || sqlQuery.trim().isEmpty()) {
+            throw new IllegalArgumentException("SQL file '" + fileName + "' is empty or null. Please provide a valid SQL query.");
+        }
+
+        if (isSelectQuery(sqlQuery)) {
+            netRevealDatabase.loadQueryResultSet(sqlQuery);
+            // Store flag in scenario container to indicate that query results are available
+            scenarioDataContainer.putValue(storageName + "_queryExecuted", "true");
+        } else {
+            throw new IllegalArgumentException("This method requires a SELECT query. Use different method for UPDATE/DELETE queries.");
+        }
+    }
+
+    private boolean isSelectQuery(String sqlQuery) {
+        // Remove SQL comments and whitespace to identify the first SQL keyword
+        String cleanQuery = sqlQuery.replaceAll("(?m)^\\s*--.*$", "") // Remove SQL line comments (--)
+                                   .replaceAll("/\\*.*?\\*/", "")      // Remove SQL block comments (/* */)
+                                   .trim()
+                                   .toUpperCase();
+
+        return cleanQuery.startsWith("SELECT");
+    }
+
+    private void executeSqlStatements(String sqlQuery) {
+        // Split SQL string by semicolons to obtain individual statements
+        String[] statements = sqlQuery.split(";");
+
+        for (String statement : statements) {
+            // Remove SQL comments from each statement
+            String cleanStatement = statement
+                    .replaceAll("(?m)^\\s*--.*$", "")  // Remove SQL line comments (--)
+                    .replaceAll("/\\*.*?\\*/", "")      // Remove SQL block comments (/* */)
+                    .trim();
+
+            // Skip empty statements after comment removal
+            if (!cleanStatement.isEmpty()) {
+                databaseDataHandler.executeUpdateStatementAndCommit(cleanStatement);
+            }
+        }
     }
 
 }

@@ -62,7 +62,7 @@ import static java.lang.Thread.sleep;
 public class Utils extends BasePage<Utils> {
 
     private Waits waits = new Waits();
-    private Hashtable<String, String> replacementContainer = new Hashtable<>();
+    private static final Hashtable<String, String> replacementContainer = new Hashtable<>();
     private Properties locatorProperties = new Properties();
     private Properties configurationProperties = new Properties();
     private static Utils instance;
@@ -112,7 +112,7 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void putVariable(String variable, String value) {
-        if (replacementContainer.contains(variable)) {
+        if (replacementContainer.containsKey(variable)) {
             replacementContainer.replace(variable, value);
         } else {
             replacementContainer.put(variable, value);
@@ -341,7 +341,9 @@ public class Utils extends BasePage<Utils> {
             return trimmed;
         }
         if (replacementContainer.containsKey(trimmed)) {
-            return replacementContainer.get(trimmed);
+            String val = replacementContainer.get(trimmed);
+            System.out.println("DEBUG getOrConvertValue: Found '" + trimmed + "' in replacementContainer = '" + val + "'");
+            return val;
         }
         if (trimmed.endsWith("->")) {
             String key = trimmed.substring(0, trimmed.length() - 2);
@@ -351,17 +353,23 @@ public class Utils extends BasePage<Utils> {
             }
             throw new NoSuchFieldException("No variable: " + key + " in replacement container");
         }
-        if ("remembered".equalsIgnoreCase(trimmed)) {
-            String val = replacementContainer.get("REMEMBERED");
+        if ("REMEMBERED_RANDOM_VALUE".equalsIgnoreCase(trimmed)) {
+            System.out.println("DEBUG getOrConvertValue: Looking for REMEMBERED_RANDOM_VALUE in replacementContainer");
+            System.out.println("DEBUG replacementContainer contents: " + replacementContainer);
+            String val = replacementContainer.get("REMEMBERED_RANDOM_VALUE");
             if (val != null) {
+                System.out.println("DEBUG getOrConvertValue: Found REMEMBERED_RANDOM_VALUE in replacementContainer = '" + val + "'");
                 return val;
             }
-            val = ScenarioDataContainer.getInstance().getValue("REMEMBERED");
+            val = ScenarioDataContainer.getInstance().getValue("REMEMBERED_RANDOM_VALUE");
             if (val != null) {
+                System.out.println("DEBUG getOrConvertValue: Found REMEMBERED_RANDOM_VALUE in ScenarioDataContainer = '" + val + "'");
                 return val;
             }
-            throw new NoSuchFieldException("No variable: REMEMBERED in replacement container");
+            System.out.println("DEBUG getOrConvertValue: REMEMBERED_RANDOM_VALUE not found anywhere!");
+            throw new NoSuchFieldException("No variable: REMEMBERED_RANDOM_VALUE in replacement container");
         }
+        System.out.println("DEBUG getOrConvertValue: Returning literal value '" + trimmed + "'");
         return trimmed;
     }
 

@@ -1270,9 +1270,9 @@ public class GroupWorkStepDefs {
 
     @When("^I am searching for an alert with a remembered id on Query Team Alerts Page$")
     public void iAmSearchingForAnAlertWithARememberedIdOnQueryTeamPage() {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.fillAlertIdFieldWithRememberedValue();
-        allAlertsPage.clickSearch();
+        queryTeamAlertsPage = QueryTeamAlertsPage.initQueryTeamAlertsPage();
+        queryTeamAlertsPage.fillAlertIdFieldWithRememberedValue();
+        queryTeamAlertsPage.clickSearch();
     }
 
     @When("^I delete first task assigned to \"(.*)\" using trash icon on Alert Details Page$")
@@ -2633,6 +2633,11 @@ public class GroupWorkStepDefs {
     public void iSelectTheFirstNotLockedWlmAlertOnTheQueryAlertsSearchPage() {
         queryTeamAlertsPage = QueryTeamAlertsPage.initQueryTeamAlertsPage();
         queryTeamAlertsPage.selectAlert();
+    }
+
+    @When("^I search for the remembered transaction ID in the Message Id field on Query Team Alerts Page$")
+    public void searchForRememberedTransactionIdInMessageIdQueryTeamAlertsPage() {
+        queryTeamAlertsPage.insertRememberedTransactionIdIntoMessageId();
     }
 
     @Then("I assert that first alert status is {string} on the All Alerts Page")
