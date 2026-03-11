@@ -722,6 +722,25 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(text(),'Close Fail')]")
     private WebElement closeFailKeyActionButton;
 
+    @FindBy(xpath = "//td[contains(@class,'ACTION_RESOURCE_KEY')][1]")
+    private WebElement auditAction;
+
+    @FindBy(xpath = "//td[contains(@class,'FROM_STATUS_RESOURCE_KEY')][1]")
+    private WebElement auditStatusFrom;
+
+    @FindBy(xpath = "//td[contains(@class,'TO_STATUS_RESOURCE_KEY')][1]")
+    private WebElement auditToStatus;
+
+    @FindBy(xpath = "//td[contains(@class,'REASON_RESOURCE')][1]")
+    private WebElement auditReason;
+
+    @FindBy(xpath = "//a[@data-toggle='tab' and contains(@id,'Audit')]")
+    private WebElement auditLogsTabInAlertDetailsScreen;
+
+    @FindBy(xpath = "//th[contains(@class, 'ACTION_DATE sorting ui-state-default sorting_asc')]")
+    private WebElement sortingButton;
+
+
     public boolean isThereSuccessLabel() {
         waits.waitForElementVisibility(getHeader());
         String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
@@ -2435,4 +2454,38 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         String path = "//td[contains(text(),'" + status + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
+    public void goToAuditLogPage() {
+        waits.waitForElementToBeClickableAndClick(auditLogsTabInAlertDetailsScreen);
+    }
+
+    public String getActionFromAuditLog() {
+        waits.waitForElementVisibility(auditAction);
+        return auditAction.getText();
+    }
+
+    public String getStatusBeforeFromAuditLog() {
+        waits.waitForElementVisibility(auditStatusFrom);
+        return auditStatusFrom.getText();
+    }
+
+    public String getStatusAfterFromAuditLog() {
+        waits.waitForElementVisibility(auditToStatus);
+        return auditToStatus.getText();
+    }
+
+    public String getAuditReasonFromLog() {
+        waits.waitForElementVisibility(auditReason);
+        return auditReason.getText();
+    }
+
+    public boolean isAuditDateAscending() {
+        String path = "//th[contains(@class, 'ACTION_DATE sorting ui-state-default sorting_asc')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void clickOnSortingButton() {
+        waits.waitForElementToBeClickable(sortingButton);
+        sortingButton.click();
+    }
+
 }

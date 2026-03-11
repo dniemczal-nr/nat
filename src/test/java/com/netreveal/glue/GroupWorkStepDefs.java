@@ -1911,4 +1911,22 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isAlertStatusCorrect(status)).isTrue();
     }
+
+    @Then("I assert that Audit log contains the following data on the Alert Details Page:")
+    public void iAssertThatAuditLogContainsTheFollowingDataOnTheAlertDetailsPage(
+            DataTable dataTable) {
+        if (alertDetailsManualPage.isAuditDateAscending()) {
+            alertDetailsManualPage.clickOnSortingButton();
+        }
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage
+                .getActionFromAuditLog()).isEqualTo(list.get(0).get("Action"));
+        assertThat(alertDetailsManualPage
+                .getStatusBeforeFromAuditLog()).isEqualTo(list.get(0).get("Status Before"));
+        assertThat(alertDetailsManualPage
+                .getStatusAfterFromAuditLog()).isEqualTo(list.get(0).get("Status After"));
+        assertThat(alertDetailsManualPage
+                .getAuditReasonFromLog()).isEqualTo(list.get(0).get("Reason"));
+    }
 }
