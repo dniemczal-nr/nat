@@ -2393,16 +2393,12 @@ public class TestDataHandler {
         String lastQaBuildDate = scenarioDataContainer.getValue("dateOfLastQaBuild");
         String testFilesPath = entityTypeFile.getDefaultTestFilesPath();
         String lastPutDate = readLocalFile(testFilesPath + File.separator + putDateFileName);
-        String info = "Last " + entityTypeFile.getGenericFileDescription() + "file put date: " + lastPutDate
-                + "Last NR environment rebuild date: " + lastQaBuildDate;
+        String info = "Last " + entityTypeFile.getGenericFileDescription() + " file put date: " + lastPutDate
+                + "\n Last NR environment rebuild date: " + lastQaBuildDate;
         logger.info(info);
         Allure.addAttachment("Dates details", info);
         return utils.compareTwoStringDates(lastPutDate, "yyyy-MM-dd HH:mm",
                 lastQaBuildDate, "yyyy-MM-dd HH:mm") < 0;
-    }
-
-    public void getAllDataFromNetRevealVersionPage() {
-
     }
 
     public void mergeExistingFileWithNewContent(String filePath, String fileName, String contentToAdd) {
