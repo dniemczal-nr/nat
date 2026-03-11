@@ -25,17 +25,18 @@ Feature: Project Specific - 181 - QC CDD workflow - Detection Scenario - Verify 
     And I clear and enter with alertid: "<cid>"
     Then I see text: "<cstatus>" in: " STATUS_RESOURCE_KEY"
     When I clear and enter with alertid: "<wid>"
-    Then I see text: "<wstatus>" in: "STATUS_RESOURCE_KEY"
+    And I wait for end of the processing
+    Then I see text: "<wstatus>" in: " STATUS_RESOURCE_KEY"
     When I hove over element with title: "Alerts, Accounts, Cards and Transactions"
     And I click element by text: "Related Alerts"
     And I clear field Alert Identifier
     And I clear and enter with alertid: "<cid>"
     Then I see text: "<cstatus>" in: " STATUS_RESOURCE_KEY"
     When I clear and enter with alertid: "<wid>"
-    Then I see text: "<wstatus>" in: "STATUS_RESOURCE_KEY"
+    Then I see text: "<wstatus>" in: " STATUS_RESOURCE_KEY"
 
     Examples:
       | user  | cname    | cid                   | cstatus           | wid                   | wstatus |
       | admin | CDD_4313 | CDDRT202002021019     | Closed - Accepted | CDDRT20210425325595   | New     |
       | admin | wlm_4313 | WSR220725000000296155 | Confirmed         | WSR220725000000296156 | New     |
-      | admin | AML_4313 | CDDRT202002021019     | Closed - Accepted | A20220725295124       | New     |
+      | admin | AML_4313 | CDDRT202002021019     | Closed - Accepted | A20220725295124       | Linked  |

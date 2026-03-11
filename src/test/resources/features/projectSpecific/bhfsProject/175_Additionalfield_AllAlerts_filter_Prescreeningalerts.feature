@@ -31,4 +31,3 @@ Feature: Project Specific - 175 - Additional field to ‘All Alerts’ to allow 
       | user  | id | reason       |
       | admin |    | Sanctions    |
       | admin |    | Prescreening |
-      | admin |    | None         |

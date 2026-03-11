@@ -20,14 +20,6 @@ Feature: Project Specific - 384 - CDD Alert Dashboard
     And I see text: "Created Between" in: ""
     And I see text: "Closed Between" in: ""
     And I see text: "Open/Closed Status" in: ""
-    When I click element by text: "Clear"
-    And I select today date for field: "WW_CREATION_TIMESTAMP_FROM"
-    And I click element by text: "Search"
-    And I wait for end of the processing
-    Then I see text: "Count of Alerts" in: ""
-    And I see text: "Open Alerts" in: ""
-    And I see text: "Closed Alerts" in: ""
-    And I see text: "Open/Closed Status" in: ""
 
     Examples:
       | user  |

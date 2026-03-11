@@ -22,7 +22,7 @@ Feature: Project Specific - 228 - Customer and CP that produces Hits
     And I select the first available Customer on Customers Page
     Then I see link with text: "Adverse Media"
     And I see text: "Investigation Outcome:" in: "pairLeft captionspan_ArachnysBHFS_InvestigationOutcome"
-    And I see text: "Hits Pending Investigation" in: "pairRight captionspan_ArachnysBHFS_InvestigationOutcome"
+    And I see text: "Hits Pending Investigation" in: "pairRight fieldspan_ArachnysBHFS_InvestigationOutcome "
     And I see link with text: "Search From"
     And I see link with text: "Search To"
     And I see link with text: "Hits"

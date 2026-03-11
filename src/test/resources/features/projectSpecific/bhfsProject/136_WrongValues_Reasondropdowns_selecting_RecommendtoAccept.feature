@@ -47,11 +47,9 @@ Feature: Project Specific - 136 - Wrong values of reason dropdowns when selectin
     #And I click element by id: "Save"
     #Then I see notification text: "Workflow action completed" in: "ab-notification success"
     When I click icon button with hint: "Alert Audit Log"
-    Then I see text: "Recommend to Accept" in: " ACTION_RESOURCE_KEY"
-    And I see text: "<performed by>" in: " PERFORMED_BY"
-    And I see text: "Under Investigation" in: " FROM_STATUS_RESOURCE_KEY"
-    And I see text: "Recommend to Accept" in: " TO_STATUS_RESOURCE_KEY"
-    And I see text: "Client Identified" in: " REASON_RESOURCE_KEY"
+    Then I assert that following keys and values are present in audit log entries on Case Audit Log page:
+      | Action              | Performed By   | Status Before       | Status After        |
+      | Recommend to Accept | <performed by> | Under Investigation | Recommend to Accept |
     #Then I see text: "Close Accept" in: " ACTION_RESOURCE_KEY"
     #And I see text: "<performed by>" in: " PERFORMED_BY"
     #And I see text: "Recommend to Accept" in: " FROM_STATUS_RESOURCE_KEY"

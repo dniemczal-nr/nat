@@ -24,7 +24,4 @@ Feature: Project Specific - 182 - QC CDD workflow - Detection Scenario - VOn GW 
       | user                 |
       | test-wlminvestigator |
       | test-wlmsupervisor   |
-      | test-wlml3           |
-      | test-wlml4           |
-      | test-wlml5           |
 

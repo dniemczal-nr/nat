@@ -40,7 +40,7 @@ Feature: Project Specific - 262 - ID&V Workflows: Status change from Closed - ID
     And I enter value: "Beast Create IDV Case" to text field with ValueName: "CASE_DESCRIPTION"
     And I select value: "Group" from dropdown list with name: "ORGANIZATION_UNIT"
     And I click element by id: "Continue"
-    And I enter value: "28/02/2026" to text field with ValueName: "DUE_DATE"
+    And I enter value: "28/02/2027" to text field with ValueName: "DUE_DATE"
     And I click element by id: "Save"
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
     And I see link with text: "Linked (IDV): Key Actions"

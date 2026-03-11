@@ -35,6 +35,16 @@ Feature: Project Specific - 390 - EDD - Recommend EDD
       | admin |
       | admin |
       | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
 
   Scenario Outline: CDD - 390 - Customer - Recommend EDD
     When I log into NetReveal as "<user>"
@@ -63,6 +73,8 @@ Feature: Project Specific - 390 - EDD - Recommend EDD
 
     Examples:
       | user  |
+      | admin |
+      | admin |
       | admin |
       | admin |
       | admin |

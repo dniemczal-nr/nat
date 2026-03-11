@@ -34,7 +34,7 @@ Feature: Project Specific - 137 - CDD_Risk Score Contributions - Personal
     And I see text: "PEP Risk" in: "Score Contributions"
     And I see text: "PEP Type Risk" in: "Score Contributions"
     And I see text: "Sanctioned Risk" in: "Score Contributions"
-    And I see text: "Country of Residence Ris" in: "Score Contributions"
+    And I see text: "Country of Residence Risk" in: "Score Contributions"
     And I see text: "Nationality Risk" in: "Score Contributions"
     And I see text: "Active WLM Alert" in: "Score Contributions"
     And I see text: "Manual Risk Adjustment" in: "Score Contributions"

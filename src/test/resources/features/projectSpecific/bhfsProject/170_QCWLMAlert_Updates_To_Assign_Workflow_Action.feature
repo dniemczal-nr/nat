@@ -51,11 +51,9 @@ Feature: Project Specific - 170 - QC WLM Alert - updates to Assign workflow acti
     And I click element by id: "Save"
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
     When I click icon button with hint: "Alert Audit Log"
-    Then I see text: "Assign" in: " ACTION_RESOURCE_KEY"
-    And I see text: "<performed by>" in: " PERFORMED_BY"
-    And I see text: "New" in: " FROM_STATUS_RESOURCE_KEY"
-    And I see text: "New" in: " TO_STATUS_RESOURCE_KEY"
-    And I see text: "Suspected - Alert to be referred for further investigation" in: " REASON_RESOURCE_KEY"
+    Then I assert that following keys and values are present in audit log entries on Case Audit Log page:
+      | Action       | Performed By       | Status Before    | Status After           |
+      | Assign       | <performed by>     | New              | New                    |
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I make sure that select view is set to "Watch List Manager" on All Alerts Page

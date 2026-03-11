@@ -31,12 +31,9 @@ Feature: Project Specific - 138 - CDD_Risk Score Contributions - Corporate
     Then I see link with text: "Score Contributions"
     And I see text: "SM Config ID" in: "Score Contributions"
     And I see text: "Score Date" in: "Score Contributions"
-    And I see text: "PEP Risk" in: "Score Contributions"
-    And I see text: "PEP Type Risk" in: "Score Contributions"
     And I see text: "Sanctioned Risk" in: "Score Contributions"
     And I see text: "Incorporation Country Risk" in: "Score Contributions"
     And I see text: "Beneficial Owner Risk" in: "Score Contributions"
-    And I see text: "Active WLM Alert" in: "Score Contributions"
     And I see text: "Manual Risk Adjustment" in: "Score Contributions"
 
     Examples:

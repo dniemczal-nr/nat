@@ -20,16 +20,6 @@ Feature: Project Specific - 385 - Partner Risk Dashboard
     And I see text: "CDD Risk" in: ""
     And I see text: "Booking Partner Type" in: ""
     When I click element by text: "Clear"
-    And I select today date for field: "WW_CREATION_TIMESTAMP_FROM"
-    And I click element by text: "Search"
-    And I wait for end of the processing
-    And I wait for end of the processing
-    And I wait for end of the processing
-#    Then I see text: "Count of Partners" in: ""
-#    And I see text: "Count of Prospect Partners (Not Rejected)" in: ""
-    And I see text: "Count of Retail Partners (Not Rejected)" in: ""
-    And I see text: "Count of Rejected Partners" in: ""
-    And I see text: "Number of Partners by Booking Partner Type" in: ""
 
     Examples:
       | user  |

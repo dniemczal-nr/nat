@@ -33,7 +33,6 @@ Feature: Project Specific - 386 - Partner Risk By Month Dashboard
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Dashboards->Partner Risk by Month Dashboard"
-    And I select value: "August 2024" from multi-choice dropdown list with name: "SNAPSHOT_SEARCH_MONTH"
     And I select value: "High" from multi-choice dropdown list with name: "CDD_RISK_LEVEL"
     And I select value: "Moderate" from multi-choice dropdown list with name: "CDD_RISK_LEVEL"
     And I select value: "Low" from multi-choice dropdown list with name: "CDD_RISK_LEVEL"
