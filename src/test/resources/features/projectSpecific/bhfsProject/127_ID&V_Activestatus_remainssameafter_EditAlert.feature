@@ -33,8 +33,8 @@ Feature: Project Specific - 127 - ID&V Workflows: Active status remains same aft
     And I click icon button with hint: "Alert Audit Log"
     Then I see text: "Save" in: " ACTION_RESOURCE_KEY"
     And I assert that following keys and values are present in audit log entries on Case Audit Log page:
-      | Performed By       | Status Before    |
-      | <performed by>     | New              |
+      | Action | Performed By   | Status Before | Status After |
+      | Save   | <performed by> | New (IDV)     | <status id>  |
 
     Examples:
       | user                 | id | performed by         | status id                 |
