@@ -235,7 +235,25 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
         if (!xpathToCheck.isEmpty()) {
             // Check if processing is visible first
-            String styleAttribute = xpathToCheck.get(0).getAttribute("style");
+            String styleAttribute = null;
+            try {
+                styleAttribute = xpathToCheck.get(0).getAttribute("style");
+            } catch (org.openqa.selenium.StaleElementReferenceException e) {
+                // Element became stale immediately after findElements() - DOM changed (e.g. tab navigation).
+                // Re-fetch the element before checking its style.
+                List<WebElement> refreshed = driver.findElements(processingLocator);
+                if (!refreshed.isEmpty()) {
+                    try {
+                        styleAttribute = refreshed.get(0).getAttribute("style");
+                    } catch (org.openqa.selenium.StaleElementReferenceException e2) {
+                        // Still stale - processing element is gone, treat as finished
+                        styleAttribute = "display: none";
+                    }
+                } else {
+                    // Element disappeared entirely - processing finished
+                    styleAttribute = "display: none";
+                }
+            }
             if (styleAttribute != null && styleAttribute.contains("display: none")) {
                 // Processing already finished, no need to wait
                 long endTime = System.nanoTime();
