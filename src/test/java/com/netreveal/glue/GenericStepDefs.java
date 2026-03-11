@@ -316,6 +316,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("I click on next page button")
+    public void iClickOnNextPageButton() {
+        WebElement nextPageButton = driver.findElement(By.xpath("//span[contains(@class,'chevron-right')]"));
+        nextPageButton.click();
+    }
+
     @When("^I select value: \"([^\"]*)\" from dropdown list with name: \"([^\"]*)\"$")
     public void iSelectValueFromDropdownListWithName(String value, String listName) throws Throwable {
         if (value.isEmpty()) {
@@ -347,7 +353,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.name(listName));
         String xpath = String.format(utils.getLocatorPropValue("CSS_DROPDOWN_LIST"), listName);
         Select ddList = new Select(driver.findElement(By.cssSelector(xpath)));
-        ddList.selectByIndex(1);
+        ddList.selectByIndex(0);
         iWaitForProcessingEnd();
     }
 

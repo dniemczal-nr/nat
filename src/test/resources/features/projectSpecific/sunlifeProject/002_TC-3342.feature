@@ -15,6 +15,8 @@ Feature: Validation of Test Cases for Rule 130180 - Field: str.actionTaken.descr
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->FINTRAC STR Home"
+    Then I assert that the title of the page contains: "STR Disclosures Home"
+    When I click on next page button
     And I click on edit disclosure action button related to case id: "C260101136" on Fintrac STR Home Page
     And I click on link with text: "General Information"
     And I select value: "" from dropdown list with name: "MINISTERIAL_DIRECTIVE"
