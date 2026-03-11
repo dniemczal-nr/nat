@@ -513,11 +513,11 @@ public class Config {
     }
 
     public static String getSvnSqlFilesDirectory() {
-        return null;
+        return getSvnTestDataUrl();
     }
 
     public static String getSvnBatchwatchCustomersFileDirectory() {
-        return null;
+        return sSvnBatchwatchCustomersFileDirectory;
     }
 
     public static String getMessageEnvelope() {
