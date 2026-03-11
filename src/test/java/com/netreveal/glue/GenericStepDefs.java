@@ -114,6 +114,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("I clear input text area with name: {string}")
+    public void iClearInputTextAreaWithName(String fieldName) throws Throwable {
+        String xpath = String.format("//textarea[contains(@name,'%s')]", fieldName);
+        driver.findElement(By.xpath(xpath)).clear();
+        iWaitForProcessingEnd();
+    }
+
     @When("^I enter value: \"([^\"]*)\" to text field: \"([^\"]*)\" if it is empty$")
     public void iEnterValueToTextFieldIfItIsEmpty(String value, String fieldName) throws Throwable {
         String xpath = String.format("//input[contains(@name, '%s')]", fieldName);
