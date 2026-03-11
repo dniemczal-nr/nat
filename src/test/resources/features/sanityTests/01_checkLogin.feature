@@ -17,5 +17,5 @@ Feature: NetReveal login permission procedure tests per user
 
     @OOTB_Sanity
     Examples:
-      | user  |
-      | admin |
+      | user      |
+      | admin     |
