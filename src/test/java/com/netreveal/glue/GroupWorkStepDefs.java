@@ -172,7 +172,7 @@ public class GroupWorkStepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllAlerts(list);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.fillWlmViewSearchCriteria(simpleSupport.getAllAlerts(), list);
+        allAlertsPage.fillFraudPaymentViewSearchCriteria(simpleSupport.getAllAlerts(), list);
         allAlertsPage.clickSearch();
     }
 
@@ -2997,6 +2997,12 @@ public class GroupWorkStepDefs {
         System.out.println("Expected alert description message: " + alertDescriptionMessage);
         System.out.println("Actual alert description message: " + allAlertsPage.getAlertDescriptionPopUp());
         assertThat(allAlertsPage.getAlertDescriptionPopUp().equalsIgnoreCase(alertDescriptionMessage)).isTrue();
+    }
+
+    @Then("I click on Alert Detail header to navigate to Alert Details page")
+    public void iClickOnAlertDetailHeader() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOnAlertDetailHeader();
     }
 
 }

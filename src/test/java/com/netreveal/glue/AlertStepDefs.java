@@ -474,4 +474,15 @@ public class AlertStepDefs {
         }
     }
 
+    @Then("I assert that below fields value are present on Alert Audit Log page")
+    public void iAssertFieldValuesInAuditDetailPage(io.cucumber.datatable.DataTable dataTable) {
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        List<Map<String, String>> fields = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> field : fields) {
+            String fieldName = field.get("fieldName");
+            String expectedValue = field.get("expectedValue");
+            SoftAssertManager.getInstance().assertEqual(alertAuditLogPage.getAuditDetailFieldText(fieldName), expectedValue);
+        }
+    }
+
 }

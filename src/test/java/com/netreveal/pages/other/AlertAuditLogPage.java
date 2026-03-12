@@ -22,7 +22,7 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
     private WebElement thirdLastComment;
     @FindBy(xpath = "//input[contains(@title, 'Date From')]")
     private WebElement dateFrom;
-    @FindBy(xpath = "(//td[contains(@class, ' REASON_RESOURCE_KEY')])[1]")
+    @FindBy(xpath = "(//td[contains(@class, 'AuditReason')])[1]/span")
     private WebElement lastReason;
     @FindBy(xpath = "(//td[contains(@class, 'AuditReason')])[1]/span")
     private WebElement secondLastReason;
@@ -34,11 +34,11 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
     private WebElement secondLastAction;
     @FindBy(xpath = "(//td[contains(@class, 'cell_EIM_AuditAction') and not(contains(@class, 'Date'))])[3]/span")
     private WebElement thirdLastAction;
-    @FindBy(xpath = "(//td[contains(@class, ' FROM_STATUS_RESOURCE_KEY')])[1]")
+    @FindBy(xpath = "//td[contains(@class, 'cell_EIM_AuditFromStatus')]")
     private WebElement lastFromAlertStatus;
-    @FindBy(xpath = "(//td[contains(@class, ' TO_STATUS_RESOURCE_KEY')])[1]")
+    @FindBy(xpath = "//td[contains(@class, 'cell_EIM_AuditToStatus')]")
     private WebElement lastToAlertStatus;
-    @FindBy(xpath = "(//td[contains(@class, ' TO_STATUS_RESOURCE_KEY')])[1]")
+    @FindBy(xpath = "//td[contains(@class, 'cell_SNB_WLM_Domain')]")
     private WebElement domainValue;
     @FindBy(xpath = "//button[contains(text(), 'Done')]")
     private WebElement doneButton;
@@ -113,5 +113,12 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
         } catch (Exception ex) {
             nowButton.click();
         }
+    }
+
+    public String getAuditDetailFieldText(String fieldName) {
+        String columnName = String.format("(//table[@id='EIM_AuditLog_Results_interactiveListTable']//tbody//tr/td[count(preceding-sibling::td)=count(//table[@id='EIM_AuditLog_Results_interactiveListTable']//th[normalize-space()='%s']/preceding-sibling::th)])[1]", fieldName);
+        waits.waitForElementVisibility(By.xpath(columnName));
+        WebElement field = driver.findElement(By.xpath(columnName));
+        return field.getText();
     }
 }

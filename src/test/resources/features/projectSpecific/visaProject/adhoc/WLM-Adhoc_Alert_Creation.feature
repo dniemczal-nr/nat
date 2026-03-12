@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@WFA_SINGLE" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@Positive_Scenario @Visa_Regression @WFA_SINGLE
+@Positive_Scenario @Visa_Regression @WFA_SINGLE @Visa_Smoke @Adhoc_Lookup
 Feature: Verify alert workflow for entity Screening for b2bc workflow.
 
   Background:
@@ -53,4 +53,6 @@ Feature: Verify alert workflow for entity Screening for b2bc workflow.
       | Date From | 01/01/2000 |
     And I filter results by "Alert Identifier" column with "" value
     And I select the first available alert on My Alerts Page
+    And I click on Alert Detail header to navigate to Alert Details page
     Then I assert alert id display on Alert Management tab
+
