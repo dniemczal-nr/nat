@@ -28,6 +28,7 @@ Feature: Validate Detection for wlm payment screening
       | Watchlist Entry ID | <uid>             |
     And I verify all soft asserts
 
+    @Visa_Smoke
     Examples:
       | jiraId     | fieldName             | valueName                                                                       | uid     | score | matchAgainst   | checkName                                  | matchData                                                                                                                                                                                                             | matchExclusions | matchReason |
       | VSAML-2377 | additionalMessageInfo | ISLAMIC AZAD UNIVERSITY (IAU)                                                   | 1334649 | 100%  | B2BC SANCTIONS | additionalMessageInfo against WC Sanctions | additionalmessageinfo = ISLAMIC AZAD UNIVERSITY (IAU) Free Text Match >= 85% ISLAMIC AZAD UNIVERSITY (IAU) additionalmessageinfo = ISLAMIC AZAD UNIVERSITY (IAU) Free Text Match >= 85% Islamic Azad University (IAU) | N               | Sanctions   |
