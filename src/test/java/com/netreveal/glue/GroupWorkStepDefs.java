@@ -172,7 +172,7 @@ public class GroupWorkStepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllAlerts(list);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.fillWlmViewSearchCriteria(simpleSupport.getAllAlerts(), list);
+        allAlertsPage.fillFraudPaymentViewSearchCriteria(simpleSupport.getAllAlerts(), list);
         allAlertsPage.clickSearch();
     }
 
@@ -2965,6 +2965,15 @@ public class GroupWorkStepDefs {
         allAlertsPage.verifyAvailableOrgUnit(type);
     }
 
+    @When("I navigate and attach document on Alert Details Page if document attach is required {string} for live monitoring")
+    public void iAttachDocumentOnAlertDetailsPageForLiveMonitoring(String isDocumentAttach) {
+        if (isDocumentAttach.equalsIgnoreCase("true")) {
+            alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+            alertDetailsManualPage.clickOnSelectDropdownAllMatchesTabOnAlertDetailPage();
+            iAttachDocumentOnAlertDetailsPage();
+        }
+    }
+
     @Then("I assert that description for a alert is coming as expected {string}")
     public void iAssertAlertDescriptionPopupMessage(String alertDescriptionMessage) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -2973,12 +2982,27 @@ public class GroupWorkStepDefs {
         assertThat(allAlertsPage.getAlertDescriptionPopUpMessage().equalsIgnoreCase(alertDescriptionMessage)).isTrue();
     }
 
+    @Then("I assert alert id display on Alert Management tab")
+    public void iAssertAlertIdDisplayOnAlertManagementTab() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.getAlertIdFromMainContent();
+        String actualAlertId = ScenarioDataContainer.getInstance().getValue("alertId");
+        String expectedAlertId = ScenarioDataContainer.getInstance().getValue("adhocAlertId");
+        assertThat(actualAlertId.equalsIgnoreCase(expectedAlertId)).isTrue();
+    }
+
     @Then("I assert that description for a alert message is coming as expected {string}")
     public void iAssertAlertDescriptionPopup(String alertDescriptionMessage) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         System.out.println("Expected alert description message: " + alertDescriptionMessage);
         System.out.println("Actual alert description message: " + allAlertsPage.getAlertDescriptionPopUp());
         assertThat(allAlertsPage.getAlertDescriptionPopUp().equalsIgnoreCase(alertDescriptionMessage)).isTrue();
+    }
+
+    @Then("I click on Alert Detail header to navigate to Alert Details page")
+    public void iClickOnAlertDetailHeader() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOnAlertDetailHeader();
     }
 
 }

@@ -28,9 +28,14 @@ Feature: Validate Detection for wlm payment screening
       | Watchlist Entry ID | <uid>             |
     And I verify all soft asserts
 
+    @Visa_Smoke
     Examples:
       | jiraId     | fieldName             | valueName                                                                       | uid     | score | matchAgainst   | checkName                                  | matchData                                                                                                                                                                                                             | matchExclusions | matchReason |
       | VSAML-2377 | additionalMessageInfo | ISLAMIC AZAD UNIVERSITY (IAU)                                                   | 1334649 | 100%  | B2BC SANCTIONS | additionalMessageInfo against WC Sanctions | additionalmessageinfo = ISLAMIC AZAD UNIVERSITY (IAU) Free Text Match >= 85% ISLAMIC AZAD UNIVERSITY (IAU) additionalmessageinfo = ISLAMIC AZAD UNIVERSITY (IAU) Free Text Match >= 85% Islamic Azad University (IAU) | N               | Sanctions   |
+
+
+    Examples:
+      | jiraId     | fieldName             | valueName                                                                       | uid     | score | matchAgainst   | checkName                                  | matchData                                                                                                                                                                                                             | matchExclusions | matchReason |
       | VSAML-2378 | additionalMessageInfo | 10100686779                                                                     | 1345121 | 100%  | B2BC SANCTIONS | additionalMessageInfo against WC Sanctions | additionalmessageinfo = 10100686779 Exact Free Text Match 10100686779                                                                                                                                                 | N               | Sanctions   |
       | VSAML-2379 | additionalMessageInfo | 521-77-7121                                                                     | 162276  | 100%  | B2BC SANCTIONS | additionalMessageInfo against WC Sanctions | additionalmessageinfo = 521-77-7121 Exact Free Text Match 521-77-7121                                                                                                                                                 | N               | Sanctions   |
       | VSAML-2380 | additionalMessageInfo | PU224040                                                                        | 8075866 | 100%  | B2BC SANCTIONS | additionalMessageInfo against WC Sanctions | additionalmessageinfo = PU224040 Exact Free Text Match PU224040                                                                                                                                                       | N               | Sanctions   |

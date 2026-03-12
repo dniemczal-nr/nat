@@ -191,4 +191,15 @@ public class RestApiStepDefs {
         ScenarioDataContainer.getInstance().putValue("paymentId", "PAYID-" + uniquePaymentId);
 
     }
+
+    @Given("I create alert for live monitor screening alert using caas api")
+    public void iCreateLiveMonitoringScreeningAlert(DataTable table) throws IOException {
+        if (ScenarioDataContainer.getInstance().getValue("paymentId") == null) {
+            iPrepareRequestForLiveMonitoringScreeningDetection(table);
+            iSendPostRequestToCaasApi();
+            iValidateStatusCode("200");
+            iValidatePaymentStatusIsRejected("LiveMonitoring", "REJECTED");
+        }
+    }
+
 }

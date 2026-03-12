@@ -488,7 +488,49 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void fillWlmViewSearchCriteria(AllAlerts allAlerts, List<Map<String, String>> mapList) {
         expandSupplementaryAttributesLabel();
-        //expandAssignmentAttributesLabel();
+        //  expandAssignmentAttributesLabel();
+        for (Map<String, String> aList : mapList) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            if (value != null) {
+                switch (field) {
+                    case "Alert ID":
+                        waits.waitForElementVisibility(searchAlertId);
+                        searchAlertId.clear();
+                        searchAlertId.sendKeys(allAlerts.getSearchAlertId());
+                        break;
+                    case "Date From":
+                        waits.waitForElementVisibility(dateFrom);
+                        dateFrom.clear();
+                        dateFrom.sendKeys(allAlerts.getDateFrom());
+                        break;
+                    case "Active/Inactive":
+                        waits.waitForElementVisibility(activeFlag);
+                        utils.chooseValueFromSelectDropdown(activeFlag, allAlerts.getActiveInactive());
+                        break;
+                    case "Status":
+                        waits.waitForElementVisibility(alertStatus);
+                        utils.chooseValueFromSelectDropdown(alertStatus, allAlerts.getStatus());
+                        break;
+                    case "Type/Sub-Type":
+                        waits.waitForElementVisibility(typeSubTypeDropDown);
+                        utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, value);
+                        break;
+                    case "Organization Unit":
+                        waits.waitForElementVisibility(organizationUnitDropDown);
+                        utils.chooseValueFromSelectDropdown(organizationUnitDropDown, value);
+                        break;
+                    case "Assignment Status":
+                        System.out.println("NOT IMPLEMENTED - do it if needed");
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+    }
+
+    public void fillFraudPaymentViewSearchCriteria(AllAlerts allAlerts, List<Map<String, String>> mapList) {
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
@@ -737,13 +779,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         if (!activeFlag.isDisplayed()) {
             waits.waitForElementToBeClickableAndClick(supplementaryAttributesLabel);
             waits.waitForElementVisibility(activeFlag);
-        }
-    }
-
-    public void collapseSupplementaryAttributesLabel() {
-        if (activeFlag.isDisplayed()) {
-            waits.waitForElementToBeClickableAndClick(supplementaryAttributesLabel);
-            waits.waitForElementInvisibility(activeFlag);
         }
     }
 
@@ -1378,28 +1413,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForProcessingToFinish(processingTable);
     }
 
-    public void sortAlertIdentifierColumnDescending() {
-        String ariaSort = alertIdentifierSearchResultSortButton.getAttribute("aria-sort");
-        if ("ascending".equalsIgnoreCase(ariaSort)) {
-            resetResultView();
-            waits.waitForSeconds(5);
-            JavascriptExecutor executor = (JavascriptExecutor) driver;
-            executor.executeScript("arguments[0].scrollIntoView(true);", alertIdentifierSearchResultSortButton);
-            waits.waitForElementToBeClickableAndClick(alertIdentifierSearchResultSortButton);
-            waits.waitForProcessingToFinish(processingTable);
-        }
-    }
-
-    public void clearFiltersFromMatchingAlertsTable() {
-        waits.waitForElementToBeClickableAndClick(clearOrHideShowFiltersButton);
-        waits.waitForElementToBeClickableAndClick(clearFiltersButton);
-    }
-
-    public void selectCreatedBetweenFromToday() {
-        waits.waitForElementToBeClickableAndClick(createdBetweenFromInput);
-        waits.waitForElementToBeClickableAndClick(todayButton);
-    }
-
     public void sendNotification() {
         waits.waitForElementToBeClickableAndClick(alertSendNotification);
     }
@@ -1556,6 +1569,35 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         utils.hoverActionForElement(alertDescriptionPopUpMessageButton);
         waits.waitForElementToBeClickableAndClick(alertDescriptionPopUpMessage);
         return alertDescriptionPopUpMessage.getText();
+    }
+
+    public void sortAlertIdentifierColumnDescending() {
+        String ariaSort = alertIdentifierSearchResultSortButton.getAttribute("aria-sort");
+        if ("ascending".equalsIgnoreCase(ariaSort)) {
+            resetResultView();
+            waits.waitForSeconds(5);
+            JavascriptExecutor executor = (JavascriptExecutor) driver;
+            executor.executeScript("arguments[0].scrollIntoView(true);", alertIdentifierSearchResultSortButton);
+            waits.waitForElementToBeClickableAndClick(alertIdentifierSearchResultSortButton);
+            waits.waitForProcessingToFinish(processingTable);
+        }
+    }
+
+    public void clearFiltersFromMatchingAlertsTable() {
+        waits.waitForElementToBeClickableAndClick(clearOrHideShowFiltersButton);
+        waits.waitForElementToBeClickableAndClick(clearFiltersButton);
+    }
+
+    public void selectCreatedBetweenFromToday() {
+        waits.waitForElementToBeClickableAndClick(createdBetweenFromInput);
+        waits.waitForElementToBeClickableAndClick(todayButton);
+    }
+
+    public void collapseSupplementaryAttributesLabel() {
+        if (activeFlag.isDisplayed()) {
+            waits.waitForElementToBeClickableAndClick(supplementaryAttributesLabel);
+            waits.waitForElementInvisibility(activeFlag);
+        }
     }
 
     public String getAlertDescriptionPopUp() {

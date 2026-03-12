@@ -2666,7 +2666,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "Reopen":
                 keyAction(reopenKeyActionButton);
                 break;
-            case "Source Rejected":
+            case "Source Rejected/Recalled":
                 keyAction(sourceRejectedKeyActionButton);
                 break;
             case "Payment Blocked":
@@ -3297,4 +3297,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return liveMonitoringDetectionDetail.stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
+    public void clickOnAlertDetailHeader() {
+        waits.waitForElementToBeClickableAndClick(alertDetailHeader);
+    }
 }
