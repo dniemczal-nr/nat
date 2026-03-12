@@ -25,8 +25,8 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I navigate to "Audit Log" tab on TF Alert Details Page
     Then I assert that following reason: "<reason>" is present on Alert Audit Log page
-    Then I assert that following from status: "<fromStatus>" is present on Alert Audit Log page
-    Then I assert that following to status: "<toStatus>" is present on Alert Audit Log page
+    And I assert that following from status: "<fromStatus>" is present on Alert Audit Log page
+    And I assert that following to status: "<toStatus>" is present on Alert Audit Log page
 
     Examples:
       | user            | From Status      | To Status                  | reason                                                                                                           | outcome                                                                                 | documentAttached | assignedUser |
@@ -57,8 +57,8 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I navigate to "Audit Log" tab on TF Alert Details Page
     Then I assert that following reason: "<reason>" is present on Alert Audit Log page
-    Then I assert that following from status: "<fromStatus>" is present on Alert Audit Log page
-    Then I assert that following to status: "<toStatus>" is present on Alert Audit Log page
+    And I assert that following from status: "<fromStatus>" is present on Alert Audit Log page
+    And I assert that following to status: "<toStatus>" is present on Alert Audit Log page
 
     Examples:
       | user            | From Status             | To Status                  | reason                                                                                                           | outcome                                                                                 | documentAttached | assignedUser |
@@ -89,8 +89,8 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I navigate to "Audit Log" tab on TF Alert Details Page
     Then I assert that following reason: "<reason>" is present on Alert Audit Log page
-    Then I assert that following from status: "<fromStatus>" is present on Alert Audit Log page
-    Then I assert that following to status: "<toStatus>" is present on Alert Audit Log page
+    And I assert that following from status: "<fromStatus>" is present on Alert Audit Log page
+    And I assert that following to status: "<toStatus>" is present on Alert Audit Log page
 
     Examples:
       | user            | From Status      | To Status                  | reason                                      | outcome                                                                                 | documentAttached | assignedUser |
@@ -124,8 +124,8 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I navigate to "Audit Log" tab on TF Alert Details Page
     Then I assert that following reason: "<reason>" is present on Alert Audit Log page
-    Then I assert that following from status: "<fromStatus>" is present on Alert Audit Log page
-    Then I assert that following to status: "<toStatus>" is present on Alert Audit Log page
+    And I assert that following from status: "<fromStatus>" is present on Alert Audit Log page
+    And I assert that following to status: "<toStatus>" is present on Alert Audit Log page
 
     Examples:
       | user            | From Status    | To Status        | reason           | outcome                                                                                 | documentAttached | assignedUser |
@@ -150,8 +150,8 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I navigate to "Audit Log" tab on TF Alert Details Page
     Then I assert that following reason: "<reason>" is present on Alert Audit Log page
-    Then I assert that following from status: "<fromStatus>" is present on Alert Audit Log page
-    Then I assert that following to status: "<toStatus>" is present on Alert Audit Log page
+    And I assert that following from status: "<fromStatus>" is present on Alert Audit Log page
+    And I assert that following to status: "<toStatus>" is present on Alert Audit Log page
 
     Examples:
       | user            | From Status | To Status        | reason                                                                                                           | outcome                                                                                 | documentAttached | assignedUser |
