@@ -212,4 +212,31 @@ public class AdministrationStepDefs {
                 .as("Assigned permissions do not match expected permissions for role: " + role)
                 .containsExactlyInAnyOrderElementsOf(normalizedExpectedPermissions);
     }
+
+    @When("^I navigate to \"(.*)\" tab in Group Details Page$")
+    public void iNavigateToTabInGroupDetails(String tabName) {
+        groupsPage = GroupsPage.initGroupsPage();
+        groupsPage.selectTabInGroupDetails(tabName);
+    }
+
+    @Then("^Validate Assigned Role, Domain and Organization Unit combination exactly matches with expected for group: \"(.*)\"$")
+    public void validateAssignedGroupRoles(String groupName) {
+        groupsPage = GroupsPage.initGroupsPage();
+
+        String filePath;
+        if (groupName.contains("B2BC")) {
+            filePath = "./testFiles/rbac/visaB2bcGroupsToRolesMapping.json";
+        } else if (groupName.contains("VPL")) {
+            filePath = "./testFiles/rbac/visaVplGroupsToRolesMapping.json";
+        } else {
+            throw new IllegalArgumentException("Following group does not belong to either VPL or B2BC: " + groupName);
+        }
+
+        List<GroupToRoleMapping> expectedMappings = GroupRolesReader.getRolesForGroup(groupName, filePath);
+        List<GroupToRoleMapping> actualMappings = groupsPage.getActualGroupToRoleMappings();
+
+        assertThat(actualMappings)
+                .as("Assigned Role, Domain and Organization Unit combinations do not match expected for group: " + groupName)
+                .containsExactlyInAnyOrderElementsOf(expectedMappings);
+    }
 }
