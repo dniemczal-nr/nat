@@ -24,6 +24,7 @@ Feature: Validation of Test Cases for Rule 130180 - Field: str.actionTaken.descr
     And I click on link with text: "Action Taken"
     And I enter value: "test123" to text field: "ACTION_TAKEN"
     And I click button with label: "Validate and Save"
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
     When I am logging out
     Then I assert that I am on the NetReveal LoginPage
 
