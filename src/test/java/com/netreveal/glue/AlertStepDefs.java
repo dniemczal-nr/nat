@@ -481,8 +481,18 @@ public class AlertStepDefs {
         for (Map<String, String> field : fields) {
             String fieldName = field.get("fieldName");
             String expectedValue = field.get("expectedValue");
+            if (expectedValue.contains("->")) {
+                String[] values = expectedValue.split("->");
+                expectedValue = values[1].trim();
+            }
             SoftAssertManager.getInstance().assertEqual(alertAuditLogPage.getAuditDetailFieldText(fieldName), expectedValue);
         }
+    }
+
+    @Then("I click on sorted filter button for date on Alert Audit Log page to sort by latest log")
+    public void iClickOnDateSortFilterToSortLogsByLatestEntry() {
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        alertAuditLogPage.sortAuditLogByLatest();
     }
 
 }

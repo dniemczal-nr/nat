@@ -2666,7 +2666,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "Reopen":
                 keyAction(reopenKeyActionButton);
                 break;
-            case "Source Rejected":
+            case "Source Rejected/Recalled":
                 keyAction(sourceRejectedKeyActionButton);
                 break;
             case "Payment Blocked":

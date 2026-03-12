@@ -34,23 +34,23 @@ Feature: Verify alert workflow for live monitoring for b2bc workflow.
     And I search and select for "" user in "B2BC Sanctions Manager Group" group on the Search EIM User Page if user assigned is required "<assignedUser>"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I click on Audit button on Alert Details Page
+    And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
     And I assert that below fields value are present on Alert Audit Log page
-      | Column Name | Column Value |
-      | Reason      | <reason>     |
-      | From Status | <fromStatus> |
-      | To Status   | <toStatus>   |
-
-
+      | fieldName   | expectedValue |
+      | Reason      | <reason>      |
+      | From Status | <fromStatus>  |
+      | To Status   | <toStatus>    |
+    And I verify all soft asserts
 
     Examples:
       | jira Id    | user            | fromStatus              | toStatus                   | reason                            | isDocumentAttachedRequired | assignedUser |
       | VSAML-1704 | test_b2bc_sm_01 | Ready                   | In Process                 | Other                             | false                      | false        |
-      | VSAML-1708 | test_b2bc_sm_01 | In Process              | 2nd Level Review           | Second opinion needed             | false                      | true         |
-      | VSAML-1709 | test_b2bc_sm_02 | 2nd Level Review        | Payment Released           | Non Suspicious                    | true                       | false        |
-      | VSAML-1714 | test_b2bc_sm_01 | Payment Released        | Reopen -> 2nd Level Review | Additional Investigation Required | false                      | true         |
-      | VSAML-1711 | test_b2bc_sm_01 | 2nd Level Review        | Under Compliance Review    | Compliance Review needed          | true                       | true         |
-      | VSAML-1799 | test_b2bc_sm_02 | Under Compliance Review | Payment Rejected           | Suspicious                        | true                       | false        |
-      | VSAML-1994 | test_b2bc_sm_01 | Payment Rejected        | Reopen -> 2nd Level Review | Additional Investigation Required | false                      | true         |
+      |            | test_b2bc_sm_01 | In Process              | 2nd Level Review           | Second opinion needed             | false                      | true         |
+      |            | test_b2bc_sm_02 | 2nd Level Review        | Payment Released           | Non Suspicious                    | true                       | false        |
+      |            | test_b2bc_sm_01 | Payment Released        | Reopen -> 2nd Level Review | Additional Investigation Required | false                      | true         |
+      |            | test_b2bc_sm_01 | 2nd Level Review        | Under Compliance Review    | Compliance Review needed          | true                       | true         |
+      |            | test_b2bc_sm_02 | Under Compliance Review | Payment Rejected           | Suspicious                        | true                       | false        |
+      |            | test_b2bc_sm_01 | Payment Rejected        | Reopen -> 2nd Level Review | Additional Investigation Required | false                      | true         |
 
 
   Scenario Outline: Verify alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
@@ -70,7 +70,7 @@ Feature: Verify alert workflow for live monitoring for b2bc workflow.
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    When I am providing and submitting a search criteria in on All Alerts with view type "Fraud - Payment"
+    And I am providing and submitting a search criteria in on All Alerts with view type "Fraud - Payment"
       | field     | value      |
       | Date From | 01/01/2000 |
     And I filter results by "Payment ID" column with "" value
@@ -80,7 +80,8 @@ Feature: Verify alert workflow for live monitoring for b2bc workflow.
     When I select key action "<toStatus>" on Fraud Payment Alert Details Page
     And I search and select for "" user in "B2BC Sanctions Manager Group" group on the Search EIM User Page if user assigned is required "<assignedUser>"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
-    When I click on Audit button on Alert Details Page
+    And I click on Audit button on Alert Details Page
+    And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
     Then I assert that below fields value are present on Alert Audit Log page
       | fieldName   | expectedValue |
       | Reason      | <reason>      |
@@ -124,14 +125,14 @@ Feature: Verify alert workflow for live monitoring for b2bc workflow.
     When I select key action "<toStatus>" on Fraud Payment Alert Details Page
     And I search and select for "" user in "B2BC Sanctions Manager Group" group on the Search EIM User Page if user assigned is required "<assignedUser>"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
-    When I click on Audit button on Alert Details Page
+    And I click on Audit button on Alert Details Page
+    And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
     Then I assert that below fields value are present on Alert Audit Log page
       | fieldName   | expectedValue |
       | Reason      | <reason>      |
       | From Status | <fromStatus>  |
       | To Status   | <toStatus>    |
     And I verify all soft asserts
-
 
     Examples:
       | jira Id    | user            | fromStatus              | toStatus                | reason                   | isDocumentAttachedRequired | assignedUser |
@@ -167,13 +168,15 @@ Feature: Verify alert workflow for live monitoring for b2bc workflow.
     When I select key action "<toStatus>" on Fraud Payment Alert Details Page
     And I search and select for "" user in "B2BC Sanctions Manager Group" group on the Search EIM User Page if user assigned is required "<assignedUser>"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
-    When I click on Audit button on Alert Details Page
+    And I click on Audit button on Alert Details Page
+    And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
     Then I assert that below fields value are present on Alert Audit Log page
       | fieldName   | expectedValue |
       | Reason      | <reason>      |
       | From Status | <fromStatus>  |
       | To Status   | <toStatus>    |
     And I verify all soft asserts
+
     Examples:
       | jira Id    | user            | fromStatus | toStatus         | reason         | isDocumentAttachedRequired | assignedUser |
       | VSAML-1704 | test_b2bc_sm_01 | Ready      | In Process       | Other          | false                      | false        |
@@ -207,7 +210,8 @@ Feature: Verify alert workflow for live monitoring for b2bc workflow.
     When I select key action "<toStatus>" on Fraud Payment Alert Details Page
     And I search and select for "" user in "B2BC Sanctions Manager Group" group on the Search EIM User Page if user assigned is required "<assignedUser>"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
-    When I click on Audit button on Alert Details Page
+    And I click on Audit button on Alert Details Page
+    And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
     Then I assert that below fields value are present on Alert Audit Log page
       | fieldName   | expectedValue |
       | Reason      | <reason>      |
@@ -249,7 +253,8 @@ Feature: Verify alert workflow for live monitoring for b2bc workflow.
     When I select key action "<toStatus>" on Fraud Payment Alert Details Page
     And I search and select for "" user in "B2BC Sanctions Manager Group" group on the Search EIM User Page if user assigned is required "<assignedUser>"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
-    When I click on Audit button on Alert Details Page
+    And I click on Audit button on Alert Details Page
+    And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
     Then I assert that below fields value are present on Alert Audit Log page
       | fieldName   | expectedValue |
       | Reason      | <reason>      |
@@ -291,7 +296,8 @@ Feature: Verify alert workflow for live monitoring for b2bc workflow.
     When I select key action "<toStatus>" on Fraud Payment Alert Details Page
     And I search and select for "" user in "B2BC Sanctions Manager Group" group on the Search EIM User Page if user assigned is required "<assignedUser>"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
-    When I click on Audit button on Alert Details Page
+    And I click on Audit button on Alert Details Page
+    And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
     Then I assert that below fields value are present on Alert Audit Log page
       | fieldName   | expectedValue |
       | Reason      | <reason>      |
@@ -332,7 +338,8 @@ Feature: Verify alert workflow for live monitoring for b2bc workflow.
     When I select key action "<toStatus>" on Fraud Payment Alert Details Page
     And I search and select for "" user in "B2BC Sanctions Manager Group" group on the Search EIM User Page if user assigned is required "<assignedUser>"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
-    When I click on Audit button on Alert Details Page
+    And I click on Audit button on Alert Details Page
+    And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
     Then I assert that below fields value are present on Alert Audit Log page
       | fieldName   | expectedValue |
       | Reason      | <reason>      |
@@ -341,5 +348,5 @@ Feature: Verify alert workflow for live monitoring for b2bc workflow.
     And I verify all soft asserts
 
     Examples:
-      | jira Id    | user            | fromStatus | toStatus        | reason | isDocumentAttachedRequired | assignedUser |
-      | VSAML-1995 | test_b2bc_sm_01 | Ready      | Source Rejected | Other  | false                      | false        |
+      | jira Id    | user            | fromStatus | toStatus                 | reason | isDocumentAttachedRequired | assignedUser |
+      | VSAML-1995 | test_b2bc_sm_01 | Ready      | Source Rejected/Recalled | Other  | false                      | false        |

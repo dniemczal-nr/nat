@@ -42,9 +42,10 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
     private WebElement domainValue;
     @FindBy(xpath = "//button[contains(text(), 'Done')]")
     private WebElement doneButton;
-
     @FindBy(xpath = "//button[contains(text(), 'Now')]")
     private WebElement nowButton;
+    @FindBy(xpath = "//th[contains(@class,'ACTION_DATE')]")
+    private WebElement dateSortFilterButton;
 
     public String getLastComment() {
         return lastComment.getText();
@@ -120,5 +121,12 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
         waits.waitForElementVisibility(By.xpath(columnName));
         WebElement field = driver.findElement(By.xpath(columnName));
         return field.getText();
+    }
+
+    public void sortAuditLogByLatest() {
+        waits.waitForElementVisibility(dateSortFilterButton);
+        if (dateSortFilterButton.getAttribute("aria-sort").equals("ascending")) {
+            dateSortFilterButton.click();
+        }
     }
 }
