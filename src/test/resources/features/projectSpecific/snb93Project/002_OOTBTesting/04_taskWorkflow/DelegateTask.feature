@@ -17,8 +17,8 @@ Feature:  Permissions - 179 - Tasks - Delegate
     And I am on Main Menu
     And I wait here for: "1" seconds
     And I open menu item: "My Work->My Tasks->Daily View"
-    And I create a new Daily Task if there is no Daily Task added on Daily Tasks Page
-    And I access first Task by clicking Task description on Daily Tasks Page
+    And I create a new Daily Task on Daily Tasks Page
+    And I access created Task by clicking Task description on Daily Tasks Page
     And I click element by id: "EIM_EditWeeklyTaskEIM_DelegateWeeklyTaskTo2"
     And I enter value: "%System%" to text field with Id: "EIM_searchEIMUser_2__EIM_searchEIMUser_userName_1"
     And I click button with label: "Search"
@@ -26,8 +26,8 @@ Feature:  Permissions - 179 - Tasks - Delegate
     Then I assert that task is delegate to "System User" on Daily Tasks Page
     When I am on Main Menu
     And I open menu item: "My Work->My Tasks->Weekly View"
-    And I create a new Weekly Task if there is no Weekly Task added on Weekly Tasks Page
-    And I access first Weekly Task by clicking Task description on Weekly Tasks Page
+    And I create a new Weekly Task on Weekly Tasks Page
+    And I access created Weekly Task by clicking Task description on Weekly Tasks Page
     And I click element by id: "EIM_EditWeeklyTaskEIM_DelegateWeeklyTaskTo2"
     And I enter value: "%System%" to text field with Id: "EIM_searchEIMUser_2__EIM_searchEIMUser_userName_1"
     And I click button with label: "Search"
@@ -35,8 +35,8 @@ Feature:  Permissions - 179 - Tasks - Delegate
     Then I assert that task is delegate to "System User" on Daily Tasks Page
     When I am on Main Menu
     And I open menu item: "My Work->My Tasks->Overdue"
-    And I create a new Overdue Task if there is no Overdue Task added on Overdue Tasks Page
-    And I access first Overdue Task by clicking Task description on Overdue Tasks Page
+    And I create a new Overdue Task on Overdue Tasks Page
+    And I access created Overdue Task by clicking Task description on Overdue Tasks Page
     And I click element by id: "EIM_EditWeeklyTaskEIM_DelegateWeeklyTaskTo2"
     And I enter value: "%System%" to text field with Id: "EIM_searchEIMUser_2__EIM_searchEIMUser_userName_1"
     And I click button with label: "Search"

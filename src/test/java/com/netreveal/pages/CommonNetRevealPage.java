@@ -88,6 +88,24 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         return getHeader().getText();
     }
 
+    /**
+     * Waits for processing to finish using optimized polling with stale element handling.
+     * Should be used in steps instead of directly calling Waits methods.
+     */
+    public void waitForProcessingToFinishOptimized() {
+        By processingLocator = By.xpath(utils.getLocatorPropValue("XPATH_PROCESSING_BLOCK"));
+        waits.waitForProcessingToFinishWithPolling(processingLocator, 20, 200);
+    }
+
+    /**
+     * Quick check if processing has finished without waiting.
+     * @return true if processing is done or element doesn't exist
+     */
+    public boolean hasProcessingFinished() {
+        By processingLocator = By.xpath(utils.getLocatorPropValue("XPATH_PROCESSING_BLOCK"));
+        return waits.isProcessingFinished(processingLocator);
+    }
+
     public void clickBackButton() {
         waits.waitForElementToBeClickableAndClick(backButton);
         waits.waitForProcessingToFinish(processingTable);
