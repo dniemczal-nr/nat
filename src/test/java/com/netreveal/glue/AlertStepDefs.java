@@ -489,7 +489,7 @@ public class AlertStepDefs {
         }
     }
 
-    @Then("I click on sorted filter button for date on Alert Audit Log page to sort by latest log")
+    @When("I click on sorted filter button for date on Alert Audit Log page to sort by latest log")
     public void iClickOnDateSortFilterToSortLogsByLatestEntry() {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
         alertAuditLogPage.sortAuditLogByLatest();
