@@ -206,4 +206,14 @@ public class RestApiStepDefs {
         ScenarioDataContainer.getInstance().putValue("requestBody", requestBody);
         ScenarioDataContainer.getInstance().putValue("paymentId", "PAYID-" + uniquePaymentId);
     }
+
+    @Given("I created a entity alert using caas api with following details:")
+    public void iCreatedAEntityAlertUsingCaasApi(DataTable dataTable) throws IOException {
+        if (ScenarioDataContainer.getInstance().getValue("paymentId") == null) {
+            iPrepareRequestForEntityScreeningDetection(dataTable);
+            iSendPostRequestToCaasApi();
+            iValidateStatusCode("200");
+        }
+    }
+
 }
