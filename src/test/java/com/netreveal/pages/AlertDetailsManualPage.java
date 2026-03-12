@@ -2454,6 +2454,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         String path = "//td[contains(text(),'" + status + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
+
     public void goToAuditLogPage() {
         waits.waitForElementToBeClickableAndClick(auditLogsTabInAlertDetailsScreen);
     }
