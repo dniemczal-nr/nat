@@ -21,6 +21,7 @@ Feature: [VMNRUPGRX-3150] - SAR count and CTR count is blank in customers screen
     And I expand section with id: "EIM_BioSummary_GeneralRiskFactorsDivider_1"
     Then I see text: "0" in element with XPath: "//span[contains(@class,'fieldspan_EIM_BioSummary_SARCount_1')]//span[@class='ab-value ab-read-only ab-number-field']"
     And I see text: "0" in element with XPath: "//span[contains(@class,'fieldspan_EIM_BioSummary_CTRCount_1')]//span[contains(@class,'ab-value')]"
+    And I logout
 
     Examples:
       | user                |
@@ -38,6 +39,7 @@ Feature: [VMNRUPGRX-3150] - SAR count and CTR count is blank in customers screen
     And I expand section with id: "EIM_BioSummary_GeneralRiskFactorsDivider_6"
     Then I see text: "0" in element with XPath: "//span[contains(@class,'fieldspan_EIM_BioSummary_SARCount_6')]//span[@class='ab-value ab-read-only ab-number-field']"
     And I see text: "0" in element with XPath: "//span[contains(@class,'fieldspan_EIM_BioSummary_CTRCount_6')]//span[contains(@class,'ab-value')]"
+    And I logout
 
     Examples:
       | user                |

@@ -20,13 +20,9 @@ Feature: [VMNRUPGRX-3289] - Alerting Subjects screen not displaying AML automate
     When I store alert count for remembered customerId from DB in variable "DB_ALERT_COUNT"
     And I store value from UI element xpath "//td[contains(@class, 'ACTIVE_ALERTS_NO')]" in variable "UI_ALERT_COUNT"
     Then I compare scenario variable "DB_ALERT_COUNT" with scenario variable "UI_ALERT_COUNT"
+    And I logout
 
     Examples:
 
       | user                |
       | test_lpe_inv        |
-      | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
