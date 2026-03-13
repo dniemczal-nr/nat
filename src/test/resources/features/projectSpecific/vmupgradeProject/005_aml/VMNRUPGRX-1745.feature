@@ -46,6 +46,8 @@ Feature: [VMNRUPGRX-1745] Alert with Closed Suspicious / Non-suspicious status >
       | Alert Source    | SM                        |
     And I wait here for: "5" seconds
     Then I see at least: "1" rows in All Alerts section
+    And I see section with name: "Matching Alerts"
+    And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
     When I select the first available alert on All Alerts Page
     And I click button with label: "AML__uReopenAlert(ClosedNonSusp)_v32"
     And I select value: "Justification Received" from dropdown list with name: "REASON_CODE"
