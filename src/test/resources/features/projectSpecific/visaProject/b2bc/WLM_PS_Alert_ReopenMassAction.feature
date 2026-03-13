@@ -28,7 +28,7 @@ Feature: Verify Alert workflow with Mass Actions
     And I am searching for all alerts created today
     And I select multiple Alerts raised by Mass Action on All Alerts
 
-  Scenario Outline: Verify Alert workflow mass action from "<From Status>" to "<To Status>"
+  Scenario Outline: <Jira Id> Verify Alert workflow mass action from "<From Status>" to "<To Status>"
     When I perform "Ready" to "RFI Raised" mass action on selected alerts
       | Key          | Value          |
       | Organization | <Organization> |
@@ -50,5 +50,5 @@ Feature: Verify Alert workflow with Mass Actions
     Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action
 
     Examples:
-      | From Status      | To Status        | Organization | Alert Type             | Action       | Reason                            | Comment      | Outcome For Prerequisite                                                                | Is Maker Required |
-      | Payment Released | 2nd Level Review | B2BC         | FILTERING TRANSACTIONS | Re-Open Mass | Additional Investigation Required | Test Comment | FM - Hits in the message field, no other parts of the message relate to the hit content | True              |
+      | Jira Id    | From Status      | To Status        | Organization | Alert Type             | Action       | Reason                            | Comment      | Outcome For Prerequisite                                                                | Is Maker Required |
+      | VSAML-1671 | Payment Released | 2nd Level Review | B2BC         | FILTERING TRANSACTIONS | Re-Open Mass | Additional Investigation Required | Test Comment | FM - Hits in the message field, no other parts of the message relate to the hit content | True              |

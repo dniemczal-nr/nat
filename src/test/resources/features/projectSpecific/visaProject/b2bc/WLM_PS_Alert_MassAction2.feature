@@ -6,7 +6,7 @@ Feature: Verify Alert workflow with Mass Actions
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Verify Alert workflow mass action from "<From Status>" to "<To Status>"
+  Scenario Outline: <Jira Id> Verify Alert workflow mass action from "<From Status>" to "<To Status>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     When I perform the complete alert creation for "3" alerts using adhoc lookup with the following fields:
       | field               | value                |
@@ -35,6 +35,7 @@ Feature: Verify Alert workflow with Mass Actions
     Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action
 
     Examples:
-      | User            | From Status | To Status               | Organization | Alert Type             | Action                       | Reason                   | Comment      | Is Document Required |
-      | test_b2bc_sm_01 | Ready       | RFI Raised              | B2BC         | FILTERING TRANSACTIONS | RFI Raised Mass              | Information Required     | Test Comment | false                |
-      | test_b2bc_sm_01 | RFI Raised  | Under Compliance Review | B2BC         | FILTERING TRANSACTIONS | Under Compliance Review Mass | Compliance Review needed | Test Comment | false                |
+      | Jira Id    | User            | From Status      | To Status               | Organization | Alert Type             | Action                       | Reason                   | Comment      | Is Document Required |
+      | VSAML-1662 | test_b2bc_sm_01 | Ready            | RFI Raised              | B2BC         | FILTERING TRANSACTIONS | RFI Raised Mass              | Information Required     | Test Comment | false                |
+      | VSAML-1665 | test_b2bc_sm_01 | RFI Raised       | 2nd Level Review        | B2BC         | FILTERING TRANSACTIONS | 2nd Level Review Mass        | Potential Match          | Test Comment | false                |
+      | VSAML-1669 | test_b2bc_sm_01 | 2nd Level Review | Under Compliance Review | B2BC         | FILTERING TRANSACTIONS | Under Compliance Review Mass | Compliance Review needed | Test Comment | false                |
