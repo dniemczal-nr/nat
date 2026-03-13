@@ -8,7 +8,7 @@ Feature: Validate Detection for wlm Entity screening
       | inputCountry     | <inputCountry>     |
       | inputNationality | <inputNationality> |
       | inputIdNumber    | <inputIdNumber>    |
-    Given I open NetReveal Environment
+    And I open NetReveal Environment
     And I log into NetReveal as "test_b2bc_sm_01"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
