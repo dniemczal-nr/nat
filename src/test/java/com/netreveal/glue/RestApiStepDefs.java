@@ -202,4 +202,28 @@ public class RestApiStepDefs {
         }
     }
 
+    @Given("I prepare request for entity screening detection:")
+    public void iPrepareRequestForEntityScreeningDetection(DataTable dataTable) throws IOException {
+        String requestBody = FileUtils.readFileToString(new java.io.File("testFiles/detactionRequest/Wlm_Entity_Screening.txt"), StandardCharsets.UTF_8);
+        List<Map<String, String>> fields = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> field : fields) {
+            String fieldName = field.get("fieldName");
+            String expectedValue = field.get("expectedValue");
+            requestBody = requestBody.replaceAll(fieldName, expectedValue);
+        }
+        String uniquePaymentId = UUID.randomUUID().toString().replace("-", "").substring(0, 8);
+        requestBody = requestBody.replace("uniquePaymentId", uniquePaymentId);
+        ScenarioDataContainer.getInstance().putValue("requestBody", requestBody);
+        ScenarioDataContainer.getInstance().putValue("paymentId", "PAYID-" + uniquePaymentId);
+    }
+
+    @Given("I created a entity alert using caas api with following details:")
+    public void iCreatedAEntityAlertUsingCaasApi(DataTable dataTable) throws IOException {
+        if (ScenarioDataContainer.getInstance().getValue("paymentId") == null) {
+            iPrepareRequestForEntityScreeningDetection(dataTable);
+            iSendPostRequestToCaasApi();
+            iValidateStatusCode("200");
+        }
+    }
+
 }
