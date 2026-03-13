@@ -306,9 +306,9 @@ Feature: Verify alert workflow for live monitoring for b2bc workflow.
     And I verify all soft asserts
 
     Examples:
-      | jira Id    | user            | fromStatus | toStatus        | reason | isDocumentAttachedRequired | assignedUser |
-      | VSAML-1704 | test_b2bc_sm_01 | Ready      | In Process      | Other  | false                      | false        |
-      | VSAML-1715 | test_b2bc_sm_02 | In Process | Source Rejected | Other  | false                      | false        |
+      | jira Id    | user            | fromStatus | toStatus                  | reason | isDocumentAttachedRequired | assignedUser |
+      | VSAML-1704 | test_b2bc_sm_01 | Ready      | In Process                | Other  | false                      | false        |
+      | VSAML-1715 | test_b2bc_sm_02 | In Process | Source Rejected/Recalledd | Other  | false                      | false        |
 
 
   Scenario Outline: Verify alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
