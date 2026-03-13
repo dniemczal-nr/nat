@@ -4,7 +4,6 @@
 @NetRevealSanity
 @NetRevealLogin
 @TC_3347
-@Rule_130130
 @SunlifeRegression
 
 Feature: Validation of Test Cases for Rule 130130 - Field: str.detailsOfSuspicion.publicPrivatePartnershipProjectNameCodes
