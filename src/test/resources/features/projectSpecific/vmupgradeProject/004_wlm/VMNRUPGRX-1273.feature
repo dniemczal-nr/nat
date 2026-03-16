@@ -11,6 +11,7 @@ Feature: [VMNRUPGRX-1273] - When WLM Alert status changes from Reopened to Dispr
 
   Scenario Outline: Check if specified elements in popup are displayed
     When I log into NetReveal as "<user>"
+    And I wait here for: "3" seconds
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
@@ -35,7 +36,7 @@ Feature: [VMNRUPGRX-1273] - When WLM Alert status changes from Reopened to Dispr
       | Status               | Reopened   |
     Then I see at least: "1" rows in All Alerts section
     When I select the first not locked Wlm Alert on the All Alerts Page
-    And I select "1" checkbox in All Matches tab on Alert Details Page
+    And I click on checkbox with id: "allboxId_WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47"
     And I perform an Outcome action in All Matches tab on Alert Details Page
     And I select "False Match" as Outcome in Outcome Window on Alert Details Page
     And I enter value: "BEAST MK test" to text field with Id: "VMWLM_OutcomeActionFromAllMatches__WLM_Outcome_CommentMass"
@@ -47,6 +48,14 @@ Feature: [VMNRUPGRX-1273] - When WLM Alert status changes from Reopened to Dispr
       | From Status | Reopened    |
       | To Status   | Disproved   |
       | Reason      | False Match |
+    When I select key action type: "Reopen"
+    And I select a random value from the dropdown with id "WLM__ReasonAndComment_for_ReOpen__REASON_CODE"
+    And I enter value: "test" to text field with Id: "WLM__ReasonAndComment_for_ReOpen__WLM_Comment"
+    And I click button with label: "Save"
+    When I select key action type: "Close"
+    And I select a random value from the dropdown with id "WLM__ReasonAndCommentEdit__REASON_CODE"
+    And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I click button with label: "Save"
     And I logout
 
     Examples:
