@@ -20,7 +20,7 @@ Feature: Verify Alert workflow with Mass Actions
       | subject_nationality | AF                   |
     And I am logging out
 
-  Scenario Outline: Verify Alert workflow mass action from "<From Status>" to "<To Status>"
+  Scenario Outline: <Jira Id> Verify Alert workflow mass action from "<From Status>" to "<To Status>"
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -53,7 +53,7 @@ Feature: Verify Alert workflow with Mass Actions
     Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action
 
     Examples:
-      | User            | From Status       | To Status        | Organization | Alert Type        | Action       | Reason                            | Comment      | Outcome For Prerequisite           | Is Maker For 2nd Level |
-      | test_b2bc_sm_01 | Closed            | 2nd Level Review | B2BC         | SANCTIONS AND PEP | Re-Open Mass | Additional Investigation Required | Test Comment | Name and country mismatch          | True                   |
-      | test_b2bc_sm_01 | Closed With Issue | 2nd Level Review | B2BC         | SANCTIONS AND PEP | Re-Open Mass | Additional Investigation Required | Test Comment | Name and country match             | False                  |
-      | test_b2bc_sm_01 | Entity Rejected   | 2nd Level Review | B2BC         | SANCTIONS AND PEP | Re-Open Mass | Additional Investigation Required | Test Comment | Close name match and country match | True                   |
+      | Jira Id    | User            | From Status       | To Status        | Organization | Alert Type        | Action       | Reason                            | Comment      | Outcome For Prerequisite           | Is Maker For 2nd Level |
+      | VSAML-1616 | test_b2bc_sm_01 | Closed            | 2nd Level Review | B2BC         | SANCTIONS AND PEP | Re-Open Mass | Additional Investigation Required | Test Comment | Name and country mismatch          | True                   |
+      | VSAML-1617 | test_b2bc_sm_01 | Closed With Issue | 2nd Level Review | B2BC         | SANCTIONS AND PEP | Re-Open Mass | Additional Investigation Required | Test Comment | Name and country match             | False                  |
+      | VSAML-1618 | test_b2bc_sm_01 | Entity Rejected   | 2nd Level Review | B2BC         | SANCTIONS AND PEP | Re-Open Mass | Additional Investigation Required | Test Comment | Close name match and country match | True                   |
