@@ -573,6 +573,8 @@ public class Utils extends BasePage<Utils> {
     public void filterResultsByColumnAndValue(String columnName, String filterValue) {
         waitForTableProcessingToFinish();
         WebElement filter = driver.findElement(By.xpath("//input[@title='" + columnName + "']"));
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].scrollIntoView(true);", filter);
         filter.clear();
         filter.sendKeys(filterValue + Keys.ENTER);
         waitForTableProcessingToFinish();

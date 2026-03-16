@@ -1564,4 +1564,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(alertDescriptionPopUpMessage);
         return alertDescriptionPopUpMessage.getText().split("-")[0].trim();
     }
+
+    public String getTextFromWarningForAlerts() {
+        return warningMessage.getText();
+    }
 }

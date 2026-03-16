@@ -2981,4 +2981,10 @@ public class GroupWorkStepDefs {
         assertThat(allAlertsPage.getAlertDescriptionPopUp().equalsIgnoreCase(alertDescriptionMessage)).isTrue();
     }
 
+    @Then("^I assert mass action is not performed and error message is displayed for domain orgunit mismatch$")
+    public void iAssertWarningMessageForOrgunitDomainMassActionMismatch() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.getTextFromWarningForAlerts()).matches(ErrorMessages.domainMismatchWarning);
+    }
+
 }
