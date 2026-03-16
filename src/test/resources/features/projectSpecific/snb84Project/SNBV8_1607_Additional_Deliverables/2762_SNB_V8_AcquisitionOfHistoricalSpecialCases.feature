@@ -3,7 +3,7 @@
 @SNBv8_1607_AdditionalDeliverables
 @2762_SNB_V8_AcquisitionOfHistoricalSpecialCases
   
-Feature: SNBV8-2762 Automated Tests for acquisition of Historical Special Cases
+Feature: SNBV8-2762 - Automated Tests for acquisition of Historical Special Cases
 
   Background:
     Given I open NetReveal Environment

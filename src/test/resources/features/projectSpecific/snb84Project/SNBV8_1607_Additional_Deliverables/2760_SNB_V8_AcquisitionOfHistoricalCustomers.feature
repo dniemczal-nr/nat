@@ -3,7 +3,7 @@
 @SNBv8_1607_AdditionalDeliverables
 @2760_SNB_V8_AcquisitionOfHistoricalCustomers
 
-Feature: SNBV8-2760 Automated Tests for acquisition of Historical Customers
+Feature: SNBV8-2760 - Automated Tests for acquisition of Historical Customers
 
   Background:
     Given I open NetReveal Environment
