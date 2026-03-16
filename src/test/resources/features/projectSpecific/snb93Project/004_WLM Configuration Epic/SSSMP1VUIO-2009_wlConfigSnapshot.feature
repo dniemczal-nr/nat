@@ -25,7 +25,7 @@ Feature: SSSMP1VUIO-2009 - Creation and Publishing of Watchlist Config Snapshot
     And I enter value: "NATTestDescription1" to text field with Id: "SYSWLMAP_Create_SnapshotPopUp__SYSWLMAP_NewModelDesc"
     And I click button with label: "Create"
     Then I assert that I can see any element with the following texts
-      | REMEMBERED          |
+      | REMEMBERED_RANDOM_VALUE          |
       | NATTestDescription1 |
     When I click button with label: "popup_SYSWLMAP_ProcessingGroupsrow0__SYSWLMAP_Model_Publish__SYSWLMAP_PublishModel"
     And I select last value from dropdown list name: "MODEL_ID" in the popup with id: "screenPopupContainer"
