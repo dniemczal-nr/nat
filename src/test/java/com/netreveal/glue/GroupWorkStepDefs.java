@@ -2981,10 +2981,16 @@ public class GroupWorkStepDefs {
         assertThat(allAlertsPage.getAlertDescriptionPopUp().equalsIgnoreCase(alertDescriptionMessage)).isTrue();
     }
 
-    @Then("^I assert mass action is not performed and error message is displayed for domain orgunit mismatch$")
-    public void iAssertWarningMessageForOrgunitDomainMassActionMismatch() {
+    @Then("^I assert mass action is not performed and error message is displayed for domain orgunit mismatch for \"(.*)\"$")
+    public void iAssertWarningMessageForOrgunitDomainMassActionMismatch(String domain) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        assertThat(allAlertsPage.getTextFromWarningForAlerts()).matches(ErrorMessages.domainMismatchWarning);
+        if (domain.equalsIgnoreCase("SANCTIONS AND PEP")) {
+            assertThat(allAlertsPage.getTextFromWarningForAlerts()).matches(ErrorMessages.domainMismatchWarningEntityScreening);
+        } else if (domain.equalsIgnoreCase("FILTERING TRANSACTIONS")) {
+            assertThat(allAlertsPage.getTextFromWarningForAlerts()).matches(ErrorMessages.domainMismatchWarningPaymentScreening);
+        } else {
+            throw new IllegalArgumentException("Unexpected domain: " + domain);
+        }
     }
 
 }

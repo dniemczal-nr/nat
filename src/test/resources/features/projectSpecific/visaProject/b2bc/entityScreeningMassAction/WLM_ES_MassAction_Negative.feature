@@ -33,7 +33,7 @@ Feature: Verify negative test cases for Alert workflow with Mass Actions
   Scenario: VSAML-1621 Verify Alert Action from Ready to RFI Raised for different Organization Unit is not Allowed (Mass Action)
     When I click appropriate Mass Action for "B2BC" and "FILTERING TRANSACTIONS" on All Alerts
     And I enter Mass Action details "RFI Raised Mass" "Information Required" and "Test Comment" on All Alerts
-    Then I assert mass action is not performed and error message is displayed for domain orgunit mismatch
+    Then I assert mass action is not performed and error message is displayed for domain orgunit mismatch for "FILTERING TRANSACTIONS"
 
   Scenario: VSAML-1622 Verify Alert Action from Enhanced Due Diligence to 2nd Level Review for different Organization Unit is not Allowed (Mass Action)
     When I click appropriate Mass Action for "B2BC" and "SANCTIONS AND PEP" on All Alerts
@@ -47,5 +47,5 @@ Feature: Verify negative test cases for Alert workflow with Mass Actions
     When I select multiple Alerts raised by Mass Action on All Alerts
     And I click appropriate Mass Action for "B2BC" and "FILTERING TRANSACTIONS" on All Alerts
     And I enter Mass Action details "2nd Level Review Mass" "Potential Match" and "Test Comment" on All Alerts
-    Then I assert mass action is not performed and error message is displayed for domain orgunit mismatch
+    Then I assert mass action is not performed and error message is displayed for domain orgunit mismatch for "FILTERING TRANSACTIONS"
 
