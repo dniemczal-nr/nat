@@ -7,7 +7,7 @@ Feature: Verify WLM Payment Screening Alert workflows
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Verify Alert workflow from "<From Status>" to "<To Status>"
+  Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
     Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
     And I log into NetReveal as "<user>"
     When I am on Main Menu
@@ -20,14 +20,16 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I perform an outcome action with outcome value "<outcome>" if required for the payment screening alerts
     And I navigate and attach document on Alert Details Page for payment screening if document attach is required "<documentAttached>"
     Then I assert that remembered document is present on Alert Details Page if "<documentAttached>" is true
-    When I select key action "<To Status>" on Alert Details Page
+    When I select key action "<toStatus>" on Alert Details Page
     And I search and select for "" user in "B2BC Sanctions Manager Group" group on the Search EIM User Page if user assigned is required "<assignedUser>"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I navigate to "Audit Log" tab on TF Alert Details Page
     Then I assert that following reason: "<reason>" is present on Alert Audit Log page
+    And I assert that following from status: "<fromStatus>" is present on Alert Audit Log page
+    And I assert that following to status: "<toStatus>" is present on Alert Audit Log page
 
     Examples:
-      | user            | From Status      | To Status                  | reason                                                                                                           | outcome                                                                                 | documentAttached | assignedUser |
+      | user            | fromStatus       | toStatus                   | reason                                                                                                           | outcome                                                                                 | documentAttached | assignedUser |
       | test_b2bc_sm_01 | Ready            | 2nd Level Review           | Potential match to hits on “XXXX” and “XXXX” in the message field. Escalated for further review and disposition. |                                                                                         | false            | true         |
       | test_b2bc_sm_01 | 2nd Level Review | RFI Raised                 | Information Required                                                                                             |                                                                                         | false            | true         |
       | test_b2bc_sm_01 | RFI Raised       | 2nd Level Review           | Potential match to hits on “XXXX” and “XXXX” in the message field. Escalated for further review and disposition. |                                                                                         | true             | true         |
@@ -37,27 +39,31 @@ Feature: Verify WLM Payment Screening Alert workflows
       | test_b2bc_sm_01 | Payment Rejected | Reopen -> 2nd Level Review | Additional Investigation Required                                                                                |                                                                                         | false            | true         |
       | test_b2bc_sm_01 | 2nd Level Review | False Positive             | False Positive                                                                                                   | FM - Hits in the message field, no other parts of the message relate to the hit content | false            | false        |
 
-  Scenario Outline: Verify Alert workflow from "<From Status>" to "<To Status>"
+
+
+  Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
     Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
     And I log into NetReveal as "<user>"
-    And I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
-      | Date From | 23/12/2025 |
-    And I filter results by "Alert Identifier" column with "" value
+      | Date From | 01/02/2026 |
+    And I filter results by "Payment ID" column with "" value
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required for the payment screening alerts
     And I navigate and attach document on Alert Details Page for payment screening if document attach is required "<documentAttached>"
     Then I assert that remembered document is present on Alert Details Page if "<documentAttached>" is true
-    When I select key action "<To Status>" on Alert Details Page
+    When I select key action "<toStatus>" on Alert Details Page
     And I search and select for "" user in "B2BC Sanctions Manager Group" group on the Search EIM User Page if user assigned is required "<assignedUser>"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I navigate to "Audit Log" tab on TF Alert Details Page
     Then I assert that following reason: "<reason>" is present on Alert Audit Log page
+    And I assert that following from status: "<fromStatus>" is present on Alert Audit Log page
+    And I assert that following to status: "<toStatus>" is present on Alert Audit Log page
 
     Examples:
-      | user                  | From Status             | To Status                  | reason                                                                                                           | outcome                                                                                 | documentAttached | assignedUser |
+      | user            | fromStatus              | toStatus                   | reason                                                                                                           | outcome                                                                                 | documentAttached | assignedUser |
       | test_b2bc_sm_01 | Ready                   | 2nd Level Review           | Potential match to hits on “XXXX” and “XXXX” in the message field. Escalated for further review and disposition. |                                                                                         | false            | true         |
       | test_b2bc_sm_01 | 2nd Level Review        | Under Compliance Review    | Compliance Review needed                                                                                         |                                                                                         | false            | true         |
       | test_b2bc_sm_02 | Under Compliance Review | Payment Blocked            | Other                                                                                                            | TM - Potential match to hits in the message field                                       | true             | false        |
@@ -65,29 +71,32 @@ Feature: Verify WLM Payment Screening Alert workflows
       | test_b2bc_sm_02 | 2nd Level Review        | Payment Rejected           | Match, Payment Rejected – Insufficient Data                                                                      |                                                                                         | false            | false        |
       | test_b2bc_sm_01 | Payment Rejected        | Reopen -> 2nd Level Review | Additional Investigation Required                                                                                |                                                                                         | false            | true         |
       | test_b2bc_sm_02 | 2nd Level Review        | Under Compliance Review    | Compliance Review needed                                                                                         |                                                                                         | false            | true         |
-      | test_b2bc_sm_02 | Under Compliance Review | False Positive             | False Positive                                                                                                   | FM - Hits in the message field, no other parts of the message relate to the hit content | false            | true         |
+      | test_b2bc_sm_02 | Under Compliance Review | False Positive             | False Positive                                                                                                   | FM - Hits in the message field, no other parts of the message relate to the hit content | false            | false        |
 
-  Scenario Outline: Verify Alert workflow from "<From Status>" to "<To Status>"
-    Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
-    And I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field     | value      |
-      | Date From | 23/12/2025 |
-    And I filter results by "Alert Identifier" column with "" value
-    And I select the first available alert on My Alerts Page
-    And I perform an outcome action with outcome value "<outcome>" if required for the payment screening alerts
-    And I navigate and attach document on Alert Details Page for payment screening if document attach is required "<documentAttached>"
-    Then I assert that remembered document is present on Alert Details Page if "<documentAttached>" is true
-    When I select key action "<To Status>" on Alert Details Page
-    And I search and select for "" user in "B2BC Sanctions Manager Group" group on the Search EIM User Page if user assigned is required "<assignedUser>"
-    And I fill the comment, reason and hit save on "<reason>" and Comment screen
-    And I navigate to "Audit Log" tab on TF Alert Details Page
-    Then I assert that following reason: "<reason>" is present on Alert Audit Log page
+
+  Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
+      Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
+      And I log into NetReveal as "<user>"
+      When I am on Main Menu
+      And I open menu item: "Group Work->All Alerts"
+      And I am providing and submitting a search criteria in WLM view on All Alerts:
+        | field     | value      |
+        | Date From | 01/02/2026 |
+      And I filter results by "Payment ID" column with "" value
+      And I select the first available alert on My Alerts Page
+      And I perform an outcome action with outcome value "<outcome>" if required for the payment screening alerts
+      And I navigate and attach document on Alert Details Page for payment screening if document attach is required "<documentAttached>"
+      Then I assert that remembered document is present on Alert Details Page if "<documentAttached>" is true
+      When I select key action "<toStatus>" on Alert Details Page
+      And I search and select for "" user in "B2BC Sanctions Manager Group" group on the Search EIM User Page if user assigned is required "<assignedUser>"
+      And I fill the comment, reason and hit save on "<reason>" and Comment screen
+      And I navigate to "Audit Log" tab on TF Alert Details Page
+      Then I assert that following reason: "<reason>" is present on Alert Audit Log page
+      And I assert that following from status: "<fromStatus>" is present on Alert Audit Log page
+      And I assert that following to status: "<toStatus>" is present on Alert Audit Log page
 
     Examples:
-      | user                  | From Status      | To Status                  | reason                                      | outcome                                                                                 | documentAttached | assignedUser |
+      | user            | fromStatus       | toStatus                   | reason                                      | outcome                                                                                 | documentAttached | assignedUser |
       | test_b2bc_sm_01 | Ready            | RFI Raised                 | Information Required                        |                                                                                         | false            | true         |
       | test_b2bc_sm_02 | RFI Raised       | Payment Blocked            | Other                                       | TM - Potential match to hits in the message field                                       | true             | false        |
       | test_b2bc_sm_01 | Payment Blocked  | Reopen -> 2nd Level Review | Additional Investigation Required           |                                                                                         | false            | true         |
@@ -100,50 +109,55 @@ Feature: Verify WLM Payment Screening Alert workflows
       | test_b2bc_sm_02 | 2nd Level Review | RFI Raised                 | Information Required                        |                                                                                         | false            | true         |
       | test_b2bc_sm_01 | RFI Raised       | Under Compliance Review    | Compliance Review needed                    | FM - Hits in the message field, no other parts of the message relate to the hit content | false            | true         |
 
-  Scenario Outline: Verify Alert workflow from "<From Status>" to "<To Status>"
+  Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
     Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
     And I log into NetReveal as "<user>"
-    And I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
-      | Date From | 23/12/2025 |
-    And I filter results by "Alert Identifier" column with "" value
+      | Date From | 01/02/2026 |
+    And I filter results by "Payment ID" column with "" value
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required for the payment screening alerts
     And I navigate and attach document on Alert Details Page for payment screening if document attach is required "<documentAttached>"
     Then I assert that remembered document is present on Alert Details Page if "<documentAttached>" is true
-    When I select key action "<To Status>" on Alert Details Page
+    When I select key action "<toStatus>" on Alert Details Page
     And I search and select for "" user in "B2BC Sanctions Manager Group" group on the Search EIM User Page if user assigned is required "<assignedUser>"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I navigate to "Audit Log" tab on TF Alert Details Page
     Then I assert that following reason: "<reason>" is present on Alert Audit Log page
+    And I assert that following from status: "<fromStatus>" is present on Alert Audit Log page
+    And I assert that following to status: "<toStatus>" is present on Alert Audit Log page
 
     Examples:
-      | user            | From Status    | To Status        | reason         | outcome                                                                                 | documentAttached | assignedUser |
-      | test_b2bc_sm_01 | Ready          | False Positive   | False Positive | FM - Hits in the message field, no other parts of the message relate to the hit content | true             | true         |
-      | test_b2bc_sm_02 | False Positive | Payment Released | False Positive |                                                                                         | false            | false        |
+      | user            | fromStatus     | toStatus         | reason           | outcome                                                                                 | documentAttached | assignedUser |
+      | test_b2bc_sm_01 | Ready          | False Positive   | False Positive   | FM - Hits in the message field, no other parts of the message relate to the hit content | false            | false        |
+      | test_b2bc_sm_02 | False Positive | Payment Released | False Positive   |                                                                                         | false            | false        |
 
-  Scenario Outline: Verify Alert workflow from "<From Status>" to "<To Status>"
+
+  Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
     Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
     And I log into NetReveal as "<user>"
-    And I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
-      | Date From | 23/12/2025 |
-    And I filter results by "Alert Identifier" column with "" value
+      | Date From | 01/02/2026 |
+    And I filter results by "Payment ID" column with "" value
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required for the payment screening alerts
     And I navigate and attach document on Alert Details Page for payment screening if document attach is required "<documentAttached>"
     Then I assert that remembered document is present on Alert Details Page if "<documentAttached>" is true
-    When I select key action "<To Status>" on Alert Details Page
+    When I select key action "<toStatus>" on Alert Details Page
     And I search and select for "" user in "B2BC Sanctions Manager Group" group on the Search EIM User Page if user assigned is required "<assignedUser>"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I navigate to "Audit Log" tab on TF Alert Details Page
     Then I assert that following reason: "<reason>" is present on Alert Audit Log page
+    And I assert that following from status: "<fromStatus>" is present on Alert Audit Log page
+    And I assert that following to status: "<toStatus>" is present on Alert Audit Log page
 
     Examples:
-      | user                  | From Status | To Status        | reason                                                                                                           | outcome                                                                                 | documentAttached | assignedUser |
-      | test_b2bc_sm_01 | Ready       | RFI Raised       | Information Required                                                                                             | FM - Hits in the message field, no other parts of the message relate to the hit content | true             | true         |
-      | test_b2bc_sm_02 | RFI Raised  | 2nd Level Review | Potential match to hits on “XXXX” and “XXXX” in the message field. Escalated for further review and disposition. |                                                                                         | true             | true         |
+      | user            | fromStatus | toStatus         | reason                                                                                                           | outcome                                                                                 | documentAttached | assignedUser |
+      | test_b2bc_sm_01 | Ready      | RFI Raised       | Information Required                                                                                             | FM - Hits in the message field, no other parts of the message relate to the hit content | true             | true         |
+      | test_b2bc_sm_02 | RFI Raised | 2nd Level Review | Potential match to hits on “XXXX” and “XXXX” in the message field. Escalated for further review and disposition. |                                                                                         | true             | true         |

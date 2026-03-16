@@ -963,6 +963,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//input[@title='Check Name']")
     private WebElement checkNameTextBox;
 
+    @FindBy(xpath = "//td[contains(@class, 'MatchData')]")
+    private WebElement checkScoreDetailsMatchData;
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
@@ -2666,7 +2668,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "Reopen":
                 keyAction(reopenKeyActionButton);
                 break;
-            case "Source Rejected":
+            case "Source Rejected/Recalled":
                 keyAction(sourceRejectedKeyActionButton);
                 break;
             case "Payment Blocked":
@@ -3295,6 +3297,21 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementVisibility(By.xpath(columnName));
         List<WebElement> liveMonitoringDetectionDetail = driver.findElements(By.xpath(columnName));
         return liveMonitoringDetectionDetail.stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    public void clickOnAlertDetailHeader() {
+        waits.waitForElementToBeClickableAndClick(alertDetailHeader);
+    }
+
+    public String getScoreDetailsTable(String fieldName) {
+        if (fieldName.equals("Match Data")) {
+            waits.waitForElementVisibility(checkScoreDetailsMatchData);
+            return checkScoreDetailsMatchData.getText();
+        } else {
+            String columnValues = String.format("//table[contains(@id, 'ScoreDetails')]//tr/td[count(//table[contains(@id, 'ScoreDetails')]//th[./a[normalize-space()='%s']]/preceding-sibling::th) + 1]", fieldName);
+            waits.waitForElementVisibility(By.xpath(columnValues));
+            return driver.findElement(By.xpath(columnValues)).getText();
+        }
     }
 
 }

@@ -437,6 +437,18 @@ public class AlertStepDefs {
         }
     }
 
+    @Then("I assert field values in score details on Alert Details Page:")
+    public void iAssertFieldValuesInScoreDetailsTable(io.cucumber.datatable.DataTable dataTable) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        List<Map<String, String>> fields = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> field : fields) {
+            String fieldName = field.get("fieldName");
+            String expectedValue = field.get("expectedValue");
+            SoftAssertManager.getInstance().assertEqual(alertDetailsManualPage.getScoreDetailsTable(fieldName), expectedValue);
+
+        }
+    }
+
     @When("I select {string} from the check name dropdown")
     public void iSelectCheckNameFromDropdown(String checkName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -472,6 +484,27 @@ public class AlertStepDefs {
             }
             assertThat(liveMonitoringField.toString()).contains(expectedValue);
         }
+    }
+
+    @Then("I assert that below fields value are present on Alert Audit Log page")
+    public void iAssertFieldValuesInAuditDetailPage(io.cucumber.datatable.DataTable dataTable) {
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        List<Map<String, String>> fields = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> field : fields) {
+            String fieldName = field.get("fieldName");
+            String expectedValue = field.get("expectedValue");
+            if (expectedValue.contains("->")) {
+                String[] values = expectedValue.split("->");
+                expectedValue = values[1].trim();
+            }
+            SoftAssertManager.getInstance().assertEqual(alertAuditLogPage.getAuditDetailFieldText(fieldName), expectedValue);
+        }
+    }
+
+    @When("I click on sorted filter button for date on Alert Audit Log page to sort by latest log")
+    public void iClickOnDateSortFilterToSortLogsByLatestEntry() {
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        alertAuditLogPage.sortAuditLogByLatest();
     }
 
 }
