@@ -11,7 +11,7 @@ Feature: SNBV8-389 - WLM S&P Screen Changes - Alerting subjects
     And I am on Main Menu
     And I open menu item: "Group Work->Alerting Subjects"
     And I reset results to default view
-    And I filter results by "Subject CIF" column with "AUTOCP-XXCRCNS-073229" value
+    And I filter results by "Subject CIF" column with "<Subject CIF>" value
     And I add the "BO Relationships" column to the result section on Alerting Subjects if not visible
     And I click on popup icon in column: "BO Relationships" for row: "1" in section "Alerting Subjects"
     Then I see header with name: "Subject CIF" in field: "cell_EIM_BO_Subject_ID_v48"
@@ -29,5 +29,5 @@ Feature: SNBV8-389 - WLM S&P Screen Changes - Alerting subjects
       | Unified National Number |
 
     Examples:
-      | user  |
-      | admin |
+      | user  | Subject CIF     |
+      | admin | AML_CONN-MS-001 |
