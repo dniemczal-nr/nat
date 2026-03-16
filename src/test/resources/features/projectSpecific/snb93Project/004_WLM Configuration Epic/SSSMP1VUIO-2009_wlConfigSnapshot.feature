@@ -6,6 +6,7 @@
 @snb_apps_93
 @SSSMP1VUIO-2009
 @snb_apps_93_2.0.0
+@snb_apps_93_2.3.0
 @snb_apps_93_004
 
 Feature: SSSMP1VUIO-2009 - Creation and Publishing of Watchlist Config Snapshot
