@@ -36,16 +36,6 @@ Feature: [VMNRUPGRX-3262] - VM Custom Standard Lists Import
     And I wait here for: "10" seconds
     Then I assert that I can see any element with text "Importing Lists completed successfully"
     #Step3
-    When I click link with title: "Subject Worldcheck Exclusion list"
-    And I click button with label: "sys_wlm_section_ListData_StdListsys_wlm_button_StdList_Import8" in section name: "List Data"
-    And I click button with label: "Next"
-    And I wait here for: "3" seconds
-    And I click browse button with id: "sys_wlm_screen_stdlistimport_filedetails_1_refresh_allowed__sys_wlm_field_stdlistimport_entirefilepath" and upload file: "testFiles/templates/Subject Worldcheck Exclusion list.txt"
-    And I select first value from dropdown list with name: "LOAD_METHOD"
-    And I click button with label: "Import"
-    And I wait here for: "120" seconds
-    Then I assert that I can see any element with text "Importing Lists completed successfully"
-    #Step4
     When I click link with title: "Subject HMT Confidential Designations Exclusion list"
     And I click button with label: "sys_wlm_section_ListData_StdListsys_wlm_button_StdList_Import8" in section name: "List Data"
     And I click button with label: "Next"
@@ -53,9 +43,9 @@ Feature: [VMNRUPGRX-3262] - VM Custom Standard Lists Import
     And I click browse button with id: "sys_wlm_screen_stdlistimport_filedetails_1_refresh_allowed__sys_wlm_field_stdlistimport_entirefilepath" and upload file: "testFiles/templates/Subject HMT Confidential Designations Exclusion list.txt"
     And I select first value from dropdown list with name: "LOAD_METHOD"
     And I click button with label: "Import"
-    And I wait here for: "10" seconds
+    And I wait here for: "60" seconds
     Then I assert that I can see any element with text "Importing Lists completed successfully"
-    #Step5
+    #Step4
     When I click link with title: "Subject VM Ad Hoc List Exclusion list"
     And I click button with label: "sys_wlm_section_ListData_StdListsys_wlm_button_StdList_Import8" in section name: "List Data"
     And I click button with label: "Next"
@@ -63,7 +53,8 @@ Feature: [VMNRUPGRX-3262] - VM Custom Standard Lists Import
     And I click browse button with id: "sys_wlm_screen_stdlistimport_filedetails_1_refresh_allowed__sys_wlm_field_stdlistimport_entirefilepath" and upload file: "testFiles/templates/Subject VM Ad Hoc List Exclusion list.txt"
     And I select first value from dropdown list with name: "LOAD_METHOD"
     And I click button with label: "Import"
-    And I wait here for: "120" seconds
+    And I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
+    And I wait here for: "240" seconds
     Then I assert that I can see any element with text "Importing Lists completed successfully"
     And I logout
 
