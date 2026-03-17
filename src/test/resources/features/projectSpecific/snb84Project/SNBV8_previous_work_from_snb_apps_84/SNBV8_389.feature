@@ -5,14 +5,17 @@
 
 Feature: SNBV8-389 - WLM S&P Screen Changes - Alerting subjects
 
-  Scenario Outline: Changing field text name Section 4.10.1 Alerting subjects section
+  Background:
     Given I open NetReveal Environment
+
+  Scenario Outline: Changing field text name Section 4.10.1 Alerting subjects section
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->Alerting Subjects"
     And I reset results to default view
-    And I filter results by "Subject CIF" column with "AUTOCP-XXCRCNS-073229" value
+    And I filter results by "Subject CIF" column with "<subjectCIF>" value
     And I add the "BO Relationships" column to the result section on Alerting Subjects if not visible
+    And I wait here for: "2" seconds
     And I click on popup icon in column: "BO Relationships" for row: "1" in section "Alerting Subjects"
     Then I see header with name: "Subject CIF" in field: "cell_EIM_BO_Subject_ID_v48"
     When I click button with label: "Close" in popup section
@@ -21,6 +24,7 @@ Feature: SNBV8-389 - WLM S&P Screen Changes - Alerting subjects
     When I reset results to default view
     And I add the "Client ID Type" column to the result section on Alerting Subjects if not visible
     Then I see value: "Client ID Type" in field: "DataTables_sort_wrapper"
+    When I filter results by "Client ID Type" column with "0001" value
     And I click on popup icon in column: "Client ID" for row: "1" in section "Alerting Subjects"
     Then I see following fields in popup section
       | FIELD LABEL             |
@@ -29,5 +33,5 @@ Feature: SNBV8-389 - WLM S&P Screen Changes - Alerting subjects
       | Unified National Number |
 
     Examples:
-      | user  |
-      | admin |
+      | user  | subjectCIF            |
+      | admin | AML_CONN-MS-001       |
