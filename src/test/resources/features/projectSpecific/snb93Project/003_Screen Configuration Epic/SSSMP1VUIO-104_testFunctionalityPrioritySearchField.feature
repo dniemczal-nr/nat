@@ -32,7 +32,6 @@ Feature: SSSMP1VUIO-104-Test functionality of Priority? search field. Test visib
         And I am providing and submitting a search criteria on My Alerts:
             | field           | value      |
             | Date From       | 01/05/2009 |
-            | Active/Inactive | Active     |
             | Status          | New        |
             | Priority?       | No         |
         And I assert that no Validation Error message is visible on All Alerts Page
