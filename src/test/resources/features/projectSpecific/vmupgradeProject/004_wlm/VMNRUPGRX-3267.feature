@@ -32,7 +32,6 @@ Feature: [VMNRUPGRX-3267] Create/Edit/Remove World check List Filters
     When I click on element with XPath: "//tr[td/a/span[contains(text(), '3267')]]/td[contains(@class, 'editRow')]/a"
     And I enter value: "ABC.....XYZ" to text field: "FILTER_DESCRIPTION"
     And I click element by id: "Save"
-    #And I click button with label: "Back"
     When I click on element with XPath: "//tr[td/a/span[text()='VMNRUPGRX-3267'] and td/a[@title='Active: No']]//a[@title='Active: No']"
     And I click element by id: "Save"
     When I click on element with XPath: "//tr[td/a/span[text()='VMNRUPGRX-3267'] and td/a[@title='Active: Yes']]//a[@title='Active: Yes']"
@@ -41,7 +40,6 @@ Feature: [VMNRUPGRX-3267] Create/Edit/Remove World check List Filters
     And I click element by id: "Delete"
     And I logout
 
-    #And I click on element with XPath: ""
     Examples:
       | user  |
       |test_lpe_risksysmgr |
