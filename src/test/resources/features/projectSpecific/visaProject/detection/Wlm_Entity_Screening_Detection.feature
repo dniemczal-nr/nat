@@ -1,13 +1,16 @@
 @Visa_WlmEntityScreeningDetection @Visa_Regression @Visa_Smoke
 Feature: Validate Detection for wlm Entity screening
 
+
   Scenario Outline: Validate wlm Entity screening detection for fields "<inputName>", "<inputNationality>", "<inputCountry>" and "<inputIdNumber>" is working as expected for valid "<matchData>" for "<jiraId>"
-    Given I created a entity alert using caas api with following details:
+    Given I prepare request for entity screening detection:
       | fieldName        | expectedValue      |
       | inputName        | <inputName>        |
       | inputCountry     | <inputCountry>     |
       | inputNationality | <inputNationality> |
       | inputIdNumber    | <inputIdNumber>    |
+    When I send post request to caas API endpoint
+    Then I validate status code is "200"
     And I open NetReveal Environment
     And I log into NetReveal as "test_b2bc_sm_01"
     When I am on Main Menu
@@ -27,5 +30,11 @@ Feature: Validate Detection for wlm Entity screening
     And I verify all soft asserts
 
     Examples:
-      | jiraId     | inputName          | inputCountry | inputNationality | inputIdNumber | Score | matchAgainst       | checkName                                  | matchData                                                                        | matchReason   |
-      | VSAML-2461 | Michael DANILOVICH | ZZ           | ZZ               | 10000000000   | 100%  | B2BC ADVERSE MEDIA | Entity against IND WC Adverse Media - Full | subject_name = Michael DANILOVICH Weighted Fuzzy Match >= 90% Michael DANILOVICH | Adverse Media |
+      | jiraId     | inputName                     | inputCountry | inputNationality | inputIdNumber | Score | matchAgainst       | checkName                                    | matchData                                                                                                                                                 | matchReason |
+      | VSAML-2466 | Liberty Transport Enterprises | ZZ           | ZZ               | 10000000000   | 90%   | B2BC Internal List | Entity against ENT B2BC Internal List - Full | subject_name = Liberty Transport Enterprises Fuzzy Match >= 85% Liberty Transport Enterprises LTE                                                         | Sanction    |
+      | VSAML-2462 | JAVEDAN MEHR TO               | ZZ           | ZZ               | 10000000000   | 90%   | B2BC SANCTIONS     | Entity against ENT WC Sanctions - Full       | subject_name = JAVEDAN MEHR TO Weighted Fuzzy Match >= 90% JAVEDAN MEHR TOOS subject_name = JAVEDAN MEHR TO Weighted Fuzzy Match >= 90% Javedan Mehr Toos | Sanction    |
+      | VSAML-2463 | Yayale AHMED                  | ZZ           | US               | 10000000000   | 100%  | WORLDCHECK         | Entity against IND WC PEP - Full             | subject_name = Yayale AHMED Weighted Fuzzy Match >= 90% Yayale AHMED                                                                                      | PEP         |
+      | VSAML-2464 | MXXXXXX XXXXXXXXX             | ZZ           | ZZ               | 10100686779   | 100%  | B2BC SANCTIONS     | Entity against ENT WC Sanctions - Full       | subject_idnumber = 10100686779 Weighted Fuzzy Match >= 95% 10100686779                                                                                    | Sanction    |
+      | VSAML-2467 | John A. Doe J.D.              | ZZ           | ZZ               | 10000000000   | 100%  | B2BC Internal List | Entity against IND B2BC Internal List - Full | subject_name = John A. Doe J.D. Fuzzy Match >= 85% John A. Doe J.D.                                                                                       | Sanction    |
+      | VSAML-2466 | Liberty Transport Enterprises | ZZ           | ZZ               | 10000000000   | 90%   | B2BC Internal List | Entity against ENT B2BC Internal List - Full | subject_name = Liberty Transport Enterprises Fuzzy Match >= 85% Liberty Transport Enterprises LTE                                                         | Sanction    |
+
