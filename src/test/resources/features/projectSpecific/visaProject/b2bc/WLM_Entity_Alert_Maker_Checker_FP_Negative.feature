@@ -4,25 +4,23 @@
 Feature: Verify maker checker negative test case for Entity alert workflow
 
   Background:
+    Given  I created a entity alert using caas api with following details:
+      | fieldName        | expectedValue      |
+      | inputName        | Michael DANILOVICH |
+      | inputCountry     | ZZ                 |
+      | inputNationality | ZZ                 |
+      | inputIdNumber    | 10000000000        |
     Given I open NetReveal Environment
-    When I log into NetReveal as "test_admin_wfa_all_02"
-    And I perform the complete NetReveal alert creation process using adhoc lookup with the following fields:
-      | field             | value                |
-      | Processing Group  | WLM Processing Group |
-      | Data Source       | Subject              |
-      | delta_record_flag | Y                    |
-      | subject_name      | Yahya Abu            |
-      | organization      | B2BC                 |
-      | subject_type      | P                    |
+    When I log into NetReveal as "test_b2bc_sm_01"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
       | Date From | 01/01/2000 |
-    And I filter results by "Alert Identifier" column with "" value
+    And I filter results by "Payment ID" column with "" value
     And I select the first available alert on My Alerts Page
     And I select key action "False Positive" on Alert Details Page
-    And I search and select for "" user in "WLM Investigation Group" group on the Search EIM User Page
+    And I search and select for "" user in "B2BC Sanctions Manager Group" group on the Search EIM User Page
     And I fill the comment, reason and hit save on "Sanction List Name Match - Alert Escalated" and Comment screen
 
   Scenario: Verify maker checker Notification error msg come when same user mover alert from  2nd level Review to closed,closed with issue and entity rejected

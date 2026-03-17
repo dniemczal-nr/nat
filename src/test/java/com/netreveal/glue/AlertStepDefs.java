@@ -444,7 +444,7 @@ public class AlertStepDefs {
         for (Map<String, String> field : fields) {
             String fieldName = field.get("fieldName");
             String expectedValue = field.get("expectedValue");
-            SoftAssertManager.getInstance().assertEqual(alertDetailsManualPage.getScoreDetailsTable(fieldName), expectedValue);
+            SoftAssertManager.getInstance().assertEqual(alertDetailsManualPage.getScoreDetailsTable(fieldName).replaceAll("\\r?\\n", " ").replaceAll("\\s+", " ").trim(), expectedValue);
 
         }
     }
