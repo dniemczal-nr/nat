@@ -13,6 +13,7 @@ import org.junit.Assert;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -199,6 +200,33 @@ public class RestApiStepDefs {
             iSendPostRequestToCaasApi();
             iValidateStatusCode("200");
             iValidatePaymentStatusIsRejected("LiveMonitoring", "REJECTED");
+        }
+    }
+
+    @Given("I create {string} alerts for payment fraud using caas api")
+    public void iCreateMultiplePaymentFraudAlerts(String noOfAlerts, DataTable dataTable) throws IOException {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> paymentIds = scenarioDataContainer.getList("paymentIds");
+        if (paymentIds == null) {
+            paymentIds = new ArrayList<>();
+            for (int i = 0; i < Integer.parseInt(noOfAlerts); i++) {
+                String requestBody = FileUtils.readFileToString(new java.io.File("testFiles/detactionRequest/Live_Monitoring_ProhibitedIndustryScreening.txt"), StandardCharsets.UTF_8);
+                List<Map<String, String>> fields = dataTable.asMaps(String.class, String.class);
+                for (Map<String, String> field : fields) {
+                    String fieldName = field.get("fieldName");
+                    String expectedValue = field.get("expectedValue");
+                    requestBody = requestBody.replace(fieldName, expectedValue);
+                }
+                String uniquePaymentId = UUID.randomUUID().toString().replace("-", "").substring(0, 8);
+                requestBody = requestBody.replace("uniquePaymentId", uniquePaymentId);
+                ScenarioDataContainer.getInstance().putValue("requestBody", requestBody);
+                iSendPostRequestToCaasApi();
+                iValidateStatusCode("200");
+                iValidatePaymentStatusIsRejected("LiveMonitoring", "Alert");
+                paymentIds.add("PAYID-" + uniquePaymentId);
+            }
+            scenarioDataContainer.putList("paymentIds", paymentIds);
+            System.out.println(paymentIds);
         }
     }
 
