@@ -109,6 +109,26 @@
 				<BusinessClassificationSystem/>
 				<CustomerChannelRemoteFlag/>
 				<AdverseMediaFlag/>
+				<ConnectedParties>
+                 <ConnectedParty>
+                   <RunTimestamp>20250120110506</RunTimestamp>
+                   <CustomerSourceUniqueId>SR-VP-CONN-03</CustomerSourceUniqueId>
+                   <CustomerSourceRefId>SR-VP-CONN-03</CustomerSourceRefId>
+                   <OrgUnitCode>SNBAMLMAIN</OrgUnitCode>
+                   <CustomerName>Faisal Issam</CustomerName>
+                   <CustomerNameArabic></CustomerNameArabic>
+                   <CountryOfResidence>GB</CountryOfResidence>
+                   <CountryOfOrigin>GB</CountryOfOrigin>
+                   <NationalityCode>GB</NationalityCode>
+                   <CustomerTypeCode>P</CustomerTypeCode>
+                   <CustomerStatusCode>ACTIVE</CustomerStatusCode>
+                   <LinkType>Beneficiary</LinkType>
+                   <PercentageOwnership>25</PercentageOwnership>
+                   <UltimateBeneficialOwnerFlag>Y</UltimateBeneficialOwnerFlag>
+                   <FromTimestamp></FromTimestamp>
+                   <ToTimestamp></ToTimestamp>
+                 </ConnectedParty>
+                </ConnectedParties>
 			</txn>
 		</Data>
 	</Message>
