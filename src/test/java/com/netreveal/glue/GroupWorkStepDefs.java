@@ -2,6 +2,7 @@ package com.netreveal.glue;
 
 import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.menuItems.groupWork.*;
+import com.netreveal.pages.menuItems.watchlistManager.MatchExclusion.MatchExclusionPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
 import com.netreveal.support.ScenarioDataContainer;
@@ -266,6 +267,12 @@ public class GroupWorkStepDefs {
     @When("^I open first Alert on Transaction Worklist Page$")
     public void iOpenFirstAlertOnTransactionWorklistPage() {
         transactionWorklistPage.openFirstAlert();
+    }
+
+    @When("^I open first Alert on Recorded Match Exclusions Page$")
+    public void iOpenFirstAlertOnRecordedMatchExclusionsPage() {
+        MatchExclusionPage matchExclusionPage = MatchExclusionPage.initMatchExclusionPage();
+        matchExclusionPage.openFirstAlert();
     }
 
     @When("^I open Alert number \"(.*)\" on Transaction Worklist Page$")

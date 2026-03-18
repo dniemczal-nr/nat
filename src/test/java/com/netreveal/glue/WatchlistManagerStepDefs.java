@@ -4,6 +4,7 @@ import com.netreveal.pages.menuItems.watchlistManager.AdHocLookupPage;
 import com.netreveal.pages.menuItems.watchlistManager.Lists.ListsPage;
 import com.netreveal.pages.menuItems.watchlistManager.SendTestMessageWlmPage;
 import com.netreveal.pages.menuItems.watchlistManager.administration.ModelRepositoryPage;
+import com.netreveal.pages.menuItems.watchlistManager.MatchExclusion.MatchExclusionPage;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.Utils;
 import com.netreveal.support.glue.Generic;
@@ -187,5 +188,49 @@ public class WatchlistManagerStepDefs {
         utils.assertElementsFound(xpath, columnName, value, elements);
         assertThat(elements.size()).isGreaterThan(0);
     }
-}
 
+    @When("I open first available alert on Match Exclusion screen")
+    public void iClickFirstAvailableAlertOnExclusionScreen() {
+        MatchExclusionPage matchExclusionPage = MatchExclusionPage.initMatchExclusionPage();
+        matchExclusionPage.openFirstAlert();
+    }
+
+    @When("I filter Match Exclusions by text: {string}")
+    public void iFilterMatchExclusionsByText(String exclusionText) {
+        MatchExclusionPage matchExclusionPage = MatchExclusionPage.initMatchExclusionPage();
+        matchExclusionPage.filterByExclusionText(exclusionText);
+    }
+
+    @When("I filter Match Exclusions by date range {string} to {string} and text {string}")
+    public void iFilterMatchExclusionsByDateRangeAndText(String dateFrom, String dateTo, String exclusionText) {
+        MatchExclusionPage matchExclusionPage = MatchExclusionPage.initMatchExclusionPage();
+        matchExclusionPage.filterByDateRangeAndExclusionText(dateFrom, dateTo, exclusionText);
+    }
+
+    @When("I reset filters on Match Exclusion screen")
+    public void iResetFiltersOnMatchExclusionScreen() {
+        MatchExclusionPage matchExclusionPage = MatchExclusionPage.initMatchExclusionPage();
+        matchExclusionPage.resetFilters();
+    }
+
+    @Then("I verify Match Exclusion results are displayed")
+    public void iVerifyMatchExclusionResultsAreDisplayed() {
+        MatchExclusionPage matchExclusionPage = MatchExclusionPage.initMatchExclusionPage();
+        matchExclusionPage.waitForResultsToLoad();
+        assertThat(matchExclusionPage.isDataTableVisible()).isTrue();
+        assertThat(matchExclusionPage.getNumberOfRecords()).isGreaterThan(0);
+    }
+
+    @Then("I verify there are {int} Match Exclusion records")
+    public void iVerifyThereAreMatchExclusionRecords(int expectedCount) {
+        MatchExclusionPage matchExclusionPage = MatchExclusionPage.initMatchExclusionPage();
+        int actualCount = matchExclusionPage.getNumberOfRecords();
+        assertThat(actualCount).isEqualTo(expectedCount);
+    }
+
+    @Then("I click alert number {int} on Match Exclusion screen")
+    public void iClickAlertNumberOnMatchExclusionScreen(int alertIndex) {
+        MatchExclusionPage matchExclusionPage = MatchExclusionPage.initMatchExclusionPage();
+        matchExclusionPage.openAlertByIndex(alertIndex);
+    }
+}

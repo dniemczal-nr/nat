@@ -20,7 +20,7 @@ Feature: SSSMP1VUIO-2440-Routing from Recorded Match Exclusion screen for all da
     And I see page with title: "Recorded Match Exclusions"
     And I enter value: "<Datasource>" to text field with Id: "SYSWLMAP_RME_FilterSection__SYSWLMAP_RMEFilter_ExclusionText"
     And I click button with label: "Submit"
-    Then I click element by id: "ALERT_IDENTIFIER_1_0"
+    Then I open first Alert on Recorded Match Exclusions Page
     And I wait here for: "5" seconds
     And I assert that I can see any element with text "<ScreenID>"
 
