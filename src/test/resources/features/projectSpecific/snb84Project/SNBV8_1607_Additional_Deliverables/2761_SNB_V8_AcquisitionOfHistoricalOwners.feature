@@ -3,7 +3,7 @@
 @SNBv8_1607_AdditionalDeliverables
 @2761_SNB_V8_AcquisitionOfHistoricalOwners
 
-Feature: SNBV8-2761 Automated Tests for acquisition of Historical Owners
+Feature: SNBV8-2761 - Automated Tests for acquisition of Historical Owners
 
   Background:
     Given I open NetReveal Environment
@@ -24,7 +24,7 @@ Feature: SNBV8-2761 Automated Tests for acquisition of Historical Owners
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
-    And I select the first available Customer on Customers Page
+    And I select the first available Customer on Customers Page with waits
     Then I see values in customer summary section:
       | VALUE                              | FIELD                  |
       | Emily Brown                        | CUST_NAME              |

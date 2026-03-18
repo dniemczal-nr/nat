@@ -1,6 +1,5 @@
 #mvn clean verify -Dcucumber.filter.tags="@SNBV8-2037_SNB_V8_ExclusionDetailsDisplayDuringExcluionWorkflow" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@SNBV8
 @SNBv8_1607_AdditionalDeliverables
 @SNBV8-2037_SNB_V8_ExclusionDetailsDisplayDuringExcluionWorkflow
 

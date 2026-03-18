@@ -3,7 +3,7 @@
 @SNBv8_1607_AdditionalDeliverables
 @2762_SNB_V8_AcquisitionOfHistoricalSpecialCases
   
-Feature: SNBV8-2762 Automated Tests for acquisition of Historical Special Cases
+Feature: SNBV8-2762 - Automated Tests for acquisition of Historical Special Cases
 
   Background:
     Given I open NetReveal Environment
@@ -24,7 +24,7 @@ Feature: SNBV8-2762 Automated Tests for acquisition of Historical Special Cases
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter value: "<cust_id>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
-    And I select the first available Customer on Customers Page
+    And I select the first available Customer on Customers Page with waits
     Then I see values in customer summary section:
       | VALUE                                       | FIELD                  |
       | Mikko Nieminen                              | CUST_NAME              |
@@ -53,6 +53,20 @@ Feature: SNBV8-2762 Automated Tests for acquisition of Historical Special Cases
     And I see value: "Growth" in column: "Segment" in row: "1" in table id: "EIM_CustomerAssociatedCustomers"
     And I see value: "RETAIL" in column: "Customer Category" in row: "1" in table id: "EIM_CustomerAssociatedCustomers"
     And I see value: "Child Corporation" in column: "Parent/Child of main Subject" in row: "1" in table id: "EIM_CustomerAssociatedCustomers"
+    When I click on tab with text: "Alerts"
+    And I wait here for: "2" seconds
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
+    And I get Alert ID from main content on WLM Alert Details Page
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I search remembered Alert on All Alerts Page
+    And I select the first available alert on All Alerts Page
+    And I click on tab with label: "Subject Details"
+    Then I see following values in Subject Details on Alert Details screen
+      | FIELD_NAME         | VALUE           |
+      | SUBJECT_NAME       | Mikko Nieminen  |
+      | SUBJECT_SRC_REF_ID | MIG_SR-SP-00013 |
+      | SUBJECT_TAX_NUMBER | SR-SP-00013     |
 
     Examples:
       | user  | cust_id         |
