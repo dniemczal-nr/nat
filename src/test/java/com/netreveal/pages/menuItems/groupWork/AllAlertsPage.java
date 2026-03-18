@@ -1028,6 +1028,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         scenarioDataContainer.putValue("alertId", alertId);
     }
 
+    public String returnFirstAlertId() {
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementVisibility(firstAlert);
+        return firstNotLockedAlert.getText();
+    }
+
     public String getAssignment() {
         waits.waitForElementVisibility(getHeader());
         return assignment.getText();
@@ -1252,8 +1258,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     case "SANCTIONS AND PEP":
                         mAction2id = "EIM_AlertsSearchResultsVISA_WLM_MassActionWorkflowBatchVISA_WLM_B2BC_MassActionWorkflows20_spanicon";
                         break;
-                    case "PAYMENTS":
-                        mAction2id = "EIM_AlertsSearchResultsVISA_WLM_MassActionWorkflowPFVISA_WLM_B2BC_MassActionWorkflows30";
+                    case "FRAUD - PAYMENT":
+                        mAction2id = "EIM_AlertsSearchResultsVISA_WLM_MassActionWorkflowPFVISA_WLM_B2BC_MassActionWorkflows30_spanicon";
                         break;
                     default:
                         logger.info("\"" + AlertType + "\"" + " - NO SUCH ALERT TYPE IMPLEMENTED");
@@ -1584,8 +1590,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void clearFiltersFromMatchingAlertsTable() {
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(clearOrHideShowFiltersButton);
         waits.waitForElementToBeClickableAndClick(clearFiltersButton);
+        waits.waitForProcessingToFinish(processingTable);
     }
 
     public void selectCreatedBetweenFromToday() {

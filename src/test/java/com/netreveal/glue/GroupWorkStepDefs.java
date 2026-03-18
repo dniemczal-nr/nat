@@ -13,6 +13,7 @@ import io.cucumber.java.en.*;
 import org.openqa.selenium.*;
 import org.testng.Assert;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -423,12 +424,21 @@ public class GroupWorkStepDefs {
 
     @When("^I select multiple Alerts raised by Mass Action on All Alerts$")
     public void iSelectMultipleAlertsRaisedByMassActionOnAllAlerts() {
+        selectMultipleAlertsGeneric("adhocAlertIds");
+    }
+
+    private void selectMultipleAlertsGeneric(String listName) {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
-        List<String> adhocAlertIds = scenarioDataContainer.getList("adhocAlertIds");
+        List<String> alertIds = scenarioDataContainer.getList(listName);
         allAlertsPage.sortAlertIdentifierColumnDescending();
-        for (String alertId : adhocAlertIds) {
+        for (String alertId : alertIds) {
             allAlertsPage.selectSpecificAlertIdCheckboxes("//td[contains(@class,\"ALERT_IDENTIFIER\")]/a[contains(@title,\"" + alertId + "\")]/parent::*/parent::*/td[1]/label");
         }
+    }
+
+    @When("^I select multiple alerts for mass action on All Alerts Page$")
+    public void iSelectMultipleAlertsForMassActionOnAllAlertsPage() {
+        selectMultipleAlertsGeneric("alertIds");
     }
 
     @When("^I click on Attach new Notes to Selected Alerts$")
@@ -506,12 +516,20 @@ public class GroupWorkStepDefs {
 
     @Then("I assert that Alert statuses are \"(.*)\" on All Alerts Page after Mass Action$")
     public void iAssertAlertStatusOnAllAlertsPageAfterMassAction(String status) {
-        Utils utils = new Utils();
+        assertAlertStatusAfterMassActionGeneric(status, "adhocAlertIds");
+    }
+
+    private void assertAlertStatusAfterMassActionGeneric(String status, String listName) {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
-        List<String> adhocAlertIds = scenarioDataContainer.getList("adhocAlertIds");
-        for (String alertId : adhocAlertIds) {
+        List<String> alertIds = scenarioDataContainer.getList(listName);
+        for (String alertId : alertIds) {
             allAlertsPage.validateSpecificAlertIdStatus("//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(@title,'" + alertId + "')]/parent::*/parent::*/td[contains(text(),'" + status + "')]");
         }
+    }
+
+    @Then("I assert that Alert statuses are \"(.*)\" on All Alerts Page after Mass Action for Payment Fraud$")
+    public void iAssertAlertStatusOnAllAlertsPageAfterMassActionForPaymentFraud(String status) {
+        assertAlertStatusAfterMassActionGeneric(status, "alertIds");
     }
 
     @When("^I click appropriate Mass Action for \"(.*)\" and \"(.*)\" on All Alerts$")
@@ -1768,17 +1786,28 @@ public class GroupWorkStepDefs {
     @When("I navigate and attach document to alerts for mass action if document attach is required {string}")
     public void iAttachDocumentForMassAction(String isDocumentAttach) {
         if (isDocumentAttach.equalsIgnoreCase("true")) {
-            scenarioDataContainer = ScenarioDataContainer.getInstance();
-            List<String> adhocAlertIds = scenarioDataContainer.getList("adhocAlertIds");
-            Utils utils = new Utils();
-            for (String alertId : adhocAlertIds) {
-                utils.filterResultsByColumnAndValue("Alert Identifier", alertId);
-                iSelectTheFirstAvailableAlertOnAllAlertsPage();
-                iNavigateToTabOnTfAlertDetailsPage("Documents");
-                iAttachDocumentOnAlertDetailsPage();
-                comeBackToAllAlertsPage();
-            }
-            allAlertsPage.clearFiltersFromMatchingAlertsTable();
+            attachDocumentForMassGeneric("adhocAlertIds");
+        }
+    }
+
+    private void attachDocumentForMassGeneric(String listName) {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> adhocAlertIds = scenarioDataContainer.getList(listName);
+        Utils utils = new Utils();
+        for (String alertId : adhocAlertIds) {
+            utils.filterResultsByColumnAndValue("Alert Identifier", alertId);
+            iSelectTheFirstAvailableAlertOnAllAlertsPage();
+            iNavigateToTabOnTfAlertDetailsPage("Documents");
+            iAttachDocumentOnAlertDetailsPage();
+            comeBackToAllAlertsPage();
+        }
+        allAlertsPage.clearFiltersFromMatchingAlertsTable();
+    }
+
+    @When("I navigate and attach document to alerts for mass action on payment fraud if document attach is required {string}")
+    public void iAttachDocumentForMassActionOnLiveMonitoring(String isDocumentAttach) {
+        if (isDocumentAttach.equalsIgnoreCase("true")) {
+            attachDocumentForMassGeneric("alertIds");
         }
     }
 
@@ -3017,4 +3046,20 @@ public class GroupWorkStepDefs {
         }
     }
 
+    @When("^I get alert id's for alerts created by caas api for payment fraud$")
+    public void iGetAlertIdsForAlertsCreatedByCaasApiForPaymentFraud() {
+        iAmSearchingAllTodayAlerts();
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> paymentIds = scenarioDataContainer.getList("paymentIds");
+        Utils utils = new Utils();
+        List<String> alertIds = scenarioDataContainer.getList("alertIds");
+        for (String paymentId : paymentIds) {
+            utils.filterResultsByColumnAndValue("Payment ID", paymentId);
+            String alertId = allAlertsPage.returnFirstAlertId();
+            alertIds = new ArrayList<>();
+            alertIds.add(alertId);
+            allAlertsPage.clearFiltersFromMatchingAlertsTable();
+        }
+        scenarioDataContainer.putList("alertIds", alertIds);
+    }
 }
