@@ -6,6 +6,7 @@
 @snb_apps_93
 @SSSMP1VUIO-376
 @snb_apps_93_1.2.0
+@snb_apps_93_2.3.0
 @snb_apps_93_004
 
 Feature: SSSMP1VUIO-376-Verify worldcheck sublist configuration
