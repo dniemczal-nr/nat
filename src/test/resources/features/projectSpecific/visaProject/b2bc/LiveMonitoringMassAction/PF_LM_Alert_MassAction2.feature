@@ -35,6 +35,7 @@ Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions
     And I enter Mass Action details "<Action>" "<Reason>" and "<Comment>" on All Alerts
     Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action for Payment Fraud
 
+    @Visa_KnownIssue @VSAML-2940 @VSAML-2941
     Examples:
       | Jira Id    | From Status      | To Status               | Organization | Alert Type      | Action                       | Reason                   | Comment      | Is Document Required |
       | VSAML-1683 | Ready            | In Process              | B2BC         | FRAUD - PAYMENT | In Process Mass              | Other                    |              | false                |
