@@ -23,10 +23,10 @@ Feature: Check if initial CAT files Batch Acquisition is done and if WLM alerts 
     And I create flag file "initialCATBatchAcquisitionUNDONE.txt" with content "CURRENT DB TIME" in "Temporary data" test files directory if scenarioDataContainer value "acquisitionDone" is "false"
     When I get file "<customersFileName>" from SVN "Batch Acquisition" folder, put it locally in "CUSTOMERS" test files and store its name
     And I replace "" with "|" in file "<customersFileName>" from local "CUSTOMERS" test files directory
-    And I get from DB and store "full" WLM alerts generated from remembered CUSTOMERS file after date from "lastCustomersPutDate.txt" file located in "CUSTOMERS" test files directory - if initial Batch Acquisition is done
+    And I get from DB and store "full" WLM alerts generated from remembered CUSTOMERS file after date "1999-01-01 00:00:00" - if initial Batch Acquisition is done
     Then I wait up to 1500 seconds for alerts to appear in the DB - if the initial Batch Acquisition has completed
     And I clear any alert data previously retrieved from the DB
-    When I get from DB and store CDD alerts generated from remembered CUSTOMERS file after date from "lastCustomersPutDate.txt" file located in "CUSTOMERS" test files directory - if initial Batch Acquisition is done
+    When I get from DB and store CDD alerts generated from remembered CUSTOMERS file after date "1999-01-01 00:00:00" - if initial Batch Acquisition is done
     Then I wait up to 1500 seconds for alerts to appear in the DB - if the initial Batch Acquisition has completed
     And I clear any alert data previously retrieved from the DB
 

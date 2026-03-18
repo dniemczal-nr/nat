@@ -100,6 +100,18 @@ public class DatabaseStepDefs {
         }
     }
 
+    @When("I get from DB and store {string} WLM alerts generated from remembered CUSTOMERS file after date {string}"
+            + " - if initial Batch Acquisition is done")
+    public void iGetFromDbAndStoreAlertsGeneratedFromRemCustomersFileAfterDateIfBatchDone(
+            String fullOrDelta,
+            String afterDate) {
+        if (scenarioDataContainer.getValue("acquisitionDone").equals("true")) {
+            String fileName = scenarioDataContainer.getValue("rememberedFileName");
+            databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(
+                    testDataHandler.getListOfCustomersIdsFromCustomersFile(fileName), afterDate, fullOrDelta);
+        }
+    }
+
     @When("I get from DB and store CDD alerts generated from remembered CUSTOMERS file after date from "
             + "{string} file located in {string} test files directory - if initial Batch Acquisition is done")
     public void iGetFromDbAndStoreCddAlertsGeneratedFromRemCustFileAfterDateFromFileLocInTestFilesDirIfBatchDone(
@@ -111,6 +123,17 @@ public class DatabaseStepDefs {
             databaseDataHandler.getFromDbAndStoreCddAlertsDataGeneratedInBatchProcessAfterDate(
                     testDataHandler.getListOfCustomersIdsFromCustomersFile(fileName), testDataHandler.readLocalFile(
                             saveDateFileSourcePath + File.separator + saveDateFileName));
+        }
+    }
+
+    @When("I get from DB and store CDD alerts generated from remembered CUSTOMERS file after date {string}"
+            + " - if initial Batch Acquisition is done")
+    public void iGetFromDbAndStoreCddAlertsGeneratedFromRemCustomersFileAfterDateIfBatchDone(
+            String afterDate) {
+        if (scenarioDataContainer.getValue("acquisitionDone").equals("true")) {
+            String fileName = scenarioDataContainer.getValue("rememberedFileName");
+            databaseDataHandler.getFromDbAndStoreCddAlertsDataGeneratedInBatchProcessAfterDate(
+                    testDataHandler.getListOfCustomersIdsFromCustomersFile(fileName), afterDate);
         }
     }
 
