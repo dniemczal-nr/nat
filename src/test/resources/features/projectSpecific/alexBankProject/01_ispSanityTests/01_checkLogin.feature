@@ -4,8 +4,8 @@
 @NetRevealSanity
 @NetRevealLogin
 @OOTB_Sanity
-@IspSanity
-@IspLogin
+@AbSanity
+@AbLogin
 
 Feature: 01 NetReveal login permission procedure tests per user
 
@@ -19,7 +19,9 @@ Feature: 01 NetReveal login permission procedure tests per user
     Then I assert that I am on the NetReveal LoginPage
 
     Examples:
-      | user                 |
-      | admin                |
-      | 80031_cdd_rnm_user   |
-      | 80026_cdd_audit_user |
+      | user                         |
+      | admin                        |
+      | isp_alexbankcb_l1_analyst    |
+      | isp_alexbankcb_l1_supervisor |
+      | isp_alexbankcb_ccm           |
+      | isp_alexbankcb_qa            |
