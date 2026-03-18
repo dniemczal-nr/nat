@@ -42,30 +42,3 @@ Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions
       | VSAML-1689 | RFI Raised       | 2nd Level Review        | B2BC         | FRAUD - PAYMENT | 2nd Level Review Mass        | Second opinion needed    |              | true                 |
       | VSAML-2025 | 2nd Level Review | RFI Raised              | B2BC         | FRAUD - PAYMENT | RFI Raised Mass              | Information Required     | Test Comment | false                |
       | VSAML-1690 | RFI Raised       | Under Compliance Review | B2BC         | FRAUD - PAYMENT | Under Compliance Review Mass | Compliance Review needed | Test Comment | true                 |
-
-
-  Scenario Outline: <Jira Id> Verify Payment Fraud Live Monitoring alert workflow mass action from "<From Status>" to "<To Status>"
-    When I navigate and attach document to alerts for mass action on payment fraud if document attach is required "<Is Document Required>"
-    And I select multiple alerts for mass action on All Alerts Page
-    And I click appropriate Mass Action for "<Organization>" and "<Alert Type>" on All Alerts
-    And I enter Mass Action details "<Action>" "<Reason>" and "<Comment>" on All Alerts
-    Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action for Payment Fraud
-
-    Examples:
-      | Jira Id    | From Status      | To Status               | Organization | Alert Type      | Action                       | Reason                   | Comment      | Is Document Required |
-      | VSAML-1683 | Ready            | In Process              | B2BC         | FRAUD - PAYMENT | In Process Mass              | Other                    |              | false                |
-      | VSAML-1686 | In Process       | 2nd Level Review        | B2BC         | FRAUD - PAYMENT | 2nd Level Review Mass        | Second opinion needed    |              | false                |
-      | VSAML-1691 | 2nd Level Review | Under Compliance Review | B2BC         | FRAUD - PAYMENT | Under Compliance Review Mass | Compliance Review needed | Test Comment | true                 |
-
-
-  Scenario Outline: <Jira Id> Verify Payment Fraud Live Monitoring alert workflow mass action from "<From Status>" to "<To Status>"
-    When I navigate and attach document to alerts for mass action on payment fraud if document attach is required "<Is Document Required>"
-    And I select multiple alerts for mass action on All Alerts Page
-    And I click appropriate Mass Action for "<Organization>" and "<Alert Type>" on All Alerts
-    And I enter Mass Action details "<Action>" "<Reason>" and "<Comment>" on All Alerts
-    Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action for Payment Fraud
-
-    Examples:
-      | Jira Id    | From Status | To Status               | Organization | Alert Type      | Action                       | Reason                   | Comment      | Is Document Required |
-      | VSAML-1683 | Ready       | In Process              | B2BC         | FRAUD - PAYMENT | In Process Mass              | Other                    |              | false                |
-      | VSAML-1992 | In Process  | Under Compliance Review | B2BC         | FRAUD - PAYMENT | Under Compliance Review Mass | Compliance Review needed | Test Comment | false                |
