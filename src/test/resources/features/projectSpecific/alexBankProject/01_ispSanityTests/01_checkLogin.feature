@@ -22,6 +22,14 @@ Feature: 01 NetReveal login permission procedure tests per user
       | user                         |
       | admin                        |
       | isp_alexbankcb_l1_analyst    |
+      | isp_alexbankcb_l2_analyst    |
       | isp_alexbankcb_l1_supervisor |
-      | isp_alexbankcb_ccm           |
-      | isp_alexbankcb_qa            |
+      | isp_alexbankcb_l2_supervisor |
+      | isp_alexbankmt_l1_analyst    |
+      | isp_alexbankmt_l2_analyst    |
+      | isp_alexbankmt_l1_supervisor |
+      | isp_alexbankmt_l2_supervisor |
+      | isp_alexbankem_l1_analyst    |
+      | isp_alexbankem_l2_analyst    |
+      | isp_alexbankem_l1_supervisor |
+      | isp_alexbankem_l2_supervisor |
