@@ -2832,11 +2832,10 @@ public class GroupWorkStepDefs {
         SoftAssertManager.getInstance().assertAll();
     }
 
-    @When("^I change alert status from \"2nd Level Review\" to \"([^\"]*)\" on Alert Details page$")
-    public void changeAlertStatus(String toStatus, DataTable dataTable) {
-        iAssertAlertStatusOnAllAlertsPageAfterMassAction("2nd Level Review");
+    private void changeAlertStatusGeneric(String listName, String alertType, String fromStatus, String toStatus, DataTable dataTable) {
+        iAssertAlertStatusOnAllAlertsPageAfterMassAction(fromStatus);
         scenarioDataContainer = ScenarioDataContainer.getInstance();
-        List<String> adhocAlertIds = scenarioDataContainer.getList("adhocAlertIds");
+        List<String> alertIds = scenarioDataContainer.getList(listName);
         Map<String, String> data = dataTable.asMap(String.class, String.class);
         String IsMakerFor2ndLevel = data.get("Is Maker For 2nd Level");
         if (IsMakerFor2ndLevel.equalsIgnoreCase("true")) {
@@ -2849,17 +2848,25 @@ public class GroupWorkStepDefs {
             iChangeSearchViewToOnAllAlertsPage("Generic");
             iAmSearchingDefaultAlerts();
         }
-        for (String alertId : adhocAlertIds) {
+        for (String alertId : alertIds) {
             Utils utils = new Utils();
             utils.filterResultsByColumnAndValue("Alert Identifier", alertId);
             iSelectTheFirstAvailableAlertOnAllAlertsPage();
             String outcome = data.get("Outcome");
             if (!outcome.isEmpty()) {
-                iNavigateOutComeTabAndPerformOutComeAction(outcome);
+                if (alertType.equals("Payment Screening")) {
+                    iNavigateOutComeTabAndPerformOutComeActionForPaymentScreenings(outcome);
+                } else {
+                    iNavigateOutComeTabAndPerformOutComeAction(outcome);
+                }
             }
             String isDocumentRequired = data.get("Is Document Required");
             if (isDocumentRequired.equalsIgnoreCase("true")) {
-                iNavigateToTabOnTfAlertDetailsPage("Documents");
+                if (alertType.equals("Payment Screening")) {
+                    iNavigateToTabOnTfAlertDetailsPage("Attached Files");
+                } else {
+                    iNavigateToTabOnTfAlertDetailsPage("Documents");
+                }
                 iAttachDocumentOnAlertDetailsPage();
             }
             iSelectKeyActionOnAlertDetailsPage(toStatus);
@@ -2870,118 +2877,62 @@ public class GroupWorkStepDefs {
         allAlertsPage.clearFiltersFromMatchingAlertsTable();
     }
 
-    @When("I perform \"Ready\" to \"2nd Level Review\" mass action on selected alerts")
-    public void iPerformReadyTo2ndLevelReviewMassActionOnSelectedAlerts(DataTable dataTable) {
-        scenarioDataContainer = ScenarioDataContainer.getInstance();
-        String alertStatus = scenarioDataContainer.getValue("alertStatus");
-        if (alertStatus.equalsIgnoreCase("Ready")) {
-            Map<String, String> data = dataTable.asMap(String.class, String.class);
-            String Organization = data.get("Organization");
-            String AlertType = data.get("Alert Type");
-            allAlertsPage = AllAlertsPage.initAllAlertsPage();
-            allAlertsPage.clickMenuToSelectAppropriateMassAction(Organization, AlertType);
-            String action = "2nd Level Review Mass";
-            String reason = data.get("Reason");
-            String comment = "Automated Test - Ready to 2nd Level Review";
-            iEnterMassActionDetailsOnAllAlerts(action, reason, comment);
-            iAssertAlertStatusOnAllAlertsPageAfterMassAction("2nd Level Review");
-            scenarioDataContainer.putValue("alertStatus", "2nd Level Review");
-        }
+    @When("^I change alert status from \"2nd Level Review\" to \"([^\"]*)\" on Alert Details page$")
+    public void changeAlertStatus(String toStatus, DataTable dataTable) {
+        changeAlertStatusGeneric("adhocAlertIds", "", "2nd Level Review", toStatus, dataTable);
+    }
+
+    @When("^I change alert status from \"2nd Level Review\" to \"([^\"]*)\" on Alert Details page for PF LM Alerts$")
+    public void changeAlertStatusPfAlert(String toStatus, DataTable dataTable) {
+        changeAlertStatusGeneric("alertIds", "Payment Fraud", "2nd Level Review", toStatus, dataTable);
     }
 
     @When("^I change alert status from \"2nd Level Review\" to \"([^\"]*)\" on Payment Screening Alert Details page$")
     public void changeAlertStatusPaymentScreening(String toStatus, DataTable dataTable) {
-        iAssertAlertStatusOnAllAlertsPageAfterMassAction("2nd Level Review");
-        scenarioDataContainer = ScenarioDataContainer.getInstance();
-        List<String> adhocAlertIds = scenarioDataContainer.getList("adhocAlertIds");
-        Map<String, String> data = dataTable.asMap(String.class, String.class);
-        String IsMakerFor2ndLevel = data.get("Is Maker For 2nd Level");
-        if (IsMakerFor2ndLevel.equalsIgnoreCase("true")) {
-            stepDefs = new StepDefs();
-            stepDefs.iLogOut();
-            String secondUser = data.get("Second User");
-            stepDefs.iLogIntoNetRevealAs(secondUser);
-            stepDefs.iAmOnMainMenu();
-            stepDefs.iOpenMenuItem("Group Work->All Alerts");
-            iChangeSearchViewToOnAllAlertsPage("Generic");
-            iAmSearchingDefaultAlerts();
-        }
-        for (String alertId : adhocAlertIds) {
-            Utils utils = new Utils();
-            utils.filterResultsByColumnAndValue("Alert Identifier", alertId);
-            iSelectTheFirstAvailableAlertOnAllAlertsPage();
-            String outcome = data.get("Outcome");
-            if (!outcome.isEmpty()) {
-                iNavigateOutComeTabAndPerformOutComeActionForPaymentScreenings(outcome);
-            }
-            String isDocumentRequired = data.get("Is Document Required");
-            if (isDocumentRequired.equalsIgnoreCase("true")) {
-                iNavigateToTabOnTfAlertDetailsPage("Attached Files");
-                iAttachDocumentOnAlertDetailsPage();
-            }
-            iSelectKeyActionOnAlertDetailsPage(toStatus);
-            allAlertsPage = AllAlertsPage.initAllAlertsPage();
-            allAlertsPage.provideActionComment();
-            comeBackToAllAlertsPage();
-        }
-        allAlertsPage.clearFiltersFromMatchingAlertsTable();
+        changeAlertStatusGeneric("adhocAlertIds", "Payment Screening", "2nd Level Review", toStatus, dataTable);
     }
 
     @When("^I change alert status from \"RFI Raised\" to \"([^\"]*)\" on Payment Screening Alert Details page$")
     public void changeAlertStatusFromRFIRaised(String toStatus, DataTable dataTable) {
-        iAssertAlertStatusOnAllAlertsPageAfterMassAction("RFI Raised");
-        scenarioDataContainer = ScenarioDataContainer.getInstance();
-        List<String> adhocAlertIds = scenarioDataContainer.getList("adhocAlertIds");
-        Map<String, String> data = dataTable.asMap(String.class, String.class);
-        String IsMakerRequired = data.get("Is Maker Required");
-        if (IsMakerRequired.equalsIgnoreCase("true")) {
-            stepDefs = new StepDefs();
-            stepDefs.iLogOut();
-            String secondUser = data.get("Second User");
-            stepDefs.iLogIntoNetRevealAs(secondUser);
-            stepDefs.iAmOnMainMenu();
-            stepDefs.iOpenMenuItem("Group Work->All Alerts");
-            iChangeSearchViewToOnAllAlertsPage("Generic");
-            iAmSearchingDefaultAlerts();
-        }
-        for (String alertId : adhocAlertIds) {
-            Utils utils = new Utils();
-            utils.filterResultsByColumnAndValue("Alert Identifier", alertId);
-            iSelectTheFirstAvailableAlertOnAllAlertsPage();
-            String outcome = data.get("Outcome");
-            if (!outcome.isEmpty()) {
-                iNavigateOutComeTabAndPerformOutComeActionForPaymentScreenings(outcome);
-            }
-            String isDocumentRequired = data.get("Is Document Required");
-            if (isDocumentRequired.equalsIgnoreCase("true")) {
-                iNavigateToTabOnTfAlertDetailsPage("Attached Files");
-                iAttachDocumentOnAlertDetailsPage();
-            }
-            iSelectKeyActionOnAlertDetailsPage(toStatus);
-            allAlertsPage = AllAlertsPage.initAllAlertsPage();
-            allAlertsPage.provideActionComment();
-            comeBackToAllAlertsPage();
-        }
-        allAlertsPage.clearFiltersFromMatchingAlertsTable();
+        changeAlertStatusGeneric("adhocAlertIds", "Payment Screening", "RFI Raised", toStatus, dataTable);
     }
 
-    @When("I perform \"Ready\" to \"RFI Raised\" mass action on selected alerts")
-    public void iPerformReadyToRFIRaisedMassActionOnSelectedAlerts(DataTable dataTable) {
+    private void iPerformMassAlertTransitionGeneric(String fromStatus, String toStatus, DataTable dataTable) {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         String alertStatus = scenarioDataContainer.getValue("alertStatus");
-        if (alertStatus.equalsIgnoreCase("Ready")) {
+        if (alertStatus.equalsIgnoreCase(fromStatus)) {
             Map<String, String> data = dataTable.asMap(String.class, String.class);
             String Organization = data.get("Organization");
             String AlertType = data.get("Alert Type");
             allAlertsPage = AllAlertsPage.initAllAlertsPage();
             allAlertsPage.clickMenuToSelectAppropriateMassAction(Organization, AlertType);
-            String action = "RFI Raised Mass";
-            String reason = "Information Required";
-            String comment = "Automated Test - Ready to RFI Raised";
+            String action = toStatus + " Mass";
+            String reason = data.get("Reason");
+            String comment = "Automated Test - " + fromStatus + " to " + toStatus + " Mass";
             iEnterMassActionDetailsOnAllAlerts(action, reason, comment);
-            iAssertAlertStatusOnAllAlertsPageAfterMassAction("RFI Raised");
-            scenarioDataContainer.putValue("alertStatus", "RFI Raised");
+            iAssertAlertStatusOnAllAlertsPageAfterMassAction(toStatus);
+            scenarioDataContainer.putValue("alertStatus", toStatus);
         }
+    }
+
+    @When("I perform \"Ready\" to \"2nd Level Review\" mass action on selected alerts")
+    public void iPerformReadyTo2ndLevelReviewMassActionOnSelectedAlerts(DataTable dataTable) {
+        iPerformMassAlertTransitionGeneric("Ready", "2nd Level Review", dataTable);
+    }
+
+    @When("I perform \"Ready\" to \"In Process\" mass action on selected alerts")
+    public void iPerformReadyToInProcessMassActionOnSelectedAlerts(DataTable dataTable) {
+        iPerformMassAlertTransitionGeneric("Ready", "In Process", dataTable);
+    }
+
+    @When("I perform \"In Process\" to \"2nd Level Review\" mass action on selected alerts")
+    public void iPerformInProcessTo2ndLevelMassActionOnSelectedAlerts(DataTable dataTable) {
+        iPerformMassAlertTransitionGeneric("In Process", "2nd Level Review", dataTable);
+    }
+
+    @When("I perform \"Ready\" to \"RFI Raised\" mass action on selected alerts")
+    public void iPerformReadyToRFIRaisedMassActionOnSelectedAlerts(DataTable dataTable) {
+        iPerformMassAlertTransitionGeneric("Ready", "RFI Raised", dataTable);
     }
 
     @Then("I should see only alerts of type {string} domain on All Alerts Page")
