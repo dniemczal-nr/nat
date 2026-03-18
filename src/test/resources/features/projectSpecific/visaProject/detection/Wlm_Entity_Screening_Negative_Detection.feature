@@ -12,9 +12,9 @@ Feature: Validate alert is not creating for entity screening detection test scen
       | inputIdNumber    | <inputIdNumber>    |
     When I send post request to caas API endpoint
     Then I validate status code is "200"
-    And I open NetReveal Environment
-    And I log into NetReveal as "test_b2bc_sm_01"
-    When I am on Main Menu
+    Given I open NetReveal Environment
+    When I log into NetReveal as "test_b2bc_sm_01"
+    And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
