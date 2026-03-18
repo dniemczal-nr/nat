@@ -28,6 +28,7 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
@@ -41,6 +42,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     private RemoteServerOperations remoteServerOperations = RemoteServerOperations.getInstance();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private GenericProjectWorkflowActions genericProjectWorkflowActions;
+    private List<String> extractedList;
 
     public GenericStepDefs(Utils utils) {
         this.utils = utils;
@@ -2619,4 +2621,65 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         action.doubleClick(driver.findElement(By.id(elementId))).perform();
         iWaitForProcessingEnd();
     }
+
+    @Then("^I click on element with XPath: \"([^\"]*)\"$")
+    public void iClickOnElementWithXPath(String xpath) throws Throwable {
+        try {
+            WebElement element = driver.findElement(By.xpath(xpath));
+            waits.waitForElementToBeClickableAndClick(element);
+            iWaitForProcessingEnd();
+        } catch (NoSuchElementException e) {
+            System.out.println("Element not found for XPath: " + xpath);
+        } catch (Exception e) {
+            System.out.println("An error occurred while clicking on the element with XPath: " + xpath);
+        }
+    }
+
+    @Then("^I hover over element with title: \"([^\"]*)\" and extract list using xpath: \"([^\"]*)\"$")
+    public void iHoverOverElementAndExtractList(String title, String listElementXpath) {
+        String hoverElementXpath = String.format("//a[@title='%s']", title);
+        waits.waitForElementVisibility(By.xpath(hoverElementXpath));
+        WebElement elementToHover = driver.findElement(By.xpath(hoverElementXpath));
+
+        Actions action = new Actions(driver);
+        action.moveToElement(elementToHover).pause(3000).perform();
+
+        waits.waitForElementVisibility(By.xpath(listElementXpath));
+        List<WebElement> listElements = driver.findElements(By.xpath(listElementXpath + "/li/a/span"));
+        extractedList = listElements.stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    @Then("^I hover over element using xpath: \"([^\"]*)\" and extract list using xpath: \"([^\"]*)\"$")
+    public void iHoverOverElementUsingXpathAndExtractList(String hoverElementXpath, String listElementXpath) {
+        waits.waitForElementVisibility(By.xpath(hoverElementXpath));
+        WebElement elementToHover = driver.findElement(By.xpath(hoverElementXpath));
+
+        Actions action = new Actions(driver);
+        action.moveToElement(elementToHover).pause(3000).perform();
+
+        waits.waitForElementVisibility(By.xpath(listElementXpath));
+        List<WebElement> listElements = driver.findElements(By.xpath(listElementXpath + "/li/a/span"));
+        extractedList = listElements.stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    @Then("I assert that I can see any button with the following XPath {string}")
+    public void iAssertThatICanSeeAnyButtonWithXPath(String xpathExpression) {
+        // Use the provided XPath expression to locate the button
+        By xpath = By.xpath(xpathExpression);
+        boolean isPresent = utils.isElementPresent(xpath);
+        assertThat(isPresent).isTrue();
+    }
+
+    @Then("^I hover over element using xpath: \"([^\"]*)\" and click element using xpath: \"([^\"]*)\"$")
+    public void iHoverOverElementUsingXpathAndClickElement(String hoverElementXpath, String clickElementXpath) {
+        waits.waitForElementVisibility(By.xpath(hoverElementXpath));
+        WebElement elementToHover = driver.findElement(By.xpath(hoverElementXpath));
+
+        Actions action = new Actions(driver);
+        action.moveToElement(elementToHover).pause(3000).perform();
+        waits.waitForElementVisibility(By.xpath(clickElementXpath));
+        WebElement elementToClick = driver.findElement(By.xpath(clickElementXpath));
+        elementToClick.click();
+    }
+
 }
