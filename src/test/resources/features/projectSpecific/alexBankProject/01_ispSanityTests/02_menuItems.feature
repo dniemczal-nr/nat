@@ -2,8 +2,8 @@
 
 @NetReveal
 @NetRevealSanity
-@IspMenuItems
-@IspSanity
+@AbMenuItems
+@AbSanity
 
 Feature: 02 Test of accessibility of NetReveal menu items for ISP users
 
@@ -19,9 +19,9 @@ Feature: 02 Test of accessibility of NetReveal menu items for ISP users
     Then I assert that the title of the page contains: "<title>" - step "<isStepActive>" active
 
     Examples:
-      | user                  | page               | title | isItemAvailable | isStepActive |
-      | 80026_cdd_aml_fx_user | My Work            |       | is              | is not       |
-      | 80026_cdd_aml_fx_user | My Work->My Alerts |       | is              | is not       |
+      | user  | page               | title | isItemAvailable | isStepActive |
+      | admin | My Work            |       | is              | is not       |
+      | admin | My Work->My Alerts |       | is              | is not       |
 #      | 80026_cdd_aml_fx_user | My Work->My Alerts->My Active Alerts                                     | My Alerts                            | is              | is           |
 #      | 80026_cdd_aml_fx_user | My Work->My Alerts->Create Alert                                         | Search EIM User                      | is              | is           |
 #      | 80026_cdd_aml_fx_user | My Work->Get Next Alert                                                  |                                      | is              | is not       |
