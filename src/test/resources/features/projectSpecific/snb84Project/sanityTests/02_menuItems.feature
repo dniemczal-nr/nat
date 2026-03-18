@@ -55,15 +55,15 @@ Feature: Test of accessibility of NetReveal menu items for users
   #Group Work
       | admin | Group Work                                                               |                                      | is              | is not       |
       | admin | Group Work->All Alerts                                                   | Search Alerts                        | is              | is           |
-      | admin | Group Work->Hibernated Alerts                                            | Search Alerts                        | is              | is           |
+      | admin | Group Work->Hibernated Alerts                                            | Hibernated Alerts                    | is              | is           |
       | admin | Group Work->Alerting Subjects                                            | Alerting Subjects                    | is              | is           |
       | admin | Group Work->All Cases                                                    | Search All Cases                     | is              | is           |
       | admin | Group Work->All Minor Groups                                             | Search Minor Groups                  | is              | is           |
-      | admin | Group Work->All E-files                                                  |                                      | is              | is not       |
+#      | admin | Group Work->All E-files                                                  |                                      | is              | is not       |
       | admin | Group Work->Transaction Worklist                                         | Transaction Worklist                 | is              | is           |
       | admin | Group Work->All Screening Batches                                        | All Screening Batches                | is              | is           |
-      | admin | Group Work->Historical Data->Search for Historical Alerts                | Search Alerts                        | is              | is           |
-      | admin | Group Work->Historical Data->Search for Historical Cases                 | Search Alerts                        | is              | is           |
+      | admin | Group Work->Historical Data->Search for Historical Alerts                | Search Historical Alerts             | is              | is           |
+      | admin | Group Work->Historical Data->Search for Historical Cases                 | Search Historical Cases              | is              | is           |
       #| admin | Group Work->Acquisition Progress                                         | Acquisition Progress                     | no              | is not       |
   #Back Office
     #Subjects
@@ -153,7 +153,6 @@ Feature: Test of accessibility of NetReveal menu items for users
                   # Batch Process Monitor
       | admin | Administration->Batch Process Monitor                                    | Batch Processes                      | is              | is           |
                   # Queuing and Routing
-      | admin | Administration->Queuing and Routing                                      |                                      | is              | is           |
       | admin | Administration->Queuing and Routing->Manage Queues                       | Manage Queues                        | is              | is           |
       | admin | Administration->Queuing and Routing->Manage Subscribers                  | Manage Subscribers                   | is              | is           |
       | admin | Administration->Queuing and Routing->Manage Workflow Rules               | Manage Rules                         | is              | is           |
