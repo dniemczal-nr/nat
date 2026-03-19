@@ -8,8 +8,7 @@
 Feature: 04 Check if the customer marked for scoring is getting ODD rescore
 
   Scenario Outline: Mark the customer for rescore and check if the rescore happens
-    Given The "<customer>" is present in Customers table
-    Given The "<customer>" is present in Customers table like
+    Given The "<customer>" is present in Customers table with like
     And The "<customer>"'s is not marked for rescore
     When I mark the "<customer>" for rescore by changing the flag
     And I check for "<customer>"'s presence in the view V_CDD_CUSTOMER_INSCOPE
