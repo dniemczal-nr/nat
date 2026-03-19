@@ -711,6 +711,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I click on Edit for Involvement")
+    public void iClickOnEditForInvolvement() throws Throwable {
+        By elementXpath =
+                By.xpath("//tr [contains(@id,'DSTR_Edit_Txn_CompletedActionrow0')]/td[contains(@class,'cell_DSTR_Edit_AccountInfo')]/a");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+        iWaitForProcessingEnd();
+    }
+
     @When("^I click browse button with id: \"([^\"]*)\" and upload file: \"([^\"]*)\"$")
     public void iClickBrowseButtonAndUploadTestsDataFile(String id, String fileName) throws Throwable {
         WebDriverWait wait = new WebDriverWait(driver, 30);
