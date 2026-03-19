@@ -19,10 +19,28 @@ Feature: 02 Test of accessibility of NetReveal menu items for ISP users
     Then I assert that the title of the page contains: "<title>" - step "<isStepActive>" active
 
     Examples:
-      | user  | page               | title | isItemAvailable | isStepActive |
-      | admin | My Work            |       | is              | is not       |
-      | admin | My Work->My Alerts |       | is              | is not       |
-#      | 80026_cdd_aml_fx_user | My Work->My Alerts->My Active Alerts                                     | My Alerts                            | is              | is           |
+      | user                 | page                                     | title                   | isItemAvailable | isStepActive |
+      | isp_alexbankcb_aml_f | My Work                                  |                         | is              | is not       |
+      | isp_alexbankcb_aml_f | My Work->My Alerts                       |                         | is              | is not       |
+      | isp_alexbankcb_aml_f | My Work->My Alerts->My Active Alerts     | My Alerts               | is              | is           |
+      | isp_alexbankcb_aml_f | Back Office                              |                         | is              | is not       |
+      | isp_alexbankcb_aml_f | Group Work                               |                         | is              | is not       |
+      | isp_alexbankcb_aml_f | Group Work->All Alerts                   | Search Alerts           | is              | is           |
+      | isp_alexbankcb_aml_f | Back Office->Subjects                    | Search Subjects         | is              | is not       |
+      | isp_alexbankcb_aml_f | Back Office->Subjects->Customers         | Search Subjects         | is              | is           |
+      | isp_alexbankcb_aml_f | Dashboards                               |                         | is              | is not       |
+      | isp_alexbankcb_aml_f | Dashboards->Customer Risk Dashboard      | Customer Risk Dashboard | is              | is not       |
+      | isp_alexbankcb_aml_f | Administration->Authentication           |                         | is not          | is not       |
+      | isp_alexbankcb_aml_f | Administration->Authentication->Users    | Users                   | is not          | is not       |
+      | isp_alexbankcb_aml_f | Watchlist Manager->Lists                 |                         | is              | is not       |
+      | isp_alexbankcb_aml_f | Watchlist Manager->Administration        |                         | is              | is not       |
+      | isp_alexbankcb_aml_f | Services Manager                         |                         | is not          | is not       |
+      | isp_alexbankcb_aml_f | Services Manager->Services Configuration | Services Manager        | is not          | is not       |
+      | isp_alexbankcb_aml_f | Command And Control                      |                         | is              | is not       |
+      | isp_alexbankcb_aml_f | Command And Control->Configuration       | Command And Control     | is not          | is not       |
+
+
+
 #      | 80026_cdd_aml_fx_user | My Work->My Alerts->Create Alert                                         | Search EIM User                      | is              | is           |
 #      | 80026_cdd_aml_fx_user | My Work->Get Next Alert                                                  |                                      | is              | is not       |
 #      | 80026_cdd_aml_fx_user | My Work->Get Next TF Alert                                               |                                      | is not          | is not       |
@@ -45,27 +63,18 @@ Feature: 02 Test of accessibility of NetReveal menu items for ISP users
 #      | 80026_cdd_aml_fx_user | My Work->My Notifications->Inbox                                         | Notifications                        | is              | is           |
 #      | 80026_cdd_aml_fx_user | My Work->My Notifications->Sent Items                                    | Notifications                        | is              | is           |
 #      | 80026_cdd_aml_fx_user | My Work->My Notifications->Deleted Items                                 | Notifications                        | is not          | is not       |
-#      | 80026_cdd_aml_fx_user | Group Work                                                               |                                      | is              | is not       |
-#      | 80026_cdd_aml_fx_user | Group Work->All Alerts                                                   | Search Alerts                        | is              | is           |
 #      | 80026_cdd_aml_fx_user | Group Work->Alerting Subjects                                            | Alerting Subjects                    | is              | is           |
 #      | 80026_cdd_aml_fx_user | Group Work->All Cases                                                    | Search All Cases                     | is not          | is not       |
 #      | 80026_cdd_aml_fx_user | Group Work->All Minor Groups                                             | Search Minor Groups                  | is not          | is not       |
 #      | 80026_cdd_aml_fx_user | Group Work->Transaction Worklist                                         | Transaction Worklist                 | is              | is           |
 #      | 80026_cdd_aml_fx_user | Group Work->All Screening Batches                                        | All Screening Batches                | is              | is           |
-#      | 80026_cdd_aml_fx_user | Back Office                                                              |                                      | is              | is not       |
-#      | 80026_cdd_aml_fx_user | Back Office->Subjects                                                    | Search Subjects                      | is              | is not       |
-#      | 80026_cdd_aml_fx_user | Back Office->Subjects->Customers                                         | Search Subjects                      | is              | is           |
 #      | 80026_cdd_aml_fx_user | Back Office->Subjects->Associated Parties                                | Search Subjects                      | is              | is           |
 #      | 80026_cdd_aml_fx_user | Back Office->Subjects->Counterparties                                    | Search Subjects                      | is              | is           |
 #      | 80026_cdd_aml_fx_user | Back Office->Accounts                                                    | Search Accounts                      | is              | is           |
 #      | 80026_cdd_aml_fx_user | Back Office->Transactions                                                | Search Transactions                  | is              | is           |
 #      | 80026_cdd_aml_fx_user | Back Office->Cards                                                       | Search Cards                         | is              | is           |
-#      | 80026_cdd_aml_fx_user | Dashboards                                                               |                                      | is              | is not       |
-#      | 80026_cdd_aml_fx_user | Dashboards->Customer Risk Dashboard                                      | Customer Risk Dashboard              | is              | is not       |
 #      | 80026_cdd_aml_fx_user | Dashboards->Alerts Dashboard                                             | Alerts Dashboard                     | is              | is           |
 #      | 80026_cdd_aml_fx_user | Dashboards->Sanction & PEP MIS Alerts                                    | Sanction & PEP MIS                   | is              | is           |
-#      | 80026_cdd_aml_fx_user | Services Manager                                                         |                                      | is not          | is not       |
-#      | 80026_cdd_aml_fx_user | Services Manager->Services Configuration                                 | Services Manager                     | is not          | is not       |
 #      | 80026_cdd_aml_fx_user | Services Manager->Import Configuration                                   | Import Configuration                 | is not          | is not       |
 #      | 80026_cdd_aml_fx_user | Services Manager->Export Configuration                                   | Services Manager                     | is not          | is not       |
 #      | 80026_cdd_aml_fx_user | Services Manager->Reload Configuration                                   |                                      | is not          | is not       |
@@ -73,15 +82,11 @@ Feature: 02 Test of accessibility of NetReveal menu items for ISP users
 #      | 80026_cdd_aml_fx_user | Services Manager->Error Log                                              | Services Manager Error Log           | is not          | is not       |
 #      | 80026_cdd_aml_fx_user | Services Manager->Operations->Monitoring                                 | Operational Monitoring               | is not          | is not       |
 #      | 80026_cdd_aml_fx_user | Services Manager->Acquisition Progress                                   | Acquisition Progress                 | is not          | is not       |
-#      | 80026_cdd_aml_fx_user | Command And Control                                                      |                                      | is              | is not       |
-#      | 80026_cdd_aml_fx_user | Command And Control->Configuration                                       | Command And Control                  | is not          | is not       |
 #      | 80026_cdd_aml_fx_user | Command And Control->Export Configuration                                | Command And Control                  | is not          | is not       |
 #      | 80026_cdd_aml_fx_user | Command And Control->Import Configuration                                | Import Configuration                 | is not          | is not       |
 #      | 80026_cdd_aml_fx_user | Command And Control->Reload Configuration                                |                                      | is not          | is not       |
 #      | 80026_cdd_aml_fx_user | Command And Control->Report Builder                                      | Report Builder                       | is              | is           |
 #      | 80026_cdd_aml_fx_user | Administration                                                           |                                      | is              | is not       |
-#      | 80026_cdd_aml_fx_user | Administration->Authentication                                           |                                      | is not          | is not       |
-#      | 80026_cdd_aml_fx_user | Administration->Authentication->Users                                    | Users                                | is not          | is not       |
 #      | 80026_cdd_aml_fx_user | Administration->Authentication->Groups                                   | Groups                               | is not          | is not       |
 #      | 80026_cdd_aml_fx_user | Administration->User Monitoring                                          |                                      | is not          | is not       |
 #      | 80026_cdd_aml_fx_user | Administration->Authorisation                                            |                                      | is not          | is not       |
@@ -110,8 +115,6 @@ Feature: 02 Test of accessibility of NetReveal menu items for ISP users
 #      | 80026_cdd_aml_fx_user | Administration->Queuing and Routing->Manage Expressions                  | Manage Expressions                   | is              | is           |
 #      | 80026_cdd_aml_fx_user | Administration->Queuing and Routing->Import Configuration                | Import Workflow Rules Configuration  | is              | is           |
 #      | 80026_cdd_aml_fx_user | Administration->Queuing and Routing->Export Configuration                | Export Configuration                 | is              | is           |
-#      | 80026_cdd_aml_fx_user | Watchlist Manager->Lists                                                 |                                      | is              | is not       |
-#      | 80026_cdd_aml_fx_user | Watchlist Manager->Administration                                        |                                      | is              | is not       |
 #      | 80026_cdd_aml_fx_user | Watchlist Manager->Administration->Data Source Checks                    | Detection Check Manager              | is              | is           |
 #      | 80026_cdd_aml_fx_user | Watchlist Manager->Administration->Model Repository                      | Model Repository                     | is not          | is not       |
 #      | 80026_cdd_aml_fx_user | Watchlist Manager->Administration->Text Normalization Rule Sets          | Normalization Rule Sets              | is not             | is not          |
