@@ -32,6 +32,7 @@ Feature: Validation of Test Cases for Rule 135771 - Field: str.transaction.compl
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     When I am logging out
     Then I assert that I am on the NetReveal LoginPage
+
     Examples:
       | user        |
       | admin       |

@@ -32,6 +32,7 @@ Feature: Validation of Test Cases for Rule 135650 - Field: str.transaction.compl
     Then I see warning containing message: "CFG-10059 - There were validation errors, see below."
     When I am logging out
     Then I assert that I am on the NetReveal LoginPage
+
     Examples:
       | user        |
       | admin       |
