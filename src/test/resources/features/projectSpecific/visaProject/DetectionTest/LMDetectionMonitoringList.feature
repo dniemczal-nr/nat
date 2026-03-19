@@ -1,12 +1,11 @@
-#mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
-
+#mvn clean verify -Dcucumber.filter.tags=@PaymentFraud_LMDetectionMonitoring -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true "-Dmaven.surefire.debug=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.xcompiler=NONE" -Dapplication.environment=visa_azureqa3
 @PaymentFraud_LMDetectionMonitoring @Visa_Regression
 Feature: Verify Monitoring Lists in Fraud Payment Lists
 
   Background:
     Given I open NetReveal Environment
 
-  @ValidateMonitoringListsExist @Positive_Scenario @Visa_Smoke
+  @ValidateMonitoringListsExist @Positive_Scenario @Visa_Smoke @TimirTest
   Scenario Outline: Validate Monitoring Lists in Fraud Payment for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -27,7 +26,7 @@ Feature: Verify Monitoring Lists in Fraud Payment Lists
       | CustomerMonitoringList | VSAML-2458 |
       | AccountMonitoringList  | VSAML-2459 |
 
-  @ValidateColumnDetailForEachMonitoringList @Positive_Scenario @Visa_Smoke
+  @ValidateColumnDetailForEachMonitoringList @Positive_Scenario @Visa_Smoke @TimirTest
   Scenario Outline: Validate Shared Lists Dispaly a Following Columns for Customer Monitoring List for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -83,7 +82,7 @@ Feature: Verify Monitoring Lists in Fraud Payment Lists
       | ListDisplayName        | jiraId     |
       | CustomerMonitoringList | VSAML-2458 |
 
-  @ValidateColumnDetailForEachMonitoringList @Positive_Scenario @Visa_Smoke
+  @ValidateColumnDetailForEachMonitoringList @Positive_Scenario @Visa_Smoke @TimirTest
   Scenario Outline: Validate Shared Lists Dispaly a Following Columns for Account Monitoring List for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -140,7 +139,7 @@ Feature: Verify Monitoring Lists in Fraud Payment Lists
       | ListDisplayName       | jiraId |
       | AccountMonitoringList | VSAML-2459 |
 
-  @ValidateMonitoringListImport @Positive_Scenario @Visa_Smoke
+  @ValidateMonitoringListImport @Positive_Scenario @Visa_Smoke @TimirTest
   Scenario Outline: Verify that the Info List data can be imported for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -165,7 +164,7 @@ Feature: Verify Monitoring Lists in Fraud Payment Lists
       | CustomerMonitoringList | testFiles/detectionDataImport/CustomerMonitoringList.txt | VSAML-2458 |
       | AccountMonitoringList  | testFiles/detectionDataImport/AccountMonitoringList.txt  | VSAML-2459 |
 
-  @ValidateMonitoringListExport @Positive_Scenario @Visa_Smoke
+  @ValidateMonitoringListExport @Positive_Scenario @Visa_Smoke @TimirTest
   Scenario Outline: Verify that the Info List data can be exported for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
