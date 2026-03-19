@@ -392,7 +392,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(css = "#EIM_buttonSection_14_context_alertPF_ContextSwitch_Alert_PaymentFraudEIM_Toolbar_Item_ContextSwitch_Alert3_spanicon")
     private WebElement selectFraudPaymentViewButton;
 
-    @FindBy(css = "#sectionContent-section3178")
+    //@FindBy(css = "#sectionContent-section3178")
+    @FindBy(xpath = "//*[@id='sectionContent-section3096']/table/tbody/tr/td/span")
+    //*[@id="sectionContent-section3096"]/table/tbody/tr/td/span
     private WebElement alertDescriptionPopUpMessage;
 
     @FindBy(xpath = "//td[contains(@class, 'SHORT_DESCRIPTION')]//a")

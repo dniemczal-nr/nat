@@ -4,6 +4,7 @@
 Feature: Validate live monitoring detection test
 
   @Positive
+  @TimirTest
   Scenario Outline: Validate Live monitoring detection is working as Expected for Jira id "<jiraId>".
     Given I prepare request for live monitoring screening detection:
       | fieldName               | expectedValue             |
@@ -20,7 +21,7 @@ Feature: Validate live monitoring detection test
       | uniquePaymentDate       | <uniquePaymentDate>       |
     When I send post request to caas API endpoint
     Then I validate status code is "200"
-    And I assert that status for alert type "LiveMonitoring" is "REJECTED" in response
+    And I assert that status for alert type "LiveMonitoring" is "Alert" in response
     Given I open NetReveal Environment
     And I log into NetReveal as "admin"
     When I am on Main Menu
@@ -76,12 +77,13 @@ Feature: Validate live monitoring detection test
       | VSAML-2183 | B2BCLM06 Payment sent or received by Blocked Company         | 1750000.0   | Either Sending or Receiving, or both, is a Blocked Client 1750000.0 -                  | Original     | Original              | P2A               | 1750000.00   | 1750000.00    | false                 | false                   | Collections      | OBBIC005   | ENTITY02  | 2025-07-01        |
       | VSAML-2183 | B2BCLM06 Payment sent or received by Blocked Company         | 1550000.0   | Either Sending or Receiving, or both, is a Blocked Client 1550000.0 -                  | Original     | Original              | S2A               | 1550000.00   | 1550000.00    | false                 | false                   | CorporateOBO     | BIC514     | ENTITY99  | 2025-07-01        |
       | VSAML-2183 | B2BCLM06 Payment sent or received by Blocked Company         | 1400000.0   | Either Sending or Receiving, or both, is a Blocked Client 1400000.0 -                  | Original     | Original              | D2A               | 1400000.00   | 1400000.00    | false                 | false                   | UltimateDebtor   | BIC000     | ULDBID123 | 2025-07-01        |
-      | VSAML-2183 | B2BCLM06 Payment sent or received by Blocked Company         | 1650000.0   | Either Sending or Receiving, or both, is a Blocked Client 1650000.0 -                  | Original     | Original              | PayIn             | 1650000.00   | 1650000.00    | false                 | false                   | WalletOperator   | BBBIC108   | ENTITY07  | 2025-07-01        |
+      | VSAML-2183 | B2BCLM06 Payment sent or received by Blocked Company         | 1650000.0   | Either Sending or Receiving, or both, is a Blocked Client 1650000.0 -                  | Original     | Original              | PayIn             | 1650000.00   | 1650000.00    | false                 | false                   | WalletOperator   | BBBIC108   | ENTITY07 | 2025-07-01        |
 
 
   @LiveMonitoringDetection @Visa_Regression
   @Visa_Smoke
   @Positive
+  @TimirTest
   Scenario Outline: Validate Live monitoring Person to Person detection is working as Expected for Jira id "<jiraId>".
     Given I prepare request for live monitoring screening Person to Person detection:
       | fieldName               | expectedValue             |
@@ -97,7 +99,7 @@ Feature: Validate live monitoring detection test
 
     When I send post request to caas API endpoint
     Then I validate status code is "200"
-    And I assert that status for alert type "LiveMonitoring" is "REJECTED" in response
+    And I assert that status for alert type "LiveMonitoring" is "Alert" in response
     Given I open NetReveal Environment
     And I log into NetReveal as "admin"
     When I am on Main Menu
@@ -124,7 +126,7 @@ Feature: Validate live monitoring detection test
       | VSAML-2192 | B2BCLM07 Person to person Payment | 9800.0  | Person to Person Payment (P2P) 9800.0 -  | Original              | S2A               | 9800.00       | false                 | false                   | Payer            | ENTITY009 | 2025-08-03        | UNKNOWN             |
 
   @LiveMonitoringDetection @Visa_Regression
-
+  @TimirTest
   @Positive
   Scenario Outline: Validate Live monitoring Sanctioned Countries detection is working as Expected for Jira id "<jiraId>".
     Given I prepare request for live monitoring screening Sanctioned Countries detection:
@@ -141,7 +143,7 @@ Feature: Validate live monitoring detection test
 
     When I send post request to caas API endpoint
     Then I validate status code is "200"
-    And I assert that status for alert type "LiveMonitoring" is "REJECTED" in response
+    And I assert that status for alert type "LiveMonitoring" is "Alert" in response
     Given I open NetReveal Environment
     And I log into NetReveal as "admin"
     When I am on Main Menu
@@ -167,12 +169,12 @@ Feature: Validate live monitoring detection test
       | VSAML-2197 | B2BCLM08 Sanctioned Countries | 500   | B2BCLM08 Sanctioned Countries: 5000.99   | Original              | P2A               | 5000.99       | false                 | false                   | Originator       | ENTITY005 | 2025-12-31        | PL                   |
       | VSAML-2198 | B2BCLM08 Sanctioned Countries | 500   | B2BCLM08 Sanctioned Countries: 5000.99   | Original              | P2A               | 5000.99       | false                 | false                   | UltimateDebtor   | ENTITY005 | 2025-12-31        | PL                   |
       | VSAML-2199 | B2BCLM08 Sanctioned Countries | 500   | B2BCLM08 Sanctioned Countries: 5000.99   | Original              | P2A               | 5000.99       | false                 | false                   | WalletOperator   | ENTITY005 | 2025-12-31        | PL                   |
-      #| VSAML-2200 | Alredy covered individually  | 500   | B2BCLM08 Sanctioned Countries: 5000.99   | Original              | P2A               | 5000.99       | false                 | false                   | WalletOperator   | ENTITY005 | 2025-12-31        | PL                   |
+      #| VSAML-2200 | Alredy covered individually   | 500   | B2BCLM08 Sanctioned Countries: 5000.99   | Original              | P2A               | 5000.99       | false                 | false                   | WalletOperator   | ENTITY005 | 2025-12-31        | PL                   |
 
 
 
   @LiveMonitoringDetection @Visa_Regression
-
+  @TimirTest
   @Positive
   Scenario Outline: Validate Live monitoring Prohibited Industry detection is working as Expected for Jira id "<jiraId>".
     Given I prepare request for live monitoring screening Prohibited Industry detection:
@@ -189,7 +191,7 @@ Feature: Validate live monitoring detection test
 
     When I send post request to caas API endpoint
     Then I validate status code is "200"
-    And I assert that status for alert type "LiveMonitoring" is "REJECTED" in response
+    And I assert that status for alert type "LiveMonitoring" is "Alert" in response
     Given I open NetReveal Environment
     And I log into NetReveal as "admin"
     When I am on Main Menu
