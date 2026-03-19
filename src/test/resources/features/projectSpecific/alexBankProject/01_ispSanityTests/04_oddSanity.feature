@@ -2,8 +2,8 @@
 
 @NetReveal
 @NetRevealSanity
-@IspSanity
-@IspOdd
+@AbSanity
+@AbOddCheck
 
 Feature: 04 Check if the customer marked for scoring is getting ODD rescore
 
@@ -17,6 +17,6 @@ Feature: 04 Check if the customer marked for scoring is getting ODD rescore
 
     Examples:
       | customer | score |
-      | ODDKD_101 | 55003 |
+      | ODDPB%   | 58000 |
 
 
