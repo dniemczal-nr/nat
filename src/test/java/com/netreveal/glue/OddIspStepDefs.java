@@ -25,7 +25,7 @@ public class OddIspStepDefs {
         }
     }
 
-    @Given("^The \"(.*)\" is present in Customers table")
+    @Given("^The \"(.*)\" is present in Customers table (like)")
     public void theCustomerLikeIsPresentInCustomersTable(String customer) throws Exception {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String query = String.format("select count(1) as customerCount from customers where customer_id like '%s'", customer);
