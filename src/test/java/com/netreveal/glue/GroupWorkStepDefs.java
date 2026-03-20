@@ -2887,6 +2887,11 @@ public class GroupWorkStepDefs {
         changeAlertStatusGeneric("alertIds", "Payment Fraud", "2nd Level Review", toStatus, dataTable);
     }
 
+    @When("^I change alert status from \"Ready\" to \"Source Rejected/Recalled\" on Alert Details page for PF LM Alerts$")
+    public void changeAlertStatusPfAlertReadyToSourceRejected(DataTable dataTable) {
+        changeAlertStatusGeneric("alertIds", "Payment Fraud", "Ready", "Source Rejected/Recalled", dataTable);
+    }
+
     @When("^I change alert status from \"2nd Level Review\" to \"([^\"]*)\" on Payment Screening Alert Details page$")
     public void changeAlertStatusPaymentScreening(String toStatus, DataTable dataTable) {
         changeAlertStatusGeneric("adhocAlertIds", "Payment Screening", "2nd Level Review", toStatus, dataTable);
@@ -3004,13 +3009,17 @@ public class GroupWorkStepDefs {
         List<String> paymentIds = scenarioDataContainer.getList("paymentIds");
         Utils utils = new Utils();
         List<String> alertIds = scenarioDataContainer.getList("alertIds");
-        for (String paymentId : paymentIds) {
-            utils.filterResultsByColumnAndValue("Payment ID", paymentId);
-            String alertId = allAlertsPage.returnFirstAlertId();
+        System.out.println(alertIds);
+        if (alertIds == null || alertIds.isEmpty()) {
             alertIds = new ArrayList<>();
-            alertIds.add(alertId);
-            allAlertsPage.clearFiltersFromMatchingAlertsTable();
+            for (String paymentId : paymentIds) {
+                utils.filterResultsByColumnAndValue("Payment ID", paymentId);
+                String alertId = allAlertsPage.returnFirstAlertId();
+                alertIds.add(alertId);
+                allAlertsPage.clearFiltersFromMatchingAlertsTable();
+            }
+            scenarioDataContainer.putList("alertIds", alertIds);
+            System.out.println(alertIds);
         }
-        scenarioDataContainer.putList("alertIds", alertIds);
     }
 }
