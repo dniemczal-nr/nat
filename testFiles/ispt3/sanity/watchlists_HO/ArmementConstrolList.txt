@@ -236,3 +236,4 @@ ID|S-NDG|CLONE|NDG|INTESTAZIONE PF|DENOMINAZIONE PG|INDIRIZZO|CAP|CITTA|PROVINCI
 609||||||||||||||||OL91CDDTY0417164377
 610|||||Ali Abdullah|||||||||||
 611|||||Fatima Zahra|||||||||||
+1000|||||unique_armament_only_control_101024|||||||||||
