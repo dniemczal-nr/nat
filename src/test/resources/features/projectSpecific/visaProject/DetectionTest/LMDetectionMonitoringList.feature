@@ -5,7 +5,7 @@ Feature: Verify Monitoring Lists in Fraud Payment Lists
   Background:
     Given I open NetReveal Environment
 
-  @ValidateMonitoringListsExist @Positive_Scenario @Visa_Smoke @TimirTest
+  @ValidateMonitoringListsExist @Positive_Scenario @Visa_Smoke
   Scenario Outline: Validate Monitoring Lists in Fraud Payment for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -26,7 +26,7 @@ Feature: Verify Monitoring Lists in Fraud Payment Lists
       | CustomerMonitoringList | VSAML-2458 |
       | AccountMonitoringList  | VSAML-2459 |
 
-  @ValidateColumnDetailForEachMonitoringList @Positive_Scenario @Visa_Smoke @TimirTest
+  @ValidateColumnDetailForEachMonitoringList @Positive_Scenario @Visa_Smoke
   Scenario Outline: Validate Shared Lists Dispaly a Following Columns for Customer Monitoring List for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -82,7 +82,7 @@ Feature: Verify Monitoring Lists in Fraud Payment Lists
       | ListDisplayName        | jiraId     |
       | CustomerMonitoringList | VSAML-2458 |
 
-  @ValidateColumnDetailForEachMonitoringList @Positive_Scenario @Visa_Smoke @TimirTest
+  @ValidateColumnDetailForEachMonitoringList @Positive_Scenario @Visa_Smoke
   Scenario Outline: Validate Shared Lists Dispaly a Following Columns for Account Monitoring List for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -139,7 +139,7 @@ Feature: Verify Monitoring Lists in Fraud Payment Lists
       | ListDisplayName       | jiraId |
       | AccountMonitoringList | VSAML-2459 |
 
-  @ValidateMonitoringListImport @Positive_Scenario @Visa_Smoke @TimirTest
+  @ValidateMonitoringListImport @Positive_Scenario @Visa_Smoke
   Scenario Outline: Verify that the Info List data can be imported for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -164,7 +164,7 @@ Feature: Verify Monitoring Lists in Fraud Payment Lists
       | CustomerMonitoringList | testFiles/detectionDataImport/CustomerMonitoringList.txt | VSAML-2458 |
       | AccountMonitoringList  | testFiles/detectionDataImport/AccountMonitoringList.txt  | VSAML-2459 |
 
-  @ValidateMonitoringListExport @Positive_Scenario @Visa_Smoke @TimirTest
+  @ValidateMonitoringListExport @Positive_Scenario @Visa_Smoke
   Scenario Outline: Verify that the Info List data can be exported for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
