@@ -557,34 +557,16 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void maximiseSection(WebElement section) {
-        System.out.println(section);
-        System.out.println(section.getAttribute("id"));
-        System.out.println(section.getText());
         WebElement minMaxButton = section.findElement(By.xpath("//*[contains(@class,\"minMaxButton\")]/span"));
         waits.waitForElementToBeClickable(minMaxButton);
-        System.out.println("=== Section");
-        System.out.println(section.findElement(By.xpath("//*[contains(@class,\"minMaxButton\")]/span")));
-        System.out.println(section.findElements(By.xpath("//*[contains(@class,\"minMaxButton\")]/span")));
-
-        System.out.println("=== minMaxButton");
-        System.out.println(minMaxButton.getAttribute("title"));
-        System.out.println(minMaxButton.getAttribute("title").equals("Maximise"));
-
-        System.out.println("=== title");
-        System.out.println(driver.findElement(By.xpath(
-                "//div[contains(@id,\"outerSection\")][contains(@id,\"AllMatches_\")]"
-                        + "//*[contains(@class,\"minMaxButton\")]/span")).getAttribute("title"));
-
-
         if (minMaxButton.getAttribute("title").equals("Maximise")) {
             minMaxButton.click();
-            System.out.println("Clicked");
         }
     }
 
     public void maximiseSection(String sectionName) {
-        WebElement minMaxButton = driver.findElement(By.xpath("//a[text()='" + sectionName + "']//ancestor::div//"
-                + "a[@class='minMaxButton']"));
+        WebElement minMaxButton = driver.findElement(By.xpath("//a[text()='" + sectionName
+                + "']//ancestor::div//span[contains(@class,'minMaxButton')]"));
         waits.waitForElementToBeClickable(minMaxButton);
         if (minMaxButton.getAttribute("title").equals("Maximise")) {
             minMaxButton.click();

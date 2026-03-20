@@ -29,6 +29,7 @@ Feature: 89 Verify that match data is displayed correctly in the All Matches Sec
       | Active/Inactive        | <Active/Inactive>      |
       | Status                 | <Status>               |
     And I open first alert from search results list on All Alerts screen
+    And I maximize All Matches section on WLM SEPA Alert Details screen
     Then I see a match in All Matches section with Check Name "<Check Name>" that Match Data column contains "<Match Data>" on Alert Details screen
     And I see a match in All Matches section with Check Name "<Check Name>" that Match Exclusion column equals "<Match Exclusion>" on Alert Details screen
     And I see a match in All Matches section with Check Name "<Check Name>" that Score column equals "<Score>" on Alert Details screen
