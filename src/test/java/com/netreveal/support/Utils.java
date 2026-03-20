@@ -557,8 +557,7 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void maximiseSection(WebElement section) {
-        System.out.println(section);
-        WebElement minMaxButton = section.findElement(By.xpath("//*[contains(@class,\"minMaxButton\")]"));
+        WebElement minMaxButton = section.findElement(By.xpath("//*[contains(@class,\"minMaxButton\")]/span"));
         waits.waitForElementToBeClickable(minMaxButton);
         System.out.println(minMaxButton.getAttribute("title"));
         System.out.println(minMaxButton.getAttribute("title").equals("Maximise"));
@@ -567,10 +566,10 @@ public class Utils extends BasePage<Utils> {
                 "//div[contains(@id,\"outerSection\")][contains(@id,\"AllMatches_\")]")));
         System.out.println(driver.findElement(By.xpath(
                 "//div[contains(@id,\"outerSection\")][contains(@id,\"AllMatches_\")]"
-                        + "//*[contains(@class,\"minMaxButton\")]")));
+                        + "//*[contains(@class,\"minMaxButton\")]/span")));
         System.out.println(driver.findElement(By.xpath(
                 "//div[contains(@id,\"outerSection\")][contains(@id,\"AllMatches_\")]"
-                        + "//*[contains(@class,\"minMaxButton\")]")).getAttribute("title"));
+                        + "//*[contains(@class,\"minMaxButton\")]/span")).getAttribute("title"));
 
 
         if (minMaxButton.getAttribute("title").equals("Maximise")) {
