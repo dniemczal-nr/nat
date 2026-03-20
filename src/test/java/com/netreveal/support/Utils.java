@@ -559,7 +559,8 @@ public class Utils extends BasePage<Utils> {
     public void maximiseSection(WebElement section) {
         WebElement minMaxButton = section.findElement(By.xpath("//*[contains(@class,\"minMaxButton\")]"));
         waits.waitForElementToBeClickable(minMaxButton);
-        System.out.println("Waited for element ");
+        System.out.println(minMaxButton.getAttribute("title"));
+        System.out.println(minMaxButton.getAttribute("title").equals("Maximise"));
         if (minMaxButton.getAttribute("title").equals("Maximise")) {
             minMaxButton.click();
             System.out.println("Clicked");
