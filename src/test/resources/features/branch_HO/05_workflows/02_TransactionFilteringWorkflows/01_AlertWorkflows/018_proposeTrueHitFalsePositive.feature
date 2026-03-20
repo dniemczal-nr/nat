@@ -42,7 +42,7 @@ Feature: 05 TF Alert HO Workflows - 018 - Possible true hit on False Positive TF
       | System User                    |
       | False Positive                 |
       | Pending                        |
-      | Further Investigation Required |
+      | Further investigation required |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
