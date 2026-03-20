@@ -14,9 +14,8 @@ Feature: 03 Put data to be processed by BatchBridge Data Acquisition
 
   Scenario Outline: Put CUSTOMERS files to be processed by BatchBridge Data Acquisition
     When I increment endofday by one
-    When I increment endofday by one
     And I read and store date from endofday file from BATCH server
     And I insert file "<filename>" from "<filepath>" with correct end of day into directory
     Examples:
-      | filename               | filepath                                      |
-      | CUSTOMERS_YYYYMMDD.txt | .testFiles/alexbank/aml/BATCH/ALEXBANKsanity/ |
+      | filename               | filepath                                       |
+      | CUSTOMERS_YYYYMMDD.txt | ./testFiles/alexbank/aml/BATCH/ALEXBANKsanity/ |
