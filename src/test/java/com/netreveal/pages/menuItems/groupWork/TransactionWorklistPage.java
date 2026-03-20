@@ -260,7 +260,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         return columnsList.stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
-    public void fillSearchForm(TransactionWorklist transactionWorklist) {
+    public void fillSearchForm(TransactionWorklist transactionWorklist) throws InterruptedException {
         utils.maximiseSection("Transaction Worklist Parameters");
         waits.waitForElementToBeClickable(transactionReferenceField);
         transactionReferenceField.sendKeys(transactionWorklist.getTransactionReference());
