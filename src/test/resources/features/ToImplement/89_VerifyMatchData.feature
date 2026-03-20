@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@89" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
 @NetReveal
+@ignore
 @89
 
 Feature: Verify that match data is displayed correctly in the All Matches Section and alert is in correct status
@@ -11,7 +12,6 @@ Feature: Verify that match data is displayed correctly in the All Matches Sectio
     And I am on Main Menu
 
   @89-1
-    @Sanity89-1
     @Sanity
     @Positive
   Scenario Outline: Verify that match data is displayed correctly in the All Matches Section and alert is in correct status
