@@ -5,6 +5,7 @@ import com.netreveal.pages.alertDetailsPages.AlertDetailsWlmSwiftPage;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.pages.AllAlerts;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.FindBys;
@@ -555,6 +556,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void clickOnTheFirstVisibleAlertIdentifierInMatchingAlertsSection() {
         utils.waitForTableProcessingToFinish();
         waits.waitForElementVisibility(alertsTable);
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", alertsTable);
         alertsTable.findElement(By.xpath(".//td[3]/a")).click();
     }
 
