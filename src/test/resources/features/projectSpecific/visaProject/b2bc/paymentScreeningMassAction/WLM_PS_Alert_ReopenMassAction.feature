@@ -30,15 +30,16 @@ Feature: Verify Alert workflow with Mass Actions
 
   Scenario Outline: <Jira Id> Verify Alert workflow mass action from "<From Status>" to "<To Status>"
     When I perform "Ready" to "RFI Raised" mass action on selected alerts
-      | Key          | Value          |
-      | Organization | <Organization> |
-      | Alert Type   | <Alert Type>   |
+      | Key          | Value                |
+      | Organization | <Organization>       |
+      | Alert Type   | <Alert Type>         |
+      | Reason       | Information Required |
     And I change alert status from "RFI Raised" to "<From Status>" on Payment Screening Alert Details page
-      | Key                  | Value                      |
-      | Is Maker Required    | <Is Maker Required>        |
-      | Second User          | test_b2bc_sm_02            |
-      | Outcome              | <Outcome For Prerequisite> |
-      | Is Document Required | True                       |
+      | Key                    | Value                      |
+      | Is Maker For 2nd Level | <Is Maker For 2nd Level>   |
+      | Second User            | test_b2bc_sm_02            |
+      | Outcome                | <Outcome For Prerequisite> |
+      | Is Document Required   | True                       |
     And I am providing and submitting a search criteria in Generic view on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
@@ -50,5 +51,5 @@ Feature: Verify Alert workflow with Mass Actions
     Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action
 
     Examples:
-      | Jira Id    | From Status      | To Status        | Organization | Alert Type             | Action       | Reason                            | Comment      | Outcome For Prerequisite                                                                | Is Maker Required |
-      | VSAML-1671 | Payment Released | 2nd Level Review | B2BC         | FILTERING TRANSACTIONS | Re-Open Mass | Additional Investigation Required | Test Comment | FM - Hits in the message field, no other parts of the message relate to the hit content | True              |
+      | Jira Id    | From Status      | To Status        | Organization | Alert Type             | Action       | Reason                            | Comment      | Outcome For Prerequisite                                                                | Is Maker For 2nd Level |
+      | VSAML-1671 | Payment Released | 2nd Level Review | B2BC         | FILTERING TRANSACTIONS | Re-Open Mass | Additional Investigation Required | Test Comment | FM - Hits in the message field, no other parts of the message relate to the hit content | True                   |

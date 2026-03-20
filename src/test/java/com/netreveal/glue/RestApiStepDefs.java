@@ -226,6 +226,7 @@ public class RestApiStepDefs {
                 paymentIds.add("PAYID-" + uniquePaymentId);
             }
             scenarioDataContainer.putList("paymentIds", paymentIds);
+            scenarioDataContainer.putValue("alertStatus", "Ready");
             System.out.println(paymentIds);
         }
     }
