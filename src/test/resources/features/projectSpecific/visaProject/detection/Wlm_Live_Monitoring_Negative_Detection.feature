@@ -2,7 +2,7 @@
 
 @LiveMonitoringDetectionNegative @Visa_Regression
 Feature: Validate alert is not creating for live monitoring detection test scenario
-  @TimirTest
+
   @Negative
   Scenario Outline: Validate Live monitoring detection is working as Expected for Jira id "<jiraId>".
     Given I prepare request for live monitoring screening detection:
@@ -57,7 +57,7 @@ Feature: Validate alert is not creating for live monitoring detection test scena
 
   @LiveMonitoringDetectionNegative @Visa_Regression
   @Negative
-  @TimirTest
+
   Scenario Outline: Validate Live monitoring Person to Person detection is working as Expected for Jira id "<jiraId>".
     Given I prepare request for live monitoring screening Person to Person detection:
       | fieldName               | expectedValue             |
@@ -92,7 +92,7 @@ Feature: Validate alert is not creating for live monitoring detection test scena
 
   @LiveMonitoringDetectionNegative @Visa_Regression
   @Negative
-  @TimirTest
+
   Scenario Outline: Validate Live monitoring Sanctioned Countries detection is working as Expected for Jira id "<jiraId>".
     Given I prepare request for live monitoring screening Sanctioned Countries detection:
       | fieldName               | expectedValue             |
@@ -126,7 +126,7 @@ Feature: Validate alert is not creating for live monitoring detection test scena
 
   @LiveMonitoringDetectionNegative @Visa_Regression
   @Negative
-  @TimirTest
+
   Scenario Outline: Validate Live monitoring Prohibited Industry detection is working as Expected for Jira id "<jiraId>".
     Given I prepare request for live monitoring screening Prohibited Industry detection:
       | fieldName                 | expectedValue               |

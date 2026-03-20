@@ -4,7 +4,7 @@
 Feature: Validate live monitoring detection test
 
   @Positive
-  @TimirTest
+
   Scenario Outline: Validate Live monitoring detection is working as Expected for Jira id "<jiraId>".
     Given I prepare request for live monitoring screening detection:
       | fieldName               | expectedValue             |
@@ -83,7 +83,7 @@ Feature: Validate live monitoring detection test
   @LiveMonitoringDetection @Visa_Regression
   @Visa_Smoke
   @Positive
-  @TimirTest
+
   Scenario Outline: Validate Live monitoring Person to Person detection is working as Expected for Jira id "<jiraId>".
     Given I prepare request for live monitoring screening Person to Person detection:
       | fieldName               | expectedValue             |
@@ -126,7 +126,7 @@ Feature: Validate live monitoring detection test
       | VSAML-2192 | B2BCLM07 Person to person Payment | 9800.0  | Person to Person Payment (P2P) 9800.0 -  | Original              | S2A               | 9800.00       | false                 | false                   | Payer            | ENTITY009 | 2025-08-03        | UNKNOWN             |
 
   @LiveMonitoringDetection @Visa_Regression
-  @TimirTest
+
   @Positive
   Scenario Outline: Validate Live monitoring Sanctioned Countries detection is working as Expected for Jira id "<jiraId>".
     Given I prepare request for live monitoring screening Sanctioned Countries detection:
@@ -174,7 +174,7 @@ Feature: Validate live monitoring detection test
 
 
   @LiveMonitoringDetection @Visa_Regression
-  @TimirTest
+
   @Positive
   Scenario Outline: Validate Live monitoring Prohibited Industry detection is working as Expected for Jira id "<jiraId>".
     Given I prepare request for live monitoring screening Prohibited Industry detection:
