@@ -4,6 +4,7 @@
 @NetRevealSanity
 @AbSanity
 @03customerInsBatchAb
+@0304AB
 
 
 Feature: 03 Put data to be processed by BatchBridge Data Acquisition
