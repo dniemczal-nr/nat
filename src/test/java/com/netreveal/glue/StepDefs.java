@@ -5539,7 +5539,8 @@ public class StepDefs {
     }
 
     @When("^I provide and submit a search criteria on Transaction Worklist screen:$")
-    public void iProvideAndSubmitASearchCriteriaOnTransactionWorklistScreen(DataTable dataTable) throws InterruptedException {
+    public void iProvideAndSubmitASearchCriteriaOnTransactionWorklistScreen(DataTable dataTable)
+            throws InterruptedException {
         simpleSupport = new SimpleSupport();
         simpleSupport.setTransactionWorklist(dataTable.asMaps(String.class, String.class));
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
