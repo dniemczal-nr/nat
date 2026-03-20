@@ -4762,7 +4762,8 @@ public class StepDefs {
     }
 
     @Then("^I assert that I can't see following values in data source dropdown on My Alerts screen:$")
-    public void iAssertThatICantSeeFollowingValuesInDataSourceDropdownOnMyAlertsScreen(DataTable dataTable) {
+    public void iAssertThatICantSeeFollowingValuesInDataSourceDropdownOnMyAlertsScreen(DataTable dataTable)
+            throws InterruptedException {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
         assertThat(myActiveAlertsPage.getDataSourceDropdownOptions()).doesNotContain(dataTable.asList(String.class));
     }

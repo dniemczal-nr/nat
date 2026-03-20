@@ -471,7 +471,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I maximize \"(.*)\" section$")
-    public void iMaximizeSection(String sectionName) {
+    public void iMaximizeSection(String sectionName) throws InterruptedException {
         Utils utils = new Utils();
         utils.maximiseSection(sectionName);
     }

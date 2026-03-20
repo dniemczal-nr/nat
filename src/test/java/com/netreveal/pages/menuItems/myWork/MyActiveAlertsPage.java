@@ -526,7 +526,7 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
         return utils.isElementPresent(By.xpath("//tr[1]/td[contains(@class, 'ALERT_IDENTIFIER')]/a"));
     }
 
-    public List<String> getDataSourceDropdownOptions() {
+    public List<String> getDataSourceDropdownOptions() throws InterruptedException {
         utils.maximiseSection("Search My Alerts");
         openSupplementaryAttributesSection();
         waits.waitForElementVisibility(dataSourceDropDownWlm);
