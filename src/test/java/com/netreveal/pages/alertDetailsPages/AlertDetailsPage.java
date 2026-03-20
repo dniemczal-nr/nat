@@ -254,7 +254,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     public abstract int getNumberOfMatches();
 
-    public abstract void maximizeSection(String section);
+    public abstract void maximizeSection(String section) throws InterruptedException;
 
     public abstract void openAlertsCase();
 

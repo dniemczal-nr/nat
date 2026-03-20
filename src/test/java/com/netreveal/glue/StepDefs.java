@@ -1370,7 +1370,7 @@ public class StepDefs {
     }
 
     @When("^I provide outcome \"(.*)\" for all matches$")
-    public void iProvideOutcomeForAllMatches(String outcome) {
+    public void iProvideOutcomeForAllMatches(String outcome) throws InterruptedException {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.maximizeSection("All Matches");
         new Utils().sortByColumnInOrder("###", "asc");
@@ -4320,7 +4320,7 @@ public class StepDefs {
     }
 
     @When("^I click button with label New Task in All Matches section on Alert Details screen$")
-    public void iClickButtonWithLabelNewTaskInAllMatchesSectionOnAlertDetailsScreen() {
+    public void iClickButtonWithLabelNewTaskInAllMatchesSectionOnAlertDetailsScreen() throws InterruptedException {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         alertDetailsWlmSepaPage.clickNewTaskButton();
     }
@@ -4891,7 +4891,7 @@ public class StepDefs {
 
     @Then("^I assert that I see following highlighted matches in all matches section on Alert Details SEPA RT screen:$")
     public void iAssertThatISeeFollowingHighlightedMatchesInAllMatchesSectionOnAlertDetailsSepaRtScreen(
-            DataTable dataTable) {
+            DataTable dataTable) throws InterruptedException {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         assertThat(dataTable.asList(String.class).get(0).split(",")).asList()
                 .containsExactlyElementsIn(alertDetailsWlmSepaPage.getHighlightedAllMatches());
@@ -4947,7 +4947,7 @@ public class StepDefs {
     @When("^I provide an outcome: \"(.*)\" and a comment: \"(.*)\" for the first match"
             + " with a given Watchlist Entry ID: \"(.*)\" on the WLM SEPA RT Alert Details screen$")
     public void iProvideAnOutcomeAndACommentForTheFirstMatchWithAGivenWatchlistEntryIdOnTheWlmSepaRtAlertDetailsScreen(
-            String outcome, String comment, int id) {
+            String outcome, String comment, int id) throws InterruptedException {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         alertDetailsWlmSepaPage.maximizeSection("All Matches");
         alertDetailsWlmSepaPage.pickFirstMatchWithGivenWatchlistEntryId(id);
@@ -5153,7 +5153,7 @@ public class StepDefs {
     }
 
     @When("^I maximize All Matches section on WLM SEPA Alert Details screen$")
-    public void iMaximizeAllMatchesSectionOnWlmSepaAlertDetailsScreen() {
+    public void iMaximizeAllMatchesSectionOnWlmSepaAlertDetailsScreen() throws InterruptedException {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         alertDetailsWlmSepaPage.maximizeSection("All Matches");
     }

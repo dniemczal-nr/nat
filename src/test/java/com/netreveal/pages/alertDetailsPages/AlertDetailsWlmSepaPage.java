@@ -257,7 +257,7 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     }
 
     @Override
-    public void maximizeSection(String sectionCaption) {
+    public void maximizeSection(String sectionCaption) throws InterruptedException {
         utils.maximiseSection(sectionCaption);
     }
 
@@ -265,7 +265,7 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     public void openAlertsCase() {
     }
 
-    public void clickNewTaskButton() {
+    public void clickNewTaskButton() throws InterruptedException {
         maximizeSection("All Matches");
         waits.waitForElementToBeClickableAndClick(createNewTaskButton);
     }
@@ -369,7 +369,7 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
         waits.waitForElementToBeClickableAndClick(saveButtonFromOutcomeSectiton);
     }
 
-    public List<String> getHighlightedAllMatches() {
+    public List<String> getHighlightedAllMatches() throws InterruptedException {
         maximizeSection("All Matches");
         waits.waitForElementToBeClickable(allMatchesSectionMinimiseButton);
         return allMatchesTableBody.findElements(By.xpath(".//td[contains(@class, 'MATCH_DATA')]/span"))

@@ -564,7 +564,8 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    public void maximiseSection(String sectionName) {
+    public void maximiseSection(String sectionName) throws InterruptedException {
+        Thread.sleep(2000);
         WebElement minMaxButton = driver.findElement(By.xpath("//a[text()='" + sectionName
                 + "']//ancestor::div//span[contains(@class,'minMaxButton')]"));
         waits.waitForElementToBeClickable(minMaxButton);
