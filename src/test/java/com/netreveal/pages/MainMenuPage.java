@@ -3,14 +3,12 @@ package com.netreveal.pages;
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
-import com.netreveal.support.genai.GenAiApiOperations;
 import io.cucumber.datatable.DataTable;
 import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.*;
-import java.util.NoSuchElementException;
 
 public class MainMenuPage extends BasePage<MainMenuPage> {
 
@@ -74,7 +72,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     private WebElement userMenuButton;
 
     protected Waits waits = new Waits();
-    private Utils utils = new Utils();
+    private final Utils utils = new Utils();
 
     public static MainMenuPage initMainMenuPage() {
         return new MainMenuPage().get();
@@ -173,65 +171,6 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
             }
         }
         return true;
-    }
-
-    public void addNoteMalformed() {
-        String xpath = "//span[conatins(@id, 'addnotegeneric')]";
-        try {
-            WebElement addNote = driver.findElement(By.xpath(xpath));
-            addNote.click();
-        } catch (InvalidSelectorException invalidSelectorException) {
-            GenAiApiOperations ops = GenAiApiOperations.getGenAiApiOperations();
-            String pageSource = driver.getPageSource();
-            pageSource = pageSource.replaceAll("\\s", " ").replaceAll("\\n", "").replaceAll("\\t", "");
-            String mainMessage = """
-                    There is an exception thrown: invalidSelectorException when the following xpath is used:
-                    %s
-                    Try to guess what element this xpath was supposed to point to and respond with an xpath that actually will point to the target. Respond with xpath only
-                    Please find the following page source:
-                    %s
-                    """.formatted(xpath, pageSource);
-            String response = ops.sendMessage(mainMessage);
-            System.out.println(response);
-            try {
-                xpath = response.replaceAll("`", "").replaceAll("\\n", "").replace("xpath", "").trim();
-                WebElement addNote = driver.findElement(By.xpath(xpath));
-                addNote.click();
-            } catch (NoSuchElementException e) {
-                ops = GenAiApiOperations.getGenAiApiOperations();
-                pageSource = driver.getPageSource();
-                pageSource = pageSource.replaceAll("\\s", " ").replaceAll("\\n", "").replaceAll("\\t", "");
-                mainMessage = """
-                        There is an exception thrown: NoSuchElementException when the following xpath is used:
-                        %s
-                        Try to guess what element this xpath was supposed to point to and respond with an xpath that actually will point to the target. Respond with xpath only
-                        Please find the following page source:
-                        %s
-                        """.formatted(xpath, pageSource);
-                response = ops.sendMessage(mainMessage);
-                System.out.println(response);
-                xpath = response.replaceAll("`", "").replaceAll("\\n", "").replace("xpath", "").trim();
-                WebElement addNote = driver.findElement(By.xpath(xpath));
-                addNote.click();
-
-            }
-        } catch (NoSuchElementException e) {
-            GenAiApiOperations ops = GenAiApiOperations.getGenAiApiOperations();
-            String pageSource = driver.getPageSource();
-            pageSource = pageSource.replaceAll("\\s", " ").replaceAll("\\n", "").replaceAll("\\t", "");
-            String mainMessage = """
-                        There is an exception thrown: NoSuchElementException when the following xpath is used:
-                        %s
-                        Try to guess what element this xpath was supposed to point to and respond with an xpath that actually will point to the target. respond with xpath only
-                        Please find the following page source:
-                        %s
-                        """.formatted(xpath, pageSource);
-            String response = ops.sendMessage(mainMessage);
-            System.out.println(response);
-            xpath = response.replaceAll("`", "").replaceAll("\\n", "").replace("xpath", "").trim();
-            WebElement addNote = driver.findElement(By.xpath(xpath));
-            addNote.click();
-        }
     }
 
     public void clickOnMenuButton() {
