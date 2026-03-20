@@ -561,6 +561,7 @@ public class Utils extends BasePage<Utils> {
         waits.waitForElementToBeClickable(minMaxButton);
         if (minMaxButton.getAttribute("title").equals("Maximise")) {
             minMaxButton.click();
+            System.out.println("I clicked");
         }
     }
 

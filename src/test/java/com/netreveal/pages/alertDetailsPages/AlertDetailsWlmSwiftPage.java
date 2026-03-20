@@ -48,7 +48,7 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(xpath = "//table[contains(@id,\"AllMatches\")]//tbody")
     private WebElement allMatchesTable;
 
-    @FindBy(xpath = "//div[contains(@id,\"outerSection\")][contains(@id,\"AllMatches\")]")
+    @FindBy(xpath = "//div[contains(@id,\"outerSection\")][contains(@id,\"AllMatches_\")]")
     private WebElement allMatchesSection;
 
     @FindBy(xpath = "//a[contains(@id,\"AllMatches\")][contains(@id,\"tab\")]")
