@@ -3497,6 +3497,8 @@ public class StepDefs {
         AlertDetailsWlmSwiftPage alertDetails = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
         List<Map<String, String>> data = new Utils().getMapsFromTable(alertDetails.getAllMatchesTable(),
                 alertDetails.getAllMatchesTableHead());
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetailsWlmSwiftPage.maximizeSection("All Matches Section");
         boolean anyMatch = data.stream().anyMatch(row -> row.get("Match Data").contains(match)
                 && row.get("Check Name").equals(checkName));
         assertThat(anyMatch).isTrue();
