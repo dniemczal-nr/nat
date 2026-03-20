@@ -681,6 +681,45 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         fileElement.sendKeys(canonicalFileName);
     }
 
+    @When("^I click on Edit Transaction linked to Disclosure")
+    public void iClickOnEditTransactionLinkedToDisclosure() throws Throwable {
+        By elementXpath =
+                By.xpath("//tr [contains(@id,'OPE_POL_INDIA04_TD25')]/td[contains(@class,' EDIT_IMG_SRC')]/a");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I click on Edit for Completing Action")
+    public void iClickOnEditForCompletingAction() throws Throwable {
+        By elementXpath =
+                By.xpath("//tr [contains(@id,'DSTR_Txn_CompletActionrow0')]/td[contains(@class,'cell_DSTR_Edit_Txn_CompleteAction')]/a");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I click on Completing Action")
+    public void iClickOnCompletingAction() throws Throwable {
+        By elementXpath =
+                By.xpath("//a[@id='DSTR_Txn_CompletActiontab']");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I click on Edit for Beneficiary Info")
+    public void iClickOnEditForBeneficiaryInfo() throws Throwable {
+        By elementXpath =
+                By.xpath("//tr [contains(@id,'DSTR_SA_Add_Beneficiaryrow0')]/td[contains(@class,'cell_DSTR_Edit_Conductor_1')]/a");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I click on Edit for Involvement")
+    public void iClickOnEditForInvolvement() throws Throwable {
+        By elementXpath =
+                By.xpath("//tr [contains(@id,'DSTR_Edit_Txn_CompletedActionrow0')]/td[contains(@class,'cell_DSTR_Edit_AccountInfo')]/a");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+        iWaitForProcessingEnd();
+    }
 
     @When("^I click browse button with id: \"([^\"]*)\" and upload file: \"([^\"]*)\"$")
     public void iClickBrowseButtonAndUploadTestsDataFile(String id, String fileName) throws Throwable {

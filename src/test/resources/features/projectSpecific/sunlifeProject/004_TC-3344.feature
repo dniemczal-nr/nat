@@ -6,12 +6,12 @@
 @TC_3344
 @SunlifeRegression
 
-Feature: Validation of Test Cases for Rule 130180 - Field: str.actionTaken.description
+Feature: Validation of Test Cases for Rule 130140 - Field: str.detailsOfSuspicion.politicallyExposedPersonIncludedIndicator
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Validation of Test Cases for Rule 130180 - Field: str.actionTaken.description
+  Scenario Outline: Validation of Test Cases for Rule 130140 - Field: str.detailsOfSuspicion.politicallyExposedPersonIncludedIndicator
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->FINTRAC STR Home"
