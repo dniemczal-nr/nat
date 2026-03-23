@@ -8,6 +8,7 @@
 @snb_apps_93_005
 @SSSMP1VUIO-e2e
 
+
     #THIS FEATURES COVERS TICKETS:
     # 2265: MVP Create e2e NAT TC (Reject + Reject Use Case) 2nd resp for BT msg (BANKTRADE-UF-IN-SNB sequence) for transactions with multiple alerts
     # 2269: MVP Create e2e NAT TC (Reject + Reject Use Case) 2nd resp for MG message (MONEYGRAM-IN-SNB sequence) for transactions with multiple alerts
@@ -17,6 +18,7 @@
     # 2289: MVP Create e2e NAT TC 2nd resp for SarieMT msg (SARIE-PE-IN-SNB sequence) for transactions with multiple alerts (Reject + Reject Use Case)
     # 2296: MVP Create e2e NAT TC 2nd resp for SwiftMT msg (SWIFT-IN sequence) for transactions with multiple alerts (Reject + Reject Use Case)
     # 2297: MVP Create e2e NAT TC (Reject + Reject Use Case) 2nd resp for SwiftMT msg (SWIFT-IN sequence) for transactions with multiple alerts
+    # 2745: MVP Create e2e NAT TC (Reject + Reject Use Case) 2nd resp for NEO message (NEO_PAYMENT_HUB_NUSUK sequence) for transactions with multiple alerts
 
 Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the same transaction
   
@@ -130,6 +132,7 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
      | QUICKPAY_RMT_IN_SNB_2ALERTS_TESTDATA_SOAP.xml | QPMG.OUT.2           | testFiles/MxMessages/QuickPayRMBINMessage.xml.out | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/QuickPayRMBINMessage.xml.out |
      | SWIFT_PE_IN_SNB_2ALERTS_TESTDATA_SOAP.xml     | SNB.FROM.NETREVEAL.1 | testFiles/MxMessages/SwiftPEINMessage.xml.out     | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/SwiftPEINMessage.xml.out     |
      | SARIE_PE_IN_SNB_2ALERTS_TESTDATA_SOAP.xml     | SNB.FROM.NETREVEAL.1 | testFiles/MxMessages/SariePEINMessage.xml.out     | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/SariePEINMessage.xml.out     |
+     | NUSUK_SNB_2ALERTS_TESTDATA_SOAP.xml           | NUSUK.OUT.2          | testFiles/MxMessages/NeoIndonesiaMessage.xml.out  | AML                | AML Investigator Group                | AML Supervisor Group                | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/NeoIndonesiaMessage.xml.out  |
 
   Scenario Outline: A test to check if RT messages sent from MQ are properly processed to generate alerts, send to final status and send 2nd Response message
     When I prepare an unique WLM TF messages from SVN file "<XML File>"
