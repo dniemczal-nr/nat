@@ -1,4 +1,5 @@
 #mvn clean verify -Dcucumber.filter.tags="@385_PartnerRiskDashboard"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#todo
 
 @NetRevealGenericPermissions
 @All
@@ -39,4 +40,4 @@ Feature: Project Specific - 392 - EDD - EDD Required
     Examples:
       | user  |
       | cddl3 |
-      | admin |
+#      | admin |

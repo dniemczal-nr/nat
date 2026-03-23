@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_197_2-eye_4-eye_Review_Undertaken_by_Different_Users_CDD_Alerts"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#todo
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
 @PRO_197_2-eye_4-eye_Review_Undertaken_by_Different_Users_CDD_Alerts

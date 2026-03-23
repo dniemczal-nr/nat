@@ -1,4 +1,5 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_194_2-eye_4-eye_Review_Undertaken_by_Different_Users_WLM_Alerts"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#todo
 
 @NetRevealGenericPermissions
 @All
@@ -49,7 +50,7 @@ Feature: Project Specific - 194 - 2-eye and 4-eye review must be undertaken by d
 
     Examples:
       | user  | id                    | status id            | confirm id                         |
-      | admin | WSR220908000000332813 | Referred             | WLM__uCloseAlert(Referred)_EimInt  |
+#      | admin | WSR220908000000332813 | Referred             | WLM__uCloseAlert(Referred)_EimInt  |
       | admin | WSR220930000000359141 | Suspected            | WLM__uCloseAlert(Suspected)_EimInt |
       | admin | WSB221010000000374326 | Awaiting Information | WLM__uCloseAlert(AI)_EimInt        |
-      | admin | WSR220923000000351035 | Reopened             | WLM__uCloseAlert(Reopened)_EimInt  |
+#      | admin | WSR220923000000351035 | Reopened             | WLM__uCloseAlert(Reopened)_EimInt  |

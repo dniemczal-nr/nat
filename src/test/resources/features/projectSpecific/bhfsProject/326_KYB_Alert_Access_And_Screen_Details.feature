@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@326_KYB_Alert_Access_And_Screen_Details"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#todo
 
-@NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
 @326_KYB_Alert_Access_And_Screen_Details
@@ -12,7 +12,8 @@ Feature: Project Specific - 326 - Check for KYB Alert Screen Details and Access
   Background:
     Given I open NetReveal Environment
 
-@BHFS-4024
+  @NetRevealGenericPermissions
+  @BHFS-4024
   Scenario Outline: Check if KYC Alert Screen accessible and is properly propagated
     When I log into NetReveal as "<user>"
     And I am on Main Menu

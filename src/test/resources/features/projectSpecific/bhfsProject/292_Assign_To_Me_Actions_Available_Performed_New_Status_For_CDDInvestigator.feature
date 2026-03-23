@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_292_Assign_To_Me_Actions_Available_Performed_New_Status_For_CDDInvestigator"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#todo
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
 @PRO_292_Assign_To_Me_Actions_Available_Performed_New_Status_For_CDDInvestigator

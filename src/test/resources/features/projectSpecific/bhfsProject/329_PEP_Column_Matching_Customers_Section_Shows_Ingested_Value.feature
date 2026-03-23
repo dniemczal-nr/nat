@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@329_PEP_Column_Matching_Customers_Section_Shows_Ingested_Value"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#todo
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
 @329_PEP_Column_Matching_Customers_Section_Shows_Ingested_Value

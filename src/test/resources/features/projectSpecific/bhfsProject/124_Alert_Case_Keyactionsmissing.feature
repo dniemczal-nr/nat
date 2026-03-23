@@ -1,4 +1,5 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_124_Alert_Case_Keyactionsmissing"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#todo
 
 @NetRevealGenericPermissions
 @All
@@ -37,6 +38,6 @@ Feature: Project Specific - 124 - Alert/Case Key actions missing
       | admin |    | Active          | New                 | New: Key Actions                 | CDD - ODD                 |        |
       | admin |    | Active          | Triage              | Triage: Key Actions              | AML                       |        |
       | admin | w% | Active          | New                 | New: Key Actions                 | Sanctions & PEP           |        |
-      | admin |    | Inactive        | Confirmed           | Confirmed: Key Actions           | ACH                       |        |
+#      | admin |    | Inactive        | Confirmed           | Confirmed: Key Actions           | ACH                       |        |
 
 

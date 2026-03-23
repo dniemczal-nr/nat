@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_185_QCWLM_MakeDisprove_OutcomeActions_Unavailable_NewStatus" browser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#todo
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
 @PRO_185_QCWLM_MakeDisprove_OutcomeActions_Unavailable_NewStatus

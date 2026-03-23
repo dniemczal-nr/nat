@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_195_2-eye_4-eye_Review_Undertaken_by_Different_Users_IDV_Alerts"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#todo
 
-@NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
 @PRO_195_2-eye_4-eye_Review_Undertaken_by_Different_Users_IDV_Alerts
@@ -12,6 +12,7 @@ Feature: Project Specific - 195 - 2-eye and 4-eye review must be undertaken by d
   Background:
     Given I open NetReveal Environment
 
+  @NetRevealGenericPermissions
   Scenario Outline: 2-eye and 4-eye review must be undertaken by different users - IDV alerts
     When I log into NetReveal as "<user>"
     And I am on Main Menu

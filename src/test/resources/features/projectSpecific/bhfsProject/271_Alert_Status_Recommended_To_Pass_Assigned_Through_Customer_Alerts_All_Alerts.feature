@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_271_Alert_Status_Recommended_To_Pass_Assigned_Through_Customer_Alerts_All_Alerts"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#todo
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
 @PRO_271_Alert_Status_Recommended_To_Pass_Assigned_Through_Customer_Alerts_All_Alerts

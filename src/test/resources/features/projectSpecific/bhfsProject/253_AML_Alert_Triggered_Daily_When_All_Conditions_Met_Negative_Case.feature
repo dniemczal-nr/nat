@@ -1,13 +1,14 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_253_AML_Alert_Triggered_Daily_When_All_Conditions_Met_Negative_Case" browser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#todo
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
 @PRO_253_AML_Alert_Triggered_Daily_When_All_Conditions_Met_Negative_Case
 @BHFSGEP-6758
 @screenshot
 
-Feature: Project Specific - 252 - AML Alert triggered daily when All conditions are not met or either three conditions are met- Negative Case -1
+Feature: Project Specific - 253 - AML Alert triggered daily when All conditions are not met or either three conditions are met- Negative Case -1
 
   Background:
     Given I open NetReveal Environment

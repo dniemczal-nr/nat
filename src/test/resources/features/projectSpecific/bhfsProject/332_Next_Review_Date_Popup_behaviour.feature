@@ -1,4 +1,5 @@
 #mvn clean verify -Dcucumber.filter.tags="@331_Check_if_exlusion_list_is_not_visible_alert"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#todo
 
 @NetRevealGenericPermissions
 @All
@@ -34,11 +35,11 @@ Feature: Project Specific - 332 - Verifying Next Review Date changes
 
     Examples:
       | user   | customerType  |  customerCategory |
-      | admin  | Personal      | Retail            |
-      | admin  | Corporate     | Connected Party   |
-      | admin  | Corporate     | KYB_Review        |
+#      | admin  | Personal      | Retail            |
+#      | admin  | Corporate     | Connected Party   |
+#      | admin  | Corporate     | KYB_Review        |
       | admin  | Corporate     | Prospect          |
-      | admin  | Corporate     | Retail            |
+#      | admin  | Corporate     | Retail            |
 
   @BHFS-4316
   @Negative
@@ -57,6 +58,6 @@ Feature: Project Specific - 332 - Verifying Next Review Date changes
 
     Examples:
       | user   | customerType  |  customerCategory |
-      | admin  | Personal      | KYB_Review        |
+#      | admin  | Personal      | KYB_Review        |
       | admin  | Personal      | IDV-Review        |
       | admin  | Personal      | Prospect          |

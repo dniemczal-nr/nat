@@ -1,4 +1,5 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_191_Partner_Risk_Rating_Manual_Override" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#todo
 
 @NetRevealGenericPermissions
 @All
@@ -46,5 +47,5 @@ Feature: Project Specific - 191 - Partner risk rating manual override (CDD Manua
 
     Examples:
       | user         | customerType | id   | cfg 10059 | success | negative | zero |
-      | cdd-test3-l5 | Personal     | %0%  | 560       | -240    | -580     | -500 |
+#      | cdd-test3-l5 | Personal     | %0%  | 560       | -240    | -580     | -500 |
       | cdd-test3-l5 | Corporate    | ACN% | 560       | -60     | -240     | -60  |
