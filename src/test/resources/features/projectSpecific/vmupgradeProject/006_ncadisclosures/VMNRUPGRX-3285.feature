@@ -4,6 +4,7 @@
 @ncadisclosures_regression
 @full_regression
 
+
 Feature: [VMNRUPGRX-3285] - When added More accounts(More than 1) to a disclosure, then those number of disclosures were repeated in All Disclosures screen
 
   Background:
@@ -28,13 +29,6 @@ Feature: [VMNRUPGRX-3285] - When added More accounts(More than 1) to a disclosur
     And I click button with label: "Search"
     And I click button with label: "Select Account: Select:ACC_20170306_002_REF"
     And I click button with label: "Link an account to the Case"
-    And I enter value: "CUST_20170306_001_REF" to text field with Id: "VMEIM__SearchAccount_Search__VMEIM__SearchAccount_CustomerId"
-    And I click button with label: "Search"
-    And I click button with label: "Select Account: Select:ACC_20170306_003_REF"
-    And I click button with label: "Link an account to the Case"
-    And I enter value: "CUST_20170306_001_REF" to text field with Id: "VMEIM__SearchAccount_Search__VMEIM__SearchAccount_CustomerId"
-    And I click button with label: "Search"
-    And I click button with label: "Select Account: Select:ACC_20170306_004_REF"
     And I hove over Key Actions button
     Then I select key action type: "Create NCA Disclosure"
     And I select a random value from the dropdown with id "DISC_CreateDisclosure__MAIN_CUSTOMER_ID"

@@ -3,6 +3,7 @@
 @VMNRUPGRX-3769
 @ncadisclosures_regression
 @full_regression
+@mk_testing
 
 Feature: [VMNRUPGRX-3769] [NU-2564][NU-2565] In Disclosure section, ‘Assigned To’ is updated to the user who performed ‘Enter Moratorium period’ for ‘DAML Declined Asset Restriction, DAML Granted, DAML Assumed
 
@@ -18,7 +19,7 @@ Feature: [VMNRUPGRX-3769] [NU-2564][NU-2565] In Disclosure section, ‘Assigned 
     And I hove over element with title: "People and businesses related to the alert"
     And I click button with label: "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Subjects_AssociatedCustomersEIM_AlertDetailsAssembleViewCaseInformation_Subjects0"
     And I click button with label: "EIM_AlertCustomersEIM_AlertSubjects_LinkCustomer2"
-    And I enter value: "%c%" to text field with Id: "VMEIM__SearchCustomer_Search__VMEIM_SearchCustomer_CustomerSourceRefID"
+    And I enter value: "%CUST-REF-JC-ID-20160412-C1%" to text field with Id: "VMEIM__SearchCustomer_Search__VMEIM_SearchCustomer_CustomerSourceRefID"
     And I click button with label: "Search"
     And I click on select link in row: "1" in table id: "EIM__SearchCustomer_SearchResult_interactiveListTable"
     And I click button with label: "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Summary0"
@@ -101,8 +102,7 @@ Feature: [VMNRUPGRX-3769] [NU-2564][NU-2565] In Disclosure section, ‘Assigned 
     And I put value from "DisclosureID" into field at "//*[@id='DISC_VM_SearchDisclosuresSearchDisclosures_1__DISC_Search_DISC_KEY_1']"
     And I click button with label: "Search"
     And I select the first available case on All Disclosures Page
-    And I hove over element with title: "Documentary evidence associated with the case: files, notes, emails, and so on."
-    And I click button with label: "EIM_ViewAssembleCaseInformationCaseDetailsDFRM_btnContent_DisclosuresEIM_btnContent0"
+    And I click element by id: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnContent4"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I click button with label: "Approve Disclosure"
     And I get table with name "DISC_VM_CaseDiscContent_listTable" and store in TABLE_CONTENT
@@ -119,8 +119,7 @@ Feature: [VMNRUPGRX-3769] [NU-2564][NU-2565] In Disclosure section, ‘Assigned 
     And I put value from "DisclosureID" into field at "//*[@id='DISC_VM_SearchDisclosuresSearchDisclosures_1__DISC_Search_DISC_KEY_1']"
     And I click button with label: "Search"
     And I select the first available case on All Disclosures Page
-    And I hove over element with title: "Documentary evidence associated with the case: files, notes, emails, and so on."
-    And I click button with label: "EIM_ViewAssembleCaseInformationCaseDetailsDFRM_btnContent_DisclosuresEIM_btnContent0"
+    And I click element by id: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnContent4"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I get table with name "DISC_VM_CaseDiscContent_listTable" and store in TABLE_CONTENT
     Then I extract and verify the presence of values in the table
@@ -159,8 +158,7 @@ Feature: [VMNRUPGRX-3769] [NU-2564][NU-2565] In Disclosure section, ‘Assigned 
     And I put value from "DisclosureID" into field at "//*[@id='DISC_VM_SearchDisclosuresSearchDisclosures_1__DISC_Search_DISC_KEY_1']"
     And I click button with label: "Search"
     And I select the first available case on All Disclosures Page
-    And I hove over element with title: "Documentary evidence associated with the case: files, notes, emails, and so on."
-    And I click button with label: "EIM_ViewAssembleCaseInformationCaseDetailsDFRM_btnContent_DisclosuresEIM_btnContent0"
+    And I click element by id: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnContent4"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I click button with label: "Save"
     And I get table with name "DISC_VM_CaseDiscContent_listTable" and store in TABLE_CONTENT
@@ -286,8 +284,7 @@ Feature: [VMNRUPGRX-3769] [NU-2564][NU-2565] In Disclosure section, ‘Assigned 
     And I put value from "DisclosureID" into field at "//*[@id='DISC_VM_SearchDisclosuresSearchDisclosures_1__DISC_Search_DISC_KEY_1']"
     And I click button with label: "Search"
     And I select the first available case on All Disclosures Page
-    And I hove over element with title: "Documentary evidence associated with the case: files, notes, emails, and so on."
-    And I click button with label: "EIM_ViewAssembleCaseInformationCaseDetailsDFRM_btnContent_DisclosuresEIM_btnContent0"
+    And I click element by id: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnContent4"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I click button with label: "Approve Disclosure"
     And I get table with name "DISC_VM_CaseDiscContent_listTable" and store in TABLE_CONTENT
@@ -304,8 +301,7 @@ Feature: [VMNRUPGRX-3769] [NU-2564][NU-2565] In Disclosure section, ‘Assigned 
     And I put value from "DisclosureID" into field at "//*[@id='DISC_VM_SearchDisclosuresSearchDisclosures_1__DISC_Search_DISC_KEY_1']"
     And I click button with label: "Search"
     And I select the first available case on All Disclosures Page
-    And I hove over element with title: "Documentary evidence associated with the case: files, notes, emails, and so on."
-    And I click button with label: "EIM_ViewAssembleCaseInformationCaseDetailsDFRM_btnContent_DisclosuresEIM_btnContent0"
+    And I click element by id: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnContent4"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I get table with name "DISC_VM_CaseDiscContent_listTable" and store in TABLE_CONTENT
     Then I extract and verify the presence of values in the table
@@ -344,8 +340,7 @@ Feature: [VMNRUPGRX-3769] [NU-2564][NU-2565] In Disclosure section, ‘Assigned 
     And I put value from "DisclosureID" into field at "//*[@id='DISC_VM_SearchDisclosuresSearchDisclosures_1__DISC_Search_DISC_KEY_1']"
     And I click button with label: "Search"
     And I select the first available case on All Disclosures Page
-    And I hove over element with title: "Documentary evidence associated with the case: files, notes, emails, and so on."
-    And I click button with label: "EIM_ViewAssembleCaseInformationCaseDetailsDFRM_btnContent_DisclosuresEIM_btnContent0"
+    And I click element by id: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnContent4"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I click button with label: "Save"
     And I get table with name "DISC_VM_CaseDiscContent_listTable" and store in TABLE_CONTENT
@@ -471,8 +466,7 @@ Feature: [VMNRUPGRX-3769] [NU-2564][NU-2565] In Disclosure section, ‘Assigned 
     And I put value from "DisclosureID" into field at "//*[@id='DISC_VM_SearchDisclosuresSearchDisclosures_1__DISC_Search_DISC_KEY_1']"
     And I click button with label: "Search"
     And I select the first available case on All Disclosures Page
-    And I hove over element with title: "Documentary evidence associated with the case: files, notes, emails, and so on."
-    And I click button with label: "EIM_ViewAssembleCaseInformationCaseDetailsDFRM_btnContent_DisclosuresEIM_btnContent0"
+    And I click element by id: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnContent4"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I click button with label: "Approve Disclosure"
     And I get table with name "DISC_VM_CaseDiscContent_listTable" and store in TABLE_CONTENT
@@ -489,8 +483,7 @@ Feature: [VMNRUPGRX-3769] [NU-2564][NU-2565] In Disclosure section, ‘Assigned 
     And I put value from "DisclosureID" into field at "//*[@id='DISC_VM_SearchDisclosuresSearchDisclosures_1__DISC_Search_DISC_KEY_1']"
     And I click button with label: "Search"
     And I select the first available case on All Disclosures Page
-    And I hove over element with title: "Documentary evidence associated with the case: files, notes, emails, and so on."
-    And I click button with label: "EIM_ViewAssembleCaseInformationCaseDetailsDFRM_btnContent_DisclosuresEIM_btnContent0"
+    And I click element by id: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnContent4"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I get table with name "DISC_VM_CaseDiscContent_listTable" and store in TABLE_CONTENT
     Then I extract and verify the presence of values in the table
@@ -529,8 +522,7 @@ Feature: [VMNRUPGRX-3769] [NU-2564][NU-2565] In Disclosure section, ‘Assigned 
     And I put value from "DisclosureID" into field at "//*[@id='DISC_VM_SearchDisclosuresSearchDisclosures_1__DISC_Search_DISC_KEY_1']"
     And I click button with label: "Search"
     And I select the first available case on All Disclosures Page
-    And I hove over element with title: "Documentary evidence associated with the case: files, notes, emails, and so on."
-    And I click button with label: "EIM_ViewAssembleCaseInformationCaseDetailsDFRM_btnContent_DisclosuresEIM_btnContent0"
+    And I click element by id: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnContent4"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I click button with label: "Save"
     And I get table with name "DISC_VM_CaseDiscContent_listTable" and store in TABLE_CONTENT
