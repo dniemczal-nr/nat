@@ -21,7 +21,8 @@ Feature: [VMNRUPGRX-2854] AML Alerts displays QA Flag value as blank inside the 
       | Type/Sub-Type   | AML - Suspicious Activity |
       | Status          | New                       |
       | QA Flag         | No                        |
-    And I scroll to element with id: "WLM_AlertsSearchResults_interactiveListTable"
+    And I wait for end of the processing
+    And I scroll to element with id: "VMEIM_AlertsSearchResults"
     And I select the first available alert on All Alerts Page
     And I click element by id: "VMAML__SMAlertManagement_v32tab"
     Then I see text: "N" in : "QA_FLAG"
