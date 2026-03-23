@@ -11,9 +11,14 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
 
   Scenario Outline: Check if "QA Review" has a mandatory Comment field - Closed - Accepted Alert
     When I log into NetReveal as "<user>"
+    And I hove over element with title: "Create New Alert"
+    And I click button with label: "EIM_buttonSection_14CDD_CreateAlert_CDDEIM_Toolbar_Item_1686_button30"
+    And I click element by id: "VMCDD_ManualAlertManagementtab"
+    And I remember value at "//*[@id='sectionContent-section3888']/form/table[1]/tbody/tr[1]/td[1]/span[2]/span" and store it as "alertID"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
+    And I put value from "alertID" into field at "//*[@id='VMEIM_AlertsSearch__VMEIM_SearchAlertId']"
     And I am providing and submitting a search criteria on All Alerts:
       | field                | value               |
       | Created Between/From | 01/01/2015          |
@@ -21,7 +26,8 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Active/Inactive      | Active              |
       | Status               | Under Investigation |
     And I wait for end of the processing
-    #
+    And I see section with name: "Matching Alerts"
+    And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VMCDD__uSendForInternalApproval"
@@ -55,6 +61,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Type/Sub-Type        | CDD - ODD         |
       | Active/Inactive      | Inactive          |
       | Status               | Closed - Accepted |
+    And I wait for end of the processing
+    And I see section with name: "Matching Alerts"
+    And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VMCDD__uQAReview"
@@ -74,16 +83,24 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
 #Step3
   Scenario Outline: Check if "QA Review" has a mandatory Comment field - Closed - Rejected Alert
     When I log into NetReveal as "<user>"
+    And I hove over element with title: "Create New Alert"
+    And I click button with label: "EIM_buttonSection_14CDD_CreateAlert_CDDEIM_Toolbar_Item_1686_button30"
+    And I click element by id: "VMCDD_ManualAlertManagementtab"
+    And I remember value at "//*[@id='sectionContent-section3888']/form/table[1]/tbody/tr[1]/td[1]/span[2]/span" and store it as "alertID"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
+    And I put value from "alertID" into field at "//*[@id='VMEIM_AlertsSearch__VMEIM_SearchAlertId']"
     And I am providing and submitting a search criteria on All Alerts:
       | field                | value               |
       | Created Between/From | 01/01/2015          |
       | Type/Sub-Type        | CDD - ODD           |
       | Active/Inactive      | Active              |
       | Status               | Under Investigation |
-    And I select the first available alert on All Alerts Page
+    And I see section with name: "Matching Alerts"
+    And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
+    #And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VMCDD__uSendForInternalApproval"
     And I select a random value from the dropdown with id "EIM_ReasonAndCommentEdit__REASON_CODE"
@@ -111,6 +128,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Type/Sub-Type        | CDD - ODD         |
       | Active/Inactive      | Inactive          |
       | Status               | Closed - Rejected |
+    And I wait for end of the processing
+    And I see section with name: "Matching Alerts"
+    And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VMCDD__uQAReview"
@@ -127,18 +147,26 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | user  |
       | admin |
 
-    #Step4
+   # Step4
   Scenario Outline: Check if "QA Review" has a mandatory Comment field - Closed - Standard Alert
     When I log into NetReveal as "<user>"
+    And I hove over element with title: "Create New Alert"
+    And I click button with label: "EIM_buttonSection_14CDD_CreateAlert_CDDEIM_Toolbar_Item_1686_button30"
+    And I click element by id: "VMCDD_ManualAlertManagementtab"
+    And I remember value at "//*[@id='sectionContent-section3888']/form/table[1]/tbody/tr[1]/td[1]/span[2]/span" and store it as "alertID"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
+    And I wait for end of the processing
+    And I put value from "alertID" into field at "//*[@id='VMEIM_AlertsSearch__VMEIM_SearchAlertId']"
     And I am providing and submitting a search criteria on All Alerts:
       | field                | value               |
       | Created Between/From | 01/01/2015          |
       | Type/Sub-Type        | CDD - ODD           |
       | Active/Inactive      | Active              |
       | Status               | Under Investigation |
+    And I see section with name: "Matching Alerts"
+    And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VMCDD__uRecommendStd"
@@ -161,6 +189,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Type/Sub-Type        | CDD - ODD         |
       | Active/Inactive      | Inactive          |
       | Status               | Closed - Standard |
+    And I wait for end of the processing
+    And I see section with name: "Matching Alerts"
+    And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VMCDD__uQAReview"
@@ -189,6 +220,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Created Between/From | 01/01/2015 |
       | Active/Inactive      | Active     |
       | Status               | New        |
+    And I wait for end of the processing
+    And I see section with name: "Matching Alerts"
+    And I scroll to element with id: "WLM_AlertsSearchResults_interactiveListTable_filterRow"
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VMWLM_uAssign_NewAssigned"
@@ -234,6 +268,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Created Between/From | 01/01/2015 |
       | Active/Inactive      | Inactive   |
       | Status               | Disproved  |
+    And I wait for end of the processing
+    And I see section with name: "Matching Alerts"
+    And I scroll to element with id: "WLM_AlertsSearchResults_interactiveListTable_filterRow"
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VMWLM__uQAReview"
@@ -263,6 +300,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Created Between/From | 01/01/2015 |
       | Active/Inactive      | Active     |
       | Status               | New        |
+    And I wait for end of the processing
+    And I see section with name: "Matching Alerts"
+    And I scroll to element with id: "WLM_AlertsSearchResults_interactiveListTable_filterRow"
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VMWLM_uAssign_NewAssigned"
@@ -301,6 +341,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Created Between/From | 01/01/2015 |
       | Active/Inactive      | Active     |
       | Status               | New        |
+    And I wait for end of the processing
+    And I see section with name: "Matching Alerts"
+    And I scroll to element with id: "WLM_AlertsSearchResults_interactiveListTable_filterRow"
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VMWLM_uAssign_NewAssigned"
@@ -336,6 +379,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Created Between/From | 01/01/2015               |
       | Active/Inactive      | Inactive                 |
       | Status               | True - Inside PEP Policy |
+    And I wait for end of the processing
+    And I see section with name: "Matching Alerts"
+    And I scroll to element with id: "WLM_AlertsSearchResults_interactiveListTable_filterRow"
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VMWLM__uQAReview"
@@ -365,6 +411,8 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Created Between/From | 01/01/2015                |
       | Active/Inactive      | Inactive                  |
       | Status               | True - Outside PEP Policy |
+    And I see section with name: "Matching Alerts"
+    And I scroll to element with id: "WLM_AlertsSearchResults_interactiveListTable_filterRow"
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VMWLM__uQAReview"
@@ -394,6 +442,8 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Created Between/From | 01/01/2015      |
       | Active/Inactive      | Inactive        |
       | Status               | True - Sanction |
+    And I see section with name: "Matching Alerts"
+    And I scroll to element with id: "WLM_AlertsSearchResults_interactiveListTable_filterRow"
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VMWLM__uQAReview"
@@ -423,6 +473,8 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Created Between/From | 01/01/2015 |
       | Active/Inactive      | Inactive   |
       | Status               | True - OWL |
+    And I see section with name: "Matching Alerts"
+    And I scroll to element with id: "WLM_AlertsSearchResults_interactiveListTable_filterRow"
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VMWLM__uQAReview"
@@ -453,6 +505,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Type/Sub-Type        | AML - Suspicious Activity |
       | Active/Inactive      | Inactive                  |
       | Status               | Closed Suspicious         |
+    And I wait for end of the processing
+    And I see section with name: "Matching Alerts"
+    And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VM_AML__uQAReviewCloseSuspicious"
@@ -482,6 +537,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Type/Sub-Type        | AML - Suspicious Activity |
       | Active/Inactive      | Inactive                  |
       | Status               | Closed Non Suspicious     |
+    And I wait for end of the processing
+    And I see section with name: "Matching Alerts"
+    And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VM_AML__uQAReviewCloseNonSuspicious"
@@ -499,7 +557,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | user  |
       | admin |
 
-    #Step15
+  #  Step15
   Scenario Outline: Check if "QA Review" has a mandatory Comment field - Closed Case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -509,6 +567,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Type/Sub-Type | AML        |
       | Date From     | 01/01/2015 |
       | Status        | Closed     |
+    And I wait for end of the processing
+    And I see section with name: "Matching Cases"
+    And I scroll to element with id: "VM_EIM_ListCaseSearchResults_2_interactiveListTable_saveDialog"
     And I select the first not locked Case on All Cases Page
     And I hove over Key Actions button
     And I click button with label: "VM_AML__uQAReviewCaseClosed"
@@ -536,6 +597,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Type/Sub-Type | AML                    |
       | Date From     | 01/01/2015             |
       | Status        | Disclosure in progress |
+    And I wait for end of the processing
+    And I see section with name: "Matching Cases"
+    And I scroll to element with id: "VM_EIM_ListCaseSearchResults_2_interactiveListTable_saveDialog"
     And I select the first not locked Case on All Cases Page
     And I hove over Key Actions button
     And I click button with label: "VM_AML__uQAReviewDiscInProgClosed"
@@ -563,6 +627,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Type/Sub-Type | AML - DAML          |
       | Date From     | 01/01/2015          |
       | Status        | Under Investigation |
+    And I wait for end of the processing
+    And I see section with name: "Matching Cases"
+    And I scroll to element with id: "VM_EIM_ListCaseSearchResults_2_interactiveListTable_saveDialog"
     And I select the first not locked Case on All Cases Page
     And I hove over Key Actions button
     And I click button with label: "EIM__uCloseCase"
@@ -597,6 +664,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Type/Sub-Type | AML - DAML             |
       | Date From     | 01/01/2015             |
       | Status        | Disclosure in progress |
+    And I wait for end of the processing
+    And I see section with name: "Matching Cases"
+    And I scroll to element with id: "VM_EIM_ListCaseSearchResults_2_interactiveListTable_saveDialog"
     And I select the first not locked Case on All Cases Page
     And I hove over Key Actions button
     And I click button with label: "VM_AML__uQAReviewDiscInProgClosed"
@@ -624,6 +694,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Type/Sub-Type | AML - Legal Order |
       | Date From     | 01/01/2015        |
       | Status        | Closed            |
+    And I wait for end of the processing
+    And I see section with name: "Matching Cases"
+    And I scroll to element with id: "VM_EIM_ListCaseSearchResults_2_interactiveListTable_saveDialog"
     And I select the first not locked Case on All Cases Page
     And I hove over Key Actions button
     And I click button with label: "VM_AML__uQAReviewCaseClosed"
@@ -651,6 +724,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Type/Sub-Type | AML - Legal Order       |
       | Date From     | 01/01/2015              |
       | Status        | Restriction in Progress |
+    And I wait for end of the processing
+    And I see section with name: "Matching Cases"
+    And I scroll to element with id: "VM_EIM_ListCaseSearchResults_2_interactiveListTable_saveDialog"
     And I select the first not locked Case on All Cases Page
     And I hove over Key Actions button
     And I click button with label: "VM_AML__uQAReviewLegalCaseRestrictionInProgress"
@@ -678,6 +754,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Type/Sub-Type | CDD - ODD           |
       | Date From     | 01/01/2015          |
       | Status        | Under Investigation |
+    And I wait for end of the processing
+    And I see section with name: "Matching Cases"
+    And I scroll to element with id: "VM_EIM_ListCaseSearchResults_2_interactiveListTable_saveDialog"
     And I select the first not locked Case on All Cases Page
     And I hove over Key Actions button
     And I click button with label: "VM_CDD__uUnderInvestigationToExitPending"
@@ -717,6 +796,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Type/Sub-Type | CDD - ODD         |
       | Date From     | 01/01/2015        |
       | Status        | Approved - Exited |
+    And I wait for end of the processing
+    And I see section with name: "Matching Cases"
+    And I scroll to element with id: "VM_EIM_ListCaseSearchResults_2_interactiveListTable_saveDialog"
     And I select the first not locked Case on All Cases Page
     And I hove over Key Actions button
     And I click button with label: "VM_CDD_uExitCaseQAReviewApprovedExited"
