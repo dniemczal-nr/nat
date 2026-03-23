@@ -4,7 +4,6 @@
 @ncadisclosures_regression
 @full_regression
 
-
 Feature: [VMNRUPGRX-3769] [NU-2564][NU-2565] In Disclosure section, ‘Assigned To’ is updated to the user who performed ‘Enter Moratorium period’ for ‘DAML Declined Asset Restriction, DAML Granted, DAML Assumed
 
   Background:
