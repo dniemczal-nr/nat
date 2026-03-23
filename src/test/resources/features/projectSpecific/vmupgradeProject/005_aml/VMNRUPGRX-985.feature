@@ -99,7 +99,6 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Status               | Under Investigation |
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
-    #And I select the first available alert on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VMCDD__uSendForInternalApproval"
