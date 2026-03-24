@@ -67,7 +67,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     private WebElement searchCardName;
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
-    @FindBy(xpath = "//a[contains(@id, 'WLM_OutcomeActionFromAllMatches')]")
+    @FindBy(xpath = "//a[contains(@id, 'Outcome2')]")
     private WebElement outcomeButtonInAllMatchesTab;
     @FindBy(xpath = "//div[contains(@id, 'ScoreDetail')]//a[contains(@title,'Outcome')]")
     private WebElement outcomeButtonInIndividualScoreDetailsSection;

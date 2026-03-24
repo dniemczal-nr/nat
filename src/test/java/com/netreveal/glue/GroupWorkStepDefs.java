@@ -23,6 +23,8 @@ import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
+import static org.assertj.core.api.Fail.fail;
+import static org.junit.Assert.assertTrue;
 
 public class GroupWorkStepDefs {
     private AlertDetailsManualPage alertDetailsManualPage;
@@ -2579,6 +2581,17 @@ public class GroupWorkStepDefs {
             allCasesPage.clickSearch();
         } else {
             System.out.println("Entity key number list is empty or not found!");
+        }
+    }
+
+    @When("I assert that last updated alert is not flagged")
+    public void assertLatestAlertIsNotFlagged() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        try {
+            boolean notFlagged = databaseDataHandler.isLatestAlertNotFlagged();
+            assertTrue("Expected latest alert to be unflagged, but it is flagged.", notFlagged);
+        } catch (Exception e) {
+            fail("DB check failed: " + e.getMessage());
         }
     }
 }
