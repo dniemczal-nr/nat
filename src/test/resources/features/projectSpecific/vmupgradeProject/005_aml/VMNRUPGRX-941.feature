@@ -54,17 +54,17 @@ Feature: [VMNRUPGRX-941] - Test Cases Summary For New Fields to be added on Sear
       | AL_DOM_REP_REASON_CODE | Identification concerns                      |
       | AL_DOM_REP_REASON_CODE | Incomplete/Inconsistent customer information |
       | AL_DOM_REP_REASON_CODE | Suspicious behaviour                         |
-    And I select a random value from the dropdown with id "VMEIM_AlertsSearch__CHECK_NAME"
+    And I select value: "CR13Test" from multi-choice dropdown list with name: "allAlerts.CHECK_NAME"
     And I see only following values in dropdown field
       | DROPDOWN FIELD NAME | VALUE |
       | QA_FLAG             | Yes   |
       | QA_FLAG             | No    |
     And I see only following values in dropdown field
       | DROPDOWN FIELD NAME | VALUE         |
-      | TIME_PERIOD         | Daily         |
-      | TIME_PERIOD         | Weekly        |
-      | TIME_PERIOD         | Monthly       |
-      | TIME_PERIOD         | ForEachRecord |
+      | allAlerts.TIME_PERIOD         | Daily         |
+      | allAlerts.TIME_PERIOD         | Weekly        |
+      | allAlerts.TIME_PERIOD         | Monthly       |
+      | allAlerts.TIME_PERIOD         | ForEachRecord |
     And I see only following values in dropdown field
       | DROPDOWN FIELD NAME | VALUE |
       | QA_OUTCOME          | Amber |
@@ -72,22 +72,22 @@ Feature: [VMNRUPGRX-941] - Test Cases Summary For New Fields to be added on Sear
       | QA_OUTCOME          | Red   |
     And I see only following values in dropdown field
       | DROPDOWN FIELD NAME | VALUE              |
-      | VM_PRODUCT_SEGMENT  | #NPCC Description  |
-      | VM_PRODUCT_SEGMENT  | #NPKMT Description |
-      | VM_PRODUCT_SEGMENT  | #NPKO Description  |
-      | VM_PRODUCT_SEGMENT  | #NPL Description   |
-      | VM_PRODUCT_SEGMENT  | #NPMT Description  |
-      | VM_PRODUCT_SEGMENT  | #NPO Description   |
-      | VM_PRODUCT_SEGMENT  | #NPS Description   |
-      | VM_PRODUCT_SEGMENT  | #PCC Description   |
-      | VM_PRODUCT_SEGMENT  | #PFE Description   |
-      | VM_PRODUCT_SEGMENT  | #PKMY Description  |
-      | VM_PRODUCT_SEGMENT  | #PKO Description   |
-      | VM_PRODUCT_SEGMENT  | #PL Description    |
-      | VM_PRODUCT_SEGMENT  | #PM Description    |
-      | VM_PRODUCT_SEGMENT  | #PMT Description   |
-      | VM_PRODUCT_SEGMENT  | #PO Description    |
-      | VM_PRODUCT_SEGMENT  | #PS Description    |
+      | allAlerts.VM_PRODUCT_SEGMENT  | #NPCC Description  |
+      | allAlerts.VM_PRODUCT_SEGMENT  | #NPKMT Description |
+      | allAlerts.VM_PRODUCT_SEGMENT  | #NPKO Description  |
+      | allAlerts.VM_PRODUCT_SEGMENT  | #NPL Description   |
+      | allAlerts.VM_PRODUCT_SEGMENT  | #NPMT Description  |
+      | allAlerts.VM_PRODUCT_SEGMENT  | #NPO Description   |
+      | allAlerts.VM_PRODUCT_SEGMENT  | #NPS Description   |
+      | allAlerts.VM_PRODUCT_SEGMENT  | #PCC Description   |
+      | allAlerts.VM_PRODUCT_SEGMENT  | #PFE Description   |
+      | allAlerts.VM_PRODUCT_SEGMENT  | #PKMY Description  |
+      | allAlerts.VM_PRODUCT_SEGMENT  | #PKO Description   |
+      | allAlerts.VM_PRODUCT_SEGMENT  | #PL Description    |
+      | allAlerts.VM_PRODUCT_SEGMENT  | #PM Description    |
+      | allAlerts.VM_PRODUCT_SEGMENT  | #PMT Description   |
+      | allAlerts.VM_PRODUCT_SEGMENT  | #PO Description    |
+      | allAlerts.VM_PRODUCT_SEGMENT  | #PS Description    |
     And I see date range field: "QA Performed On"
     Then I assert that I can see any element with text "Alerted Account ID"
 

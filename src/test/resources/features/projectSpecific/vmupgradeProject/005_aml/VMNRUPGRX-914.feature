@@ -151,6 +151,7 @@ Feature: [VMNRUPGRX-914] - Test Cases Summary For New Fields to be added on Sear
       | VM_AML_REPORTING_SEGMENT | Regional Business Banking                 |
       | VM_AML_REPORTING_SEGMENT | Small Business - Business Direct (Large)  |
       | VM_AML_REPORTING_SEGMENT | Small Business - Business Direct (Medium) |
+      | VM_AML_REPORTING_SEGMENT | Small Business - Business Direct (Small)  |
       | VM_AML_REPORTING_SEGMENT | Small Business - Coronavirus Support Team |
       | VM_AML_REPORTING_SEGMENT | Strategic Finance                         |
       | VM_AML_REPORTING_SEGMENT | Structured Finance                        |
