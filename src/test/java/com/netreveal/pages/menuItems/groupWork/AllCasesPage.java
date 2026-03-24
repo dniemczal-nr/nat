@@ -296,6 +296,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         waits.waitForElementToBeClickableAndClick(openForQaButton);
     }
 
+
     public void clickClearButton() {
         waits.waitForElementToBeClickableAndClick(clearButton);
     }
@@ -579,6 +580,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
             if (!checkbox.isSelected()) {
                 checkbox.click();
             }
+
         }
     }
 

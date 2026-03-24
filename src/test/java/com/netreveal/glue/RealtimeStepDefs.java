@@ -298,10 +298,6 @@ public class RealtimeStepDefs {
 
     @When("^I send the mxMessages with numbers in batches file \"(.*)\"$")
     public void iSendTheMxMessagesWithNumbersInBatchesFile(String numbersFile) {
-        // Each line of the file represents a file name containing an mxMessage. It will be an id for further use.
-        // Basically we want to have a list of rows containing: number (id), unique id, expected match, transaction id
-        // To improve performance we send messages in batches of 50
-        // We iterate until the list is over
         final int BATCH_SIZE = 50;
         final String MESSAGE_FILE_PATH = "testFiles/mxMessagesCheck/";
         final String MESSAGE_FILE_EXTENSION = ".xml";
@@ -390,14 +386,15 @@ public class RealtimeStepDefs {
             }
             mqHandler.closeConnectionResources();
             String brokers = "kafka.hub.ispwlm.fs.caws.local:9092";
-            String topic = "SDH_QA3_TNNF0_WLMAGS_0";
-            String consumerGroup = "WLM-ALERT-GENERATION_QA3_TNNF0";
+            String env = System.getProperty("application.environment");
+            String topic = "SDH_" + env + "_TNNF0_WLMAGS_0";
+            String consumerGroup = "WLM-ALERT-GENERATION_" + env + "_TNNF0";
 
             KafkaLagChecker checker = new KafkaLagChecker(brokers, topic, consumerGroup);
 
             // Get initial lag
             long initialLag = checker.getCombinedLag();
-            System.out.println("Initial combined consumer lag: " + initialLag);
+            logger.info("Initial combined consumer lag: " + initialLag);
 
             // Poll until lag is zero to continue async process
             while (true) {
@@ -405,6 +402,167 @@ public class RealtimeStepDefs {
                 System.out.println("Current lag: " + lag);
                 if (lag == 0) {
                     System.out.println("All messages consumed, proceeding...");
+                    break;
+                }
+                Thread.sleep(2000); // Sleep before checking again
+            }
+
+            // DUMP TO CSV FILE
+            boolean matchFound;
+            boolean anyFails = false;
+            try (BufferedWriter writer = Files.newBufferedWriter(Paths.get("mxMessagesWithTrxIds.csv"))) {
+                // Helper function for CSV escaping, defined as a lambda
+                java.util.function.Function<String, String> csvEscape = s -> {
+                    if (s == null) return "";
+                    if (s.contains(",") || s.contains("\"") || s.contains("\n")) {
+                        s = s.replace("\"", "\"\"");
+                        return "\"" + s + "\"";
+                    }
+                    return s;
+                };
+
+                writer.write("FilePath,UniqueId,TransactionId,ExpectedMatch,MatchFound");
+                writer.newLine();
+                DatabaseDataHandler dbHandler = DatabaseDataHandler.initDatabaseDataHandler();
+                dbHandler.connectionResourcesAllocation();
+                for (MxMessage msg : mxMessages) {
+                    matchFound = dbHandler.isMatchFoundNoRsrcReallocationId(msg.getUniqueId(), msg.getExpectedMatch());
+                    if (!matchFound) {
+                        String errorMessage = "No match found for message file: %s, uniqueId: %s, transactionId: %s, expectedMatch: %s"
+                                .formatted(msg.getFilePath(), msg.getUniqueId(), msg.getTransactionId(), msg.getExpectedMatch());
+                        logger.error(errorMessage);
+                        anyFails = true;
+                    } else {
+                        logger.info("Match found for message file: {}, uniqueId: {}, transactionId: {}, expectedMatch: {}",
+                                msg.getFilePath(), msg.getUniqueId(), msg.getTransactionId(), msg.getExpectedMatch());
+                    }
+                    line = String.join(",",
+                            csvEscape.apply(msg.getFilePath()),
+                            csvEscape.apply(msg.getUniqueId()),
+                            csvEscape.apply(msg.getTransactionId()),
+                            csvEscape.apply(msg.getExpectedMatch()),
+                            csvEscape.apply(String.valueOf(matchFound))
+                    );
+                    writer.write(line);
+                    writer.newLine();
+                }
+                dbHandler.closeConnectionResources();
+                if (anyFails) {
+                    throw new AssertionError("Some messages did not find expected matches. Check logs for details.");
+                }
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @When("^I send the mxMessages for HO with numbers in batches file \"(.*)\"$")
+    public void iSendTheMxMessagesForHOWithNumbersInBatchesFile(String numbersFile) {
+        final int BATCH_SIZE = 50;
+        final String MESSAGE_FILE_PATH = "testFiles/HO_mxMessagesCheck/";
+        final String MESSAGE_FILE_EXTENSION = ".xml";
+        final String CSV_FILE_PATH = "msgGenerationTemplate_HO.csv";
+        Logger logger = LogManager.getLogger();
+
+        List<MxMessage> mxMessages = new ArrayList<>();
+        int counter = 0;
+        int totalCounter = 0;
+        try (BufferedReader reader = new BufferedReader(new FileReader(numbersFile))) {
+            String line;
+            MxMessage mxMessage;
+            String messageToSend;
+            String uniqueId;
+            mqHandler = new MqHandler(hostname, port, channel, queueManager, Config.getWlmHoInputIsoQueueName(),
+                    userId, userPwd);
+            mqHandler.setUpConnectionResources();
+            CsvReader csvReader = new CsvReader();
+            ArrayList<MessageCsvRow> messageCsvRowArrayList = csvReader.read(CSV_FILE_PATH);
+            while ((line = reader.readLine()) != null) {
+                mxMessage = new MxMessage();
+                for (MessageCsvRow messageCsvRow : messageCsvRowArrayList) {
+                    if (messageCsvRow.id().strip().equalsIgnoreCase(line.strip())) {
+                        logger.info("Setting expected match for message id {}: {}", line.strip(),
+                                messageCsvRow.checkName());
+                        mxMessage.setExpectedMatch(messageCsvRow.checkName());
+                        break;
+                    }
+                }
+                mxMessage.setFilePath(MESSAGE_FILE_PATH + line.strip() + MESSAGE_FILE_EXTENSION);
+                messageToSend = FileReaderSupport.read(mxMessage.getFilePath());
+                messageToSend = messageEnvelope.replace("QWERTY", messageToSend);
+                uniqueId = "id" + System.currentTimeMillis();
+                messageToSend = messageToSend.replace("idplaceholder", uniqueId);
+                mxMessage.setUniqueId(uniqueId);
+                mxMessages.add(mxMessage);
+                try {
+                    mqHandler.sendWithoutResourceReallocation(messageToSend);
+                } catch (JMSException e) {
+                    throw new RuntimeException(e);
+                }
+
+                if (counter == BATCH_SIZE - 1) {
+                    logger.info("Sent batch of {} messages, total sent: {}", BATCH_SIZE, totalCounter + 1);
+                    MqHandler batchMqHandler = new MqHandler(hostname, port, channel, queueManager,
+                            Config.getWlmHoOutputOneIsoQueueName(), userId, userPwd);
+                    Map<String, String> idsAndTrxIds = batchMqHandler.getMessagesIdsAndTrxIds();
+                    // Iterate through batch information and set transaction ids to mxMessages
+                    for (Map.Entry<String, String> entry : idsAndTrxIds.entrySet()) {
+                        logger.info("Processing response uniqueId: {}, trxId: {}", entry.getKey(), entry.getValue());
+
+                        String respUniqueId = entry.getKey();
+                        String respTrxId = entry.getValue();
+                        // Find the mxMessage with the same unique id
+                        for (MxMessage msg : mxMessages) {
+                            if (msg.getUniqueId().equals(respUniqueId)) {
+                                msg.setTransactionId(respTrxId);
+                                break;
+                            }
+                        }
+                    }
+                }
+                totalCounter += 1;
+                counter = (counter + 1) % BATCH_SIZE;
+            }
+            if (counter != 0) {
+                logger.info("Sent batch of {} messages, total sent: {}", counter, totalCounter + 1);
+                MqHandler batchMqHandler = new MqHandler(hostname, port, channel, queueManager,
+                        Config.getWlmHoOutputOneQueueName(), userId, userPwd);
+                Map<String, String> idsAndTrxIds = batchMqHandler.getMessagesIdsAndTrxIds();
+                // Iterate through batch information and set transaction ids to mxMessages
+                for (Map.Entry<String, String> entry : idsAndTrxIds.entrySet()) {
+                    logger.info("Processing response uniqueId: {}, trxId: {}", entry.getKey(), entry.getValue());
+
+                    String respUniqueId = entry.getKey();
+                    String respTrxId = entry.getValue();
+                    // Find the mxMessage with the same unique id
+                    for (MxMessage msg : mxMessages) {
+                        if (msg.getUniqueId().equals(respUniqueId)) {
+                            msg.setTransactionId(respTrxId);
+                            break;
+                        }
+                    }
+                }
+            }
+            mqHandler.closeConnectionResources();
+            String brokers = "kafka.hub.ispwlm.fs.caws.local:9092";
+            String env = System.getProperty("application.environment");
+            String topic = "SDH_" + env + "_TNNI0_WLMAGS_0";
+            String consumerGroup = "WLM-ALERT-GENERATION_" + env + "_TNNI0";
+
+            KafkaLagChecker checker = new KafkaLagChecker(brokers, topic, consumerGroup);
+
+            // Get initial lag
+            long initialLag = checker.getCombinedLag();
+            logger.info("Initial combined consumer lag: " + initialLag);
+
+            // Poll until lag is zero to continue async process
+            while (true) {
+                long lag = checker.getCombinedLag();
+                System.out.println("Current lag: " + lag);
+                if (lag == 0) {
+                    logger.info("All messages consumed. Proceeding...");
                     break;
                 }
                 Thread.sleep(2000); // Sleep before checking again

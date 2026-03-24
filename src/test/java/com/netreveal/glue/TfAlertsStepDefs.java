@@ -146,27 +146,40 @@ public class TfAlertsStepDefs {
             logger.debug(
                     "Checking if actual entry action contains expected entry action: {}",
                     expectedEntry.get(1));
+            logger.debug("Actual entry action: {}", actualEntry.action());
             isEqual = isEqual && actualEntry.action().contains(expectedEntry.get(1));
 
             logger.debug(
                     "Checking if actual entry performed by contains expected entry performed by: {}",
                     expectedEntry.get(2));
+            logger.debug("Actual entry performed by: {}", actualEntry.performedBy());
             isEqual = isEqual && actualEntry.performedBy().contains(expectedEntry.get(2));
 
             logger.debug(
                     "Checking if actual entry from status contains expected entry from status: {}",
                     expectedEntry.get(3));
+            logger.debug("Actual entry from status: {}", actualEntry.fromStatus());
             isEqual = isEqual && actualEntry.fromStatus().contains(expectedEntry.get(3));
 
             logger.debug(
                     "Checking if actual entry to status contains expected entry to status: {}",
                     expectedEntry.get(4));
+            logger.debug("Actual entry to status: {}", actualEntry.toStatus());
             isEqual = isEqual && actualEntry.toStatus().contains(expectedEntry.get(4));
             
-            logger.debug(
-                    "Checking if actual entry reason contains expected entry reason: {}",
-                    expectedEntry.get(5));
-            isEqual = isEqual && actualEntry.reason().contains(expectedEntry.get(5));
+            if (expectedEntry.get(5) == null) {
+                logger.debug("Actual isEqual: {}", isEqual);
+                logger.debug(
+                        "Skipping reason check as expected entry reason is null: {}",
+                        expectedEntry.get(5));
+                // reassignment not needed here
+            } else {
+                logger.debug(
+                        "Checking if actual entry reason contains expected entry reason: {}",
+                        expectedEntry.get(5));
+                logger.debug("Actual entry reason: {}", actualEntry.reason());
+                isEqual = isEqual && actualEntry.reason().contains(expectedEntry.get(5));
+            }
         }
         if (!isEqual) {
             logger.error("Audit log entries are not equal");

@@ -17,25 +17,23 @@ Feature: 05 TF Alert HO Workflows - 006 - Assign a new TF alert (mass action)
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WS%                   |
+      | Alert ID          | W%                   |
       | Active/Inactive   | Active                |
       | Status            | New                   |
       | Organization Unit | Intesa Sanpaolo       |
     And I select and remember multiple available checkbox on All Alerts Page
     And I click on assign alerts button on All Alerts Page
-    # TODO: Update user to match HO environment
-    And I search for "0100871TF L1 Analyst Maker" user and select it in group on the Search EIM User Page
+    And I search for "0101800TF L1 Analyst Maker" user and select it in group on the Search EIM User Page
     And I verify the reasons available
       | Investigation Needed |
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I search for the first remembered alert on All alerts screen and open it
     Then I assert that Alert status is "Assigned"
     And I assert TF alert is last updated by "System User"
-    # TODO: Update user to match HO environment
-    And I assert TF alert is assigned to "0100871TF L1 Analyst Maker"
+    And I assert TF alert is assigned to "0101800TF L1 Analyst Maker"
     And I assert TF alert is assigned by "System User"
     And I assert audit log contains the following entries
       | Test comment         |
@@ -44,14 +42,13 @@ Feature: 05 TF Alert HO Workflows - 006 - Assign a new TF alert (mass action)
       | New                  |
       | Assigned             |
       | Investigation Needed |
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I search for the second remembered alert on All alerts screen and open it
     And I assert that Alert status is "Assigned"
     And I assert TF alert is last updated by "System User"
-    # TODO: Update user to match HO environment
-    And I assert TF alert is assigned to "0100871TF L1 Analyst Maker"
+    And I assert TF alert is assigned to "0101800TF L1 Analyst Maker"
     And I assert TF alert is assigned by "System User"
     And I assert audit log contains the following entries
       | Test comment         |
