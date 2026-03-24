@@ -94,6 +94,7 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Menu permissions
       | Worldcheck MoneyGram Exclusion List     | Generic List   |
       | Worldcheck QuickPay Exclusion List      | Generic List   |
       | High Risk Countries List-QPMG           | Generic List   |
+      | Worldcheck PreScreening Exclusion List  | Generic List   |
       #| Worldcheck  Exclusion List  | Generic List   |
 
     And I am on Main Menu

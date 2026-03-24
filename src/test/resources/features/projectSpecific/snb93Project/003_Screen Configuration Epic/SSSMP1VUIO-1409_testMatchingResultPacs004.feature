@@ -31,6 +31,10 @@ Feature: SSSMP1VUIO-1409-Ensure Pacs004 fields are mapped correctly in matching 
       | Active/Inactive          | Active       |
       | Status                   | New          |
       | Alert ID                 | W%           |
+      | Unique Message Reference | PACS004_MAP_00111 |
+      | Requester Account Number - IBAN| DEBTOR-ACCOUNT-001 |
+      | Requester Name           | Debtor Bank Name |
+      | Receiver Name            | Creditor Bank Name |
     And I filter results by "Realtime Message ID" column with "PACS004_MAP_00111" value
     And I filter results by "Type/Sub-Type" column with "AML" value
     #SNB Attributes CHECK
@@ -47,6 +51,10 @@ Feature: SSSMP1VUIO-1409-Ensure Pacs004 fields are mapped correctly in matching 
     And I see value: "Creditor Bank Name" in column: "Beneficiary Name" in row: "1" in section name: "Matching Alerts"
     And I see value: "CREDITOR-ACCOUNT-001" in column: "Beneficiary Account Number" in row: "1" in section name: "Matching Alerts"
     And I see value: "Open" in column: "Transaction Status" in row: "1" in section name: "Matching Alerts"
+    And I see value: "PACS004_MAP_00111" in column: "Realtime Message ID" in row: "1" in section name: "Matching Alerts"
+    And I see value: "DEBTOR-ACCOUNT-001" in column: "Remitter Account Number" in row: "1" in section name: "Matching Alerts"
+    And I see value: "Debtor Bank Name" in column: "Remitter Name" in row: "1" in section name: "Matching Alerts"
+    And I see value: "Creditor Bank Name" in column: "Beneficiary Name" in row: "1" in section name: "Matching Alerts"
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     #MAKING ASSIGN ACTION ON ALERT
