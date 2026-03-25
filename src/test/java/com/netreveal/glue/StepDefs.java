@@ -57,7 +57,6 @@ public class StepDefs {
     @Given("I get and store in Scenario Container all currently NetReveal Version Details")
     public void iGetAndStoreAllCurrentlyUsedNetRevealVersionDetailsInLocalFileInTemporaryData() {
         versionDetailsPage = VersionDetailsPage.open(getVersionURL());
-        versionDetailsPage.refreshPage();
         versionDetailsPage = VersionDetailsPage.initVersionDetailsPage();
         versionDetailsPage.saveAllVersionDetailsToScenarioDataContainer();
     }
