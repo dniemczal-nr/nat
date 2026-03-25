@@ -8,7 +8,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class LoginPage extends BasePage<LoginPage> {
 
@@ -101,46 +100,27 @@ public class LoginPage extends BasePage<LoginPage> {
         return loginButton.getText();
     }
 
-    public void loginToNetReveal(String username, String password, int tries) {
+    public String getSsoStartSingleSignOnButtonText() {
+        return ssoStartSingleSignOnButton.getText();
+    }
+
+    public void loginToNetReveal(String username, String password) {
         fillUsernameAndPassword(username, password);
         loginButton.click();
     }
 
-    public void loginWithSsoToNetReveal(String username, String password, int tries) {
+    public void loginWithSsoToNetReveal(String username, String password) {
         iClickOnIdentityProviderRadioButton();
         iClickOnStartSingleSignOnButton();
         fillUsernameAndPassword(username, password);
         ssoSignInButton.click();
-        iClickOnSendAnyway();
-    }
-
-
-    public void iClickOnSendAnyway() {
         try {
-            // Czekamy, aż overlay / przycisk będzie widoczny
-            WebElement sendAnywayButton = wait.until(
-                    ExpectedConditions.visibilityOfElementLocated(
-                            By.xpath("//button[contains(text(),'Send anyway')]"))
-            );
-
-            // Obliczamy środek elementu
-            int offsetX = sendAnywayButton.getSize().getWidth() / 2;
-            int offsetY = sendAnywayButton.getSize().getHeight() / 2;
-
-            // Tworzymy akcje i klikamy w środek przycisku
-            Actions actions = new Actions(driver);
-            actions.moveToElement(sendAnywayButton, offsetX, offsetY)
-                    .click()
-                    .build()
-                    .perform();
-
-            // Opcjonalnie: mała pauza po kliknięciu
-            Thread.sleep(500);
-
+            waits.wait(4000);
         } catch (Exception e) {
-            e.printStackTrace();
-            throw new RuntimeException("Nie udało się kliknąć 'Send anyway'");
+            logger.error(e.getMessage());
         }
+        Actions actions = new Actions(driver);
+        actions.sendKeys("thisisunsafe").perform();
     }
 
     public void iClickOnIdentityProviderRadioButton() {

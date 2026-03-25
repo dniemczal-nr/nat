@@ -44,8 +44,14 @@ public class StepDefs {
 
     @Then("I assert that I am on the NetReveal LoginPage")
     public void iAssertThatIAmOnTheNetRevealLoginPage() {
-        assertThat(loginPage.getLoginButtonText())
-                .contains("Login");
+        boolean isSsoEnabled = databaseDataHandler.checkIfSsoIsEnabled();
+        if (!isSsoEnabled) {
+            assertThat(loginPage.getLoginButtonText())
+                    .contains("Login");
+        } else {
+            assertThat(loginPage.getSsoStartSingleSignOnButtonText())
+                    .contains("single");
+        }
     }
 
     @Given("I get and store in Scenario Container all currently NetReveal Version Details")
@@ -71,9 +77,9 @@ public class StepDefs {
     @Step
     @When("I log into NetReveal as {string}")
     public void iLogIntoNetRevealAs(String userType) {
-        String isSsoEnabled = databaseDataHandler.getDateTimeOfLastQaBuild();
+        boolean isSsoEnabled = databaseDataHandler.checkIfSsoIsEnabled();
         simpleSupport = new SimpleSupport();
-        simpleSupport.getLoginHelper().iLogIntoNetRevealAs(userType, loginPage, true);
+        simpleSupport.getLoginHelper().iLogIntoNetRevealAs(userType, loginPage, isSsoEnabled);
     }
 
     @When("I find and store the date of the last QA build")

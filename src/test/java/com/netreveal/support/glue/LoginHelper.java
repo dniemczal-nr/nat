@@ -10,20 +10,20 @@ public class LoginHelper {
             switch (userName.toLowerCase()) {
                 case "admin":
                     loginPage.loginToNetReveal(Config.getUserDataAdminUsername(ssoEnabled),
-                            Config.getUserDataAdminPassword(ssoEnabled), 2);
+                            Config.getUserDataAdminPassword(ssoEnabled));
                     break;
                 default:
-                    loginPage.loginToNetReveal(userName, Config.getUserDataDefaultPassword(), 2);
+                    loginPage.loginToNetReveal(userName, Config.getUserDataDefaultPassword());
                     break;
             }
         } else {
             switch (userName.toLowerCase()) {
                 case "admin":
                     loginPage.loginWithSsoToNetReveal(Config.getUserDataAdminUsername(ssoEnabled),
-                            Config.getUserDataAdminPassword(ssoEnabled), 2);
+                            Config.getUserDataAdminPassword(ssoEnabled));
                     break;
                 default:
-                    loginPage.loginWithSsoToNetReveal(userName, Config.getUserDataDefaultPassword(), 2);
+                    loginPage.loginWithSsoToNetReveal(userName, Config.getUserDataDefaultPassword());
                     break;
             }
         }

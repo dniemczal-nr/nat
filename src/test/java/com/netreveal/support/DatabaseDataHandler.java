@@ -68,6 +68,16 @@ public class DatabaseDataHandler {
         return true;
     }
 
+    public boolean checkIfSsoIsEnabled() {
+        netRevealDatabase.loadQueryResultSet("\n"
+                + "SELECT * FROM SECURITY_PLUGINS\n"
+                + "where PLUGIN_TYPE='authentication'\n"
+                + "and PLUGIN_CLASS_NAME='com.norkom.base.business.interfaces.impl.SAMLAuthenticationPlugin'");
+        ArrayList<String> securityPlugin = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "PLUGIN_CLASS_NAME");
+        return securityPlugin.size() > 0;
+    }
+
     public void storeExampleWlmAlertsData() {
         netRevealDatabase.loadQueryResultSet("with mrcte as(\n"
                 + "select * from (\n"
