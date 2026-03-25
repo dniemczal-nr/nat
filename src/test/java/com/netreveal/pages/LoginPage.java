@@ -114,11 +114,7 @@ public class LoginPage extends BasePage<LoginPage> {
         iClickOnStartSingleSignOnButton();
         fillUsernameAndPassword(username, password);
         ssoSignInButton.click();
-        try {
-            waits.wait(4000);
-        } catch (Exception e) {
-            logger.error(e.getMessage());
-        }
+        utils.waitFor("4");
         Actions actions = new Actions(driver);
         actions.sendKeys("thisisunsafe").perform();
     }
