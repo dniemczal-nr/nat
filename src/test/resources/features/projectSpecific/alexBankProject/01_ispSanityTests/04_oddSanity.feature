@@ -4,7 +4,7 @@
 @NetRevealSanity
 @AbSanity
 @AbOddCheck
-@0304AB
+@04ScoringCheckAb
 
 Feature: 04 Check if the customer marked for scoring is getting ODD rescore
 
