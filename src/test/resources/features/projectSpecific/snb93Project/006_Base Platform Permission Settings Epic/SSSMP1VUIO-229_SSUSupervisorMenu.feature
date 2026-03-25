@@ -84,7 +84,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Menu permissions
       | Expected Key             | Expected Value |
       | SSU Block Exclusion List | Generic List   |
       | SSU Block List           | Generic List   |
-      #| SSU Non Dealing List     | Generic List   |
+      | SSU Non Dealing List     | Generic List   |
 #Check HomePage and Get Next TF Alert
     And I am on Main Menu
     And I fetch and store all of the menu items available
