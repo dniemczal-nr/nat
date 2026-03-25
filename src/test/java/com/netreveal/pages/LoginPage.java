@@ -112,10 +112,12 @@ public class LoginPage extends BasePage<LoginPage> {
     public void loginWithSsoToNetReveal(String username, String password) {
         iClickOnIdentityProviderRadioButton();
         iClickOnStartSingleSignOnButton();
+        utils.waitFor("4");
+        Actions actions = new Actions(driver);
+        actions.sendKeys("thisisunsafe").perform();
         fillUsernameAndPassword(username, password);
         ssoSignInButton.click();
         utils.waitFor("4");
-        Actions actions = new Actions(driver);
         actions.sendKeys("thisisunsafe").perform();
     }
 

@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@AIB_SmokeTests" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @AIB_SmokeTests
+@AIB_Indexes
 
 Feature: Smoke - 02 - Check if indexing is finished
 
