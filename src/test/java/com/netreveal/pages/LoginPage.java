@@ -6,7 +6,9 @@ import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class LoginPage extends BasePage<LoginPage> {
 
@@ -21,6 +23,18 @@ public class LoginPage extends BasePage<LoginPage> {
 
     @FindBy(xpath = "//body[contains(@class,'loginPage')]//button")
     private WebElement loginButton;
+
+    @FindBy(xpath = "//input[contains(@name,'login')]")
+    private WebElement ssoSignInButton;
+
+    @FindBy(xpath = "//label[contains(@for,'id0')]")
+    private WebElement ssoIdentityProviderRadioInput;
+
+    @FindBy(xpath = "//*[text()='Send anyway']")
+    private WebElement ssoSendAnywayButton;
+
+    @FindBy(xpath = "//button[contains(@id,'sso-login')]")
+    private WebElement ssoStartSingleSignOnButton;
 
     @FindBy(xpath = "//input[@value='Login']")
     private WebElement loginButtonISP;
@@ -55,6 +69,16 @@ public class LoginPage extends BasePage<LoginPage> {
         passwordField.sendKeys(password);
     }
 
+    private void fillSsoUsernameAndPassword(String username, String password) {
+        waits.waitForElementVisibility(usernameField);
+        usernameField.clear();
+        usernameField.sendKeys(username);
+
+        waits.waitForElementToBeClickable(passwordField);
+        passwordField.clear();
+        passwordField.sendKeys(password);
+    }
+
     private void fillIspUsername(String username) {
         waits.waitForElementToBeClickableAndClick(usernameFieldIsp);
         usernameFieldIsp.clear();
@@ -80,6 +104,53 @@ public class LoginPage extends BasePage<LoginPage> {
     public void loginToNetReveal(String username, String password, int tries) {
         fillUsernameAndPassword(username, password);
         loginButton.click();
+    }
+
+    public void loginWithSsoToNetReveal(String username, String password, int tries) {
+        iClickOnIdentityProviderRadioButton();
+        iClickOnStartSingleSignOnButton();
+        fillUsernameAndPassword(username, password);
+        ssoSignInButton.click();
+        iClickOnSendAnyway();
+    }
+
+
+    public void iClickOnSendAnyway() {
+        try {
+            // Czekamy, aż overlay / przycisk będzie widoczny
+            WebElement sendAnywayButton = wait.until(
+                    ExpectedConditions.visibilityOfElementLocated(
+                            By.xpath("//button[contains(text(),'Send anyway')]"))
+            );
+
+            // Obliczamy środek elementu
+            int offsetX = sendAnywayButton.getSize().getWidth() / 2;
+            int offsetY = sendAnywayButton.getSize().getHeight() / 2;
+
+            // Tworzymy akcje i klikamy w środek przycisku
+            Actions actions = new Actions(driver);
+            actions.moveToElement(sendAnywayButton, offsetX, offsetY)
+                    .click()
+                    .build()
+                    .perform();
+
+            // Opcjonalnie: mała pauza po kliknięciu
+            Thread.sleep(500);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new RuntimeException("Nie udało się kliknąć 'Send anyway'");
+        }
+    }
+
+    public void iClickOnIdentityProviderRadioButton() {
+        waits.waitForElementVisibility(ssoIdentityProviderRadioInput);
+        ssoIdentityProviderRadioInput.click();
+    }
+
+    public void iClickOnStartSingleSignOnButton() {
+        waits.waitForElementVisibility(ssoStartSingleSignOnButton);
+        ssoStartSingleSignOnButton.click();
     }
 
     private boolean wasLoginSuccessful() {

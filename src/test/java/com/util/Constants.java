@@ -52,7 +52,9 @@ public class Constants {
     public static final String sSvnVersionPropertiesDirectory = "http://svn.nest.internal/svn/norkom/NEST/Projects/aib__compliance_v9jboss/trunk/ConfigRepository";
 
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
+    public static final String sSsoUserDataAdminUsername = "ssoUserDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
+    public static final String sSsoUserDataAdminPassword = "ssoUserDataAdminPassword";
 
     public static final String sProjectName = "projectName";
     public static final String sUserDataDefaultPassword = "userDataDefaultPassword";

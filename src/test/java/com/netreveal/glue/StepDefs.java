@@ -69,10 +69,11 @@ public class StepDefs {
     }
 
     @Step
-    @When("^I log into NetReveal as \"(.*)\"$")
+    @When("I log into NetReveal as {string}")
     public void iLogIntoNetRevealAs(String userType) {
+        String isSsoEnabled = databaseDataHandler.getDateTimeOfLastQaBuild();
         simpleSupport = new SimpleSupport();
-        simpleSupport.getLoginHelper().iLogIntoNetRevealAs(userType, loginPage);
+        simpleSupport.getLoginHelper().iLogIntoNetRevealAs(userType, loginPage, true);
     }
 
     @When("I find and store the date of the last QA build")

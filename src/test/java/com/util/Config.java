@@ -391,12 +391,20 @@ public class Config {
     }
 
 
-    public static String getUserDataAdminUsername() {
-        return getProperty(sUserDataAdminUsername, false);
+    public static String getUserDataAdminUsername(boolean ssoEnabled) {
+        if (!ssoEnabled) {
+            return getProperty(sUserDataAdminUsername, false);
+        } else {
+            return getProperty(sSsoUserDataAdminUsername, false);
+        }
     }
 
-    public static String getUserDataAdminPassword() {
-        return getProperty(sUserDataAdminPassword, false);
+    public static String getUserDataAdminPassword(boolean ssoEnabled) {
+        if (!ssoEnabled) {
+            return getProperty(sUserDataAdminPassword, false);
+        } else {
+            return getProperty(sSsoUserDataAdminPassword, false);
+        }
     }
 
     public static String getUserDataDefaultPassword() {
