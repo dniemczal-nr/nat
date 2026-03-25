@@ -61,6 +61,25 @@ public class TestDataHandler {
         return null;
     }
 
+    public String extractVersionFromPropertiesContent(String fileContent) {
+        Properties props = new Properties();
+        try (StringReader reader = new StringReader(fileContent)) {
+            props.load(reader);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        String appName = props.getProperty("application.name");
+        if (appName == null) {
+            return null;
+        }
+        Pattern pattern = Pattern.compile("R(\\d+(\\.\\d+)*)");
+        Matcher matcher = pattern.matcher(appName);
+        if (matcher.find()) {
+            return matcher.group(1);
+        }
+        return null;
+    }
+
     public NodeList readEntityTypeSpecFile(EntityType entityType) {
         try {
             DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();

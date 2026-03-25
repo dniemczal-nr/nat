@@ -16,6 +16,8 @@ public class Constants {
     public static final String sAppHostName = "appHostName";
     public static final String sAppPort = "appPort";
 
+    public static final String sAppServerPort = "appServerPort";
+
     public static final String sDefaultPropertyFilePath = "config/environment";
     public static final String sDefaultDBConnectionString = "dbConnectionString";
     public static final String sDBUsername = "dbUsername";

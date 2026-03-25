@@ -26,6 +26,7 @@ public class StepDefs {
     private SimpleSupport simpleSupport;
     private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+    private RemoteServerOperations remoteServerOperations = RemoteServerOperations.getInstance();
     private static final Logger logger = LogManager.getLogger();
     Utils utils = new Utils();
 

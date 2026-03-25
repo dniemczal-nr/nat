@@ -5,6 +5,9 @@
 Feature: Background - 04 - Open NetReveal Version Details page and store the details locally in file
 
   Scenario: Open NetReveal Version Details page and store the details locally in file
+    Given I set connection with UI server using proper method according to environment
+    And I set SFTP Channel connection with connected REMOTE server
+    And I get and store Client Version from UI server
     Given I open NetReveal Environment
     And I log into NetReveal as "admin"
     And I get and store in Scenario Container all currently NetReveal Version Details

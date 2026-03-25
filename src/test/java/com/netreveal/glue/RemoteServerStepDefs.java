@@ -78,6 +78,23 @@ public class RemoteServerStepDefs {
         }
     }
 
+    @Given("I set connection with UI server using proper method according to environment")
+    public void iSetConnectionWithUiServerUsingMethodAccordingToEnvironment() {
+        String connectionMethod = Config.getServerConnectingMethod();
+        if (connectionMethod.equals("password")) {
+            remoteServerOperations.setConnectionUsingPassword(Config.getAppHostUserName(),
+                    Config.getAppHostName(), Integer.parseInt(Config.getAppServerPort()),
+                    Config.getAppHostUserPassword());
+        } else if (connectionMethod.equals("key")) {
+            remoteServerOperations.setConnectionUsingSshKey(Config.getAppHostUserName(),
+                    Config.getAppHostName(), Integer.parseInt(Config.getAppServerPort()),
+                    Config.getServerPrivateKeyLocalPath(1));
+        } else {
+            logger.error("Connection method is not specified properly. Use 'serverConnectingMethod' variable"
+                    + " in <this_environment>.properties file to specify this.");
+        }
+    }
+
     @Given("I set connection with SMBD server using proper method according to environment")
     public void iSetConnectionWithSmbdServerUsingMethodAccordingToEnvironment() {
         String connectionMethod = Config.getServerConnectingMethod();
@@ -343,6 +360,14 @@ public class RemoteServerStepDefs {
                 Config.getAcquisitionFolderOnBatchServerPath());
         String newEndOfDay = utils.addDaysToDate(endOfDay.trim(), days, "yyyyMMdd");
         scenarioDataContainer.putValue("endofday", newEndOfDay);
+    }
+
+    @When("I get and store Client Version from UI server")
+    public void iGetAndStoreClientVersionFromUiServer() {
+        String fileContent = remoteServerOperations.readFileFromRemoteDirectory("base_config.properties",
+                "/opt/NetReveal_UI_1/conf");
+        String clientVersion = testDataHandler.extractVersionFromPropertiesContent(fileContent);
+        scenarioDataContainer.putValue("clientVersion", clientVersion);
     }
 
     @When("I change endofday value to stored CURRENTDAY value, increment it by {int} days and store")

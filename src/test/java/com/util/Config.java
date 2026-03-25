@@ -290,6 +290,10 @@ public class Config {
         return appPort != null ? appPort : getProperty(sAppPort, false);
     }
 
+    public static String getAppServerPort() {
+        return getProperty(sAppServerPort, false);
+    }
+
     public static String getRtServerHost() {
         return getProperty(sRtServerHost, false);
     }
