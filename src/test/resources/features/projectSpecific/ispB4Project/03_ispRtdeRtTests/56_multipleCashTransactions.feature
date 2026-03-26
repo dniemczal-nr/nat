@@ -28,6 +28,8 @@ Feature: Testing Multiple Cash Transactions Risk scenario
       | 00037   | H                 | KAFKA-REQUEST | 4     | C    |
       | 80030   | H                 | KAFKA-REQUEST | 4     | P    |
       | 80030   | H                 | KAFKA-REQUEST | 4     | C    |
+      | 80061   | H                 | KAFKA-REQUEST | 4     | P    |
+      | 80061   | H                 | KAFKA-REQUEST | 4     | C    |
 
 
 

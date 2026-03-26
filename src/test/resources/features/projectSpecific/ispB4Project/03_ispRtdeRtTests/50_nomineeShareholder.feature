@@ -35,3 +35,6 @@ Feature: Testing Nominee shareholder risk scenario
       | 80030   | Y              | KAFKA-REQUEST | 0     | P    |
       | 80030   | Y              | KAFKA-REQUEST | 0     | C    |
       | 80030   | N              | KAFKA-REQUEST | 0     | C    |
+      | 80061   | Y              | KAFKA-REQUEST | 0     | P    |
+      | 80061   | Y              | KAFKA-REQUEST | 0     | C    |
+      | 80061   | N              | KAFKA-REQUEST | 0     | C    |

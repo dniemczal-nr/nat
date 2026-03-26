@@ -16,24 +16,27 @@ Feature: Testing Economic group risk scenario
     And I assert that "Economic Group Risk" is contributing for saved customer with "<value>"
 
     Examples:
-      | orgUnit | ecGroup | expected      | value | Type |
-      | 80026   | 04      | KAFKA-REQUEST | 55000 | P    |
-      | 80026   | 04      | KAFKA-REQUEST | 55000 | C    |
-      | 80026   | 99      | KAFKA-REQUEST | 0     | P    |
-      | 80026   | 99      | KAFKA-REQUEST | 0     | C    |
-      | 80007   | 04      | KAFKA-REQUEST | 0     | P    |
-      | 80007   | 04      | KAFKA-REQUEST | 0     | C    |
-      | 80007   | 99      | KAFKA-REQUEST | 0     | P    |
-      | 80031   | 04      | KAFKA-REQUEST | 55000 | P    |
-      | 80031   | 04      | KAFKA-REQUEST | 55000 | C    |
-      | 80031   | 99      | KAFKA-REQUEST | 0     | P    |
-      | 00038   | 04      | KAFKA-REQUEST | 55000 | P    |
-      | 00038   | 04      | KAFKA-REQUEST | 55000 | C    |
-      | 00038   | 99      | KAFKA-REQUEST | 0     | P    |
-      | 80030   | 04      | KAFKA-REQUEST | 55000 | P    |
-      | 80030   | 04      | KAFKA-REQUEST | 55000 | C    |
-      | 80030   | 99      | KAFKA-REQUEST | 0     | P    |
-      | 00037   | 04      | KAFKA-REQUEST | 55000 | P    |
-      | 00037   | 04      | KAFKA-REQUEST | 55000 | C    |
-      | 00037   | 99      | KAFKA-REQUEST | 0     | P    |
+      | orgUnit | ecGroup | expected      | value  | Type |
+      | 80026   | 04      | KAFKA-REQUEST | 55000  | P    |
+      | 80026   | 04      | KAFKA-REQUEST | 55000  | C    |
+      | 80026   | 99      | KAFKA-REQUEST | 0      | P    |
+      | 80026   | 99      | KAFKA-REQUEST | 0      | C    |
+      | 80007   | 04      | KAFKA-REQUEST | 0      | P    |
+      | 80007   | 04      | KAFKA-REQUEST | 0      | C    |
+      | 80007   | 99      | KAFKA-REQUEST | 0      | P    |
+      | 80031   | 04      | KAFKA-REQUEST | 55000  | P    |
+      | 80031   | 04      | KAFKA-REQUEST | 55000  | C    |
+      | 80031   | 99      | KAFKA-REQUEST | 0      | P    |
+      | 00038   | 04      | KAFKA-REQUEST | 150000 | P    |
+      | 00038   | 04      | KAFKA-REQUEST | 150000 | C    |
+      | 00038   | 99      | KAFKA-REQUEST | 0      | P    |
+      | 80030   | 04      | KAFKA-REQUEST | 55000  | P    |
+      | 80030   | 04      | KAFKA-REQUEST | 55000  | C    |
+      | 80030   | 99      | KAFKA-REQUEST | 0      | P    |
+      | 00037   | 04      | KAFKA-REQUEST | 150000 | P    |
+      | 00037   | 04      | KAFKA-REQUEST | 150000 | C    |
+      | 00037   | 99      | KAFKA-REQUEST | 0      | P    |
+      | 80061   | 04      | KAFKA-REQUEST | 5100   | P    |
+      | 80061   | 04      | KAFKA-REQUEST | 5100   | C    |
+      | 80061   | 99      | KAFKA-REQUEST | 0      | P    |
 

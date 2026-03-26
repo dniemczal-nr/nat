@@ -17,13 +17,16 @@ Feature: Testing Residence risk scenario
     And I assert that "Residence Risk" is contributing for saved customer with "<value>"
 
     Examples:
-      | orgUnit | residenceCode | expected      | value | Type |
-      | 80026   | AF            | KAFKA-REQUEST | 0     | C    |
-      | 80026   | AF            | KAFKA-REQUEST | 55000 | P    |
-      | 80026   | FR            | KAFKA-REQUEST | 0     | P    |
-      | 80007   | AF            | KAFKA-REQUEST | 0     | C    |
-      | 80007   | AF            | KAFKA-REQUEST | 55000 | P    |
-      | 80007   | FR            | KAFKA-REQUEST | 0     | P    |
+      | orgUnit | residenceCode | expected      | value  | Type |
+      | 80026   | AF            | KAFKA-REQUEST | 0      | C    |
+      | 80026   | AF            | KAFKA-REQUEST | 55000  | P    |
+      | 80026   | FR            | KAFKA-REQUEST | 0      | P    |
+      | 80007   | AF            | KAFKA-REQUEST | 0      | C    |
+      | 80007   | AF            | KAFKA-REQUEST | 150000 | P    |
+      | 80007   | FR            | KAFKA-REQUEST | 0      | P    |
+      | 80061   | AF            | KAFKA-REQUEST | 0      | C    |
+      | 80061   | AF            | KAFKA-REQUEST | 150000 | P    |
+      | 80061   | FR            | KAFKA-REQUEST | 0      | P    |
 
 
 

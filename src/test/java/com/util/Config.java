@@ -272,25 +272,22 @@ public class Config {
         return getProperty(sMqServerHost, false);
     }
 
+    public static String getRtLbServerHost() {
+        return getProperty(sRtLbServerHost, false);
+    }
+
     public static String getFullHostname(String host) {
-        switch (host) {
-            case "BATCH":
-                return getBatchServerHost();
-            case "RTDE":
-                return getRtdeServerHost();
-            case "RT":
-                return getRtServerHost();
-            case "RT2":
-                return getRt2ServerHost();
-            case "UI":
-                return getUiServerHost();
-            case "UI2":
-                return getUi2ServerHost();
-            case "MQ":
-                return getMqServerHost();
-            default:
-                return null;
-        }
+        return switch (host) {
+            case "BATCH" -> getBatchServerHost();
+            case "RTDE" -> getRtdeServerHost();
+            case "RT" -> getRtServerHost();
+            case "RT2" -> getRt2ServerHost();
+            case "RT-LB" -> getRtLbServerHost();
+            case "UI" -> getUiServerHost();
+            case "UI2" -> getUi2ServerHost();
+            case "MQ" -> getMqServerHost();
+            default -> null;
+        };
     }
 
     public static String getMqChannel() {

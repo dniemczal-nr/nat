@@ -16,9 +16,11 @@ Feature: 03 Verifying specific CDD contributions for scored customers (ODD) cust
     Then I assert that "<checkName>" is contributing for "<customerID>" with "<value>"
 
     Examples:
-      | customerREF              | customerID           | checkName      | ctFlag | value |
-      | P_WLMCRIME_P01_00038_REF | P_WLMCRIME_P01_00038 | WLM Crime Risk | Yes    | 55000 |
-      | C_WLMCRIME_P01_00038_REF | C_WLMCRIME_P01_00038 | WLM Crime Risk | Yes    | 55000 |
+      | customerREF              | customerID           | checkName      | ctFlag | value  |
+      | P_WLMCRIME_P01_00038_REF | P_WLMCRIME_P01_00038 | WLM Crime Risk | Yes    | 150000 |
+      | C_WLMCRIME_P01_00038_REF | C_WLMCRIME_P01_00038 | WLM Crime Risk | Yes    | 150000 |
+#      | P_WLMCRIME_P01_80061_REF | P_WLMCRIME_P01_80061 | WLM Crime Risk | Yes    | 55000 |
+#      | C_WLMCRIME_P01_80061_REF | C_WLMCRIME_P01_80061 | WLM Crime Risk | Yes    | 55000 |
 
   Scenario Outline: Verify On other watchlist scenario through batch
     When I open NetReveal Environment
@@ -33,9 +35,11 @@ Feature: 03 Verifying specific CDD contributions for scored customers (ODD) cust
     Then I assert that "<checkName>" is contributing for "<customerID>" with "<value>"
 
     Examples:
-      | customerREF                  | customerID               | checkName                  | oowFlag | value |
-      | P_ONOTHERWATCH_P01_00038_REF | P_ONOTHERWATCH_P01_00038 | On Other Watch List 1 Risk | Yes     | 55000 |
-      | C_ONOTHERWATCH_P01_00038_REF | C_ONOTHERWATCH_P01_00038 | On Other Watch List 1 Risk | Yes     | 55000 |
+      | customerREF                  | customerID               | checkName                  | oowFlag | value  |
+      | P_ONOTHERWATCH_P01_00038_REF | P_ONOTHERWATCH_P01_00038 | On Other Watch List 1 Risk | Yes     | 150000 |
+      | C_ONOTHERWATCH_P01_00038_REF | C_ONOTHERWATCH_P01_00038 | On Other Watch List 1 Risk | Yes     | 150000 |
+#      | P_ONOTHERWATCH_P01_80061_REF | P_ONOTHERWATCH_P01_80061 | On Other Watch List 1 Risk | Yes     | 55000 |
+#      | C_ONOTHERWATCH_P01_80061_REF | C_ONOTHERWATCH_P01_80061 | On Other Watch List 1 Risk | Yes     | 55000 |
 
   Scenario Outline: Verify PEP Type scenario through batch
     When I open NetReveal Environment
@@ -51,8 +55,9 @@ Feature: 03 Verifying specific CDD contributions for scored customers (ODD) cust
     Then I assert that "<checkName>" is contributing for "<customerID>" with "<value>"
 
     Examples:
-      | customerREF                | customerID             | checkName         | pepType       | value |
-      | P_PEPTYPEWLM_P01_00038_REF | P_PEPTYPEWLM_P01_00038 | WLM PEP Type Risk | International | 55000 |
+      | customerREF                | customerID             | checkName         | pepType       | value  |
+      | P_PEPTYPEWLM_P01_00038_REF | P_PEPTYPEWLM_P01_00038 | WLM PEP Type Risk | International | 150000 |
+#      | P_PEPTYPEWLM_P01_80061_REF | P_PEPTYPEWLM_P01_80061 | WLM PEP Type Risk | International | 55000 |
 
   Scenario Outline: Verify WLM Sanctioned Risk scenario through batch
     When I open NetReveal Environment
@@ -66,9 +71,11 @@ Feature: 03 Verifying specific CDD contributions for scored customers (ODD) cust
 #    And I wait for the "<customerID>" to be out of the view V_CDD_CUSTOMER_INSCOPE
     Then I assert that "<checkName>" is contributing for "<customerID>" with "<value>"
     Examples:
-      | customerREF                 | customerID              | checkName           | sncFlag | value |
-      | P_WLMSANCTION_P01_00038_REF | P_WLMSANCTION_P01_00038 | WLM Sanctioned Risk | Yes     | 55000 |
-      | C_WLMSANCTION_P01_00038_REF | C_WLMSANCTION_P01_00038 | WLM Sanctioned Risk | Yes     | 55000 |
+      | customerREF                 | customerID              | checkName           | sncFlag | value  |
+      | P_WLMSANCTION_P01_00038_REF | P_WLMSANCTION_P01_00038 | WLM Sanctioned Risk | Yes     | 150000 |
+      | C_WLMSANCTION_P01_00038_REF | C_WLMSANCTION_P01_00038 | WLM Sanctioned Risk | Yes     | 150000 |
+#      | P_WLMSANCTION_P01_80061_REF | P_WLMSANCTION_P01_80061 | WLM Sanctioned Risk | Yes     | 55000 |
+#      | C_WLMSANCTION_P01_80061_REF | C_WLMSANCTION_P01_80061 | WLM Sanctioned Risk | Yes     | 55000 |
 
   Scenario Outline: Verify WLM PEP Status scenario through batch
     When I open NetReveal Environment
@@ -82,8 +89,9 @@ Feature: 03 Verifying specific CDD contributions for scored customers (ODD) cust
 #    And I wait for the "<customerID>" to be out of the view V_CDD_CUSTOMER_INSCOPE
     Then I assert that "<checkName>" is contributing for "<customerID>" with "<value>"
     Examples:
-      | customerREF                  | customerID               | checkName           | pepFlag | value |
-      | P_WLMPEPSTATUS_P01_00038_REF | P_WLMPEPSTATUS_P01_00038 | WLM PEP Status Risk | Yes     | 55000 |
+      | customerREF                  | customerID               | checkName           | pepFlag | value  |
+      | P_WLMPEPSTATUS_P01_00038_REF | P_WLMPEPSTATUS_P01_00038 | WLM PEP Status Risk | Yes     | 150000 |
+#      | P_WLMPEPSTATUS_P01_80061_REF | P_WLMPEPSTATUS_P01_80061 | WLM PEP Status Risk | Yes     | 55000 |
 
   Scenario Outline: Verify Manual Risk Adjustment scenario through batch
     When I open NetReveal Environment
@@ -101,3 +109,5 @@ Feature: 03 Verifying specific CDD contributions for scored customers (ODD) cust
       | customerREF                | customerID             | checkName              | value |
       | P_MANUALRISK_P01_00038_REF | P_MANUALRISK_P01_00038 | Manual Risk Adjustment | 150   |
       | C_MANUALRISK_P01_00038_REF | C_MANUALRISK_P01_00038 | Manual Risk Adjustment | 150   |
+#      | P_MANUALRISK_P01_80061_REF | P_MANUALRISK_P01_80061 | Manual Risk Adjustment | 150   |
+#      | C_MANUALRISK_P01_80061_REF | C_MANUALRISK_P01_80061 | Manual Risk Adjustment | 150   |

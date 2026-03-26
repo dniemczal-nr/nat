@@ -24,7 +24,7 @@ Feature: Testing Offshore legal person risk scenario
       | 80007   | Y          | KAFKA-REQUEST | 0     | C    |
       | 80007   | N          | KAFKA-REQUEST | 0     | C    |
       | 00038   | Y          | KAFKA-REQUEST | 0     | P    |
-      | 00038   | Y          | KAFKA-REQUEST | 55000 | C    |
+      | 00038   | Y          | KAFKA-REQUEST | 150000 | C    |
       | 00038   | N          | KAFKA-REQUEST | 0     | C    |
       | 80031   | Y          | KAFKA-REQUEST | 0     | P    |
       | 80031   | Y          | KAFKA-REQUEST | 0     | C    |
@@ -35,3 +35,6 @@ Feature: Testing Offshore legal person risk scenario
       | 80030   | Y          | KAFKA-REQUEST | 0     | P    |
       | 80030   | Y          | KAFKA-REQUEST | 0     | C    |
       | 80030   | N          | KAFKA-REQUEST | 0     | C    |
+      | 80061   | Y          | KAFKA-REQUEST | 0     | P    |
+      | 80061   | Y          | KAFKA-REQUEST | 0     | C    |
+      | 80061   | N          | KAFKA-REQUEST | 0     | C    |

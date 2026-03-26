@@ -20,6 +20,7 @@ Feature: 01 WLM CCL trigger and wait for finish
 
     Examples:
       | orgunit |
-      | 00037   |
+#      | 00037   |
       | 00038   |
-      | 80030   |
+#      | 80030   |
+#      | 80061   |

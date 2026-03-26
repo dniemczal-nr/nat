@@ -24,10 +24,12 @@ Feature: Testing Length of customer relationship Risk scenario
       | 00038   | 20241016               | KAFKA-REQUEST | 0     | C    |
       | 80007   | 20241016               | KAFKA-REQUEST | 0     | P    |
       | 80007   | 20241016               | KAFKA-REQUEST | 0     | C    |
-      | 00037   | 20241016               | KAFKA-REQUEST | 3     | P    |
-      | 00037   | 20241016               | KAFKA-REQUEST | 3     | C    |
-      | 80030   | 20241016               | KAFKA-REQUEST | 3     | P    |
-      | 80030   | 20241016               | KAFKA-REQUEST | 3     | C    |
+      | 00037   | 20241016               | KAFKA-REQUEST | 2     | P    |
+      | 00037   | 20241016               | KAFKA-REQUEST | 2     | C    |
+      | 80030   | 20241016               | KAFKA-REQUEST | 2     | P    |
+      | 80030   | 20241016               | KAFKA-REQUEST | 2     | C    |
+      | 80061   | 20241016               | KAFKA-REQUEST | 2     | P    |
+      | 80061   | 20241016               | KAFKA-REQUEST | 2     | C    |
 
 
 

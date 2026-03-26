@@ -4,7 +4,7 @@
 @IspRtdeRt
 @14noPrepaidCards
 
-Feature: Testing Second level SAR risk scenario
+Feature: Testing Number of prepaid cards Risk scenario
 
   Scenario Outline: I send an OB message and verify Second level SAR risk cdd scenario
     When I prepare a message an onboarding message for orgUnit "<orgUnit>" and save customer id
@@ -35,6 +35,9 @@ Feature: Testing Second level SAR risk scenario
       | 00037   | 0           | KAFKA-REQUEST | 0     | P    |
       | 00037   | 3           | KAFKA-REQUEST | 1     | P    |
       | 00037   | 5           | KAFKA-REQUEST | 1     | C    |
+      | 80061   | 0           | KAFKA-REQUEST | 0     | P    |
+      | 80061   | 3           | KAFKA-REQUEST | 1     | P    |
+      | 80061   | 5           | KAFKA-REQUEST | 1     | C    |
 
 
 

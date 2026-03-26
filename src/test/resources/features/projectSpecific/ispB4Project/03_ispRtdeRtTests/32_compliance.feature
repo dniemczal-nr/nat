@@ -41,6 +41,10 @@ Feature: Testing Compliance risk scenario
       | 00037   | 0          | KAFKA-REQUEST | 0     | C    |
       | 00037   | 1          | KAFKA-REQUEST | 0     | P    |
       | 00037   | 0          | KAFKA-REQUEST | 0     | P    |
+      | 80061   | 1          | KAFKA-REQUEST | 0     | C    |
+      | 80061   | 0          | KAFKA-REQUEST | 0     | C    |
+      | 80061   | 1          | KAFKA-REQUEST | 0     | P    |
+      | 80061   | 0          | KAFKA-REQUEST | 0     | P    |
 
 
 

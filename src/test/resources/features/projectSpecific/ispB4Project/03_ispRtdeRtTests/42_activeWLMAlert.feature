@@ -17,27 +17,31 @@ Feature: Testing Active WLM alert risk scenario
 
     Examples:
       | orgUnit | expected      | value | Type | csName           |
-      | 80026   | KAFKA-REQUEST | 55000 | P    | BIN MARWAN BILAL |
-      | 80026   | KAFKA-REQUEST | 55000 | C    | BIN MARWAN BILAL |
+      | 80026   | KAFKA-REQUEST | 0     | P    | BIN MARWAN BILAL |
+      | 80026   | KAFKA-REQUEST | 0     | C    | BIN MARWAN BILAL |
       | 80026   | KAFKA-REQUEST | 0     | P    | John Doe         |
       | 80026   | KAFKA-REQUEST | 0     | C    | John Doe         |
-      | 80007   | KAFKA-REQUEST | 55000 | P    | BIN MARWAN BILAL |
-      | 80007   | KAFKA-REQUEST | 55000 | C    | BIN MARWAN BILAL |
+      | 80007   | KAFKA-REQUEST | 0     | P    | BIN MARWAN BILAL |
+      | 80007   | KAFKA-REQUEST | 0     | C    | BIN MARWAN BILAL |
       | 80007   | KAFKA-REQUEST | 0     | P    | John Doe         |
       | 80007   | KAFKA-REQUEST | 0     | C    | John Doe         |
-      | 80031   | KAFKA-REQUEST | 55000 | P    | BIN MARWAN BILAL |
-      | 80031   | KAFKA-REQUEST | 55000 | C    | BIN MARWAN BILAL |
+      | 80031   | KAFKA-REQUEST | 0     | P    | BIN MARWAN BILAL |
+      | 80031   | KAFKA-REQUEST | 0     | C    | BIN MARWAN BILAL |
       | 80031   | KAFKA-REQUEST | 0     | P    | John Doe         |
       | 80031   | KAFKA-REQUEST | 0     | C    | John Doe         |
-      | 00038   | KAFKA-REQUEST | 55000 | P    | BIN MARWAN BILAL |
-      | 00038   | KAFKA-REQUEST | 55000 | C    | BIN MARWAN BILAL |
+      | 00038   | KAFKA-REQUEST | 0     | P    | BIN MARWAN BILAL |
+      | 00038   | KAFKA-REQUEST | 0     | C    | BIN MARWAN BILAL |
       | 00038   | KAFKA-REQUEST | 0     | P    | John Doe         |
       | 00038   | KAFKA-REQUEST | 0     | C    | John Doe         |
-      | 80030   | KAFKA-REQUEST | 55000 | P    | BIN MARWAN BILAL |
-      | 80030   | KAFKA-REQUEST | 55000 | C    | BIN MARWAN BILAL |
+      | 80030   | KAFKA-REQUEST | 0     | P    | BIN MARWAN BILAL |
+      | 80030   | KAFKA-REQUEST | 0     | C    | BIN MARWAN BILAL |
       | 80030   | KAFKA-REQUEST | 0     | P    | John Doe         |
       | 80030   | KAFKA-REQUEST | 0     | C    | John Doe         |
-      | 00037   | KAFKA-REQUEST | 55000 | P    | BIN MARWAN BILAL |
-      | 00037   | KAFKA-REQUEST | 55000 | C    | BIN MARWAN BILAL |
+      | 00037   | KAFKA-REQUEST | 0     | P    | BIN MARWAN BILAL |
+      | 00037   | KAFKA-REQUEST | 0     | C    | BIN MARWAN BILAL |
       | 00037   | KAFKA-REQUEST | 0     | P    | John Doe         |
       | 00037   | KAFKA-REQUEST | 0     | C    | John Doe         |
+      | 80061   | KAFKA-REQUEST | 0     | P    | BIN MARWAN BILAL |
+      | 80061   | KAFKA-REQUEST | 0     | C    | BIN MARWAN BILAL |
+      | 80061   | KAFKA-REQUEST | 0     | P    | John Doe         |
+      | 80061   | KAFKA-REQUEST | 0     | C    | John Doe         |

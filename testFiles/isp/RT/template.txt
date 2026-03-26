@@ -150,6 +150,7 @@
             <OffshoreLegalPerson></OffshoreLegalPerson>
             <MultipleCashTransactions></MultipleCashTransactions>
             <SecondLevelSARDate></SecondLevelSARDate>
+            <LeiCode></LeiCode>
         </txn>
     </Data>
 </Message>
