@@ -37,5 +37,5 @@ Feature: WLM workflow - 1171d - Alert - WLM Investigator can perform "Refer" act
 
     Examples:
       | user  | userFullName | action | initStatus | toStatus |
-      #| autotests_wlminvestigator | autotest wlm investigator | Refer  | New        | Referred |
+#    #  | autotests_wlminvestigator | autotest wlm investigator | Refer  | New        | Referred |
       | admin | System User  | Refer  | New        | Referred |

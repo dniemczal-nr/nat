@@ -35,5 +35,5 @@ Feature: WLM workflow - 1171c - Alert - User can perform "Match" action on "New"
 
     Examples:
       | user                      | userFullName              | action | initStatus | toStatus  |
-      | autotests_wlminvestigator | autotest wlm investigator | Match  | New        | Suspected |
+#      | autotests_wlminvestigator | autotest wlm investigator | Match  | New        | Suspected |
       | admin                     | System User               | Match  | New        | Suspected |

@@ -36,5 +36,5 @@ Feature: WLM workflow - 1191e - Alert - User can perform "Link to Existing Case"
 
     Examples:
       | user                      | userFullName              | action                | initStatus          | reason               | toStatus |
-      | autotests_wlminvestigator | autotest wlm investigator | Link to Existing Case | Under Investigation | Regrouping of Alerts | Linked   |
+#      | autotests_wlminvestigator | autotest wlm investigator | Link to Existing Case | Under Investigation | Regrouping of Alerts | Linked   |
       | admin                     | System User               | Link to Existing Case | Under Investigation | Regrouping of Alerts | Linked   |

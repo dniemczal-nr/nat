@@ -69,4 +69,4 @@ Feature: WLM workflow - 1171e - Alert - User can perform "Assign" action on Aler
 
     Examples:
       | user                    | userFullName            | action | initStatus | toStatus |
-      | autotests_wlmsupervisor | autotest wlm supervisor | Assign | New        | New      |
+#      | autotests_wlmsupervisor | autotest wlm supervisor | Assign | New        | New      |

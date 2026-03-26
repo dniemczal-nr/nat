@@ -40,5 +40,5 @@ Feature: WLM workflow - 1180c - Alert - User can perform "Disprove" action on "S
 
     Examples:
       | user  | userFullName | action   | initStatus | toStatus  |
-      #| autotests_wlminvestigator | autotest wlm investigator | Disprove | Suspected  | Disproved |
+      ##| autotests_wlminvestigator | autotest wlm investigator | Disprove | Suspected  | Disproved |
       | admin | System User  | Disprove | Suspected  | Disproved |

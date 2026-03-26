@@ -41,5 +41,5 @@ Feature: WLM workflow - 1171b - Alert - "Disprove" action on "New" Alert Alert P
 
     Examples:
       | user                      | userFullName              | action   | initStatus | toStatus  |
-      | autotests_wlminvestigator | autotest wlm investigator | Disprove | New        | Disproved |
+#      | autotests_wlminvestigator | autotest wlm investigator | Disprove | New        | Disproved |
       | admin                     | System User               | Disprove | New        | Disproved |

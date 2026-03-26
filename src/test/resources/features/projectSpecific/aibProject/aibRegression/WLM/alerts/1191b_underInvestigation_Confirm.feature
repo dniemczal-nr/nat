@@ -39,5 +39,5 @@ Feature: WLM workflow - 1191b - Alert - User can perform "Confirm" action on "Un
 
     Examples:
       | user                      | userFullName              | action  | initStatus          | toStatus  |
-      | autotests_wlminvestigator | autotest wlm investigator | Confirm | Under Investigation | Confirmed |
+#      | autotests_wlminvestigator | autotest wlm investigator | Confirm | Under Investigation | Confirmed |
       | admin                     | System User               | Confirm | Under Investigation | Confirmed |

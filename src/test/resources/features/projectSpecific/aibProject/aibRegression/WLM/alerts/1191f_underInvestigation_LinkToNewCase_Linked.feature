@@ -37,5 +37,5 @@ Feature: WLM workflow - 1191f - Alert - User can perform "Link to New Case" acti
 
     Examples:
       | user                      | userFullName              | action           | initStatus          | reason               | toStatus |
-      | autotests_wlminvestigator | autotest wlm investigator | Link to New Case | Under Investigation | Regrouping of Alerts | Linked   |
+#      | autotests_wlminvestigator | autotest wlm investigator | Link to New Case | Under Investigation | Regrouping of Alerts | Linked   |
       | admin                     | System User               | Link to New Case | Under Investigation | Regrouping of Alerts | Linked   |

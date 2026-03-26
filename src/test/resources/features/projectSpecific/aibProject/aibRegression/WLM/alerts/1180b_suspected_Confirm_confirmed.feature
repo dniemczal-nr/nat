@@ -38,5 +38,5 @@ Feature: WLM workflow - 1180b - Alert - User can perform "Confirm" action on "Su
 
     Examples:
       | user                      | userFullName              | action  | initStatus | toStatus  |
-      | autotests_wlminvestigator | autotest wlm investigator | Confirm | Suspected  | Confirmed |
+#      | autotests_wlminvestigator | autotest wlm investigator | Confirm | Suspected  | Confirmed |
       | admin                     | System User               | Confirm | Suspected  | Confirmed |

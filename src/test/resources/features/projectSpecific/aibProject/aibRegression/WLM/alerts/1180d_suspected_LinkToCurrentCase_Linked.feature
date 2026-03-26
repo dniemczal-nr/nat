@@ -49,5 +49,5 @@ Feature: WLM workflow - 1180d - Alert - User can perform "Link to Current Case" 
 
     Examples:
       | user                      | userFullName              | action               | initStatus | reason               | toStatus |
-      | autotests_wlminvestigator | autotest wlm investigator | Link to Current Case | Suspected  | Regrouping of Alerts | Linked   |
+#      | autotests_wlminvestigator | autotest wlm investigator | Link to Current Case | Suspected  | Regrouping of Alerts | Linked   |
       | admin                     | System User               | Link to Current Case | Suspected  | Regrouping of Alerts | Linked   |

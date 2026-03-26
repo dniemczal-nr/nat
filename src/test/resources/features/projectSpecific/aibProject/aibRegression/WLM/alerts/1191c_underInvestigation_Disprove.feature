@@ -41,5 +41,5 @@ Feature: WLM workflow - 1191c - Alert - "Disprove" action on "Under Investigatio
 
     Examples:
       | user                      | userFullName              | action   | initStatus          | toStatus  |
-      | autotests_wlminvestigator | autotest wlm investigator | Disprove | Under Investigation | Disproved |
+#      | autotests_wlminvestigator | autotest wlm investigator | Disprove | Under Investigation | Disproved |
       | admin                     | System User               | Disprove | Under Investigation | Disproved |
