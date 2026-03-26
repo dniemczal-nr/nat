@@ -69,10 +69,10 @@ public class LoginPage extends BasePage<LoginPage> {
     }
 
     private void fillSsoUsernameAndPassword(String username, String password) {
-        logger.error("before wait");
+        logger.info("before wait");
         utils.takeScreenshotAndAttachToTheCurrentStep("before");
         waits.waitForElementVisibility(usernameField);
-        logger.error("after wait");
+        logger.info("after wait");
         utils.takeScreenshotAndAttachToTheCurrentStep("after");
         usernameField.clear();
         usernameField.sendKeys(username);
@@ -80,7 +80,7 @@ public class LoginPage extends BasePage<LoginPage> {
         waits.waitForElementToBeClickable(passwordField);
         passwordField.clear();
         passwordField.sendKeys(password);
-        logger.error("after all");
+        logger.info("after all");
         utils.takeScreenshotAndAttachToTheCurrentStep("all");
     }
 
@@ -118,7 +118,7 @@ public class LoginPage extends BasePage<LoginPage> {
     public void loginWithSsoToNetReveal(String username, String password) {
         iClickOnIdentityProviderRadioButton();
         iClickOnStartSingleSignOnButton();
-        logger.error("after singlesign");
+        logger.info("after singlesign");
         utils.takeScreenshotAndAttachToTheCurrentStep("after singlesign");
         utils.waitFor("4");
         fillSsoUsernameAndPassword(username, password);
