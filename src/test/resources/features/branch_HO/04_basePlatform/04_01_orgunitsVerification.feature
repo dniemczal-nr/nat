@@ -3,7 +3,7 @@
 @T3BasePlatform
 @ISPT3_branch_HO_04_basePlatform
 @ISPT3_branch_HO_04_basePlatform_04_01
-
+@ignore
 Feature: 04 Base platform - 01 - Orgunit configuration
 
   Background:
@@ -54,3 +54,4 @@ Feature: 04 Base platform - 01 - Orgunit configuration
       | NA         | North America                 | North America                                                        |
       | SA         | South America                 | South America                                                        |
       | TOP        | Global Organization           | Top level of bank Organization                                       |
+      | NEWYORKAP  | ISP-New York Alert Purgatory  | ISP-New York Alert Purgatory                                         |

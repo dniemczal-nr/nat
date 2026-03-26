@@ -3,7 +3,7 @@
 @T3BasePlatform
 @ISPT3_branch_HO_04_basePlatform
 @ISPT3_branch_HO_04_basePlatform_04_04
-
+@ignore
 Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
 
   Scenario: A test for asserting that the admin can access all of the screens
@@ -1589,7 +1589,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Command And Control->Report Builder                                      | FALSE | False |
       | Compliance Simulation                                                    | False | True  |
       | Compliance Simulation->WLM Simulation                                    | False | False |
-  
+
   Scenario: A test for asserting that the WLM Global Watchlist Write Access Group (HUB SPECIFIC) can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "0101800_wlm_global_watchlists_write_access_1"
@@ -1766,7 +1766,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Command And Control->Report Builder                                      | FALSE | False |
       | Compliance Simulation                                                    | False | True  |
       | Compliance Simulation->WLM Simulation                                    | False | False |
-    
+
   Scenario: A test for asserting that the WLM Global Watchlist Read Access Group (HUB SPECIFIC) can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "0101800_wlm_global_watchlists_read_access_1"

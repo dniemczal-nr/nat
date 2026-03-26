@@ -1,0 +1,19 @@
+EU_Frozen Detection check ISP Amsterdam
+Check Name	Delta Entity Subject Name against EU Frozen ISP Amsterdam
+Description	Delta Entities Subject Name matches against EU Frozen ISP Amsterdam
+Data Source Conditions	Check all entries in the Subject data source where the data source field delta_record_flag is equal to the value Y
+and the data source field orgunit_isp_amsterdam is equal to true
+Check Reason	ISP Internal
+List Checks	Generate an alert when
+ 	there is an entry in the EU_Frozen list where
+ 	and the index EU_frozen_name_Full has a(n) Fuzzy Match >= 85% with the data source field subject_name
+ 	OR
+ 	Generate an alert when
+ 	there is an entry in the EU_Frozen list where
+ 	and the index EU_frozen_Alias_Full has a(n) Fuzzy Match >= 85% with the data source field subject_name
+Exceptions	Do not generate an alert when
+ 	there is an entry in the EU Frozen Exclusion List list where
+ 	the index EU_Frozen_Organisation is equal to the data source field organization
+ 	and the index EU_Frozen_subject_id_idx is equal to the data source field subject_id 
+ 	and the index EU_Frozen_Customer_name_idx is equal to the data source field subject_name
+ 	and the index EU_Frozen_Exclusion_ID_idx is equal to a match of the EU_Frozen list check for the index EU_Frozen_ID_idx 

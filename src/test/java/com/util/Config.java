@@ -1,47 +1,16 @@
 package com.util;
 
-import java.io.File;
-import java.net.MalformedURLException;
-import java.net.URL;
-import java.net.URLClassLoader;
-import java.util.Locale;
 import java.util.ResourceBundle;
 
 import static com.util.Constants.*;
 
 public class Config {
 
-    private static final String appPort = System.getProperty(appPortKey, sDefaultAppPort);
     private static final String appTestEnvironment = System.getProperty(appTestEnvironmentKey, sDefaultTestEnvironment);
-    private static String properties = System.getProperty(propertyFileKey, sDefaultPropertyFilePath);
     private static ResourceBundle bundle;
 
-    public static void setCustomPropertiesFileName() {
-        String customPropertiesFilePath = "src/test/resources/config/";
-        if (!appTestEnvironment.equals(sDefaultTestEnvironment)) {
-            properties = customPropertiesFilePath + "environment_" + appTestEnvironment;
-        }
-    }
-
     private static ResourceBundle getResourceBundle() {
-        setCustomPropertiesFileName();
-        System.out.println("Loading Properties File: '" + properties + "'");
-        if (properties.equals(sDefaultPropertyFilePath)) {
-            return ResourceBundle.getBundle(properties);
-        } else {
-            String fileName = properties.substring(properties.lastIndexOf('/') + 1);
-            fileName = fileName.split(".properties")[0];
-            String path = properties.split(fileName)[0];
-            ClassLoader loader = null;
-            try {
-                URL[] urls = {new File(path).toURI().toURL()};
-                loader = new URLClassLoader(urls);
-            } catch (MalformedURLException e) {
-                e.printStackTrace();
-            }
-            assert loader != null;
-            return ResourceBundle.getBundle(fileName, Locale.getDefault(), loader);
-        }
+        return ResourceBundle.getBundle("config/environment");
     }
 
     public static String getSmbdTransactionDirectory() {
@@ -54,6 +23,7 @@ public class Config {
             bundle = getResourceBundle();
         }
         value = bundle.getString(s);
+        value = value.replace("${application.environment}", appTestEnvironment);
         System.out.println("Property Loaded: '" + s + "=" + value + "'");
         return value;
     }
@@ -147,13 +117,7 @@ public class Config {
     }
 
     public static String getAppPort() {
-        String port;
-        if (properties.equals(sDefaultPropertyFilePath)) {
-            port = appPort;
-        } else {
-            port = getProperty(appPortKey);
-        }
-        return port;
+        return getProperty(appPortKey);
     }
 
     public static String getSvnUsername() {
@@ -174,10 +138,6 @@ public class Config {
 
     public static String getSvnRealTimeTestMessagesDirectory() {
         return sSvnRealTimeTestMessagesDirectory;
-    }
-
-    public static String getUserDataAdminUsername() {
-        return getProperty(sUserDataAdminUsername);
     }
 
     public static String getUserDataAdminPassword() {
@@ -248,12 +208,17 @@ public class Config {
         return getProperty(sMqServerHost);
     }
 
+    public static String getRtLbServerHost() {
+        return getProperty(sRtLbServerHost);
+    }
+
     public static String getFullHostname(String host) {
         return switch (host) {
             case "BATCH" -> getBatchServerHost();
             case "RTDE" -> getRtdeServerHost();
             case "RT" -> getRtServerHost();
             case "RT2" -> getRt2ServerHost();
+            case "RT-LB" -> getRtLbServerHost();
             case "UI" -> getUiServerHost();
             case "UI2" -> getUi2ServerHost();
             case "MQ" -> getMqServerHost();
@@ -285,10 +250,6 @@ public class Config {
         return getProperty(sWlmImiCibOutputOneIsoQueueName);
     }
 
-    public static String getWlmImiCibOutputTwoIsoQueueName() {
-        return getProperty(sWlmImiCibOutputTwoIsoQueueName);
-    }
-
     public static String getWlmHoInputQueueName() {
         return getProperty(sWlmHoInputQueueName);
     }
@@ -303,10 +264,6 @@ public class Config {
 
     public static String getWlmHoOutputOneQueueName() {
         return getProperty(sWlmHoOutputOneQueueName);
-    }
-
-    public static String getWlmImiCibOutputTwoQueueName() {
-        return getProperty(sWlmImiCibOutputTwoQueueName);
     }
 
     public static String getCusRomOneQueueName() {
@@ -368,12 +325,8 @@ public class Config {
     public static String getWlmHoInputIsoQueueName() {
         return getProperty(sWlmHOInputIsoQueueName);
     }
-    
+
     public static String getWlmHoOutputOneIsoQueueName() {
         return getProperty(sWlmHOOutputOneIsoQueueName);
-    }
-
-    public static String getWlmHoOutputTwoIsoQueueName() {
-        return getProperty(sWlmHOOutputTwoIsoQueueName);
     }
 }

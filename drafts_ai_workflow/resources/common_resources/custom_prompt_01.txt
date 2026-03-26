@@ -1,0 +1,10 @@
+You have the information about message format and the data present on the infolist. Besides that You will find organization units below. Please analyze the check below and provide the list of test cases in your answer. Focus on all conditions except for exclusion (all that make sense). Also don't bother with creating threshhold testing on algorithms, because they have additional conditions tested elswhere. Answer with the list only: it should contain test case name (check name + P/N + number), like this:
+Envelope test names in curly brackets
+```
+	1. {10_0_1_P_01} – Alias=Jane, Name=Enoch,Delta_record_flag=Y,organization=12345678
+	2. {10_0_1_P_02} – Aliast=Gnome,Name=Hubert,Delta…
+```
+<organization> tag should correspond to orgunit list attached below. Based on that, given labels are triggered in a check (isp-ho orgunit label for example)
+Do not go outside of this specific check. All of checks will be provided in separate prompts, therefore don't invent anything else. So for example: for head_office orgunit use orgunit like 0306900000
+So explicitly state what organization code into organization tag. If You want orgunit_isp_head_office to be true You must use organization code with HO Perimiter check from the table!
+It is crucial that You put each test description in a single line like in the example.

@@ -48,7 +48,7 @@ Feature: 05 TF Alert HO Workflows - 027 - Unlink on Linked TF alert
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
     @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
-  Scenario Outline: Testing Propose true hit action with a user with sufficient permissions (permission test)
+  Scenario Outline: Testing Unlink action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I click on menu button
     And I open menu item: "Group Work->All Alerts"

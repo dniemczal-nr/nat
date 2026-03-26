@@ -5,6 +5,7 @@
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_02_imiCib_07
   # DEL-07 Chapter: 2.5.3.8 - Only a partial test, to be tested manually
   # Can be done by NM L1 Analyst Maker, Checker, Supervisor, L2 FIUAC HO, L3 AML Officer
+  @ignore
 Feature: 05 SP Alert IC Workflows - 07 - Outcome on any S&P alert functionality
 
   Background:

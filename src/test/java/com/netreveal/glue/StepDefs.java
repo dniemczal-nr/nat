@@ -56,12 +56,6 @@ public class StepDefs {
         simpleSupport.getLoginHelper().iLogIntoNetRevealAs(userType, loginPage);
     }
 
-    @When("Try adding note using genai")
-    public void tryAddingNoteUsingGenai() {
-        mainMenuPage = MainMenuPage.initMainMenuPage();
-        mainMenuPage.addNoteMalformed();
-    }
-
     @Step
     @When("^I am on Main Menu")
     public void iAmOnMainMenu() {

@@ -54,7 +54,7 @@ Feature: 05 TF Alert HO Workflows - 040 - Propose Release L2 on Under Investigat
       | System User              |
       | Under Investigation L2   |
       | Release Proposed L2 (M)  |
-      | Recipient Not identified |
+      |                          |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full

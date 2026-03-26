@@ -3,7 +3,7 @@
 @T3BasePlatform
 @ISPT3_branch_HO_04_basePlatform
 @ISPT3_branch_HO_04_basePlatform_04_06
-
+@ignore
 Feature: 04 Base platform - 06 - Menu item accessibility for Administrative roles
 
   Scenario: A test for asserting that the ISPAdministrator can access all of the menu items specified

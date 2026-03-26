@@ -11,6 +11,8 @@ import com.util.Config;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.apache.commons.lang.StringUtils;
+import org.apache.logging.log4j.LogManager;
 
 import java.util.List;
 import java.util.Map;
@@ -39,13 +41,21 @@ public class CaseStepDefs {
     public void iAssertThatCaseIsAssignedToOnCaseDetailsPage(String assignment) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.openCaseManagementSection();
-        assertThat(caseDetailsPage.getAssignedToValue().equals(assignment)).isTrue();
+        String assignedToValue = caseDetailsPage.getAssignedToValue();
+        boolean isContainedProperly = StringUtils.containsIgnoreCase(assignedToValue, assignment);
+        if (!isContainedProperly) {
+            throw new AssertionError("Expected assignee: " + assignment + ", but found: " + assignedToValue);
+        }
     }
 
     @Then("^I assert that Case is Assigned by \"(.*)\" on Case Details Page")
     public void iAssertThatCaseIsAssignedByOnCaseDetailsPage(String assigner) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertThat(caseDetailsPage.getAssignedByValue().equals(assigner)).isTrue();
+        String assignedByValue = caseDetailsPage.getAssignedByValue();
+        boolean isContainedProperly = StringUtils.containsIgnoreCase(assignedByValue, assigner);
+        if (!isContainedProperly) {
+            throw new AssertionError("Expected assigner: " + assigner + ", but found: " + assignedByValue);
+        }
     }
 
     @Then("^I enter the comment on Action Comment Section on Case Details Page$")

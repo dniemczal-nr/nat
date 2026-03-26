@@ -571,7 +571,7 @@ public class RealtimeStepDefs {
             // DUMP TO CSV FILE
             boolean matchFound;
             boolean anyFails = false;
-            try (BufferedWriter writer = Files.newBufferedWriter(Paths.get("mxMessagesWithTrxIds.csv"))) {
+            try (BufferedWriter writer = Files.newBufferedWriter(Paths.get(numbersFile + "_results.csv"))) {
                 // Helper function for CSV escaping, defined as a lambda
                 java.util.function.Function<String, String> csvEscape = s -> {
                     if (s == null) return "";

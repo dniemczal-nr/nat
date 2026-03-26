@@ -7,6 +7,9 @@ import com.netreveal.support.Utils;
 import io.cucumber.java.After;
 import io.cucumber.java.Scenario;
 import io.qameta.allure.Attachment;
+import org.apache.logging.log4j.LogManager;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
 
 import java.io.File;
 import java.io.IOException;
@@ -33,9 +36,9 @@ public class Addons {
         if ((scenario.isFailed() && !scenario.getSourceTagNames().contains("@api"))
                 || scenario.getSourceTagNames().contains("@screenshot")) {
             try {
-                //byte[] screenshot = ((TakesScreenshot) get().getWebDriver())
-                //        .getScreenshotAs(OutputType.BYTES);
-                //scenario.attach(screenshot, "image/png", "Screenshot_" + scenario.getName());
+                byte[] screenshot = ((TakesScreenshot) get().getWebDriver())
+                        .getScreenshotAs(OutputType.BYTES);
+                scenario.attach(screenshot, "image/png", "Screenshot_" + scenario.getName());
                 byte[] source = get().getWebDriver().getPageSource().getBytes();
                 scenario.attach(source, "text/html", "PageSource_" + scenario.getName());
             } catch (Exception e) {
@@ -45,17 +48,25 @@ public class Addons {
     }
 
     public void isLockedEntityNotificationPresent(Scenario scenario) {
-        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
-        if (commonNetRevealPage.isEntityLockedNotificationPresent()) {
-            testDataHandler.createNewFile("./target/lockedEntities_" + Thread.currentThread().getName(),
-                    "/entityLocked.txt", utils.getTextWithUniqueTimestamp(scenario.getSourceTagNames()
-                            .toString()));
+        try {
+            commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+            if (commonNetRevealPage.isEntityLockedNotificationPresent()) {
+                testDataHandler.createNewFile("./target/lockedEntities_" + Thread.currentThread().getName(),
+                        "/entityLocked.txt", utils.getTextWithUniqueTimestamp(scenario.getSourceTagNames()
+                                .toString()));
+            }
+        } catch (Exception e) {
+            LogManager.getLogger().info("Unable to check locked entity notification");
         }
     }
 
     public void logOutUsingBrowser() {
-        loginPage = LoginPage.initLoginPage();
-        LoginPage.open(getLogoutURL());
+        try {
+            loginPage = LoginPage.initLoginPage();
+            LoginPage.open(getLogoutURL());
+        } catch (Exception e) {
+            LogManager.getLogger().info("Unable to log out using browser");
+        }
     }
 
     @After

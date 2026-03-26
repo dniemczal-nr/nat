@@ -1,0 +1,6 @@
+Prepare test message based on the test description, data from the infolist, message template. Answer with relevant xml only, like this:
+```
+<Message> . . .
+```
+Remember, there can be only one txn tag inside the MEssage. 
+Match organization based on the expected label/given test data. 
