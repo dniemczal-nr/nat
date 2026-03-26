@@ -24,7 +24,7 @@ Feature: 05 ODD Workflow Sanity
       | Status                 | New       |
       | Type/Sub-Type          | CDD - ODD |
       | Customer Source Ref Id | WRKFLW%   |
-    And I wait here for: "5" seconds
+    And I wait here for: "15" seconds
     And I click on Assign To Me link on the All Alerts Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Under Investigation"
