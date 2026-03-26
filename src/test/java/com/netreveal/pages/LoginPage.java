@@ -121,8 +121,10 @@ public class LoginPage extends BasePage<LoginPage> {
         logger.info("after singlesign");
         utils.takeScreenshotAndAttachToTheCurrentStep("after singlesign");
         utils.waitFor("4");
-        fillSsoUsernameAndPassword(username, password);
-        ssoSignInButton.click();
+        if (ssoSignInButton.isDisplayed()) {
+            fillSsoUsernameAndPassword(username, password);
+            ssoSignInButton.click();
+        }
         utils.waitFor("4");
         Actions actions = new Actions(driver);
         actions.sendKeys("thisisunsafe").perform();
