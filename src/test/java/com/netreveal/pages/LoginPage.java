@@ -121,7 +121,7 @@ public class LoginPage extends BasePage<LoginPage> {
         logger.info("after singlesign");
         utils.takeScreenshotAndAttachToTheCurrentStep("after singlesign");
         utils.waitFor("4");
-        if (ssoSignInButton.isDisplayed()) {
+        if (utils.isElementPresent(ssoSignInButton)) {
             fillSsoUsernameAndPassword(username, password);
             ssoSignInButton.click();
         }
