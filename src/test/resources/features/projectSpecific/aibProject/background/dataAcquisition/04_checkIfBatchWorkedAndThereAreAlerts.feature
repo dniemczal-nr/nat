@@ -5,6 +5,11 @@
 Feature: Check if initial CAT files Batch Acquisition is done and if WLM alerts associated with it exist in DB
 
   Background:
+    Given I set connection with UI server using proper method according to environment
+    And I set SFTP Channel connection with connected REMOTE server
+    And I get and store Client Version from UI server
+    And I open NetReveal Environment
+    And I log into NetReveal as "admin"
     Given I get and store in Scenario Container all currently NetReveal Version Details
 
   Scenario Outline: Check if initial CAT files Batch Acquisition is done and if WLM alerts associated with file ""<customersFileName>" taken from SVN exist in DB

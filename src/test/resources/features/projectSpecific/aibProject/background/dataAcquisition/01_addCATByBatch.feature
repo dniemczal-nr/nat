@@ -5,6 +5,11 @@
 Feature: Data Acquisition - 02 - Put CAT files to be processed by BatchBridge Data Acquisition
 
   Scenario Outline: Put CAT files to be processed by BatchBridge Data Acquisition
+    Given I set connection with UI server using proper method according to environment
+    And I set SFTP Channel connection with connected REMOTE server
+    And I get and store Client Version from UI server
+    And I open NetReveal Environment
+    And I log into NetReveal as "admin"
     Given I get and store in Scenario Container all currently NetReveal Version Details
     And I set connection with 1 BATCH server using proper method according to environment
     And I set SFTP Channel connection with connected REMOTE server
