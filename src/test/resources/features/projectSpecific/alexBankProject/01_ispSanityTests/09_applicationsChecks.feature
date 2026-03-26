@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@09appCheck" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@IspSanity
+@AbSanity
 @09appCheck
 
 Feature: 09 Checking the statuses of applications

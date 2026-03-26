@@ -2,7 +2,7 @@
 
 @NetReveal
 @NetRevealSanity
-@IspSanity
+@AbSanity
 @IspObMessage
 @12RTSanity
 

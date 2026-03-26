@@ -2,7 +2,7 @@
 
 @NetReveal
 @NetRevealSanity
-@IspSanity
+@AbSanity
 @11manualRescore
 
 Feature: 11 Manual rescore of the customer

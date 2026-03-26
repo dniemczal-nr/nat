@@ -2,7 +2,7 @@
 
 @NetReveal
 @NetRevealSanity
-@IspSanity
+@AbSanity
 @IspWorkflow
 @07Sanity
 

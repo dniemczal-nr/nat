@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@IspBfd" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@IspBfd
-@IspSanity
+@AbBfd
+@AbSanity
 
 Feature: 10 BFD triggering for different orgunits
 

@@ -4,7 +4,7 @@
 @OOTB_AML
 @AmlSaCases
 @IspWorkflow
-@IspSanity
+@AbSanity
 
 Feature: 08 AML - Permissions - 02 - Case - Edit Case
 
