@@ -13,7 +13,7 @@ Feature: 06 ODD Workflow Sanity
     And I wait for alerts to be generated for customers with id containing: "WRKFLW"
 
   Scenario: CDD - 002 - User can perform key action Recommend to accept
-    When I log into NetReveal as "odd_aml_fx_user"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
