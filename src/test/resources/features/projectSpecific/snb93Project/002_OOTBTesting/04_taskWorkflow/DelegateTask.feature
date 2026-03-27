@@ -67,3 +67,4 @@ Feature:  Permissions - 179 - Tasks - Delegate
       | export_lc_investigator     |
       | import_lc_supervisor       |
       | export_lc_supervisor       |
+      |prescreening_investigator   |

@@ -54,3 +54,4 @@ Feature:  Permissions - 180 - Notifications - Send
       | import_lc_supervisor       | Import LC Supervisor                        | %Import LC%        |
       | export_lc_investigator     | Export LC Investigator                      | %Export LC%        |
       | export_lc_supervisor       | Export LC Supervisor                        | %Export LC%        |
+      |prescreening_investigator   |PreScreening Investigator                    | %PreScreening%     |

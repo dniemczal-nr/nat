@@ -54,3 +54,4 @@ Feature:  Permissions - 174 - Tasks - Mark as Done
       | import_lc_supervisor       |
       | export_lc_investigator     |
       | export_lc_supervisor       |
+      |prescreening_investigator   |

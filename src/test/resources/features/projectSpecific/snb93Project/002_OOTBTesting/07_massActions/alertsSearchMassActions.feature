@@ -57,5 +57,6 @@ And I change search view to "Watch List Manager" on All Alerts Page
       | import_lc_supervisor        |
       | export_lc_investigator      |
       | export_lc_supervisor        |
+      | prescreening_investigator   |
 
 
