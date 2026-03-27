@@ -5,6 +5,7 @@
 @AmlSaCases
 @IspWorkflow
 @AbSanity
+@08caseEditAml
 
 Feature: 08 AML - Permissions - 02 - Case - Edit Case
 
