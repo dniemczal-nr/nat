@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags=@LiveMonitoringDetection -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true "-Dmaven.surefire.debug=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.xcompiler=NONE" -Dapplication.environment=visa_azureqa3
+#mvn clean verify -Dcucumber.filter.tags=@LiveMonitoringDetection -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true "-Dmaven.surefire.debug=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.xcompiler=NONE" -Dapplication.environment=visa_qa4
 
 @LiveMonitoringDetection @Visa_Regression
 Feature: Validate live monitoring detection test
@@ -83,10 +83,11 @@ Feature: Validate live monitoring detection test
   @LiveMonitoringDetection @Visa_Regression
   @Visa_Smoke
   @Positive
-
+  @123
   Scenario Outline: Validate Live monitoring Person to Person detection is working as Expected for Jira id "<jiraId>".
     Given I prepare request for live monitoring screening Person to Person detection:
       | fieldName               | expectedValue             |
+      | uniqueMessageId         | <uniqueMessageId>         |
       | uniqueTransactionType   | <uniqueTransactionType>   |
       | uniquePaymentType       | <uniquePaymentType>       |
       | uniqueBaseAmt           | <uniqueBaseAmt>           |
@@ -117,13 +118,13 @@ Feature: Validate live monitoring detection test
       | Detection Description | <detectionDescription> |
 
     Examples:
-      | jiraId     | scenarioName                      | score   | detectionDescription                     | uniqueTransactionType | uniquePaymentType | uniqueBaseAmt | uniqueRescreeningFlag | uniqueContraPaymentFlag | uniqueEntityType | uniqueId  | uniquePaymentDate | uniqueEntitySubType |
-      | VSAML-2187 | B2BCLM07 Person to person Payment | 20000.0 | Person to Person Payment (P2P) 20000.0 - | Original              | P2A               | 20000.00      | false                 | false                   | Payer            | ENTITY001 | 2025-08-01        | INDIVIDUAL          |
-      | VSAML-2188 | B2BCLM07 Person to person Payment | 50000.0 | Person to Person Payment (P2P) 50000.0 - | Original              | P2W               | 50000.00      | true                  | false                   | Originator       | ENTITY009 | 2025-08-02        | INDIVIDUAL          |
-      | VSAML-2189 | B2BCLM07 Person to person Payment | 9800.0  | Person to Person Payment (P2P) 9800.0 -  | Original              | S2A               | 9800.00       | false                 | false                   | Beneficiary      | ENTITY009 | 2025-08-03        | INDIVIDUAL          |
-      | VSAML-2192 | B2BCLM07 Person to person Payment | 9800.0  | Person to Person Payment (P2P) 9800.0 -  | Original              | S2A               | 9800.00       | false                 | false                   | Beneficiary      | ENTITY009 | 2025-08-03        | UNKNOWN             |
-      | VSAML-2192 | B2BCLM07 Person to person Payment | 9800.0  | Person to Person Payment (P2P) 9800.0 -  | Original              | S2A               | 9800.00       | false                 | false                   | Originator       | ENTITY009 | 2025-08-03        | UNKNOWN             |
-      | VSAML-2192 | B2BCLM07 Person to person Payment | 9800.0  | Person to Person Payment (P2P) 9800.0 -  | Original              | S2A               | 9800.00       | false                 | false                   | Payer            | ENTITY009 | 2025-08-03        | UNKNOWN             |
+      | jiraId     | scenarioName                      | score   | detectionDescription                     | uniqueTransactionType | uniquePaymentType | uniqueBaseAmt | uniqueRescreeningFlag | uniqueContraPaymentFlag | uniqueEntityType | uniqueId  | uniquePaymentDate | uniqueEntitySubType | uniqueMessageId |
+      | VSAML-2187 | B2BCLM07 Person to person Payment | 20000.0 | Person to Person Payment (P2P) 20000.0 - | Original              | P2A               | 20000.00      | false                 | false                   | Payer            | ENTITY001 | 2025-08-01        | INDIVIDUAL          | MSG10001        |
+      | VSAML-2188 | B2BCLM07 Person to person Payment | 50000.0 | Person to Person Payment (P2P) 50000.0 - | Original              | D2A               | 50000.00      | true                  | false                   | Originator       | ENTITY009 | 2025-08-02        | INDIVIDUAL          | MSG10002        |
+      | VSAML-2189 | B2BCLM07 Person to person Payment | 9800.0  | Person to Person Payment (P2P) 9800.0 -  | Original              | PayIn             | 9800.00       | false                 | false                   | Beneficiary      | ENTITY009 | 2025-08-03        | INDIVIDUAL          | MSG10003        |
+      | VSAML-2192 | B2BCLM07 Person to person Payment | 9800.0  | Person to Person Payment (P2P) 9800.0 -  | Original              | VDA               | 9800.00       | false                 | false                   | Beneficiary      | ENTITY009 | 2025-08-03        | INDIVIDUAL          | MSG10004        |
+      | VSAML-2192 | B2BCLM07 Person to person Payment | 9800.0  | Person to Person Payment (P2P) 9800.0 -  | Original              | VDW               | 9800.00       | false                 | false                   | Originator       | ENTITY009 | 2025-08-03        | INDIVIDUAL          | MSG10005        |
+      | VSAML-2192 | B2BCLM07 Person to person Payment | 9800.0  | Person to Person Payment (P2P) 9800.0 -  | Original              | VDDA              | 9800.00       | false                 | false                   | Payer            | ENTITY009 | 2025-08-03        | INDIVIDUAL          | MSG10006        |
 
   @LiveMonitoringDetection @Visa_Regression
 

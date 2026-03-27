@@ -393,8 +393,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement selectFraudPaymentViewButton;
 
     //@FindBy(css = "#sectionContent-section3178")
-    @FindBy(xpath = "//*[@id='sectionContent-section3096']/table/tbody/tr/td/span")
     //*[@id="sectionContent-section3096"]/table/tbody/tr/td/span
+    @FindBy(xpath = "//div[@role='dialog']//div[contains(@id,'sectionContent-section')]/table/tbody//span")
     private WebElement alertDescriptionPopUpMessage;
 
     @FindBy(xpath = "//td[contains(@class, 'SHORT_DESCRIPTION')]//a")
