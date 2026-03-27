@@ -3,8 +3,8 @@
 @NetReveal
 @NetRevealSanity
 @AbSanity
-@IspWorkflow
-@07Sanity
+@AbWorkflow
+@07AbSanity
 
 Feature: 07 ODD Workflow Sanity
 
@@ -17,7 +17,7 @@ Feature: 07 ODD Workflow Sanity
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
-    And I wait here for: "5" seconds
+    And I wait here for: "10" seconds
     When I am providing and submitting a search criteria on All Alerts:
       | field                  | value               |
       | Alert ID               | C%                  |
