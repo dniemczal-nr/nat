@@ -1146,6 +1146,55 @@ public class DatabaseDataHandler {
         scenarioDataContainer.putAlertCheckEntries(alertCheckEntryList);
     }
 
+    public void getFromDbAndStoreAmlAlertsDataGeneratedInBatchProcessAfterDate(List<String> subjectIdSourceList,
+                                                                               String alertsGenerationDate) {
+        logger.info("I assume that alerts were generated after: " + alertsGenerationDate);
+        String inCondition = null;
+        for (String subjectId : subjectIdSourceList) {
+            inCondition = inCondition == null ? "'" + subjectId + "'" : inCondition + ",'"
+                    + subjectId + "'";
+        }
+        String query = "SELECT \n"
+                + "  AH.alert_identifier as alert_id,\n"
+                + "  AH.subject_name as subject_name,\n"
+                + "  AH.customer_id as subject_id,\n"
+                + "  AH.source_system as source_system\n"
+                + "FROM alert_header AH\n"
+                + "where AH.CUSTOMER_id in (" + inCondition + ")\n"
+                + "and source_system = 'SM'\n"
+                + "and to_char(ww_creation_timestamp, 'YYYY-MM-DD HH24:MI:SS') >= '" + alertsGenerationDate
+                + "'";
+        netRevealDatabase.loadQueryResultSet(query);
+        scenarioDataContainer.putValue("justUsedSqlQuery", query);
+
+        ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "alert_id");
+        ArrayList<String> autoTestId = utils.generateNumberList(1, alertIdList.size());
+        ArrayList<String> subjectNameList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "subject_name");
+        ArrayList<String> subjectIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "subject_id");
+        ArrayList<String> sourceSystemDataList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "source_system");
+
+        List<AlertCheckEntry> alertCheckEntryList = new ArrayList<>();
+        for (int i = 0; i < alertIdList.size(); i++) {
+            alertCheckEntryList.add(new AlertCheckEntry(alertIdList.get(i),
+                    autoTestId.get(i),
+                    "",
+                    subjectNameList.get(i),
+                    subjectIdList.get(i),
+                    "",
+                    "",
+                    "",
+                    sourceSystemDataList.get(i),
+                    "",
+                    ""
+            ));
+        }
+        scenarioDataContainer.putAlertCheckEntries(alertCheckEntryList);
+    }
+
     public void getFromDbAndStoreAlertsDataGeneratedInBatchwatchProcessAfterDate(List<String> subjectIdSourceList,
                                                                                  String alertsGenerationDate) {
         logger.info("I assume that alerts were generated after: " + alertsGenerationDate);
