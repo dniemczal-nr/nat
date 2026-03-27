@@ -27,5 +27,6 @@ Feature: 06 ODD Workflow Sanity
       | Customer Source Ref Id | WRKFLW%             |
     And I select the first available alert on All Alerts Page
     And I select key action "Recommend to Accept" on CDD Alert Details Page
+    And I delete records from ENTITY_LOCKS table
     And I add and save comment and additional comment on the Reason and Comment page staying on the current Alert
     Then I assert that Workflow completion success message is visible on Alert Details Page

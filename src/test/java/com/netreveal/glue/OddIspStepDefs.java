@@ -65,6 +65,13 @@ public class OddIspStepDefs {
         databaseDataHandler.executeUpdateStatementAndCommit(query);
     }
 
+    @When("^I delete records from ENTITY_LOCKS table")
+    public void iDeleteRecordsEntityLocks() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = "DELETE FROM ENTITY_LOCKS WHERE LOCKED_BY_USERID = 0";
+        databaseDataHandler.executeUpdateStatementAndCommit(query);
+    }
+
     @When("^I check for \"(.*)\"'s presence in the view V_CDD_CUSTOMER_INSCOPE")
     public void iCheckForCustomerSPresenceInTheViewVCddCustomerInscope(String customer) throws Exception {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
