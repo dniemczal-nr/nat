@@ -27,6 +27,7 @@ public class StepDefs {
     private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private RemoteServerOperations remoteServerOperations = RemoteServerOperations.getInstance();
+    private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private static final Logger logger = LogManager.getLogger();
     Utils utils = new Utils();
 
@@ -79,6 +80,12 @@ public class StepDefs {
         boolean isSsoEnabled = databaseDataHandler.checkIfSsoIsEnabled();
         simpleSupport = new SimpleSupport();
         simpleSupport.getLoginHelper().iLogIntoNetRevealAs(userType, loginPage, isSsoEnabled);
+    }
+
+    @When("I check if SSO is enabled and store the info with 'ssoEnabled' key")
+    public void iCheckIfSsoIsEnabled() {
+        boolean isSsoEnabled = databaseDataHandler.checkIfSsoIsEnabled();
+        scenarioDataContainer.putValue("ssoEnabled", String.valueOf(isSsoEnabled));
     }
 
     @When("I find and store the date of the last QA build")
