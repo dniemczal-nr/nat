@@ -3931,6 +3931,7 @@ public class StepDefs {
     public void iAssertThatContentOfMessageThatWasSendViaQueueWithIdContains(String queue, String txnId,
                                                                              List<String> contentFields)
             throws SQLException {
+        System.out.println("Waiting for query not to be empty");
         await().atMost(5, TimeUnit.MINUTES)
                 .pollDelay(100, TimeUnit.MILLISECONDS)
                 .pollInterval(1, TimeUnit.SECONDS)
@@ -3973,6 +3974,7 @@ public class StepDefs {
         Map<String, String> expectedRow = new HashMap<>();
         expectedRow.put("CHECK_NAME", check);
         expectedRow.put("INDEX_NAME", index);
+        System.out.println("expected row: " + expectedRow);
         assertThat(Queries.getChecksWithIndexesByTxnId(txnId, prefixSensitive)).contains(expectedRow);
     }
 

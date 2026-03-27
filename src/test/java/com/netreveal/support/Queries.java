@@ -1194,6 +1194,7 @@ public class Queries {
                     + "                                FETCH FIRST 1 ROWS ONLY \n"
                     + "             )";
             ResultSet resultSet = stmt.executeQuery(selectStr);
+            System.out.println("executed query: " + selectStr);
             return resultSetToMaps(resultSet);
         }
     }
