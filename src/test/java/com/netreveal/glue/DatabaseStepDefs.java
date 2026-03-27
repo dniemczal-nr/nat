@@ -145,11 +145,11 @@ public class DatabaseStepDefs {
     public void iGetFromDbAndStoreCddAlertsGeneratedFromRemCustomersFileAfterDateFromFileLocInTestFilesDir(
             String saveDateFileName,
             String saveDateFileSource) {
-            String saveDateFileSourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(saveDateFileSource);
-            String fileName = scenarioDataContainer.getValue("rememberedFileName");
-            databaseDataHandler.getFromDbAndStoreCddAlertsDataGeneratedInBatchProcessAfterDate(
-                    testDataHandler.getListOfCustomersIdsFromCustomersFile(fileName), testDataHandler.readLocalFile(
-                            saveDateFileSourcePath + File.separator + saveDateFileName));
+        String saveDateFileSourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(saveDateFileSource);
+        String fileName = scenarioDataContainer.getValue("rememberedFileName");
+        databaseDataHandler.getFromDbAndStoreCddAlertsDataGeneratedInBatchProcessAfterDate(
+                testDataHandler.getListOfCustomersIdsFromCustomersFile(fileName), testDataHandler.readLocalFile(
+                        saveDateFileSourcePath + File.separator + saveDateFileName));
     }
 
     @When("I get from DB and store CDD alerts generated from remembered CUSTOMERS file after date {string}"
