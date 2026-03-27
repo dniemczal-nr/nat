@@ -5,6 +5,7 @@
 @AlexBankSanity
 @AlexBankWorkflow
 @05AbSanity
+@AbTest1
 
 Feature: 05 ODD Workflow Sanity
 
