@@ -214,85 +214,85 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
       | TEXT                | shared_list_column_type       | 1          | Columns      |
       #| 2 digits ISO                                                                                                           | shared_list_column_description | 1          | Columns      |
       | No                  | shared_list_column_allow_null | 1          | Columns      |
-      | Yes                 | shared_list_column_read_only  | 1          | Columns      |
+      | No                  | shared_list_column_read_only  | 1          | Columns      |
       | Yes                 | shared_list_column_key_column | 1          | Columns      |
       | ORGUNIT_CODE        | shared_list_column_name       | 2          | Columns      |
       | TEXT                | shared_list_column_type       | 2          | Columns      |
       #| Will contain the OrgUnit defined for B2BC. This is part of the primary key, uniquely identifying a country in the list | shared_list_column_description | 2          | Columns      |
       | No                  | shared_list_column_allow_null | 2          | Columns      |
-      | Yes                 | shared_list_column_read_only  | 2          | Columns      |
+      | No                  | shared_list_column_read_only  | 2          | Columns      |
       | Yes                 | shared_list_column_key_column | 2          | Columns      |
       | CROOK_COUNTRY_FLAG  | shared_list_column_name       | 3          | Columns      |
       | TEXT                | shared_list_column_type       | 3          | Columns      |
       #| Crook Country Flag                                 | shared_list_column_description | 3          | Columns      |
       | Yes                 | shared_list_column_allow_null | 3          | Columns      |
-      | Yes                 | shared_list_column_read_only  | 3          | Columns      |
+      | No                  | shared_list_column_read_only  | 3          | Columns      |
       | No                  | shared_list_column_key_column | 3          | Columns      |
       | TAX_HAVEN_FLAG      | shared_list_column_name       | 4          | Columns      |
       | TEXT                | shared_list_column_type       | 4          | Columns      |
       #| Country flagged as Tax Haven                       | shared_list_column_description | 4          | Columns      |
       | Yes                 | shared_list_column_allow_null | 4          | Columns      |
-      | Yes                 | shared_list_column_read_only  | 4          | Columns      |
+      | No                  | shared_list_column_read_only  | 4          | Columns      |
       | No                  | shared_list_column_key_column | 4          | Columns      |
       | HIGHRISK_FLAG       | shared_list_column_name       | 5          | Columns      |
       | TEXT                | shared_list_column_type       | 5          | Columns      |
       #| High risk Country                                  | shared_list_column_description | 5          | Columns      |
       | Yes                 | shared_list_column_allow_null | 5          | Columns      |
-      | Yes                 | shared_list_column_read_only  | 5          | Columns      |
+      | No                  | shared_list_column_read_only  | 5          | Columns      |
       | No                  | shared_list_column_key_column | 5          | Columns      |
       | FATF_FLAG           | shared_list_column_name       | 6          | Columns      |
       | TEXT                | shared_list_column_type       | 6          | Columns      |
       #| Country in FAFT grey or black list                 | shared_list_column_description | 6          | Columns      |
       | Yes                 | shared_list_column_allow_null | 6          | Columns      |
-      | Yes                 | shared_list_column_read_only  | 6          | Columns      |
+      | No                  | shared_list_column_read_only  | 6          | Columns      |
       | No                  | shared_list_column_key_column | 6          | Columns      |
       | NARCOTIC_FLAG       | shared_list_column_name       | 7          | Columns      |
       | TEXT                | shared_list_column_type       | 7          | Columns      |
       #| Country flagged a promoter of Narco trafficking    | shared_list_column_description | 7          | Columns      |
       | Yes                 | shared_list_column_allow_null | 7          | Columns      |
-      | Yes                 | shared_list_column_read_only  | 7          | Columns      |
+      | No                  | shared_list_column_read_only  | 7          | Columns      |
       | No                  | shared_list_column_key_column | 7          | Columns      |
       | OFAC_FLAG           | shared_list_column_name       | 8          | Columns      |
       | TEXT                | shared_list_column_type       | 8          | Columns      |
       #| Country flagged as OFAC Sanctioned country         | shared_list_column_description | 8          | Columns      |
       | Yes                 | shared_list_column_allow_null | 8          | Columns      |
-      | Yes                 | shared_list_column_read_only  | 8          | Columns      |
+      | No                  | shared_list_column_read_only  | 8          | Columns      |
       | No                  | shared_list_column_key_column | 8          | Columns      |
       | SUSPICIOUS_FLAG     | shared_list_column_name       | 9          | Columns      |
       | TEXT                | shared_list_column_type       | 9          | Columns      |
       #| Country marked as suspicious                       | shared_list_column_description | 9          | Columns      |
       | Yes                 | shared_list_column_allow_null | 9          | Columns      |
-      | Yes                 | shared_list_column_read_only  | 9          | Columns      |
+      | No                  | shared_list_column_read_only  | 9          | Columns      |
       | No                  | shared_list_column_key_column | 9          | Columns      |
       | EUROPE_FLAG         | shared_list_column_name       | 10         | Columns      |
       | TEXT                | shared_list_column_type       | 10         | Columns      |
       #| If the country is in Europe                        | shared_list_column_description | 10         | Columns      |
       | Yes                 | shared_list_column_allow_null | 10         | Columns      |
-      | Yes                 | shared_list_column_read_only  | 10         | Columns      |
+      | No                  | shared_list_column_read_only  | 10         | Columns      |
       | No                  | shared_list_column_key_column | 10         | Columns      |
       | TERRORISTHAVEN_FLAG | shared_list_column_name       | 11         | Columns      |
       | TEXT                | shared_list_column_type       | 11         | Columns      |
       #| Country flagged as Terrorist Haven                 | shared_list_column_description | 11         | Columns      |
       | Yes                 | shared_list_column_allow_null | 11         | Columns      |
-      | Yes                 | shared_list_column_read_only  | 11         | Columns      |
+      | No                  | shared_list_column_read_only  | 11         | Columns      |
       | No                  | shared_list_column_key_column | 11         | Columns      |
       | AMLCB_RISK_FLAG     | shared_list_column_name       | 12         | Columns      |
       | TEXT                | shared_list_column_type       | 12         | Columns      |
       #| Countries flagged for AMLCB                        | shared_list_column_description | 12         | Columns      |
       | Yes                 | shared_list_column_allow_null | 12         | Columns      |
-      | Yes                 | shared_list_column_read_only  | 12         | Columns      |
+      | No                  | shared_list_column_read_only  | 12         | Columns      |
       | No                  | shared_list_column_key_column | 12         | Columns      |
       | HUMANTRAFFIC_FLAG   | shared_list_column_name       | 13         | Columns      |
       | TEXT                | shared_list_column_type       | 13         | Columns      |
       #| Country flagged a promoter of Human trafficking    | shared_list_column_description | 13         | Columns      |
       | Yes                 | shared_list_column_allow_null | 13         | Columns      |
-      | Yes                 | shared_list_column_read_only  | 13         | Columns      |
+      | No                  | shared_list_column_read_only  | 13         | Columns      |
       | No                  | shared_list_column_key_column | 13         | Columns      |
       | WILDLIFE_FLAG       | shared_list_column_name       | 14         | Columns      |
       | TEXT                | shared_list_column_type       | 14         | Columns      |
       #| Country flagged a promoter of Wildlife trafficking | shared_list_column_description | 14         | Columns      |
       | Yes                 | shared_list_column_allow_null | 14         | Columns      |
-      | Yes                 | shared_list_column_read_only  | 14         | Columns      |
+      | No                  | shared_list_column_read_only  | 14         | Columns      |
       | No                  | shared_list_column_key_column | 14         | Columns      |
       | RISK_WEIGHT         | shared_list_column_name       | 15         | Columns      |
       | NUMBER              | shared_list_column_type       | 15         | Columns      |
