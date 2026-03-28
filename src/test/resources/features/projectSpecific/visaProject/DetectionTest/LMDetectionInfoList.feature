@@ -332,7 +332,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
       | B2BC_Highvalue_Threshold_list | testFiles/detectionDataImport/B2BC_Highvalue_Threshold_list.txt | VSAML-2453 |
       #| B2BC_Prohibited_Industry_list | testFiles/detectionDataImport/B2BC_Prohibited_Industry_list.txt | VSAML-2457 |
       | B2BC_Rejected_Entity_list     | testFiles/detectionDataImport/B2BC_Rejected_Entity_list.txt     | VSAML-2455 |
-      #| B2BC_SanctionedCountriesList  | testFiles/detectionDataImport/B2BC_SanctionedCountriesList.txt  | VSAML-2452 |
+      | B2BC_SanctionedCountriesList  | testFiles/detectionDataImport/B2BC_SanctionedCountriesList.txt  | VSAML-2452 |
 
   @ValidateDetectionSharedListExport @Positive_Scenario @Visa_Smoke
   Scenario Outline: Verify that the Info List data can be exported for jira id "<jiraId>"
