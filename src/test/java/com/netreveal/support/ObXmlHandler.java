@@ -96,7 +96,7 @@ public class ObXmlHandler {
         editTag("SourceSystem", this.orgUnit);
         editTag("CustomerSourceUniqueId", customerId);
         editTag("OrgUnitCode", this.orgUnit);
-        editTag("CustomerSourceRefId", this.orgUnit + "-" + customerId);
+        editTag("CustomerSourceRefId", customerId);
         editTag("CustomerName", name);
     }
 
