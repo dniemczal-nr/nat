@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@VisaRBAC @VisaRoleToPermissionMapping @VisaRoleToPermissionMapping_Vpl @Visa_VPL @Visa_Regression
+@VisaRBAC @VisaRoleToPermissionMapping @VisaRoleToPermissionMapping_Vpl @Visa_VPL @Visa_Regression @Visa_VPL_RBAC
 
 Feature: Role To Permission Mapping for VPL Roles
 
