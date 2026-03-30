@@ -61,3 +61,4 @@ Feature:  OOTB - Notes and Files - Add and delete files
       | import_lc_supervisor        | Import LC           |
       | export_lc_investigator      | Export LC           |
       | export_lc_supervisor        | Export LC           |
+      | prescreening_investigator   | PreScreening        |
