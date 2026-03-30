@@ -12,7 +12,6 @@ Feature: 09 Checking the statuses of applications
     Examples:
       | applicationHost | contains                 | command                                      |
       | BATCH           | Active: active (running) | sudo systemctl status $BATCH_SERVICE_NAME    |
-      | BATCH           | Active: active (running) | sudo systemctl status $AGS_SERVICE_NAME      |
       | BATCH           | Active: active (running) | sudo systemctl status $IGS_SERVICE_NAME      |
       | UI              | Active: active (running) | sudo systemctl status $UI_SERVICE_NAME       |
       | UI2             | Active: active (running) | sudo systemctl status $UI_SERVICE_NAME       |

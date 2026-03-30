@@ -1,11 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags="@02_AmlEditCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@AmlSa
-@OOTB_AML
-@AmlSaCases
-@IspWorkflow
+@AbWorkflow
 @AbSanity
-@08caseEditAml
+@08caseEditAmlAb
 
 Feature: 08 AML - Permissions - 02 - Case - Edit Case
 

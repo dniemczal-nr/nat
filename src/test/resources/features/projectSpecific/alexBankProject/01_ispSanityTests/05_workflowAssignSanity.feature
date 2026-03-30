@@ -2,10 +2,9 @@
 
 @NetReveal
 @NetRevealSanity
-@AlexBankSanity
+@AbSanity
 @AlexBankWorkflow
-@05AbSanity
-@AbTest1
+@05workflowAssign
 
 Feature: 05 ODD Workflow Sanity
 

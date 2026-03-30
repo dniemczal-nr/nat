@@ -15,5 +15,5 @@ Feature: 10 BFD triggering for different orgunits
     Then I assert that that there are no failed exports for tested "<orgunit>"
 
     Examples:
-      | orgunit | thatMany |
-      | 80026   | 600      |
+      | orgunit    | thatMany |
+      | ALEXBANKCB | 600      |

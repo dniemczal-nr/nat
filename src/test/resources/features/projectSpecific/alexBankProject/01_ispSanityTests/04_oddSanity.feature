@@ -5,7 +5,7 @@
 @AbSanity
 @AbOddCheck
 @04ScoringCheckAb
-@AbTest1
+
 
 Feature: 04 Check if the customer marked for scoring is getting ODD rescore
 
