@@ -3,7 +3,7 @@
 @NetReveal
 @NetRevealSanity
 @AbSanity
-@11manualRescore
+@11manualRescoreAb
 
 Feature: 11 Manual rescore of the customer
 
@@ -14,14 +14,14 @@ Feature: 11 Manual rescore of the customer
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for the customer with id "OBKD_101"
+    And I am searching for the customer with id "ODDPB_01"
     And I select the first available Customer on Customers Page
     And I navigate to "CDD Risk" tab on Customer Details Page
     And I submit customer for rescore with "<reason>" reason on Customer Details Page
     And I navigate to "Audit Log" tab on Customer Details Page
     Then I assert that remembered comment is present on Audit Log list on Customer Details Page
-    And I assert that the "OBKD_101"'s risk value is equal to the "<score>"
+    And I assert that the "ODDPB_01"'s risk value is equal to the "<score>"
 
     Examples:
       | reason           | score |
-      | Rescore required | 55003 |
+      | Rescore required | 58000 |
