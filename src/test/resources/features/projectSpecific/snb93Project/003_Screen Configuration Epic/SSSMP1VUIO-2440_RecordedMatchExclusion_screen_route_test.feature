@@ -34,6 +34,6 @@ Feature: SSSMP1VUIO-2440-Routing from Recorded Match Exclusion screen for all da
       | PAYOPS_SARIEMX_ALERT      | SNB_WLM_AlertDetailsScreen        |
       | AML_MONEYGRAM_ALERT       | SNB_WLM_AlertDetailsScreen        |
       | PAYOPS_NEOINDONESIA_ALERT | SNB_WLM_AlertDetailsScreen        |
-      | PAYOPS_PRESCREENING_ALERT | SNB_WLM_AlertDetailsScreen        |
+      | PRE_PRESCREENING_ALERT    | SNB_WLM_AlertDetailsScreen        |
 
 
