@@ -1,28 +1,30 @@
 <Message>
-    <Id>3</Id>
+    <Id>1</Id>
     <Type>CDDVS_XMLObjectGraph</Type>
-    <Sequence>CDDSI_ApplicationRequestProcessor_SLO</Sequence>
+    <Sequence>CDDSI_ApplicationRequestProcessor</Sequence>
     <Data>
         <txn>
-            <LinkedAccountTypes>11</LinkedAccountTypes>
+            <LinkedAccountTypes>1</LinkedAccountTypes>
             <RequestType>OB</RequestType>
-            <SourceSystem>80026</SourceSystem>
+            <SourceSystem>ALEXBANKCB</SourceSystem>
             <RunTimestamp>20220701000000</RunTimestamp>
-            <CustomerSourceUniqueId>IDKD_Hdhjb6wOiUSwOF3b</CustomerSourceUniqueId>
-            <OrgUnitCode>80026</OrgUnitCode>
-            <CustomerSourceRefId>IDKD_Hdhjb6wOiUSwOF3b</CustomerSourceRefId>
+            <CustomerSourceUniqueId>PB2_284_RT_P01</CustomerSourceUniqueId>
+            <OrgUnitCode>ALEXBANKCB</OrgUnitCode>
+            <CustomerSourceRefId>PB2_284_RT_P01_REF</CustomerSourceRefId>
             <PersonTitle></PersonTitle>
             <FirstName></FirstName>
             <MiddleNames></MiddleNames>
             <LastName></LastName>
             <Suffix></Suffix>
-            <CustomerName>IDKD_Hdhjb6wOiUSwOF3b</CustomerName>
+            <CustomerName>PB2_284_RT_P01_NAME</CustomerName>
             <CompanyName></CompanyName>
             <CompanyForm></CompanyForm>
             <RegisteredNumber></RegisteredNumber>
             <IncorporationDate></IncorporationDate>
             <IncorporationCountryCode></IncorporationCountryCode>
             <BusinessType></BusinessType>
+            <BusinessSegment1></BusinessSegment1>
+            <BusinessSegment2></BusinessSegment2>
             <IndustrySegments></IndustrySegments>
             <Initials></Initials>
             <DateOfBirth></DateOfBirth>
@@ -116,7 +118,7 @@
             <AFCAnalysis></AFCAnalysis>
             <IntabilCode></IntabilCode>
             <CdnCode></CdnCode>
-            <AreaCodeCust>FI</AreaCodeCust>
+            <AreaCodeCust></AreaCodeCust>
             <FirstLevelSAR></FirstLevelSAR>
             <SecondLevelSAR></SecondLevelSAR>
             <UnwantedFlag></UnwantedFlag>
@@ -130,7 +132,7 @@
             <NegativeNews></NegativeNews>
             <ArmamentsFlag></ArmamentsFlag>
             <TrusteeFlag></TrusteeFlag>
-            <BusinessRelationshipNumber>0</BusinessRelationshipNumber>
+            <BusinessRelationshipNumber></BusinessRelationshipNumber>
             <EconomicGroupContamination></EconomicGroupContamination>
             <ComplianceRisk></ComplianceRisk>
             <ComplianceRisk1></ComplianceRisk1>
@@ -142,14 +144,10 @@
             <KycQuestionareFlag></KycQuestionareFlag>
             <ActiveClientFlag>Y</ActiveClientFlag>
             <RealClientFlag>Y</RealClientFlag>
-            <FiscalCode></FiscalCode>
-            <CashTurnover></CashTurnover>
-            <NomineeShareholder></NomineeShareholder>
-            <HeadOfficeProvider></HeadOfficeProvider>
-            <OffshoreCompanies></OffshoreCompanies>
-            <OffshoreLegalPerson></OffshoreLegalPerson>
-            <MultipleCashTransactions></MultipleCashTransactions>
-            <SecondLevelSARDate></SecondLevelSARDate>
+            <NationalId></NationalId>
+            <PassportNumber></PassportNumber>
+            <FinancialInclusionFlag></FinancialInclusionFlag>
+            <CustomerNameArabic>TEXT</CustomerNameArabic>
         </txn>
     </Data>
 </Message>
