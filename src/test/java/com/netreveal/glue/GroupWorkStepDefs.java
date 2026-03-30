@@ -422,6 +422,37 @@ public class GroupWorkStepDefs {
         }
     }
 
+    @When("^I filter the results by \"(.*)\" column with \"(.*)\" value$")
+    public void iFilterTheResultsByColumnWithValue(String columnName, String filterValue) {
+        Utils utils = new Utils();
+        int retryCount = 0;
+        int maxRetries = 4;
+
+        while (retryCount < maxRetries) {
+            try {
+                if (columnName.equals("Alert Identifier") && filterValue.isEmpty()) {
+                    utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("adhocAlertId"));
+                } else if (columnName.equals("Payment ID") && filterValue.isEmpty()) {
+                    utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("paymentId"));
+                    if (allAlertsPage.dataDisplayed()) {
+                        break;
+                    } else {
+                        throw new NoSuchElementException("Try again to filter result");
+                    }
+                } else {
+                    utils.filterResultsByColumnAndValue(columnName, filterValue);
+                }
+            } catch (Exception e) {
+                retryCount++;
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+        }
+    }
+
     @When("^I select multiple Alerts raised by Mass Action on All Alerts$")
     public void iSelectMultipleAlertsRaisedByMassActionOnAllAlerts() {
         selectMultipleAlertsGeneric("adhocAlertIds");
@@ -2963,8 +2994,7 @@ public class GroupWorkStepDefs {
     public void iAssertAlertDescriptionPopupMessage(String alertDescriptionMessage) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         alertDescriptionMessage = alertDescriptionMessage + " " + ScenarioDataContainer.getInstance().getValue("paymentId");
-        System.out.println("Expected alert description message: " + allAlertsPage.getAlertDescriptionPopUpMessage());
-        assertThat(allAlertsPage.getAlertDescriptionPopUpMessage().equalsIgnoreCase(alertDescriptionMessage)).isTrue();
+        Assert.assertEquals(allAlertsPage.getAlertDescriptionPopUpMessage(), alertDescriptionMessage);
     }
 
     @Then("I assert alert id display on Alert Management tab")

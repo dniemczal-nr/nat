@@ -400,6 +400,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//td[contains(@class, 'SHORT_DESCRIPTION')]//a")
     private WebElement alertDescriptionPopUpMessageButton;
 
+    public boolean dataDisplayed() {
+        return alertDescriptionPopUpMessageButton.isDisplayed();
+    }
 
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
