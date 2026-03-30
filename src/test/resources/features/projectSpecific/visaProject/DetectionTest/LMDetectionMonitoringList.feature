@@ -1,5 +1,5 @@
 #mvn clean verify -Dcucumber.filter.tags=@PaymentFraud_LMDetectionMonitoring -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true "-Dmaven.surefire.debug=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.xcompiler=NONE" -Dapplication.environment=visa_qa4
-@PaymentFraud_LMDetectionMonitoring @Visa_Regression @28March
+@PaymentFraud_LMDetectionMonitoring @Visa_Regression
 Feature: Verify Monitoring Lists in Fraud Payment Lists
 
   Background:
