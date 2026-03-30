@@ -89,10 +89,9 @@ public class ObXmlHandler {
         String messgId = RandomStringUtils.randomNumeric(8);
         customerId = reqType + "_AUTO_" + RandomStringUtils.randomAlphanumeric(16);
 
-        String template = new TestDataHandler().readLocalFile("testFiles/isp/RT/template.txt");
+        String template = new TestDataHandler().readLocalFile("testFiles/alexbank/RT/sanityMsg.txt");
         this.loadXml(template);
         editTag("Id", messgId);
-        editTag("Sequence", sequence);
         editTag("RequestType", reqType);
         editTag("SourceSystem", this.orgUnit);
         editTag("CustomerSourceUniqueId", customerId);

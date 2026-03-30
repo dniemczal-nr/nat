@@ -3,8 +3,8 @@
 @NetReveal
 @NetRevealSanity
 @AbSanity
-@IspObMessage
-@12RTSanity
+@AbObMessage
+@12RTSanityAb
 
 Feature: 12 Sending and verifying the onboarding message
 
@@ -16,5 +16,5 @@ Feature: 12 Sending and verifying the onboarding message
     And I assert that the Realtime response contains "<expected>"
 
     Examples:
-      | orgUnit | cVal | expected      |
-      | 80026   | Y    | KAFKA-REQUEST |
+      | orgUnit    | cVal | expected      |
+      | ALEXBANKCB | Y    | KAFKA-REQUEST |
