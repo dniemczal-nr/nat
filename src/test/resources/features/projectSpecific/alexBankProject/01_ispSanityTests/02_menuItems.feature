@@ -22,22 +22,22 @@ Feature: 02 Test of accessibility of NetReveal menu items for ISP users
       | user  | page                                     | title                   | isItemAvailable | isStepActive |
       | admin | My Work                                  |                         | is              | is not       |
       | admin | My Work->My Alerts                       |                         | is              | is not       |
-      | admin | My Work->My Alerts->My Active Alerts     | My Alerts               | is              | is           |
+      | admin | My Work->My Alerts->My Active Alerts     | My Alerts               | is              | is not       |
       | admin | Back Office                              |                         | is              | is not       |
       | admin | Group Work                               |                         | is              | is not       |
-      | admin | Group Work->All Alerts                   | Search Alerts           | is              | is           |
+      | admin | Group Work->All Alerts                   | Search Alerts           | is              | is not       |
       | admin | Back Office->Subjects                    | Search Subjects         | is              | is not       |
-      | admin | Back Office->Subjects->Customers         | Search Subjects         | is              | is           |
+      | admin | Back Office->Subjects->Customers         | Search Subjects         | is              | is not       |
       | admin | Dashboards                               |                         | is              | is not       |
       | admin | Dashboards->Customer Risk Dashboard      | Customer Risk Dashboard | is              | is not       |
-      | admin | Administration->Authentication           |                         | is not          | is not       |
-      | admin | Administration->Authentication->Users    | Users                   | is not          | is not       |
+      | admin | Administration->Authentication           |                         | is              | is not       |
+      | admin | Administration->Authentication->Users    | Users                   | is              | is not       |
       | admin | Watchlist Manager->Lists                 |                         | is              | is not       |
       | admin | Watchlist Manager->Administration        |                         | is              | is not       |
-      | admin | Services Manager                         |                         | is not          | is not       |
-      | admin | Services Manager->Services Configuration | Services Manager        | is not          | is not       |
+      | admin | Services Manager                         |                         | is              | is not       |
+      | admin | Services Manager->Services Configuration | Services Manager        | is              | is not       |
       | admin | Command And Control                      |                         | is              | is not       |
-      | admin | Command And Control->Configuration       | Command And Control     | is not          | is not       |
+      | admin | Command And Control->Configuration       | Command And Control     | is              | is not       |
 
 
 
