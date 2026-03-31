@@ -15,7 +15,7 @@ Feature: Validate Detection for wlm payment screening
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
       | Date From | 01/02/2026 |
-    And I filter the results by "Payment ID" column with "" value
+    And I filter the results by "Payment ID" column with "" value for WLM
     And I select the first available alert on My Alerts Page
     Then I assert field values in Alert Details Page:
       | fieldName          | expectedValue     |

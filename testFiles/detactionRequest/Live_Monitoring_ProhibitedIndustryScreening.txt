@@ -2,5 +2,5 @@
   "id": "101",
   "type": "VISA_JsonObjectGraph",
   "sequence": "VISA_CaaSRequestProcessor",
-  "data": "{\"messageId\":\"MSG-101\",\"refId\":\"REF-101\",\"businessUnit\":\"B2BC\",\"paymentDetails\":{\"paymentId\":\"PAYID-uniquePaymentId\",\"transactionType\":\"uniqueTransactionType\",\"paymentType\":\"uniquePaymentType\",\"paymentDate\":\"uniquePaymentDate\",\"baseAmt\":\"uniqueBaseAmt\",\"transactionCurrency\":\"USD\",\"baseCurrency\":\"USD\",\"rescreeningFlag\":\"uniqueRescreeningFlag\",\"contraPaymentFlag\":\"uniqueContraPaymentFlag\"},\"entities\":[{\"entityType\":\"uniqueEntityType\",\"id\":\"uniqueId\",\"prmyIndustryClsfnCd\":\"uniqueprmyIndustryClsfnCd\"}]}"
+  "data": "{\"messageId\":\"MSGID-uniquePaymentId\",\"refId\":\"REF-101\",\"businessUnit\":\"B2BC\",\"paymentDetails\":{\"paymentId\":\"PAYID-uniquePaymentId\",\"transactionType\":\"uniqueTransactionType\",\"paymentType\":\"uniquePaymentType\",\"paymentDate\":\"uniquePaymentDate\",\"baseAmt\":\"uniqueBaseAmt\",\"transactionCurrency\":\"USD\",\"baseCurrency\":\"USD\",\"rescreeningFlag\":\"uniqueRescreeningFlag\",\"contraPaymentFlag\":\"uniqueContraPaymentFlag\"},\"entities\":[{\"entityType\":\"uniqueEntityType\",\"id\":\"uniqueId\",\"prmyIndustryClsfnCd\":\"uniqueprmyIndustryClsfnCd\"}]}"
 }
