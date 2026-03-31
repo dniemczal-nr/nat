@@ -6,16 +6,17 @@
 @snb_apps_93
 @snb_apps_93_2.03.0
 @snb_apps_93_005
+@SSSMP1VUIO-e2e1
 
-  #SNB 1: Workflow for AML/SSU/Compliance SWIFT MT, SARIE MT, MoneyGram & QuickPay (New > Under Investigation > Release Requested > Released)
-  #SNB 2: Workflow for AML/SSU/Compliance SWIFT MT, SARIE MT, MoneyGram & QuickPay (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
-  #SNB 3: Workflow for AML/SSU/Compliance SWIFT MT, SARIE MT, MoneyGram & QuickPay (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
-  #SNB 4: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay (New > Under Investigation > Release Requested > Released)
-  #SNB 5: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
-  #SNB 6: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
-  #SNB 7: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay (New > Under Investigation > Escalation Requested > Compliance Confirmation > Release Requested > Released)
-  #SNB 8: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Release Requested > Released)
-  #SNB 9: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance No Response) > Release Requested > Released)
+  #SNB 1: Workflow for AML/SSU/Compliance SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia (New > Under Investigation > Release Requested > Released)
+  #SNB 2: Workflow for AML/SSU/Compliance SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
+  #SNB 3: Workflow for AML/SSU/Compliance SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
+  #SNB 4: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia (New > Under Investigation > Release Requested > Released)
+  #SNB 5: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
+  #SNB 6: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
+  #SNB 7: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia (New > Under Investigation > Escalation Requested > Compliance Confirmation > Release Requested > Released)
+  #SNB 8: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Release Requested > Released)
+  #SNB 9: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance No Response) > Release Requested > Released)
 
 Feature: New To Release Workflow Action TC
 
@@ -82,8 +83,9 @@ Feature: New To Release Workflow Action TC
       | MONEYGRAM_AML_TESTDATA_SOAP_1357_1358.xml      | QPMG.OUT.1           | AML          | AML Investigator Group          | AML Supervisor Group          | MoneyGram  |
       | SSSMP1VUIO-1356-SARIEMTMessageForAMLDomain.xml | SNB.FROM.NETREVEAL.1 | AML          | AML Investigator Group          | AML Supervisor Group          | SARIE      |
       | SSSMP1VUIO-1332-SWIFTMTMessageForAMLDomain.xml | SNB.FROM.NETREVEAL.1 | AML          | AML Investigator Group          | AML Supervisor Group          | SWIFT      |
+      | NUSUK_AML_TESTDATA_SOAP_2767.xml               | NUSUK.OUT.2          | AML          | AML Investigator Group          | AML Supervisor Group          | NeoIndonesia|
 
-    #SCENARIO 2:
+   #SCENARIO 2:
   Scenario Outline:  SNB 2: Workflow for AML/SSU/Compliance (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
     When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | <XML SOAP File> |
@@ -170,6 +172,7 @@ Feature: New To Release Workflow Action TC
       | MONEYGRAM_SSU_TESTDATA_SOAP_1357_1358.xml      | QPMG.OUT.1           | SSU          | SSU Investigator Group          | SSU Supervisor Group          | MoneyGram  |
       | SSSMP1VUIO-1356-SARIEMTMessageForAMLDomain.xml | SNB.FROM.NETREVEAL.1 | AML          | AML Investigator Group          | AML Supervisor Group          | SARIE      |
       | SSSMP1VUIO-1332-SWIFTMTMessageForAMLDomain.xml | SNB.FROM.NETREVEAL.1 | AML          | AML Investigator Group          | AML Supervisor Group          | SWIFT      |
+      | NUSUK_AML_TESTDATA_SOAP_2767.xml               | NUSUK.OUT.2          | AML          | AML Investigator Group          | AML Supervisor Group          | NeoIndonesia|
 
    #SCENARIO 3:
   Scenario Outline:  SNB 3: Workflow for AML/SSU/Compliance (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
@@ -258,6 +261,7 @@ Feature: New To Release Workflow Action TC
       | MONEYGRAM_COMPLIANCE_TESTDATA_SOAP_1357_1358.xml | QPMG.OUT.1           | Compliance   | Compliance Investigator Group   | Compliance Supervisor Group   | MoneyGram  |
       | SSSMP1VUIO-1356-SARIEMTMessageForAMLDomain.xml   | SNB.FROM.NETREVEAL.1 | AML          | AML Investigator Group          | AML Supervisor Group          | SARIE      |
       | SSSMP1VUIO-1332-SWIFTMTMessageForAMLDomain.xml   | SNB.FROM.NETREVEAL.1 | AML          | AML Investigator Group          | AML Supervisor Group          | SWIFT      |
+      | NUSUK_AML_TESTDATA_SOAP_2767.xml                 | NUSUK.OUT.2          | AML          | AML Investigator Group          | AML Supervisor Group          | NeoIndonesia|
 
    #SCENARIO 4:
   Scenario Outline: SNB 4: Workflow for Payment Operations (New > Under Investigation > Release Requested > Released)
@@ -321,6 +325,7 @@ Feature: New To Release Workflow Action TC
       | MONEYGRAM_PAYOPS_TESTDATA_SOAP_1357_1358.xml                 | QPMG.OUT.1           | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | MoneyGram  |
       | SSSMP1VUIO-1356-SARIEMTMessageForPaymentOperationsDomain.xml | SNB.FROM.NETREVEAL.1 | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SARIE      |
       | SSSMP1VUIO-1332-SWIFTMTMessageForPaymentOperationsDomain.xml | SNB.FROM.NETREVEAL.1 | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SWIFT      |
+      | NUSUK_PAYOPS_TESTDATA_SOAP_2767.xml                          | NUSUK.OUT.2          | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | NeoIndonesia|
 
    #SCENARIO 5:
   Scenario Outline:  SNB 5: Workflow for Payment Operations (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
@@ -409,6 +414,7 @@ Feature: New To Release Workflow Action TC
       | MONEYGRAM_PAYOPS_TESTDATA_SOAP_1357_1358.xml                 | QPMG.OUT.1           | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | MoneyGram  |
       | SSSMP1VUIO-1356-SARIEMTMessageForPaymentOperationsDomain.xml | SNB.FROM.NETREVEAL.1 | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SARIE      |
       | SSSMP1VUIO-1332-SWIFTMTMessageForPaymentOperationsDomain.xml | SNB.FROM.NETREVEAL.1 | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SWIFT      |
+      | NUSUK_PAYOPS_TESTDATA_SOAP_2767.xml                          | NUSUK.OUT.2          | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | NeoIndonesia|
 
    #SCENARIO 6:
   Scenario Outline:  SNB 6: Workflow for Payment Operations (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
@@ -497,6 +503,7 @@ Feature: New To Release Workflow Action TC
       | MONEYGRAM_PAYOPS_TESTDATA_SOAP_1357_1358.xml                 | QPMG.OUT.1           | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | MoneyGram  |
       | SSSMP1VUIO-1356-SARIEMTMessageForPaymentOperationsDomain.xml | SNB.FROM.NETREVEAL.1 | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SARIE      |
       | SSSMP1VUIO-1332-SWIFTMTMessageForPaymentOperationsDomain.xml | SNB.FROM.NETREVEAL.1 | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SWIFT      |
+      | NUSUK_PAYOPS_TESTDATA_SOAP_2767.xml                          | NUSUK.OUT.2          | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | NeoIndonesia|
 
    #SCENARIO 7:
   Scenario Outline:  SNB 7: Workflow for Payment Operations (New > Under Investigation > Escalation Requested > Compliance Confirmation > Release Requested > Released)
@@ -584,6 +591,7 @@ Feature: New To Release Workflow Action TC
       | MONEYGRAM_PAYOPS_TESTDATA_SOAP_1357_1358.xml                 | QPMG.OUT.1           | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | MoneyGram  |
       | SSSMP1VUIO-1356-SARIEMTMessageForPaymentOperationsDomain.xml | SNB.FROM.NETREVEAL.1 | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SARIE      |
       | SSSMP1VUIO-1332-SWIFTMTMessageForPaymentOperationsDomain.xml | SNB.FROM.NETREVEAL.1 | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SWIFT      |
+      | NUSUK_PAYOPS_TESTDATA_SOAP_2767.xml                          | NUSUK.OUT.2          | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | NeoIndonesia|
 
    #SCENARIO 8:
   Scenario Outline:  SNB 8: Workflow for Payment Operations (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Release Requested > Released)
@@ -696,6 +704,7 @@ Feature: New To Release Workflow Action TC
       | MONEYGRAM_PAYOPS_TESTDATA_SOAP_1357_1358.xml                 | QPMG.OUT.1           | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | MoneyGram  |
       | SSSMP1VUIO-1356-SARIEMTMessageForPaymentOperationsDomain.xml | SNB.FROM.NETREVEAL.1 | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SARIE      |
       | SSSMP1VUIO-1332-SWIFTMTMessageForPaymentOperationsDomain.xml | SNB.FROM.NETREVEAL.1 | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SWIFT      |
+      | NUSUK_PAYOPS_TESTDATA_SOAP_2767.xml                          | NUSUK.OUT.2          | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | NeoIndonesia|
 
     #SCENARIO 9:
   Scenario Outline:  SNB 9: Workflow for Payment Operations (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance No Response) > Release Requested > Released)
@@ -808,3 +817,4 @@ Feature: New To Release Workflow Action TC
       | MONEYGRAM_PAYOPS_TESTDATA_SOAP_1357_1358.xml                 | QPMG.OUT.1           | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | MoneyGram  |
       | SSSMP1VUIO-1356-SARIEMTMessageForPaymentOperationsDomain.xml | SNB.FROM.NETREVEAL.1 | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SARIE      |
       | SSSMP1VUIO-1332-SWIFTMTMessageForPaymentOperationsDomain.xml | SNB.FROM.NETREVEAL.1 | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SWIFT      |
+      | NUSUK_PAYOPS_TESTDATA_SOAP_2767.xml                          | NUSUK.OUT.2          | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | NeoIndonesia|
