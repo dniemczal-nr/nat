@@ -1,6 +1,6 @@
-#mvn clean verify -Dcucumber.filter.tags=@wlmPaymentScreening -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true "-Dmaven.surefire.debug=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.xcompiler=NONE" -Dapplication.environment=visa_azureqa3
+#mvn clean verify -Dcucumber.filter.tags=@visaWlmPaymentScreeningDetection -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true "-Dmaven.surefire.debug=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.xcompiler=NONE" -Dapplication.environment=visa_azureqa3
 
-@visaWlmPaymentScreeningDetection @Visa_Regression
+@visaWlmPaymentScreeningDetection @Visa_Regression @Visa_Detections
 Feature: Validate Detection for wlm payment screening
 
   Scenario Outline: Validate wlm payment screening detection for field "<fieldName>" with value "<valueName>" is working as expected for "<jiraId>"
@@ -15,7 +15,7 @@ Feature: Validate Detection for wlm payment screening
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
       | Date From | 01/02/2026 |
-    And I filter results by "Payment ID" column with "" value
+    And I filter the results by "Payment ID" column with "" value for WLM
     And I select the first available alert on My Alerts Page
     Then I assert field values in Alert Details Page:
       | fieldName          | expectedValue     |

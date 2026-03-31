@@ -400,6 +400,19 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//td[contains(@class, 'SHORT_DESCRIPTION')]//a")
     private WebElement alertDescriptionPopUpMessageButton;
 
+    @FindBy(xpath = "//td[@class='dataTables_empty']")
+    private WebElement emptyDataTableMessage;
+
+    public boolean isTableEmpty() {
+        try {
+            String expectedMessage = "No records found";
+            String actualMessage = emptyDataTableMessage.getText();
+            return actualMessage.equals(expectedMessage);
+        } catch (NoSuchElementException e) {
+            return false;
+        }
+    }
+
     public boolean dataDisplayed() {
         return alertDescriptionPopUpMessageButton.isDisplayed();
     }

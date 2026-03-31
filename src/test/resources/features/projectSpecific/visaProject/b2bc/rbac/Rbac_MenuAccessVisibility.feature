@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@VisaNetRevealMenuItemsRBAC" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@VisaRBAC @VisaNetRevealMenuItemsRBAC @VisaB2bcMenuVisibility @Visa_B2BC
+@VisaRBAC @VisaNetRevealMenuItemsRBAC @VisaB2bcMenuVisibility @Visa_B2BC @Visa_B2BC_RBAC
 #@Visa_Regression         # Tag is commented out as VPL users also have same menu access as B2BC users, so this test will be part of both regression and smoke suites, to avoid running it twice in regression suite, we will keep it only in smoke suite.
 
 Feature: Test of accessibility of NetReveal menu items for B2BC users
