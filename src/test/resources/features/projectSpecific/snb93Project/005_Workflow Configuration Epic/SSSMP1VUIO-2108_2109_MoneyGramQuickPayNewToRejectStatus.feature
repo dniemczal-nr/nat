@@ -1,23 +1,23 @@
-#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-1331 -Dheadless=false
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-2108_2109_2766 -Dheadless=false
 
 
 
-@SSSMP1VUIO-2108_2109
+@SSSMP1VUIO-2108_2109_2766
 @snb_apps_93
 @snb_apps_93_2.03.0
 @snb_apps_93_005
 
-  #SNB 1: Workflow for AML/SSU/Compliance MoneyGram & QuickPay (New > Under Investigation > Reject Requested > Rejected)
-  #SNB 2: Workflow for AML/SSU/Compliance MoneyGram & QuickPay (New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected)
-  #SNB 3: Workflow for AML/SSU/Compliance MoneyGram & QuickPay (New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected)
-  #SNB 4: Workflow for Payment Operations MoneyGram & QuickPay (New > Under Investigation > Reject Requested > Rejected)
-  #SNB 5: Workflow for Payment Operations MoneyGram & QuickPay (New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected)
-  #SNB 6: Workflow for Payment Operations MoneyGram & QuickPay (New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected)
-  #SNB 7: Workflow for Payment Operations MoneyGram & QuickPay (New > Under Investigation > Escalation Requested > Compliance Confirmation > Reject Requested > Rejected)
-  #SNB 8: Workflow for Payment Operations MoneyGram & QuickPay (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Reject Requested > Rejected)
-  #SNB 9: Workflow for Payment Operations MoneyGram & QuickPay (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance No Response) > Reject Requested > Rejected)
+  #SNB 1: Workflow for AML/SSU/Compliance MoneyGram & QuickPay & NeoIndonesia (New > Under Investigation > Reject Requested > Rejected)
+  #SNB 2: Workflow for AML/SSU/Compliance MoneyGram & QuickPay & NeoIndonesia (New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected)
+  #SNB 3: Workflow for AML/SSU/Compliance MoneyGram & QuickPay & NeoIndonesia (New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected)
+  #SNB 4: Workflow for Payment Operations MoneyGram & QuickPay & NeoIndonesia (New > Under Investigation > Reject Requested > Rejected)
+  #SNB 5: Workflow for Payment Operations MoneyGram & QuickPay & NeoIndonesia (New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected)
+  #SNB 6: Workflow for Payment Operations MoneyGram & QuickPay & NeoIndonesia (New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected)
+  #SNB 7: Workflow for Payment Operations MoneyGram & QuickPay & NeoIndonesia (New > Under Investigation > Escalation Requested > Compliance Confirmation > Reject Requested > Rejected)
+  #SNB 8: Workflow for Payment Operations MoneyGram & QuickPay & NeoIndonesia (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Reject Requested > Rejected)
+  #SNB 9: Workflow for Payment Operations MoneyGram & QuickPay & NeoIndonesia (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance No Response) > Reject Requested > Rejected)
 
-Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to Rejected status
+Feature: SSSMP1VUIO-2108_2109_2766 Testing - Workflow - MoneyGram & QuickPay & NeoIndonesia New to Rejected status
 
   Background:
     Given I open NetReveal Environment
@@ -27,7 +27,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     When I send messages via SOAP API from files and return with "HIT"
       | QUICKPAY_AML_TESTDATA_SOAP_1357_1358.xml  |
       | MONEYGRAM_AML_TESTDATA_SOAP_1357_1358.xml |
-    Then I clear the message queue "QPMG.OUT.1"
+      | NUSUK_AML_TESTDATA_SOAP_2766.xml          |
 
   Scenario Outline: SNB 1: Workflow for AML/SSU/Compliance New > Under Investigation > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
@@ -83,16 +83,19 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
+    Then I clear the message queue "QPMG.OUT.2"
+    Then I clear the message queue "NUSUK.OUT.2"
     Examples:
       | users     | username | comment              | name            | dataSource     |
       | admin     | %System% | Test SSSMP1VUIO-2108 | System User     |  QuickPay      |
       | admin     | %System% | Test SSSMP1VUIO-2109 | System User     |  MoneyGram     |
+      | admin     | %System% | Test SSSMP1VUIO-2766 | System User     |  NeoIndonesia  |
 
   Scenario: 2-Prepare test message
     When I send messages via SOAP API from files and return with "HIT"
       | QUICKPAY_AML_TESTDATA_SOAP_1357_1358.xml  |
       | MONEYGRAM_AML_TESTDATA_SOAP_1357_1358.xml |
-    Then I clear the message queue "QPMG.OUT.1"
+      | NUSUK_AML_TESTDATA_SOAP_2766.xml          |
 
   Scenario Outline: SNB 2: Workflow for AML/SSU/Compliance New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
@@ -175,16 +178,19 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     Then I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     Then I assert that following to status: "Rejected" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
+    Then I clear the message queue "QPMG.OUT.2"
+    Then I clear the message queue "NUSUK.OUT.2"
     Examples:
-      | users     | username | comment              | name            | dataSource  |
-      | admin     | %System% | Test SSSMP1VUIO-2108 | System User     |  QuickPay   |
-      | admin     | %System% | Test SSSMP1VUIO-2109 | System User     |  MoneyGram  |
+      | users     | username | comment              | name            | dataSource    |
+      | admin     | %System% | Test SSSMP1VUIO-2108 | System User     |  QuickPay     |
+      | admin     | %System% | Test SSSMP1VUIO-2109 | System User     |  MoneyGram    |
+      | admin     | %System% | Test SSSMP1VUIO-2766 | System User     |  NeoIndonesia |
 
   Scenario: 3-Prepare test message
     When I send messages via SOAP API from files and return with "HIT"
       | QUICKPAY_AML_TESTDATA_SOAP_1357_1358.xml  |
       | MONEYGRAM_AML_TESTDATA_SOAP_1357_1358.xml |
-    Then I clear the message queue "QPMG.OUT.1"
+      | NUSUK_AML_TESTDATA_SOAP_2766.xml          |
 
   Scenario Outline: SNB 3: Workflow for AML/SSU/Compliance New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
@@ -267,16 +273,19 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
+    Then I clear the message queue "QPMG.OUT.2"
+    Then I clear the message queue "NUSUK.OUT.2"
     Examples:
       | users     | username | comment              | name            | dataSource     |
       | admin     | %System% | Test SSSMP1VUIO-2108 | System User     |  QuickPay      |
       | admin     | %System% | Test SSSMP1VUIO-2109 | System User     |  MoneyGram     |
+      | admin     | %System% | Test SSSMP1VUIO-2766 | System User     |  NeoIndonesia  |
 
   Scenario: 4-Prepare test message
     When I send messages via SOAP API from files and return with "HIT"
       | QUICKPAY_PAYOPS_TESTDATA_SOAP_1357_1358.xml  |
       | MONEYGRAM_PAYOPS_TESTDATA_SOAP_1357_1358.xml |
-    Then I clear the message queue "QPMG.OUT.1"
+      | NUSUK_PAYOPS_TESTDATA_SOAP_2766.xml          |
 
   Scenario Outline: SNB 4: Workflow for Payment Operations New > Under Investigation > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
@@ -332,16 +341,19 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
+    Then I clear the message queue "QPMG.OUT.2"
+    Then I clear the message queue "NUSUK.OUT.2"
     Examples:
       | users     | username | comment              | name            | dataSource     |
       | admin     | %System% | Test SSSMP1VUIO-2108 | System User     |  QuickPay      |
       | admin     | %System% | Test SSSMP1VUIO-2109 | System User     |  MoneyGram     |
+      | admin     | %System% | Test SSSMP1VUIO-2766 | System User     |  NeoIndonesia  |
 
   Scenario: 5-Prepare test message
     When I send messages via SOAP API from files and return with "HIT"
       | QUICKPAY_PAYOPS_TESTDATA_SOAP_1357_1358.xml  |
       | MONEYGRAM_PAYOPS_TESTDATA_SOAP_1357_1358.xml |
-    Then I clear the message queue "QPMG.OUT.1"
+      | NUSUK_PAYOPS_TESTDATA_SOAP_2766.xml          |
 
   Scenario Outline: SNB 5: Workflow for Payment Operations New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
@@ -424,16 +436,19 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
+    Then I clear the message queue "QPMG.OUT.2"
+    Then I clear the message queue "NUSUK.OUT.2"
     Examples:
-      | users     | username | comment              | name            | dataSource  |
-      | admin     | %System% | Test SSSMP1VUIO-2108 | System User     |  QuickPay   |
-      | admin     | %System% | Test SSSMP1VUIO-2109 | System User     |  MoneyGram  |
+      | users     | username | comment              | name            | dataSource     |
+      | admin     | %System% | Test SSSMP1VUIO-2108 | System User     |  QuickPay      |
+      | admin     | %System% | Test SSSMP1VUIO-2109 | System User     |  MoneyGram     |
+      | admin     | %System% | Test SSSMP1VUIO-2766 | System User     |  NeoIndonesia  |
 
   Scenario: 6-Prepare test message
     When I send messages via SOAP API from files and return with "HIT"
       | QUICKPAY_PAYOPS_TESTDATA_SOAP_1357_1358.xml  |
       | MONEYGRAM_PAYOPS_TESTDATA_SOAP_1357_1358.xml |
-    Then I clear the message queue "QPMG.OUT.1"
+      | NUSUK_PAYOPS_TESTDATA_SOAP_2766.xml          |
 
   Scenario Outline: SNB 6: Workflow for Payment Operations New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
@@ -516,16 +531,19 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
+    Then I clear the message queue "QPMG.OUT.2"
+    Then I clear the message queue "NUSUK.OUT.2"
     Examples:
-      | users     | username | comment              | name            | dataSource  |
-      | admin     | %System% | Test SSSMP1VUIO-2108 | System User     |  QuickPay   |
-      | admin     | %System% | Test SSSMP1VUIO-2109 | System User     |  MoneyGram  |
+      | users     | username | comment              | name            | dataSource     |
+      | admin     | %System% | Test SSSMP1VUIO-2108 | System User     |  QuickPay      |
+      | admin     | %System% | Test SSSMP1VUIO-2109 | System User     |  MoneyGram     |
+      | admin     | %System% | Test SSSMP1VUIO-2766 | System User     |  NeoIndonesia  |
 
   Scenario: 7-Prepare test message
     When I send messages via SOAP API from files and return with "HIT"
       | QUICKPAY_PAYOPS_TESTDATA_SOAP_1357_1358.xml  |
       | MONEYGRAM_PAYOPS_TESTDATA_SOAP_1357_1358.xml |
-    Then I clear the message queue "QPMG.OUT.1"
+      | NUSUK_PAYOPS_TESTDATA_SOAP_2766.xml          |
 
   Scenario Outline: SNB 7: Workflow for Payment Operations New > Under Investigation > Escalation Requested > Compliance Confirmation > Compliance Reject Requested > Rejected
     When I log into NetReveal as "<users>"
@@ -607,16 +625,19 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
+    Then I clear the message queue "QPMG.OUT.2"
+    Then I clear the message queue "NUSUK.OUT.2"
     Examples:
-      | users     | username | comment              | name            | dataSource  |
-      | admin     | %System% | Test SSSMP1VUIO-2108 | System User     |  QuickPay   |
-      | admin     | %System% | Test SSSMP1VUIO-2109 | System User     |  MoneyGram  |
+      | users     | username | comment              | name            | dataSource     |
+      | admin     | %System% | Test SSSMP1VUIO-2108 | System User     |  QuickPay      |
+      | admin     | %System% | Test SSSMP1VUIO-2109 | System User     |  MoneyGram     |
+      | admin     | %System% | Test SSSMP1VUIO-2766 | System User     |  NeoIndonesia  |
 
   Scenario: 8-Prepare test message
     When I send messages via SOAP API from files and return with "HIT"
       | QUICKPAY_PAYOPS_TESTDATA_SOAP_1357_1358.xml  |
       | MONEYGRAM_PAYOPS_TESTDATA_SOAP_1357_1358.xml |
-    Then I clear the message queue "QPMG.OUT.1"
+      | NUSUK_PAYOPS_TESTDATA_SOAP_2766.xml          |
 
   Scenario Outline: SNB 8: Workflow for Payment Operations New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
@@ -727,16 +748,19 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
+    Then I clear the message queue "QPMG.OUT.2"
+    Then I clear the message queue "NUSUK.OUT.2"
     Examples:
-      | users     | username | comment              | name            | dataSource  |
-      | admin     | %System% | Test SSSMP1VUIO-2108 | System User     |  QuickPay   |
-      | admin     | %System% | Test SSSMP1VUIO-2109 | System User     |  MoneyGram  |
+      | users     | username | comment              | name            | dataSource     |
+      | admin     | %System% | Test SSSMP1VUIO-2108 | System User     |  QuickPay      |
+      | admin     | %System% | Test SSSMP1VUIO-2109 | System User     |  MoneyGram     |
+      | admin     | %System% | Test SSSMP1VUIO-2766 | System User     |  NeoIndonesia  |
 
   Scenario: 9-Prepare test message
     When I send messages via SOAP API from files and return with "HIT"
       | QUICKPAY_PAYOPS_TESTDATA_SOAP_1357_1358.xml  |
       | MONEYGRAM_PAYOPS_TESTDATA_SOAP_1357_1358.xml |
-    Then I clear the message queue "QPMG.OUT.1"
+      | NUSUK_PAYOPS_TESTDATA_SOAP_2766.xml          |
 
   Scenario Outline: SNB 9: Workflow for Payment Operations New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested >  Compliance Confirmation (via Compliance No Response) > Reject Requested > Rejected
     When I log into NetReveal as "<users>"
@@ -847,7 +871,10 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
+    Then I clear the message queue "QPMG.OUT.2"
+    Then I clear the message queue "NUSUK.OUT.2"
     Examples:
-      | users     | username | comment              | name            | dataSource  |
-      | admin     | %System% | Test SSSMP1VUIO-2108 | System User     |  QuickPay   |
-      | admin     | %System% | Test SSSMP1VUIO-2109 | System User     |  MoneyGram  |
+      | users     | username | comment              | name            | dataSource     |
+      | admin     | %System% | Test SSSMP1VUIO-2108 | System User     |  QuickPay      |
+      | admin     | %System% | Test SSSMP1VUIO-2109 | System User     |  MoneyGram     |
+      | admin     | %System% | Test SSSMP1VUIO-2766 | System User     |  NeoIndonesia  |
