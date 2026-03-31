@@ -422,6 +422,37 @@ public class GroupWorkStepDefs {
         }
     }
 
+    @When("^I filter the results by \"(.*)\" column with \"(.*)\" value$")
+    public void iFilterTheResultsByColumnWithValue(String columnName, String filterValue) {
+        Utils utils = new Utils();
+        int retryCount = 0;
+        int maxRetries = 4;
+
+        while (retryCount < maxRetries) {
+            try {
+                if (columnName.equals("Alert Identifier") && filterValue.isEmpty()) {
+                    utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("adhocAlertId"));
+                } else if (columnName.equals("Payment ID") && filterValue.isEmpty()) {
+                    utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("paymentId"));
+                    if (allAlertsPage.isTableEmpty()) {
+                        throw new NoSuchElementException("Try again to filter result");
+                    } else {
+                        break;
+                    }
+                } else {
+                    utils.filterResultsByColumnAndValue(columnName, filterValue);
+                }
+            } catch (Exception e) {
+                retryCount++;
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+        }
+    }
+
     @When("^I select multiple Alerts raised by Mass Action on All Alerts$")
     public void iSelectMultipleAlertsRaisedByMassActionOnAllAlerts() {
         selectMultipleAlertsGeneric("adhocAlertIds");
