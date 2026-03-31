@@ -158,6 +158,7 @@ public class RestApiStepDefs {
         requestBody = requestBody.replace("uniquePaymentId", uniquePaymentId);
         ScenarioDataContainer.getInstance().putValue("requestBody", requestBody);
         ScenarioDataContainer.getInstance().putValue("paymentId", "PAYID-" + uniquePaymentId);
+        ScenarioDataContainer.getInstance().putValue("messageId", "MSGID-" + uniquePaymentId);
 
     }
 
