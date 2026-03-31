@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags=@LiveMonitoringDetectionNegative -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true "-Dmaven.surefire.debug=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.xcompiler=NONE" -Dapplication.environment=visa_azureqa3
 
-@LiveMonitoringDetectionNegative @Visa_Regression @Negative
+@LiveMonitoringDetection @Visa_Regression @Negative
 Feature: Validate alert is not creating for live monitoring detection test scenario
   
   Scenario Outline: Validate Live monitoring detection is working as Expected for Jira id "<jiraId>".
@@ -82,7 +82,7 @@ Feature: Validate alert is not creating for live monitoring detection test scena
     Examples:
       | jiraId     | scenarioName                      | score   | detectionDescription                     | uniqueTransactionType | uniquePaymentType | uniqueBaseAmt | uniqueRescreeningFlag | uniqueContraPaymentFlag | uniqueEntityType | uniqueId     | uniquePaymentDate | uniqueEntitySubType |
       | VSAML-2189 | B2BCLM07 Person to person Payment | 20000.0 | Person to Person Payment (P2P) 20000.0 - | Original              | P2A               | 20000.00      | false                 | false                   | Payer            | ENTITY001    | 2025-08-01        | CORPORATE           |
-      | VSAML-2190 | B2BCLM07 Person to person Payment | 50000.0 | Person to Person Payment (P2P) 50000.0 - | Original              | P2W               | 50000.00      | true                  | false                   | Payer            | CO_200099406 | 2025-08-02        | INDIVIDUAL          |
+      | VSAML-2190 | B2BCLM07 Person to person Payment | 50000.0 | Person to Person Payment (P2P) 50000.0 - | Original              | D2A               | 50000.00      | true                  | false                   | Payer            | CO_200099406 | 2025-08-02        | INDIVIDUAL          |
       | VSAML-2191 | B2BCLM07 Person to person Payment | 9800.0  | Person to Person Payment (P2P) 9800.0 -  | Original              | D2A               | 9800.00       | false                 | false                   | Beneficiary      | CO_200099406 | 2025-08-03        | INDIVIDUAL          |
 
   Scenario Outline: Validate Live monitoring Sanctioned Countries detection is working as Expected for Jira id "<jiraId>".
