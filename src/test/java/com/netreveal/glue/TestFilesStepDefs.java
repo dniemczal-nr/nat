@@ -344,6 +344,15 @@ public class TestFilesStepDefs {
         testDataHandler.replaceSequenceInLocalFile(localTestFilesPath, filename, oldSequence, newSequence);
     }
 
+    @When("I replace {string} with proper endofday in file {string} from local {string} test files directory")
+    public void iReplaceWithProperEndofdayInFileFromLocalTestFilesDirectory(String oldSequence,
+                                                              String filename,
+                                                              String localDirectory) {
+        String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(localDirectory);
+        testDataHandler.replaceSequenceInLocalFile(localTestFilesPath, filename, oldSequence,
+                scenarioDataContainer.getValue("endofday"));
+    }
+
     @When("I set time in {string} file that CRON detection job should start in {int} minutes")
     public void iSetTimeInFileThatCronDetectionJobShouldStartInMinutes(String cronScheduleConfigFileName, int minutes) {
         String cronConfigFolderPath = testDataHandler.getSpecifiedTestFilesLocalPath("WATCHLIST");

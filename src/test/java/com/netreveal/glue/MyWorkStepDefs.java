@@ -664,6 +664,12 @@ public class MyWorkStepDefs {
         myCasesPage.clickCreateNewCaseButton();
     }
 
+    @When("I click create case button on in Case tab on Subject Page")
+    public void iClickCreateCaseButtonOnSubjectPage() {
+        myCasesPage = MyCasesPage.initMyCasesPage();
+        myCasesPage.clickCreateNewCaseButton();
+    }
+
     @When("I create a new WLM case and fill the Case Details Pages with following data and save:")
     public void iCreateANewWlmCaseAndFillTheCaseDetaitlsPageWithFollowingDataAndSave(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
