@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+  /* Copyright © BAE Systems plc 2012 */
+-->
+<rffilespec comments="filespec_TRANSACTIONS.xml" name="filespec_TRANSACTIONS.xml">
+	<lineskip-begin>0</lineskip-begin>
+	<lineskip-end>  0</lineskip-end>
+	<lineskip-empty>1</lineskip-empty>
+	<file-encoding>UTF-8</file-encoding>
+	<timefield>RunTimestamp</timefield>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="RunTimestamp" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="SourceTxnUniqueId" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="SourceTxnNum" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="AccountSourceUniqueId" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="AccountSourceRefId" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="CustomerSourceUniqueId" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="PrimaryCustSrceRefId" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="BranchId" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="TxnSourceTypeCode" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="OwnAccountTransfer" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="CurrencyCodeOrig" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="CurrencyCodeBase" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="OriginationDate" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="PostingDate" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="ValueDate" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="SystemTimestamp" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="LocalTimestamp" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="ProductSourceTypeCode" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="TxnVolume" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="DeviceId" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="TxnAmountOrig" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="TxnAmountBase" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="CreditDebitCode" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="TransRefDesc" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="TransRefDesc2" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="TransRefDesc3" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="TransRefDesc4" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="TransRefDesc5" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="TransRefDesc6" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="ClientDePassage" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="TxnStatusCode" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="TxnChannelCode" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="SourceSystemCode" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="ErrorCorrectFlag" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="TransactionLocation" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="OrgUnitCode" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="TxnUsrDtls" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="DvcPosEntryMode" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="PinVerifyCd" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="CardId" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="EmployeeId" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="CounterPartyName" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="CounterPartyAddress" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="CounterPartyZone" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="CounterPartyPostalCode" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="CounterPartyCity" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="CounterPartyCountryCode" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="CounterPartyAccountNum" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="CounterPartyAccountName" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="CounterPartyAccountType" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="CounterPartyAccountIban" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="CounterPartyAccountBic" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="CounterPartyBankName" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="CounterPartyBankCode" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="CounterPartyBankAddress" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="CounterPartyBankCity" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="CounterPartyBankZone" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="CounterPartyBankPostalCode" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="CounterPartyBnkCntryCd" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="OriginatorName" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="BeneficiaryName" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="OriginatorBankName" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="BeneficiaryBankName" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="TellerId" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="CardSourceRefId" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="CheckNumber" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="CheckAccountNumber" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="##GS##" fieldname="CheckAmount" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="" fieldname="CashbackAMT" fixedlength="false"/>
+</rffilespec>
