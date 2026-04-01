@@ -275,7 +275,14 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    public void clickActionForElement(WebElement element) {
+    private void clickActionForElement(WebElement element, String menuElementToWaitFor) {
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
+        Actions action = new Actions(driver);
+        action.moveToElement(element).perform();
+        waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor));
+    }
+
+    public void moveToAndClickActionForElement(WebElement element) {
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
         Actions action = new Actions(driver);
         action.moveToElement(element).perform();

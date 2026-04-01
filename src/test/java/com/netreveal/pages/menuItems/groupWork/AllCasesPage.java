@@ -193,10 +193,10 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public void selectSubtype(String typeSubtype) {
-        utils.clickActionForElement(subTypeSelect);
+        utils.moveToAndClickActionForElement(subTypeSelect);
         String path = "//input[@title='Type/Sub-Type']//following-sibling::ul//li//a[text()=\"" + typeSubtype + "\"]";
         waits.waitForElementVisibility(By.xpath(path));
-        utils.clickActionForElement(driver.findElement(By.xpath(path)));
+        utils.moveToAndClickActionForElement(driver.findElement(By.xpath(path)));
     }
 
     public boolean isRelatedAlertWithSamePaymentIdPresent() {
