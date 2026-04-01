@@ -9,10 +9,10 @@ public class LoginHelper {
         switch (userType.toLowerCase()) {
             case "admin":
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
-                        Config.getUserDataAdminPassword(),2);
+                        Config.getUserDataAdminPassword());
                 break;
             default:
-                loginPage.loginToNetReveal(userType, Config.getUserDataDefaultPassword(),2);
+                loginPage.loginToNetReveal(userType, Config.getUserDataDefaultPassword());
                 System.out.println("Enter the user type: [admin, [...]] " + userType);
                 break;
         }

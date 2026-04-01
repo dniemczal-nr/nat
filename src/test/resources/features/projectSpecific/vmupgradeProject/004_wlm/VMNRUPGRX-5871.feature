@@ -1,8 +1,9 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=vm_qa29 -Dcucumber.filter.tags=@VMNRUPGRX-5871 -Dheadless=false
 
-@VMNRUPGRX-5871
-@wlm_regression
-@full_regression
+#@VMNRUPGRX-5871
+#@wlm_regression
+#@full_regression
+#duplicate of features/projectSpecific/vmupgradeProject/c2.9.0.0/VMNRUPGRX-5871.feature
 
 Feature: [VMNRUPGRX-5871] 'Add Note' button is greyed out in Notes Tab of WLM alert
 
@@ -60,6 +61,7 @@ Feature: [VMNRUPGRX-5871] 'Add Note' button is greyed out in Notes Tab of WLM al
     And I enter value: "VMNRUPGRX-5871" to text field: "COMMENT_TEXT"
     And I click button with label: "Save"
     And I logout
+
     Examples:
       | user            |
       | test_lpe_supr   |

@@ -4,7 +4,7 @@
 @aml_regression
 @full_regression
 
-Feature: [VMNRUPGRX-3426]  For an alert with inactive status 'Linked-DAML Granted', 'Closed on' field is not updated in alert details screen
+Feature: [VMNRUPGRX-3426] For an alert with inactive status 'Linked-DAML Granted', 'Closed on' field is not updated in alert details screen
 
   Background:
     Given I open NetReveal Environment
@@ -57,10 +57,13 @@ Feature: [VMNRUPGRX-3426]  For an alert with inactive status 'Linked-DAML Grante
     When I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I click button with label: "Approve"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
-    And I wait here for: "120" seconds
+    And I wait here for: "10" seconds
     Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
     And I wait here for: "5" seconds
     Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
+
+    And I wait here for: "1" seconds
+
     When I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I select value: "DAML Assumed" from dropdown list with name: "DAML_RESPONSE"
     And I enter value: "test" to text field with Id: "DISC_UpdateDAML__DISC_DAML_Comments"
@@ -129,10 +132,13 @@ Feature: [VMNRUPGRX-3426]  For an alert with inactive status 'Linked-DAML Grante
     When I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I click button with label: "Approve"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
-    And I wait here for: "120" seconds
+    And I wait here for: "5" seconds
     Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
     And I wait here for: "5" seconds
     Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
+
+    And I wait here for: "1" seconds
+
     When I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I select value: "DAML Declined" from dropdown list with name: "DAML_RESPONSE"
     And I enter value: "test" to text field with Id: "DISC_UpdateDAML__DISC_DAML_Comments"
@@ -206,10 +212,13 @@ Feature: [VMNRUPGRX-3426]  For an alert with inactive status 'Linked-DAML Grante
     When I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I click button with label: "Approve"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
-    And I wait here for: "160" seconds
+    And I wait here for: "10" seconds
     Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
     And I wait here for: "5" seconds
     Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
+
+    And I wait here for: "1" seconds
+
     When I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I select value: "DAML Granted" from dropdown list with name: "DAML_RESPONSE"
     And I enter value: "test" to text field with Id: "DISC_UpdateDAML__DISC_DAML_Comments"

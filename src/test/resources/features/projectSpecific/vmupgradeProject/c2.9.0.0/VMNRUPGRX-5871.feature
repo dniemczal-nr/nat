@@ -76,6 +76,5 @@ Feature: [VMNRUPGRX-5871] [EE-11863]'Add Note' button is greyed out in Notes Tab
       | test_lpe_inv        |
       | test_lpe_supr       |
       | test_lpe_snrinv     |
-
-
-
+      | test_live_supr      |
+      | test_live_inv       |
