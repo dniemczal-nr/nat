@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags=@wlmPaymentScreening -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true "-Dmaven.surefire.debug=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.xcompiler=NONE" -Dapplication.environment=visa_azureqa3
 
 @screen @Visa_Regression
-Feature: Validate screen for wlm
+Feature: Validation of screen for wlm positive scenario
 
   Scenario: Validate paymentId for wlm Payment screening detection on Alert Details Page
     Given I prepare request for all screening detection
