@@ -27,6 +27,10 @@ public class SoftAssertManager {
     }
 
     public void assertEqual(String expected,String actual) {
-        softAssert.assertEquals(expected,actual, "expected : " + expected + " but found : " + actual);
+        softAssert.assertEquals(expected,actual, "expected : " + expected + " but found :\n " + actual);
+    }
+
+    public void assertEqual(String expected, String actual, String message) {
+        softAssert.assertEquals(expected, actual, message);
     }
 }

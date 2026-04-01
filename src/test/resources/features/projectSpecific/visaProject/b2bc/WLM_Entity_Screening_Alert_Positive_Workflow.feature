@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@WFA_SINGLE" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@Positive_Scenario @Visa_Regression @WFA_SINGLE
+@Positive_Scenario @Visa_Regression @WFA_SINGLE @Visa_Entity_Screening_Alert_Positive_Workflow
 Feature: Verify alert workflow for entity Screening for b2bc workflow.
 
   Background:
@@ -11,7 +11,6 @@ Feature: Verify alert workflow for entity Screening for b2bc workflow.
       | inputNationality | ZZ                 |
       | inputIdNumber    | 10000000000        |
     And I open NetReveal Environment
-
 
   Scenario Outline: Verify alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
     Given I log into NetReveal as "<user>"

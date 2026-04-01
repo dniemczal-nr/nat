@@ -200,7 +200,7 @@ public class RestApiStepDefs {
             iPrepareRequestForLiveMonitoringScreeningDetection(table);
             iSendPostRequestToCaasApi();
             iValidateStatusCode("200");
-            iValidatePaymentStatusIsRejected("LiveMonitoring", "REJECTED");
+            iValidatePaymentStatusIsRejected("LiveMonitoring", "Alert");
         }
     }
 
