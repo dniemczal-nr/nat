@@ -571,6 +571,8 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void filterResultsByColumnAndValue(String columnName, String filterValue) {
+        String alertSearchResultsTable = "//table[contains(@id,'AlertsSearchResults')]";
+        waits.waitForElementVisibility(By.xpath(alertSearchResultsTable));
         waitForTableProcessingToFinish();
         WebElement filter = driver.findElement(By.xpath("//input[@title='" + columnName + "']"));
         JavascriptExecutor executor = (JavascriptExecutor) driver;
