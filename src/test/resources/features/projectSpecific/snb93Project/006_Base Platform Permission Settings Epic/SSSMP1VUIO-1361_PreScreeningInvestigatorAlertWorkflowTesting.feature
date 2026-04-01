@@ -4,7 +4,7 @@
 
 @snb_apps_93
 @SSSMP1VUIO-1361
-@snb_apps_93_2.02.0
+@snb_apps_93_2.03.0
 @snb_apps_93_006
 
 
@@ -342,6 +342,6 @@ Feature: SSSMP1VUIO-1361-PreScreening Investigator Alert Workflow permissions
 
 
     Examples:
-      | alerts | users                     | Domain       | GroupName                       |DataSource   |
+      | alerts | users                     | Domain       | GroupName                       | DataSource  |
       | W%     | prescreening_investigator | PreScreening | PreScreening Investigator Group | PreScreening|
     #  | W%     | prescreening_investigator |  PreScreening | PreScreening Investigator Group | QuickPay    |
