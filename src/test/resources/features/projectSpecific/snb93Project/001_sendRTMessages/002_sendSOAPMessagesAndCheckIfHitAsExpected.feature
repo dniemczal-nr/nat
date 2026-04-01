@@ -31,3 +31,8 @@ Feature: 002 Verification of SOAP message processing in real-time
       | MONEYGRAM_COMPLIANCE_TESTDATA_SOAP.xml    |
       | MONEYGRAM_AML_TESTDATA_SOAP.xml           |
       | MONEYGRAM_PAYOPS_TESTDATA_SOAP.xml        |
+      | PRESCREENIG_AML_TESTDATA_SOAP.xml         |
+      | PRESCREENIG_FRAUD_TESTDATA_SOAP.xml       |
+      | PRESCREENIG_LEGAL_TESTDATA_SOAP.xml       |
+      | PRESCREENIG_PRESCRE_TESTDATA_SOAP.xml     |
+      | PRESCREENIG_SSU_TESTDATA_SOAP.xml         |
