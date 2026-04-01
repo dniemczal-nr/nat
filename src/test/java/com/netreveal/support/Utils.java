@@ -2022,6 +2022,63 @@ public class Utils extends BasePage<Utils> {
         return findElementsWithDiagnostics(xpath, columnClass, expectedValue, 3);
     }
 
+    public boolean hasAnyCssClass(WebElement element, String cssClass) {
+        String classAttr = element.getAttribute("class");
+        if (classAttr != null) {
+            for (String cls : classAttr.split("\\s+")) {
+                if (cls.equals(cssClass)) {
+                    return true;
+                }
+            }
+        }
+        List<WebElement> children = element.findElements(By.xpath(".//*[@class]"));
+        for (WebElement child : children) {
+            String childClass = child.getAttribute("class");
+            if (childClass != null) {
+                for (String cls : childClass.split("\\s+")) {
+                    if (cls.equals(cssClass)) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    public WebElement getRowByKeyInTable(WebElement table, String keyText, String tableId) {
+        String rowXpath = String.format(".//tbody/tr[normalize-space(.//td[1])='%s']", keyText);
+        List<WebElement> matchingRows = table.findElements(By.xpath(rowXpath));
+        if (matchingRows.isEmpty()) {
+            throw new AssertionError(
+                    String.format("No row with key '%s' found in table '%s'.", keyText, tableId));
+        }
+        return matchingRows.get(0);
+    }
+
+    public WebElement getValueCellFromRow(WebElement row, String keyText, String tableId) {
+        try {
+            return row.findElement(By.xpath(".//td[2]"));
+        } catch (NoSuchElementException e) {
+            throw new AssertionError(
+                    String.format("Row with key '%s' in table '%s' does not have a second column.", keyText, tableId));
+        }
+    }
+
+    public void assertCssClass(WebElement cell, String cssClass, boolean shouldHave,
+            String keyText, String tableId) {
+        boolean classFound = hasAnyCssClass(cell, cssClass);
+        if (shouldHave && !classFound) {
+            throw new AssertionError(
+                    String.format("Expected value cell for key '%s' in table '%s' to have CSS class '%s', but it does not.",
+                            keyText, tableId, cssClass));
+        }
+        if (!shouldHave && classFound) {
+            throw new AssertionError(
+                    String.format("Expected value cell for key '%s' in table '%s' NOT to have CSS class '%s', but it does.",
+                            keyText, tableId, cssClass));
+        }
+    }
+
     public void assertElementsFound(String xpath, String columnName, String expectedValue, List<WebElement> elements) {
         if (elements.isEmpty()) {
             String valueDisplay = expectedValue.length() > 100

@@ -3118,6 +3118,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertTrue("The following expected pairs are missing or under-represented in the table:\n" + missingReport, allPresent);
     }
 
+    @Then("^I verify that value cell for key \"([^\"]*)\" in table \"([^\"]*)\" (has|does not have) CSS class \"([^\"]*)\"$")
+    public void iVerifyThatValueCellForKeyInTableHasOrNotCssClass(
+            String keyText, String tableId, String hasOrNot, String cssClass) {
+        WebElement table = utils.assertTableExistsAndGetElement(tableId);
+        WebElement row = utils.getRowByKeyInTable(table, keyText, tableId);
+        WebElement valueCell = utils.getValueCellFromRow(row, keyText, tableId);
+        utils.assertCssClass(valueCell, cssClass, "has".equals(hasOrNot), keyText, tableId);
+    }
 }
 
 
