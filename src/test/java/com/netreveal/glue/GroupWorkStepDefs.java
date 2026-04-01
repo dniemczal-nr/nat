@@ -1849,18 +1849,18 @@ public class GroupWorkStepDefs {
     @When("I navigate and attach document to alerts for mass action if document attach is required {string}")
     public void iAttachDocumentForMassAction(String isDocumentAttach) {
         if (isDocumentAttach.equalsIgnoreCase("true")) {
-            attachDocumentForMassGeneric("adhocAlertIds");
+            attachDocumentForMassGeneric("adhocAlertIds", "Documents");
         }
     }
 
-    private void attachDocumentForMassGeneric(String listName) {
+    private void attachDocumentForMassGeneric(String listName, String tabName) {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         List<String> adhocAlertIds = scenarioDataContainer.getList(listName);
         Utils utils = new Utils();
         for (String alertId : adhocAlertIds) {
             utils.filterResultsByColumnAndValue("Alert Identifier", alertId);
             iSelectTheFirstAvailableAlertOnAllAlertsPage();
-            iNavigateToTabOnTfAlertDetailsPage("Documents");
+            iNavigateToTabOnTfAlertDetailsPage(tabName);
             iAttachDocumentOnAlertDetailsPage();
             comeBackToAllAlertsPage();
         }
@@ -1870,7 +1870,14 @@ public class GroupWorkStepDefs {
     @When("I navigate and attach document to alerts for mass action on payment fraud if document attach is required {string}")
     public void iAttachDocumentForMassActionOnLiveMonitoring(String isDocumentAttach) {
         if (isDocumentAttach.equalsIgnoreCase("true")) {
-            attachDocumentForMassGeneric("alertIds");
+            attachDocumentForMassGeneric("alertIds", "Documents");
+        }
+    }
+
+    @When("I navigate and attach document to alerts for mass action on WLM Payment Screening if document attach is required {string}")
+    public void iAttachDocumentForMassActionOnPaymentScreening(String isDocumentAttach) {
+        if (isDocumentAttach.equalsIgnoreCase("true")) {
+            attachDocumentForMassGeneric("adhocAlertIds", "Attached Files");
         }
     }
 

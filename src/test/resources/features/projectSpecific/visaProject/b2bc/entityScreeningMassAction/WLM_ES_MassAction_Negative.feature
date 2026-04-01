@@ -7,17 +7,14 @@ Feature: Verify negative test cases for Alert workflow with Mass Actions
     Given I open NetReveal Environment
     And I log into NetReveal as "test_b2bc_cba_01"
     When I perform the complete alert creation for "2" alerts using adhoc lookup with the following fields:
-      | field               | value                |
-      | Processing Group    | WLM Processing Group |
-      | Data Source         | EntityB2BC           |
-      | caasmessagetype     | OnboardingRequest    |
-      | delta_record_flag   | Y                    |
-      | organization        | B2BC                 |
-      | screeningchannel    | RT                   |
-      | screeningprofile    | test                 |
-      | subject_name        | Shahabuddin DELAWAR  |
-      | subject_type        | P                    |
-      | subject_nationality | AF                   |
+      | field                 | value                |
+      | Processing Group      | WLM Processing Group |
+      | Data Source           | EntityB2BC           |
+      | delta_record_flag     | Y                    |
+      | sanctionscheckenabled | Y                    |
+      | screeningchannel      | RT                   |
+      | screeningtype         | U                    |
+      | subject_name          | Shahabuddin DELAWAR  |
     And I am logging out
     And I log into NetReveal as "test_b2bc_sm_01"
     And I am on Main Menu
