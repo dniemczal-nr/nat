@@ -32,7 +32,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
       | B2BC_SanctionedCountriesList  | VSAML-2452 |
 
 
-  @ValidateColumnsFromSharedList @Positive_Scenario @Visa_Smoke
+  @ValidateColumnsFromSharedList @Positive_Scenario
   Scenario Outline: Validate Shared Lists Display a Following Columns for B2BC_Blocked_Entity_list,B2BC_High_Focus_list,B2BC_Rejected_Entity_list for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -91,7 +91,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
       | B2BC_High_Focus_list      | VSAML-2456 |
       | B2BC_Rejected_Entity_list | VSAML-2455 |
 
-  @ValidateColumnsFromSharedList @Positive_Scenario @Visa_Smoke
+  @ValidateColumnsFromSharedList @Positive_Scenario
   Scenario Outline: Validate Shared Lists Display a Following Columns for B2BC_Highvalue_Threshold_list for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -142,7 +142,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
       | ListDisplayName               | jiraId |
       | B2BC_Highvalue_Threshold_list | VSAML-2453 |
 
-  @ValidateColumnsFromSharedList @Positive_Scenario @Visa_Smoke
+  @ValidateColumnsFromSharedList @Positive_Scenario
   Scenario Outline: Validate Shared Lists Display a Following Columns for B2BC_Prohibited_Industry_list for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -193,7 +193,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
       | ListDisplayName               | jiraId |
       | B2BC_Prohibited_Industry_list | VSAML-2457 |
 
-  @ValidateColumnsFromSharedList @Positive_Scenario @Visa_Smoke
+  @ValidateColumnsFromSharedList @Positive_Scenario
   Scenario Outline: Validate Shared Lists Display a Following Columns for B2BC_SanctionedCountriesList for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -305,7 +305,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
       | ListDisplayName              | jiraId |
       | B2BC_SanctionedCountriesList | VSAML-2452 |
 
-  @ValidateDetectionSharedListImport @Positive_Scenario @Visa_Smoke
+  @ValidateDetectionSharedListImport @Positive_Scenario
   Scenario Outline: Verify that the Info List data can be imported for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -334,7 +334,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
       | B2BC_Rejected_Entity_list     | testFiles/detectionDataImport/B2BC_Rejected_Entity_list.txt     | VSAML-2455 |
       | B2BC_SanctionedCountriesList  | testFiles/detectionDataImport/B2BC_SanctionedCountriesList.txt  | VSAML-2452 |
 
-  @ValidateDetectionSharedListExport @Positive_Scenario @Visa_Smoke
+  @ValidateDetectionSharedListExport @Positive_Scenario
   Scenario Outline: Verify that the Info List data can be exported for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -362,7 +362,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
       | B2BC_Rejected_Entity_list     | VSAML-2455 |
       | B2BC_SanctionedCountriesList  | VSAML-2452 |
 
-  @ValidateColumnValueWithNull @Negative_Scenario @Visa_Smoke
+  @ValidateColumnValueWithNull @Negative_Scenario
   Scenario Outline: Verify message for Nullable = No columns for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
@@ -389,7 +389,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
       | B2BC_Rejected_Entity_list     | SCM-40004 - The following columns must be given values before the row can be saved: ORGUNIT_CODE, BANK_BIC, ENTITY_ID, EFFECTIVE_DATE_FROM, EFFECTIVE_DATE_TO | VSAML-2455 |
       #| B2BC_SanctionedCountriesList  | SCM-40004 - The following columns must be given values before the row can be saved: CROOK_COUNTRY_FLAG, TAX_HAVEN_FLAG, HIGHRISK_FLAG, FATF_FLAG, NARCOTIC_FLAG, SUSPICIOUS_FLAG, EUROPE_FLAG, TERRORISTHAVEN_FLAG, AMLCB_RISK_FLAG, HUMANTRAFFIC_FLAG, WILDLIFE_FLAG | VSAML-2452 |
 
-  @ValidateEditSaveForColumnReadOnlyNO @Positive_Scenario @Visa_Smoke
+  @ValidateEditSaveForColumnReadOnlyNO @Positive_Scenario
   Scenario Outline: Verify that Read Only = No - Such columns can be edited and saved for jira id "<jiraId>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
