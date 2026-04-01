@@ -265,6 +265,7 @@ public class StepDefs {
                 adhocAlertIds.add(text);
             }
             scenarioDataContainer.putList("adhocAlertIds", adhocAlertIds);
+            System.out.println("adhocAlertIds: " + adhocAlertIds);
             scenarioDataContainer.putValue("alertStatus", "Ready");
             // Added code for closing the alert id popup, so that we can logout
             By popupContainerCloseButton = By.xpath("//button[@title='Close']");

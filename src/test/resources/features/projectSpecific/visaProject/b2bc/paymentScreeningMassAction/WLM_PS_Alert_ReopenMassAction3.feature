@@ -1,21 +1,18 @@
 #mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@Visa_WFA_MASS @Visa_WFA_TF @Visa_Regression @Visa_B2BC
-Feature: Verify Alert workflow with Mass Actions
+@Visa_WFA_MASS @Visa_WFA_TF @Visa_Regression @Visa_B2BC @Visa_WLM_PS_Alert_MassAction
+Feature: Verify Reopen Alert workflow with Mass Actions 3
 
   Background:
     Given I open NetReveal Environment
     And I log into NetReveal as "test_b2bc_cba_01"
     When I perform the complete alert creation for "2" alerts using adhoc lookup with the following fields:
-      | field               | value                |
-      | Processing Group    | WLM Processing Group |
-      | Data Source         | PaymentB2BC          |
-      | businessunit        | B2BC                 |
-      | caasmessagetype     | PaymentScanRequest   |
-      | messageinstructions | Anthony George CENCI |
-      | paymenttype         | Test                 |
-      | screeningchannel    | RT                   |
-      | screeningprofile    | Test                 |
+      | field                 | value                |
+      | Processing Group      | WLM Processing Group |
+      | Data Source           | PaymentB2BC          |
+      | sanctionscheckenabled | Y                    |
+      | screeningchannel      | RT                   |
+      | messageinstructions   | Anthony George CENCI |
     And I am logging out
     And I log into NetReveal as "test_b2bc_sm_01"
     And I am on Main Menu

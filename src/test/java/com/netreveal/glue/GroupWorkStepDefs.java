@@ -465,6 +465,38 @@ public class GroupWorkStepDefs {
         }
     }
 
+
+    @When("^I filter the results by \"(.*)\" column with \"(.*)\" value for WLM$")
+    public void iFilterTheResultsByColumnWithValueForWlm(String columnName, String filterValue) {
+        Utils utils = new Utils();
+        int retryCount = 0;
+        int maxRetries = 4;
+
+        while (retryCount < maxRetries) {
+            try {
+                if (columnName.equals("Alert Identifier") && filterValue.isEmpty()) {
+                    utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("adhocAlertId"));
+                } else if (columnName.equals("Payment ID") && filterValue.isEmpty()) {
+                    utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("paymentId"));
+                    if (allAlertsPage.isTableEmpty()) {
+                        throw new NoSuchElementException("Try again to filter result");
+                    } else {
+                        break;
+                    }
+                } else {
+                    utils.filterResultsByColumnAndValue(columnName, filterValue);
+                }
+            } catch (Exception e) {
+                retryCount++;
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+        }
+    }
+
     @When("^I select multiple Alerts raised by Mass Action on All Alerts$")
     public void iSelectMultipleAlertsRaisedByMassActionOnAllAlerts() {
         selectMultipleAlertsGeneric("adhocAlertIds");
@@ -1829,18 +1861,18 @@ public class GroupWorkStepDefs {
     @When("I navigate and attach document to alerts for mass action if document attach is required {string}")
     public void iAttachDocumentForMassAction(String isDocumentAttach) {
         if (isDocumentAttach.equalsIgnoreCase("true")) {
-            attachDocumentForMassGeneric("adhocAlertIds");
+            attachDocumentForMassGeneric("adhocAlertIds", "Documents");
         }
     }
 
-    private void attachDocumentForMassGeneric(String listName) {
+    private void attachDocumentForMassGeneric(String listName, String tabName) {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         List<String> adhocAlertIds = scenarioDataContainer.getList(listName);
         Utils utils = new Utils();
         for (String alertId : adhocAlertIds) {
             utils.filterResultsByColumnAndValue("Alert Identifier", alertId);
             iSelectTheFirstAvailableAlertOnAllAlertsPage();
-            iNavigateToTabOnTfAlertDetailsPage("Documents");
+            iNavigateToTabOnTfAlertDetailsPage(tabName);
             iAttachDocumentOnAlertDetailsPage();
             comeBackToAllAlertsPage();
         }
@@ -1850,7 +1882,14 @@ public class GroupWorkStepDefs {
     @When("I navigate and attach document to alerts for mass action on payment fraud if document attach is required {string}")
     public void iAttachDocumentForMassActionOnLiveMonitoring(String isDocumentAttach) {
         if (isDocumentAttach.equalsIgnoreCase("true")) {
-            attachDocumentForMassGeneric("alertIds");
+            attachDocumentForMassGeneric("alertIds", "Documents");
+        }
+    }
+
+    @When("I navigate and attach document to alerts for mass action on WLM Payment Screening if document attach is required {string}")
+    public void iAttachDocumentForMassActionOnPaymentScreening(String isDocumentAttach) {
+        if (isDocumentAttach.equalsIgnoreCase("true")) {
+            attachDocumentForMassGeneric("adhocAlertIds", "Attached Files");
         }
     }
 

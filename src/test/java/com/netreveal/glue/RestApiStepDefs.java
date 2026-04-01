@@ -115,7 +115,7 @@ public class RestApiStepDefs {
     @When("I assert that status for alert type {string} is {string} in response")
     public void iValidatePaymentStatusIsRejected(String alertType, String expectedStatus) {
         Response response = ScenarioDataContainer.getInstance().getRestAssuredResponse("response");
-        String alertTypeStatus = String.format("screeningResult.find { it.Type == '%s' }.status", alertType);
+        String alertTypeStatus = String.format("screeningResult.find { it.type == '%s' }.status", alertType);
         response.then().body(alertTypeStatus, equalTo(expectedStatus));
     }
 

@@ -413,6 +413,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
+    public boolean dataDisplayed() {
+        return alertDescriptionPopUpMessageButton.isDisplayed();
+    }
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();

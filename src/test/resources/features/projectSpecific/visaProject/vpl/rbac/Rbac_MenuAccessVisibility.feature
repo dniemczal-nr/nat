@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@VisaNetRevealMenuItemsRBAC" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@VisaRBAC @VisaNetRevealMenuItemsRBAC @VisaVplMenuVisibility @Visa_Regression @Visa_VPL
+@VisaRBAC @VisaNetRevealMenuItemsRBAC @VisaVplMenuVisibility @Visa_Regression @Visa_VPL @Visa_VPL_RBAC
 
 Feature: Test of accessibility of NetReveal menu items for VPL users
 

@@ -9,17 +9,13 @@ Feature: Verify alert workflow for entity Screening for b2bc workflow.
   Scenario: Verify entity screening alert creation for b2bc workflow using adhoc lookup
     Given I log into NetReveal as "test_b2bc_cba_01"
     When I perform the complete NetReveal alert creation process using adhoc lookup with the following fields:
-      | field               | value                |
-      | Processing Group    | WLM Processing Group |
-      | Data Source         | EntityB2BC           |
-      | delta_record_flag   | Y                    |
-      | subject_name        | Shahabuddin DELAWAR  |
-      | organization        | B2BC                 |
-      | subject_type        | P                    |
-      | caasmessagetype     | OnboardingRequest    |
-      | screeningprofile    | test                 |
-      | screeningchannel    | RT                   |
-      | subject_nationality | AFGHANISTAN          |
+      | Processing Group      | WLM Processing Group |
+      | Data Source           | EntityB2BC           |
+      | delta_record_flag     | Y                    |
+      | sanctionscheckenabled | Y                    |
+      | screeningchannel      | RT                   |
+      | screeningtype         | U                    |
+      | subject_name          | Shahabuddin DELAWAR  |
     And I logout
     And I log into NetReveal as "test_b2bc_sm_01"
     And I am on Main Menu
@@ -37,13 +33,9 @@ Feature: Verify alert workflow for entity Screening for b2bc workflow.
       | field                 | value                |
       | Processing Group      | WLM Processing Group |
       | Data Source           | PaymentB2BC          |
-      | delta_record_flag     | Y                    |
-      | additionalmessageinfo | Safia FARKASH  |
-      | paymenttype           | C                    |
-      | caasmessagetype       | PaymentScanRequest   |
-      | screeningprofile      | test                 |
+      | sanctionscheckenabled | Y                    |
       | screeningchannel      | RT                   |
-
+      | messageinstructions   | Anthony George CENCI |
     And I logout
     And I log into NetReveal as "test_b2bc_sm_01"
     And I am on Main Menu
