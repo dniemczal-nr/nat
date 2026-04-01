@@ -29,6 +29,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
     private WebElement typeSubTypeSelect;
 
+    @FindBy(xpath = "//input[@title='Type/Sub-Type']//following-sibling::button")
+    private WebElement subTypeSelect;
+
     @FindBy(xpath = "(//td[contains(@class,'STATUS')])[1]")
     private WebElement firstCaseStatus;
 
@@ -170,6 +173,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
             + "//td[contains(concat(' ',normalize-space(@class),' '),'CASE_NAME')]/a)[1]")
     private WebElement firstNotLockedCase;
 
+    @FindBy(xpath = "//div//tbody//td[@class=' SOURCE_PAYM_NUM']")
+    private List<WebElement> paymentIds;
+
     public void openSupplementaryAttributesSection() {
         supplementaryAttributesLabel.click();
     }
@@ -184,6 +190,35 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         String path = "//select[contains(@id,'DOMAIN_ID')]/option[contains(text(),\"" + typeSubtype + "\")]";
         waits.waitForElementToBeClickable(By.xpath(path));
         utils.chooseValueFromSelectDropdown(typeSubTypeSelect, typeSubtype);
+    }
+
+    public void selectSubtype(String typeSubtype) {
+        utils.clickActionForElement(subTypeSelect);
+        String path = "//input[@title='Type/Sub-Type']//following-sibling::ul//li//a[text()=\"" + typeSubtype + "\"]";
+        waits.waitForElementVisibility(By.xpath(path));
+        utils.clickActionForElement(driver.findElement(By.xpath(path)));
+    }
+
+    public boolean isRelatedAlertWithSamePaymentIdPresent() {
+        String actualPaymentId = scenarioDataContainer.getValue("paymentId");
+        if (paymentIds.isEmpty()) {
+            return false;
+        }
+        for (WebElement paymentId : paymentIds) {
+            String idValue = paymentId.getText();
+            if (idValue != null && !idValue.trim().isEmpty() && idValue.contains(actualPaymentId)) {
+                try {
+                    WebElement alertIdElement = paymentId.findElement(By.xpath("//ancestor::tr//td[contains(@class, 'ALERT_IDENTIFIER sorting_1')]"));
+                    String alertId = alertIdElement.getText();
+                    if (alertId != null && !alertId.trim().isEmpty() && (alertId.contains("WER") || alertId.contains("PF_"))) {
+                        return true;
+                    }
+                } catch (Exception e) {
+                    continue;
+                }
+            }
+        }
+        return false;
     }
 
     public void fillCaseName(String caseNameValue) {

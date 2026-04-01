@@ -275,11 +275,11 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    private void clickActionForElement(WebElement element, String menuElementToWaitFor) {
+    public void clickActionForElement(WebElement element) {
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
         Actions action = new Actions(driver);
         action.moveToElement(element).perform();
-        waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor));
+        action.click().perform();
     }
 
     public void callScreen(String menuOption) {
