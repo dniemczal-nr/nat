@@ -31,10 +31,10 @@ Feature: Data Acquisition - 01 - Put CUSTOMERS to be processed by Batch to gener
     When I get file "<customersFileName>" from SVN "Batch Acquisition" folder, put it locally in "CUSTOMERS" test files and store its name
     And I replace "" with "|" in file "<customersFileName>" from local "CUSTOMERS" test files directory
     And I get from DB and store "full" WLM alerts generated from remembered CUSTOMERS file after date from "WLM_lastCustomersPutDate.txt" file located in "CUSTOMERS" test files directory
-    Then I wait up to 1500 seconds for alerts to appear in the DB - if the initial Batch Acquisition has completed
+    Then I wait up to 1500 seconds for WLM alerts to appear in the DB
     And I clear any alert data previously retrieved from the DB
     When I get from DB and store CDD alerts generated from remembered CUSTOMERS file after date from "CDD_lastCustomersPutDate.txt" file located in "CUSTOMERS" test files directory
-    Then I wait up to 1500 seconds for alerts to appear in the DB - if the initial Batch Acquisition has completed
+    Then I wait up to 1500 seconds for CDD alerts to appear in the DB
     And I clear any alert data previously retrieved from the DB
 
     And I disconnect from REMOTE server

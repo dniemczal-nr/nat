@@ -238,6 +238,47 @@ public class DatabaseStepDefs {
         }
     }
 
+    @Then("I wait up to {int} seconds for WLM alerts to appear in the DB")
+    public void iWaitSecondsIfAnyWlmAlertsFromDbAppeared(int maxWaitTimeInSeconds) {
+        for (int count = 0; count <= maxWaitTimeInSeconds; count++) {
+            int size = 0;
+            try {
+                size = (scenarioDataContainer.getAlertCheckEntries() == null) ? 0 : scenarioDataContainer.getAlertCheckEntries().size();
+            } catch (Exception e) {
+                size = 0;
+            }
+
+            if (size > 0) {
+                break;
+            } else {
+                if (count == maxWaitTimeInSeconds) {
+                    logger.warn("No Alert Check Entries were found after waiting {} seconds.", maxWaitTimeInSeconds);
+                } else {
+                    logger.info("Checking for WLM alerts in DB - attempt No: {}", count);
+                    utils.waitFor("1");
+                }
+            }
+        }
+
+        boolean moreThanZeroEntries = scenarioDataContainer.getAlertCheckEntries() != null
+                && scenarioDataContainer.getAlertCheckEntries().size() > 0;
+        String info;
+        if (moreThanZeroEntries) {
+            info = "There are " + scenarioDataContainer.getAlertCheckEntries().size()
+                    + " Alert Entries stored. \n"
+                    + " Example SubjectId: " + scenarioDataContainer.getAlertCheckEntries().get(0).getSubjectId()
+                    + "\n Example AlertId: " + scenarioDataContainer.getAlertCheckEntries().get(1).getAlertId();
+            logger.info(info);
+            assertWithMessage(info).that(true).isTrue();
+        } else {
+            info = "No Alert Check Entries were found after waiting " + maxWaitTimeInSeconds + " seconds.";
+            logger.error(info);
+            assertWithMessage(info).that(false).isTrue();
+        }
+        Allure.addAttachment("Alert check details", info);
+    }
+
+
     @Then("I wait up to {int} seconds for CDD alerts to appear in the DB - if the initial Batch Acquisition has completed")
     public void iWaitSecondsIfAnyCddAlertsFromDbAppearedIfInitialBatchAcquisitionIsDone(int maxWaitTimeInSeconds) {
         if (scenarioDataContainer.getValue("acquisitionDone").equals("true")) {
@@ -284,6 +325,46 @@ public class DatabaseStepDefs {
             Allure.addAttachment("INFO", info);
             assertWithMessage(info).that(false).isTrue();
         }
+    }
+
+    @Then("I wait up to {int} seconds for CDD alerts to appear in the DB")
+    public void iWaitSecondsIfAnyCddAlertsFromDbAppeared(int maxWaitTimeInSeconds) {
+        for (int count = 0; count <= maxWaitTimeInSeconds; count++) {
+            int size = 0;
+            try {
+                size = (scenarioDataContainer.getAlertCheckEntries() == null) ? 0 : scenarioDataContainer.getAlertCheckEntries().size();
+            } catch (Exception e) {
+                size = 0;
+            }
+
+            if (size > 0) {
+                break;
+            } else {
+                if (count == maxWaitTimeInSeconds) {
+                    logger.warn("No Alert Check Entries were found after waiting {} seconds.", maxWaitTimeInSeconds);
+                } else {
+                    logger.info("Checking for WLM alerts in DB - attempt No: {}", count);
+                    utils.waitFor("1");
+                }
+            }
+        }
+
+        boolean moreThanZeroEntries = scenarioDataContainer.getAlertCheckEntries() != null
+                && scenarioDataContainer.getAlertCheckEntries().size() > 0;
+        String info;
+        if (moreThanZeroEntries) {
+            info = "There are " + scenarioDataContainer.getAlertCheckEntries().size()
+                    + " Alert Check Entries stored. \n"
+                    + " Example SubjectId: " + scenarioDataContainer.getAlertCheckEntries().get(0).getSubjectId()
+                    + "\n Example AlertId: " + scenarioDataContainer.getAlertCheckEntries().get(1).getAlertId();
+            logger.info(info);
+            assertWithMessage(info).that(true).isTrue();
+        } else {
+            info = "No Alert Check Entries were found after waiting " + maxWaitTimeInSeconds + " seconds.";
+            logger.error(info);
+            assertWithMessage(info).that(false).isTrue();
+        }
+        Allure.addAttachment("Alert check details", info);
     }
 
     @Then("I check if any WLM alerts from DB are stored - if initial Batch Acquisition is done")
