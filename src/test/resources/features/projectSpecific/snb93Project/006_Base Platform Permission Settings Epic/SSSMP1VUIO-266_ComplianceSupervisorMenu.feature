@@ -96,8 +96,8 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Menu permissions
       | Worldcheck SWIFT Exclusion list         | Generic List   |
       | Worldcheck MoneyGram Exclusion List     | Generic List   |
       | Worldcheck QuickPay Exclusion List      | Generic List   |
-      #| Worldcheck PreScreening Exclusion List  | Generic List   |
-      #| AML Restricted Clients List             | Generic List   |
+      | Worldcheck PreScreening Exclusion List  | Generic List   |
+      | AML Restricted Clients List             | Generic List   |
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     And I see page with title: "Worldcheck List Manager"

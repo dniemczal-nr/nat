@@ -233,6 +233,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         System.out.println("DEBUG iEnterValueToTextFieldWithId: value='" + value + "', fieldId='" + fieldId + "'");
         String convertedValue = utils.getOrConvertValue(value);
         System.out.println("DEBUG iEnterValueToTextFieldWithId: after getOrConvertValue, value='" + convertedValue + "'");
+        if (convertedValue != null && convertedValue.contains("TODAYS_DATE")) {
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+            String today = LocalDate.now().format(formatter);
+            convertedValue = convertedValue.replace("TODAYS_DATE.*", today).replace("TODAYS_DATE", today);
+            System.out.println("DEBUG iEnterValueToTextFieldWithId: after TODAYS_DATE replace, value='" + convertedValue + "'");
+        }
         driver.findElement(By.id(fieldId)).clear();
         driver.findElement(By.id(fieldId)).sendKeys(convertedValue);
     }
@@ -247,6 +253,19 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         ScenarioDataContainer.getInstance().putValue("REMEMBERED_RANDOM_VALUE", random);
         utils.putVariable("REMEMBERED_RANDOM_VALUE", random);
         logger.info("Stored random value '" + random + "' under key '" + fieldId + "' and REMEMBERED_RANDOM_VALUE");
+    }
+
+    @When("^I enter random value to text field with Name: \"([^\"]*)\" and store it$")
+    public void iEnterRandomValueToTextFieldWithNameAndStoreIt(String fieldName) {
+        String random = Utils.generateRandomAlphanumeric(12);
+        waits.waitForElementVisibility(By.name(fieldName));
+        WebElement field = driver.findElement(By.name(fieldName));
+        field.clear();
+        field.sendKeys(random);
+        ScenarioDataContainer.getInstance().putValue(fieldName, random);
+        ScenarioDataContainer.getInstance().putValue("REMEMBERED_RANDOM_VALUE", random);
+        utils.putVariable("REMEMBERED_RANDOM_VALUE", random);
+        logger.info("Stored random value '" + random + "' under key '" + fieldName + "' and REMEMBERED_RANDOM_VALUE");
     }
 
     @When("^I enter test file: \"([^\"]*)\" to text field with Id: \"([^\"]*)\"$")

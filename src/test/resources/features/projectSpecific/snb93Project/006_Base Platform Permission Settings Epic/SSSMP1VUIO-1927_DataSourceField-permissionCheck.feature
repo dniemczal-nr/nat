@@ -22,7 +22,7 @@ Background:
       | BankTrade           | AT_DATASOURCE_ID            |
       | GenericTransaction  | AT_DATASOURCE_ID            |
       | MoneyGram           | AT_DATASOURCE_ID            |
-#      | PreScreening        | AT_DATASOURCE_ID            |
+      | PreScreening        | AT_DATASOURCE_ID            |
       | QuickPay            | AT_DATASOURCE_ID            |
       | SARIE               | AT_DATASOURCE_ID            |
       | SWIFT               | AT_DATASOURCE_ID            |
@@ -37,7 +37,7 @@ Background:
       | BankTrade           | AT_DATASOURCE_ID            |
       | GenericTransaction  | AT_DATASOURCE_ID            |
       | MoneyGram           | AT_DATASOURCE_ID            |
-#      | PreScreening        | AT_DATASOURCE_ID            |
+      | PreScreening        | AT_DATASOURCE_ID            |
       | QuickPay            | AT_DATASOURCE_ID            |
       | SARIE               | AT_DATASOURCE_ID            |
       | SWIFT               | AT_DATASOURCE_ID            |
@@ -65,6 +65,7 @@ Background:
       | outward_lg_supervisor        |
       | export_lc_investigator       |
       | export_lc_supervisor         |
+      | prescreening_investigator    |
 
 
   Scenario: Test for Query Team User

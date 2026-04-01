@@ -20,7 +20,9 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Base64;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -325,15 +327,16 @@ public class SoapApiStepDefs {
     public void iSendMessagesViaSOAPApiFromFiles(String HitNoHit, io.cucumber.datatable.DataTable dataTable) throws Exception {
         List<String> files = dataTable.asList();
         SvnClient svnClient = new SvnClient();
+        Map<String, String> failures = new LinkedHashMap<>();
 
         for (String messagesFileName : files) {
-            String soapMessageContent = svnClient.getFileContentFromSvnRepository(
-                    Config.getSvnRealTimeTestMessagesDirectory(), messagesFileName.trim()
-            );
-            SOAPMessage soapMessage = createSOAPRequest(soapMessageContent);
-            addBasicAuthHeader(soapMessage, Config.getSoapUsername(), Config.getSoapPassword());
             SOAPConnection soapConnection = null;
             try {
+                String soapMessageContent = svnClient.getFileContentFromSvnRepository(
+                        Config.getSvnRealTimeTestMessagesDirectory(), messagesFileName.trim()
+                );
+                SOAPMessage soapMessage = createSOAPRequest(soapMessageContent);
+                addBasicAuthHeader(soapMessage, Config.getSoapUsername(), Config.getSoapPassword());
                 soapConnection = SOAPConnectionFactory.newInstance().createConnection();
                 String url = Config.getSoapServerHost();
                 SOAPMessage soapResponse = soapConnection.call(soapMessage, url);
@@ -342,14 +345,22 @@ public class SoapApiStepDefs {
                 String message = org.apache.commons.lang3.StringEscapeUtils.unescapeHtml4(baos.toString("UTF-8"));
                 System.out.println(message);
 
+                boolean passed;
                 if (Objects.equals(HitNoHit, "HIT")) {
-                    assertThat(containsHit(message)).isTrue();
+                    passed = containsHit(message);
                 } else {
-                    assertThat(containsNoHit(message)).isTrue();
+                    passed = containsNoHit(message);
+                }
+
+                if (!passed) {
+                    String snippet = message.length() > 500 ? message.substring(0, 500) + "..." : message;
+                    failures.put(messagesFileName.trim(),
+                            "Expected " + HitNoHit + " but response did not match. Response snippet: " + snippet);
                 }
             } catch (Exception e) {
-                System.err.println("Error occurred: " + e.getMessage());
+                System.err.println("Error occurred while processing " + messagesFileName + ": " + e.getMessage());
                 e.printStackTrace();
+                failures.put(messagesFileName.trim(), "Exception: " + e.getMessage());
             } finally {
                 if (soapConnection != null) {
                     try {
@@ -359,6 +370,17 @@ public class SoapApiStepDefs {
                     }
                 }
             }
+        }
+
+        if (!failures.isEmpty()) {
+            StringBuilder report = new StringBuilder();
+            report.append(failures.size()).append(" out of ").append(files.size())
+                    .append(" SOAP message(s) failed:\n");
+            for (Map.Entry<String, String> entry : failures.entrySet()) {
+                report.append("  - ").append(entry.getKey()).append(" => ").append(entry.getValue()).append("\n");
+            }
+            System.err.println(report);
+            throw new AssertionError(report.toString());
         }
     }
 

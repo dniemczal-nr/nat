@@ -55,3 +55,4 @@ Feature:  Permissions - 175 - Tasks - Delete Task
       | import_lc_supervisor       |
       | export_lc_investigator     |
       | export_lc_supervisor       |
+      |prescreening_investigator   |

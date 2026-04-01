@@ -17,6 +17,7 @@
     # 2287: MVP Create e2e NAT TC 2nd resp for SarieMT msg (SARIE-PE-IN-SNB sequence) for transactions with multiple alerts (Release + Reject Use Case)
     # 2295: MVP Create e2e NAT TC (Release + Reject Use Case) 2nd resp for SwiftMT msg (SWIFT-PE-IN-SNB sequence) for transactions with multiple alerts
     # 2294: MVP Create e2e NAT TC (Release + Reject Use Case) 2nd resp for SwiftMT msg (SWIFT-IN sequence) for transactions with multiple alerts
+    # 2746: MVP Create e2e NAT TC (Release + Reject Use Case) 2nd resp for NEO Indonesia message (NEO_PAYMENT_HUB_NUSUK sequence) for transactions with multiple alerts
 
 Feature: e2e NAT TC (Release + Reject) Second Response on two alerts from the same transaction
 
@@ -136,6 +137,7 @@ Feature: e2e NAT TC (Release + Reject) Second Response on two alerts from the sa
       | QUICKPAY_RMT_IN_SNB_2ALERTS_TESTDATA_SOAP.xml | QPMG.OUT.2           | testFiles/MxMessages/QuickPayRMBINMessage.xml.out | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/QuickPayRMBINMessage.xml.out |
       | SWIFT_PE_IN_SNB_2ALERTS_TESTDATA_SOAP.xml     | SNB.FROM.NETREVEAL.1 | testFiles/MxMessages/SwiftPEINMessage.xml.out     | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/SwiftPEINMessage.xml.out     |
       | SARIE_PE_IN_SNB_2ALERTS_TESTDATA_SOAP.xml     | SNB.FROM.NETREVEAL.1 | testFiles/MxMessages/SariePEINMessage.xml.out     | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/SariePEINMessage.xml.out     |
+      | NUSUK_SNB_2ALERTS_TESTDATA_SOAP.xml           | NUSUK.OUT.2          | testFiles/MxMessages/NeoIndonesiaMessage.xml.out  | AML                | AML Investigator Group                | AML Supervisor Group                | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/NeoIndonesiaMessage.xml.out  |
 
   Scenario Outline: A test to check if RT messages sent from MQ are properly processed to generate alerts, send to final status and send 2nd Response message
     When I prepare an unique WLM TF messages from SVN file "<XML File>"
