@@ -11,11 +11,7 @@ Feature: SSSMP1VUIO-2043-Exclusion WF testing for MoneyGram
   Background:
     Given I open NetReveal Environment
 
-  #Scenario: Prepare test SWIFT_MT message that creates a HIT against a new row SNB Internal list which we will then exclude.
-  #  When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
-  #    | SSSMP1VUIO-2043_SOAP.xml |
-
-  Scenario Outline: Create an alert, find the alert and perform Exclude workflow action to the match
+   Scenario Outline: Create an alert, find the alert and perform Exclude workflow action to the match
 
     When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | <XML SOAP Message> |
@@ -79,7 +75,6 @@ Feature: SSSMP1VUIO-2043-Exclusion WF testing for MoneyGram
     And I see value: "<Excluded Full Name>" in column: "<Excluded Name Field>" in row: "1" in section name: "List Data"
     And I see value: "<Excluded WatchList Entry ID>" in column: "WATCHLIST_ENTRY_ID" in row: "1" in section name: "List Data"
     And I see value: "<Excluded Sender ID>" in column: "SENDER_ID" in row: "1" in section name: "List Data"
-    #And I see value: "SNB SSS Main" in column: "ORGANISATION" in row: "1" in section name: "List Data"
     And I see value: "TODAYS_DATE.*" in column: "WC_UPDATED (dd/MM/yyyy)" in row: "1" in section name: "List Data"
     And I see value: "TODAYS_DATE.*" in column: "DATE_ADDED_TO_WATCHLIST (dd/MM/yyyy)" in row: "1" in section name: "List Data"
     And I see value: "W.*" in column: "ALERT_IDENTIFIER" in row: "1" in section name: "List Data"
