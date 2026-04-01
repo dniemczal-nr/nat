@@ -3,8 +3,8 @@
 
 
 @snb_apps_93
-@Permission-OOTB1
-@snb_apps_93_1.3.0
+@Permission-OOTB
+@snb_apps_93_2.03.0
 @snb_apps_93_002
 
 Feature:  Permissions - 178 - Tasks - Update
@@ -57,4 +57,4 @@ Feature:  Permissions - 178 - Tasks - Update
       | import_lc_supervisor       |
       | export_lc_investigator     |
       | export_lc_supervisor       |
-      |prescreening_investigator   |
+      | prescreening_investigator  |
