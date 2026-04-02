@@ -927,6 +927,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Entity Rejected')]")
     private WebElement entityRejectedKeyActionButton;
 
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Enhanced Due Diligence')]")
+    private WebElement enhancedDueDiligence;
+
     @FindBy(css = "#ab-notification-description")
     private WebElement makerCheckerPopup;
 
@@ -2618,7 +2621,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "Under Compliance Review":
                 keyAction(underComplianceReviewActionButton);
                 break;
-            case "Closed With Issue":
+            case "Closed with Issue":
                 keyAction(closedWithIssueKeyActionButton);
                 break;
             case "Entity Rejected":
@@ -2635,6 +2638,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
             case "Payment Blocked":
                 keyAction(paymentBlockedActionButton);
+                break;
+            case "Enhanced Due Diligence":
+                keyAction(enhancedDueDiligence);
                 break;
             default:
                 System.out.println("Action not found");

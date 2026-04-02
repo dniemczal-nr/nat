@@ -1,7 +1,7 @@
 @Visa_WlmEntityScreeningDetection @Visa_Regression @Visa_Smoke
 Feature: Validate static Detection for wlm.
 
-  Scenario: Validate wlm b2bc wlm static detection is working as expected
+  Scenario: Validate wlm b2bc wlm entity static detection is working as expected
     Given I open NetReveal Environment
     And I log into NetReveal as "ADMIN"
     When I am on Main Menu
@@ -26,6 +26,37 @@ Feature: Validate static Detection for wlm.
       | Entity against IND WC PEP - Full                      |
       | Entity against IND WC Sanctions - Delta               |
       | Entity against IND WC Sanctions - Full                |
-  And I assert that for each detection rule check Detail,data source conditions is expected
-  And I verify all soft asserts
+    And I assert that for each detection rule check Detail,data source conditions is expected
+    And I verify all soft asserts
+
+  Scenario: Validate wlm b2bc wlm payment static detection is working as expected
+    Given I open NetReveal Environment
+    And I log into NetReveal as "ADMIN"
+    When I am on Main Menu
+    And I open menu item: "Watchlist Manager->Administration->Data Source Checks"
+    Then I assert that the title of the page contains: "Detection Check Manager"
+    And I click on link with text: "PaymentB2BC"
+    And I assert that the detection check name contains "Detection Check - PaymentB2BC"
+    And I assert that data source have following detection rules
+      | Payment fields against Sanctioned Countries         |
+      | additionalMessageInfo against B2BC Internal List    |
+      | additionalMessageInfo against WC Adverse Media      |
+      | additionalMessageInfo against WC PEP                |
+      | additionalMessageInfo against WC Sanctions          |
+      | contraPaymentNotes against B2BC Internal List       |
+      | contraPaymentNotes against WC Adverse Media         |
+      | contraPaymentNotes against WC PEP                   |
+      | contraPaymentNotes against WC Sanctions             |
+      | creditorAgentInstruction against B2BC Internal List |
+      | creditorAgentInstruction against WC Adverse Media   |
+      | creditorAgentInstruction against WC PEP             |
+      | creditorAgentInstruction against WC Sanctions       |
+      | messageInstruction against B2BC Internal List       |
+      | messageInstruction against WC Adverse Media         |
+      | messageInstruction against WC PEP                   |
+      | messageInstruction against WC Sanctions             |
+
+    And I assert that for each detection rule check Detail,data source conditions for payment b2bc is expected
+    And I verify all soft asserts
+
 
