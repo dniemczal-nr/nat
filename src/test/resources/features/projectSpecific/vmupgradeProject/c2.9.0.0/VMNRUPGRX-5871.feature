@@ -20,7 +20,7 @@ Feature: [VMNRUPGRX-5871] [EE-11863]'Add Note' button is greyed out in Notes Tab
       | Created Between/From | 01/01/2015 |
       | Active/Inactive      | Inactive   |
     And I see at least: "1" rows in All Alerts section
-    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I click on tab with label: "Notes"
     And I click on element with XPath: "//*[@id='WLM_AlertNotes_EimInt_v47WLM_Alert_AddNoteBtn_EimInt_v4710']"
     And I click on element with XPath: "//*[@id='WLM__Alert_AddNote_EimInt_v46WLM__Alert_AddNote_Save_EimInt_v4610']"

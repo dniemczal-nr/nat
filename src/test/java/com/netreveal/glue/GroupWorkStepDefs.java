@@ -283,7 +283,7 @@ public class GroupWorkStepDefs {
         allAlertsPage.getFirstAvailableAlertId();
     }
 
-    @When("^I select the first not locked alert on All Alerts Page$")
+    @When("I select the first not locked alert on All Alerts Page")
     public void iSelectTheFirstNotLockedAlertOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.openFirstNotLockedAlert();
