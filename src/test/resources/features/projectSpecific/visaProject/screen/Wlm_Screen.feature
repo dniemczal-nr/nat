@@ -17,7 +17,7 @@ Feature: Validation of screen for wlm positive scenario
     And I filter the results by "Payment ID" column with "" value
     And I filter results by "Transaction Filtering" in typeSubType dropdown
     And I select the first available alert on All Alerts Page
-    And I click on Alert Detail header to navigate to Alert Details page
+    And I click Alert Detail header to navigate to Alert Details page
     Then I assert payment Id display in Alert Management tab
     And I click on Related Alerts tab on Alert Details page
     And I assert the presence of related alert with same payment Id

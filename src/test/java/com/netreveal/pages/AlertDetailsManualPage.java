@@ -975,6 +975,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[@class='ab-tab-key-wrapper-tabs']//li//a[text()='Related Alerts']")
     private WebElement relatedAlertTab;
 
+    @FindBy(xpath = "//a[contains(@id,'WLM_AlertDetailsSWIFT')] [contains(text(),'Alert Details')]")
+    private WebElement alertDetailsHeader;
+
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
     }
@@ -3320,6 +3323,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickOnAlertDetailHeader() {
         waits.waitForElementToBeClickableAndClick(alertDetailHeader);
+    }
+
+    public void clickAlertDetailHeader() {
+        waits.waitForElementToBeClickableAndClick(alertDetailsHeader);
     }
 
     public void clickOnRelatedAlertTab() {

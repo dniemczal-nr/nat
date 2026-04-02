@@ -3080,6 +3080,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickOnAlertDetailHeader();
     }
 
+    @Then("I click Alert Detail header to navigate to Alert Details page")
+    public void iClickAlertDetailHeader() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickAlertDetailHeader();
+    }
+
     @Then("I click on Related Alerts tab on Alert Details page")
     public void iClickOnRelatedAlertsTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
