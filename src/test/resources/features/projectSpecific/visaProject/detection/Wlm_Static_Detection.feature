@@ -1,6 +1,6 @@
 @Visa_WlmEntityScreeningDetection @Visa_Regression @Visa_Smoke
 Feature: Validate static Detection for wlm.
-  @122
+
   Scenario: Validate wlm b2bc wlm static detection is working as expected
     Given I open NetReveal Environment
     And I log into NetReveal as "ADMIN"
