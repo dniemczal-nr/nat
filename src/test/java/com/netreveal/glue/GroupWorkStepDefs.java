@@ -398,6 +398,12 @@ public class GroupWorkStepDefs {
         allAlertsPage.selectFirstAvailableAlert();
     }
 
+    @When("^I click on the first available alert on All Alerts Page$")
+    public void iClickTheFirstAvailableAlertOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickOnFirstAvailableAlert();
+    }
+
     @When("^I will remember First Available Alert Id on All Alerts Page$")
     public void iWillRememberFirstAvailableAlertIdOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
