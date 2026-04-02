@@ -275,10 +275,6 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_cba_01 | Scenario Manager - PF B2BC->Scenario Manager                              | Configurations                                      | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - PF B2BC->Shared List Manager                           | Fraud - Payment B2BC Configurations                 | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - PF B2BC->Refresh                                       | Refresh Fraud - Payment B2BC Configuration          | is              | is           |
-      | test_b2bc_cba_01 | Scenario Manager - PF VPL                                                 |                                                     | is              | is not       |
-      | test_b2bc_cba_01 | Scenario Manager - PF VPL->Scenario Manager                               | Configurations                                      | is              | is           |
-      | test_b2bc_cba_01 | Scenario Manager - PF VPL->Shared List Manager                            | Fraud - Payment VPL Configurations                  | is              | is           |
-      | test_b2bc_cba_01 | Scenario Manager - PF VPL->Refresh                                        | Refresh Fraud - Payment VPL Configuration           | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - IETWLMTF                                               |                                                     | is              | is not       |
       | test_b2bc_cba_01 | Scenario Manager - IETWLMTF->Scenario Manager                             | Configurations                                      | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - IETWLMTF->Shared List Management                       | Transaction Filtering Configurations                | is              | is           |

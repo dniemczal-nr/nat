@@ -541,6 +541,7 @@
     "WLMAlert/Screens/wlmEmailAdminEmailTable",
     "WLMAlert/Screens/wlmEmailWizzardScreen",
     "Administration/General/Schedule/View/List",
+    "ScenarioManager/Menu/pfB2BCScenarioManager",
     "CDD/Administrator"
   ],
   "VISA B2BC Sanctions QA Role": [
