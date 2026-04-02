@@ -53,10 +53,10 @@ Feature: [VMNRUPGRX-5871] [EE-11863]'Add Note' button is greyed out in Notes Tab
     Examples:
       | user                |
       | test_lpe_mgr        |
-#      | test_lpe_risksysmgr |
-#      | test_lpe_fraudtech  |
-#      | test_lpe_inv        |
-#      | test_lpe_supr       |
-#      | test_lpe_snrinv     |
-#      | test_live_supr      |
-#      | test_live_inv       |
+      | test_lpe_risksysmgr |
+      | test_lpe_fraudtech  |
+      | test_lpe_inv        |
+      | test_lpe_supr       |
+      | test_lpe_snrinv     |
+      | test_live_supr      |
+      | test_live_inv       |
