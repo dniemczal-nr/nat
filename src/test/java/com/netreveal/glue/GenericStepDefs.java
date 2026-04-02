@@ -2573,6 +2573,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @Then("I assert that I can see any element with the text passed previously")
+    public void iAssertThatICanSeeAnyElementWitTextPassedPreviously(DataTable dataTable) {
+        List<String> texts = dataTable.asList();
+        for (String text : texts) {
+            By xpath = By.xpath("//*[contains(text(),'" + scenarioDataContainer.getValue("sampleText") + "')]");
+            assertThat(utils.isElementPresent(xpath)).isTrue();
+        }
+    }
+
     @Then("I assert that I cannot see any element with the following texts")
     public void iAssertThatICannotSeeAnyElementWithText(DataTable dataTable) {
         List<String> texts = dataTable.asList();

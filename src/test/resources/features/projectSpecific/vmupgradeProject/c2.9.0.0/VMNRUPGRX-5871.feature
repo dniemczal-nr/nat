@@ -21,24 +21,15 @@ Feature: [VMNRUPGRX-5871] [EE-11863]'Add Note' button is greyed out in Notes Tab
       | Active/Inactive      | Inactive   |
     And I see at least: "1" rows in All Alerts section
     And I select the first not locked alert on All Alerts Page
-    And I click on tab with label: "Notes"
-    And I click on element with XPath: "//*[@id='WLM_AlertNotes_EimInt_v47WLM_Alert_AddNoteBtn_EimInt_v4710']"
-    And I click on element with XPath: "//*[@id='WLM__Alert_AddNote_EimInt_v46WLM__Alert_AddNote_Save_EimInt_v4610']"
+    And I navigate to "Notes" tab on Alert Details Page
+    And I add a note on Alert Details Page without passing text
     Then I should see message: "CFG-10021 - Note is mandatory."
     When I navigate to "Notes" Tab in Content Tab on Alert Details Page
-    And I click on element with XPath: "//*[@id='EIM_View_AlertContentNotesEIM__Alert_AddNote_Popup1']"
-    And I enter value: "AB-NAT-TestingNotes" to text field: "COMMENT_TEXT"
-    And I click button with label: "Save"
-    And I wait for end of the processing
-    Then I assert that I can see any element with the following texts
-      | AB-NAT-TestingNotes |
+    And I add a note on Alert Details Page
+    Then I assert that I can see any element with the text passed previously
     When I navigate to "Commentary" Tab in Content Tab on Alert Details Page
-    And I click on element with XPath: "//*[@id='EIM_AlertContentCommentaryEIM__Alert_AddNote_Popup5']"
-    And I enter value: "AB-NAT-TestingNotes-2" to text field: "COMMENT_TEXT"
-    And I click button with label: "Save"
-    And I wait for end of the processing
-    Then I assert that I can see any element with the following texts
-      | AB-NAT-TestingNotes-2 |
+    And I add a note on Alert Details Page
+    Then I assert that I can see any element with the text passed previously
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -54,7 +45,8 @@ Feature: [VMNRUPGRX-5871] [EE-11863]'Add Note' button is greyed out in Notes Tab
     Then I should see message: "CFG-10021 - Note is mandatory."
     When I navigate to "Notes" Tab in Content Tab on Alert Details Page
     And I click on element with XPath: "//*[@id='EIM_View_AlertContentNotesEIM__Alert_AddNote_Popup1']"
-    And I enter value: "AB-NAT-TestingNotes" to text field: "COMMENT_TEXT"
+    And I comment
+
     And I click button with label: "Save"
     And I wait for end of the processing
     Then I assert that I can see any element with the following texts

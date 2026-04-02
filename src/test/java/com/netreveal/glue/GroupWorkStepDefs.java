@@ -762,6 +762,13 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSaveButtonToAddNote();
     }
 
+    @When("I add a note on Alert Details Page without passing text")
+    public void iAddANoteOnAlertDetailsPageWithoutPassingText() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickAddNoteToAlertButton();
+        alertDetailsManualPage.clickSaveButtonToAddNote();
+    }
+
     @When("^I select \"(.*)\" checkbox in All Matches tab on Alert Details Page$")
     public void iSelectCheckboxInAllMatchesTabOnAlertDetailsPage(String checkboxNo) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
