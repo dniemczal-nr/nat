@@ -31,7 +31,7 @@ Feature: Validation of screen for wlm positive scenario
     Then I validate status code is "200"
     And I open NetReveal Environment
     And I log into NetReveal as "admin"
-    When I am on Main Menu
+    And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
@@ -49,9 +49,9 @@ Feature: Validation of screen for wlm positive scenario
     Given I prepare request for all screening detection
     When I send post request to caas API endpoint
     Then I validate status code is "200"
-    Given I open NetReveal Environment
+    When I open NetReveal Environment
     And I log into NetReveal as "admin"
-    When I am on Main Menu
+    And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in Fraud-Payment view on All Alerts:
       | field     | value      |
