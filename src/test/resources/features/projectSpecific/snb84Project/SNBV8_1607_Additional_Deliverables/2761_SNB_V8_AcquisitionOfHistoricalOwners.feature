@@ -3,7 +3,7 @@
 @SNBv8_1607_AdditionalDeliverables
 @2761_SNB_V8_AcquisitionOfHistoricalOwners
 
-Feature: SNBV8-2761 Automated Tests for acquisition of Historical Owners
+Feature: SNBV8-2761 - Automated Tests for acquisition of Historical Owners
 
   Background:
     Given I open NetReveal Environment
