@@ -247,6 +247,16 @@ public class RestApiStepDefs {
         ScenarioDataContainer.getInstance().putValue("paymentId", "PAYID-" + uniquePaymentId);
     }
 
+    @Given("I prepare request for all screening detection")
+    public void iPrepareRequestForAllScreeningDetection() throws IOException {
+        String requestBody = FileUtils.readFileToString(new java.io.File("testFiles/detactionRequest/Wlm_Screening_Detection.txt"), StandardCharsets.UTF_8);
+        String uniquePaymentId = UUID.randomUUID().toString().replace("-", "").substring(0, 8);
+        requestBody = requestBody.replace("uniquePaymentId", uniquePaymentId);
+        ScenarioDataContainer.getInstance().putValue("requestBody", requestBody);
+        ScenarioDataContainer.getInstance().putValue("paymentId", "PAYID-" + uniquePaymentId);
+        ScenarioDataContainer.getInstance().putValue("messageId", "MSGID-" + uniquePaymentId);
+    }
+
     @Given("I created a entity alert using caas api with following details:")
     public void iCreatedAEntityAlertUsingCaasApi(DataTable dataTable) throws IOException {
         if (ScenarioDataContainer.getInstance().getValue("paymentId") == null) {
