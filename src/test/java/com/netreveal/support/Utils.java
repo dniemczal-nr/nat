@@ -285,6 +285,11 @@ public class Utils extends BasePage<Utils> {
     public void moveToAndClickActionForElement(WebElement element) {
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
         Actions action = new Actions(driver);
+        try {
+            Thread.sleep(500);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
         action.moveToElement(element).perform();
         action.click().perform();
     }

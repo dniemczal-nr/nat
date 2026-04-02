@@ -196,12 +196,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         waits.waitForElementToBeClickable(subTypeSelect);
         utils.moveToAndClickActionForElement(subTypeSelect);
         String path = "//input[@title='Type/Sub-Type']//following-sibling::ul//li//a[text()=\"" + typeSubtype + "\"]";
-        waits.waitForElementVisibility(By.xpath(path));
-        try {
-            Thread.sleep(500);
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
+        waits.waitForElementToBeClickable(driver.findElement(By.xpath(path)));
         utils.moveToAndClickActionForElement(driver.findElement(By.xpath(path)));
     }
 
