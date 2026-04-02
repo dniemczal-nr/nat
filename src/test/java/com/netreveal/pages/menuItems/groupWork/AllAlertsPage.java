@@ -274,8 +274,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a[starts-with(normalize-space(text()),'W')])[1]")
     private WebElement firstAlertStartingWithW;
 
-    @FindBy(xpath = "(//td[contains(@class,'ALERT_IDENTIFIER')]"
-            + "[not(preceding-sibling::td[@class=' ROW_LOCK']/img)]//a)[1]")
+    @FindBy(xpath = "(//table[contains(@id, 'SearchResults')]//tbody//tr[not(child::td"
+            + "/child::img)]//td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstNotLockedAlert;
 
     @FindBy(xpath = "(//td[contains(@class,'ASSIGNED_TO')])[1]")
@@ -785,16 +785,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void openFirstNotLockedAlert() {
-        resetResultView();
         goToNextPageIfNotLockedAlertIsNotPresent();
         waits.waitForProcessingToFinish(processingTable);
-        utils.scrollPageDown();
-        waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
+        utils.clickUsingJavascript(firstNotLockedAlert);
         int counter = 0;
         while (isEntityLockedNotificationPresent() && counter < 5) {
-            clickBackButton();
             goToNextPageIfNotLockedAlertIsNotPresent();
-            waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
+            utils.clickUsingJavascript(firstNotLockedAlert);
             counter++;
         }
     }

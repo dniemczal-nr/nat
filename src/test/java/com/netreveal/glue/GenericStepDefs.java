@@ -2,6 +2,7 @@ package com.netreveal.glue;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.*;
 import com.netreveal.support.glue.Generic;
@@ -2574,12 +2575,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @Then("I assert that I can see any element with the text passed previously")
-    public void iAssertThatICanSeeAnyElementWitTextPassedPreviously(DataTable dataTable) {
-        List<String> texts = dataTable.asList();
-        for (String text : texts) {
-            By xpath = By.xpath("//*[contains(text(),'" + scenarioDataContainer.getValue("sampleText") + "')]");
-            assertThat(utils.isElementPresent(xpath)).isTrue();
-        }
+    public void iAssertThatICanSeeAnyElementWitTextPassedPreviously() {
+        String stringXpath = "//*[contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
+        By xpath = By.xpath(stringXpath);
+        logger.info("I find element with text:" + xpath);
+        waits.waitForElementVisibility(xpath);
+        assertThat(utils.isElementPresent(xpath)).isTrue();
     }
 
     @Then("I assert that I cannot see any element with the following texts")
@@ -4981,7 +4983,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement checkbox = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(checkboxXpath)));
 
         // Scroll it into view
-        ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", checkbox);
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", checkbox);
 
         // Sometimes a label is used for accessibility: try clicking the label if input is covered
         try {
@@ -4989,7 +4991,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             checkbox.click();
         } catch (ElementClickInterceptedException clickIntercepted) {
             // Fallback to JavaScript click if intercepted
-            ((JavascriptExecutor)driver).executeScript("arguments[0].click();", checkbox);
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", checkbox);
         }
     }
 

@@ -15,8 +15,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     public Waits waits = new Waits();
     @FindBy(xpath = ".//div[contains(@class, 'dataTables_processing')]")
     protected WebElement processingTable;
-    @FindBy(xpath = "//div[contains(@class,'notification warning')]//p[contains(text(),'locked')] "
-            + "| //div[contains(@class,'notification warning')]//p[contains(text(),'in use by other')]")
+    @FindBy(xpath = "//td[contains(@class,'ROW_LOCK')]/img")
     protected WebElement entityLockedNotification;
     @FindBy(xpath = "//td[contains(text(),'No records found')]")
     protected WebElement noRecordsFound;

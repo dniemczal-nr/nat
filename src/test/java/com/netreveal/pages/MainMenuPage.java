@@ -103,7 +103,6 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
         return new LoginPage().get();
     }
 
-
     public CommonNetRevealPage goToPage(String pageName) {
         utils.callScreen(pageName);
         return (CommonNetRevealPage) new CommonNetRevealPage().get();
@@ -119,7 +118,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
         boolean isLowestStackLevelPresent = utils.isElementPresent(lowestStackLevel)
                 ? driver.findElement(lowestStackLevel).isDisplayed() : false;
 
-        while ( !stackOfMenuLevels.isEmpty() && isLowestStackLevelPresent) {
+        while (!stackOfMenuLevels.isEmpty() && isLowestStackLevelPresent) {
             WebElement parent = driver.findElement(lowestStackLevel);
             waits.waitForElementToBeClickableAndClick(parent);
             popValue = stackOfMenuLevels.pop();
@@ -130,7 +129,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
             isLowestStackLevelPresent = utils.isElementPresent(lowestStackLevel)
                     ? driver.findElement(lowestStackLevel).isDisplayed() : false;
 
-            if ( stackOfMenuLevels.isEmpty() ) {
+            if (stackOfMenuLevels.isEmpty()) {
                 return isLowestStackLevelPresent;
             } else if (isLowestStackLevelPresent) {
                 WebElement child = driver.findElement(lowestStackLevel);

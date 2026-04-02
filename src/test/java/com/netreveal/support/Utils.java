@@ -609,6 +609,10 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public void waitForProcessingTable() {
+        waits.waitForProcessingToFinish(processingTable);
+    }
+
     private List<Integer> splitDate(String date) {
         String[] splitDate = date.split("/");
         List<Integer> list = new ArrayList<>();

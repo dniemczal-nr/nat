@@ -1213,7 +1213,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         } else if (tabName.equals("Alert Details")) {
             tabName = "Summary";
         }
-        String path = "//a[contains(@id,'AssembleViewAlertInformation')]/span[contains(@id,'" + tabName + "')]";
+        String path = "//a[contains(@data-toggle,'tab') and contains(@id,'" + tabName + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
