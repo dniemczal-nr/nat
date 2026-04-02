@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags=@wlmPaymentScreening -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true "-Dmaven.surefire.debug=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.xcompiler=NONE" -Dapplication.environment=visa_azureqa3
 
- @Visa_Regression
+@Visa_Screening @Visa_Regression
 Feature: Validation of screen for wlm positive scenario
 
   Scenario: Validate paymentId for wlm Payment screening detection on Alert Details Page
@@ -25,7 +25,6 @@ Feature: Validation of screen for wlm positive scenario
     And I assert that the title of the page contains: "Payment:"
     And I assert payment Id on Payment Details page
 
-  @Visa_Screening
   Scenario: Validate paymentId for wlm Entity screening detection on Alert Details Page
     Given I prepare request for all screening detection
     When I send post request to caas API endpoint
@@ -46,7 +45,6 @@ Feature: Validation of screen for wlm positive scenario
     And I assert that the title of the page contains: "Payment:"
     And I assert payment Id on Payment Details page
 
-  @Visa_Screening
   Scenario: Validate paymentId for Live Monitoring screening detection on Alert Details Page
     Given I prepare request for all screening detection
     When I send post request to caas API endpoint
