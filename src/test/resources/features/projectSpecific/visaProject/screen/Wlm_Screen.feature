@@ -29,7 +29,7 @@ Feature: Validation of screen for wlm positive scenario
     Given I prepare request for all screening detection
     When I send post request to caas API endpoint
     Then I validate status code is "200"
-    And I open NetReveal Environment
+    When I open NetReveal Environment
     And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
