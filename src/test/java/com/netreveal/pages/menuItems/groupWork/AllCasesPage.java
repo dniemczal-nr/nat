@@ -200,6 +200,26 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         utils.moveToAndClickActionForElement(driver.findElement(By.xpath(path)));
     }
 
+    public void selectSubtypeType() {
+        String actualPaymentId = scenarioDataContainer.getValue("paymentId");
+
+        for (WebElement paymentId : paymentIds) {
+            String idValue = paymentId.getText();
+            if (idValue != null && !idValue.trim().isEmpty() && idValue.contains(actualPaymentId)) {
+                try {
+                    WebElement alertIdElement = paymentId.findElement(By.xpath("//preceding-sibling::td[@class=' ALERT_IDENTIFIER']//a"));
+                    String alertId = alertIdElement.getText();
+                    if (alertId != null && !alertId.trim().isEmpty() && alertId.startsWith("PF_")) {
+                        alertIdElement = paymentId.findElement(By.xpath("//preceding-sibling::td[@class=' ALERT_IDENTIFIER']//a"));
+                        alertIdElement.click();
+                    }
+                } catch (Exception e) {
+                    continue;
+                }
+            }
+        }
+    }
+
     public boolean isRelatedAlertWithSamePaymentIdPresent() {
         String actualPaymentId = scenarioDataContainer.getValue("paymentId");
         if (paymentIds.isEmpty()) {
