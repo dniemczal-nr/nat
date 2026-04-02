@@ -6,7 +6,7 @@
 @SSSMP1VUIO-2448
 @snb_apps_93_005
 
-Feature: SSSMP1VUIO-2043-Exclusion WF testing for MoneyGram
+Feature: SSSMP1VUIO-2448-Exclusion WF testing for MoneyGram
 
   Background:
     Given I open NetReveal Environment
@@ -68,8 +68,8 @@ Feature: SSSMP1VUIO-2043-Exclusion WF testing for MoneyGram
     And I see value: "TODAYS_DATE.*" in column: "Last Build Time" in row: "5" in section name: "Search Indexes"
 
     #Ensure the data entered in the previous steps (both pre-populated & populated by NAT) appears in the expected columns of the Exclusion List
-    And I select value: "WC_UPDATED" from dropdown list with name: "COLUMN_NAME"
-    And I enter value: "TODAYS_DATE.*" to text field with Id: "sys_wlm_section_QueryListData__sys_wlm_field_ListColumnValue"
+    And I select value: "SENDER_ID" from dropdown list with name: "COLUMN_NAME"
+    And I enter value: "<Excluded Sender ID>" to text field with Id: "sys_wlm_section_QueryListData__sys_wlm_field_ListColumnValue"
     And I click button with label: "OK"
     And I click element by id: "sys_wlm_section_ListData_StdListtab"
     And I see value: "<Excluded Full Name>" in column: "<Excluded Name Field>" in row: "1" in section name: "List Data"
@@ -83,7 +83,7 @@ Feature: SSSMP1VUIO-2043-Exclusion WF testing for MoneyGram
 
     Examples:
       | XML SOAP Message                             | Domain             | users                  | Name                                        | Check Name                             | Exclusion List                          | Excluded WatchList Entry ID | Excluded Sender ID   | Excluded Name Field | Excluded Full Name                                                                                   |
-      | MONEYGRAM_AML_EXCLUSION_TESTDATA_SOAP.xml    | AML                | aml_supervisor         | SNB AML Supervisor Test                     | RecipientFullName_AMLMonitoringList_na | AML Monitoring Exclusion List-MoneyGram | AMLMGEXIDIIIIIIIIIII        | AMLMGEXIDIIIIIIIIIII | NAME                | AMLMGEXCustAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA |
-      | MONEYGRAM_PAYOPS_EXCLUSION_TESTDATA_SOAP.xml | Payment Operations | payment_ops_supervisor | SNB Payment Operations Supervisor Test User | RecipientFullName_SNBInternalList_name | SNB Internal Exclusion List             | SNBIID44444444444444        | SNBEXIDCRRRRRRRRRRRR | SP_NAME             | SNBEXCustEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE |
-      | MONEYGRAM_SSU_EXCLUSION_TESTDATA_SOAP.xml    | SSU                | ssu_supervisor         | SNB SSU Supervisor Test User                | RecipientFullName_SSUBlockList_name    | SSU Block Exclusion List                | SSUBID77777777777777        | SSUBEXID777777777777 | SP_NAME             | SSUBEXCustUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU |
-      | MONEYGRAM_WC_EXCLUSION_TESTDATA_SOAP.xml     | Payment Operations | payment_ops_supervisor | SNB Payment Operations Supervisor Test User | RecipientFullName_worldcheck_name      | Worldcheck MoneyGram Exclusion List     | 54236                       | WCMGEXIDIIIIIIIIIIII | SP_NAME             | WCEXQPMGEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE |
+      | MONEYGRAM_AML_EXCLUSION_TESTDATA_SOAP.xml    | AML                | aml_supervisor         | SNB AML Supervisor Test                     | RecipientFullName_AMLMonitoringList_na | AML Monitoring Exclusion List-MoneyGram | AMLMGEXIDIIIIIIIIIII        | AMLMGEXIDIIIIIIIIIII1 | NAME                | AMLMGEXCustAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA |
+      | MONEYGRAM_PAYOPS_EXCLUSION_TESTDATA_SOAP.xml | Payment Operations | payment_ops_supervisor | SNB Payment Operations Supervisor Test User | RecipientFullName_SNBInternalList_name | SNB Internal Exclusion List             | SNBIID44444444444444        | SNBEXIDCRRRRRRRRRRRR2 | SP_NAME             | SNBEXCustEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE |
+      | MONEYGRAM_SSU_EXCLUSION_TESTDATA_SOAP.xml    | SSU                | ssu_supervisor         | SNB SSU Supervisor Test User                | RecipientFullName_SSUBlockList_name    | SSU Block Exclusion List                | SSUBID77777777777777        | SSUBEXID7777777777773 | SP_NAME             | SSUBEXCustUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU |
+      | MONEYGRAM_WC_EXCLUSION_TESTDATA_SOAP.xml     | Payment Operations | payment_ops_supervisor | SNB Payment Operations Supervisor Test User | RecipientFullName_worldcheck_name      | Worldcheck MoneyGram Exclusion List     | 54236                       | WCMGEXIDIIIIIIIIIIII4 | SP_NAME             | WCEXQPMGEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE |
