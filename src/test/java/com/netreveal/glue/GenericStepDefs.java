@@ -2970,4 +2970,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertTrue(section.getText().contains(value));
     }
 
+    @Then("I refresh the screen")
+    public void iRefreshTheScreen() throws Throwable {
+        WebElement refreshButton = driver.findElement(By.xpath("//a[contains(@title,'Refresh')]"));
+        waits.waitForElementVisibility(refreshButton);
+        refreshButton.click();
+        iWaitForProcessingEnd();
+    }
+
 }
