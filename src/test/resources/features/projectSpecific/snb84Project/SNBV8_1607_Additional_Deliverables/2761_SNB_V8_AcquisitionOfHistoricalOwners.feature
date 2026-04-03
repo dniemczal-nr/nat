@@ -41,8 +41,8 @@ Feature: SNBV8-2761 - Automated Tests for acquisition of Historical Owners
       | CUSTOMER_TAX_NUMBER          | SR-OWN-0018EB           |
       | TAX_NUMBER_TYPE              | Special Passport        |
       | CUSTOMER_REGISTRATION_NUMBER | SR-OWNER-UNN-4343434343 |
-     # | CORP_REP_ID_PLACE_OF_ISSUE   | Toronto                 |
-     # | CORP_REP_ID_EXPIRY_DATE      | 08/03/2033              |
+      | CORP_REP_ID_PLACE_OF_ISSUE   | Toronto                 |
+      | CORP_REP_ID_EXPIRY_DATE      | 08/03/2033              |
     And I click button with label: "Close" in popup section
     When I click on tab with text: "Subjects"
     Then I see value: "SR-OWN-CUS-18" in column: "CIF" in row: "1" in table id: "EIM_CustomerAssociatedCustomers"
@@ -102,8 +102,8 @@ Feature: SNBV8-2761 - Automated Tests for acquisition of Historical Owners
       | CUSTOMER_TAX_NUMBER          | SR-OWN-0018EB           |
       | TAX_NUMBER_TYPE              | Special Passport        |
       | CUSTOMER_REGISTRATION_NUMBER | SR-OWNER-UNN-4343434343 |
-   #   | CORP_REP_ID_PLACE_OF_ISSUE   | Toronto                 |
-   #   | CORP_REP_ID_EXPIRY_DATE      | 08/03/2033              |
+      | CORP_REP_ID_PLACE_OF_ISSUE   | Toronto                 |
+      | CORP_REP_ID_EXPIRY_DATE      | 08/03/2033              |
     And I click button with label: "Close" in popup section
     When I click on tab with text: "Subjects"
     Then I see value: "SR-OWN-CUS-18" in column: "CIF" in row: "1" in table id: "EIM_CustomerAssociatedCustomers"

@@ -34,7 +34,7 @@ Feature: SNBV8-2760 - Automated Tests for acquisition of Historical Customers
       | SR-VP-CUST-203                             | TAX_NUMBER             |
       | 21/10/1998                                 | DATE_OF_BIRTH          |
       | 09/12/2022                                 | ACQUISITION_DATE       |
-     # | 16/12/2022                                 | ETL_UPD_DATE           |
+      | 16/12/2022                                 | ETL_UPD_DATE           |
       | Japan                                      | NATIONALITY            |
     When I click popup field by id: "EIM_CustomerTaxNumbersRO"
     Then I see following values in fields in popup section with name: "SNB_EIM_CustomerTaxNumbersROForm"
@@ -94,7 +94,7 @@ Feature: SNBV8-2760 - Automated Tests for acquisition of Historical Customers
       | SR-VP-CUST-203                             | TAX_NUMBER             |
       | 21/10/1998                                 | DATE_OF_BIRTH          |
       | 09/12/2022                                 | ACQUISITION_DATE       |
-     # | 16/12/2022                                 | ETL_UPD_DATE           |
+      | 16/12/2022                                 | ETL_UPD_DATE           |
       | Japan                                      | NATIONALITY            |
     When I click popup field by id: "EIM_CustomerTaxNumbersRO"
     Then I see following values in fields in popup section with name: "SNB_EIM_CustomerTaxNumbersROForm"
