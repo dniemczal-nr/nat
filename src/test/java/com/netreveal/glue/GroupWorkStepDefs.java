@@ -329,6 +329,12 @@ public class GroupWorkStepDefs {
         allCasesPage.selectSubtype(typeSubtype);
     }
 
+    @When("^I filter the results by \"(.*)\" in typeSubType dropdown$")
+    public void iFilterTheResultsByInTypeSubTypeDropDown() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.selectSubtypeType();
+    }
+
     @Then("^I assert the presence of related alert with same payment Id$")
     public void iAssertThePresenceOfRelatedAlertWithSamePaymentId() {
         allCasesPage = AllCasesPage.initAllCasesPage();
@@ -3090,6 +3096,12 @@ public class GroupWorkStepDefs {
     public void iClickAlertDetailHeader() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickAlertDetailHeader();
+    }
+
+    @Then("I click Alert Management tab to navigate to Alert Details page")
+    public void iClickAlertManagementTab() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickAlertMgmtTab();
     }
 
     @Then("I click on Related Alerts tab on Alert Details page")
