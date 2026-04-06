@@ -4,7 +4,7 @@
 
 @snb_apps_93
 @SSSMP1VUIO-1361Menu
-@snb_apps_93_1.3.0
+@snb_apps_93_2.03.0
 @snb_apps_93_006
 @SanityMenuItems
 

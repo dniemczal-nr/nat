@@ -4,7 +4,7 @@
 
 @snb_apps_93
 @SSSMP1VUIO-104Access
-@snb_apps_93_1.3.0
+@snb_apps_93_2.03.0
 @snb_apps_93_006
 
 Feature: SSSMP1VUIO-104-Test Supervisors Permission For Priority Flag. Negative Test For Investigators.
@@ -39,11 +39,12 @@ Feature: SSSMP1VUIO-104-Test Supervisors Permission For Priority Flag. Negative 
     
     
     Examples:
-      | users                  | domain             | type               |
-      | aml_supervisor         | SNB AML            | AML                |
-      | ssu_supervisor         | SSU                | SSU                |
-      | payment_ops_supervisor | Payment Operations | Payment Operations |
-      | compliance_supervisor  | Compliance         | Compliance         |
+      | users                     | domain             | type               |
+      | aml_supervisor            | SNB AML            | AML                |
+      | ssu_supervisor            | SSU                | SSU                |
+      | payment_ops_supervisor    | Payment Operations | Payment Operations |
+      | compliance_supervisor     | Compliance         | Compliance         |
+      | prescreening_supervisor   | PreScreening       | PreScreening       |
   
   
   Scenario Outline: Negative Test Investigators Access.
@@ -62,9 +63,10 @@ Feature: SSSMP1VUIO-104-Test Supervisors Permission For Priority Flag. Negative 
     And I assert that button with name: "Save" is greyed out
     
     Examples:
-      | users                    |
-      | aml_investigator         |
-      | ssu_investigator         |
-      | payment_ops_investigator |
-      | compliance_investigator  |
+      | users                     |
+      | aml_investigator          |
+      | ssu_investigator          |
+      | payment_ops_investigator  |
+      | compliance_investigator   |
+      | prescreening_investigator |
     

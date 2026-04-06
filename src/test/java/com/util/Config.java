@@ -472,6 +472,54 @@ public class Config {
         return getProperty(sBtsOutputFinalQueueName);
     }
 
+    public static String getSnbDeadLetterQueueName() {
+        return getProperty(sSnbDeadLetterQueueName, "SNB.DEAD.LETTER.QUEUE");
+    }
+
+    public static String getQpmpgOutputQueueName() {
+        return getProperty(sQpmpgOutputQueueName);
+    }
+
+    public static String getBessOutputTwoQueueName() {
+        return getProperty(sBessOutputTwoQueueName);
+    }
+
+    public static String getPsOutputQueueName() {
+        return getProperty(sPsOutputQueueName);
+    }
+
+    public static String getNusukOutputQueueName() {
+        return getProperty(sNusukOutputQueueName);
+    }
+
+    public static String getSaaInputQueueName() {
+        return getProperty(sSaaInputQueueName);
+    }
+
+    public static String getSaaOutputOneQueueName() {
+        return getProperty(sSaaOutputOneQueueName);
+    }
+
+    public static String getSaaOutputTwoQueueName() {
+        return getProperty(sSaaOutputTwoQueueName);
+    }
+
+    public static String getSnbFromNetrevealTwoQueueName() {
+        return getProperty(sSnbFromNetrevealTwoQueueName);
+    }
+
+    public static String getTcsPeInputQueueName() {
+        return getProperty(sTcsPeInputQueueName);
+    }
+
+    public static String getTcsPeOutputOneQueueName() {
+        return getProperty(sTcsPeOutputOneQueueName);
+    }
+
+    public static String getTcsPeOutputTwoQueueName() {
+        return getProperty(sTcsPeOutputTwoQueueName);
+    }
+
     public static String getMqUserId() {
         return getProperty(sMqUserId);
     }

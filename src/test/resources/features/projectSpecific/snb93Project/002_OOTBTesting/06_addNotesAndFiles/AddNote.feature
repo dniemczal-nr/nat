@@ -4,7 +4,7 @@
 
 @snb_apps_93
 @Permission-OOTB
-@snb_apps_93_1.3.0
+@snb_apps_93_2.03.0
 @snb_apps_93_002
 
 Feature:  OOTB - Notes and Files - Add Note
@@ -57,4 +57,4 @@ Feature:  OOTB - Notes and Files - Add Note
       | import_lc_supervisor        | Import LC           |
       | export_lc_investigator      | Export LC           |
       | export_lc_supervisor        | Export LC           |
-      | prescreening_investigator   | PreScreening         |
+      | prescreening_investigator   | PreScreening        |

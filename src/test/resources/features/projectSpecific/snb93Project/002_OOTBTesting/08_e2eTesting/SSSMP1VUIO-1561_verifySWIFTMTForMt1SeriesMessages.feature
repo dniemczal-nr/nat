@@ -218,7 +218,7 @@ Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series
     Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
     Then I assert that following domain: "<Domain>" is present on Alert Audit Log page
      #Check second response after alert is Rejected
-    And I save the WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
+    And I save the WLM TF responses on queue "TCS_PE.OUT.1"
     And I save all responses to file "testFiles/MxMessages/1561secondResponse.xml.out"
     And I read the checks from the response file and confirm APPROVED for second <value> tags for unique message Id in file "testFiles/MxMessages/1561secondResponse.xml.out"
 
@@ -422,7 +422,7 @@ Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series
     # Check second response after alert is Released
 
     And I wait for end of the processing
-    And I save the WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
+    And I save the WLM TF responses on queue "TCS_PE.OUT.2"
     And I save all responses to file "testFiles/MxMessages/1561secondResponse.xml.out"
     And I read the checks from the response file and confirm DISAPPROVED for second <value> tags for unique message Id in file "testFiles/MxMessages/1561secondResponse.xml.out"
 
