@@ -6,7 +6,7 @@
 @SSSMP1VUIO-2446
 @snb_apps_93_005
 
-Feature: SSSMP1VUIO-2043-Exclusion WF testing for MoneyGram
+Feature: SSSMP1VUIO-2446 - Exclusion WF testing for PreScreening
 
   Background:
     Given I open NetReveal Environment
@@ -59,6 +59,7 @@ Feature: SSSMP1VUIO-2043-Exclusion WF testing for MoneyGram
     And I click on link with text: "<Exclusion List>"
 
     #Ensure that the Exclusion List has been “re-indexed”
+    And I wait here for: "3" seconds
     And I click element by id: "sys_wlm_section_SearchIndexestab"
     And I see value: "TODAYS_DATE.*" in column: "Last Build Time" in row: "1" in section name: "Search Indexes"
     And I see value: "TODAYS_DATE.*" in column: "Last Build Time" in row: "2" in section name: "Search Indexes"
@@ -79,6 +80,6 @@ Feature: SSSMP1VUIO-2043-Exclusion WF testing for MoneyGram
 
 
     Examples:
-      | XML SOAP Message                                      | Domain       | users                   | Name                    | Check Name                                  | Exclusion List                         | Excluded WatchList Entry ID | Excluded ID Number Field | Excluded ID Number   |
-      | PRESCREENING_AML_EXCLUSION_TESTDATA_SOAP.xml          | AML          | aml_supervisor          | SNB AML Supervisor Test | receiver_AMLRestrictedClientsList_na_020019 | Worldcheck PreScreening Exclusion List | AMLEXRESTRICTIDCRTTT        | ID_NUMBER                | AMLEXIDNUMBERBBBBBBB |
-      | PRESCREENING_PRESCREENING_EXCLUSION_TESTDATA_SOAP.xml | PreScreening | prescreening_supervisor | Prescreening Supervisor | receiver_OFAC_na_021018                     | Worldcheck PreScreening Exclusion List | 54236                       | ID_NUMBER                | WCEXOFACIDNUMBERQQQQ |
+      | XML SOAP Message                                      | Domain       | users                   | Name                    | Check Name                                  | Exclusion List                         | Excluded WatchList Entry ID | Excluded ID Number Field | Excluded ID Number    |
+      | PRESCREENING_AML_EXCLUSION_TESTDATA_SOAP.xml          | AML          | aml_supervisor          | SNB AML Supervisor Test | receiver_AMLRestrictedClientsList_na_020019 | Worldcheck PreScreening Exclusion List | AMLEXRESTRICTIDCRTTT        | ID_NUMBER                | AMLEXIDNUMBERBBBBBBB1 |
+      | PRESCREENING_PRESCREENING_EXCLUSION_TESTDATA_SOAP.xml | PreScreening | prescreening_supervisor | Prescreening Supervisor | receiver_OFAC_na_021018                     | Worldcheck PreScreening Exclusion List | 54235                       | ID_NUMBER                | WCEXOFACIDNUMBERQQQQ1 |
