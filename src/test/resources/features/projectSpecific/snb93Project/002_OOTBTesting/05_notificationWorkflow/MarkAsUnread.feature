@@ -55,3 +55,4 @@ Feature:  Permissions - 184 - Notifications - Mark As Unread
       | export_lc_investigator     | Export LC Investigator                       | %Export LC%     |
       | export_lc_supervisor       | Export LC Supervisor                         | %Export LC%     |
       | prescreening_investigator  | PreScreening Investigator                    | %PreScreening%  |
+      | prescreening_supervisor    | PreScreening Supervisor                      | %PreScreening%  |

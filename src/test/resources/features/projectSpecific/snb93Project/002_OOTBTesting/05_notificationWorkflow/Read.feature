@@ -56,3 +56,4 @@ Feature:  Permissions - 181 - Notifications - Read
       | export_lc_investigator     | Export LC Investigator                      | %Export LC%      |
       | export_lc_supervisor       | Export LC Supervisor                        | %Export LC%      |
       | prescreening_investigator  | PreScreening Investigator                   | %PreScreening%   |
+      | prescreening_supervisor    | PreScreening Supervisor                     | %PreScreening%   |

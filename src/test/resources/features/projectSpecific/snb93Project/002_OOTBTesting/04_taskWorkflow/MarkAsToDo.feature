@@ -57,3 +57,4 @@ Feature:  Permissions - 177 - Tasks - Mark as To Do
       | export_lc_investigator     |
       | export_lc_supervisor       |
       | prescreening_investigator  |
+      | prescreening_supervisor    |
