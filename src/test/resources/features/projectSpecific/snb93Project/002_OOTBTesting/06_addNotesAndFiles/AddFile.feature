@@ -3,7 +3,7 @@
 
 @snb_apps_93
 @Permission-OOTB
-@snb_apps_93_1.3.0
+@snb_apps_93_2.03.0
 @snb_apps_93_002
 
 
@@ -48,7 +48,7 @@ Feature:  OOTB - Notes and Files - Add and delete files
       | compliance_supervisor       | Compliance          |
       | ssu_investigator            | SSU                 |
       | ssu_supervisor              | SSU                 |
-#      | legal_supervisor            | Legal               | - disabled for next sprint
+      | legal_supervisor            | Legal               |
       | outgoing_coll_investigator  | Outgoing Coll       |
       | outgoing_coll_supervisor    | Outgoing Coll       |
       | inward_lg_investigator      | Inward LG           |

@@ -11,7 +11,7 @@ Feature: SSSMP1VUIO-2448-Exclusion WF testing for MoneyGram
   Background:
     Given I open NetReveal Environment
 
-   Scenario Outline: Create an alert, find the alert and perform Exclude workflow action to the match
+  Scenario Outline: Create an alert, find the alert and perform Exclude workflow action to the match
 
     When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | <XML SOAP Message> |
@@ -58,6 +58,7 @@ Feature: SSSMP1VUIO-2448-Exclusion WF testing for MoneyGram
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     And I click on link with text: "<Exclusion List>"
+    Then I confirm the indexing of "<Exclusion List>" is finished
 
     #Ensure that the Exclusion List has been “re-indexed”
     And I click element by id: "sys_wlm_section_SearchIndexestab"
@@ -82,7 +83,7 @@ Feature: SSSMP1VUIO-2448-Exclusion WF testing for MoneyGram
 
 
     Examples:
-      | XML SOAP Message                             | Domain             | users                  | Name                                        | Check Name                             | Exclusion List                          | Excluded WatchList Entry ID | Excluded Sender ID   | Excluded Name Field | Excluded Full Name                                                                                   |
+      | XML SOAP Message                             | Domain             | users                  | Name                                        | Check Name                             | Exclusion List                          | Excluded WatchList Entry ID | Excluded Sender ID    | Excluded Name Field | Excluded Full Name                                                                                   |
       | MONEYGRAM_AML_EXCLUSION_TESTDATA_SOAP.xml    | AML                | aml_supervisor         | SNB AML Supervisor Test                     | RecipientFullName_AMLMonitoringList_na | AML Monitoring Exclusion List-MoneyGram | AMLMGEXIDIIIIIIIIIII        | AMLMGEXIDIIIIIIIIIII1 | NAME                | AMLMGEXCustAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA |
       | MONEYGRAM_PAYOPS_EXCLUSION_TESTDATA_SOAP.xml | Payment Operations | payment_ops_supervisor | SNB Payment Operations Supervisor Test User | RecipientFullName_SNBInternalList_name | SNB Internal Exclusion List             | SNBIID44444444444444        | SNBEXIDCRRRRRRRRRRRR2 | SP_NAME             | SNBEXCustEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE |
       | MONEYGRAM_SSU_EXCLUSION_TESTDATA_SOAP.xml    | SSU                | ssu_supervisor         | SNB SSU Supervisor Test User                | RecipientFullName_SSUBlockList_name    | SSU Block Exclusion List                | SSUBID77777777777777        | SSUBEXID7777777777773 | SP_NAME             | SSUBEXCustUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU |
