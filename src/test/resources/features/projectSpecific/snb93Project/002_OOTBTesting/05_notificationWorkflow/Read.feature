@@ -4,7 +4,7 @@
 
 @snb_apps_93
 @Permission-OOTB
-@snb_apps_93_1.3.0
+@snb_apps_93_2.03.0
 #moving to 003 for time saving
 @snb_apps_93_003
 
@@ -55,4 +55,4 @@ Feature:  Permissions - 181 - Notifications - Read
       | import_lc_supervisor       | Import LC Supervisor                        | %Import LC%      |
       | export_lc_investigator     | Export LC Investigator                      | %Export LC%      |
       | export_lc_supervisor       | Export LC Supervisor                        | %Export LC%      |
-      |prescreening_investigator   |PreScreening Investigator                    | %PreScreening%   |
+      | prescreening_investigator  | PreScreening Investigator                   | %PreScreening%   |

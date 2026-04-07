@@ -4,7 +4,7 @@
 
 @snb_apps_93
 @Permission-OOTB
-@snb_apps_93_1.3.0
+@snb_apps_93_2.03.0
 @snb_apps_93_002
 
 Feature:  Permissions - 174 - Tasks - Mark as Done
@@ -54,4 +54,4 @@ Feature:  Permissions - 174 - Tasks - Mark as Done
       | import_lc_supervisor       |
       | export_lc_investigator     |
       | export_lc_supervisor       |
-      |prescreening_investigator   |
+      | prescreening_investigator  |

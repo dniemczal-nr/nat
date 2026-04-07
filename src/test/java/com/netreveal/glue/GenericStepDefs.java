@@ -1486,6 +1486,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 }
                 WebElement cell = rows.get(rowIdx).findElement(By.xpath("./td[" + columnIndex + "]"));
                 String actualValue = cell.getText().trim();
+                logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: section='{}', column='{}', row='{}', actualValue='{}'",
+                        sectionName, columnName, rowNumber, actualValue);
                 try {
                     String resolvedExpectedValue = utils.getOrConvertValue(expectedValue);
                     if (resolvedExpectedValue.contains("TODAYS_DATE")) {
@@ -1493,11 +1495,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                         String today = LocalDate.now().format(formatter);
                         resolvedExpectedValue = resolvedExpectedValue.replace("TODAYS_DATE", today);
                     }
+                    logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: expectedRaw='{}', expectedResolved='{}'",
+                            expectedValue, resolvedExpectedValue);
                     if (resolvedExpectedValue.contains(".*") || resolvedExpectedValue.contains(".+") || resolvedExpectedValue.contains("\\d") || resolvedExpectedValue.contains("[") || resolvedExpectedValue.contains("(")) {
                         Assertions.assertThat(actualValue).matches(resolvedExpectedValue);
                     } else {
                         Assertions.assertThat(actualValue).isEqualTo(resolvedExpectedValue);
                     }
+                    logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: PASSED - actual='{}' matched expected='{}'",
+                            actualValue, expectedValue);
                 } catch (NoSuchFieldException e) {
                     throw new RuntimeException("Variable not found for expected value: " + expectedValue, e);
                 }
@@ -2828,8 +2834,38 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
         String xpath = String.format(".//input[@name='%s']", fieldName);
         WebElement dateField = driver.findElement(By.xpath(xpath));
+
+        String valueBefore = dateField.getAttribute("value");
+        logger.debug("DEBUG iSetTodayDateForFieldWithName: field='{}', valueBefore='{}', todayDate='{}'",
+                fieldName, valueBefore, todayDate);
+
         dateField.clear();
+        String valueAfterClear = dateField.getAttribute("value");
+        logger.debug("DEBUG iSetTodayDateForFieldWithName: field='{}', valueAfterClear='{}'",
+                fieldName, valueAfterClear);
+
         dateField.sendKeys(todayDate);
+        String valueAfterSendKeys = dateField.getAttribute("value");
+        logger.debug("DEBUG iSetTodayDateForFieldWithName: field='{}', valueAfterSendKeys='{}'",
+                fieldName, valueAfterSendKeys);
+
+        dateField.sendKeys(Keys.TAB);
+        String valueAfterTab = dateField.getAttribute("value");
+        logger.debug("DEBUG iSetTodayDateForFieldWithName: field='{}', valueAfterTab='{}'",
+                fieldName, valueAfterTab);
+
+        if (!todayDate.equals(valueAfterTab)) {
+            logger.error("DEBUG iSetTodayDateForFieldWithName: VERIFICATION FAILED for field='{}' - "
+                            + "expected='{}', valueAfterClear='{}', valueAfterSendKeys='{}', valueAfterTab='{}'",
+                    fieldName, todayDate, valueAfterClear, valueAfterSendKeys, valueAfterTab);
+            throw new AssertionError(String.format(
+                    "Field '%s': expected date '%s' but field contains '%s' after sendKeys+TAB. "
+                    + "[valueBefore='%s', valueAfterClear='%s', valueAfterSendKeys='%s']",
+                    fieldName, todayDate, valueAfterTab,
+                    valueBefore, valueAfterClear, valueAfterSendKeys));
+        }
+        logger.debug("DEBUG iSetTodayDateForFieldWithName: VERIFICATION PASSED - field='{}', value='{}'",
+                fieldName, valueAfterTab);
     }
 
     @When("^I set \"(.*)\" date for field name: \"(.*)\"$")
@@ -2838,6 +2874,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement dateField = driver.findElement(By.xpath(xpath));
         dateField.clear();
         dateField.sendKeys(dateToSet);
+        dateField.sendKeys(Keys.TAB);
     }
 
     @When("^I assert that due date available in Audit Log$")
@@ -3118,6 +3155,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertTrue("The following expected pairs are missing or under-represented in the table:\n" + missingReport, allPresent);
     }
 
+    @Then("^I verify that value cell for key \"([^\"]*)\" in table \"([^\"]*)\" (has|does not have) CSS class \"([^\"]*)\"$")
+    public void iVerifyThatValueCellForKeyInTableHasOrNotCssClass(
+            String keyText, String tableId, String hasOrNot, String cssClass) {
+        WebElement table = utils.assertTableExistsAndGetElement(tableId);
+        WebElement row = utils.getRowByKeyInTable(table, keyText, tableId);
+        WebElement valueCell = utils.getValueCellFromRow(row, keyText, tableId);
+        utils.assertCssClass(valueCell, cssClass, "has".equals(hasOrNot), keyText, tableId);
+    }
 }
 
 
