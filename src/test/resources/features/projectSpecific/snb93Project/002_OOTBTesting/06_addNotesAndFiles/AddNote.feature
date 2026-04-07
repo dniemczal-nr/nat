@@ -36,25 +36,25 @@ Feature:  OOTB - Notes and Files - Add Note
 
     Examples:
       | user                        | Domain              |
-      | aml_investigator            | AML                 |
-      | aml_supervisor              | AML                 |
-      | payment_ops_investigator    | Payment Operations  |
-      | payment_ops_supervisor      | Payment Operations  |
-      | compliance_investigator     | Compliance          |
-      | compliance_supervisor       | Compliance          |
-      | ssu_investigator            | SSU                 |
-      | ssu_supervisor              | SSU                 |
-#      | legal_supervisor            | Legal               | - disabled for next sprint
-      | outgoing_coll_investigator  | Outgoing Coll       |
-      | outgoing_coll_supervisor    | Outgoing Coll       |
-      | inward_lg_investigator      | Inward LG           |
-      | inward_lg_supervisor        | Inward LG           |
-      | incoming_coll_investigator  | Incoming Coll       |
-      | incoming_coll_supervisor    | Incoming Coll       |
-      | import_lc_investigator      | Import LC           |
-      | outward_lg_investigator     | Outward LG          |
-      | outward_lg_supervisor       | Outward LG          |
-      | import_lc_supervisor        | Import LC           |
-      | export_lc_investigator      | Export LC           |
-      | export_lc_supervisor        | Export LC           |
-      | prescreening_investigator   | PreScreening        |
+     | aml_investigator            | AML                 |
+     | aml_supervisor              | AML                 |
+     | payment_ops_investigator    | Payment Operations  |
+     | payment_ops_supervisor      | Payment Operations  |
+     | compliance_investigator     | Compliance          |
+     | compliance_supervisor       | Compliance          |
+     | ssu_investigator            | SSU                 |
+     | ssu_supervisor              | SSU                 |
+     | legal_supervisor            | Legal               |
+     | outgoing_coll_investigator  | Outgoing Coll       |
+     | outgoing_coll_supervisor    | Outgoing Coll       |
+     | inward_lg_investigator      | Inward LG           |
+     | inward_lg_supervisor        | Inward LG           |
+     | incoming_coll_investigator  | Incoming Coll       |
+     | incoming_coll_supervisor    | Incoming Coll       |
+     | import_lc_investigator      | Import LC           |
+     | outward_lg_investigator     | Outward LG          |
+     | outward_lg_supervisor       | Outward LG          |
+     | import_lc_supervisor        | Import LC           |
+     | export_lc_investigator      | Export LC           |
+     | export_lc_supervisor        | Export LC           |
+     | prescreening_investigator   | PreScreening        |
