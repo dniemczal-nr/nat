@@ -14,13 +14,17 @@ Feature: SSSMP1VUIO-1361-PreScreening Investigator Alert Workflow permissions
     Given I open NetReveal Environment
 
   Scenario Outline: Verify if PreScreening Investigator can perform Request Release and Request Reject from Under Investigation and No Response.
+    When I send messages via SOAP API from files and return with "HIT"
+      | PRESCREENING_PRESCRE_TESTDATA_SOAP.xml |
+
     When I log into NetReveal as "<users>"
     #Request Reject from Under Investigation
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value        |
-      | Alert ID        | <alerts>     |
+      | Date From       | 26/01/2026   |
+      | Alert ID        | <Alerts>     |
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
@@ -167,8 +171,11 @@ Feature: SSSMP1VUIO-1361-PreScreening Investigator Alert Workflow permissions
     Examples:
       | alerts | users                     | GroupName                       | Domain       | DataSource  |
       | W%     | prescreening_investigator | PreScreening Investigator Group | PreScreening | PreScreening|
-    #  | W%     | prescreening_investigator | PreScreening Investigator Group | PreScreening | QuickPay    |
+
   Scenario Outline: Verify if PreScreening Investigator can perform Request Information from Under Investigation and No Response, and No response from Information Received.
+    When I send messages via SOAP API from files and return with "HIT"
+      | PRESCREENING_PRESCRE_TESTDATA_SOAP.xml |
+
     When I log into NetReveal as "<users>"
     #Request Information from Under Investigation
     And I am on Main Menu
@@ -266,6 +273,9 @@ Feature: SSSMP1VUIO-1361-PreScreening Investigator Alert Workflow permissions
       | W%     | prescreening_investigator | PreScreening | PreScreening Investigator Group | PreScreening|
 
   Scenario Outline: Verify if PreScreening Investigator can perform Request Escalation from Under Investigation and No Response.
+    When I send messages via SOAP API from files and return with "HIT"
+      | PRESCREENING_PRESCRE_TESTDATA_SOAP.xml |
+
     When I log into NetReveal as "<users>"
     #Request Escalation from Under Investigation
     And I am on Main Menu
@@ -344,4 +354,3 @@ Feature: SSSMP1VUIO-1361-PreScreening Investigator Alert Workflow permissions
     Examples:
       | alerts | users                     | Domain       | GroupName                       | DataSource  |
       | W%     | prescreening_investigator | PreScreening | PreScreening Investigator Group | PreScreening|
-    #  | W%     | prescreening_investigator |  PreScreening | PreScreening Investigator Group | QuickPay    |
