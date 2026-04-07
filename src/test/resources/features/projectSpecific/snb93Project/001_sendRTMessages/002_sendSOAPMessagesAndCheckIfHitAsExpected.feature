@@ -9,7 +9,7 @@ Feature: 002 Verification of SOAP message processing in real-time
     Given I open NetReveal Environment
 
   Scenario: Sending an MT message using SOAP, and checking the WLM response
-    When I send messages via SOAP API from files and return with "HIT"
+    When I send messages via SOAP API from files 15 times and return with "HIT"
       | SWIFT_MT_SSU_TESTDATA_SOAP.xml            |
       | SWIFT_MX_AML_TESTDATA_SOAP.xml            |
       | SWIFT_MX_COMPLIANCE_TESTDATA_SOAP.xml     |
