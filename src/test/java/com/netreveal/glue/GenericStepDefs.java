@@ -2082,67 +2082,81 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @Then("^I see the following values in field-value pairs in table with id \"([^\"]*)\"$")
     public void iSeeTheFollowingValuesInFieldValuePairsInTableWithId(String tableId, DataTable dataTable) {
         WebElement table = driver.findElement(By.id(tableId));
-        List<WebElement> rows = table.findElements(By.xpath(".//tbody/tr"));
-
-        // Normalize function
-        java.util.function.Function<String, String> norm = s ->
-                s == null ? "" : s.trim().replaceAll("\\s+", " ");
-
-        List<Map.Entry<String, String>> actualPairs = new ArrayList<>();
-        for (WebElement row : rows) {
-            List<WebElement> cells = row.findElements(By.tagName("td"));
-            if (cells.size() < 2) {
-                continue; // skip header or malformed rows
-            }
-            String key = norm.apply(cells.get(0).getText());
-            String value = norm.apply(cells.get(1).getText());
-            // skip header row if present
-            if (key.equalsIgnoreCase("Name") && value.equalsIgnoreCase("Value")) {
-                continue;
-            }
-            actualPairs.add(new AbstractMap.SimpleEntry<>(key, value));
-        }
+        List<Map.Entry<String, String>> actualPairs = utils.extractNormalizedPairsFromTableElement(table);
 
         List<Map.Entry<String, String>> expectedPairs = new ArrayList<>();
-        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
-        for (Map<String, String> pair : expected) {
-            // Accept both "Name"/"Value" and "Expected Key"/"Expected Value" as column headers
-            String key = pair.containsKey("Name") ? pair.get("Name") : pair.getOrDefault("Expected Key", "");
-            String value = pair.containsKey("Value") ? pair.get("Value") : pair.getOrDefault("Expected Value", "");
-            expectedPairs.add(new AbstractMap.SimpleEntry<>(
-                    norm.apply(key),
-                    norm.apply(value)
-            ));
+        for (Map<String, String> row : dataTable.asMaps()) {
+            String key   = row.containsKey("Name") ? row.get("Name") : row.getOrDefault("Expected Key", "");
+            String value = row.containsKey("Value") ? row.get("Value") : row.getOrDefault("Expected Value", "");
+            expectedPairs.add(new AbstractMap.SimpleEntry<>(Utils.normalizeText(key), Utils.normalizeText(value)));
         }
 
-        // Count expected and actual occurrences for each key-value pair
-        Map<Map.Entry<String, String>, Integer> expectedCounts = new HashMap<>();
-        for (Map.Entry<String, String> pair : expectedPairs) {
-            expectedCounts.put(pair, expectedCounts.getOrDefault(pair, 0) + 1);
-        }
-        Map<Map.Entry<String, String>, Integer> actualCounts = new HashMap<>();
-        for (Map.Entry<String, String> pair : actualPairs) {
-            actualCounts.put(pair, actualCounts.getOrDefault(pair, 0) + 1);
+        final Map<Map.Entry<String, String>, Integer> expectedCounts = utils.countOccurrences(expectedPairs);
+        final Map<Map.Entry<String, String>, Integer> actualCounts   = utils.countOccurrences(actualPairs);
+
+        // ── DEBUG: what is actually on screen ────────────────────────────────
+        System.out.println("\n══ TABLE DEBUG [" + tableId + "] ══════════════════════════════");
+        System.out.println("   Rows on screen (" + actualPairs.size() + "):");
+        for (Map.Entry<String, String> p : actualPairs) {
+            System.out.println("     [" + p.getKey() + "] = [" + p.getValue() + "]");
         }
 
-        StringBuilder missingReport = new StringBuilder();
-        boolean allPresent = true;
+        // ── DEBUG: what the feature file expects ──────────────────────────────
+        System.out.println("   Expected in feature file (" + expectedPairs.size() + "):");
+        for (Map.Entry<String, String> p : expectedPairs) {
+            System.out.println("     [" + p.getKey() + "] = [" + p.getValue() + "]");
+        }
 
+        // ── DEBUG: pairs expected but MISSING on screen ───────────────────────
+        List<String> missingOnScreen = new ArrayList<>();
         for (Map.Entry<Map.Entry<String, String>, Integer> entry : expectedCounts.entrySet()) {
-            int actualCount = actualCounts.getOrDefault(entry.getKey(), 0);
-            if (actualCount < entry.getValue()) {
-                allPresent = false;
-                missingReport.append(
-                        String.format("Pair [%s=%s] expected %d time(s), but found %d time(s).\n",
-                                entry.getKey().getKey(), entry.getKey().getValue(), entry.getValue(), actualCount
-                        ));
+            int found = actualCounts.getOrDefault(entry.getKey(), 0);
+            if (found < entry.getValue()) {
+                missingOnScreen.add("  MISSING ON SCREEN  key=[" + entry.getKey().getKey()
+                        + "] value=[" + entry.getKey().getValue()
+                        + "] expected=" + entry.getValue() + "x found=" + found + "x");
             }
         }
 
-        System.out.println("Actual: " + actualPairs);
-        System.out.println("Expected: " + expectedPairs);
+        // ── DEBUG: pairs on screen but NOT in feature file ────────────────────
+        List<String> unexpectedOnScreen = new ArrayList<>();
+        for (Map.Entry<Map.Entry<String, String>, Integer> entry : actualCounts.entrySet()) {
+            int expected = expectedCounts.getOrDefault(entry.getKey(), 0);
+            if (expected == 0) {
+                unexpectedOnScreen.add("  ON SCREEN BUT NOT IN FEATURE  key=[" + entry.getKey().getKey()
+                        + "] value=[" + entry.getKey().getValue() + "]");
+            }
+        }
 
-        assertTrue("The following expected pairs are missing or under-represented in the table:\n" + missingReport, allPresent);
+        if (!missingOnScreen.isEmpty()) {
+            System.out.println("   ❌ Pairs expected but MISSING on screen:");
+            missingOnScreen.forEach(System.out::println);
+        }
+        if (!unexpectedOnScreen.isEmpty()) {
+            System.out.println("   ⚠️  Pairs on screen but NOT in feature file (possible typo in feature?):");
+            unexpectedOnScreen.forEach(System.out::println);
+        }
+        if (missingOnScreen.isEmpty() && unexpectedOnScreen.isEmpty()) {
+            System.out.println("   ✅ All pairs match.");
+        }
+        System.out.println("══════════════════════════════════════════════════════════════\n");
+        // ─────────────────────────────────────────────────────────────────────
+
+        StringBuilder failMessage = new StringBuilder();
+        if (!missingOnScreen.isEmpty()) {
+            failMessage.append("❌ Pairs expected in feature file but MISSING on screen:\n");
+            missingOnScreen.forEach(line -> failMessage.append(line).append("\n"));
+        }
+        if (!unexpectedOnScreen.isEmpty()) {
+            if (!failMessage.isEmpty()) {
+                failMessage.append("\n");
+            }
+            failMessage.append("⚠️  Pairs found on screen but NOT in feature file (typo in feature file?):\n");
+            unexpectedOnScreen.forEach(line -> failMessage.append(line).append("\n"));
+        }
+        if (!failMessage.isEmpty()) {
+            assertTrue(failMessage.toString(), false);
+        }
     }
 
     @Then("^I see the following values in field-value pairs in Lists section$")
