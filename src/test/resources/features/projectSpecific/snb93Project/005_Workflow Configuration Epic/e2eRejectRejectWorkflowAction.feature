@@ -7,7 +7,6 @@
 @SSSMP1VUIO-e2eRejectReject
 @snb_apps_93_005
 @SSSMP1VUIO-e2e
-@POLIGON_3
 
 
     #THIS FEATURES COVERS TICKETS:
