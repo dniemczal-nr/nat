@@ -323,6 +323,24 @@ public class GroupWorkStepDefs {
         allCasesPage.clickSearch();
     }
 
+    @When("^I filter results by \"(.*)\" in typeSubType dropdown$")
+    public void iFilterResultsByInTypeSubTypeDropDown(String typeSubtype) {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.selectSubtype(typeSubtype);
+    }
+
+    @When("^I filter the results by \"(.*)\" in typeSubType dropdown$")
+    public void iFilterTheResultsByInTypeSubTypeDropDown() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.selectSubtypeType();
+    }
+
+    @Then("^I assert the presence of related alert with same payment Id$")
+    public void iAssertThePresenceOfRelatedAlertWithSamePaymentId() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        Assert.assertTrue(allCasesPage.isRelatedAlertWithSamePaymentIdPresent());
+    }
+
     @When("^I am clicking on Assign To Me text to assign Case on All Cases Page")
     public void iAmClickingOnAssignToMeTextToAssignCaseOnAllCasesPage() {
         allCasesPage.assignToMeCase();
@@ -386,6 +404,12 @@ public class GroupWorkStepDefs {
         allAlertsPage.selectFirstAvailableAlert();
     }
 
+    @When("^I click on the first available alert on All Alerts Page$")
+    public void iClickTheFirstAvailableAlertOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickOnFirstAvailableAlert();
+    }
+
     @When("^I will remember First Available Alert Id on All Alerts Page$")
     public void iWillRememberFirstAvailableAlertIdOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -434,10 +458,10 @@ public class GroupWorkStepDefs {
                     utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("adhocAlertId"));
                 } else if (columnName.equals("Payment ID") && filterValue.isEmpty()) {
                     utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("paymentId"));
-                    if (allAlertsPage.dataDisplayed()) {
-                        break;
-                    } else {
+                    if (allAlertsPage.isTableEmpty()) {
                         throw new NoSuchElementException("Try again to filter result");
+                    } else {
+                        break;
                     }
                 } else {
                     utils.filterResultsByColumnAndValue(columnName, filterValue);
@@ -3070,6 +3094,15 @@ public class GroupWorkStepDefs {
         assertThat(actualAlertId.equalsIgnoreCase(expectedAlertId)).isTrue();
     }
 
+    @Then("I assert payment Id display in Alert Management tab")
+    public void iAssertPaymentIdDisplayInAlertManagementTab() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        String actualPaymentId = ScenarioDataContainer.getInstance().getValue("paymentId");
+        String expectedPaymentId = alertDetailsManualPage.getPaymentIdValue();
+        Assert.assertTrue(alertDetailsManualPage.isPaymentIdHeaderPresent());
+        Assert.assertEquals(actualPaymentId, expectedPaymentId);
+    }
+
     @Then("I assert that description for a alert message is coming as expected {string}")
     public void iAssertAlertDescriptionPopup(String alertDescriptionMessage) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -3082,6 +3115,38 @@ public class GroupWorkStepDefs {
     public void iClickOnAlertDetailHeader() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickOnAlertDetailHeader();
+    }
+
+    @Then("I click Alert Detail header to navigate to Alert Details page")
+    public void iClickAlertDetailHeader() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickAlertDetailHeader();
+    }
+
+    @Then("I click Alert Management tab to navigate to Alert Details page")
+    public void iClickAlertManagementTab() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickAlertMgmtTab();
+    }
+
+    @Then("I click on Related Alerts tab on Alert Details page")
+    public void iClickOnRelatedAlertsTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOnRelatedAlertTab();
+    }
+
+    @Then("I click on payment Id to navigate to Payment Details page")
+    public void iClickOnPaymentIdToNavigateToPaymentDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOnPaymentId();
+    }
+
+    @Then("I assert payment Id on Payment Details page")
+    public void iAssertPaymentIdToNavigateToPaymentDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        String actualPaymentId = ScenarioDataContainer.getInstance().getValue("paymentId");
+        String expectedPaymentId = alertDetailsManualPage.getPaymentIdValue();
+        Assert.assertEquals(actualPaymentId, expectedPaymentId);
     }
 
     @Then("^I assert mass action is not performed and error message is displayed for domain orgunit mismatch for \"(.*)\"$")

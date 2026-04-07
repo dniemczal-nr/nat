@@ -508,6 +508,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id,'AlertManagement')]")
     private WebElement alertManagementTab;
 
+    @FindBy(xpath = "//a[contains(@id,'WLM_BatchAlertDetails_Section')] [contains(text(),'Alert Management')]")
+    private WebElement alertManagementSection;
+
     @FindBy(xpath = "//a[contains(@id,'AlertDetails')][contains(text(),'Alert Details')]")
     private WebElement slAlertManagementTab;
 
@@ -927,6 +930,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Entity Rejected')]")
     private WebElement entityRejectedKeyActionButton;
 
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Enhanced Due Diligence')]")
+    private WebElement enhancedDueDiligence;
+
     @FindBy(css = "#ab-notification-description")
     private WebElement makerCheckerPopup;
 
@@ -966,6 +972,18 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//td[contains(@class, 'MatchData')]")
     private WebElement checkScoreDetailsMatchData;
 
+    @FindBy(xpath = "//label[text()='Payment ID']/..//following-sibling::span//span")
+    private WebElement paymentIdInAlertDetailsTab;
+
+    @FindBy(xpath = "//div[@class='ab-tab-key-wrapper-tabs']//li//a[text()='Related Alerts']")
+    private WebElement relatedAlertTab;
+
+    @FindBy(xpath = "//a[contains(@id,'WLM_AlertDetailsSWIFT')] [contains(text(),'Alert Details')]")
+    private WebElement alertDetailsHeader;
+
+    @FindBy(xpath = "//a[contains(@id,'WLM_BatchAlertDetails')] [contains(text(),'Alert Management')]")
+    private WebElement alertMgmtTab;
+
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
     }
@@ -979,6 +997,16 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public boolean isThereStatus(String status) {
         waits.waitForProcessingToFinish(processingTable);
         return alertStatus.getText().contains(status);
+    }
+
+    public String getPaymentIdValue() {
+        waits.waitForElementVisibility(paymentIdInAlertDetailsTab);
+        return paymentIdInAlertDetailsTab.getText();
+    }
+
+    public boolean isPaymentIdHeaderPresent() {
+        waits.waitForElementVisibility(paymentIdInAlertDetailsTab);
+        return paymentIdInAlertDetailsTab.isDisplayed();
     }
 
     public void assignAlertToUserFromGroup(String username, String group) {
@@ -2618,7 +2646,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "Under Compliance Review":
                 keyAction(underComplianceReviewActionButton);
                 break;
-            case "Closed With Issue":
+            case "Closed with Issue":
                 keyAction(closedWithIssueKeyActionButton);
                 break;
             case "Entity Rejected":
@@ -2635,6 +2663,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
             case "Payment Blocked":
                 keyAction(paymentBlockedActionButton);
+                break;
+            case "Enhanced Due Diligence":
+                keyAction(enhancedDueDiligence);
                 break;
             default:
                 System.out.println("Action not found");
@@ -3301,6 +3332,22 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickOnAlertDetailHeader() {
         waits.waitForElementToBeClickableAndClick(alertDetailHeader);
+    }
+
+    public void clickAlertDetailHeader() {
+        waits.waitForElementToBeClickableAndClick(alertDetailsHeader);
+    }
+
+    public void clickAlertMgmtTab() {
+        waits.waitForElementToBeClickableAndClick(alertMgmtTab);
+    }
+
+    public void clickOnRelatedAlertTab() {
+        waits.waitForElementToBeClickableAndClick(relatedAlertTab);
+    }
+
+    public void clickOnPaymentId() {
+        waits.waitForElementToBeClickableAndClick(paymentIdInAlertDetailsTab);
     }
 
     public String getScoreDetailsTable(String fieldName) {

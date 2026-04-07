@@ -11,15 +11,19 @@ import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import com.netreveal.support.*;
+import org.testng.Assert;
 
 import java.util.*;
 import java.util.stream.*;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.netreveal.support.helperRecords.EntityB2BCListCheckDetails.LIST_CHECKS;
+import static com.netreveal.support.helperRecords.PaymentB2BCListCheckDetails.PAYMENT_B2BC_DATA_SOURCE_CONDITIONS;
+import static com.netreveal.support.helperRecords.PaymentB2BCListCheckDetails.PAYMENT_B2BC_LIST_CHECKS;
 import static com.util.Config.getLoginURL;
 
 public class StepDefs {
-    private CommonNetRevealPage commonNetRevealPage;
+    private CommonNetRevealPage<?> commonNetRevealPage;
     private HomePage homePage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
@@ -270,6 +274,56 @@ public class StepDefs {
             // Added code for closing the alert id popup, so that we can logout
             By popupContainerCloseButton = By.xpath("//button[@title='Close']");
             waits.waitForElementToBeClickableAndClick(popupContainerCloseButton);
+        }
+    }
+
+    @Then("I assert that the detection check name contains {string}")
+    public void iAssertThatTheDetectionCHeckNameContain(String title) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.getDetectionCheckName()).contains(title);
+    }
+
+    @Then("I assert that data source have following detection rules")
+    public void iAssertThatDataSourceHaveFollowingDetectionRules(DataTable dataTable) {
+        List<String> expectedRules = dataTable.asList(String.class);
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        List<String> actualRules = commonNetRevealPage.getAllDetectionCheckRuleName();
+        Assert.assertEquals(actualRules,expectedRules);
+
+    }
+
+    @Then("I assert that for each detection rule check Detail,data source conditions is expected")
+    public void iAssertThatDetectionMangerPageIsAsExpectedForEntityB2bc() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        List<String> actualRules = commonNetRevealPage.getAllDetectionCheckRuleName();
+        for (String actualRule : actualRules) {
+            commonNetRevealPage.clickOnDetectionCheckRuleName(actualRule);
+            String expectedCheckName = commonNetRevealPage.getWlmDetectionCheckName();
+            String actualDataSourceCondition = commonNetRevealPage.getDataSourceConditions();
+            String actualListCheck = commonNetRevealPage.getListCheckConditions().replaceAll("Check Reason: None Test Reason 2 ASOP Sanction Other PEP Adverse Media", "");
+            String expectedListCheck = LIST_CHECKS.get(actualRule);
+            SoftAssertManager.getInstance().assertEqual(expectedCheckName, actualRule);
+            SoftAssertManager.getInstance().assertEqual(actualListCheck, expectedListCheck, actualRule);
+            SoftAssertManager.getInstance().assertEqual(actualDataSourceCondition, EntityB2BCListCheckDetails.RULE_TO_CONDITION.get(actualRule), actualRule);
+            commonNetRevealPage.clickBackButton();
+        }
+    }
+
+    @Then("I assert that for each detection rule check Detail,data source conditions for payment b2bc is expected")
+    public void iAssertThatDetectionMangerPageIsAsExpectedForPaymentB2bc() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        List<String> actualRules = commonNetRevealPage.getAllDetectionCheckRuleName();
+        for (String actualRule : actualRules) {
+            commonNetRevealPage.clickOnDetectionCheckRuleName(actualRule);
+            String expectedCheckName = commonNetRevealPage.getWlmDetectionCheckName();
+            String actualDataSourceCondition = commonNetRevealPage.getDataSourceConditions();
+            String actualListCheck = commonNetRevealPage.getListCheckConditions().replaceAll("Check Reason: None Test Reason 2 ASOP Sanction Other PEP Adverse Media", "");
+            String expectedListCheck = PAYMENT_B2BC_LIST_CHECKS.get(actualRule);
+            String expectedDataSourceCondition = PAYMENT_B2BC_DATA_SOURCE_CONDITIONS.get(actualRule);
+            SoftAssertManager.getInstance().assertEqual(expectedCheckName, actualRule);
+            SoftAssertManager.getInstance().assertEqual(actualListCheck, expectedListCheck, actualRule);
+            SoftAssertManager.getInstance().assertEqual(actualDataSourceCondition, expectedDataSourceCondition, actualRule);
+            commonNetRevealPage.clickBackButton();
         }
     }
 
