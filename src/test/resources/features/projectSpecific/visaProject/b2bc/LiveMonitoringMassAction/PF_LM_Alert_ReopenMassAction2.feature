@@ -1,7 +1,7 @@
 #mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
 @Visa_Regression @Visa_WFA_PF_LM @Visa_WFA_MASS @Visa_B2BC @Visa_PF_LM_Alert_MassAction
-Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions
+Feature: Verify Payment Fraud Live Monitoring Alert workflow with Reopen Mass Actions 2
 
   Background:
     Given I create "2" alerts for payment fraud using caas api
@@ -43,4 +43,4 @@ Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions
     And I select multiple alerts for mass action on All Alerts Page
     And I click appropriate Mass Action for "B2BC" and "FRAUD - PAYMENT" on All Alerts
     And I enter Mass Action details "Re-Open Mass" "Additional Investigation Required" and "Test Comment" on All Alerts
-    Then I assert that Alert statuses are "Ready" on All Alerts Page after Mass Action
+    Then I assert that Alert statuses are "Ready" on All Alerts Page after Mass Action for Payment Fraud

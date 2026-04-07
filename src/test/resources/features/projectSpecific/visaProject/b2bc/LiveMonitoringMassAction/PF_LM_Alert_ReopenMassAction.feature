@@ -1,7 +1,7 @@
 #mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
 @Visa_Regression @Visa_WFA_PF_LM @Visa_WFA_MASS @Visa_B2BC @Visa_PF_LM_Alert_MassAction
-Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions
+Feature: Verify Payment Fraud Live Monitoring Alert workflow with Reopen Mass Actions 1
 
   Background:
     Given I create "2" alerts for payment fraud using caas api
@@ -30,7 +30,7 @@ Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions
 
   Scenario Outline: <Jira Id> Verify Payment Fraud Live Monitoring alert workflow mass action from "<From Status>" to "<To Status>"
     When I select multiple alerts for mass action on All Alerts Page
-    And I perform "Ready" to "In Process" mass action on selected alerts
+    And I perform "Ready" to "In Process" mass action on selected payment fraud alerts
       | Key          | Value          |
       | Organization | <Organization> |
       | Alert Type   | <Alert Type>   |
@@ -41,7 +41,7 @@ Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions
       | Organization Unit | B2BC                 |
     And I am searching for all alerts created today
     And I select multiple alerts for mass action on All Alerts Page
-    And I perform "In Process" to "2nd Level Review" mass action on selected alerts
+    And I perform "In Process" to "2nd Level Review" mass action on selected payment fraud alerts
       | Key          | Value                 |
       | Organization | <Organization>        |
       | Alert Type   | <Alert Type>          |
@@ -49,7 +49,7 @@ Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions
     And I change alert status from "2nd Level Review" to "<From Status>" on Alert Details page for PF LM Alerts
       | Key                    | Value                      |
       | Is Maker For 2nd Level | <Is Maker For 2nd Level>   |
-      | Second User            | test_b2bc_sm_02            |
+      | Second User            | <Second User>              |
       | Outcome                | <Outcome For Prerequisite> |
       | Is Document Required   | True                       |
     And I am providing and submitting a search criteria in Generic view on All Alerts:
@@ -60,10 +60,9 @@ Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions
     And I select multiple alerts for mass action on All Alerts Page
     And I click appropriate Mass Action for "<Organization>" and "<Alert Type>" on All Alerts
     And I enter Mass Action details "<Action>" "<Reason>" and "<Comment>" on All Alerts
-    Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action
+    Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action for Payment Fraud
 
-    @Visa_KnownIssue @VSAML-2940 @VSAML-2941
     Examples:
-      | Jira Id    | From Status      | To Status        | Organization | Alert Type      | Action       | Reason                            | Comment      | Outcome For Prerequisite | Is Maker For 2nd Level |
-      | VSAML-1692 | Payment Released | 2nd Level Review | B2BC         | FRAUD - PAYMENT | Re-Open Mass | Additional Investigation Required | Test Comment |                          | True                   |
-      | VSAML-1693 | Payment Rejected | 2nd Level Review | B2BC         | FRAUD - PAYMENT | Re-Open Mass | Additional Investigation Required | Test Comment |                          | True                   |
+      | Jira Id    | From Status      | To Status        | Organization | Alert Type      | Action       | Reason                            | Comment      | Outcome For Prerequisite | Is Maker For 2nd Level | Second User     |
+      | VSAML-1692 | Payment Released | 2nd Level Review | B2BC         | FRAUD - PAYMENT | Re-Open Mass | Additional Investigation Required | Test Comment |                          | True                   | test_b2bc_sm_02 |
+      | VSAML-1693 | Payment Rejected | 2nd Level Review | B2BC         | FRAUD - PAYMENT | Re-Open Mass | Additional Investigation Required | Test Comment |                          | True                   | test_b2bc_sm_01 |
