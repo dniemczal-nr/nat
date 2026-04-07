@@ -58,3 +58,4 @@ Feature:  Permissions - 178 - Tasks - Update
       | export_lc_investigator     |
       | export_lc_supervisor       |
       | prescreening_investigator  |
+      | prescreening_supervisor    |

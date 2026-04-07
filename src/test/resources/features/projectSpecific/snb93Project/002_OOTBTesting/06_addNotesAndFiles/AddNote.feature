@@ -58,3 +58,4 @@ Feature:  OOTB - Notes and Files - Add Note
      | export_lc_investigator      | Export LC           |
      | export_lc_supervisor        | Export LC           |
      | prescreening_investigator   | PreScreening        |
+     | prescreening_supervisor     | PreScreening        |
