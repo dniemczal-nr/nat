@@ -549,6 +549,58 @@ public class DatabaseDataHandler {
         return netRevealDatabase.getSingleColumnValuesFromResultSet(col).get(0);
     }
 
+    public void waitForIndexingFinished(String listDefinitionName, int maxAttempts, int delayMs) {
+        String queryInProgress = buildServerStatesQuery(listDefinitionName, "<>");
+        String queryDone      = buildServerStatesQuery(listDefinitionName, "=");
+
+        if (!pollUntilRowReturned(queryInProgress, maxAttempts, delayMs, listDefinitionName)) {
+            throw new AssertionError(
+                    "Indexing of list '" + listDefinitionName + "' did not start within " + maxAttempts + " attempts "
+                    + "(CURRENT_STATE never differed from NEW_STATE)."
+            );
+        }
+
+        if (!pollUntilRowReturned(queryDone, maxAttempts, delayMs, listDefinitionName)) {
+            throw new AssertionError(
+                    "Indexing of list '" + listDefinitionName + "' did not finish within " + maxAttempts + " attempts "
+                    + "(CURRENT_STATE never equalled NEW_STATE after indexing started)."
+            );
+        }
+    }
+
+    private String buildServerStatesQuery(String listDefinitionName, String operator) {
+        return "SELECT 'Y' FROM SERVER_STATES "
+                + "WHERE CURRENT_STATE " + operator + " NEW_STATE "
+                + "AND TOPIC = 'WLM_CUSTOMLIST_INDEXES.' || "
+                + "(SELECT ID FROM LIST_DEFINITION WHERE LIST_DEFINITION_NAME = '" + listDefinitionName + "')";
+    }
+
+    private boolean pollUntilRowReturned(String query, int maxAttempts, int delayMs, String listDefinitionName) {
+        for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+            try {
+                String result = executeSelectStatementAndGetSpecificColumn(query, "'Y'");
+                if ("Y".equalsIgnoreCase(result)) {
+                    return true;
+                }
+            } catch (Exception e) {
+                // no row returned — keep polling
+            }
+            if (attempt < maxAttempts) {
+                sleep(delayMs, listDefinitionName);
+            }
+        }
+        return false;
+    }
+
+    private void sleep(int millis, String context) {
+        try {
+            Thread.sleep(millis);
+        } catch (InterruptedException ie) {
+            Thread.currentThread().interrupt();
+            throw new RuntimeException("Interrupted while waiting for: " + context, ie);
+        }
+    }
+
     public void executeUpdateStatementAndCommit(String query) {
         String[] queries = new String[1];
         queries[0] = query;
