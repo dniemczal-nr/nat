@@ -57,9 +57,8 @@ Feature: SSSMP1VUIO-2446 - Exclusion WF testing for PreScreening
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     And I click on link with text: "<Exclusion List>"
-
+    Then I confirm the indexing of "<Exclusion List>" is finished
     #Ensure that the Exclusion List has been “re-indexed”
-    And I wait here for: "3" seconds
     And I click element by id: "sys_wlm_section_SearchIndexestab"
     And I see value: "TODAYS_DATE.*" in column: "Last Build Time" in row: "1" in section name: "Search Indexes"
     And I see value: "TODAYS_DATE.*" in column: "Last Build Time" in row: "2" in section name: "Search Indexes"
