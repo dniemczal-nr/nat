@@ -1,5 +1,7 @@
 package com.netreveal.glue;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.netreveal.pages.*;
 import com.netreveal.pages.alert.CreateAlertStepOnePage;
 import com.netreveal.pages.alert.CreateAlertStepTwoPage;
@@ -10,7 +12,9 @@ import com.netreveal.support.*;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.apache.logging.log4j.*;
+import org.testng.Assert;
 
+import java.text.DecimalFormat;
 import java.util.*;
 import java.util.stream.*;
 
@@ -507,4 +511,127 @@ public class AlertStepDefs {
         alertAuditLogPage.sortAuditLogByLatest();
     }
 
+    @Then("^I validate that the following tabs are displayed on Payment Details page:$")
+    public void iValidateThatTheFollowingTabsAreDisplayedOnPaymentDetailsPage(List<Map<String, String>> tabsList) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        List<String> tabs = tabsList.stream().map(map -> map.get("tabName")).collect(Collectors.toList());
+
+        for (String tab : tabs) {
+            boolean isTabDisplayed = alertDetailsManualPage.isTabDisplayedOnPaymentDetailsPage(tab);
+            Assert.assertTrue(isTabDisplayed, "Tab '" + tab + "' is not displayed on Payment Details page");
+        }
+    }
+
+    @When("^I assert that Payment Details section visible and validate the following headers with values from request:$")
+    public void iAssertThatPaymentDetailsSectionVisibleAndValidateTheFollowingHeadersWithValuesFromRequest(List<Map<String, String>> headersTable) throws Exception {
+        String testDataFilePath = "testFiles/detactionRequest/Wlm_EPScreening_Detection.txt";
+        JsonNode root = Utils.getJsonFromFile(testDataFilePath);
+        JsonNode data = root.path("data");
+        if (data.isTextual()) {
+            data = new ObjectMapper().readTree(data.asText());
+        }
+        JsonNode paymentNotes = data.path("paymentDetails");
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.isPaymentDetailsSectionDisplayed();
+
+        Map<String, String> headerToJsonField = new HashMap<>();
+        headerToJsonField.put("Original Transaction ID", "originalTransactionId");
+        headerToJsonField.put("Rescreening Flag", "rescreeningFlag");
+        headerToJsonField.put("Action", "action");
+        headerToJsonField.put("Version", "version");
+        headerToJsonField.put("Network Mode", "networkMode");
+        headerToJsonField.put("Status Code", "statusCd");
+        headerToJsonField.put("Language Indicator", "languageInd");
+        headerToJsonField.put("Origin Transaction ID", "origiTrxId");
+        headerToJsonField.put("Transaction Type", "transactionType");
+        headerToJsonField.put("Settlement Currency", "settlementCurrency");
+        headerToJsonField.put("Base Currency", "baseCurrency");
+        headerToJsonField.put("Instructed Currency", "instructedCurrency");
+        headerToJsonField.put("Instructed Amount (Major/Decimal)", "instructedAmountMajDec");
+        headerToJsonField.put("Settlement Amount (Major/Decimal)", "settlementAmountMajDec");
+        headerToJsonField.put("Additional Information", "additionalInfo");
+        headerToJsonField.put("Unstructured Information", "unstructuredInfo");
+        DecimalFormat format = new DecimalFormat("0");
+
+        for (Map<String, String> row : headersTable) {
+            String normalizedActualValue = "";
+            String headerName = row.get("headerName");
+            JsonNode jsonField = paymentNotes.path(headerToJsonField.get(headerName));
+            String expectedValue = jsonField.isNumber() ? format.format(jsonField.asDouble()) : jsonField.asText();
+            String actualValue = alertDetailsManualPage.getHeaderValueForPaymentDetailsSection(headerName);
+            if ("Version".equals(headerName)) {
+                expectedValue = jsonField.asText();
+                actualValue = actualValue.trim();
+            } else {
+                normalizedActualValue = actualValue.contains(".") ? format.format(Double.parseDouble(actualValue)) : actualValue;
+                actualValue = normalizedActualValue;
+            }
+            Assert.assertEquals(actualValue, expectedValue, "Mismatched values for header: " + headerName);
+        }
+    }
+
+    @When("^I click on \"([^\"]*)\" tab and validate the following headers with values from request:$")
+    public void iClickOnTabAndValidateTheFollowingHeadersWithValuesFromRequest(String tabName, List<Map<String, String>> headersTable) throws Exception {
+        String testDataFilePath = "testFiles/detactionRequest/Wlm_EPScreening_Detection.txt";
+        JsonNode root = Utils.getJsonFromFile(testDataFilePath);
+        JsonNode data = root.path("data");
+        if (data.isTextual()) {
+            data = new ObjectMapper().readTree(data.asText());
+        }
+        JsonNode relevantDataNode = getRelevantDataForTab(tabName, data);
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        utils.scrollTillLast();
+        alertDetailsManualPage.clickOnPaymentDetailsTab(tabName);
+
+        Map<String, String> headerToJsonField = new HashMap<>();
+        headerToJsonField.put("Purpose", "purpose");
+        headerToJsonField.put("Contra Payment Notes", "contraPaymentNotes");
+        headerToJsonField.put("Message Instructions", "messageInstructions");
+        headerToJsonField.put("Creditor Agent Instruction", "creditorAgentInstruction");
+        headerToJsonField.put("Additional Message Info", "additionalMessageInfo");
+        headerToJsonField.put("Source Of Funds", "sourceOfFunds");
+
+        headerToJsonField.put("Purpose Code", "purposeCode");
+        headerToJsonField.put("Purpose Description", "purposeDescription");
+
+        headerToJsonField.put("Invoice Number", "invoiceNumber");
+        headerToJsonField.put("Invoice Details", "invoiceDetails");
+        headerToJsonField.put("PO Number", "poNumber");
+
+        headerToJsonField.put("Entity Type", "entityType");
+        headerToJsonField.put("Entity Sub Type", "entitySubType");
+        headerToJsonField.put("ID", "id");
+        headerToJsonField.put("Registration Number", "registrationNumber");
+        headerToJsonField.put("Profile ID", "profileID");
+        headerToJsonField.put("Rescreening Flag", "rescreeningFlag");
+        headerToJsonField.put("BID", "bid");
+        headerToJsonField.put("BIC", "bic");
+        headerToJsonField.put("Name", "name");
+        headerToJsonField.put("Alternate Name", "nameAndAddress");
+        headerToJsonField.put("Nationality", "nationality");
+        headerToJsonField.put("Birth Date", "birthDate");
+        headerToJsonField.put("Sender Reference Number", "senderReferenceNumber");
+
+        for (Map<String, String> row : headersTable) {
+            String headerName = row.get("headerName");
+            String expectedValue = relevantDataNode.path(headerToJsonField.get(headerName)).asText();
+            String actualValue = alertDetailsManualPage.getHeaderValueForTab(tabName, headerName);
+            Assert.assertEquals(actualValue, expectedValue, "Mismatched values for header: " + headerName);
+        }
+    }
+
+    private JsonNode getRelevantDataForTab(String tabName, JsonNode data) {
+        switch (tabName) {
+            case "Payment Notes":
+                return data.path("paymentDetails").path("notes").get(0);
+            case "Payment Purpose":
+                return data.path("paymentDetails").path("purpose").get(0);
+            case "Invoice Details":
+                return data.path("paymentDetails").path("invoiceDetails").get(0);
+            case "Payment Customers":
+                return data.path("entities").get(0);
+            default:
+                throw new IllegalArgumentException("Unknown tab name: " + tabName);
+        }
+    }
 }
