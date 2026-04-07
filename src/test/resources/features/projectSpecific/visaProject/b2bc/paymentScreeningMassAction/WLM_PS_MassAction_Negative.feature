@@ -32,6 +32,6 @@ Feature: Verify negative test cases for Alert workflow with Mass Actions
 
   Scenario: VSAML-1991 Verify Alert Action from Ready to 2nd Level Review for different Organization Unit is not Allowed (Mass Action)
     When I click appropriate Mass Action for "B2BC" and "SANCTIONS AND PEP" on All Alerts
-    And I enter Mass Action details "2nd Level Review Mass" "Additional Investigation Required" and "Test Ready To 2nd Level Review Comment" on All Alerts
+    And I enter Mass Action details "2nd Level Review Mass" "Match on Name or alias/es and Country, Party name is a suspected potential match to a sanctions list. Escalating alert for further review." and "Test Ready To 2nd Level Review Comment" on All Alerts
     Then I assert mass action is not performed and error message is displayed for domain orgunit mismatch for "SANCTIONS AND PEP"
 
