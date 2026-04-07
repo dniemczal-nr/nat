@@ -144,7 +144,7 @@ public class CaseStepDefs {
     public void iAmGoingBackToRememberedAlert() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.clickOnCurrentAlertEditableButton(
-                CommonDataHolder.getInstance().getFirstAlertId()
+                CommonDataHolder.getInstance().getCurrentAlertId()
         );
     }
     
