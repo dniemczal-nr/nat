@@ -2,7 +2,7 @@
 
 @LiveMonitoringDetection @Visa_Regression
 Feature: Validate live monitoring detection test
-  @123
+
   Scenario Outline: Validate Live monitoring detection is working as Expected for Jira id "<jiraId>".
     Given I prepare request for live monitoring screening detection:
       | fieldName               | expectedValue             |
