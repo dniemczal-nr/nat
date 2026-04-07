@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags=@wlmPaymentScreening -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true "-Dmaven.surefire.debug=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.xcompiler=NONE" -Dapplication.environment=visa_azureqa3
 
- @Visa_Regression
+@Visa_PaymentDetailValidations @Visa_Regression
 Feature: Validation of screen for wlm positive scenario
 
   Scenario: Validate paymentId for wlm Payment screening detection on Alert Details Page
@@ -63,7 +63,7 @@ Feature: Validation of screen for wlm positive scenario
     And I click on payment Id to navigate to Payment Details page
     And I assert that the title of the page contains: "Payment:"
     And I assert payment Id on Payment Details page
-  @Visa_PaymentDetailValidations
+
   Scenario: Validate payment details for wlm Payment screening detection on Payment Detail Page
     Given I prepare request for Entity and Payment screening detection
     When I send post request to caas API endpoint
