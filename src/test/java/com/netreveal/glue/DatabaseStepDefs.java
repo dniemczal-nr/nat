@@ -400,6 +400,7 @@ public class DatabaseStepDefs {
                 }
             }
         }
+    }
 
     @Then("I check if any WLM alerts from DB are stored - if initial Batch Acquisition is done")
     public void iCheckIfAnyWlmAlertsFromDbAreStoredIfInitialBatchAcquisitionIsDone() {
