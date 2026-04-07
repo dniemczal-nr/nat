@@ -45,7 +45,7 @@ Feature: 05 SP Alert HO Workflows - 15 - Link to Existing Case on an Under Inves
     Then I assert that Workflow completion success message is visible on Confirmation page
     #Navigate back to alert
     # And I am going back to current Alert ## OLD ONE
-    And I am going back to remembered Alert
+    And I am going back to current Alert
     Then I assert that Alert status is "Linked"
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "0101800_nm_l2_fiuac_ho_1"
@@ -70,7 +70,7 @@ Feature: 05 SP Alert HO Workflows - 15 - Link to Existing Case on an Under Inves
     And I select the first available case on search for cases worfkflow screen
     And I fill the comment, reason and hit save on "Regrouping of Alerts" and Comment screen
     Then I assert that Workflow completion success message is visible on Confirmation page
-    And I am going back to remembered Alert
+    And I am going back to current Alert
     Then I assert that Alert status is "Linked"
 
     Examples:

@@ -34,7 +34,7 @@ Feature: 05 SP Alert OOSH Workflows - 19 - Link to New Case on an Under Investig
       | Organization Unit | Shared             |
     Then I assert that Workflow completion success message is visible on Confirmation page
     #Navigate back to alert
-    And I am going back to remembered Alert
+    And I am going back to current Alert
     Then I assert that Alert status is "Linked"
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "0108684_nm_l2_aml_officer_1"
@@ -63,7 +63,7 @@ Feature: 05 SP Alert OOSH Workflows - 19 - Link to New Case on an Under Investig
       | Type/Sub-Type     | Sanctions & PEP    |
       | Organization Unit | Shared             |
     Then I assert that Workflow completion success message is visible on Confirmation page
-    And I am going back to remembered Alert
+    And I am going back to current Alert
     Then I assert that Alert status is "Linked"
 
     Examples:
