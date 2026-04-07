@@ -80,7 +80,7 @@ public class DatabaseStepDefs {
             String saveDateFileSource) {
         String saveDateFileSourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(saveDateFileSource);
         String fileName = scenarioDataContainer.getValue("rememberedFileName");
-        databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(
+        databaseDataHandler.getFromDbAndStoreWlmAlertsDataGeneratedInBatchProcessAfterDate(
                 testDataHandler.getListOfCustomersIdsFromCustomersFile(fileName), testDataHandler.readLocalFile(
                         saveDateFileSourcePath + File.separator + saveDateFileName), fullOrDelta);
     }
@@ -94,7 +94,7 @@ public class DatabaseStepDefs {
         if (scenarioDataContainer.getValue("acquisitionDone").equals("true")) {
             String saveDateFileSourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(saveDateFileSource);
             String fileName = scenarioDataContainer.getValue("rememberedFileName");
-            databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(
+            databaseDataHandler.getFromDbAndStoreWlmAlertsDataGeneratedInBatchProcessAfterDate(
                     testDataHandler.getListOfCustomersIdsFromCustomersFile(fileName), testDataHandler.readLocalFile(
                             saveDateFileSourcePath + File.separator + saveDateFileName), fullOrDelta);
         }
@@ -107,7 +107,7 @@ public class DatabaseStepDefs {
             String afterDate) {
         if (scenarioDataContainer.getValue("acquisitionDone").equals("true")) {
             String fileName = scenarioDataContainer.getValue("rememberedFileName");
-            databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(
+            databaseDataHandler.getFromDbAndStoreWlmAlertsDataGeneratedInBatchProcessAfterDate(
                     testDataHandler.getListOfCustomersIdsFromCustomersFile(fileName), afterDate, fullOrDelta);
         }
     }
@@ -120,9 +120,22 @@ public class DatabaseStepDefs {
             String saveDateFileSource) {
         String saveDateFileSourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(saveDateFileSource);
         String fileName = scenarioDataContainer.getValue("rememberedFileName");
-        databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(
+        databaseDataHandler.getFromDbAndStoreWlmAlertsDataGeneratedInBatchProcessAfterDate(
                 testDataHandler.getListOfCustomersIdsFromCustomersFile(fileName), testDataHandler.readLocalFile(
                         saveDateFileSourcePath + File.separator + saveDateFileName), fullOrDelta);
+
+    }
+
+    @When("I get from DB and store AML alerts generated from remembered CUSTOMERS file after date from "
+            + "{string} file located in {string} test files directory")
+    public void iGetFromDbAndStoreAmlAlertsGeneratedFromRemCustomersFileAfterDateFromFileLocInTestFilesDir(
+            String saveDateFileName,
+            String saveDateFileSource) {
+        String saveDateFileSourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(saveDateFileSource);
+        String fileName = scenarioDataContainer.getValue("rememberedFileName");
+        databaseDataHandler.getFromDbAndStoreAmlAlertsDataGeneratedInBatchProcessAfterDate(
+                testDataHandler.getListOfCustomersIdsFromCustomersFile(fileName), testDataHandler.readLocalFile(
+                        saveDateFileSourcePath + File.separator + saveDateFileName));
 
     }
 
@@ -181,7 +194,7 @@ public class DatabaseStepDefs {
 
     @When("I check if any alerts associated with remembered CustomersIds list still exist in DB")
     public void iGetFromDbAndStoreListOfAlertsAssociatedWithRememberedCustomersIdsListThatHaveEverBeenGenerated() {
-        databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(
+        databaseDataHandler.getFromDbAndStoreWlmAlertsDataGeneratedInBatchProcessAfterDate(
                 scenarioDataContainer.getList("rememberedList"), "1999-09-09", "delta");
         if (scenarioDataContainer.getAlertCheckEntries().size() > 0) {
             scenarioDataContainer.putValue("doOldAlertsExists", "yes");
@@ -278,7 +291,6 @@ public class DatabaseStepDefs {
         Allure.addAttachment("Alert check details", info);
     }
 
-
     @Then("I wait up to {int} seconds for CDD alerts to appear in the DB - if the initial Batch Acquisition has completed")
     public void iWaitSecondsIfAnyCddAlertsFromDbAppearedIfInitialBatchAcquisitionIsDone(int maxWaitTimeInSeconds) {
         if (scenarioDataContainer.getValue("acquisitionDone").equals("true")) {
@@ -343,7 +355,7 @@ public class DatabaseStepDefs {
                 if (count == maxWaitTimeInSeconds) {
                     logger.warn("No Alert Check Entries were found after waiting {} seconds.", maxWaitTimeInSeconds);
                 } else {
-                    logger.info("Checking for WLM alerts in DB - attempt No: {}", count);
+                    logger.info("Checking for CDD alerts in DB - attempt No: {}", count);
                     utils.waitFor("1");
                 }
             }
@@ -366,6 +378,28 @@ public class DatabaseStepDefs {
         }
         Allure.addAttachment("Alert check details", info);
     }
+
+    @Then("I wait up to {int} seconds for AML alerts to appear in the DB")
+    public void iWaitSecondsIfAnyAmlAlertsFromDbAppeared(int maxWaitTimeInSeconds) {
+        for (int count = 0; count <= maxWaitTimeInSeconds; count++) {
+            int size = 0;
+            try {
+                size = (scenarioDataContainer.getAlertCheckEntries() == null) ? 0 : scenarioDataContainer.getAlertCheckEntries().size();
+            } catch (Exception e) {
+                size = 0;
+            }
+
+            if (size > 0) {
+                break;
+            } else {
+                if (count == maxWaitTimeInSeconds) {
+                    logger.warn("No Alert Check Entries were found after waiting {} seconds.", maxWaitTimeInSeconds);
+                } else {
+                    logger.info("Checking for AML alerts in DB - attempt No: {}", count);
+                    utils.waitFor("1");
+                }
+            }
+        }
 
     @Then("I check if any WLM alerts from DB are stored - if initial Batch Acquisition is done")
     public void iCheckIfAnyWlmAlertsFromDbAreStoredIfInitialBatchAcquisitionIsDone() {

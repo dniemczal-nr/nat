@@ -1024,9 +1024,9 @@ public class DatabaseDataHandler {
         return executeSelectStatementAndGetSpecificColumn(query, "detTimestamp");
     }
 
-    public void getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(List<String> subjectIdSourceList,
-                                                                            String alertsGenerationDate,
-                                                                            String fullOrDelta) {
+    public void getFromDbAndStoreWlmAlertsDataGeneratedInBatchProcessAfterDate(List<String> subjectIdSourceList,
+                                                                               String alertsGenerationDate,
+                                                                               String fullOrDelta) {
         logger.info("I assume that alerts were generated after: " + alertsGenerationDate);
         String inCondition = null;
         fullOrDelta = fullOrDelta.equals("full") ? "fullsubject" : "deltasubject";
