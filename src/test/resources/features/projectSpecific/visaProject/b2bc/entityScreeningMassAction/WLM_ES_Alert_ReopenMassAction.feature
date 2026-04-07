@@ -29,10 +29,10 @@ Feature: Verify Reopen Alert workflow with Mass Actions
     And I am searching for all alerts created today
     And I select multiple Alerts raised by Mass Action on All Alerts
     And I perform "Ready" to "2nd Level Review" mass action on selected alerts
-      | Key          | Value                             |
-      | Organization | <Organization>                    |
-      | Alert Type   | <Alert Type>                      |
-      | Reason       | Additional Investigation Required |
+      | Key          | Value                                                                                                                                      |
+      | Organization | <Organization>                                                                                                                             |
+      | Alert Type   | <Alert Type>                                                                                                                               |
+      | Reason       | Match on Name or alias/es and Country, Party name is a suspected potential match to a sanctions list. Escalating alert for further review. |
     And I change alert status from "2nd Level Review" to "<From Status>" on Alert Details page
       | Key                    | Value                      |
       | Is Maker For 2nd Level | <Is Maker For 2nd Level>   |
