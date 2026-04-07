@@ -1886,6 +1886,28 @@ public class Utils extends BasePage<Utils> {
         return pairs;
     }
 
+    public static String normalizeText(String s) {
+        return s == null ? "" : s.trim().replaceAll("\\s+", " ");
+    }
+
+    public List<Map.Entry<String, String>> extractNormalizedPairsFromTableElement(WebElement table) {
+        List<Map.Entry<String, String>> pairs = new ArrayList<>();
+        List<WebElement> rows = table.findElements(By.xpath(".//tbody/tr"));
+        for (WebElement row : rows) {
+            List<WebElement> cells = row.findElements(By.tagName("td"));
+            if (cells.size() < 2) {
+                continue;
+            }
+            String key   = normalizeText(cells.get(0).getText());
+            String value = normalizeText(cells.get(1).getText());
+            if (key.equalsIgnoreCase("Name") && value.equalsIgnoreCase("Value")) {
+                continue; // skip header row
+            }
+            pairs.add(new AbstractMap.SimpleEntry<>(key, value));
+        }
+        return pairs;
+    }
+
     public List<Map.Entry<String, String>> extractFieldValuePairsFromTable(WebDriver driver, String tableId) {
         List<Map.Entry<String, String>> pairs = new ArrayList<>();
         WebElement table = driver.findElement(By.id(tableId));
