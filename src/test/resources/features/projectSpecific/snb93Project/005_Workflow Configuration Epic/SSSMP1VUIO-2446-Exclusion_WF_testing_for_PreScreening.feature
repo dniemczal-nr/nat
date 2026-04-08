@@ -51,13 +51,14 @@ Feature: SSSMP1VUIO-2446 - Exclusion WF testing for PreScreening
     Then I assert that following to status: "New" is present on Alert Audit Log page
     Then I assert that following reason: "Match added to Exclusion List" is present on Alert Audit Log page
     Then I am logging out
+    Then I confirm the indexing of "<Exclusion List>" is finished
 
     #Exclusion List verification
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     And I click on link with text: "<Exclusion List>"
-    Then I confirm the indexing of "<Exclusion List>" is finished
+
     #Ensure that the Exclusion List has been “re-indexed”
     And I click element by id: "sys_wlm_section_SearchIndexestab"
     And I see value: "TODAYS_DATE.*" in column: "Last Build Time" in row: "1" in section name: "Search Indexes"
