@@ -56,21 +56,21 @@ public class DatabaseDataHandler {
 
     public void storeExampleWlmAlertsData() {
         netRevealDatabase.loadQueryResultSet("with mrcte as(\n"
-                                             + "select * from (\n"
-                                             + "select count(distinct ar.REASON_RAISED_ON_REF_ID) as wl_counts\n"
-                                             + ",ar.ALERT_KEY\n"
-                                             + "from alert_reasons ar\n"
-                                             + "group by ar.alert_key)arcte\n"
-                                             + "where arcte.wl_counts > 0\n"
-                                             + ")\n"
-                                             + "select "
-                                             + "mrcte.*\n"
-                                             + ",ah.alert_identifier\n"
-                                             + ",ws.name as alert_status\n"
-                                             + "from mrcte\n"
-                                             + "join alert_header ah on mrcte.alert_key = ah.alerT_key\n"
-                                             + "join workflow_statuses ws on ws.id = ah.ww_status_id\n"
-                                             + "where ww_domain_code = 'WLM_PEP' limit 5000");
+                + "select * from (\n"
+                + "select count(distinct ar.REASON_RAISED_ON_REF_ID) as wl_counts\n"
+                + ",ar.ALERT_KEY\n"
+                + "from alert_reasons ar\n"
+                + "group by ar.alert_key)arcte\n"
+                + "where arcte.wl_counts > 0\n"
+                + ")\n"
+                + "select "
+                + "mrcte.*\n"
+                + ",ah.alert_identifier\n"
+                + ",ws.name as alert_status\n"
+                + "from mrcte\n"
+                + "join alert_header ah on mrcte.alert_key = ah.alerT_key\n"
+                + "join workflow_statuses ws on ws.id = ah.ww_status_id\n"
+                + "where ww_domain_code = 'WLM_PEP' limit 5000");
 
         ArrayList<String> numberOfMatchesList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "wl_counts");
@@ -89,8 +89,8 @@ public class DatabaseDataHandler {
     public void takeValueFromDbForStoredAlertId() {
         String storedAlertIdentifier = scenarioDataContainer.getValue("alertId");
         String query = "select \n"
-                      + "SNB_INFORMATION_REQUESTED_FLAG from ALERT_HEADER \n"
-                      + "where ALERT_IDENTIFIER = '{storedAlertIdentifier}'\n";
+                + "SNB_INFORMATION_REQUESTED_FLAG from ALERT_HEADER \n"
+                + "where ALERT_IDENTIFIER = '{storedAlertIdentifier}'\n";
         query = query.replace("{storedAlertIdentifier}", storedAlertIdentifier);
         netRevealDatabase.loadQueryResultSet(query);
 
@@ -102,9 +102,9 @@ public class DatabaseDataHandler {
 
     public LinkedHashMap<String, String> getMapOfCountryCodesAndNamesFromDb() {
         String query = "SELECT \n"
-                       + "  c.country_code as country_code,\n"
-                       + "  c.country_name as country_name\n"
-                       + "FROM country c\n";
+                + "  c.country_code as country_code,\n"
+                + "  c.country_name as country_name\n"
+                + "FROM country c\n";
         netRevealDatabase.loadQueryResultSet(query);
 
         ArrayList<String> countryCodeList = netRevealDatabase.getSingleColumnValuesFromResultSet(
@@ -126,53 +126,53 @@ public class DatabaseDataHandler {
 
         String withs = "";
         withs = phantomAlertCheckEntry.getActionNotInAuditLog() != null ? withs
-                                                                          + ", alerts_with_action_in_audit_log as(\n"
-                                                                          + "        select ah.alert_key from alert_header ah\n"
-                                                                          + "        join workflow_action_log wal on wal.entity_key = ah.alert_key\n"
-                                                                          + "        join workflow_actions wa on wa.id = wal.workflow_action_id\n"
-                                                                          + "        where ww_domain_code = 'WLM_PEP'\n"
-                                                                          + "        and wal.entity_name = 'WL AlertCheckEntry'\n"
-                                                                          + "        and wa.name like '%ZIC%" + phantomAlertCheckEntry.getActionNotInAuditLog() + "%'\n"
-                                                                          + "        )\n" : withs;
+                + ", alerts_with_action_in_audit_log as(\n"
+                + "        select ah.alert_key from alert_header ah\n"
+                + "        join workflow_action_log wal on wal.entity_key = ah.alert_key\n"
+                + "        join workflow_actions wa on wa.id = wal.workflow_action_id\n"
+                + "        where ww_domain_code = 'WLM_PEP'\n"
+                + "        and wal.entity_name = 'WL AlertCheckEntry'\n"
+                + "        and wa.name like '%ZIC%" + phantomAlertCheckEntry.getActionNotInAuditLog() + "%'\n"
+                + "        )\n" : withs;
 
         String joins = "";
         joins = phantomAlertCheckEntry.getActionInAuditLog() != null ? joins
-                                                                       + "join workflow_action_log wal on wal.entity_key = ah.alert_key\n"
-                                                                       + "join workflow_actions wa on wa.id = wal.workflow_action_id\n" : joins;
+                + "join workflow_action_log wal on wal.entity_key = ah.alert_key\n"
+                + "join workflow_actions wa on wa.id = wal.workflow_action_id\n" : joins;
 
         String conditions = "";
         conditions = phantomAlertCheckEntry.getAlertId() != null ? conditions + " and alert_identifier = '"
-                                                                   + phantomAlertCheckEntry.getAlertId() + "'\n" : conditions;
+                + phantomAlertCheckEntry.getAlertId() + "'\n" : conditions;
         conditions = phantomAlertCheckEntry.getStatus() != null ? conditions + " and ws.name = '"
-                                                                  + phantomAlertCheckEntry.getStatus() + "'\n" : conditions;
+                + phantomAlertCheckEntry.getStatus() + "'\n" : conditions;
         conditions = phantomAlertCheckEntry.getNumberOfMatches() != null ? conditions + " and wl_counts = "
-                                                                           + phantomAlertCheckEntry.getNumberOfMatches() + "\n" : conditions;
+                + phantomAlertCheckEntry.getNumberOfMatches() + "\n" : conditions;
         conditions = phantomAlertCheckEntry.getActionInAuditLog() != null ? conditions
-                                                                            + "and wal.entity_name = 'WL AlertCheckEntry'\n"
-                                                                            + "and wa.name like '%ZIC%" + phantomAlertCheckEntry.getActionInAuditLog() + "%'\n" : conditions;
+                + "and wal.entity_name = 'WL AlertCheckEntry'\n"
+                + "and wa.name like '%ZIC%" + phantomAlertCheckEntry.getActionInAuditLog() + "%'\n" : conditions;
         conditions = phantomAlertCheckEntry.getActionNotInAuditLog() != null ? conditions + "and ah.alert_key not in "
-                                                                               + "(select alert_key from alerts_with_action_in_audit_log)\n" : conditions;
+                + "(select alert_key from alerts_with_action_in_audit_log)\n" : conditions;
 
         String query = "with mrcte as(\n"
-                       + "select * from (\n"
-                       + "select count(distinct ar.REASON_RAISED_ON_REF_ID) as wl_counts\n"
-                       + ",ar.ALERT_KEY\n"
-                       + "from alert_reasons ar\n"
-                       + "group by ar.alert_key)arcte\n"
-                       + "where arcte.wl_counts > 0\n"
-                       + ")\n"
-                       + withs
-                       + "select "
-                       + "mrcte.*\n"
-                       + ",ah.alert_identifier\n"
-                       + ",ws.name as alert_status\n"
-                       + "from mrcte\n"
-                       + "join alert_header ah on mrcte.alert_key = ah.alert_key\n"
-                       + "join workflow_statuses ws on ws.id = ah.ww_status_id\n"
-                       + joins
-                       + "where ww_domain_code = 'WLM_PEP'\n"
-                       + conditions
-                       + "limit 1\n";
+                + "select * from (\n"
+                + "select count(distinct ar.REASON_RAISED_ON_REF_ID) as wl_counts\n"
+                + ",ar.ALERT_KEY\n"
+                + "from alert_reasons ar\n"
+                + "group by ar.alert_key)arcte\n"
+                + "where arcte.wl_counts > 0\n"
+                + ")\n"
+                + withs
+                + "select "
+                + "mrcte.*\n"
+                + ",ah.alert_identifier\n"
+                + ",ws.name as alert_status\n"
+                + "from mrcte\n"
+                + "join alert_header ah on mrcte.alert_key = ah.alert_key\n"
+                + "join workflow_statuses ws on ws.id = ah.ww_status_id\n"
+                + joins
+                + "where ww_domain_code = 'WLM_PEP'\n"
+                + conditions
+                + "limit 1\n";
         netRevealDatabase.loadQueryResultSet(query);
         scenarioDataContainer.putValue("justUsedSqlQuery", query);
         ArrayList<String> numberOfMatchesList = netRevealDatabase.getSingleColumnValuesFromResultSet(
@@ -199,23 +199,23 @@ public class DatabaseDataHandler {
         for (String atTransactionGroupId : aTTransactionGroupIdList) {
             atTransactionGroupId = atTransactionGroupId.equals("") ? "0" : atTransactionGroupId;
             inCondition = inCondition == null ? "'" + atTransactionGroupId + "'" : inCondition + ",'"
-                                                                                   + atTransactionGroupId + "'";
+                    + atTransactionGroupId + "'";
         }
         String query = "SELECT \n"
-                       + "  AH.alert_identifier as alert_id,\n"
-                       + "  AR.reason_score as match_score,\n"
-                       + "  AH.subject_name as subject_name,\n"
-                       + "  AH.subject_source_ref_id as subject_id,\n"
-                       + "  AR.reason_raised_on_list_name as list_name,\n"
-                       + "  AR.reason_group AS check_name,\n"
-                       + "  ARC.context as all_match_data,\n"
-                       + "  AH.source_system as source_system,\n"
-                       + "  AR.reason_raised_on_ref_id as watchlist_index,\n"
-                       + "  AR.reason_check_reason as match_reason\n"
-                       + "FROM alert_reasons AR\n"
-                       + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
-                       + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
-                       + "where AH.at_transaction_group_id in (" + inCondition + ")";
+                + "  AH.alert_identifier as alert_id,\n"
+                + "  AR.reason_score as match_score,\n"
+                + "  AH.subject_name as subject_name,\n"
+                + "  AH.subject_source_ref_id as subject_id,\n"
+                + "  AR.reason_raised_on_list_name as list_name,\n"
+                + "  AR.reason_group AS check_name,\n"
+                + "  ARC.context as all_match_data,\n"
+                + "  AH.source_system as source_system,\n"
+                + "  AR.reason_raised_on_ref_id as watchlist_index,\n"
+                + "  AR.reason_check_reason as match_reason\n"
+                + "FROM alert_reasons AR\n"
+                + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
+                + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
+                + "where AH.at_transaction_group_id in (" + inCondition + ")";
         netRevealDatabase.loadQueryResultSet(query);
         scenarioDataContainer.putValue("justUsedSqlQuery", query);
         ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
@@ -321,27 +321,27 @@ public class DatabaseDataHandler {
         fullOrDelta = fullOrDelta.equals("full") ? "fullsubject" : "deltasubject";
         for (String subjectId : subjectIdSourceList) {
             inCondition = inCondition == null ? "'" + subjectId + "'" : inCondition + ",'"
-                                                                        + subjectId + "'";
+                    + subjectId + "'";
         }
         String query = "SELECT \n"
-                       + "  AH.alert_identifier as alert_id,\n"
-                       + "  AR.reason_score as match_score,\n"
-                       + "  AH.subject_name as subject_name,\n"
-                       + "  AH.subject_id as subject_id,\n"
-                       + "  AR.reason_raised_on_list_name as list_name,\n"
-                       + "  AR.reason_group AS check_name,\n"
-                       + "  ARC.context as all_match_data,\n"
-                       + "  AH.source_system as source_system,\n"
-                       + "  AR.reason_raised_on_ref_id as watchlist_index,\n"
-                       + "  AR.reason_check_reason as match_reason\n"
-                       + "FROM alert_reasons AR\n"
-                       + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
-                       + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
-                       + "where AH.subject_id in (" + inCondition + ")\n"
-                       + "and source_system = 'WLM BATCH'\n"
-                       + "and lower(ah.batch_name) not like '%batchwatch%'\n"
-                       + "and lower(ah.batch_name) like '%" + fullOrDelta + "%'\n"
-                       + "and to_char(ww_creation_timestamp, 'YYYY-MM-DD HH24:MI:SS') >= '" + alertsGenerationDate + "'";
+                + "  AH.alert_identifier as alert_id,\n"
+                + "  AR.reason_score as match_score,\n"
+                + "  AH.subject_name as subject_name,\n"
+                + "  AH.subject_id as subject_id,\n"
+                + "  AR.reason_raised_on_list_name as list_name,\n"
+                + "  AR.reason_group AS check_name,\n"
+                + "  ARC.context as all_match_data,\n"
+                + "  AH.source_system as source_system,\n"
+                + "  AR.reason_raised_on_ref_id as watchlist_index,\n"
+                + "  AR.reason_check_reason as match_reason\n"
+                + "FROM alert_reasons AR\n"
+                + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
+                + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
+                + "where AH.subject_id in (" + inCondition + ")\n"
+                + "and source_system = 'WLM BATCH'\n"
+                + "and lower(ah.batch_name) not like '%batchwatch%'\n"
+                + "and lower(ah.batch_name) like '%" + fullOrDelta + "%'\n"
+                + "and to_char(ww_creation_timestamp, 'YYYY-MM-DD HH24:MI:SS') >= '" + alertsGenerationDate + "'";
         netRevealDatabase.loadQueryResultSet(query);
         scenarioDataContainer.putValue("justUsedSqlQuery", query);
 
@@ -392,26 +392,26 @@ public class DatabaseDataHandler {
 
         for (String subjectId : subjectIdSourceList) {
             inCondition = inCondition == null ? "'" + subjectId + "'" : inCondition + ",'"
-                                                                        + subjectId + "'";
+                    + subjectId + "'";
         }
         String query = "SELECT \n"
-                       + "  AH.alert_identifier as alert_id,\n"
-                       + "  AR.reason_score as match_score,\n"
-                       + "  AH.subject_name as subject_name,\n"
-                       + "  AH.subject_id as subject_id,\n"
-                       + "  AR.reason_raised_on_list_name as list_name,\n"
-                       + "  AR.reason_group AS check_name,\n"
-                       + "  ARC.context as all_match_data,\n"
-                       + "  AH.source_system as source_system,\n"
-                       + "  AR.reason_raised_on_ref_id as watchlist_index,\n"
-                       + "  AR.reason_check_reason as match_reason\n"
-                       + "FROM alert_reasons AR\n"
-                       + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
-                       + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
-                       + "where AH.subject_id in (" + inCondition + ")\n"
-                       + "and source_system = 'WLM BATCH'\n"
-                       + "and lower(ah.batch_name) like '%batchwatch%'\n"
-                       + "and to_char(ww_creation_timestamp, 'YYYY-MM-DD HH24:MI:SS') >= '" + alertsGenerationDate + "'";
+                + "  AH.alert_identifier as alert_id,\n"
+                + "  AR.reason_score as match_score,\n"
+                + "  AH.subject_name as subject_name,\n"
+                + "  AH.subject_id as subject_id,\n"
+                + "  AR.reason_raised_on_list_name as list_name,\n"
+                + "  AR.reason_group AS check_name,\n"
+                + "  ARC.context as all_match_data,\n"
+                + "  AH.source_system as source_system,\n"
+                + "  AR.reason_raised_on_ref_id as watchlist_index,\n"
+                + "  AR.reason_check_reason as match_reason\n"
+                + "FROM alert_reasons AR\n"
+                + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
+                + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
+                + "where AH.subject_id in (" + inCondition + ")\n"
+                + "and source_system = 'WLM BATCH'\n"
+                + "and lower(ah.batch_name) like '%batchwatch%'\n"
+                + "and to_char(ww_creation_timestamp, 'YYYY-MM-DD HH24:MI:SS') >= '" + alertsGenerationDate + "'";
         netRevealDatabase.loadQueryResultSet(query);
         scenarioDataContainer.putValue("justUsedSqlQuery", query);
 
@@ -468,32 +468,32 @@ public class DatabaseDataHandler {
 
     public String getCurrentlyUsedWlmModelId() {
         String query = "select id from wlm_model wm \n"
-                       + "where wm.status = '-4'";
+                + "where wm.status = '-4'";
         netRevealDatabase.loadQueryResultSet(query);
         return netRevealDatabase.getSingleColumnValuesFromResultSet("id").get(0);
     }
 
     public String getLastDateTimeWorldcheckWatchlistWasPut() {
         String query = "select wlr.import_completed_timestamp \n"
-                       + "from wlm_list_report wlr \n"
-                       + "where wlr.list_name = 'WORLDCHECK'\n"
-                       + "order by wlr.import_completed_timestamp desc";
+                + "from wlm_list_report wlr \n"
+                + "where wlr.list_name = 'WORLDCHECK'\n"
+                + "order by wlr.import_completed_timestamp desc";
         netRevealDatabase.loadQueryResultSet(query);
         return netRevealDatabase.getSingleColumnValuesFromResultSet("import_completed_timestamp").get(0);
     }
 
     public boolean isExampleZurichOrgUnitFlagSetToYes() {
         netRevealDatabase.loadQueryResultSet("select \n"
-                                             + "SANC_FLAG from ZIC_ORGUNITS_FLAGS\n"
-                                             + "WHERE ORGUNIT_CODE IN\n"
-                                             + "      (\n"
-                                             + "          SELECT ouc.ORGUNIT_CODE\n"
-                                             + "            FROM ORGANIZATION_UNITS ouc\n"
-                                             + "            JOIN ORGANIZATION_LINKS ol ON ol.CHILD_ID=ouc.ID\n"
-                                             + "            JOIN ORGANIZATION_UNITS oup ON oup.ID=ol.PARENT_ID\n"
-                                             + "           WHERE oup.ORGUNIT_CODE='ITA'\n"
-                                             + "      )\n"
-                                             + "limit 1; ");
+                + "SANC_FLAG from ZIC_ORGUNITS_FLAGS\n"
+                + "WHERE ORGUNIT_CODE IN\n"
+                + "      (\n"
+                + "          SELECT ouc.ORGUNIT_CODE\n"
+                + "            FROM ORGANIZATION_UNITS ouc\n"
+                + "            JOIN ORGANIZATION_LINKS ol ON ol.CHILD_ID=ouc.ID\n"
+                + "            JOIN ORGANIZATION_UNITS oup ON oup.ID=ol.PARENT_ID\n"
+                + "           WHERE oup.ORGUNIT_CODE='ITA'\n"
+                + "      )\n"
+                + "limit 1; ");
         return netRevealDatabase.getSingleColumnValuesFromResultSet("SANC_FLAG").get(0).equals("Y");
     }
 
@@ -505,7 +505,7 @@ public class DatabaseDataHandler {
         idQueryCondition.replace(idQueryCondition.lastIndexOf(","), idQueryCondition.lastIndexOf(",") + 1, "")
                 .append(")");
         String query = "select c.CUSTOMER_SOURCE_REF_ID from CUSTOMERS c "
-                       + "\n where c.customer_source_ref_id in " + idQueryCondition;
+                + "\n where c.customer_source_ref_id in " + idQueryCondition;
         logger.info("I get CUSTOMERS ids from DB using the query:\n" + query);
         netRevealDatabase.loadQueryResultSet(query);
         List<String> customerIdsFoundInDb
@@ -529,7 +529,7 @@ public class DatabaseDataHandler {
             areListsEqual = utils.compareListsAndShowDifferences(customerIdsToFindInDb, customerIdsFoundInDb);
             if (!areListsEqual) {
                 message = "Waiting to find expected CUSTOMERs entries in DB. " + --attempts
-                          + " attempts left.";
+                        + " attempts left.";
                 logger.info(message);
             }
         }
@@ -556,42 +556,47 @@ public class DatabaseDataHandler {
         if (!pollUntilRowReturned(queryInProgress, maxAttempts, delayMs, listDefinitionName)) {
             throw new AssertionError(
                     "Indexing of list '" + listDefinitionName + "' did not start within " + maxAttempts + " attempts "
-                    + "(CURRENT_STATE never differed from NEW_STATE)."
+                            + "(CURRENT_STATE never differed from NEW_STATE)."
             );
         }
 
         if (!pollUntilRowReturned(queryDone, maxAttempts, delayMs, listDefinitionName)) {
             throw new AssertionError(
                     "Indexing of list '" + listDefinitionName + "' did not finish within " + maxAttempts + " attempts "
-                    + "(CURRENT_STATE never equalled NEW_STATE after indexing started)."
+                            + "(CURRENT_STATE never equalled NEW_STATE after indexing started)."
             );
         }
 
-        assertLastSuccessfulBuildDateIsToday(listDefinitionName);
+        assertLastSuccessfulBuildDateIsToday(listDefinitionName, maxAttempts, delayMs);
     }
 
-    private void assertLastSuccessfulBuildDateIsToday(String listDefinitionName) {
-        String query = "SELECT 'Y' FROM LIST_INDEX li, LIST_DEFINITION ld "
-                + "WHERE ld.ID = li.LIST_DEFINITION_ID "
-                + "AND ld.LIST_DEFINITION_NAME = '" + listDefinitionName + "' "
-                + "AND TRUNC(li.LAST_SUCCESSFUL_BUILD_DATE) = TRUNC(SYSDATE)";
+    private void assertLastSuccessfulBuildDateIsToday(String listDefinitionName, int maxAttempts, int delayMs) {
+        String query = "SELECT 'Y' FROM LIST_INDEX li "
+                + "JOIN LIST_DEFINITION ld ON ld.ID = li.LIST_DEFINITION_ID "
+                + "WHERE ld.LIST_DEFINITION_NAME = '" + listDefinitionName + "' "
+                + "AND TRUNC(li.LAST_SUCCESSFUL_BUILD_DATE) = TRUNC(SYSDATE) "
+                + "AND ROWNUM = 1";
 
-        try {
-            String result = executeSelectStatementAndGetSpecificColumn(query, "'Y'");
-            if (!"Y".equalsIgnoreCase(result)) {
-                throw new AssertionError(
-                        "Indexing of list '" + listDefinitionName + "' finished, but LAST_SUCCESSFUL_BUILD_DATE "
-                        + "in LIST_INDEX is not today's date."
-                );
+        for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+            try {
+                String result = executeSelectStatementAndGetSpecificColumn(query, "'Y'");
+                if ("Y".equalsIgnoreCase(result)) {
+                    return;
+                }
+            } catch (Exception e) {
+                // no row yet — keep polling
             }
-        } catch (AssertionError ae) {
-            throw ae;
-        } catch (Exception e) {
-            throw new AssertionError(
-                    "Indexing of list '" + listDefinitionName + "' finished, but could not verify LAST_SUCCESSFUL_BUILD_DATE "
-                    + "in LIST_INDEX — no matching row found or query failed. Cause: " + e.getMessage(), e
-            );
+            if (attempt < maxAttempts) {
+                logger.info("assertLastSuccessfulBuildDateIsToday() -> attempt {}/{}, LAST_SUCCESSFUL_BUILD_DATE "
+                        + "not yet today for '{}', retrying in {}ms...", attempt, maxAttempts, listDefinitionName, delayMs);
+                sleep(delayMs, listDefinitionName);
+            }
         }
+
+        throw new AssertionError(
+                "Indexing of list '" + listDefinitionName + "' finished, but LAST_SUCCESSFUL_BUILD_DATE "
+                        + "in LIST_INDEX was not updated to today's date within " + maxAttempts + " attempts."
+        );
     }
 
     private String buildServerStatesQuery(String listDefinitionName, String operator) {
@@ -658,19 +663,19 @@ public class DatabaseDataHandler {
     public HashSet<Group> getRolesFromResults(String orgunit) throws SQLException {
         String query = String.format(
                 "select gr.name groupname, d.name domainname, org.orgunit_code orgname, rl.name rolename "
-                + "from grp_org_dom_role_relations rela, "
-                + "groups gr, "
-                + "roles rl, "
-                + "domains d, "
-                + "organization_units org "
-                + "where gr.id = rela.group_id "
-                + "and rl.id = rela.role_id "
-                + "and org.id = rela.organization_id "
-                + "and gr.deleted = 'N' "
-                + "and rl.deleted = 'N' "
-                + "and org.orgunit_code = '%s' "
-                + "and ldap_sync = 'Y' "
-                + "and d.id = rela.domain_id", orgunit);
+                        + "from grp_org_dom_role_relations rela, "
+                        + "groups gr, "
+                        + "roles rl, "
+                        + "domains d, "
+                        + "organization_units org "
+                        + "where gr.id = rela.group_id "
+                        + "and rl.id = rela.role_id "
+                        + "and org.id = rela.organization_id "
+                        + "and gr.deleted = 'N' "
+                        + "and rl.deleted = 'N' "
+                        + "and org.orgunit_code = '%s' "
+                        + "and ldap_sync = 'Y' "
+                        + "and d.id = rela.domain_id", orgunit);
         HashSet<Group> configuredGroups = new HashSet<>();
         netRevealDatabase.loadQueryResultSet(query);
         ResultSet resultSet = netRevealDatabase.getQueryResultSet();
