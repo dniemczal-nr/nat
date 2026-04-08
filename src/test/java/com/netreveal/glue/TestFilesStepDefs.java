@@ -199,11 +199,18 @@ public class TestFilesStepDefs {
         scenarioDataContainer.putValue("newTestFileName", outputFileName);
         testDataHandler.copyTestFileChangingColumnValueInSpecifiedRow(entityType,
                 entityType.getDefaultTestFileName(),
-                outputFileName, EntityType.CUSTOMER.getDefaultTestFileIdName(), testDataHandler
+                outputFileName, entityType.getDefaultTestFileIdName(), testDataHandler
                         .generateRandomCustomerId(), "");
         testDataHandler.copyTestFileChangingColumnValueInSpecifiedRow(entityType, outputFileName,
-                outputFileName, EntityType.CUSTOMER.getDefaultTestFileIdName(), testDataHandler
+                outputFileName, entityType.getDefaultTestFileIdName(), testDataHandler
                         .generateRandomCustomerId(), "");
+    }
+
+    @When("I match EntityType {} default test file with headers from its filespec")
+    public void iMatchEntityTypeDefaultTestFileWithHeadersFromItsFilespec(EntityType entityType) {
+        testDataHandler.createDefaultEntityTestFileContainingHeaders(entityType,
+                entityType.getDefaultTestFileName(), entityType.getDefaultTestFileName()
+                        + "_withHeaders.csv");
     }
 
     @When("I search for an Alert related with stored {string} value in {int} attempts")
@@ -346,8 +353,8 @@ public class TestFilesStepDefs {
 
     @When("I replace {string} with proper endofday in file {string} from local {string} test files directory")
     public void iReplaceWithProperEndofdayInFileFromLocalTestFilesDirectory(String oldSequence,
-                                                              String filename,
-                                                              String localDirectory) {
+                                                                            String filename,
+                                                                            String localDirectory) {
         String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(localDirectory);
         testDataHandler.replaceSequenceInLocalFile(localTestFilesPath, filename, oldSequence,
                 scenarioDataContainer.getValue("endofday"));
@@ -447,8 +454,8 @@ public class TestFilesStepDefs {
 
     @When("I read HashMap from file {string} in {string} test files directory and store as {string}")
     public void iReadHashMapFromFileInTestFIlesDirectoryAndStoreAs(String fileName,
-                                     String source,
-                                     String newMapName) throws IOException {
+                                                                   String source,
+                                                                   String newMapName) throws IOException {
         String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(source);
         File file = new File(localTestFilesPath, fileName);
         ObjectMapper objectMapper = new ObjectMapper();

@@ -20,6 +20,7 @@ Feature: Data Acquisition - 05 - Put CAT files to be processed by Batch and gene
 #    And I put file "TRANSACTIONS_20160423.txt" from "TRANSACTIONS" local test files to SVN "Batch Acquisition" folder replacing it if exists
 
 
+
     When I get file "CUSTOMERS_20160423.txt" from SVN "Batch Acquisition" folder and put it locally in "CUSTOMERS" test files
     And I get file "ACCOUNTS_20160423.txt" from SVN "Batch Acquisition" folder and put it locally in "ACCOUNTS" test files
     And I get file "CUSTOMER_ACCOUNT_LINK_20160423.txt" from SVN "Batch Acquisition" folder and put it locally in "CUSTOMER_ACCOUNT_LINKS" test files

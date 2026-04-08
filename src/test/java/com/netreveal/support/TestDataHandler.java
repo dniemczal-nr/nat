@@ -120,7 +120,7 @@ public class TestDataHandler {
         boolean delimiterDifferentThanPipe = !delimiter.equals("|");
         if (delimiterDifferentThanPipe) {
             logger.warn("Check proper delimiter in filespec for EntityType: " + entityType.name()
-                    + ". Now it is : " + delimiter
+                    + ". Now it is (according to filespec): " + delimiter
                     + " maybe should be | ."
                     + " Use step 'I replace {string} with {string} in file {string} from local {string} "
                     + "test files directory' if needed");
@@ -174,13 +174,23 @@ public class TestDataHandler {
 
     public void copyTestFileChangingColumnValueInSpecifiedRow(EntityType entityType, String sourceFileName,
                                                               String outputFileName, String columnName,
-                                                              String newValue, String testFileIdForThisEntityType) {
+                                                              String newValue, String rowIdToChange) {
         LinkedHashMap<String, LinkedHashMap<String, String>> mappedData
                 = this.mapSpecFileColumnNamesWithTestFileData(entityType,
                 sourceFileName);
-        mappedData.get(testFileIdForThisEntityType).replace(columnName, newValue);
+        mappedData.get(rowIdToChange).replace(columnName, newValue);
 
-        String content = buildTestFileRowFromMappedData(mappedData.get(testFileIdForThisEntityType));
+        String content = buildTestFileRowFromMappedData(mappedData.get(rowIdToChange));
+        createNewTextFile(entityType.getDefaultTestFilesPath(), outputFileName, content);
+    }
+
+    public void createDefaultEntityTestFileContainingHeaders(EntityType entityType, String sourceFileName,
+                                                             String outputFileName) {
+        LinkedHashMap<String, LinkedHashMap<String, String>> mappedData
+                = this.mapSpecFileColumnNamesWithTestFileData(entityType,
+                sourceFileName);
+
+        String content = createCsvFileContentFromMappedData(mappedData, "|", true);
         createNewTextFile(entityType.getDefaultTestFilesPath(), outputFileName, content);
     }
 
