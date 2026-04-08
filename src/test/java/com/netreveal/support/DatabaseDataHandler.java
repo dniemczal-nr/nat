@@ -1162,6 +1162,7 @@ public class DatabaseDataHandler {
                 + "FROM alert_header AH\n"
                 + "where AH.CUSTOMER_id in (" + inCondition + ")\n"
                 + "and source_system = 'SM'\n"
+                + "and ah.ALERT_IDENTIFIER NOT LIKE '%CDD%'\n"
                 + "and to_char(ww_creation_timestamp, 'YYYY-MM-DD HH24:MI:SS') >= '" + alertsGenerationDate
                 + "'";
         netRevealDatabase.loadQueryResultSet(query);

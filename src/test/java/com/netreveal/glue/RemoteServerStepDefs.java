@@ -393,6 +393,7 @@ public class RemoteServerStepDefs {
             newEndOfDay = currentDay;
         }
         scenarioDataContainer.putValue("endofday", newEndOfDay);
+        logger.info("endofday.txt on server is set to: " + newEndOfDay);
     }
 
 

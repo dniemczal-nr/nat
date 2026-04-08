@@ -14,11 +14,17 @@ Feature: Data Acquisition - 05 - Put CAT files to be processed by Batch and gene
     And I set connection with 1 BATCH server using proper method according to environment
     And I set SFTP Channel connection with connected REMOTE server
 
+#    And I put file "CUSTOMERS_20160423.txt" from "CUSTOMERS" local test files to SVN "Batch Acquisition" folder replacing it if exists
+#    And I put file "ACCOUNTS_20160423.txt" from "ACCOUNTS" local test files to SVN "Batch Acquisition" folder replacing it if exists
+#    And I put file "CUSTOMER_ACCOUNT_LINK_20160423.txt" from "CUSTOMER_ACCOUNT_LINKS" local test files to SVN "Batch Acquisition" folder replacing it if exists
+#    And I put file "TRANSACTIONS_20160423.txt" from "TRANSACTIONS" local test files to SVN "Batch Acquisition" folder replacing it if exists
+
+
     When I get file "CUSTOMERS_20160423.txt" from SVN "Batch Acquisition" folder and put it locally in "CUSTOMERS" test files
     And I get file "ACCOUNTS_20160423.txt" from SVN "Batch Acquisition" folder and put it locally in "ACCOUNTS" test files
     And I get file "CUSTOMER_ACCOUNT_LINK_20160423.txt" from SVN "Batch Acquisition" folder and put it locally in "CUSTOMER_ACCOUNT_LINKS" test files
     And I get file "TRANSACTIONS_20160423.txt" from SVN "Batch Acquisition" folder and put it locally in "TRANSACTIONS" test files
-    And I check last date of "WLM Full" process in CALENDAR_SIGNAL table NetReveal DB & store it
+    And I check last date of "AMLDET_SmbdProcessing" process in CALENDAR_SIGNAL table NetReveal DB & store it
     And I check ENDOFDAY date in NetReveal DB & store it
     And I check CURRENTDAY date in NetReveal DB & store it
     And I change endofday value based on the stored ENDOFDAY, CURRENTDAY and date from CALENDAR_SIGNAL and store it
@@ -38,6 +44,8 @@ Feature: Data Acquisition - 05 - Put CAT files to be processed by Batch and gene
     And I store current datetime in file "AML_lastCustomerAccountLinksPutDate.txt" in "CUSTOMER_ACCOUNT_LINKS" test files directory
     And I put remembered test file with TRANSACTION Entity Type into waiting folder if it does not exist in Done folder
     And I store current datetime in file "AML_lastTransactionPutDate.txt" in "TRANSACTIONS" test files directory
+
+#    And I change SubjectIds values in remembered CUSTOMERS file
 
     And I put new date in endofday file on BATCH server
 

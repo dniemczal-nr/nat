@@ -16,7 +16,7 @@ Feature: Check generated AML alerts exist in DB
     When I get file "<customersFileName>" from SVN "Batch Acquisition" folder, put it locally in "CUSTOMERS" test files and store its name
     And I replace "" with "|" in file "<customersFileName>" from local "CUSTOMERS" test files directory
     And I get file "AML_lastCustomersPutDate.txt" from SVN "Batch Acquisition" folder and put it locally in "CUSTOMERS" test files
-    And I get from DB and store AML alerts generated from remembered CUSTOMERS file after date from "AML_lastCustomersPutDate" file located in "CUSTOMERS" test files directory
+    And I get from DB and store AML alerts generated from remembered CUSTOMERS file after date from "AML_lastCustomersPutDate.txt" file located in "CUSTOMERS" test files directory
     Then I wait up to 1500 seconds for AML alerts to appear in the DB
     And I clear any alert data previously retrieved from the DB
 
