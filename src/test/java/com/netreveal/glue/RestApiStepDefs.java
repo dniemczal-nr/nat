@@ -125,7 +125,7 @@ public class RestApiStepDefs {
             iPrepareRequestForWlmPaymentScreeningDetection(fieldName, value);
             iSendPostRequestToCaasApi();
             iValidateStatusCode("200");
-            iValidatePaymentStatusIsRejected("Payment", "REJECTED");
+            iValidatePaymentStatusIsRejected("Payment", "Alert");
         }
     }
 
