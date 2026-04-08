@@ -29,10 +29,10 @@ Feature: Verify Reopen Alert workflow with Mass Actions
     And I am searching for all alerts created today
     And I select multiple Alerts raised by Mass Action on All Alerts
     And I perform "Ready" to "2nd Level Review" mass action on selected alerts
-      | Key          | Value                             |
-      | Organization | <Organization>                    |
-      | Alert Type   | <Alert Type>                      |
-      | Reason       | Additional Investigation Required |
+      | Key          | Value                                                                                                                                      |
+      | Organization | <Organization>                                                                                                                             |
+      | Alert Type   | <Alert Type>                                                                                                                               |
+      | Reason       | Match on Name or alias/es and Country, Party name is a suspected potential match to a sanctions list. Escalating alert for further review. |
     And I change alert status from "2nd Level Review" to "<From Status>" on Alert Details page
       | Key                    | Value                      |
       | Is Maker For 2nd Level | <Is Maker For 2nd Level>   |
@@ -49,6 +49,7 @@ Feature: Verify Reopen Alert workflow with Mass Actions
     And I enter Mass Action details "<Action>" "<Reason>" and "<Comment>" on All Alerts
     Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action
 
+    @Visa_KnownIssue @VSAML-3845
     Examples:
       | Jira Id    | User            | From Status       | To Status        | Organization | Alert Type        | Action       | Reason                            | Comment      | Outcome For Prerequisite           | Is Maker For 2nd Level |
       | VSAML-1616 | test_b2bc_sm_01 | Closed            | 2nd Level Review | B2BC         | SANCTIONS AND PEP | Re-Open Mass | Additional Investigation Required | Test Comment | Name and country mismatch          | True                   |

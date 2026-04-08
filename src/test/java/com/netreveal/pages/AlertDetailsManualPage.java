@@ -960,7 +960,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Source Rejected/Recalled')]")
     private WebElement sourceRejectedKeyActionButton;
 
-    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//a[contains(@id, 'VISA_PF_Alert')][1]")
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//a[contains(@id, 'VISA_PF')][1]")
     private WebElement anyFraudPaymentAlertKeyActionButton;
 
     @FindBy(css = "#EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Content40_spanicon")

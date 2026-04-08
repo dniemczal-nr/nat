@@ -34,7 +34,7 @@ Feature: Verify negative test cases for Alert workflow with Mass Actions
 
   Scenario: VSAML-1622 Verify Alert Action from Enhanced Due Diligence to 2nd Level Review for different Organization Unit is not Allowed (Mass Action)
     When I click appropriate Mass Action for "B2BC" and "SANCTIONS AND PEP" on All Alerts
-    And I enter Mass Action details "2nd Level Review Mass" "Additional Investigation Required" and "Test Ready To 2nd Level Review Comment" on All Alerts
+    And I enter Mass Action details "2nd Level Review Mass" "Match on Name or alias/es and Country, Party name is a suspected potential match to a sanctions list. Escalating alert for further review." and "Test Ready To 2nd Level Review Comment" on All Alerts
     Then I assert that Alert statuses are "2nd Level Review" on All Alerts Page after Mass Action
     When I navigate and attach document to alerts for mass action if document attach is required "true"
     And I select multiple Alerts raised by Mass Action on All Alerts

@@ -1873,19 +1873,26 @@ public class GroupWorkStepDefs {
     @When("I navigate and attach document to alerts for mass action if document attach is required {string}")
     public void iAttachDocumentForMassAction(String isDocumentAttach) {
         if (isDocumentAttach.equalsIgnoreCase("true")) {
-            attachDocumentForMassGeneric("adhocAlertIds", "Documents");
+            attachDocumentForMassGeneric("adhocAlertIds", "Documents", "WLM");
         }
     }
 
-    private void attachDocumentForMassGeneric(String listName, String tabName) {
+    private void attachDocumentForMassGeneric(String listName, String tabName, String alertType) {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         List<String> adhocAlertIds = scenarioDataContainer.getList(listName);
         Utils utils = new Utils();
         for (String alertId : adhocAlertIds) {
             utils.filterResultsByColumnAndValue("Alert Identifier", alertId);
             iSelectTheFirstAvailableAlertOnAllAlertsPage();
-            iNavigateToTabOnTfAlertDetailsPage(tabName);
-            iAttachDocumentOnAlertDetailsPage();
+            if (alertType.equalsIgnoreCase("Payment Fraud")) {
+                alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+                alertDetailsManualPage.navigateToSpecifiedTabInContentTab(tabName);
+                iAttachDocumentOnAlertDetailsPage();
+                comeBackToAllAlertsPage();
+            } else {
+                iNavigateToTabOnTfAlertDetailsPage(tabName);
+                iAttachDocumentOnAlertDetailsPage();
+            }
             comeBackToAllAlertsPage();
         }
         allAlertsPage.clearFiltersFromMatchingAlertsTable();
@@ -1894,14 +1901,14 @@ public class GroupWorkStepDefs {
     @When("I navigate and attach document to alerts for mass action on payment fraud if document attach is required {string}")
     public void iAttachDocumentForMassActionOnLiveMonitoring(String isDocumentAttach) {
         if (isDocumentAttach.equalsIgnoreCase("true")) {
-            attachDocumentForMassGeneric("alertIds", "Documents");
+            attachDocumentForMassGeneric("alertIds", "Attached Files", "Payment Fraud");
         }
     }
 
     @When("I navigate and attach document to alerts for mass action on WLM Payment Screening if document attach is required {string}")
     public void iAttachDocumentForMassActionOnPaymentScreening(String isDocumentAttach) {
         if (isDocumentAttach.equalsIgnoreCase("true")) {
-            attachDocumentForMassGeneric("adhocAlertIds", "Attached Files");
+            attachDocumentForMassGeneric("adhocAlertIds", "Attached Files", "WLM");
         }
     }
 
@@ -2927,7 +2934,11 @@ public class GroupWorkStepDefs {
     }
 
     private void changeAlertStatusGeneric(String listName, String alertType, String fromStatus, String toStatus, DataTable dataTable) {
-        iAssertAlertStatusOnAllAlertsPageAfterMassAction(fromStatus);
+        if (alertType.equalsIgnoreCase("Payment Fraud")) {
+            iAssertAlertStatusOnAllAlertsPageAfterMassActionForPaymentFraud(fromStatus);
+        } else {
+            iAssertAlertStatusOnAllAlertsPageAfterMassAction(fromStatus);
+        }
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         List<String> alertIds = scenarioDataContainer.getList(listName);
         Map<String, String> data = dataTable.asMap(String.class, String.class);
@@ -2947,7 +2958,7 @@ public class GroupWorkStepDefs {
             utils.filterResultsByColumnAndValue("Alert Identifier", alertId);
             iSelectTheFirstAvailableAlertOnAllAlertsPage();
             String outcome = data.get("Outcome");
-            if (!outcome.isEmpty()) {
+            if (outcome != null && !outcome.isBlank()) {
                 if (alertType.equals("Payment Screening")) {
                     iNavigateOutComeTabAndPerformOutComeActionForPaymentScreenings(outcome);
                 } else {
@@ -2958,12 +2969,22 @@ public class GroupWorkStepDefs {
             if (isDocumentRequired.equalsIgnoreCase("true")) {
                 if (alertType.equals("Payment Screening")) {
                     iNavigateToTabOnTfAlertDetailsPage("Attached Files");
+                    iAttachDocumentOnAlertDetailsPage();
+                } else if (alertType.equals("Payment Fraud")) {
+                    alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+                    alertDetailsManualPage.navigateToSpecifiedTabInContentTab("Attached Files");
+                    iAttachDocumentOnAlertDetailsPage();
+                    comeBackToAllAlertsPage();
                 } else {
                     iNavigateToTabOnTfAlertDetailsPage("Documents");
+                    iAttachDocumentOnAlertDetailsPage();
                 }
-                iAttachDocumentOnAlertDetailsPage();
             }
-            iSelectKeyActionOnAlertDetailsPage(toStatus);
+            if (alertType.equalsIgnoreCase("Payment Fraud")) {
+                iSelectKeyActionOnFraudPaymentAlertDetailsPage(toStatus);
+            } else {
+                iSelectKeyActionOnAlertDetailsPage(toStatus);
+            }
             allAlertsPage = AllAlertsPage.initAllAlertsPage();
             allAlertsPage.provideActionComment();
             comeBackToAllAlertsPage();
@@ -2996,7 +3017,7 @@ public class GroupWorkStepDefs {
         changeAlertStatusGeneric("adhocAlertIds", "Payment Screening", "RFI Raised", toStatus, dataTable);
     }
 
-    private void iPerformMassAlertTransitionGeneric(String fromStatus, String toStatus, DataTable dataTable) {
+    private void iPerformMassAlertTransitionGeneric(String type, String fromStatus, String toStatus, DataTable dataTable) {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         String alertStatus = scenarioDataContainer.getValue("alertStatus");
         if (alertStatus.equalsIgnoreCase(fromStatus)) {
@@ -3009,29 +3030,33 @@ public class GroupWorkStepDefs {
             String reason = data.get("Reason");
             String comment = "Automated Test - " + fromStatus + " to " + toStatus + " Mass";
             iEnterMassActionDetailsOnAllAlerts(action, reason, comment);
-            iAssertAlertStatusOnAllAlertsPageAfterMassAction(toStatus);
+            if (type.equalsIgnoreCase("Payment Fraud")) {
+                iAssertAlertStatusOnAllAlertsPageAfterMassActionForPaymentFraud(toStatus);
+            } else {
+                iAssertAlertStatusOnAllAlertsPageAfterMassAction(toStatus);
+            }
             scenarioDataContainer.putValue("alertStatus", toStatus);
         }
     }
 
     @When("I perform \"Ready\" to \"2nd Level Review\" mass action on selected alerts")
     public void iPerformReadyTo2ndLevelReviewMassActionOnSelectedAlerts(DataTable dataTable) {
-        iPerformMassAlertTransitionGeneric("Ready", "2nd Level Review", dataTable);
+        iPerformMassAlertTransitionGeneric("WLM", "Ready", "2nd Level Review", dataTable);
     }
 
-    @When("I perform \"Ready\" to \"In Process\" mass action on selected alerts")
+    @When("I perform \"Ready\" to \"In Process\" mass action on selected payment fraud alerts")
     public void iPerformReadyToInProcessMassActionOnSelectedAlerts(DataTable dataTable) {
-        iPerformMassAlertTransitionGeneric("Ready", "In Process", dataTable);
+        iPerformMassAlertTransitionGeneric("Payment Fraud", "Ready", "In Process", dataTable);
     }
 
-    @When("I perform \"In Process\" to \"2nd Level Review\" mass action on selected alerts")
+    @When("I perform \"In Process\" to \"2nd Level Review\" mass action on selected payment fraud alerts")
     public void iPerformInProcessTo2ndLevelMassActionOnSelectedAlerts(DataTable dataTable) {
-        iPerformMassAlertTransitionGeneric("In Process", "2nd Level Review", dataTable);
+        iPerformMassAlertTransitionGeneric("Payment Fraud", "In Process", "2nd Level Review", dataTable);
     }
 
     @When("I perform \"Ready\" to \"RFI Raised\" mass action on selected alerts")
     public void iPerformReadyToRFIRaisedMassActionOnSelectedAlerts(DataTable dataTable) {
-        iPerformMassAlertTransitionGeneric("Ready", "RFI Raised", dataTable);
+        iPerformMassAlertTransitionGeneric("WLM", "Ready", "RFI Raised", dataTable);
     }
 
     @Then("I should see only alerts of type {string} domain on All Alerts Page")
@@ -3147,7 +3172,25 @@ public class GroupWorkStepDefs {
         if (alertIds == null || alertIds.isEmpty()) {
             alertIds = new ArrayList<>();
             for (String paymentId : paymentIds) {
-                utils.filterResultsByColumnAndValue("Payment ID", paymentId);
+                int retryCount = 0;
+                int maxRetries = 4;
+                while (retryCount < maxRetries) {
+                    try {
+                        utils.filterResultsByColumnAndValue("Payment ID", paymentId);
+                        if (allAlertsPage.isTableEmpty()) {
+                            throw new NoSuchElementException("Try again to filter result");
+                        } else {
+                            break;
+                        }
+                    } catch (Exception e) {
+                        retryCount++;
+                        try {
+                            Thread.sleep(1000);
+                        } catch (InterruptedException ie) {
+                            Thread.currentThread().interrupt();
+                        }
+                    }
+                }
                 String alertId = allAlertsPage.returnFirstAlertId();
                 alertIds.add(alertId);
                 allAlertsPage.clearFiltersFromMatchingAlertsTable();

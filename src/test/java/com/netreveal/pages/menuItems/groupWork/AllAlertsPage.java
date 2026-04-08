@@ -210,7 +210,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[contains(@id,'LinkAlertToCurrentCase')]")
     private WebElement linkAlertToCurrentCaseButton;
 
-    @FindBy(xpath = "//textarea[contains(@id,'Mandatory_Comment')]")
+    @FindBy(xpath = "//textarea[contains(@id,'Comment')]")
     private WebElement commentField;
 
     @FindBy(xpath = "//span[contains(@id,'Save')]")

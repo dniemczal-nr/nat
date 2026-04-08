@@ -1,14 +1,13 @@
 {
   "B2BC Compliance Business Administrator Group": [
-    {"Role": "User Administration", "Domain": "Top Level", "Organization Unit": "Group"},
-    {"Role": "Enterprise Investigation Administrator", "Domain": "Top Level", "Organization Unit": "Group"},
-    {"Role": "Case Management Administrator", "Domain": "Top Level", "Organization Unit": "Group"},
-    {"Role": "Queuing and Routing Administrator", "Domain": "Top Level", "Organization Unit": "Group"},
-    {"Role": "Queue Supervisor", "Domain": "Top Level", "Organization Unit": "Group"},
-    {"Role": "Queue Subscriber", "Domain": "Top Level", "Organization Unit": "Group"},
-    {"Role": "SNA_search_search", "Domain": "Top Level", "Organization Unit": "Group"},
-    {"Role": "VISA B2BC Compliance Business Administrator Role", "Domain": "Top Level", "Organization Unit": "Group"},
-    {"Role": "VISA Case Management Administrator Role", "Domain": "Top Level", "Organization Unit": "Group"}
+    {"Role": "User Administration", "Domain": "Top Level", "Organization Unit": "B2BC"},
+    {"Role": "Enterprise Investigation Administrator", "Domain": "Top Level", "Organization Unit": "B2BC"},
+    {"Role": "Case Management Administrator", "Domain": "Top Level", "Organization Unit": "B2BC"},
+    {"Role": "Queuing and Routing Administrator", "Domain": "Top Level", "Organization Unit": "B2BC"},
+    {"Role": "Queue Supervisor", "Domain": "Top Level", "Organization Unit": "B2BC"},
+    {"Role": "SNA_search_search", "Domain": "Top Level", "Organization Unit": "B2BC"},
+    {"Role": "VISA B2BC Compliance Business Administrator Role", "Domain": "Top Level", "Organization Unit": "B2BC"},
+    {"Role": "VISA Case Management Administrator Role", "Domain": "Top Level", "Organization Unit": "B2BC"}
   ],
   "B2BC Sanctions Analyst Group": [
     {"Role": "VISA EIM Alert Investigator Role", "Domain": "WLM", "Organization Unit": "B2BC"},
@@ -36,18 +35,18 @@
     {"Role": "Queue Supervisor", "Domain": "Fraud - Payment B2BC", "Organization Unit": "B2BC"},
     {"Role": "Workflow Rules Supervisor", "Domain": "Fraud - Payment B2BC", "Organization Unit": "B2BC"},
     {"Role": "VISA WLM Supervisor Role", "Domain": "Fraud - Payment B2BC", "Organization Unit": "B2BC"},
-    {"Role": "VISA B2BC Sanctions Manager Role", "Domain": "Fraud - Payment B2BC", "Organization Unit": "B2BC"}
+    {"Role": "VISA B2BC Sanctions Manager Role", "Domain": "Fraud - Payment B2BC", "Organization Unit": "B2BC"},
+    {"Role": "Queue Subscriber", "Domain": "Fraud - Payment B2BC", "Organization Unit": "B2BC"},
+    {"Role": "Queue Subscriber", "Domain": "WLM", "Organization Unit": "B2BC"}
   ],
   "B2BC QA/QC Group": [
     {"Role": "VISA EIM Case QA Role", "Domain": "WLM", "Organization Unit": "B2BC"},
     {"Role": "VISA B2BC Sanctions QA Role", "Domain": "WLM", "Organization Unit": "B2BC"},
     {"Role": "SNA_search_search", "Domain": "WLM", "Organization Unit": "B2BC"},
-    {"Role": "Queue Subscriber", "Domain": "WLM", "Organization Unit": "B2BC"},
     {"Role": "VISA B2BC Sanctions Read Only Role", "Domain": "WLM", "Organization Unit": "B2BC"},
     {"Role": "VISA EIM Case QA Role", "Domain": "Fraud - Payment B2BC", "Organization Unit": "B2BC"},
     {"Role": "VISA B2BC Sanctions QA Role", "Domain": "Fraud - Payment B2BC", "Organization Unit": "B2BC"},
     {"Role": "SNA_search_search", "Domain": "Fraud - Payment B2BC", "Organization Unit": "B2BC"},
-    {"Role": "Queue Subscriber", "Domain": "Fraud - Payment B2BC", "Organization Unit": "B2BC"},
     {"Role": "VISA B2BC Sanctions Read Only Role", "Domain": "Fraud - Payment B2BC", "Organization Unit": "B2BC"}
   ],
   "B2BC Read Only Group": [
