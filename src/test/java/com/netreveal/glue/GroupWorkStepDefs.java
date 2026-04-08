@@ -3199,4 +3199,9 @@ public class GroupWorkStepDefs {
             System.out.println(alertIds);
         }
     }
+
+    @When("^I clear filters from Matching Alerts table on All Alerts Page$")
+    public void clearFiltersFromMatchingAlertsTable() {
+        allAlertsPage.clearFiltersFromMatchingAlertsTable();
+    }
 }
