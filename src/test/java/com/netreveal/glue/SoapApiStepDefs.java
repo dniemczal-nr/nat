@@ -87,8 +87,11 @@ public class SoapApiStepDefs {
                 }
             }
 
+            SvnClient svnClient = new SvnClient();
             for (String messagesFileName : files) {
-                String soapMessageContent = readMessagesFromFile(messagesFileName.trim());
+                String soapMessageContent = svnClient.getFileContentFromSvnRepository(
+                        Config.getSvnRealTimeTestMessagesDirectory(), messagesFileName.trim()
+                );
                 SOAPMessage soapMessage = createSOAPRequest(soapMessageContent);
                 addBasicAuthHeader(soapMessage, Config.getSoapUsername(), Config.getSoapPassword());
 
