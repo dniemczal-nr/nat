@@ -28,7 +28,8 @@ Feature: SSSMP1VUIO-1361-PreScreening Investigator Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type   | <Domain>     |
+    #And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
     And I see following values in dropdown field
@@ -55,7 +56,9 @@ Feature: SSSMP1VUIO-1361-PreScreening Investigator Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type   | <Domain>     |
+
+    #And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     And I select key action type: "Assign"
@@ -101,7 +104,8 @@ Feature: SSSMP1VUIO-1361-PreScreening Investigator Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type   | <Domain>     |
+    #And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     And I select key action type: "Assign"
@@ -130,7 +134,8 @@ Feature: SSSMP1VUIO-1361-PreScreening Investigator Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type   | <Domain>     |
+    #And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     And I select key action type: "Assign"
@@ -169,8 +174,8 @@ Feature: SSSMP1VUIO-1361-PreScreening Investigator Alert Workflow permissions
     And I assert that Key Action "Investigation Required" is not present on Alert Details Page
 
     Examples:
-      | alerts | users                     | GroupName                       | Domain       | DataSource  |
-      | W%     | prescreening_investigator | PreScreening Investigator Group | PreScreening | PreScreening|
+      | alerts | users                     | GroupName                       | Domain       | DataSource   |
+      | W%     | prescreening_investigator | PreScreening Investigator Group | PreScreening | PreScreening |
 
   Scenario Outline: Verify if PreScreening Investigator can perform Request Information from Under Investigation and No Response, and No response from Information Received.
     When I send messages via SOAP API from files and return with "HIT"
@@ -186,7 +191,8 @@ Feature: SSSMP1VUIO-1361-PreScreening Investigator Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type   | <Domain>     |
+    #And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     And I select key action type: "Assign"
@@ -225,7 +231,8 @@ Feature: SSSMP1VUIO-1361-PreScreening Investigator Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type   | <Domain>     |
+    #And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     And I select key action type: "Assign"
@@ -269,8 +276,8 @@ Feature: SSSMP1VUIO-1361-PreScreening Investigator Alert Workflow permissions
     And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
 
     Examples:
-      | alerts | users                     | Domain       | GroupName                       | DataSource  |
-      | W%     | prescreening_investigator | PreScreening | PreScreening Investigator Group | PreScreening|
+      | alerts | users                     | Domain       | GroupName                       | DataSource   |
+      | W%     | prescreening_investigator | PreScreening | PreScreening Investigator Group | PreScreening |
 
   Scenario Outline: Verify if PreScreening Investigator can perform Request Escalation from Under Investigation and No Response.
     When I send messages via SOAP API from files and return with "HIT"
@@ -286,7 +293,8 @@ Feature: SSSMP1VUIO-1361-PreScreening Investigator Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type   | <Domain>     |
+    #And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     And I select key action type: "Assign"
@@ -314,7 +322,8 @@ Feature: SSSMP1VUIO-1361-PreScreening Investigator Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type   | <Domain>     |
+    #And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
     And I see following values in dropdown field
@@ -352,5 +361,5 @@ Feature: SSSMP1VUIO-1361-PreScreening Investigator Alert Workflow permissions
 
 
     Examples:
-      | alerts | users                     | Domain       | GroupName                       | DataSource  |
-      | W%     | prescreening_investigator | PreScreening | PreScreening Investigator Group | PreScreening|
+      | alerts | users                     | Domain       | GroupName                       | DataSource   |
+      | W%     | prescreening_investigator | PreScreening | PreScreening Investigator Group | PreScreening |
