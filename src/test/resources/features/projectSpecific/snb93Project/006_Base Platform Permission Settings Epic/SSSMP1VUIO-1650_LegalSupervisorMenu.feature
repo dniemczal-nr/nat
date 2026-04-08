@@ -9,12 +9,12 @@
 @list_permission
 @SanityMenuItems
 
-Feature: SSSMP1VUIO-1650-SSU Supervisor Menu permissions
+Feature: SSSMP1VUIO-1650-Legal Supervisor Menu permissions
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Verify if SSU Supervisor can navigate to all required menu items
+  Scenario Outline: Verify if Legal Supervisor can navigate to all required menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
 #Access Group Work All Alerts
@@ -98,7 +98,7 @@ Feature: SSSMP1VUIO-1650-SSU Supervisor Menu permissions
       | users          |
       | legal_supervisor |
 
-  Scenario Outline: Verify if SSU Supervisor does not see unpermitted menu items
+  Scenario Outline: Verify if Legal Supervisor does not see unpermitted menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I fetch and store all of the menu items available
