@@ -1,5 +1,7 @@
 package com.netreveal.glue;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.netreveal.pages.*;
 import com.netreveal.pages.alert.CreateAlertStepOnePage;
 import com.netreveal.pages.alert.CreateAlertStepTwoPage;
@@ -7,10 +9,13 @@ import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.other.AlertAuditLogPage;
 import com.netreveal.support.*;
+import com.netreveal.support.helperRecords.EntityB2BCListCheckDetails;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.apache.logging.log4j.*;
+import org.testng.asserts.SoftAssert;
 
+import java.text.DecimalFormat;
 import java.util.*;
 import java.util.stream.*;
 
@@ -507,4 +512,85 @@ public class AlertStepDefs {
         alertAuditLogPage.sortAuditLogByLatest();
     }
 
+    @Then("^I validate that the following tabs are displayed on Payment Details page:$")
+    public void iValidateThatTheFollowingTabsAreDisplayedOnPaymentDetailsPage(List<Map<String, String>> tabsList) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        List<String> tabs = tabsList.stream().map(map -> map.get("tabName")).collect(Collectors.toList());
+        SoftAssert softAssert = new SoftAssert();
+        for (String tab : tabs) {
+            boolean isTabDisplayed = alertDetailsManualPage.isTabDisplayedOnPaymentDetailsPage(tab);
+            softAssert.assertTrue(isTabDisplayed, "Tab '" + tab + "' is not displayed on Payment Details page");
+        }
+        softAssert.assertAll();
+    }
+
+    @When("^I assert that Payment Details section visible and validate the following headers with values from request:$")
+    public void iAssertThatPaymentDetailsSectionVisibleAndValidateTheFollowingHeadersWithValuesFromRequest(List<Map<String, String>> headersTable) throws Exception {
+        SoftAssert softAssert = new SoftAssert();
+        String testDataFilePath = "testFiles/detactionRequest/Wlm_All_Fields_Caas_Request.txt";
+        JsonNode root = Utils.getJsonFromFile(testDataFilePath);
+        JsonNode data = root.path("data");
+        if (data.isTextual()) {
+            data = new ObjectMapper().readTree(data.asText());
+        }
+        JsonNode paymentNotes = data.path("paymentDetails");
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.isPaymentDetailsSectionDisplayed();
+        Map<String, String> paymentDetailsHeadersToCaasFieldMap = EntityB2BCListCheckDetails.getPaymentDetailsHeaderToCaasFieldMap();
+        DecimalFormat format = new DecimalFormat("0");
+        for (Map<String, String> row : headersTable) {
+            String normalizedActualValue = "";
+            String headerName = row.get("headerName");
+            JsonNode jsonField = paymentNotes.path(paymentDetailsHeadersToCaasFieldMap.get(headerName));
+            String expectedValue = jsonField.isNumber() ? format.format(jsonField.asDouble()) : jsonField.asText();
+            String actualValue = alertDetailsManualPage.getHeaderValueForPaymentDetailsSection(headerName);
+            if ("Version".equals(headerName)) {
+                expectedValue = jsonField.asText();
+                actualValue = actualValue.trim();
+            } else {
+                normalizedActualValue = actualValue.contains(".") ? format.format(Double.parseDouble(actualValue)) : actualValue;
+                actualValue = normalizedActualValue;
+            }
+            softAssert.assertEquals(actualValue, expectedValue, "Mismatched values for header: " + headerName);
+        }
+        softAssert.assertAll();
+    }
+
+    @When("^I click on \"([^\"]*)\" tab and validate the following headers with values from request:$")
+    public void iClickOnTabAndValidateTheFollowingHeadersWithValuesFromRequest(String tabName, List<Map<String, String>> headersTable) throws Exception {
+        SoftAssert softAssert = new SoftAssert();
+        String testDataFilePath = "testFiles/detactionRequest/Wlm_All_Fields_Caas_Request.txt";
+        JsonNode root = Utils.getJsonFromFile(testDataFilePath);
+        JsonNode data = root.path("data");
+        if (data.isTextual()) {
+            data = new ObjectMapper().readTree(data.asText());
+        }
+        JsonNode relevantDataNode = getRelevantDataForTab(tabName, data);
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        utils.scrollTillLast();
+        alertDetailsManualPage.clickOnPaymentDetailsTab(tabName);
+        Map<String, String> tabDetailsHeadersToCaasFieldMap = EntityB2BCListCheckDetails.getTabDetailsHeaderToCaasFieldMap();
+        for (Map<String, String> row : headersTable) {
+            String headerName = row.get("headerName");
+            String expectedValue = relevantDataNode.path(tabDetailsHeadersToCaasFieldMap.get(headerName)).asText();
+            String actualValue = alertDetailsManualPage.getHeaderValueForTab(tabName, headerName);
+            softAssert.assertEquals(actualValue, expectedValue, "Mismatched values for header: " + headerName);
+        }
+        softAssert.assertAll();
+    }
+
+    private JsonNode getRelevantDataForTab(String tabName, JsonNode data) {
+        switch (tabName) {
+            case "Payment Notes":
+                return data.path("paymentDetails").path("notes").get(0);
+            case "Payment Purpose":
+                return data.path("paymentDetails").path("purpose").get(0);
+            case "Invoice Details":
+                return data.path("paymentDetails").path("invoiceDetails").get(0);
+            case "Payment Customers":
+                return data.path("entities").get(0);
+            default:
+                throw new IllegalArgumentException("Unknown tab name: " + tabName);
+        }
+    }
 }
