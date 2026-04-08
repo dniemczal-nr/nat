@@ -15,6 +15,7 @@ Feature: Role To Permission Mapping for B2BC Roles
     And I select a role with name: "<Role>" on Roles Page
     Then Validate Assigned permissions exactly match with expected permissions for role: "<Role>"
 
+    @Visa_KnownIssue @VSAML-3839
     Examples:
       | Jira Id    | Role                                             |
       | VSAML-1532 | VISA B2BC Sanctions Analyst Role                 |
