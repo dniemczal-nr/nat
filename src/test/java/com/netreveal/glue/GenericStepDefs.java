@@ -3177,6 +3177,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement valueCell = utils.getValueCellFromRow(row, keyText, tableId);
         utils.assertCssClass(valueCell, cssClass, "has".equals(hasOrNot), keyText, tableId);
     }
+
+    @Then("^I verify CSS class \"([^\"]*)\" on field \"([^\"]*)\" in container \"([^\"]*)\" (is present|is not present)$")
+    public void iVerifyCssClassOnFieldInContainer(
+            String cssClass, String fieldName, String containerId, String presentOrNot) {
+        boolean shouldHave = "is present".equals(presentOrNot);
+        utils.assertCssClassOnField(fieldName, containerId, shouldHave, cssClass);
+    }
 }
 
 

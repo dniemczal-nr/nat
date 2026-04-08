@@ -2101,6 +2101,69 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public void assertCssClassOnField(String fieldName, String containerId,
+            boolean shouldHave, String cssClass) {
+
+        WebElement container = driver.findElement(By.id(containerId));
+
+        List<WebElement> spanCandidates = container.findElements(
+                By.xpath(".//span[contains(@class,'fieldspan_" + fieldName + "')]"));
+
+        if (!spanCandidates.isEmpty()) {
+            assertCssClassOnElement(spanCandidates.get(0), cssClass, shouldHave, fieldName, containerId);
+            return;
+        }
+
+        List<WebElement> inputCandidates = container.findElements(
+                By.xpath(".//input[@name='" + fieldName + "']"));
+
+        if (!inputCandidates.isEmpty()) {
+            WebElement input = inputCandidates.get(0);
+            WebElement target;
+            try {
+                target = input.findElement(By.xpath(
+                        "./preceding-sibling::span[contains(@class,'pairRight')][1]"));
+            } catch (NoSuchElementException e1) {
+                try {
+                    target = input.findElement(By.xpath("./ancestor::td[1]"));
+                } catch (NoSuchElementException e2) {
+                    target = input;
+                }
+            }
+            assertCssClassOnElement(target, cssClass, shouldHave, fieldName, containerId);
+            return;
+        }
+
+        List<WebElement> rowCandidates = container.findElements(
+                By.xpath(".//tbody/tr[normalize-space(.//td[1])='" + fieldName + "']"));
+
+        if (!rowCandidates.isEmpty()) {
+            WebElement valueCell = rowCandidates.get(0).findElement(By.xpath(".//td[2]"));
+            assertCssClassOnElement(valueCell, cssClass, shouldHave, fieldName, containerId);
+            return;
+        }
+
+        throw new AssertionError(
+                String.format("Field '%s' not found in container '%s'. "
+                        + "Tried: span[fieldspan_*], input[@name], key-value table row.",
+                        fieldName, containerId));
+    }
+
+    private void assertCssClassOnElement(WebElement element, String cssClass,
+            boolean shouldHave, String fieldName, String containerId) {
+        boolean classFound = hasAnyCssClass(element, cssClass);
+        if (shouldHave && !classFound) {
+            throw new AssertionError(String.format(
+                    "Expected CSS class '%s' on field '%s' in container '%s', but it was not found.",
+                    cssClass, fieldName, containerId));
+        }
+        if (!shouldHave && classFound) {
+            throw new AssertionError(String.format(
+                    "Expected CSS class '%s' to be absent on field '%s' in container '%s', but it was present.",
+                    cssClass, fieldName, containerId));
+        }
+    }
+
     public void assertElementsFound(String xpath, String columnName, String expectedValue, List<WebElement> elements) {
         if (elements.isEmpty()) {
             String valueDisplay = expectedValue.length() > 100
