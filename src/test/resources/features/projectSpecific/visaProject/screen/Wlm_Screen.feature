@@ -63,7 +63,7 @@ Feature: Validation of screen for wlm positive scenario
     And I click on payment Id to navigate to Payment Details page
     And I assert that the title of the page contains: "Payment:"
     And I assert payment Id on Payment Details page
-
+@VJTest
   Scenario: Validate payment details for wlm Payment screening detection on Payment Detail Page
     Given I prepare request for Entity and Payment screening detection
     When I send post request to caas API endpoint

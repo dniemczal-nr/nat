@@ -1,6 +1,7 @@
 package com.netreveal.support.helperRecords;
 
 
+import java.util.HashMap;
 import java.util.Map;
 
 public class EntityB2BCListCheckDetails {
@@ -203,5 +204,58 @@ public class EntityB2BCListCheckDetails {
             Map.entry("Entity against IND WC Sanctions - Delta", ENTITY_AGAINST_IND_WC_SANCTIONS_DELTA),
             Map.entry("Entity against IND WC Sanctions - Full", ENTITY_AGAINST_IND_WC_SANCTIONS_FULL)
     );
+
+    public static Map<String, String> getPaymentDetailsHeaderToCaasFieldMap() {
+        Map<String, String> headerToJsonField = new HashMap<>();
+        headerToJsonField.put("Original Transaction ID", "originalTransactionId");
+        headerToJsonField.put("Rescreening Flag", "rescreeningFlag");
+        headerToJsonField.put("Action", "action");
+        headerToJsonField.put("Version", "version");
+        headerToJsonField.put("Network Mode", "networkMode");
+        headerToJsonField.put("Status Code", "statusCd");
+        headerToJsonField.put("Language Indicator", "languageInd");
+        headerToJsonField.put("Origin Transaction ID", "origiTrxId");
+        headerToJsonField.put("Transaction Type", "transactionType");
+        headerToJsonField.put("Settlement Currency", "settlementCurrency");
+        headerToJsonField.put("Base Currency", "baseCurrency");
+        headerToJsonField.put("Instructed Currency", "instructedCurrency");
+        headerToJsonField.put("Instructed Amount (Major/Decimal)", "instructedAmountMajDec");
+        headerToJsonField.put("Settlement Amount (Major/Decimal)", "settlementAmountMajDec");
+        headerToJsonField.put("Additional Information", "additionalInfo");
+        headerToJsonField.put("Unstructured Information", "unstructuredInfo");
+        return headerToJsonField;
+    }
+
+    public static Map<String, String> getTabDetailsHeaderToCaasFieldMap() {
+        Map<String, String> headerToJsonField = new HashMap<>();
+        headerToJsonField.put("Purpose", "purpose");
+        headerToJsonField.put("Contra Payment Notes", "contraPaymentNotes");
+        headerToJsonField.put("Message Instructions", "messageInstructions");
+        headerToJsonField.put("Creditor Agent Instruction", "creditorAgentInstruction");
+        headerToJsonField.put("Additional Message Info", "additionalMessageInfo");
+        headerToJsonField.put("Source Of Funds", "sourceOfFunds");
+
+        headerToJsonField.put("Purpose Code", "purposeCode");
+        headerToJsonField.put("Purpose Description", "purposeDescription");
+
+        headerToJsonField.put("Invoice Number", "invoiceNumber");
+        headerToJsonField.put("Invoice Details", "invoiceDetails");
+        headerToJsonField.put("PO Number", "poNumber");
+
+        headerToJsonField.put("Entity Type", "entityType");
+        headerToJsonField.put("Entity Sub Type", "entitySubType");
+        headerToJsonField.put("ID", "id");
+        headerToJsonField.put("Registration Number", "registrationNumber");
+        headerToJsonField.put("Profile ID", "profileID");
+        headerToJsonField.put("Rescreening Flag", "rescreeningFlag");
+        headerToJsonField.put("BID", "bid");
+        headerToJsonField.put("BIC", "bic");
+        headerToJsonField.put("Name", "name");
+        headerToJsonField.put("Alternate Name", "nameAndAddress");
+        headerToJsonField.put("Nationality", "nationality");
+        headerToJsonField.put("Birth Date", "birthDate");
+        headerToJsonField.put("Sender Reference Number", "senderReferenceNumber");
+        return headerToJsonField;
+    }
 
 }

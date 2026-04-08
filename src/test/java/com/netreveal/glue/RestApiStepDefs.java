@@ -259,7 +259,7 @@ public class RestApiStepDefs {
 
     @Given("I prepare request for Entity and Payment screening detection")
     public void iPrepareRequestForEntityAndPaymentScreeningDetection() throws IOException {
-        String requestBody = FileUtils.readFileToString(new java.io.File("testFiles/detactionRequest/Wlm_EPScreening_Detection.txt"), StandardCharsets.UTF_8);
+        String requestBody = FileUtils.readFileToString(new java.io.File("testFiles/detactionRequest/Wlm_All_Fields_Caas_Request.txt"), StandardCharsets.UTF_8);
         String uniquePaymentId = UUID.randomUUID().toString().replace("-", "").substring(0, 8);
         requestBody = requestBody.replace("uniquePaymentId", uniquePaymentId);
         ScenarioDataContainer.getInstance().putValue("requestBody", requestBody);
