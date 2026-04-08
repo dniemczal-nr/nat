@@ -24,7 +24,7 @@ Feature: SSSMP1VUIO-1361-PreScreening Investigator Alert Workflow permissions
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value        |
       | Date From       | 26/01/2026   |
-      | Alert ID        | <Alerts>     |
+      | Alert ID        | <alerts>     |
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
