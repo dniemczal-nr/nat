@@ -566,6 +566,32 @@ public class DatabaseDataHandler {
                     + "(CURRENT_STATE never equalled NEW_STATE after indexing started)."
             );
         }
+
+        assertLastSuccessfulBuildDateIsToday(listDefinitionName);
+    }
+
+    private void assertLastSuccessfulBuildDateIsToday(String listDefinitionName) {
+        String query = "SELECT 'Y' FROM LIST_INDEX li, LIST_DEFINITION ld "
+                + "WHERE ld.ID = li.LIST_DEFINITION_ID "
+                + "AND ld.LIST_DEFINITION_NAME = '" + listDefinitionName + "' "
+                + "AND TRUNC(li.LAST_SUCCESSFUL_BUILD_DATE) = TRUNC(SYSDATE)";
+
+        try {
+            String result = executeSelectStatementAndGetSpecificColumn(query, "'Y'");
+            if (!"Y".equalsIgnoreCase(result)) {
+                throw new AssertionError(
+                        "Indexing of list '" + listDefinitionName + "' finished, but LAST_SUCCESSFUL_BUILD_DATE "
+                        + "in LIST_INDEX is not today's date."
+                );
+            }
+        } catch (AssertionError ae) {
+            throw ae;
+        } catch (Exception e) {
+            throw new AssertionError(
+                    "Indexing of list '" + listDefinitionName + "' finished, but could not verify LAST_SUCCESSFUL_BUILD_DATE "
+                    + "in LIST_INDEX — no matching row found or query failed. Cause: " + e.getMessage(), e
+            );
+        }
     }
 
     private String buildServerStatesQuery(String listDefinitionName, String operator) {

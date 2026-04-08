@@ -2123,10 +2123,10 @@ public class Utils extends BasePage<Utils> {
             try {
                 target = input.findElement(By.xpath(
                         "./preceding-sibling::span[contains(@class,'pairRight')][1]"));
-            } catch (NoSuchElementException e1) {
+            } catch (NoSuchElementException ex) {
                 try {
                     target = input.findElement(By.xpath("./ancestor::td[1]"));
-                } catch (NoSuchElementException e2) {
+                } catch (NoSuchElementException ignored) {
                     target = input;
                 }
             }
