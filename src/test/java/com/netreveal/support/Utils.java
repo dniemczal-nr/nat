@@ -2101,6 +2101,96 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    /**
+     * Weryfikuje czy element identyfikowany przez fieldName (atrybut @name na <input type="hidden">)
+     * lub przez klasę CSS fieldspan_* (span.pairRight) posiada (lub nie) podaną klasę CSS.
+     *
+     * Działa dla dwóch przypadków:
+     *   1. Klasyczna tabela klucz–wartość: szuka wiersza po tekście klucza w td[1], sprawdza td[2]
+     *   2. Pole noLabel (sectionContent): szuka span.pairRight z klasą fieldspan_<fieldName>
+     *      lub input[name=<fieldName>] i sprawdza klasę na rodzicu td lub samym span
+     *
+     * @param fieldName  nazwa pola (np. "AT_MESSAGE") lub tekst klucza w tabeli
+     * @param containerId id sekcji/tabeli (np. "sectionContent-section3573" lub id tabeli)
+     * @param shouldHave true = element MUSI mieć klasę; false = element NIE MOŻE mieć klasy
+     * @param cssClass   nazwa klasy CSS do weryfikacji
+     */
+    public void assertCssClassOnField(String fieldName, String containerId,
+            boolean shouldHave, String cssClass) {
+
+        WebElement container = driver.findElement(By.id(containerId));
+
+        // --- Przypadek 1: szukaj span z klasą fieldspan_<fieldName> (pole noLabel) ---
+        List<WebElement> spanCandidates = container.findElements(
+                By.xpath(".//span[contains(@class,'fieldspan_" + fieldName + "')]"));
+
+        if (!spanCandidates.isEmpty()) {
+            WebElement span = spanCandidates.get(0);
+            // Sprawdź klasę na samym span lub na jego rodzicu td
+            WebElement target = span;
+            try {
+                WebElement parentTd = span.findElement(By.xpath("./ancestor::td[1]"));
+                // Jeśli td ma więcej niż jeden span (podział klucz/wartość), bierz td
+                // W przypadku noLabel – span zawiera całą wartość, więc sprawdzamy span
+                target = span;
+            } catch (NoSuchElementException ignored) { }
+            assertCssClassOnElement(target, cssClass, shouldHave, fieldName, containerId);
+            return;
+        }
+
+        // --- Przypadek 2: szukaj po atrybucie name na input hidden (np. name="AT_MESSAGE") ---
+        List<WebElement> inputCandidates = container.findElements(
+                By.xpath(".//input[@name='" + fieldName + "']"));
+
+        if (!inputCandidates.isEmpty()) {
+            WebElement input = inputCandidates.get(0);
+            // Sprawdź klasę na rodzicu td lub span.pairRight
+            WebElement target;
+            try {
+                target = input.findElement(By.xpath(
+                        "./preceding-sibling::span[contains(@class,'pairRight')][1]"));
+            } catch (NoSuchElementException e1) {
+                try {
+                    target = input.findElement(By.xpath("./ancestor::td[1]"));
+                } catch (NoSuchElementException e2) {
+                    target = input;
+                }
+            }
+            assertCssClassOnElement(target, cssClass, shouldHave, fieldName, containerId);
+            return;
+        }
+
+        // --- Przypadek 3: klasyczna tabela klucz–wartość (td[1]=klucz, td[2]=wartość) ---
+        List<WebElement> rowCandidates = container.findElements(
+                By.xpath(".//tbody/tr[normalize-space(.//td[1])='" + fieldName + "']"));
+
+        if (!rowCandidates.isEmpty()) {
+            WebElement valueCell = rowCandidates.get(0).findElement(By.xpath(".//td[2]"));
+            assertCssClassOnElement(valueCell, cssClass, shouldHave, fieldName, containerId);
+            return;
+        }
+
+        throw new AssertionError(
+                String.format("Nie znaleziono pola '%s' w kontenerze '%s'. "
+                        + "Sprawdzono: span[fieldspan_*], input[@name], tabela klucz–wartość.",
+                        fieldName, containerId));
+    }
+
+    private void assertCssClassOnElement(WebElement element, String cssClass,
+            boolean shouldHave, String fieldName, String containerId) {
+        boolean classFound = hasAnyCssClass(element, cssClass);
+        if (shouldHave && !classFound) {
+            throw new AssertionError(String.format(
+                    "Oczekiwano klasy CSS '%s' na polu '%s' w kontenerze '%s', ale jej nie ma.",
+                    cssClass, fieldName, containerId));
+        }
+        if (!shouldHave && classFound) {
+            throw new AssertionError(String.format(
+                    "Oczekiwano BRAKU klasy CSS '%s' na polu '%s' w kontenerze '%s', ale jest obecna.",
+                    cssClass, fieldName, containerId));
+        }
+    }
+
     public void assertElementsFound(String xpath, String columnName, String expectedValue, List<WebElement> elements) {
         if (elements.isEmpty()) {
             String valueDisplay = expectedValue.length() > 100
