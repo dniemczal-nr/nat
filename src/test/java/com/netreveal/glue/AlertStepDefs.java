@@ -12,7 +12,7 @@ import com.netreveal.support.*;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.apache.logging.log4j.*;
-import org.testng.Assert;
+import org.testng.asserts.SoftAssert;
 
 import java.text.DecimalFormat;
 import java.util.*;
@@ -515,15 +515,17 @@ public class AlertStepDefs {
     public void iValidateThatTheFollowingTabsAreDisplayedOnPaymentDetailsPage(List<Map<String, String>> tabsList) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         List<String> tabs = tabsList.stream().map(map -> map.get("tabName")).collect(Collectors.toList());
-
+        SoftAssert softAssert = new SoftAssert();
         for (String tab : tabs) {
             boolean isTabDisplayed = alertDetailsManualPage.isTabDisplayedOnPaymentDetailsPage(tab);
-            Assert.assertTrue(isTabDisplayed, "Tab '" + tab + "' is not displayed on Payment Details page");
+            softAssert.assertTrue(isTabDisplayed, "Tab '" + tab + "' is not displayed on Payment Details page");
         }
+        softAssert.assertAll();
     }
 
     @When("^I assert that Payment Details section visible and validate the following headers with values from request:$")
     public void iAssertThatPaymentDetailsSectionVisibleAndValidateTheFollowingHeadersWithValuesFromRequest(List<Map<String, String>> headersTable) throws Exception {
+        SoftAssert softAssert = new SoftAssert();
         String testDataFilePath = "testFiles/detactionRequest/Wlm_EPScreening_Detection.txt";
         JsonNode root = Utils.getJsonFromFile(testDataFilePath);
         JsonNode data = root.path("data");
@@ -566,12 +568,14 @@ public class AlertStepDefs {
                 normalizedActualValue = actualValue.contains(".") ? format.format(Double.parseDouble(actualValue)) : actualValue;
                 actualValue = normalizedActualValue;
             }
-            Assert.assertEquals(actualValue, expectedValue, "Mismatched values for header: " + headerName);
+            softAssert.assertEquals(actualValue, expectedValue, "Mismatched values for header: " + headerName);
         }
+        softAssert.assertAll();
     }
 
     @When("^I click on \"([^\"]*)\" tab and validate the following headers with values from request:$")
     public void iClickOnTabAndValidateTheFollowingHeadersWithValuesFromRequest(String tabName, List<Map<String, String>> headersTable) throws Exception {
+        SoftAssert softAssert = new SoftAssert();
         String testDataFilePath = "testFiles/detactionRequest/Wlm_EPScreening_Detection.txt";
         JsonNode root = Utils.getJsonFromFile(testDataFilePath);
         JsonNode data = root.path("data");
@@ -616,8 +620,9 @@ public class AlertStepDefs {
             String headerName = row.get("headerName");
             String expectedValue = relevantDataNode.path(headerToJsonField.get(headerName)).asText();
             String actualValue = alertDetailsManualPage.getHeaderValueForTab(tabName, headerName);
-            Assert.assertEquals(actualValue, expectedValue, "Mismatched values for header: " + headerName);
+            softAssert.assertEquals(actualValue, expectedValue, "Mismatched values for header: " + headerName);
         }
+        softAssert.assertAll();
     }
 
     private JsonNode getRelevantDataForTab(String tabName, JsonNode data) {
