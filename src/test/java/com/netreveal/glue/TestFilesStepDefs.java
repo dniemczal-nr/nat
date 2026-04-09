@@ -548,8 +548,8 @@ public class TestFilesStepDefs {
     public void iAssertThatCatFilesBatchAcquisitionProcessWorkedSuccessfully() {
         boolean result = scenarioDataContainer.getValue("fileExistedSoWasDeleted").equals("false");
         assertWithMessage("CAT files were put into waiting folder, but was not processed in "
-                + scenarioDataContainer.getValue("waitingTime") + "so were removed from waiting folder. "
-                + "You can try again").that(result).isTrue();
+                + scenarioDataContainer.getValue("waitingTime") + " so were removed from waiting folder. "
+                + " You can try again.").that(result).isTrue();
     }
 
     @Then("I assert that selected data for generated RT alert in DB is the same as that in XML messages file")

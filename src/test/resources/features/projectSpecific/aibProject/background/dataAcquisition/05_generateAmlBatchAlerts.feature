@@ -14,12 +14,10 @@ Feature: Data Acquisition - 05 - Put CAT files to be processed by Batch and gene
     And I set connection with 1 BATCH server using proper method according to environment
     And I set SFTP Channel connection with connected REMOTE server
 
-#    And I put file "CUSTOMERS_20160423.txt" from "CUSTOMERS" local test files to SVN "Batch Acquisition" folder replacing it if exists
-#    And I put file "ACCOUNTS_20160423.txt" from "ACCOUNTS" local test files to SVN "Batch Acquisition" folder replacing it if exists
-#    And I put file "CUSTOMER_ACCOUNT_LINK_20160423.txt" from "CUSTOMER_ACCOUNT_LINKS" local test files to SVN "Batch Acquisition" folder replacing it if exists
-#    And I put file "TRANSACTIONS_20160423.txt" from "TRANSACTIONS" local test files to SVN "Batch Acquisition" folder replacing it if exists
-
-
+    And I put file "CUSTOMERS_20160423.txt" from "CUSTOMERS" local test files to SVN "Batch Acquisition" folder replacing it if exists
+    And I put file "ACCOUNTS_20160423.txt" from "ACCOUNTS" local test files to SVN "Batch Acquisition" folder replacing it if exists
+    And I put file "CUSTOMER_ACCOUNT_LINK_20160423.txt" from "CUSTOMER_ACCOUNT_LINKS" local test files to SVN "Batch Acquisition" folder replacing it if exists
+    And I put file "TRANSACTIONS_20160423.txt" from "TRANSACTIONS" local test files to SVN "Batch Acquisition" folder replacing it if exists
 
     When I get file "CUSTOMERS_20160423.txt" from SVN "Batch Acquisition" folder and put it locally in "CUSTOMERS" test files
     And I get file "ACCOUNTS_20160423.txt" from SVN "Batch Acquisition" folder and put it locally in "ACCOUNTS" test files
@@ -71,8 +69,6 @@ Feature: Data Acquisition - 05 - Put CAT files to be processed by Batch and gene
     And I put file "AML_lastTransactionPutDate.txt" from "TRANSACTIONS" local test files to SVN "Batch Acquisition" folder replacing it if exists
 
     And I disconnect from REMOTE server
-    And I delete file "initialCATBatchAcquisitionDONE.txt" from "Temporary data" test files directory
-    And I delete file "initialCATBatchAcquisitionUNDONE.txt" from "Temporary data" test files directory
 
     Then I assert that the CAT files batch acquisition process worked successfully
 

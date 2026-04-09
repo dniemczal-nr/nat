@@ -161,15 +161,18 @@ public class RemoteServerStepDefs {
 
     @When("I put remembered test file with {} Entity Type into waiting folder if it does not exist in Done folder")
     public void iPutRememberedTestFileWithEntityTypeIntoWaitingFolderIfDoesNotExistInDoneFolder(EntityType entityType) {
+        String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entityType,
+                scenarioDataContainer.getValue(entityType.getGenericFileDescription())).getPath();
         if (!remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
                 scenarioDataContainer.getValue(entityType.getGenericFileDescription()), 1)) {
-            String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entityType,
-                    scenarioDataContainer.getValue(entityType.getGenericFileDescription())).getPath();
             remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
                     Config.getAcquisitionWaitingFolderOnBatchServerPath());
             scenarioDataContainer.putValue("filePutWithSuccess", "true");
         } else {
             scenarioDataContainer.putValue("filePutWithSuccess", "false");
+            String errorInfo = "File " + testFileLocalPath + " exists in DONE folder.";
+            logger.error(errorInfo);
+            throw new RuntimeException(errorInfo);
         }
     }
 
