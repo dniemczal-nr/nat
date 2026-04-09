@@ -4,10 +4,10 @@
 
 @snb_apps_93
 @SSSMP1VUIO-764
-@snb_apps_93_1.7.0
+@SSSMP1VUIO-2697
+@snb_apps_93_2.3.0
 @snb_apps_93_003
 @myalertsanity
-@myalertsanity_dk
 
 
 Feature: SSSMP1VUIO-764/SSSMP1VUIO-2697-Ensure Pacs008 search criteria are added and mapped correctly
