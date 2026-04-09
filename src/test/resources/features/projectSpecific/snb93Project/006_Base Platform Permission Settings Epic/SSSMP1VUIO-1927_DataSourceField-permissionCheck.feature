@@ -8,8 +8,8 @@
 
 Feature: SSSMP1VUIO-1927-Check if all users can access Data Source fields
 
-Background:
-  Given I open NetReveal Environment
+  Background:
+    Given I open NetReveal Environment
 
   Scenario Outline: Test for AML, PO, SSU, Compliance and BankTrade users
 
@@ -18,55 +18,56 @@ Background:
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I see following values in dropdown field
-      | VALUE               | DROPDOWN FIELD NAME         |
-      | BankTrade           | AT_DATASOURCE_ID            |
-      | GenericTransaction  | AT_DATASOURCE_ID            |
-      | MoneyGram           | AT_DATASOURCE_ID            |
-      | PreScreening        | AT_DATASOURCE_ID            |
-      | QuickPay            | AT_DATASOURCE_ID            |
-      | SARIE               | AT_DATASOURCE_ID            |
-      | SWIFT               | AT_DATASOURCE_ID            |
-      | SarieMX             | AT_DATASOURCE_ID            |
+      | VALUE              | DROPDOWN FIELD NAME |
+      | BankTrade          | AT_DATASOURCE_ID    |
+      | GenericTransaction | AT_DATASOURCE_ID    |
+      | MoneyGram          | AT_DATASOURCE_ID    |
+      | PreScreening       | AT_DATASOURCE_ID    |
+      | QuickPay           | AT_DATASOURCE_ID    |
+      | SARIE              | AT_DATASOURCE_ID    |
+      | SWIFT              | AT_DATASOURCE_ID    |
+      | SarieMX            | AT_DATASOURCE_ID    |
 
 #MY ALERTS SCREEN - Testing
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I maximise SEARCH MY ALERTS section
     Then I see following values in dropdown field
-      | VALUE               | DROPDOWN FIELD NAME         |
-      | BankTrade           | AT_DATASOURCE_ID            |
-      | GenericTransaction  | AT_DATASOURCE_ID            |
-      | MoneyGram           | AT_DATASOURCE_ID            |
-      | PreScreening        | AT_DATASOURCE_ID            |
-      | QuickPay            | AT_DATASOURCE_ID            |
-      | SARIE               | AT_DATASOURCE_ID            |
-      | SWIFT               | AT_DATASOURCE_ID            |
-      | SarieMX             | AT_DATASOURCE_ID            |
+      | VALUE              | DROPDOWN FIELD NAME |
+      | BankTrade          | AT_DATASOURCE_ID    |
+      | GenericTransaction | AT_DATASOURCE_ID    |
+      | MoneyGram          | AT_DATASOURCE_ID    |
+      | PreScreening       | AT_DATASOURCE_ID    |
+      | QuickPay           | AT_DATASOURCE_ID    |
+      | SARIE              | AT_DATASOURCE_ID    |
+      | SWIFT              | AT_DATASOURCE_ID    |
+      | SarieMX            | AT_DATASOURCE_ID    |
 
     Examples:
-      | users                        |
-      | aml_investigator             |
-      | aml_supervisor               |
-      | payment_ops_investigator     |
-      | payment_ops_supervisor       |
-      | ssu_investigator             |
-      | ssu_supervisor               |
-      | compliance_investigator      |
-      | compliance_supervisor        |
-      | outgoing_coll_investigator   |
-      | outgoing_coll_supervisor     |
-      | incoming_coll_investigator   |
-      | incoming_coll_supervisor     |
-      | inward_lg_investigator       |
-      | inward_lg_supervisor         |
-      | import_lc_investigator       |
-      | import_lc_supervisor         |
-      | outward_lg_investigator      |
-      | outward_lg_supervisor        |
-      | export_lc_investigator       |
-      | export_lc_supervisor         |
-      | prescreening_investigator    |
-      | legal_supervisor             |
+      | users                      |
+      | aml_investigator           |
+      | aml_supervisor             |
+      | payment_ops_investigator   |
+      | payment_ops_supervisor     |
+      | ssu_investigator           |
+      | ssu_supervisor             |
+      | compliance_investigator    |
+      | compliance_supervisor      |
+      | outgoing_coll_investigator |
+      | outgoing_coll_supervisor   |
+      | incoming_coll_investigator |
+      | incoming_coll_supervisor   |
+      | inward_lg_investigator     |
+      | inward_lg_supervisor       |
+      | import_lc_investigator     |
+      | import_lc_supervisor       |
+      | outward_lg_investigator    |
+      | outward_lg_supervisor      |
+      | export_lc_investigator     |
+      | export_lc_supervisor       |
+      | prescreening_investigator  |
+      | legal_supervisor           |
+      | prescreening_supervisor    |
 
 
   Scenario: Test for Query Team User
