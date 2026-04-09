@@ -550,41 +550,77 @@ public class DatabaseDataHandler {
     }
 
     public void waitForIndexingFinished(String listDefinitionName, int maxAttempts, int delayMs) {
-        String query = "SELECT TO_CHAR(li.LAST_SUCCESSFUL_BUILD_DATE, 'YYYY-MM-DD') AS RESULT_DATE "
-                + "FROM LIST_INDEX li "
+        String queryInProgress = buildServerStatesQuery(listDefinitionName, "<>");
+        String queryDone      = buildServerStatesQuery(listDefinitionName, "=");
+
+        if (!pollUntilRowReturned(queryInProgress, maxAttempts, delayMs, listDefinitionName)) {
+            throw new AssertionError(
+                    "Indexing of list '" + listDefinitionName + "' did not start within " + maxAttempts + " attempts "
+                            + "(CURRENT_STATE never differed from NEW_STATE)."
+            );
+        }
+
+        if (!pollUntilRowReturned(queryDone, maxAttempts, delayMs, listDefinitionName)) {
+            throw new AssertionError(
+                    "Indexing of list '" + listDefinitionName + "' did not finish within " + maxAttempts + " attempts "
+                            + "(CURRENT_STATE never equalled NEW_STATE after indexing started)."
+            );
+        }
+
+        assertLastSuccessfulBuildDateIsToday(listDefinitionName, maxAttempts, delayMs);
+    }
+
+    private void assertLastSuccessfulBuildDateIsToday(String listDefinitionName, int maxAttempts, int delayMs) {
+        String query = "SELECT 'Y' FROM LIST_INDEX li "
                 + "JOIN LIST_DEFINITION ld ON ld.ID = li.LIST_DEFINITION_ID "
-                + "WHERE ld.DESCRIPTION = '" + listDefinitionName + "' "
+                + "WHERE ld.LIST_DEFINITION_NAME = '" + listDefinitionName + "' "
+                + "AND TRUNC(li.LAST_SUCCESSFUL_BUILD_DATE) = TRUNC(SYSDATE) "
                 + "AND ROWNUM = 1";
-
-        String today = java.time.LocalDate.now().toString();
-
-        logger.info("[waitForIndexingFinished] list='{}', expecting LAST_UPDATED_TIMESTAMP date = {}", listDefinitionName, today);
-        logger.debug("[waitForIndexingFinished] SQL: {}", query);
 
         for (int attempt = 1; attempt <= maxAttempts; attempt++) {
             try {
-                String rawResult = executeSelectStatementAndGetSpecificColumn(query, "RESULT_DATE");
-                logger.info("[waitForIndexingFinished] attempt {}/{} -> LAST_UPDATED_TIMESTAMP date='{}', expected='{}'",
-                        attempt, maxAttempts, rawResult, today);
-                if (today.equals(rawResult)) {
-                    logger.info("[waitForIndexingFinished] list='{}' — LAST_UPDATED_TIMESTAMP updated to today ✓", listDefinitionName);
+                String result = executeSelectStatementAndGetSpecificColumn(query, "'Y'");
+                if ("Y".equalsIgnoreCase(result)) {
                     return;
                 }
             } catch (Exception e) {
-                logger.info("[waitForIndexingFinished] attempt {}/{} -> no row returned (exception: {})",
-                        attempt, maxAttempts, e.getMessage());
+                // no row yet — keep polling
             }
             if (attempt < maxAttempts) {
-                logger.info("[waitForIndexingFinished] attempt {}/{} -> not yet updated, retrying in {}ms...",
-                        attempt, maxAttempts, delayMs);
+                logger.info("assertLastSuccessfulBuildDateIsToday() -> attempt {}/{}, LAST_SUCCESSFUL_BUILD_DATE "
+                        + "not yet today for '{}', retrying in {}ms...", attempt, maxAttempts, listDefinitionName, delayMs);
                 sleep(delayMs, listDefinitionName);
             }
         }
 
         throw new AssertionError(
-                "Indexing of list '" + listDefinitionName + "' did not complete within " + maxAttempts + " attempts — "
-                        + "LAST_UPDATED_TIMESTAMP in LIST_INDEX was not updated to today (" + today + ")."
+                "Indexing of list '" + listDefinitionName + "' finished, but LAST_SUCCESSFUL_BUILD_DATE "
+                        + "in LIST_INDEX was not updated to today's date within " + maxAttempts + " attempts."
         );
+    }
+
+    private String buildServerStatesQuery(String listDefinitionName, String operator) {
+        return "SELECT 'Y' FROM SERVER_STATES "
+                + "WHERE CURRENT_STATE " + operator + " NEW_STATE "
+                + "AND TOPIC = 'WLM_CUSTOMLIST_INDEXES.' || "
+                + "(SELECT ID FROM LIST_DEFINITION WHERE LIST_DEFINITION_NAME = '" + listDefinitionName + "')";
+    }
+
+    private boolean pollUntilRowReturned(String query, int maxAttempts, int delayMs, String listDefinitionName) {
+        for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+            try {
+                String result = executeSelectStatementAndGetSpecificColumn(query, "'Y'");
+                if ("Y".equalsIgnoreCase(result)) {
+                    return true;
+                }
+            } catch (Exception e) {
+                // no row returned — keep polling
+            }
+            if (attempt < maxAttempts) {
+                sleep(delayMs, listDefinitionName);
+            }
+        }
+        return false;
     }
 
     private void sleep(int millis, String context) {
