@@ -261,7 +261,9 @@ public class DatabaseStepDefs {
 
     @Then("I confirm the indexing of {string} is finished")
     public void iConfirmTheIndexingOfListIsFinished(String listDefinitionName) {
+        System.out.println("[DEBUG] iConfirmTheIndexingOfListIsFinished -> listDefinitionName='" + listDefinitionName + "'");
         databaseDataHandler.waitForIndexingFinished(listDefinitionName, 20, 5000);
+        System.out.println("[DEBUG] iConfirmTheIndexingOfListIsFinished -> indexing confirmed DONE for '" + listDefinitionName + "'");
     }
 
     @When("I execute SQL query from file {string} from SVN and store results in {string}")
