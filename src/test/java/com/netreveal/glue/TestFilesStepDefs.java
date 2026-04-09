@@ -406,7 +406,7 @@ public class TestFilesStepDefs {
                                                                String destination) {
         String now = utils.getCurrentDateFormatted("yyyy-MM-dd HH:mm");
         content = content.equals("CURRENT LOCAL TIME") ? now : content;
-        content = content.equals("CURRENT DB TIME") ? databaseDataHandler.getAndStoreCurrentUtcDateTimeFromDb() : content;
+        content = content.equals("CURRENT DB TIME") ? databaseDataHandler.getAndStoreCurrentTimeFromDb() : content;
         String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
         testDataHandler.createNewTextFile(localTestFilesPath, fileName, content);
     }
@@ -417,7 +417,7 @@ public class TestFilesStepDefs {
         if (scenarioDataContainer.getValue("fileExistedSoWasDeleted").equals("true")) {
             String now = utils.getCurrentDateFormatted("yyyy-MM-dd HH:mm");
             content = content.equals("CURRENT LOCAL TIME") ? now : content;
-            content = content.equals("CURRENT DB TIME") ? databaseDataHandler.getAndStoreCurrentUtcDateTimeFromDb() : content;
+            content = content.equals("CURRENT DB TIME") ? databaseDataHandler.getAndStoreCurrentTimeFromDb() : content;
             String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
             testDataHandler.createNewTextFile(localTestFilesPath, fileName, content);
             logger.warn("Batch Acquisition FAILED - file " + fileName + "is set to value: " + content);
