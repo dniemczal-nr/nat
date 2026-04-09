@@ -7,6 +7,7 @@
 @snb_apps_93_1.7.0
 @snb_apps_93_003
 @myalertsanity
+@myalertsanity_dk
 
 
 Feature: SSSMP1VUIO-764/SSSMP1VUIO-2697-Ensure Pacs008 search criteria are added and mapped correctly
@@ -137,8 +138,8 @@ Feature: SSSMP1VUIO-764/SSSMP1VUIO-2697-Ensure Pacs008 search criteria are added
     Then I am logging out
 
     Examples:
-      | users | Requester Name      | Requester Account Number - IBAN | Receiver Name                | Receiver Account Number - IBAN     | Amount Between |
-      | admin | Yaro-testing-Nusuk  | 01111256555                     |  RECIPIENT_NAME_4eabcb038052 | AMLMSWIFTAcc9999999999999999999999 | 10             |
+      | users | Requester Name                                                                                                                               | Requester Account Number - IBAN    | Receiver Name                                                                                                                                | Receiver Account Number - IBAN     | Amount Between     |
+      | admin | ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJ | 1234567890123456789012345678901234 | ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJ | AMLMSWIFTAcc9999999999999999999999 | 1234567890123456.56|
 
   Scenario Outline: 4-SNB Attributes test on My Work My Active Alerts
     When I log into NetReveal as "<users>"
@@ -158,5 +159,5 @@ Feature: SSSMP1VUIO-764/SSSMP1VUIO-2697-Ensure Pacs008 search criteria are added
     Then I am logging out
 
     Examples:
-      | users | Requester Name      | Requester Account Number - IBAN | Receiver Name                | Receiver Account Number - IBAN     | Amount Between |
-      | admin | Yaro-testing-Nusuk  | 01111256555                     |  RECIPIENT_NAME_4eabcb038052 | AMLMSWIFTAcc9999999999999999999999 | 10             |
+      | users | Requester Name                                                                                                                               | Requester Account Number - IBAN    | Receiver Name                                                                                                                                | Receiver Account Number - IBAN     | Amount Between     |
+      | admin | ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJ | 1234567890123456789012345678901234 | ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJ | AMLMSWIFTAcc9999999999999999999999 | 1234567890123456.56|
