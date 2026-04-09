@@ -2103,8 +2103,6 @@ public class Utils extends BasePage<Utils> {
 
     public void assertCssClassOnField(String fieldName, String containerId,
             boolean shouldHave, String cssClass) {
-
-        // Szukamy najpierw po dokładnym id, potem po contains(@id,...)
         List<WebElement> containerCandidates = driver.findElements(By.id(containerId));
         if (containerCandidates.isEmpty()) {
             containerCandidates = driver.findElements(
