@@ -1,5 +1,7 @@
 package com.netreveal.support;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.frameworkium.core.ui.pages.BasePage;
 import com.ibm.msg.client.jms.JmsConnectionFactory;
 import com.ibm.msg.client.jms.JmsFactoryFactory;
@@ -292,6 +294,10 @@ public class Utils extends BasePage<Utils> {
         }
         action.moveToElement(element).perform();
         action.click().perform();
+    }
+
+    public void scrollTillLast() {
+        ((JavascriptExecutor) driver).executeScript("window.scrollTo(0, document.body.scrollHeight);");
     }
 
     public void callScreen(String menuOption) {
@@ -968,5 +974,10 @@ public class Utils extends BasePage<Utils> {
             Assert.fail(String.format("Element with locator %s was not found", locator.toString()));
             return null;
         }
+    }
+
+    public static JsonNode getJsonFromFile(String filePath) throws IOException {
+        ObjectMapper mapper = new ObjectMapper();
+        return mapper.readTree(new File(filePath));
     }
 }

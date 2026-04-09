@@ -984,8 +984,16 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id,'WLM_BatchAlertDetails')] [contains(text(),'Alert Management')]")
     private WebElement alertMgmtTab;
 
+    @FindBy(xpath = "//div[contains(@id,'outerSectionVISA_PF__PaymentDetails')]//a[contains(@data-toggle,'tab')]")
+    private WebElement paymentDetailsSection;
+
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
+    }
+
+    public boolean isPaymentDetailsSectionDisplayed() {
+        waits.waitForElementVisibility(paymentDetailsSection);
+        return paymentDetailsSection.isDisplayed();
     }
 
     public boolean isThereSuccessLabel() {
@@ -3361,4 +3369,32 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
+    public boolean isTabDisplayedOnPaymentDetailsPage(String tabName) {
+        String modifiedTagName = tabName.trim().replaceAll("\\s+", "");
+        String path = "//table[contains(@data-screen-name,'PaymentDetails_Summary')]//a[contains(@id,'" + modifiedTagName + "')]";
+        WebElement tabValue = driver.findElement(By.xpath(path));
+        waits.waitForElementVisibility(tabValue);
+        return tabValue.getText().contains(tabName);
+    }
+
+    public void clickOnPaymentDetailsTab(String tabName) {
+        String modifiedTagName = tabName.trim().replaceAll("\\s+", "");
+        String path = "//div[@class='ab-tab-key-wrapper']//a[contains(@id,'" + modifiedTagName + "')]";
+        WebElement tabValue = driver.findElement(By.xpath(path));
+        waits.waitForElementToBeClickableAndClick(tabValue);
+    }
+
+    public String getHeaderValueForPaymentDetailsSection(String headerName) {
+        String path = "//div[@class='tabArea standard']//form//div[@id]//label[text()='" + headerName + "']//parent::span//following-sibling::span//span";
+        WebElement value = driver.findElement(By.xpath(path));
+        return value.getText().trim();
+    }
+
+    public String getHeaderValueForTab(String tabName, String headerName) {
+        String modifiedTagName = headerName.trim().toUpperCase().replace(" ","_");
+        String path = "//div[@class='ab-list-wrapper']//th/div[contains(text(),'" + headerName + "')]//ancestor::thead//following-sibling::tbody//tr[@class='odd']//td[contains(@class,'" + modifiedTagName + "')]";
+        waits.waitForElementVisibility(By.xpath(path));
+        WebElement value = driver.findElement(By.xpath(path));
+        return value.getText().trim();
+    }
 }
