@@ -1292,7 +1292,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 }
                 break;
             case "VPL":
-                mAction1id = "EIM_AlertsSearchResultsVISA_WLM_VPL_MassActionWorkflows100_spanicon";
+                mAction1id = "EIM_AlertsSearchResultsVISA_WLM_VPL_MassActionWorkflows100";
                 switch (AlertType.toUpperCase()) {
                     case "FILTERING TRANSACTIONS":
                         mAction2id = "EIM_AlertsSearchResultsVISA_VPL_TF_WLM_MassActionWorkflowVISA_WLM_VPL_MassActionWorkflows10_spanicon";
@@ -1304,6 +1304,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         mAction2id = "EIM_AlertsSearchResultsWLM_VPL_RT_MassActionWorkflowVISA_WLM_VPL_MassActionWorkflows30_spanicon";
                         break;
                     case "PAYMENTS":
+                    case "FRAUD - PAYMENT":
                         mAction2id = "EIM_AlertsSearchResultsVISA_VPL_LM_MassActionWorkflowPFVISA_WLM_VPL_MassActionWorkflows40_spanicon";
                         break;
                     default:

@@ -3161,6 +3161,12 @@ public class GroupWorkStepDefs {
         }
     }
 
+    @Then("^I assert Ready to In Process mass action is not performed and error message is displayed for orgunit mismatch$")
+    public void iAssertWarningMessageForOrgUnitMassActionMismatch() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.getTextFromWarningForAlerts()).matches(ErrorMessages.orgUnitMismatchWarningLmScreening);
+    }
+
     @When("^I get alert id's for alerts created by caas api for payment fraud$")
     public void iGetAlertIdsForAlertsCreatedByCaasApiForPaymentFraud() {
         iAmSearchingAllTodayAlerts();

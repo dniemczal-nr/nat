@@ -17,4 +17,6 @@ public class ErrorMessages {
     public static final String domainMismatchWarningPaymentScreening = "WRN_PS008 - Please select alerts with the same characteristics i.e. same domain, same organisation unit";
 
     public static final String domainMismatchWarningEntityScreening = "WRN_ES100 - Please select alerts with the same characteristics i.e. same domain, same organisation unit";
+
+    public static final String orgUnitMismatchWarningLmScreening = "CFG-42002 - Could not process the workflow action 'VISA_PF_VPL_LM_InProcess_Mass' due to lack of permissions.";
 }
