@@ -2151,8 +2151,6 @@ public class Utils extends BasePage<Utils> {
             return;
         }
 
-        // Strategia 4: span z dokładnym tekstem fieldName posiadający klasę cssClass
-        // (np. <span class="platformHighlighted">Saddam Hussein</span>)
         List<WebElement> highlightedSpans = container.findElements(
                 By.xpath(".//span[normalize-space(.)='" + fieldName + "']"));
 
@@ -2172,16 +2170,10 @@ public class Utils extends BasePage<Utils> {
             return;
         }
 
-        // Strategia 5: fieldName jako fragment tekstu wewnątrz spana pairRight
-        // Używane gdy tekst np. ":23B:CRED" jest częścią dużego bloku tekstowego
-        // (nie jest odrębnym elementem DOM).
-        // Sprawdzamy: czy istnieje span[cssClass] zawierający dokładnie ten tekst (shouldHave),
-        // lub czy żaden taki span nie istnieje (not present).
         List<WebElement> pairRightSpans = container.findElements(
                 By.xpath(".//span[contains(@class,'pairRight') and contains(.,'" + fieldName + "')]"));
 
         if (!pairRightSpans.isEmpty()) {
-            // Szukamy dziecka <span class="cssClass"> z dokładnie tym tekstem
             boolean highlightedFragmentFound = false;
             for (WebElement pairRight : pairRightSpans) {
                 List<WebElement> innerSpans = pairRight.findElements(
