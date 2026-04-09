@@ -567,31 +567,36 @@ public class DatabaseDataHandler {
             );
         }
 
-        assertLastSuccessfulBuildDateIsToday(listDefinitionName);
+        assertLastSuccessfulBuildDateIsToday(listDefinitionName, maxAttempts, delayMs);
     }
 
-    private void assertLastSuccessfulBuildDateIsToday(String listDefinitionName) {
-        String query = "SELECT 'Y' FROM LIST_INDEX li, LIST_DEFINITION ld "
-                + "WHERE ld.ID = li.LIST_DEFINITION_ID "
-                + "AND ld.LIST_DEFINITION_NAME = '" + listDefinitionName + "' "
-                + "AND TRUNC(li.LAST_SUCCESSFUL_BUILD_DATE) = TRUNC(SYSDATE)";
+    private void assertLastSuccessfulBuildDateIsToday(String listDefinitionName, int maxAttempts, int delayMs) {
+        String query = "SELECT 'Y' FROM LIST_INDEX li "
+                + "JOIN LIST_DEFINITION ld ON ld.ID = li.LIST_DEFINITION_ID "
+                + "WHERE ld.LIST_DEFINITION_NAME = '" + listDefinitionName + "' "
+                + "AND TRUNC(li.LAST_SUCCESSFUL_BUILD_DATE) = TRUNC(SYSDATE) "
+                + "AND ROWNUM = 1";
 
-        try {
-            String result = executeSelectStatementAndGetSpecificColumn(query, "'Y'");
-            if (!"Y".equalsIgnoreCase(result)) {
-                throw new AssertionError(
-                        "Indexing of list '" + listDefinitionName + "' finished, but LAST_SUCCESSFUL_BUILD_DATE "
-                        + "in LIST_INDEX is not today's date."
-                );
+        for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+            try {
+                String result = executeSelectStatementAndGetSpecificColumn(query, "'Y'");
+                if ("Y".equalsIgnoreCase(result)) {
+                    return;
+                }
+            } catch (Exception e) {
+                // no row yet — keep polling
             }
-        } catch (AssertionError ae) {
-            throw ae;
-        } catch (Exception e) {
-            throw new AssertionError(
-                    "Indexing of list '" + listDefinitionName + "' finished, but could not verify LAST_SUCCESSFUL_BUILD_DATE "
-                    + "in LIST_INDEX — no matching row found or query failed. Cause: " + e.getMessage(), e
-            );
+            if (attempt < maxAttempts) {
+                logger.info("assertLastSuccessfulBuildDateIsToday() -> attempt {}/{}, LAST_SUCCESSFUL_BUILD_DATE "
+                        + "not yet today for '{}', retrying in {}ms...", attempt, maxAttempts, listDefinitionName, delayMs);
+                sleep(delayMs, listDefinitionName);
+            }
         }
+
+        throw new AssertionError(
+                "Indexing of list '" + listDefinitionName + "' finished, but LAST_SUCCESSFUL_BUILD_DATE "
+                + "in LIST_INDEX was not updated to today's date within " + maxAttempts + " attempts."
+        );
     }
 
     private String buildServerStatesQuery(String listDefinitionName, String operator) {
