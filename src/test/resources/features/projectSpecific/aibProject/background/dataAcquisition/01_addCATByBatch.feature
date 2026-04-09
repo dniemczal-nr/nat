@@ -27,13 +27,13 @@ Feature: Data Acquisition - 02 - Put CAT files to be processed by BatchBridge Da
     And I copy file "CUSTOMER_ACCOUNT_LINK_20160201.txt" with EntityType CUSTOMER_ACCOUNT_LINK, name it using stored endofday date and remember it
     And I copy file "TRANSACTIONS_20160201.txt" with EntityType TRANSACTION, name it using stored endofday date and remember it
     And I put remembered test file with CUSTOMER Entity Type into waiting folder if it does not exist in Done folder
-    And I store current datetime in file "lastCustomersPutDate.txt" in "CUSTOMERS" test files directory
+    And I store current UTC datetime in file "lastCustomersPutDate.txt" in "CUSTOMERS" test files directory
     And I put remembered test file with ACCOUNT Entity Type into waiting folder if it does not exist in Done folder
-    And I store current datetime in file "lastAccountsPutDate.txt" in "ACCOUNTS" test files directory
+    And I store current UTC datetime in file "lastAccountsPutDate.txt" in "ACCOUNTS" test files directory
     And I put remembered test file with CUSTOMER_ACCOUNT_LINK Entity Type into waiting folder if it does not exist in Done folder
-    And I store current datetime in file "lastCustomerAccountLinksPutDate.txt" in "CUSTOMER_ACCOUNT_LINKS" test files directory
+    And I store current UTC datetime in file "lastCustomerAccountLinksPutDate.txt" in "CUSTOMER_ACCOUNT_LINKS" test files directory
     And I put remembered test file with TRANSACTION Entity Type into waiting folder if it does not exist in Done folder
-    And I store current datetime in file "lastTransactionPutDate.txt" in "TRANSACTIONS" test files directory
+    And I store current UTC datetime in file "lastTransactionPutDate.txt" in "TRANSACTIONS" test files directory
 
     And I put new date in endofday file on BATCH server
 

@@ -387,8 +387,15 @@ public class TestFilesStepDefs {
         testDataHandler.createNewTextFile(localTestFilesPath, lastSetCronScheduleDatetimeFile, rememberedCroneDatetime);
     }
 
-    @When("I store current datetime in file {string} in {string} test files directory")
-    public void iStoreCurrentDatetimeInFile(String datetimeFileName, String destination) {
+    @When("I store current UTC datetime in file {string} in {string} test files directory")
+    public void iStoreCurrentUtcDatetimeInFile(String datetimeFileName, String destination) {
+        String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
+        String now = databaseDataHandler.getAndStoreCurrentUtcDateTimeFromDb();
+        testDataHandler.createNewTextFile(localTestFilesPath, datetimeFileName, now);
+    }
+
+    @When("I store current local datetime in file {string} in {string} test files directory")
+    public void iStoreCurrentLocalDatetimeInFile(String datetimeFileName, String destination) {
         String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
         String now = utils.getCurrentDateFormatted("YYYY-MM-dd HH:mm:ss");
         testDataHandler.createNewTextFile(localTestFilesPath, datetimeFileName, now);
@@ -399,7 +406,7 @@ public class TestFilesStepDefs {
                                                                String destination) {
         String now = utils.getCurrentDateFormatted("yyyy-MM-dd HH:mm");
         content = content.equals("CURRENT LOCAL TIME") ? now : content;
-        content = content.equals("CURRENT DB TIME") ? databaseDataHandler.getAndStoreCurrentTimeFromDb() : content;
+        content = content.equals("CURRENT DB TIME") ? databaseDataHandler.getAndStoreCurrentUtcDateTimeFromDb() : content;
         String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
         testDataHandler.createNewTextFile(localTestFilesPath, fileName, content);
     }
@@ -410,7 +417,7 @@ public class TestFilesStepDefs {
         if (scenarioDataContainer.getValue("fileExistedSoWasDeleted").equals("true")) {
             String now = utils.getCurrentDateFormatted("yyyy-MM-dd HH:mm");
             content = content.equals("CURRENT LOCAL TIME") ? now : content;
-            content = content.equals("CURRENT DB TIME") ? databaseDataHandler.getAndStoreCurrentTimeFromDb() : content;
+            content = content.equals("CURRENT DB TIME") ? databaseDataHandler.getAndStoreCurrentUtcDateTimeFromDb() : content;
             String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
             testDataHandler.createNewTextFile(localTestFilesPath, fileName, content);
             logger.warn("Batch Acquisition FAILED - file " + fileName + "is set to value: " + content);

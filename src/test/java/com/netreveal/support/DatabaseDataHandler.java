@@ -383,18 +383,16 @@ public class DatabaseDataHandler {
         scenarioDataContainer.putAlertCheckEntries(alertCheckEntryList);
     }
 
-    public String getAndStoreCurrentTimeFromDb() {
-        String queries = "set time zone 'Etc/UTC';SELECT LOCALTIMESTAMP";
+    public String getAndStoreCurrentUtcDateTimeFromDb() {
+        String queries = null;
+        if (Config.getDBDriverName().contains("postgre")) {
+            queries = "set time zone 'Etc/UTC';SELECT LOCALTIMESTAMP";
+        } else {
+            queries = "ALTER SESSION SET TIME_ZONE = 'UTC';\n"
+                    + "SELECT LOCALTIMESTAMP FROM dual";
+        }
         netRevealDatabase.executeQueriesAndLoadLastResultSet(queries);
         String currentDbTime = netRevealDatabase.getSingleColumnValuesFromResultSet("localtimestamp").get(0);
-        currentDbTime = utils.getDateFormatted(currentDbTime, "yyyy-MM-dd HH:mm", "yyyy-MM-dd HH:mm");
-        scenarioDataContainer.putValue("currentDbTime", currentDbTime);
-        return currentDbTime;
-    }
-
-    public String getAndStoreCurrentUtcDateTimeFromDb() {
-        netRevealDatabase.loadQueryResultSet("SELECT CURRENT_TIMESTAMP AT TIME ZONE 'UTC' AS UTC_TIMESTAMP FROM dual");
-        String currentDbTime = netRevealDatabase.getSingleColumnValuesFromResultSet("UTC_TIMESTAMP").get(0);
         currentDbTime = utils.getDateFormatted(currentDbTime, "yyyy-MM-dd HH:mm", "yyyy-MM-dd HH:mm");
         scenarioDataContainer.putValue("currentDbTime", currentDbTime);
         return currentDbTime;

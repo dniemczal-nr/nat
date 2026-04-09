@@ -21,9 +21,9 @@ Feature: Data Acquisition - 01 - Put CUSTOMERS to be processed by Batch to gener
     And I change endofday value based on the stored ENDOFDAY, CURRENTDAY and date from CALENDAR_SIGNAL and store it
     And I copy file "<customersFileName>" with EntityType CUSTOMER, name it using stored endofday date and remember it
     And I put remembered test file with CUSTOMER Entity Type into waiting folder if it does not exist in Done folder
-    And I store current datetime in file "WLM_lastCustomersPutDate.txt" in "CUSTOMERS" test files directory
+    And I store current UTC datetime in file "WLM_lastCustomersPutDate.txt" in "CUSTOMERS" test files directory
     And I put file "WLM_lastCustomersPutDate.txt" from "CUSTOMERS" local test files to SVN "Batch Acquisition" folder replacing it if exists
-    And I store current datetime in file "CDD_lastCustomersPutDate.txt" in "CUSTOMERS" test files directory
+    And I store current UTC datetime in file "CDD_lastCustomersPutDate.txt" in "CUSTOMERS" test files directory
     And I put file "CDD_lastCustomersPutDate.txt" from "CUSTOMERS" local test files to SVN "Batch Acquisition" folder replacing it if exists
     And I put new date in endofday file on BATCH server
     And I wait 1500 seconds for remembered EntityType CUSTOMER test file in Acquisition Done folder

@@ -467,7 +467,7 @@ public class TestDataHandler {
     }
 
     public String getCronTriggerExpressionThatStartsInMinutes(int minutes) {
-        String currentDbTime = getDatabaseDataHandler().getAndStoreCurrentTimeFromDb();
+        String currentDbTime = getDatabaseDataHandler().getAndStoreCurrentUtcDateTimeFromDb();
         String timeThatWillBeInMinutes = utils.getStringDateChanged(currentDbTime, "yyyy-MM-dd HH:mm",
                 "minute", minutes);
         scenarioDataContainer.putValue("newCronDatetime", timeThatWillBeInMinutes);
