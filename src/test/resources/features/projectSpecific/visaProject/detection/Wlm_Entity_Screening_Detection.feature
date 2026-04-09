@@ -18,6 +18,7 @@ Feature: Validate Detection for wlm Entity screening
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
       | Date From | 01/02/2026 |
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value for WLM
     And I select the first available alert on All Alerts Page
     Then I assert field values in score details on Alert Details Page:
