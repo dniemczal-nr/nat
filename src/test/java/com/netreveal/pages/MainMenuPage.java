@@ -16,6 +16,9 @@ import java.util.*;
 
 public class MainMenuPage extends BasePage<MainMenuPage> {
 
+    @FindBy(xpath = "//section[@id = 'mainMenuContainer' and @class='active']")
+    private WebElement menuBarActive;
+
     @FindBy(id = "menu-item.group_work.path:menu-item.all_alerts.path")
     private WebElement groupWorkAllAlerts;
 
@@ -83,7 +86,26 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     }
 
     public void goToMainMenuSection() {
-        new Actions(driver).sendKeys(Keys.chord(Keys.F9)).build().perform();
+        Actions actions = new Actions(driver);
+        int maxTries = 10;
+        int tries = 0;
+
+        while (tries < maxTries) {
+            try {
+                if (utils.isElementPresent(menuBarActive)) {
+                    break;
+                }
+            } catch (Exception e) {
+                logger.error("Menu Items section is not visible");
+            }
+            actions.sendKeys(Keys.chord(Keys.F9)).build().perform();
+            tries++;
+            try {
+                Thread.sleep(250);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
     }
 
     public LoginPage clickOnLogout() {
