@@ -3,13 +3,13 @@
 
 
 @snb_apps_93
-@SSSMP1VUIO-1632Menu
+@SSSMP1VUIO-1362Menu
 @snb_apps_93_2.03.0
 @snb_apps_93_006
 @list_permission
 @SanityMenuItems
 
-Feature: SSSML1VUIO-1632 - PreScreening Supervisor Menu permissions
+Feature: SSSML1VUIO-1362 - PreScreening Supervisor Menu permissions
 
   Background:
     Given I open NetReveal Environment
