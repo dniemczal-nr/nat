@@ -2103,8 +2103,16 @@ public class Utils extends BasePage<Utils> {
 
     public void assertCssClassOnField(String fieldName, String containerId,
             boolean shouldHave, String cssClass) {
-
-        WebElement container = driver.findElement(By.id(containerId));
+        List<WebElement> containerCandidates = driver.findElements(By.id(containerId));
+        if (containerCandidates.isEmpty()) {
+            containerCandidates = driver.findElements(
+                    By.xpath("//*[contains(@id,'" + containerId + "')]"));
+        }
+        if (containerCandidates.isEmpty()) {
+            throw new AssertionError(
+                    String.format("Container '%s' not found on the page.", containerId));
+        }
+        WebElement container = containerCandidates.get(0);
 
         List<WebElement> spanCandidates = container.findElements(
                 By.xpath(".//span[contains(@class,'fieldspan_" + fieldName + "')]"));
@@ -2143,9 +2151,59 @@ public class Utils extends BasePage<Utils> {
             return;
         }
 
+        List<WebElement> highlightedSpans = container.findElements(
+                By.xpath(".//span[normalize-space(.)='" + fieldName + "']"));
+
+        if (!highlightedSpans.isEmpty()) {
+            boolean anyMatches = highlightedSpans.stream()
+                    .anyMatch(s -> hasAnyCssClass(s, cssClass));
+            if (shouldHave && !anyMatches) {
+                throw new AssertionError(String.format(
+                        "Expected CSS class '%s' on text '%s' in container '%s', but it was not found.",
+                        cssClass, fieldName, containerId));
+            }
+            if (!shouldHave && anyMatches) {
+                throw new AssertionError(String.format(
+                        "Expected CSS class '%s' to be absent on text '%s' in container '%s', but it was present.",
+                        cssClass, fieldName, containerId));
+            }
+            return;
+        }
+
+        List<WebElement> pairRightSpans = container.findElements(
+                By.xpath(".//span[contains(@class,'pairRight') and contains(.,'" + fieldName + "')]"));
+
+        if (!pairRightSpans.isEmpty()) {
+            boolean highlightedFragmentFound = false;
+            for (WebElement pairRight : pairRightSpans) {
+                List<WebElement> innerSpans = pairRight.findElements(
+                        By.xpath(".//span[normalize-space(.)='" + fieldName + "']"));
+                for (WebElement inner : innerSpans) {
+                    if (hasAnyCssClass(inner, cssClass)) {
+                        highlightedFragmentFound = true;
+                        break;
+                    }
+                }
+                if (highlightedFragmentFound) {
+                    break;
+                }
+            }
+            if (shouldHave && !highlightedFragmentFound) {
+                throw new AssertionError(String.format(
+                        "Expected CSS class '%s' on text fragment '%s' in container '%s', but it was not found.",
+                        cssClass, fieldName, containerId));
+            }
+            if (!shouldHave && highlightedFragmentFound) {
+                throw new AssertionError(String.format(
+                        "Expected CSS class '%s' to be absent on text fragment '%s' in container '%s', but it was present.",
+                        cssClass, fieldName, containerId));
+            }
+            return;
+        }
+
         throw new AssertionError(
                 String.format("Field '%s' not found in container '%s'. "
-                        + "Tried: span[fieldspan_*], input[@name], key-value table row.",
+                        + "Tried: span[fieldspan_*], input[@name], key-value table row, span[text()], pairRight text fragment.",
                         fieldName, containerId));
     }
 

@@ -618,7 +618,6 @@ public class QueryTeamAlertsPage extends CommonNetRevealPage<QueryTeamAlertsPage
     }
 
 
-
     public boolean isLabelPresent(String label) {
         String path = "//div[contains(@class,'success')]/p[contains(text(),'" + label + "')]";
         return utils.isElementPresent(By.xpath(path));
