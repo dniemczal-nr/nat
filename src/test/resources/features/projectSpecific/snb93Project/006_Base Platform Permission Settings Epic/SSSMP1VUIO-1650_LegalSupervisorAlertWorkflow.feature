@@ -7,7 +7,6 @@
 @snb_apps_93_2.03.0
 @snb_apps_93_006
 
-
 Feature: SSSMP1VUIO-1650-Legal Supervisor Alert Workflow permissions
 
   Background:
