@@ -81,5 +81,5 @@ Feature: SSSMP1VUIO-2446 - Exclusion WF testing for PreScreening
 
     Examples:
       | XML SOAP Message                                      | Domain       | users                   | Name                    | Check Name                                  | Exclusion List                         | Excluded WatchList Entry ID | Excluded ID Number Field | Excluded ID Number    |
-      | PRESCREENING_AML_EXCLUSION_TESTDATA_SOAP.xml          | AML          | aml_supervisor          | SNB AML Supervisor Test | receiver_AMLRestrictedClientsList_na_020019 | Worldcheck PreScreening Exclusion List | AMLEXRESTRICTIDCRTTT        | ID_NUMBER                | AMLEXIDNUMBERBBBBBBB1 |
-      | PRESCREENING_PRESCREENING_EXCLUSION_TESTDATA_SOAP.xml | PreScreening | prescreening_supervisor | Prescreening Supervisor | receiver_OFAC_na_021018                     | Worldcheck PreScreening Exclusion List | 54235                       | ID_NUMBER                | WCEXOFACIDNUMBERQQQQ1 |
+      | PRESCREENING_AML_EXCLUSION_TESTDATA_SOAP.xml          | AML          | aml_supervisor          | SNB AML Supervisor Test | receiver_AMLRestrictedClientsList_na_020019 | Worldcheck PreScreening Exclusion List | AMLEXRESTRICTIDCRTTT        | ID_NUMBER                | AMLEXIDNUMBERNATBBBB1 |
+      | PRESCREENING_PRESCREENING_EXCLUSION_TESTDATA_SOAP.xml | PreScreening | prescreening_supervisor | Prescreening Supervisor | receiver_OFAC_na_021018                     | Worldcheck PreScreening Exclusion List | 54235                       | ID_NUMBER                | WCEXOFACIDNUMBERNATQ1 |
