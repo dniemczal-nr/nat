@@ -7,7 +7,6 @@
 @snb_apps_93_2.03.0
 @snb_apps_93_006
 
-
 Feature: SSSMP1VUIO-1650-Legal Supervisor Alert Workflow permissions
 
   Background:
@@ -206,51 +205,7 @@ Feature: SSSMP1VUIO-1650-Legal Supervisor Alert Workflow permissions
     #  | legal_supervisor  | Request Reject  | Reject Requested   |  W%        |  Legal                   | QuickPay    |
 
 
-  Scenario Outline: 5 - Positive test Reject,Release for Legal Supervisor from Reject Requested, Release Requested status
-    When I log into NetReveal as "admin"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value        |
-      | Alert ID        | <Alerts>     |
-      | Date From       | 01/05/2009   |
-      | Active/Inactive | Active       |
-      | Status          | New          |
-      | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
-    And I select the Alert Details subpage on the Alert Details page
-    And I get Alert ID from main content on Alert Details Page
-    #Execute Assign action
-    And I select key action type: "Assign"
-#    And I select value: "Legal Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%Legal Investigator%" user in "Legal Investigator Group" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page
-    Then I assert that Alert status is "Under Investigation"
-        #MAKING REQUEST RELEASE ACTION ON ALERT
-    And I select key action type: "<Action>"
-    And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%Legal%" user in "Legal Supervisor Group" group on the Search EIM User Page
-    Then I assert that Alert status is "<Status>"
-    Then I am logging out
-    #login as Payment Ops Supervisor
-    When I log into NetReveal as "<users>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I search remembered Alert on All Alerts Page
-    And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait for end of the processing
-    #Assert
-    And I assert that Key Action "<FinalAction>" is present on Alert Details Page
-
-    Examples:
-      | users          | Action          | Status            | FinalAction | Alerts | Domain | DataSource |
-      | legal_supervisor | Request Release | Release Requested | Release     | W%     | Legal    | PreScreening    |
-    #  | legal_supervisor | Request Release | Release Requested | Release     | W%     | Legal    | QuickPay   |
-    #  | legal_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Legal    | QuickPay   |
-
-
-  Scenario Outline: 6 - Positive test Reject for Legal Supervisor from Reject Requested status
+  Scenario Outline: 5 - Positive test Reject for Legal Supervisor from Reject Requested status
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -300,7 +255,7 @@ Feature: SSSMP1VUIO-1650-Legal Supervisor Alert Workflow permissions
       | legal_supervisor | Request Reject | Reject Requested | W%     | Legal    | PreScreening    |
 
 
-  Scenario Outline: 7 - Positive test Release for Legal Supervisor from Release Requested status
+  Scenario Outline: 6 - Positive test Release for Legal Supervisor from Release Requested status
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
