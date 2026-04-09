@@ -4,7 +4,7 @@
 
 @snb_apps_93
 @Permission-OOTB
-@snb_apps_93_1.3.0
+@snb_apps_93_2.03.0
 #moving to 003 for time saving
 @snb_apps_93_003
 
@@ -55,4 +55,5 @@ Feature:  Permissions - 175 - Tasks - Delete Task
       | import_lc_supervisor       |
       | export_lc_investigator     |
       | export_lc_supervisor       |
-      |prescreening_investigator   |
+      | prescreening_investigator  |
+      | prescreening_supervisor    |

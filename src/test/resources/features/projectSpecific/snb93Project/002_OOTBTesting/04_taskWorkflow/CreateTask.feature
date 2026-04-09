@@ -4,7 +4,7 @@
 
 @snb_apps_93
 @Permission-OOTB
-@snb_apps_93_1.3.0
+@snb_apps_93_2.03.0
 #moving to 003 for time saving
 
 Feature:  OOTB - Tasks - Create Task
@@ -51,4 +51,5 @@ Feature:  OOTB - Tasks - Create Task
       | export_lc_investigator     |
       | import_lc_supervisor       |
       | export_lc_supervisor       |
-      |prescreening_investigator   |
+      | prescreening_investigator  |
+      | prescreening_supervisor    |

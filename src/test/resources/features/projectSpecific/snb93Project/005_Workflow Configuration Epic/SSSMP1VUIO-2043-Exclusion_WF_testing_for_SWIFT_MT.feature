@@ -22,14 +22,14 @@ Feature: SSSMP1VUIO-2043-Exclusion WF testing for SWIFT-MT
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field                      | value                    |
-      | Date From                  | <today>                  |
-      | Active/Inactive            | Active                   |
-      | Status                     | New                      |
-      | Data Source                | SWIFT                    |
-      | Type/Sub-Type              | Payment Operations       |
-      | Message ID                 | remembered               |
-      | Unique Message Reference   | SSSMP1VUIO-2043_#1#2#3#  |
+      | field                    | value                   |
+      | Date From                | <today>                 |
+      | Active/Inactive          | Active                  |
+      | Status                   | New                     |
+      | Data Source              | SWIFT                   |
+      | Type/Sub-Type            | Payment Operations      |
+      | Message ID               | remembered              |
+      | Unique Message Reference | SSSMP1VUIO-2043_#1#2#3# |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I filter results by "Check Name" column with "<check>" value
     And I select first matching Alert checkbox on Alert Details Page
@@ -60,7 +60,7 @@ Feature: SSSMP1VUIO-2043-Exclusion WF testing for SWIFT-MT
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     And I click on link with text: "SNB Internal Exclusion List"
-
+    Then I confirm the indexing of "SNB Internal Exclusion List" is finished
     #Ensure that the Exclusion List has been “re-indexed”
     And I click element by id: "sys_wlm_section_SearchIndexestab"
     And I see value: "TODAYS_DATE.*" in column: "Last Build Time" in row: "1" in section name: "Search Indexes"
@@ -87,5 +87,5 @@ Feature: SSSMP1VUIO-2043-Exclusion WF testing for SWIFT-MT
 
 
     Examples:
-      | users                  | name                                        | check                    | action  | auditFromStatus  | auditToStatus | reason                        |
-      | payment_ops_supervisor | SNB Payment Operations Supervisor Test User | 50_SNBInternalList_na    | Exclude | New              | New           | Match added to Exclusion List |
+      | users                  | name                                        | check                 | action  | auditFromStatus | auditToStatus | reason                        |
+      | payment_ops_supervisor | SNB Payment Operations Supervisor Test User | 50_SNBInternalList_na | Exclude | New             | New           | Match added to Exclusion List |

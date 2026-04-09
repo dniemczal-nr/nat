@@ -66,6 +66,7 @@ Background:
       | export_lc_investigator       |
       | export_lc_supervisor         |
       | prescreening_investigator    |
+      | legal_supervisor             |
 
 
   Scenario: Test for Query Team User

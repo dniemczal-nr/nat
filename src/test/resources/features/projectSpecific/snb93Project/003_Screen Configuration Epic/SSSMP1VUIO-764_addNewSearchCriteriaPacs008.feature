@@ -8,7 +8,8 @@
 @snb_apps_93_003
 @myalertsanity
 
-Feature: SSSMP1VUIO-764-Ensure Pacs008 search criteria are added and mapped correctly
+
+Feature: SSSMP1VUIO-764/SSSMP1VUIO-2697-Ensure Pacs008 search criteria are added and mapped correctly
 
   Background:
     Given I open NetReveal Environment
@@ -106,3 +107,56 @@ Feature: SSSMP1VUIO-764-Ensure Pacs008 search criteria are added and mapped corr
     Examples:
       | users |
       | admin |
+
+  Scenario: 3-Prepare test message
+
+    When I send messages via SOAP API from files and return with "HIT"
+      | NUSUK_AML_TESTDATA_SOAP_2697.xml |
+
+  Scenario Outline: 3-SNB Attributes test on Group Work All Alerts
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field                           | value                            |
+      | Date From                       | 04/03/2026                       |
+      | Requester Name                  | <Requester Name>                 |
+      | Receiver Name                   | <Receiver Name>                  |
+      | Requester Account Number - IBAN | <Requester Account Number - IBAN>|
+      | Receiver Account Number - IBAN  | <Receiver Account Number - IBAN> |
+      | Amount Between                  | <Amount Between>                 |
+      | Unique Message Reference        | NoeInd#2697                      |
+    And I select value: "PLN – Zloty" from dropdown list with name: "AT_TXN_CURRENCY"
+    Then I select the first not locked Wlm Alert on the All Alerts Page
+     And I wait for end of the processing
+#    MAKING ASSIGN ACTION ON ALERT
+    And I select key action type: "Assign"
+    And I search and select for "%System User%" user in "AML Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    Then I am logging out
+
+    Examples:
+      | users | Requester Name      | Requester Account Number - IBAN | Receiver Name                | Receiver Account Number - IBAN     | Amount Between |
+      | admin | Yaro-testing-Nusuk  | 01111256555                     |  RECIPIENT_NAME_4eabcb038052 | AMLMSWIFTAcc9999999999999999999999 | 10             |
+
+  Scenario Outline: 4-SNB Attributes test on My Work My Active Alerts
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I am providing and submitting a search criteria on My Alerts:
+      | field                           | value                            |
+      | Date From                       | 04/03/2026                       |
+      | Requester Name                  | <Requester Name>                 |
+      | Receiver Name                   | <Receiver Name>                  |
+      | Requester Account Number - IBAN | <Requester Account Number - IBAN>|
+      | Receiver Account Number - IBAN  | <Receiver Account Number - IBAN> |
+      | Amount Between                  | <Amount Between>                 |
+      | Unique Message Reference        | NoeInd#2697                      |
+    And I select value: "PLN – Zloty" from dropdown list with name: "AT_TXN_CURRENCY"
+    Then I select the first not locked Wlm Alert on the All Alerts Page
+    Then I am logging out
+
+    Examples:
+      | users | Requester Name      | Requester Account Number - IBAN | Receiver Name                | Receiver Account Number - IBAN     | Amount Between |
+      | admin | Yaro-testing-Nusuk  | 01111256555                     |  RECIPIENT_NAME_4eabcb038052 | AMLMSWIFTAcc9999999999999999999999 | 10             |

@@ -1486,6 +1486,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 }
                 WebElement cell = rows.get(rowIdx).findElement(By.xpath("./td[" + columnIndex + "]"));
                 String actualValue = cell.getText().trim();
+                logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: section='{}', column='{}', row='{}', actualValue='{}'",
+                        sectionName, columnName, rowNumber, actualValue);
                 try {
                     String resolvedExpectedValue = utils.getOrConvertValue(expectedValue);
                     if (resolvedExpectedValue.contains("TODAYS_DATE")) {
@@ -1493,11 +1495,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                         String today = LocalDate.now().format(formatter);
                         resolvedExpectedValue = resolvedExpectedValue.replace("TODAYS_DATE", today);
                     }
+                    logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: expectedRaw='{}', expectedResolved='{}'",
+                            expectedValue, resolvedExpectedValue);
                     if (resolvedExpectedValue.contains(".*") || resolvedExpectedValue.contains(".+") || resolvedExpectedValue.contains("\\d") || resolvedExpectedValue.contains("[") || resolvedExpectedValue.contains("(")) {
                         Assertions.assertThat(actualValue).matches(resolvedExpectedValue);
                     } else {
                         Assertions.assertThat(actualValue).isEqualTo(resolvedExpectedValue);
                     }
+                    logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: PASSED - actual='{}' matched expected='{}'",
+                            actualValue, expectedValue);
                 } catch (NoSuchFieldException e) {
                     throw new RuntimeException("Variable not found for expected value: " + expectedValue, e);
                 }
@@ -2076,67 +2082,81 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @Then("^I see the following values in field-value pairs in table with id \"([^\"]*)\"$")
     public void iSeeTheFollowingValuesInFieldValuePairsInTableWithId(String tableId, DataTable dataTable) {
         WebElement table = driver.findElement(By.id(tableId));
-        List<WebElement> rows = table.findElements(By.xpath(".//tbody/tr"));
-
-        // Normalize function
-        java.util.function.Function<String, String> norm = s ->
-                s == null ? "" : s.trim().replaceAll("\\s+", " ");
-
-        List<Map.Entry<String, String>> actualPairs = new ArrayList<>();
-        for (WebElement row : rows) {
-            List<WebElement> cells = row.findElements(By.tagName("td"));
-            if (cells.size() < 2) {
-                continue; // skip header or malformed rows
-            }
-            String key = norm.apply(cells.get(0).getText());
-            String value = norm.apply(cells.get(1).getText());
-            // skip header row if present
-            if (key.equalsIgnoreCase("Name") && value.equalsIgnoreCase("Value")) {
-                continue;
-            }
-            actualPairs.add(new AbstractMap.SimpleEntry<>(key, value));
-        }
+        List<Map.Entry<String, String>> actualPairs = utils.extractNormalizedPairsFromTableElement(table);
 
         List<Map.Entry<String, String>> expectedPairs = new ArrayList<>();
-        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
-        for (Map<String, String> pair : expected) {
-            // Accept both "Name"/"Value" and "Expected Key"/"Expected Value" as column headers
-            String key = pair.containsKey("Name") ? pair.get("Name") : pair.getOrDefault("Expected Key", "");
-            String value = pair.containsKey("Value") ? pair.get("Value") : pair.getOrDefault("Expected Value", "");
-            expectedPairs.add(new AbstractMap.SimpleEntry<>(
-                    norm.apply(key),
-                    norm.apply(value)
-            ));
+        for (Map<String, String> row : dataTable.asMaps()) {
+            String key   = row.containsKey("Name") ? row.get("Name") : row.getOrDefault("Expected Key", "");
+            String value = row.containsKey("Value") ? row.get("Value") : row.getOrDefault("Expected Value", "");
+            expectedPairs.add(new AbstractMap.SimpleEntry<>(Utils.normalizeText(key), Utils.normalizeText(value)));
         }
 
-        // Count expected and actual occurrences for each key-value pair
-        Map<Map.Entry<String, String>, Integer> expectedCounts = new HashMap<>();
-        for (Map.Entry<String, String> pair : expectedPairs) {
-            expectedCounts.put(pair, expectedCounts.getOrDefault(pair, 0) + 1);
-        }
-        Map<Map.Entry<String, String>, Integer> actualCounts = new HashMap<>();
-        for (Map.Entry<String, String> pair : actualPairs) {
-            actualCounts.put(pair, actualCounts.getOrDefault(pair, 0) + 1);
+        final Map<Map.Entry<String, String>, Integer> expectedCounts = utils.countOccurrences(expectedPairs);
+        final Map<Map.Entry<String, String>, Integer> actualCounts   = utils.countOccurrences(actualPairs);
+
+        // ── DEBUG: what is actually on screen ────────────────────────────────
+        System.out.println("\n══ TABLE DEBUG [" + tableId + "] ══════════════════════════════");
+        System.out.println("   Rows on screen (" + actualPairs.size() + "):");
+        for (Map.Entry<String, String> p : actualPairs) {
+            System.out.println("     [" + p.getKey() + "] = [" + p.getValue() + "]");
         }
 
-        StringBuilder missingReport = new StringBuilder();
-        boolean allPresent = true;
+        // ── DEBUG: what the feature file expects ──────────────────────────────
+        System.out.println("   Expected in feature file (" + expectedPairs.size() + "):");
+        for (Map.Entry<String, String> p : expectedPairs) {
+            System.out.println("     [" + p.getKey() + "] = [" + p.getValue() + "]");
+        }
 
+        // ── DEBUG: pairs expected but MISSING on screen ───────────────────────
+        List<String> missingOnScreen = new ArrayList<>();
         for (Map.Entry<Map.Entry<String, String>, Integer> entry : expectedCounts.entrySet()) {
-            int actualCount = actualCounts.getOrDefault(entry.getKey(), 0);
-            if (actualCount < entry.getValue()) {
-                allPresent = false;
-                missingReport.append(
-                        String.format("Pair [%s=%s] expected %d time(s), but found %d time(s).\n",
-                                entry.getKey().getKey(), entry.getKey().getValue(), entry.getValue(), actualCount
-                        ));
+            int found = actualCounts.getOrDefault(entry.getKey(), 0);
+            if (found < entry.getValue()) {
+                missingOnScreen.add("  MISSING ON SCREEN  key=[" + entry.getKey().getKey()
+                        + "] value=[" + entry.getKey().getValue()
+                        + "] expected=" + entry.getValue() + "x found=" + found + "x");
             }
         }
 
-        System.out.println("Actual: " + actualPairs);
-        System.out.println("Expected: " + expectedPairs);
+        // ── DEBUG: pairs on screen but NOT in feature file ────────────────────
+        List<String> unexpectedOnScreen = new ArrayList<>();
+        for (Map.Entry<Map.Entry<String, String>, Integer> entry : actualCounts.entrySet()) {
+            int expected = expectedCounts.getOrDefault(entry.getKey(), 0);
+            if (expected == 0) {
+                unexpectedOnScreen.add("  ON SCREEN BUT NOT IN FEATURE  key=[" + entry.getKey().getKey()
+                        + "] value=[" + entry.getKey().getValue() + "]");
+            }
+        }
 
-        assertTrue("The following expected pairs are missing or under-represented in the table:\n" + missingReport, allPresent);
+        if (!missingOnScreen.isEmpty()) {
+            System.out.println("   ❌ Pairs expected but MISSING on screen:");
+            missingOnScreen.forEach(System.out::println);
+        }
+        if (!unexpectedOnScreen.isEmpty()) {
+            System.out.println("   ⚠️  Pairs on screen but NOT in feature file (possible typo in feature?):");
+            unexpectedOnScreen.forEach(System.out::println);
+        }
+        if (missingOnScreen.isEmpty() && unexpectedOnScreen.isEmpty()) {
+            System.out.println("   ✅ All pairs match.");
+        }
+        System.out.println("══════════════════════════════════════════════════════════════\n");
+        // ─────────────────────────────────────────────────────────────────────
+
+        StringBuilder failMessage = new StringBuilder();
+        if (!missingOnScreen.isEmpty()) {
+            failMessage.append("❌ Pairs expected in feature file but MISSING on screen:\n");
+            missingOnScreen.forEach(line -> failMessage.append(line).append("\n"));
+        }
+        if (!unexpectedOnScreen.isEmpty()) {
+            if (!failMessage.isEmpty()) {
+                failMessage.append("\n");
+            }
+            failMessage.append("⚠️  Pairs found on screen but NOT in feature file (typo in feature file?):\n");
+            unexpectedOnScreen.forEach(line -> failMessage.append(line).append("\n"));
+        }
+        if (!failMessage.isEmpty()) {
+            assertTrue(failMessage.toString(), false);
+        }
     }
 
     @Then("^I see the following values in field-value pairs in Lists section$")
@@ -2828,8 +2848,38 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
         String xpath = String.format(".//input[@name='%s']", fieldName);
         WebElement dateField = driver.findElement(By.xpath(xpath));
+
+        String valueBefore = dateField.getAttribute("value");
+        logger.debug("DEBUG iSetTodayDateForFieldWithName: field='{}', valueBefore='{}', todayDate='{}'",
+                fieldName, valueBefore, todayDate);
+
         dateField.clear();
+        String valueAfterClear = dateField.getAttribute("value");
+        logger.debug("DEBUG iSetTodayDateForFieldWithName: field='{}', valueAfterClear='{}'",
+                fieldName, valueAfterClear);
+
         dateField.sendKeys(todayDate);
+        String valueAfterSendKeys = dateField.getAttribute("value");
+        logger.debug("DEBUG iSetTodayDateForFieldWithName: field='{}', valueAfterSendKeys='{}'",
+                fieldName, valueAfterSendKeys);
+
+        dateField.sendKeys(Keys.TAB);
+        String valueAfterTab = dateField.getAttribute("value");
+        logger.debug("DEBUG iSetTodayDateForFieldWithName: field='{}', valueAfterTab='{}'",
+                fieldName, valueAfterTab);
+
+        if (!todayDate.equals(valueAfterTab)) {
+            logger.error("DEBUG iSetTodayDateForFieldWithName: VERIFICATION FAILED for field='{}' - "
+                            + "expected='{}', valueAfterClear='{}', valueAfterSendKeys='{}', valueAfterTab='{}'",
+                    fieldName, todayDate, valueAfterClear, valueAfterSendKeys, valueAfterTab);
+            throw new AssertionError(String.format(
+                    "Field '%s': expected date '%s' but field contains '%s' after sendKeys+TAB. "
+                    + "[valueBefore='%s', valueAfterClear='%s', valueAfterSendKeys='%s']",
+                    fieldName, todayDate, valueAfterTab,
+                    valueBefore, valueAfterClear, valueAfterSendKeys));
+        }
+        logger.debug("DEBUG iSetTodayDateForFieldWithName: VERIFICATION PASSED - field='{}', value='{}'",
+                fieldName, valueAfterTab);
     }
 
     @When("^I set \"(.*)\" date for field name: \"(.*)\"$")
@@ -2838,6 +2888,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement dateField = driver.findElement(By.xpath(xpath));
         dateField.clear();
         dateField.sendKeys(dateToSet);
+        dateField.sendKeys(Keys.TAB);
     }
 
     @When("^I assert that due date available in Audit Log$")
@@ -3118,6 +3169,21 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertTrue("The following expected pairs are missing or under-represented in the table:\n" + missingReport, allPresent);
     }
 
+    @Then("^I verify that value cell for key \"([^\"]*)\" in table \"([^\"]*)\" (has|does not have) CSS class \"([^\"]*)\"$")
+    public void iVerifyThatValueCellForKeyInTableHasOrNotCssClass(
+            String keyText, String tableId, String hasOrNot, String cssClass) {
+        WebElement table = utils.assertTableExistsAndGetElement(tableId);
+        WebElement row = utils.getRowByKeyInTable(table, keyText, tableId);
+        WebElement valueCell = utils.getValueCellFromRow(row, keyText, tableId);
+        utils.assertCssClass(valueCell, cssClass, "has".equals(hasOrNot), keyText, tableId);
+    }
+
+    @Then("^I verify CSS class \"([^\"]*)\" on field \"([^\"]*)\" in container \"([^\"]*)\" (is present|is not present)$")
+    public void iVerifyCssClassOnFieldInContainer(
+            String cssClass, String fieldName, String containerId, String presentOrNot) {
+        boolean shouldHave = "is present".equals(presentOrNot);
+        utils.assertCssClassOnField(fieldName, containerId, shouldHave, cssClass);
+    }
 }
 
 

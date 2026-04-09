@@ -4,7 +4,7 @@
 
 @snb_apps_93
 @Permission-OOTB
-@snb_apps_93_1.3.0
+@snb_apps_93_2.03.0
 @snb_apps_93_002
 
 Feature:  OOTB - Mass Actions - Add Note, Task, Email, Notification and Export CSV
@@ -58,5 +58,6 @@ And I change search view to "Watch List Manager" on All Alerts Page
       | export_lc_investigator      |
       | export_lc_supervisor        |
       | prescreening_investigator   |
+      | prescreening_supervisor     |
 
 
