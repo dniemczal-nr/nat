@@ -1,4 +1,4 @@
-#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-1632 -Dheadless=false
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-1362 -Dheadless=false
 
 
 
@@ -8,7 +8,7 @@
 @snb_apps_93_006
 
 
-Feature: SSSMP1VUIO-1362 - PreSCreening Supervisor Alert Workflow permissions
+Feature: SSSMP1VUIO-1362 - PreScreening Supervisor Alert Workflow permissions
 
   Background:
     Given I open NetReveal Environment

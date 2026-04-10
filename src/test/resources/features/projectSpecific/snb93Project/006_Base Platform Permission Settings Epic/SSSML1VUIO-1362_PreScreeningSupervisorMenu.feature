@@ -1,4 +1,4 @@
-#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-1650Menu -Dheadless=false
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-1362Menu -Dheadless=false
 
 
 
@@ -9,7 +9,7 @@
 @list_permission
 @SanityMenuItems
 
-Feature: SSSML1VUIO-1362 - PreScreening Supervisor Menu permissions
+Feature: SSSML1VUIO-1362-PreScreening Supervisor Menu permissions
 
   Background:
     Given I open NetReveal Environment
