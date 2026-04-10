@@ -3,15 +3,14 @@
 @NetReveal
 @NetRevealSanity
 @NetRevealLogin
-@TC_3382
+@TC_3478
 @SunlifeRegression
 
-Feature: Validation of Test Cases for Rule 135150 - Field: str.transaction.completingActions.details.referenceNumberOtherRelatedNumber
-
+Feature: Validate that Rule 135751 - Field:str.transaction.completingActions.beneficiaries.entityDetails.address.streetAddress
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Validation of Test Cases for Rule 135150 - Field: str.transaction.completingActions.details.referenceNumberOtherRelatedNumber
+  Scenario Outline: Validate that Rule 135751 is triggered when Street address
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->FINTRAC STR Home"
@@ -26,10 +25,10 @@ Feature: Validation of Test Cases for Rule 135150 - Field: str.transaction.compl
     And I click on Edit Transaction linked to Disclosure
     And I click on Completing Action
     And I click on Edit for Completing Action
-    And I click on Edit for Involvement
-    And I enter value: "Lorem ipsum dolor sit ametAenean commodo ligula eget dolor. Aenean ma" to text field: "IDENTITY_NUM"
+    And I click on Edit for Beneficiary Info
+    And I enter value: "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvw" to text field: "STREET_ADDRESS"
     And I click button with label: "Validate and Save"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
+    Then I see warning containing message: "CFG-10059 - There were validation errors, see below."
     When I am logging out
     Then I assert that I am on the NetReveal LoginPage
 

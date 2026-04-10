@@ -689,10 +689,27 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I click on Edit Transaction 2 linked to Disclosure")
+    public void iClickOnEditTransaction2LinkedToDisclosure() throws Throwable {
+        By elementXpath =
+                By.xpath("//tr [contains(@id,'OPE_SLCSI04_SLF0200022')]/td[contains(@class,' EDIT_IMG_SRC')]/a");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+        iWaitForProcessingEnd();
+    }
+
+
     @When("^I click on Edit for Completing Action")
     public void iClickOnEditForCompletingAction() throws Throwable {
         By elementXpath =
                 By.xpath("//tr [contains(@id,'DSTR_Txn_CompletActionrow0')]/td[contains(@class,'cell_DSTR_Edit_Txn_CompleteAction')]/a");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I click on Edit for Starting Action")
+    public void iClickOnEditForStartingAction() throws Throwable {
+        By elementXpath =
+                By.xpath("//tr [contains(@id,'DSTR_TxnStartActionListrow0')]/td[contains(@class,'cell_DSTR_Edit_Txn_StartAction')]/a");
         waits.waitForElementToBeClickableAndClick(elementXpath);
         iWaitForProcessingEnd();
     }
@@ -709,6 +726,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iClickOnEditForBeneficiaryInfo() throws Throwable {
         By elementXpath =
                 By.xpath("//tr [contains(@id,'DSTR_SA_Add_Beneficiaryrow0')]/td[contains(@class,'cell_DSTR_Edit_Conductor_1')]/a");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I click on Edit for Conductor Info")
+    public void iClickOnEditForConductorInfo() throws Throwable {
+        By elementXpath =
+                By.xpath("//tr [contains(@id,'DSTR_SA_Add_Conductor_Inforow0')]/td[contains(@class,'cell_DSTR_Edit_Conductor')]/a");
         waits.waitForElementToBeClickableAndClick(elementXpath);
         iWaitForProcessingEnd();
     }
