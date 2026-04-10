@@ -36,6 +36,7 @@ Feature: SSSMP1VUIO-673 SWIFTMX pacs.004.001.11 Alert (status from New-to-Releas
     And I click element by id: "WLM_SwiftMessageInfo_EimInt_GTtab"
     Then I see the following values in field-value pairs in table with id "WLM_SwiftMessageInfo_EimInt_GT"
       | Expected Key                                 | Expected Value                           |
+      | header_msg_id                                | SSSMP1VUIO-673-UNIQUE                    |
       | instructing_reimbursement_agent_acc_currency | SAR                                      |
       | instructing_reimbursement_agent_account      | SAINSTG12345                             |
       | instructing_reimbursement_agent_account      | INSTG-PRXY-001                           |
@@ -219,7 +220,6 @@ Feature: SSSMP1VUIO-673 SWIFTMX pacs.004.001.11 Alert (status from New-to-Releas
       | original_debtor_name                         | OrgnlDbtrAgt FinInst                     |
       | original_debtor_name                         | OrgnlDbtrAgt Branch                      |
       | original_debtor_name                         | OrgnlDbtrAgtAcct Name                    |
-      | other_field_values                           | SSSMP1VUIO-673-UNIQUE                    |
       | other_field_values                           | 2025-06-25T06:59:00                      |
       | other_field_values                           | 1                                        |
       | other_field_values                           | CLRG                                     |
