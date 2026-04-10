@@ -1,29 +1,209 @@
-#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-2678 -Dheadless=false
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-938 -Dheadless=false
 
 
 @snb_apps_93
-@snb_apps_93_2.3.0
-@SSSMP1VUIO-2678
+@snb_apps_93_1.9.0
+@SSSMP1VUIO-938
 @snb_apps_93_002
 @snb_apps_93_mqe2e
 
-Feature: SSSMP1VUIO - 2678 High Level e2e testing of PreScreening message processing
+Feature: SSSMP1VUIO-938 SARIEMX camt.029.001.06 Alert (status from New-to-Release)
 
   Background:
     Given I open NetReveal Environment
 
   Scenario: Prepare test message
-    When I send SOAP message from files to "RT2" and expect "STOP_TRANS" aligned with "N" result
-      | PRESCREENING_AML_2RESPONSE_Y_TESTDATA_SOAP_RT2.xml |
+    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+      | SSSMP1VUIO-938_camt.029_testMessage_SOAP.xml |
 
-  Scenario: Prepare test message
-    When I send SOAP message from files to "RT2" and expect "code" aligned with "HIT" result
-      | PRESCREENING_AML_2RESPONSE_Y_TESTDATA_SOAP_RT2.xml |
+  Scenario Outline: Test Alert from Hit New to Releaseed
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value                                                             |
+      | Date From       | <today>                                                           |
+      | Active/Inactive | Active                                                            |
+      | Status          | New                                                               |
+      | Data Source     | SarieMX                                                           |
+      | Type/Sub-Type   | Payment Operations                                                |
+      | Detection Check | other_field_values against Worldcheck Sanctions SARIE List (Name) |
+    And I filter results by "Realtime Message ID" column with "SSSMP1VUIO-938%" value
+    Then I select the first not locked Wlm Alert on the All Alerts Page
+    #Check the Parsed Field section
+    And I click element by id: "WLM_SwiftMessageInfo_EimInt_GTtab"
+    Then I see the following values in field-value pairs in table with id "WLM_SwiftMessageInfo_EimInt_GT"
+      | Expected Key                                 | Expected Value                   |
+      | instructing_reimbursement_agent_address_ctry | DE                               |
+      | instructing_reimbursement_agent_bic11        | INSTGREIMB3                      |
+      | instructing_reimbursement_agent_bic6         | INSTGR                           |
+      | instructing_reimbursement_agent_bic8         | INSTGREI                         |
+      | instructing_reimbursement_agent_iso2         | GR                               |
+      | instructing_reimbursement_agent_name         | InstgReimb FININST               |
+      | instructing_reimbursement_agent_name         | InstgReimb Branch                |
+      | instructed_reimbursement_agent_address_ctry  | FR                               |
+      | instructed_reimbursement_agent_bic11         | INSTDREIMB2                      |
+      | instructed_reimbursement_agent_bic6          | INSTDR                           |
+      | instructed_reimbursement_agent_bic8          | INSTDREI                         |
+      | instructed_reimbursement_agent_iso2          | DR                               |
+      | instructed_reimbursement_agent_name          | InstReimb FININST                |
+      | instructed_reimbursement_agent_name          | InstReimb Branch                 |
+      | ultimate_debtor_address_ctry                 | OM                               |
+      | ultimate_debtor_bic11                        | ULTMDEBTAGT                      |
+      | ultimate_debtor_bic6                         | ULTMDE                           |
+      | ultimate_debtor_bic8                         | ULTMDEBT                         |
+      | ultimate_debtor_iso2                         | DE                               |
+      | ultimate_debtor_name                         | Ultimate Debtor Agent            |
+      | ultimate_debtor_name                         | Ultimate Debtor Agent Branch     |
+      | debtor_acc_name                              | Debtor Account Name              |
+      | debtor_address_ctry                          | AE                               |
+      | debtor_agent_acc_name                        | Debtor Agent Account Name        |
+      | debtor_bic11                                 | DEBTAGT1XXX                      |
+      | debtor_bic6                                  | DEBTAG                           |
+      | debtor_bic8                                  | DEBTAGT1                         |
+      | debtor_iso2                                  | AG                               |
+      | debtor_name                                  | DebtAgt1 FININST                 |
+      | debtor_name                                  | DebtAgt1 Branch                  |
+      | creditor_acc_name                            | Creditor Account Name            |
+      | creditor_address_ctry                        | SA                               |
+      | creditor_bic11                               | CREDAGT1XXX                      |
+      | creditor_bic6                                | CREDAG                           |
+      | creditor_bic8                                | CREDAGT1                         |
+      | creditor_iso2                                | AG                               |
+      | creditor_name                                | CredAgt1 FININST                 |
+      | creditor_name                                | CredAgt1 Branch                  |
+      | creditor_name                                | Creditor Agent Account Name      |
+      | ultimate_creditor_address_ctry               | QA                               |
+      | ultimate_creditor_bic11                      | ULTMCREDAGT                      |
+      | ultimate_creditor_bic6                       | ULTMCR                           |
+      | ultimate_creditor_bic8                       | ULTMCRED                         |
+      | ultimate_creditor_iso2                       | CR                               |
+      | ultimate_creditor_name                       | Ultimate Creditor Agent          |
+      | ultimate_creditor_name                       | Ultimate Creditor Agent Branch   |
+      | 3rd_reimbursement_agent_address_ctry         | GB                               |
+      | 3rd_reimbursement_agent_bic11                | BICREIMB1XX                      |
+      | 3rd_reimbursement_agent_bic6                 | BICREI                           |
+      | 3rd_reimbursement_agent_bic8                 | BICREIMB                         |
+      | 3rd_reimbursement_agent_iso2                 | EI                               |
+      | original_creditor_name                       | Orig Creditor Agent FinInst      |
+      | original_creditor_name                       | Orig Creditor Agent Branch       |
+      | original_creditor_name                       | Orig Creditor Agent Account Name |
+      | original_debtor_acc_name                     | Orig Debtor Account Name         |
+      | original_debtor_name                         | Orig Debtor Name                 |
+      | original_debtor_name                         | Orig Debtor Contact Name         |
+      | original_debtor_name                         | Orig Debtor Agent FinInst        |
+      | original_debtor_name                         | Orig Debtor Agent Branch         |
+      | other_field_values                           | ORIGINAL-GRP-ID-123              |
+      | other_field_values                           | INSTRID123                       |
+      | other_field_values                           | E2EID123                         |
+      | other_field_values                           | UETR-456789                      |
+      | other_field_values                           | ThrdRmbrAg1 FININST              |
+      | other_field_values                           | NATIONAL LIBERATION ARMY         |
+      | other_field_values                           | OTHERCREDAGT123                  |
+      | other_field_values                           | Creditor Main Name               |
+      | other_field_values                           | Creditor Contact Name            |
+      | other_field_values                           | SA                               |
+      | other_field_values                           | CREDANYBIC123                    |
+      | other_field_values                           | CREDITORACC456                   |
+      | other_field_values                           | OTHERDEBTAGT456                  |
+      | other_field_values                           | Debtor Main Name                 |
+      | other_field_values                           | Debtor Contact Name              |
+      | other_field_values                           | AE                               |
+      | other_field_values                           | DEBTANYBIC456                    |
+      | other_field_values                           | DEBTORACC789                     |
+      | other_field_values                           | Orig Debtor Agent Account Name   |
+      | other_field_values                           | QA                               |
+      | other_field_values                           | ULTCREDITORBIC001                |
+      | other_field_values                           | UltimateCreditorName             |
+      | other_field_values                           | UltCreditorContact               |
+      | other_field_values                           | OM                               |
+      | other_field_values                           | ULTDEBTORBIC005                  |
+      | other_field_values                           | UltimateDebtorName               |
+      | other_field_values                           | UltDebtorContact                 |
+      | other_field_values                           | EUR                              |
+      | other_field_values                           | 1000.00                          |
+      | other_field_values                           | 2025-06-15                       |
+      | other_field_values                           | Settle Account Name              |
 
-  Scenario: Prepare test message
-    When I send SOAP message from files to "RT2" and expect "MATCH_ALG" aligned with "FUZZY" result
-      | PRESCREENING_AML_2RESPONSE_Y_TESTDATA_SOAP_RT2.xml |
+    #Execute Assign action
 
-  Scenario: Prepare test message
-    When I send SOAP message from files to "RT2" and expect "MessageId" aligned with "PRESCREENING_AML_RT2" result
-      | PRESCREENING_AML_2RESPONSE_Y_TESTDATA_SOAP_RT2.xml |
+    And I select key action type: "Assign"
+    And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Alert status is "Under Investigation"
+
+    # Request Escalation action
+
+
+    And I wait here for: "2" seconds
+    And I select key action type: "Request Escalation"
+    And I select value: "Require Compliance Investigation" from dropdown list with name: "REASON_CODE"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I select value: "Payment Operations Supervisor Group" from dropdown list with name: "GROUP_ID"
+    And I click button with label: "Search"
+    And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
+    And I assert that Alert status is "Escalation Requested"
+
+    # Escalate to Compliance action
+
+
+    And I wait here for: "2" seconds
+    And I select key action type: "Escalate to Compliance"
+    And I select value: "More Investigation Required" from dropdown list with name: "REASON_CODE"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I select value: "Compliance Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I click button with label: "Search"
+    And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
+    And I assert that Alert status is "Compliance Confirmation"
+
+    # Compliance Request Release action
+
+
+    And I wait here for: "2" seconds
+    And I select key action type: "Compliance Request Release"
+    And I select value: "Others" from dropdown list with name: "REASON_CODE"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I select value: "Compliance Supervisor Group" from dropdown list with name: "GROUP_ID"
+    And I click button with label: "Search"
+    And I search and select for "%System%" user in "Compliance Supervisor Group" group on the Search EIM User Page
+    And I assert that Alert status is "Release Requested"
+
+    #Execute Release action
+
+
+    And I wait here for: "2" seconds
+    And I select key action type: "Release"
+    And I see following values in dropdown field
+      | VALUE                                                   | DROPDOWN FIELD NAME |
+      | No concern after reviewing the provided information     | REASON_CODE         |
+      | No match between the watchperson and the party involved | REASON_CODE         |
+      | No sanctions concern                                    | REASON_CODE         |
+      | Others                                                  | REASON_CODE         |
+    And I select value: "Others" from dropdown list with name: "REASON_CODE"
+    And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNext__EIM_Comment"
+    And I click radio button with label: "Stay on this alert"
+    And I click button with label: "Save"
+    And I wait for end of the processing
+    And I click button with label: "Confirm"
+    And I assert that Alert status is "Released"
+
+    #Audit log verification
+
+    And I navigate to "Audit Log" tab on TF Alert Details Page
+    Then I assert that following action: "<Action>" is present on Alert Audit Log page
+    Then I assert that following comment: "<Comment>" is present on Alert Audit Log page
+    Then I assert that following from status: "<AuditFromStatus>" is present on Alert Audit Log page
+    Then I assert that following to status: "<AuditToStatus>" is present on Alert Audit Log page
+    Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
+    Then I assert that following domain: "<Domain>" is present on Alert Audit Log page
+
+    #Check second response after alert is Released
+
+    And I wait for end of the processing
+    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+    And I save the response to file "testFiles/MxMessages/938secondResponse.xml.out"
+    And I read the checks from the response file and confirm DISAPPROVED for second <value> tags "testFiles/MxMessages/938secondResponse.xml.out"
+    Examples:
+      | users | Action  | Comment          | AuditFromStatus   | AuditToStatus | Reason | Domain     |
+      | admin | Release | Autotest Comment | Release Requested | Released      | Others | Compliance |
