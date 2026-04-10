@@ -552,6 +552,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void fillFraudPaymentViewSearchCriteria(AllAlerts allAlerts, List<Map<String, String>> mapList) {
+        expandSupplementaryAttributesLabelForPfView();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
@@ -800,6 +801,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         if (!activeFlag.isDisplayed()) {
             waits.waitForElementToBeClickableAndClick(supplementaryAttributesLabel);
             waits.waitForElementVisibility(activeFlag);
+        }
+    }
+
+    private void expandSupplementaryAttributesLabelForPfView() {
+        if (!typeSubTypeDropDown.isDisplayed()) {
+            waits.waitForElementToBeClickableAndClick(supplementaryAttributesLabel);
+            waits.waitForElementVisibility(typeSubTypeDropDown);
         }
     }
 
