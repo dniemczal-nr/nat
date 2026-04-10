@@ -9,7 +9,7 @@
 @list_permission
 @SanityMenuItems
 
-Feature: SSSML1VUIO-1362 - PreScreening Supervisor Menu permissions
+Feature: SSSML1VUIO-1362-PreScreening Supervisor Menu permissions
 
   Background:
     Given I open NetReveal Environment

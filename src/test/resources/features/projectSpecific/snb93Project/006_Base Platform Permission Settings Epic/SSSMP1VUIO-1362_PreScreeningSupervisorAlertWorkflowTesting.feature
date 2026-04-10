@@ -8,7 +8,7 @@
 @snb_apps_93_006
 
 
-Feature: SSSMP1VUIO-1362 - PreSCreening Supervisor Alert Workflow permissions
+Feature: SSSMP1VUIO-1362 - PreScreening Supervisor Alert Workflow permissions
 
   Background:
     Given I open NetReveal Environment
