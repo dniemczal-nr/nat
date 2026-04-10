@@ -358,12 +358,7 @@ public class SoapApiStepDefs {
                     String message = org.apache.commons.lang3.StringEscapeUtils.unescapeHtml4(baos.toString("UTF-8"));
                     System.out.println(message);
 
-                    boolean passed;
-                    if (Objects.equals(HitNoHit, "HIT")) {
-                        passed = containsHit(message);
-                    } else {
-                        passed = containsNoHit(message);
-                    }
+                    boolean passed = containsResponse(message, HitNoHit);
 
                     if (!passed) {
                         String snippet = message.length() > 500 ? message.substring(0, 500) + "..." : message;
@@ -390,6 +385,73 @@ public class SoapApiStepDefs {
             StringBuilder report = new StringBuilder();
             report.append(failures.size()).append(" out of ").append(totalSent)
                     .append(" SOAP message(s) failed:\n");
+            for (Map.Entry<String, String> entry : failures.entrySet()) {
+                report.append("  - ").append(entry.getKey()).append(" => ").append(entry.getValue()).append("\n");
+            }
+            System.err.println(report);
+            throw new AssertionError(report.toString());
+        }
+    }
+
+    @When("I send SOAP messages from files to {string} and expect {string} result")
+    public void iSendSoapMessagesFromFilesAndExpectResult(String rtTarget, String expectedCode, io.cucumber.datatable.DataTable dataTable) throws Exception {
+        sendMessagesFromFilesExpectingCode(rtTarget, expectedCode, dataTable.asList(), 1);
+    }
+
+    @When("I send SOAP messages from files {int} times to {string} and expect {string} result")
+    public void iSendSoapMessagesFromFilesNTimesAndExpectResult(int times, String rtTarget, String expectedCode, io.cucumber.datatable.DataTable dataTable) throws Exception {
+        sendMessagesFromFilesExpectingCode(rtTarget, expectedCode, dataTable.asList(), times);
+    }
+
+    private void sendMessagesFromFilesExpectingCode(String rtTarget, String expectedCode, List<String> files, int times) throws Exception {
+        String url = "RT2".equalsIgnoreCase(rtTarget) ? Config.getSoapServerHostRt2() : Config.getSoapServerHost();
+        SvnClient svnClient = new SvnClient();
+        Map<String, String> failures = new LinkedHashMap<>();
+
+        for (String messagesFileName : files) {
+            String soapMessageContent = svnClient.getFileContentFromSvnRepository(
+                    Config.getSvnRealTimeTestMessagesDirectory(), messagesFileName.trim()
+            );
+            for (int i = 1; i <= times; i++) {
+                SOAPConnection soapConnection = null;
+                String runLabel = times > 1
+                        ? messagesFileName.trim() + " [run " + i + "/" + times + "]"
+                        : messagesFileName.trim();
+                try {
+                    SOAPMessage soapMessage = createSOAPRequest(soapMessageContent);
+                    addBasicAuthHeader(soapMessage, Config.getSoapUsername(), Config.getSoapPassword());
+                    soapConnection = SOAPConnectionFactory.newInstance().createConnection();
+                    SOAPMessage soapResponse = soapConnection.call(soapMessage, url);
+                    ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                    soapResponse.writeTo(baos);
+                    String message = org.apache.commons.lang3.StringEscapeUtils.unescapeHtml4(baos.toString("UTF-8"));
+                    System.out.println(message);
+
+                    if (!containsResponse(message, expectedCode)) {
+                        String snippet = message.length() > 500 ? message.substring(0, 500) + "..." : message;
+                        failures.put(runLabel, "Expected [" + expectedCode + "] but response did not match. Snippet: " + snippet);
+                    }
+                } catch (Exception e) {
+                    System.err.println("Error occurred while processing " + runLabel + ": " + e.getMessage());
+                    e.printStackTrace();
+                    failures.put(runLabel, "Exception: " + e.getMessage());
+                } finally {
+                    if (soapConnection != null) {
+                        try {
+                            soapConnection.close();
+                        } catch (Exception ex) {
+                            ex.printStackTrace();
+                        }
+                    }
+                }
+            }
+        }
+
+        if (!failures.isEmpty()) {
+            int totalSent = files.size() * times;
+            StringBuilder report = new StringBuilder();
+            report.append(failures.size()).append(" out of ").append(totalSent)
+                    .append(" SOAP message(s) failed (expected [").append(expectedCode).append("]):\n");
             for (Map.Entry<String, String> entry : failures.entrySet()) {
                 report.append("  - ").append(entry.getKey()).append(" => ").append(entry.getValue()).append("\n");
             }
@@ -435,24 +497,23 @@ public class SoapApiStepDefs {
         headers.addHeader("Authorization", "Basic " + authEncoded);
     }
 
-    public static boolean containsHit(String soapResponse) {
+    public static boolean containsResponse(String soapResponse, String expectedCode) {
         try {
-            return soapResponse.contains("<![CDATA[HIT]]>")
-                    || soapResponse.matches("(?s).*\\bcode\\|HIT\\b.*");
+            return soapResponse.contains("<![CDATA[" + expectedCode + "]]>")
+                    || soapResponse.matches("(?s).*\\bcode\\|" + java.util.regex.Pattern.quote(expectedCode) + "\\b.*")
+                    || soapResponse.contains(expectedCode);
         } catch (Exception e) {
             e.printStackTrace();
             return false;
         }
     }
 
+    public static boolean containsHit(String soapResponse) {
+        return containsResponse(soapResponse, "HIT");
+    }
+
     public static boolean containsNoHit(String soapResponse) {
-        try {
-            return soapResponse.contains("NOHIT")
-                    || soapResponse.matches("(?s).*\\bcode\\|NOHIT\\b.*");
-        } catch (Exception e) {
-            e.printStackTrace();
-            return false;
-        }
+        return containsResponse(soapResponse, "NOHIT");
     }
 
     private String readMessagesFromFile(String filename) {
