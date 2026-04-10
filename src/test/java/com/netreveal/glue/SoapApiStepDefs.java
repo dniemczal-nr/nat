@@ -460,6 +460,81 @@ public class SoapApiStepDefs {
         }
     }
 
+    @When("I send SOAP messages from files to {string} and expect {string} aligned with {string} result")
+    public void iSendSoapMessagesFromFilesAndExpectKeyValueResult(
+            String rtTarget, String expectedKey, String expectedValue,
+            io.cucumber.datatable.DataTable dataTable) throws Exception {
+        sendMessagesFromFilesExpectingKeyValue(rtTarget, expectedKey, expectedValue, dataTable.asList(), 1);
+    }
+
+    @When("I send SOAP messages from files {int} times to {string} and expect {string} aligned with {string} result")
+    public void iSendSoapMessagesFromFilesNTimesAndExpectKeyValueResult(
+            int times, String rtTarget, String expectedKey, String expectedValue,
+            io.cucumber.datatable.DataTable dataTable) throws Exception {
+        sendMessagesFromFilesExpectingKeyValue(rtTarget, expectedKey, expectedValue, dataTable.asList(), times);
+    }
+
+    private void sendMessagesFromFilesExpectingKeyValue(
+            String rtTarget, String expectedKey, String expectedValue,
+            List<String> files, int times) throws Exception {
+        String url = "RT2".equalsIgnoreCase(rtTarget) ? Config.getSoapServerHostRt2() : Config.getSoapServerHost();
+        SvnClient svnClient = new SvnClient();
+        Map<String, String> failures = new LinkedHashMap<>();
+
+        for (String messagesFileName : files) {
+            String soapMessageContent = svnClient.getFileContentFromSvnRepository(
+                    Config.getSvnRealTimeTestMessagesDirectory(), messagesFileName.trim()
+            );
+            for (int i = 1; i <= times; i++) {
+                SOAPConnection soapConnection = null;
+                String runLabel = times > 1
+                        ? messagesFileName.trim() + " [run " + i + "/" + times + "]"
+                        : messagesFileName.trim();
+                try {
+                    SOAPMessage soapMessage = createSOAPRequest(soapMessageContent);
+                    addBasicAuthHeader(soapMessage, Config.getSoapUsername(), Config.getSoapPassword());
+                    soapConnection = SOAPConnectionFactory.newInstance().createConnection();
+                    SOAPMessage soapResponse = soapConnection.call(soapMessage, url);
+                    ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                    soapResponse.writeTo(baos);
+                    String message = org.apache.commons.lang3.StringEscapeUtils.unescapeHtml4(baos.toString("UTF-8"));
+                    System.out.println(message);
+
+                    if (!containsPropertyKeyValue(message, expectedKey, expectedValue)) {
+                        String snippet = message.length() > 500 ? message.substring(0, 500) + "..." : message;
+                        failures.put(runLabel, "Expected property [" + expectedKey + "]=[" + expectedValue
+                                + "] but not found. Snippet: " + snippet);
+                    }
+                } catch (Exception e) {
+                    System.err.println("Error occurred while processing " + runLabel + ": " + e.getMessage());
+                    e.printStackTrace();
+                    failures.put(runLabel, "Exception: " + e.getMessage());
+                } finally {
+                    if (soapConnection != null) {
+                        try {
+                            soapConnection.close();
+                        } catch (Exception ex) {
+                            ex.printStackTrace();
+                        }
+                    }
+                }
+            }
+        }
+
+        if (!failures.isEmpty()) {
+            int totalSent = files.size() * times;
+            StringBuilder report = new StringBuilder();
+            report.append(failures.size()).append(" out of ").append(totalSent)
+                    .append(" SOAP message(s) failed (expected [").append(expectedKey)
+                    .append("]=[").append(expectedValue).append("]):\n");
+            for (Map.Entry<String, String> entry : failures.entrySet()) {
+                report.append("  - ").append(entry.getKey()).append(" => ").append(entry.getValue()).append("\n");
+            }
+            System.err.println(report);
+            throw new AssertionError(report.toString());
+        }
+    }
+
     private List<String> extractTrxIdsFromPipeDelimited(String message) {
         List<String> ids = new ArrayList<>();
         // Extract inner text of <ns5:return>...</ns5:return>
@@ -502,6 +577,17 @@ public class SoapApiStepDefs {
             return soapResponse.contains("<![CDATA[" + expectedCode + "]]>")
                     || soapResponse.matches("(?s).*\\bcode\\|" + java.util.regex.Pattern.quote(expectedCode) + "\\b.*")
                     || soapResponse.contains(expectedCode);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public static boolean containsPropertyKeyValue(String soapResponse, String key, String value) {
+        try {
+            String pattern = "<key><!\\[CDATA\\[" + java.util.regex.Pattern.quote(key) + "\\]\\]></key>"
+                    + "[\\s\\S]*?<value><!\\[CDATA\\[" + java.util.regex.Pattern.quote(value) + "\\]\\]></value>";
+            return java.util.regex.Pattern.compile(pattern).matcher(soapResponse).find();
         } catch (Exception e) {
             e.printStackTrace();
             return false;
