@@ -114,6 +114,7 @@ public class Constants {
     public static final String sSoapUsername = "soapUsername";
     public static final String sSoapPassword = "soapPassword";
     public static final String sSoapServerHost = "soapServerHost";
+    public static final String sSoapServerHostRt2 = "soapServerHostRt2";
 
     //CROSS ENVIRONMENT DATA
     public static final String sGroupsTestFilesFolderPath = sTestDataFolderPath + "/userGroups";

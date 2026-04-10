@@ -36,6 +36,7 @@ Feature: SSSMP1VUIO-673 SWIFTMX pacs.004.001.11 Alert (status from New-to-Releas
     And I click element by id: "WLM_SwiftMessageInfo_EimInt_GTtab"
     Then I see the following values in field-value pairs in table with id "WLM_SwiftMessageInfo_EimInt_GT"
       | Expected Key                                 | Expected Value                           |
+      | header_msg_id                                | SSSMP1VUIO-673-UNIQUE                    |
       | instructing_reimbursement_agent_acc_currency | SAR                                      |
       | instructing_reimbursement_agent_account      | SAINSTG12345                             |
       | instructing_reimbursement_agent_account      | INSTG-PRXY-001                           |
@@ -219,7 +220,6 @@ Feature: SSSMP1VUIO-673 SWIFTMX pacs.004.001.11 Alert (status from New-to-Releas
       | original_debtor_name                         | OrgnlDbtrAgt FinInst                     |
       | original_debtor_name                         | OrgnlDbtrAgt Branch                      |
       | original_debtor_name                         | OrgnlDbtrAgtAcct Name                    |
-      | other_field_values                           | SSSMP1VUIO-673-UNIQUE                    |
       | other_field_values                           | 2025-06-25T06:59:00                      |
       | other_field_values                           | 1                                        |
       | other_field_values                           | CLRG                                     |
@@ -244,6 +244,7 @@ Feature: SSSMP1VUIO-673 SWIFTMX pacs.004.001.11 Alert (status from New-to-Releas
       | remittance_info                              | Payment Return for SSSMP1VUIO-673        |
       | settlement_account_acc_name                  | Settlement Account                       |
       | settlement_account_acc_name                  | Sttlm Account                            |
+
     # Assignment action
     And I select key action type: "Assign"
     And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
@@ -252,8 +253,6 @@ Feature: SSSMP1VUIO-673 SWIFTMX pacs.004.001.11 Alert (status from New-to-Releas
     And I assert that Alert status is "Under Investigation"
 
     # Request Escalation action
-
-
     And I wait here for: "2" seconds
     And I select key action type: "Request Escalation"
     And I select value: "Require Compliance Investigation" from dropdown list with name: "REASON_CODE"
@@ -264,8 +263,6 @@ Feature: SSSMP1VUIO-673 SWIFTMX pacs.004.001.11 Alert (status from New-to-Releas
     And I assert that Alert status is "Escalation Requested"
 
     # Escalate to Compliance action
-
-
     And I wait here for: "2" seconds
     And I select key action type: "Escalate to Compliance"
     And I select value: "More Investigation Required" from dropdown list with name: "REASON_CODE"
@@ -276,8 +273,6 @@ Feature: SSSMP1VUIO-673 SWIFTMX pacs.004.001.11 Alert (status from New-to-Releas
     And I assert that Alert status is "Compliance Confirmation"
 
     # Compliance Request Release action
-
-
     And I wait here for: "2" seconds
     And I select key action type: "Compliance Request Release"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
@@ -288,8 +283,6 @@ Feature: SSSMP1VUIO-673 SWIFTMX pacs.004.001.11 Alert (status from New-to-Releas
     And I assert that Alert status is "Release Requested"
 
     # Release action
-
-
     And I wait here for: "2" seconds
     And I select key action type: "Release"
     And I see following values in dropdown field
@@ -307,7 +300,6 @@ Feature: SSSMP1VUIO-673 SWIFTMX pacs.004.001.11 Alert (status from New-to-Releas
     And I assert that Alert status is "Released"
 
     # Audit log verification
-
     And I navigate to "Audit Log" tab on TF Alert Details Page
     Then I assert that following action: "<Action>" is present on Alert Audit Log page
     Then I assert that following comment: "<Comment>" is present on Alert Audit Log page
@@ -317,7 +309,6 @@ Feature: SSSMP1VUIO-673 SWIFTMX pacs.004.001.11 Alert (status from New-to-Releas
     Then I assert that following domain: "<Domain>" is present on Alert Audit Log page
 
     # Check second response after alert is Released
-
     And I wait for end of the processing
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I save the response to file "testFiles/MxMessages/673secondResponse.xml.out"

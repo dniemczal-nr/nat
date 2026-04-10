@@ -584,4 +584,8 @@ public class Config {
         return getProperty(sSoapServerHost, false);
     }
 
+    public static String getSoapServerHostRt2() {
+        return getProperty(sSoapServerHostRt2, false);
+    }
+
 }

@@ -31,121 +31,121 @@ Feature: SSSMP1VUIO-940 SARIEMX pacs.004.001.06 Alert (status from New-to-Releas
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I click element by id: "WLM_SwiftMessageInfo_EimInt_GTtab"
     Then I see the following values in field-value pairs in table with id "WLM_SwiftMessageInfo_EimInt_GT"
-      | Expected Key                                 | Expected Value                           |
-      | instructing_reimbursement_agent_acc_currency | SAR                                      |
-      | instructing_reimbursement_agent_account      | SAINSTG1234                              |
-      | instructing_reimbursement_agent_account      | INSTG-PRXY-001                           |
-      | instructing_reimbursement_agent_address_ctry | SA                                       |
-      | instructing_reimbursement_agent_bic11        | SARBINSTGXX                              |
-      | instructing_reimbursement_agent_bic6         | SARBIN                                   |
-      | instructing_reimbursement_agent_bic8         | SARBINST                                 |
-      | instructing_reimbursement_agent_iso2         | IN                                       |
-      | instructing_reimbursement_agent_name         | Saudi Instg Agent                        |
-      | instructing_reimbursement_agent_name         | InstgRmbrsmntAgt Branch                  |
-      | instructing_reimbursement_agent_name         | Instg Rmb Account                        |
-      | instructed_reimbursement_agent_acc_currency  | SAR                                      |
-      | instructed_reimbursement_agent_account       | SAINSTD1234                              |
-      | instructed_reimbursement_agent_account       | INSTD-PRXY-001                           |
-      | instructed_reimbursement_agent_address_ctry  | SA                                       |
-      | instructed_reimbursement_agent_bic11         | SARBINSTDXX                              |
-      | instructed_reimbursement_agent_bic6          | SARBIN                                   |
-      | instructed_reimbursement_agent_bic8          | SARBINST                                 |
-      | instructed_reimbursement_agent_iso2          | IN                                       |
-      | instructed_reimbursement_agent_name          | Saudi Instd Agent                        |
-      | instructed_reimbursement_agent_name          | InstdRmbrsmntAgt Branch                  |
-      | instructed_reimbursement_agent_name          | Instd Rmb Account                        |
-      | endtoendid                                  | SSSMP1VUIO-940-E2E                       |
-      | instructing_agent_address_ctry               | SA                                       |
-      | instructing_agent_bic11                      | SARBAINSTGX                              |
-      | instructing_agent_bic6                       | SARBAI                                   |
-      | instructing_agent_bic8                       | SARBAINS                                 |
-      | instructing_agent_iso2                       | AI                                       |
-      | instructing_agent_name                       | Saudi Instg Agent                        |
-      | instructing_agent_name                       | Instg Branch                             |
-      | instructing_agent_name                       | TxInf Instg Branch                       |
-      | instructed_agent_address_ctry                | SA                                       |
-      | instructed_agent_bic11                       | SARBAINSTDX                              |
-      | instructed_agent_bic6                        | SARBAI                                   |
-      | instructed_agent_bic8                        | SARBAINS                                 |
-      | instructed_agent_iso2                        | AI                                       |
-      | instructed_agent_name                        | Saudi Instd Agent                        |
-      | instructed_agent_name                        | Instd Branch                             |
-      | instructed_agent_name                        | TxInf Instd Branch                       |
-      | debtor_acc_currency                          | SAR                                      |
-      | debtor_acc_name                              | Debtor Account                           |
-      | debtor_acc_name                              | DbtrAgt Account                          |
-      | debtor_account                               | SADEBTACC123                             |
-      | debtor_account                               | SADEBTPROXY                              |
-      | debtor_account                               | DBTRAGT-ACCTID                           |
-      | debtor_account                               | DBTRAGT-PRXY                             |
-      | debtor_address_ctry                          | AG                                       |
-      | debtor_bic11                                 | DBTRAGT-BIC                              |
-      | debtor_bic6                                  | DBTRAG                                   |
-      | debtor_bic8                                  | DBTRAGT-                                 |
-      | debtor_iso2                                  | AG                                       |
-      | debtor_name                                  | DbtrAgt FinInst                          |
-      | debtor_name                                  | DbtrAgt Branch                           |
-      | creditor_acc_currency                        | SAR                                      |
-      | creditor_acc_currency                        | GBP                                      |
-      | creditor_acc_name                            | Creditor Account                         |
-      | creditor_acc_name                            | CdtrAgt Account                          |
-      | creditor_account                             | SACREDACC123                             |
-      | creditor_account                             | SACREDPROXY                              |
-      | creditor_account                             | CDTRAGT-ACCTID                           |
-      | creditor_account                             | CDTRAGT-PRXY                             |
-      | creditor_account                             | GBCRDTACCT123                            |
-      | creditor_account                             | GBCRDTPROXY                              |
-      | creditor_address_ctry                        | AG                                       |
-      | creditor_address_ctry                        | GB                                       |
-      | creditor_bic11                               | CDTRAGT-BIC                              |
-      | creditor_bic11                               | GBCRDTBICXX                              |
-      | creditor_bic11                               | GBCRDTAGT-B                              |
-      | creditor_bic6                                | CDTRAG                                   |
-      | creditor_bic6                                | GBCRDT                                   |
-      | creditor_bic8                                | CDTRAGT-                                 |
-      | creditor_bic8                                | GBCRDTBI                                 |
-      | creditor_bic8                                | GBCRDTAG                                 |
-      | creditor_ctryofres                           | GB                                       |
-      | creditor_iso2                                | AG                                       |
-      | creditor_iso2                                | DT                                       |
-      | creditor_name                                | CdtrAgt FinInst                          |
-      | creditor_name                                | CdtrAgt Branch                           |
-      | creditor_name                                | Creditor Company                         |
-      | creditor_name                                | Creditor Agent FinInst                   |
-      | creditor_name                                | Creditor Agent Branch                    |
-      | 3rd_reimbursement_agent_acc_currency         | SAR                                      |
-      | 3rd_reimbursement_agent_acc_name             | Third Reimbursement Account              |
-      | 3rd_reimbursement_agent_account              | SNBIAcc333333333333333333333333333       |
-      | 3rd_reimbursement_agent_account              | SA-PROXY-001                             |
-      | 3rd_reimbursement_agent_address_ctry         | SA                                       |
-      | 3rd_reimbursement_agent_bic11                | SARBSARIXXX                              |
-      | 3rd_reimbursement_agent_bic6                 | SARBSA                                   |
-      | 3rd_reimbursement_agent_bic8                 | SARBSARI                                 |
-      | 3rd_reimbursement_agent_iso2                 | SA                                       |
-      | 3rd_reimbursement_agent_name                 | Saudi Reimbursement Agent                |
-      | 3rd_reimbursement_agent_name                 | Riyadh Branch                            |
-      | other_field_values                           | SSSMP1VUIO-940-UNIQUE                    |
-      | other_field_values                           | 2025-06-25T06:59:00                      |
-      | other_field_values                           | 1                                        |
-      | other_field_values                           | CLRG                                     |
-      | other_field_values                           | SSSMP1VUIO-940-RETURN                    |
-      | other_field_values                           | SSSMP1VUIO-940-TXID                      |
-      | other_field_values                           | SAR                                      |
-      | other_field_values                           | 10000.00                                 |
-      | other_field_values                           | 0.00                                     |
-      | other_field_values                           | DEBT                                     |
-      | other_field_values                           | Debtor Name                              |
-      | other_field_values                           | SA                                       |
-      | other_field_values                           | SARBDEBTXXX                              |
-      | other_field_values                           | Debtor Contact                           |
-      | other_field_values                           | Creditor Name                            |
-      | other_field_values                           | SARBCREDXXX                              |
-      | other_field_values                           | Creditor Contact                         |
-      | other_field_values                           | Saudi Parent Holdings                    |
-      | other_field_values                           | German Parent AG                         |
-      | other_field_values                           | DE                                       |
-      | remittance_info                              | Payment Return for SSSMP1VUIO-940        |
-      | settlement_account_acc_name                  | Settlement Account                       |
+      | Expected Key                                 | Expected Value                     |
+      | header_msg_id                                | SSSMP1VUIO-940-UNIQUE              |
+      | instructing_reimbursement_agent_acc_currency | SAR                                |
+      | instructing_reimbursement_agent_account      | SAINSTG1234                        |
+      | instructing_reimbursement_agent_account      | INSTG-PRXY-001                     |
+      | instructing_reimbursement_agent_address_ctry | SA                                 |
+      | instructing_reimbursement_agent_bic11        | SARBINSTGXX                        |
+      | instructing_reimbursement_agent_bic6         | SARBIN                             |
+      | instructing_reimbursement_agent_bic8         | SARBINST                           |
+      | instructing_reimbursement_agent_iso2         | IN                                 |
+      | instructing_reimbursement_agent_name         | Saudi Instg Agent                  |
+      | instructing_reimbursement_agent_name         | InstgRmbrsmntAgt Branch            |
+      | instructing_reimbursement_agent_name         | Instg Rmb Account                  |
+      | instructed_reimbursement_agent_acc_currency  | SAR                                |
+      | instructed_reimbursement_agent_account       | SAINSTD1234                        |
+      | instructed_reimbursement_agent_account       | INSTD-PRXY-001                     |
+      | instructed_reimbursement_agent_address_ctry  | SA                                 |
+      | instructed_reimbursement_agent_bic11         | SARBINSTDXX                        |
+      | instructed_reimbursement_agent_bic6          | SARBIN                             |
+      | instructed_reimbursement_agent_bic8          | SARBINST                           |
+      | instructed_reimbursement_agent_iso2          | IN                                 |
+      | instructed_reimbursement_agent_name          | Saudi Instd Agent                  |
+      | instructed_reimbursement_agent_name          | InstdRmbrsmntAgt Branch            |
+      | instructed_reimbursement_agent_name          | Instd Rmb Account                  |
+      | endtoendid                                   | SSSMP1VUIO-940-E2E                 |
+      | instructing_agent_address_ctry               | SA                                 |
+      | instructing_agent_bic11                      | SARBAINSTGX                        |
+      | instructing_agent_bic6                       | SARBAI                             |
+      | instructing_agent_bic8                       | SARBAINS                           |
+      | instructing_agent_iso2                       | AI                                 |
+      | instructing_agent_name                       | Saudi Instg Agent                  |
+      | instructing_agent_name                       | Instg Branch                       |
+      | instructing_agent_name                       | TxInf Instg Branch                 |
+      | instructed_agent_address_ctry                | SA                                 |
+      | instructed_agent_bic11                       | SARBAINSTDX                        |
+      | instructed_agent_bic6                        | SARBAI                             |
+      | instructed_agent_bic8                        | SARBAINS                           |
+      | instructed_agent_iso2                        | AI                                 |
+      | instructed_agent_name                        | Saudi Instd Agent                  |
+      | instructed_agent_name                        | Instd Branch                       |
+      | instructed_agent_name                        | TxInf Instd Branch                 |
+      | debtor_acc_currency                          | SAR                                |
+      | debtor_acc_name                              | Debtor Account                     |
+      | debtor_acc_name                              | DbtrAgt Account                    |
+      | debtor_account                               | SADEBTACC123                       |
+      | debtor_account                               | SADEBTPROXY                        |
+      | debtor_account                               | DBTRAGT-ACCTID                     |
+      | debtor_account                               | DBTRAGT-PRXY                       |
+      | debtor_address_ctry                          | AG                                 |
+      | debtor_bic11                                 | DBTRAGT-BIC                        |
+      | debtor_bic6                                  | DBTRAG                             |
+      | debtor_bic8                                  | DBTRAGT-                           |
+      | debtor_iso2                                  | AG                                 |
+      | debtor_name                                  | DbtrAgt FinInst                    |
+      | debtor_name                                  | DbtrAgt Branch                     |
+      | creditor_acc_currency                        | SAR                                |
+      | creditor_acc_currency                        | GBP                                |
+      | creditor_acc_name                            | Creditor Account                   |
+      | creditor_acc_name                            | CdtrAgt Account                    |
+      | creditor_account                             | SACREDACC123                       |
+      | creditor_account                             | SACREDPROXY                        |
+      | creditor_account                             | CDTRAGT-ACCTID                     |
+      | creditor_account                             | CDTRAGT-PRXY                       |
+      | creditor_account                             | GBCRDTACCT123                      |
+      | creditor_account                             | GBCRDTPROXY                        |
+      | creditor_address_ctry                        | AG                                 |
+      | creditor_address_ctry                        | GB                                 |
+      | creditor_bic11                               | CDTRAGT-BIC                        |
+      | creditor_bic11                               | GBCRDTBICXX                        |
+      | creditor_bic11                               | GBCRDTAGT-B                        |
+      | creditor_bic6                                | CDTRAG                             |
+      | creditor_bic6                                | GBCRDT                             |
+      | creditor_bic8                                | CDTRAGT-                           |
+      | creditor_bic8                                | GBCRDTBI                           |
+      | creditor_bic8                                | GBCRDTAG                           |
+      | creditor_ctryofres                           | GB                                 |
+      | creditor_iso2                                | AG                                 |
+      | creditor_iso2                                | DT                                 |
+      | creditor_name                                | CdtrAgt FinInst                    |
+      | creditor_name                                | CdtrAgt Branch                     |
+      | creditor_name                                | Creditor Company                   |
+      | creditor_name                                | Creditor Agent FinInst             |
+      | creditor_name                                | Creditor Agent Branch              |
+      | 3rd_reimbursement_agent_acc_currency         | SAR                                |
+      | 3rd_reimbursement_agent_acc_name             | Third Reimbursement Account        |
+      | 3rd_reimbursement_agent_account              | SNBIAcc333333333333333333333333333 |
+      | 3rd_reimbursement_agent_account              | SA-PROXY-001                       |
+      | 3rd_reimbursement_agent_address_ctry         | SA                                 |
+      | 3rd_reimbursement_agent_bic11                | SARBSARIXXX                        |
+      | 3rd_reimbursement_agent_bic6                 | SARBSA                             |
+      | 3rd_reimbursement_agent_bic8                 | SARBSARI                           |
+      | 3rd_reimbursement_agent_iso2                 | SA                                 |
+      | 3rd_reimbursement_agent_name                 | Saudi Reimbursement Agent          |
+      | 3rd_reimbursement_agent_name                 | Riyadh Branch                      |
+      | other_field_values                           | 2025-06-25T06:59:00                |
+      | other_field_values                           | 1                                  |
+      | other_field_values                           | CLRG                               |
+      | other_field_values                           | SSSMP1VUIO-940-RETURN              |
+      | other_field_values                           | SSSMP1VUIO-940-TXID                |
+      | other_field_values                           | SAR                                |
+      | other_field_values                           | 10000.00                           |
+      | other_field_values                           | 0.00                               |
+      | other_field_values                           | DEBT                               |
+      | other_field_values                           | Debtor Name                        |
+      | other_field_values                           | SA                                 |
+      | other_field_values                           | SARBDEBTXXX                        |
+      | other_field_values                           | Debtor Contact                     |
+      | other_field_values                           | Creditor Name                      |
+      | other_field_values                           | SARBCREDXXX                        |
+      | other_field_values                           | Creditor Contact                   |
+      | other_field_values                           | Saudi Parent Holdings              |
+      | other_field_values                           | German Parent AG                   |
+      | other_field_values                           | DE                                 |
+      | remittance_info                              | Payment Return for SSSMP1VUIO-940  |
+      | settlement_account_acc_name                  | Settlement Account                 |
     # Assignment action
     And I select key action type: "Assign"
     And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
