@@ -6,7 +6,7 @@ Feature: Verify WLM Payment Screening Alert workflows
 
   Background:
     Given I open NetReveal Environment
-  @OutlineA
+  @Outline_WlmPs1_A
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
     Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
     And I log into NetReveal as "<user>"
@@ -40,7 +40,7 @@ Feature: Verify WLM Payment Screening Alert workflows
       | test_b2bc_sm_01 | Payment Rejected | Reopen -> 2nd Level Review | Additional Investigation Required                                                                                |                                                                                         | false            | true         |
       | test_b2bc_sm_01 | 2nd Level Review | False Positive             | False Positive                                                                                                   | FM - Hits in the message field, no other parts of the message relate to the hit content | false            | false        |
 
-  @OutlineB
+  @Outline_WlmPs1_B
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
     Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
     And I log into NetReveal as "<user>"
@@ -74,7 +74,7 @@ Feature: Verify WLM Payment Screening Alert workflows
       | test_b2bc_sm_02 | 2nd Level Review        | Under Compliance Review    | Compliance Review needed                                                                                         |                                                                                         | false            | true         |
       | test_b2bc_sm_02 | Under Compliance Review | False Positive             | False Positive                                                                                                   | FM - Hits in the message field, no other parts of the message relate to the hit content | false            | false        |
 
-  @OutlineC
+  @Outline_WlmPs1_C
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
       Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
       And I log into NetReveal as "<user>"
@@ -111,7 +111,7 @@ Feature: Verify WLM Payment Screening Alert workflows
       | test_b2bc_sm_02 | 2nd Level Review | RFI Raised                 | Information Required                        |                                                                                         | false            | true         |
       | test_b2bc_sm_01 | RFI Raised       | Under Compliance Review    | Compliance Review needed                    | FM - Hits in the message field, no other parts of the message relate to the hit content | false            | true         |
 
-  @OutlineD
+  @Outline_WlmPs1_D
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
     Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
     And I log into NetReveal as "<user>"
@@ -139,7 +139,7 @@ Feature: Verify WLM Payment Screening Alert workflows
       | test_b2bc_sm_01 | Ready          | False Positive   | False Positive   | FM - Hits in the message field, no other parts of the message relate to the hit content | false            | false        |
       | test_b2bc_sm_02 | False Positive | Payment Released | False Positive   |                                                                                         | false            | false        |
 
-  @OutlineE
+  @Outline_WlmPs1_E
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
     Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
     And I log into NetReveal as "<user>"
