@@ -34,7 +34,7 @@ Feature: Verify single action workflow for b2bc live monitoring alert 1
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I click on Audit button on Alert Details Page
     And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
-    And I assert that below fields value are present on Alert Audit Log page
+    Then I assert that below fields value are present on Alert Audit Log page
       | fieldName   | expectedValue |
       | Reason      | <reason>      |
       | From Status | <fromStatus>  |
