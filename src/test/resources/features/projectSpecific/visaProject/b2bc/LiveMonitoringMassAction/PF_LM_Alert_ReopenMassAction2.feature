@@ -28,6 +28,7 @@ Feature: Verify Payment Fraud Live Monitoring Alert workflow with Reopen Mass Ac
       | Organization Unit | B2BC                 |
     And I am searching for all alerts created today
 
+  @Outline_PfLmReopenMass2_A
   Scenario: VSAML-2023 Verify Payment Fraud Live Monitoring alert workflow mass action from "Source Rejected/Recalled" to "Ready"
     When I change alert status from "Ready" to "Source Rejected/Recalled" on Alert Details page for PF LM Alerts
       | Key                    | Value           |
