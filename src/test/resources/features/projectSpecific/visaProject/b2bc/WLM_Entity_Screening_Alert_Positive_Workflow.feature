@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@WFA_SINGLE" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=visa_qa4 -Dheadless=true
 
-@Positive_Scenario @Visa_Regression @WFA_SINGLE @Visa_Entity_Screening_Alert_Positive_Workflow_copy @123
+@Positive_Scenario @Visa_Regression @WFA_SINGLE @Visa_Entity_Screening_Alert_Positive_Workflow
 Feature: Verify alert workflow for entity Screening for b2bc workflow.
 
   Background:
