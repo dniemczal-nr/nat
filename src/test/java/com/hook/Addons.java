@@ -27,9 +27,20 @@ public class Addons {
     private Utils utils = new Utils();
     private Scenario scenario;
 
+    private static String lastOutlineTag = "";
+
     @Before
     public void beforeScenario(Scenario scenario) {
-        this.scenario = scenario;
+        // Use a unique tag for each Scenario Outline, e.g., @Outline1, @Outline2, etc.
+        // Find a unique tag for the outline
+        String currentOutlineTag = scenario.getSourceTagNames().stream()
+                .filter(tag -> tag.startsWith("@Outline"))
+                .findFirst()
+                .orElse("");
+        if (!currentOutlineTag.equals(lastOutlineTag)) {
+            ScenarioDataContainer.getInstance().clear();
+            lastOutlineTag = currentOutlineTag;
+        }
     }
 
     @After

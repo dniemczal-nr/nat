@@ -2184,7 +2184,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void fillRequiredToAttachFileFields() {
         waits.waitForProcessingToFinish(processingTable);
-        String fileName = "Test.jpg";
+        String fileName = "TEST.jpg";
         String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
         scenarioDataContainer.putValue("documentComment", uniqueText);
         File file = new File(Config.getAttachmentsTestFilesFolderPath() + File.separator + fileName);

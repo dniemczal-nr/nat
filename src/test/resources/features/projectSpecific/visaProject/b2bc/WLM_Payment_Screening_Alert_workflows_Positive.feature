@@ -6,7 +6,7 @@ Feature: Verify WLM Payment Screening Alert workflows
 
   Background:
     Given I open NetReveal Environment
-
+  @Outline_WlmPs1_A
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
     Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
     And I log into NetReveal as "<user>"
@@ -15,7 +15,8 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
       | Date From | 01/02/2026 |
-    And I filter results by "Payment ID" column with "" value
+    And I filter the results by "Payment ID" column with "" value
+    And I filter results by "Transaction Filtering" in typeSubType dropdown
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required for the payment screening alerts
     And I navigate and attach document on Alert Details Page for payment screening if document attach is required "<documentAttached>"
@@ -39,8 +40,7 @@ Feature: Verify WLM Payment Screening Alert workflows
       | test_b2bc_sm_01 | Payment Rejected | Reopen -> 2nd Level Review | Additional Investigation Required                                                                                |                                                                                         | false            | true         |
       | test_b2bc_sm_01 | 2nd Level Review | False Positive             | False Positive                                                                                                   | FM - Hits in the message field, no other parts of the message relate to the hit content | false            | false        |
 
-
-
+  @Outline_WlmPs1_B
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
     Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
     And I log into NetReveal as "<user>"
@@ -49,7 +49,8 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
       | Date From | 01/02/2026 |
-    And I filter results by "Payment ID" column with "" value
+    And I filter the results by "Payment ID" column with "" value
+    And I filter results by "Transaction Filtering" in typeSubType dropdown
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required for the payment screening alerts
     And I navigate and attach document on Alert Details Page for payment screening if document attach is required "<documentAttached>"
@@ -73,7 +74,7 @@ Feature: Verify WLM Payment Screening Alert workflows
       | test_b2bc_sm_02 | 2nd Level Review        | Under Compliance Review    | Compliance Review needed                                                                                         |                                                                                         | false            | true         |
       | test_b2bc_sm_02 | Under Compliance Review | False Positive             | False Positive                                                                                                   | FM - Hits in the message field, no other parts of the message relate to the hit content | false            | false        |
 
-
+  @Outline_WlmPs1_C
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
       Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
       And I log into NetReveal as "<user>"
@@ -82,7 +83,8 @@ Feature: Verify WLM Payment Screening Alert workflows
       And I am providing and submitting a search criteria in WLM view on All Alerts:
         | field     | value      |
         | Date From | 01/02/2026 |
-      And I filter results by "Payment ID" column with "" value
+      And I filter the results by "Payment ID" column with "" value
+      And I filter results by "Transaction Filtering" in typeSubType dropdown
       And I select the first available alert on My Alerts Page
       And I perform an outcome action with outcome value "<outcome>" if required for the payment screening alerts
       And I navigate and attach document on Alert Details Page for payment screening if document attach is required "<documentAttached>"
@@ -109,6 +111,7 @@ Feature: Verify WLM Payment Screening Alert workflows
       | test_b2bc_sm_02 | 2nd Level Review | RFI Raised                 | Information Required                        |                                                                                         | false            | true         |
       | test_b2bc_sm_01 | RFI Raised       | Under Compliance Review    | Compliance Review needed                    | FM - Hits in the message field, no other parts of the message relate to the hit content | false            | true         |
 
+  @Outline_WlmPs1_D
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
     Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
     And I log into NetReveal as "<user>"
@@ -117,7 +120,8 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
       | Date From | 01/02/2026 |
-    And I filter results by "Payment ID" column with "" value
+    And I filter the results by "Payment ID" column with "" value
+    And I filter results by "Transaction Filtering" in typeSubType dropdown
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required for the payment screening alerts
     And I navigate and attach document on Alert Details Page for payment screening if document attach is required "<documentAttached>"
@@ -135,7 +139,7 @@ Feature: Verify WLM Payment Screening Alert workflows
       | test_b2bc_sm_01 | Ready          | False Positive   | False Positive   | FM - Hits in the message field, no other parts of the message relate to the hit content | false            | false        |
       | test_b2bc_sm_02 | False Positive | Payment Released | False Positive   |                                                                                         | false            | false        |
 
-
+  @Outline_WlmPs1_E
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
     Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
     And I log into NetReveal as "<user>"
@@ -144,7 +148,8 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
       | Date From | 01/02/2026 |
-    And I filter results by "Payment ID" column with "" value
+    And I filter the results by "Payment ID" column with "" value
+    And I filter results by "Transaction Filtering" in typeSubType dropdown
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required for the payment screening alerts
     And I navigate and attach document on Alert Details Page for payment screening if document attach is required "<documentAttached>"

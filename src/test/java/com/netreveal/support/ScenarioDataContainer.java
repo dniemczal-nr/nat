@@ -107,4 +107,17 @@ public class ScenarioDataContainer {
     public Response getRestAssuredResponse(String key) {
         return responseContainer.get(key);
     }
+
+    public void clear() {
+        valueContainer.clear();
+        mapsContainer.clear();
+        listContainer.clear();
+        userList.clear();
+        alertCheckEntryList.clear();
+        listOfMaps.clear();
+        mapOfMaps.clear();
+        map.clear();
+        testFinalMessage.setLength(0);
+        responseContainer.clear();
+    }
 }
