@@ -174,34 +174,34 @@ public class SoapApiStepDefs {
             SOAPMessage soapMessage = createSOAPRequest(soapMessageContent);
             addBasicAuthHeader(soapMessage, Config.getSoapUsername(), Config.getSoapPassword());
             SOAPConnection soapConnection = null;
+            String message = null;
             try {
                 soapConnection = SOAPConnectionFactory.newInstance().createConnection();
                 String url = Config.getSoapServerHost();
                 SOAPMessage soapResponse = soapConnection.call(soapMessage, url);
                 ByteArrayOutputStream baos = new ByteArrayOutputStream();
                 soapResponse.writeTo(baos);
-                String message = org.apache.commons.lang3.StringEscapeUtils.unescapeHtml4(baos.toString("UTF-8"));
+                message = org.apache.commons.lang3.StringEscapeUtils.unescapeHtml4(baos.toString("UTF-8"));
                 System.out.println(message);
 
-                String responseFile = "./soap_response_" + System.currentTimeMillis() + ".xml";
-                Files.write(Paths.get(responseFile), message.getBytes());
+                try {
+                    String responseFile = "./soap_response_" + System.currentTimeMillis() + ".xml";
+                    Files.write(Paths.get(responseFile), message.getBytes());
 
-                // First try existing XML file extraction
-                List<String> trxIds = TestDataHandler.getInstance().extractTrxIdsFromResponseFile(responseFile);
+                    // First try existing XML file extraction
+                    List<String> trxIds = TestDataHandler.getInstance().extractTrxIdsFromResponseFile(responseFile);
 
-                // Fallback: pipe-delimited ns5:return content
-                if (trxIds.isEmpty()) {
-                    trxIds = extractTrxIdsFromPipeDelimited(message);
-                }
-                allTrxIds.addAll(trxIds);
-
-                if (Objects.equals(HitNoHit, "HIT")) {
-                    assertThat(containsHit(message)).isTrue();
-                } else {
-                    assertThat(containsNoHit(message)).isTrue();
+                    // Fallback: pipe-delimited ns5:return content
+                    if (trxIds.isEmpty()) {
+                        trxIds = extractTrxIdsFromPipeDelimited(message);
+                    }
+                    allTrxIds.addAll(trxIds);
+                } catch (Exception extractEx) {
+                    System.err.println("Warning: Could not extract trxIds from response for " + messagesFileName + ": " + extractEx.getMessage());
+                    extractEx.printStackTrace();
                 }
             } catch (Exception e) {
-                System.err.println("Error occurred: " + e.getMessage());
+                System.err.println("Error occurred during SOAP call for " + messagesFileName + ": " + e.getMessage());
                 e.printStackTrace();
             } finally {
                 if (soapConnection != null) {
@@ -211,6 +211,16 @@ public class SoapApiStepDefs {
                         ex.printStackTrace();
                     }
                 }
+            }
+
+            // Assert OUTSIDE the try-catch so assertion failures are never swallowed by exception handling
+            if (message == null) {
+                throw new AssertionError("SOAP call failed for file '" + messagesFileName + "' - no response received");
+            }
+            if (Objects.equals(HitNoHit, "HIT")) {
+                assertThat(containsHit(message)).isTrue();
+            } else {
+                assertThat(containsNoHit(message)).isTrue();
             }
         }
 
@@ -358,7 +368,12 @@ public class SoapApiStepDefs {
                     String message = org.apache.commons.lang3.StringEscapeUtils.unescapeHtml4(baos.toString("UTF-8"));
                     System.out.println(message);
 
-                    boolean passed = containsResponse(message, HitNoHit);
+                    boolean passed;
+                    if (Objects.equals(HitNoHit, "HIT")) {
+                        passed = containsHit(message);
+                    } else {
+                        passed = containsNoHit(message);
+                    }
 
                     if (!passed) {
                         String snippet = message.length() > 500 ? message.substring(0, 500) + "..." : message;
@@ -385,148 +400,6 @@ public class SoapApiStepDefs {
             StringBuilder report = new StringBuilder();
             report.append(failures.size()).append(" out of ").append(totalSent)
                     .append(" SOAP message(s) failed:\n");
-            for (Map.Entry<String, String> entry : failures.entrySet()) {
-                report.append("  - ").append(entry.getKey()).append(" => ").append(entry.getValue()).append("\n");
-            }
-            System.err.println(report);
-            throw new AssertionError(report.toString());
-        }
-    }
-
-    @When("I send SOAP messages from files to {string} and expect {string} result")
-    public void iSendSoapMessagesFromFilesAndExpectResult(String rtTarget, String expectedCode, io.cucumber.datatable.DataTable dataTable) throws Exception {
-        sendMessagesFromFilesExpectingCode(rtTarget, expectedCode, dataTable.asList(), 1);
-    }
-
-    @When("I send SOAP messages from files {int} times to {string} and expect {string} result")
-    public void iSendSoapMessagesFromFilesNTimesAndExpectResult(int times, String rtTarget, String expectedCode, io.cucumber.datatable.DataTable dataTable) throws Exception {
-        sendMessagesFromFilesExpectingCode(rtTarget, expectedCode, dataTable.asList(), times);
-    }
-
-    private void sendMessagesFromFilesExpectingCode(String rtTarget, String expectedCode, List<String> files, int times) throws Exception {
-        String url = "RT2".equalsIgnoreCase(rtTarget) ? Config.getSoapServerHostRt2() : Config.getSoapServerHost();
-        SvnClient svnClient = new SvnClient();
-        Map<String, String> failures = new LinkedHashMap<>();
-
-        for (String messagesFileName : files) {
-            String soapMessageContent = svnClient.getFileContentFromSvnRepository(
-                    Config.getSvnRealTimeTestMessagesDirectory(), messagesFileName.trim()
-            );
-            for (int i = 1; i <= times; i++) {
-                SOAPConnection soapConnection = null;
-                String runLabel = times > 1
-                        ? messagesFileName.trim() + " [run " + i + "/" + times + "]"
-                        : messagesFileName.trim();
-                try {
-                    SOAPMessage soapMessage = createSOAPRequest(soapMessageContent);
-                    addBasicAuthHeader(soapMessage, Config.getSoapUsername(), Config.getSoapPassword());
-                    soapConnection = SOAPConnectionFactory.newInstance().createConnection();
-                    SOAPMessage soapResponse = soapConnection.call(soapMessage, url);
-                    ByteArrayOutputStream baos = new ByteArrayOutputStream();
-                    soapResponse.writeTo(baos);
-                    String message = org.apache.commons.lang3.StringEscapeUtils.unescapeHtml4(baos.toString("UTF-8"));
-                    System.out.println(message);
-
-                    if (!containsResponse(message, expectedCode)) {
-                        String snippet = message.length() > 500 ? message.substring(0, 500) + "..." : message;
-                        failures.put(runLabel, "Expected [" + expectedCode + "] but response did not match. Snippet: " + snippet);
-                    }
-                } catch (Exception e) {
-                    System.err.println("Error occurred while processing " + runLabel + ": " + e.getMessage());
-                    e.printStackTrace();
-                    failures.put(runLabel, "Exception: " + e.getMessage());
-                } finally {
-                    if (soapConnection != null) {
-                        try {
-                            soapConnection.close();
-                        } catch (Exception ex) {
-                            ex.printStackTrace();
-                        }
-                    }
-                }
-            }
-        }
-
-        if (!failures.isEmpty()) {
-            int totalSent = files.size() * times;
-            StringBuilder report = new StringBuilder();
-            report.append(failures.size()).append(" out of ").append(totalSent)
-                    .append(" SOAP message(s) failed (expected [").append(expectedCode).append("]):\n");
-            for (Map.Entry<String, String> entry : failures.entrySet()) {
-                report.append("  - ").append(entry.getKey()).append(" => ").append(entry.getValue()).append("\n");
-            }
-            System.err.println(report);
-            throw new AssertionError(report.toString());
-        }
-    }
-
-    @When("I send SOAP messages from files to {string} and expect {string} aligned with {string} result")
-    public void iSendSoapMessagesFromFilesAndExpectKeyValueResult(
-            String rtTarget, String expectedKey, String expectedValue,
-            io.cucumber.datatable.DataTable dataTable) throws Exception {
-        sendMessagesFromFilesExpectingKeyValue(rtTarget, expectedKey, expectedValue, dataTable.asList(), 1);
-    }
-
-    @When("I send SOAP messages from files {int} times to {string} and expect {string} aligned with {string} result")
-    public void iSendSoapMessagesFromFilesNTimesAndExpectKeyValueResult(
-            int times, String rtTarget, String expectedKey, String expectedValue,
-            io.cucumber.datatable.DataTable dataTable) throws Exception {
-        sendMessagesFromFilesExpectingKeyValue(rtTarget, expectedKey, expectedValue, dataTable.asList(), times);
-    }
-
-    private void sendMessagesFromFilesExpectingKeyValue(
-            String rtTarget, String expectedKey, String expectedValue,
-            List<String> files, int times) throws Exception {
-        String url = "RT2".equalsIgnoreCase(rtTarget) ? Config.getSoapServerHostRt2() : Config.getSoapServerHost();
-        SvnClient svnClient = new SvnClient();
-        Map<String, String> failures = new LinkedHashMap<>();
-
-        for (String messagesFileName : files) {
-            String soapMessageContent = svnClient.getFileContentFromSvnRepository(
-                    Config.getSvnRealTimeTestMessagesDirectory(), messagesFileName.trim()
-            );
-            for (int i = 1; i <= times; i++) {
-                SOAPConnection soapConnection = null;
-                String runLabel = times > 1
-                        ? messagesFileName.trim() + " [run " + i + "/" + times + "]"
-                        : messagesFileName.trim();
-                try {
-                    SOAPMessage soapMessage = createSOAPRequest(soapMessageContent);
-                    addBasicAuthHeader(soapMessage, Config.getSoapUsername(), Config.getSoapPassword());
-                    soapConnection = SOAPConnectionFactory.newInstance().createConnection();
-                    SOAPMessage soapResponse = soapConnection.call(soapMessage, url);
-                    ByteArrayOutputStream baos = new ByteArrayOutputStream();
-                    soapResponse.writeTo(baos);
-                    String message = org.apache.commons.lang3.StringEscapeUtils.unescapeHtml4(baos.toString("UTF-8"));
-                    System.out.println(message);
-
-                    if (!containsPropertyKeyValue(message, expectedKey, expectedValue)) {
-                        String snippet = message.length() > 500 ? message.substring(0, 500) + "..." : message;
-                        failures.put(runLabel, "Expected property [" + expectedKey + "]=[" + expectedValue
-                                + "] but not found. Snippet: " + snippet);
-                    }
-                } catch (Exception e) {
-                    System.err.println("Error occurred while processing " + runLabel + ": " + e.getMessage());
-                    e.printStackTrace();
-                    failures.put(runLabel, "Exception: " + e.getMessage());
-                } finally {
-                    if (soapConnection != null) {
-                        try {
-                            soapConnection.close();
-                        } catch (Exception ex) {
-                            ex.printStackTrace();
-                        }
-                    }
-                }
-            }
-        }
-
-        if (!failures.isEmpty()) {
-            int totalSent = files.size() * times;
-            StringBuilder report = new StringBuilder();
-            report.append(failures.size()).append(" out of ").append(totalSent)
-                    .append(" SOAP message(s) failed (expected [").append(expectedKey)
-                    .append("]=[").append(expectedValue).append("]):\n");
             for (Map.Entry<String, String> entry : failures.entrySet()) {
                 report.append("  - ").append(entry.getKey()).append(" => ").append(entry.getValue()).append("\n");
             }
@@ -572,34 +445,24 @@ public class SoapApiStepDefs {
         headers.addHeader("Authorization", "Basic " + authEncoded);
     }
 
-    public static boolean containsResponse(String soapResponse, String expectedCode) {
-        try {
-            return soapResponse.contains("<![CDATA[" + expectedCode + "]]>")
-                    || soapResponse.matches("(?s).*\\bcode\\|" + java.util.regex.Pattern.quote(expectedCode) + "\\b.*")
-                    || soapResponse.contains(expectedCode);
-        } catch (Exception e) {
-            e.printStackTrace();
-            return false;
-        }
-    }
-
-    public static boolean containsPropertyKeyValue(String soapResponse, String key, String value) {
-        try {
-            String pattern = "<key><!\\[CDATA\\[" + java.util.regex.Pattern.quote(key) + "\\]\\]></key>"
-                    + "[\\s\\S]*?<value><!\\[CDATA\\[" + java.util.regex.Pattern.quote(value) + "\\]\\]></value>";
-            return java.util.regex.Pattern.compile(pattern).matcher(soapResponse).find();
-        } catch (Exception e) {
-            e.printStackTrace();
-            return false;
-        }
-    }
-
     public static boolean containsHit(String soapResponse) {
-        return containsResponse(soapResponse, "HIT");
+        try {
+            return soapResponse.contains("<![CDATA[HIT]]>")
+                    || soapResponse.matches("(?s).*\\bcode\\|HIT\\b.*");
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
     }
 
     public static boolean containsNoHit(String soapResponse) {
-        return containsResponse(soapResponse, "NOHIT");
+        try {
+            return soapResponse.contains("NOHIT")
+                    || soapResponse.matches("(?s).*\\bcode\\|NOHIT\\b.*");
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
     }
 
     private String readMessagesFromFile(String filename) {
