@@ -28,7 +28,7 @@ Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions 2
       | Organization Unit | B2BC                 |
     And I am searching for all alerts created today
 
-  @Outline_PfLmMass2_A
+  @Outline_PfLmMass2
   Scenario Outline: <Jira Id> Verify Payment Fraud Live Monitoring alert workflow mass action from "<From Status>" to "<To Status>"
     When I navigate and attach document to alerts for mass action on payment fraud if document attach is required "<Is Document Required>"
     And I change search view to "Generic" on All Alerts Page

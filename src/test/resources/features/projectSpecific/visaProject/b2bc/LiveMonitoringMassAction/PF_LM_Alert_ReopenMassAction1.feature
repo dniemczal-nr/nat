@@ -28,7 +28,7 @@ Feature: Verify Payment Fraud Live Monitoring Alert workflow with Reopen Mass Ac
       | Organization Unit | B2BC                 |
     And I am searching for all alerts created today
 
-  @Outline_PfLmReopenMass_A
+  @Outline_PfLmReopenMass1
   Scenario Outline: <Jira Id> Verify Payment Fraud Live Monitoring alert workflow mass action from "<From Status>" to "<To Status>"
     When I select multiple alerts for mass action on All Alerts Page
     And I perform "Ready" to "In Process" mass action on selected payment fraud alerts
