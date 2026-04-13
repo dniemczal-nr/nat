@@ -6,7 +6,7 @@ Feature: Verify single action workflow for b2bc live monitoring alert 6
   Background:
     Given I open NetReveal Environment
 
-  @Outline_PfLmSingle5
+  @Outline_PfLmSingle6
   Scenario Outline: <Jira Id> Verify live monitoring alert workflow from "<fromStatus>" to "<toStatus>"
     Given I create alert for live monitor screening alert using caas api
       | fieldName               | expectedValue |
