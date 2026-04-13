@@ -43,7 +43,7 @@ Feature: Verify single action workflow for b2bc live monitoring alert 6
     And I verify all soft asserts
 
     Examples:
-      | Jira Id    | user            | fromStatus | toStatus                | reason                   | isDocumentAttachedRequired | assignedUser |
-      | VSAML-1704 | test_b2bc_sm_01 | Ready      | In Process              | Other                    | false                      | false        |
-      | VSAML-1996 | test_b2bc_sm_02 | In Process | RFI Raised              | Information Required     | false                      | true         |
-      | VSAML-1705 | test_b2bc_sm_02 | RFI Raised | Under Compliance Review | Compliance Review needed | true                       | true         |
+      | Jira Id      | user            | fromStatus | toStatus                | reason                   | isDocumentAttachedRequired | assignedUser |
+      | R_VSAML-1704 | test_b2bc_sm_01 | Ready      | In Process              | Other                    | false                      | false        |
+      | R_VSAML-1996 | test_b2bc_sm_02 | In Process | RFI Raised              | Information Required     | false                      | true         |
+      | VSAML-1705   | test_b2bc_sm_02 | RFI Raised | Under Compliance Review | Compliance Review needed | true                       | true         |
