@@ -56,7 +56,7 @@ Feature: SSSMP1VUIO-1758-Groups and their access to Domains for Alerts
       | compliance_supervisor   | AML     | Compliance | Payment Operations | Export LC | Incoming Coll | Import LC | Inward LG | Outgoing Coll | Outward LG | PreScreening |
       | compliance_investigator | AML     | Compliance | Payment Operations | Export LC | Incoming Coll | Import LC | Inward LG | Outgoing Coll | Outward LG | PreScreening |
 
-  Scenario: Testing Query Team group that have access to 3 domains
+  Scenario: Testing Query Team group that have access to all domains
     When I log into NetReveal as "query_user"
     And I am on Main Menu
     And I open menu item: "Group Work->Query Team Alert Search"
@@ -77,7 +77,8 @@ Feature: SSSMP1VUIO-1758-Groups and their access to Domains for Alerts
       | Outgoing Coll      | DOMAIN_ID           |
       | Outward LG         | DOMAIN_ID           |
       | PreScreening       | DOMAIN_ID           |
-      | NeoIndonesia       | DOMAIN_ID           |
+      | Fraud              | DOMAIN_ID           |
+      | Legal              | DOMAIN_ID           |
 
 
 
