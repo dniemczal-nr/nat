@@ -25,6 +25,7 @@ Feature: Verify negative test cases for Alert workflow with Mass Actions
     And I am searching for all alerts created today
     And I select multiple Alerts raised by Mass Action on All Alerts
 
+  @Outline_WlmPsMass6
   Scenario: VSAML-1675 Verify Alert Action from Ready to RFI Raised for different Organization Unit is not Allowed (Mass Action)
     When I click appropriate Mass Action for "B2BC" and "SANCTIONS AND PEP" on All Alerts
     And I enter Mass Action details "RFI Raised Mass" "Information Required" and "Test Comment" on All Alerts

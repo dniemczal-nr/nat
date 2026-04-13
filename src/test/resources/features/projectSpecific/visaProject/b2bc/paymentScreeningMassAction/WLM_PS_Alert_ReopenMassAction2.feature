@@ -25,6 +25,7 @@ Feature: Verify Reopen Alert workflow with Mass Actions 2
     And I am searching for all alerts created today
     And I select multiple Alerts raised by Mass Action on All Alerts
 
+  @Outline_WlmPsMass4
   Scenario Outline: <Jira Id> Verify Alert workflow mass action from "<From Status>" to "<To Status>"
     When I perform "Ready" to "2nd Level Review" mass action on selected alerts
       | Key          | Value           |

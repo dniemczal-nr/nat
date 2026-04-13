@@ -1,7 +1,7 @@
 #mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
 @Visa_Regression @Visa_WFA_PF_LM @Visa_WFA_MASS @Visa_B2BC @Visa_PF_LM_Alert_MassAction
-Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions 1
+Feature: Verify Payment Fraud Live Monitoring Alert workflow with Reopen Mass Actions 1
 
   Background:
     Given I create "2" alerts for payment fraud using caas api
@@ -28,9 +28,31 @@ Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions 1
       | Organization Unit | B2BC                 |
     And I am searching for all alerts created today
 
+  @Outline_PfLmReopenMass1
   Scenario Outline: <Jira Id> Verify Payment Fraud Live Monitoring alert workflow mass action from "<From Status>" to "<To Status>"
-    When I navigate and attach document to alerts for mass action on payment fraud if document attach is required "<Is Document Required>"
-    And I change search view to "Generic" on All Alerts Page
+    When I select multiple alerts for mass action on All Alerts Page
+    And I perform "Ready" to "In Process" mass action on selected payment fraud alerts
+      | Key          | Value          |
+      | Organization | <Organization> |
+      | Alert Type   | <Alert Type>   |
+      | Reason       | Other          |
+    And I am providing and submitting a search criteria in Generic view on All Alerts:
+      | field             | value                |
+      | Type/Sub-Type     | Fraud - Payment B2BC |
+      | Organization Unit | B2BC                 |
+    And I am searching for all alerts created today
+    And I select multiple alerts for mass action on All Alerts Page
+    And I perform "In Process" to "2nd Level Review" mass action on selected payment fraud alerts
+      | Key          | Value                 |
+      | Organization | <Organization>        |
+      | Alert Type   | <Alert Type>          |
+      | Reason       | Second opinion needed |
+    And I change alert status from "2nd Level Review" to "<From Status>" on Alert Details page for PF LM Alerts
+      | Key                    | Value                      |
+      | Is Maker For 2nd Level | <Is Maker For 2nd Level>   |
+      | Second User            | <Second User>              |
+      | Outcome                | <Outcome For Prerequisite> |
+      | Is Document Required   | True                       |
     And I am providing and submitting a search criteria in Generic view on All Alerts:
       | field             | value                |
       | Type/Sub-Type     | Fraud - Payment B2BC |
@@ -42,9 +64,6 @@ Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions 1
     Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action for Payment Fraud
 
     Examples:
-      | Jira Id    | From Status      | To Status               | Organization | Alert Type      | Action                       | Reason                   | Comment      | Is Document Required |
-      | VSAML-1683 | Ready            | In Process              | B2BC         | FRAUD - PAYMENT | In Process Mass              | Other                    |              | false                |
-      | VSAML-1685 | In Process       | RFI Raised              | B2BC         | FRAUD - PAYMENT | RFI Raised Mass              | Information Required     |              | false                |
-      | VSAML-1689 | RFI Raised       | 2nd Level Review        | B2BC         | FRAUD - PAYMENT | 2nd Level Review Mass        | Second opinion needed    |              | true                 |
-      | VSAML-2025 | 2nd Level Review | RFI Raised              | B2BC         | FRAUD - PAYMENT | RFI Raised Mass              | Information Required     | Test Comment | false                |
-      | VSAML-1690 | RFI Raised       | Under Compliance Review | B2BC         | FRAUD - PAYMENT | Under Compliance Review Mass | Compliance Review needed | Test Comment | true                 |
+      | Jira Id    | From Status      | To Status        | Organization | Alert Type      | Action       | Reason                            | Comment      | Outcome For Prerequisite | Is Maker For 2nd Level | Second User     |
+      | VSAML-1692 | Payment Released | 2nd Level Review | B2BC         | FRAUD - PAYMENT | Re-Open Mass | Additional Investigation Required | Test Comment |                          | True                   | test_b2bc_sm_02 |
+      | VSAML-1693 | Payment Rejected | 2nd Level Review | B2BC         | FRAUD - PAYMENT | Re-Open Mass | Additional Investigation Required | Test Comment |                          | True                   | test_b2bc_sm_01 |

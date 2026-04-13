@@ -28,6 +28,7 @@ Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions 3
       | Organization Unit | B2BC                 |
     And I am searching for all alerts created today
 
+  @Outline_PfLmMass3
   Scenario Outline: <Jira Id> Verify Payment Fraud Live Monitoring alert workflow mass action from "<From Status>" to "<To Status>"
     When I navigate and attach document to alerts for mass action on payment fraud if document attach is required "<Is Document Required>"
     And I change search view to "Generic" on All Alerts Page
@@ -42,6 +43,6 @@ Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions 3
     Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action for Payment Fraud
 
     Examples:
-      | Jira Id    | From Status | To Status               | Organization | Alert Type      | Action                       | Reason                   | Comment      | Is Document Required |
-      | VSAML-1683 | Ready       | In Process              | B2BC         | FRAUD - PAYMENT | In Process Mass              | Other                    |              | false                |
-      | VSAML-1992 | In Process  | Under Compliance Review | B2BC         | FRAUD - PAYMENT | Under Compliance Review Mass | Compliance Review needed | Test Comment | false                |
+      | Jira Id      | From Status | To Status               | Organization | Alert Type      | Action                       | Reason                   | Comment      | Is Document Required |
+      | R_VSAML-1683 | Ready       | In Process              | B2BC         | FRAUD - PAYMENT | In Process Mass              | Other                    |              | false                |
+      | VSAML-1992   | In Process  | Under Compliance Review | B2BC         | FRAUD - PAYMENT | Under Compliance Review Mass | Compliance Review needed | Test Comment | false                |
