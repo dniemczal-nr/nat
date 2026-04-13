@@ -133,3 +133,19 @@ Feature: Validation of screen for wlm positive scenario
       | Alternate Name           |
       | Nationality              |
       | Sender Reference Number  |
+@123
+  Scenario Outline: Validate Visa specific fields for Personal and Corporate Entity
+    Given I open NetReveal Environment
+    And I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Customers"
+    And I am searching for all customers with type "<customerType>"
+    And I get first Customer Name on Customers Page
+    And I select the first available Customer on Customers Page
+    Then I see link with text: "<screen>"
+    And I see and expand "Other Classification Attributes" section
+    And I assert that "Organization Unit,BIC,Registration Country Name" is displayed
+    Examples:
+      | customerType | screen               |
+      | Corporate    | Company Overview     |
+      | Personal     | Biographical Summary |
