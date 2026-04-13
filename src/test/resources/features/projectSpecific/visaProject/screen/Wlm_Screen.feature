@@ -133,7 +133,7 @@ Feature: Validation of screen for wlm positive scenario
       | Alternate Name           |
       | Nationality              |
       | Sender Reference Number  |
-@123
+
   Scenario Outline: Validate Visa specific fields for Personal and Corporate Entity
     Given I open NetReveal Environment
     And I log into NetReveal as "admin"
