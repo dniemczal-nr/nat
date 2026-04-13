@@ -124,6 +124,7 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
     }
 
     public void sortAuditLogByLatest() {
+        utils.waitForTableProcessingToFinish();
         waits.waitForElementVisibility(dateSortFilterButton);
         if (dateSortFilterButton.getAttribute("aria-sort").equals("ascending")) {
             dateSortFilterButton.click();
