@@ -6,6 +6,7 @@ Feature: Verify Alert workflow with Mass Actions 1
   Background:
     Given I open NetReveal Environment
 
+  @Outline_WlmEsMass1
   Scenario Outline: <Jira Id> Verify Alert workflow mass action from "<From Status>" to "<To Status>"
     Given I log into NetReveal as "test_b2bc_cba_01"
     When I perform the complete alert creation for "2" alerts using adhoc lookup with the following fields:

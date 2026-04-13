@@ -17,6 +17,7 @@ Feature: Verify Reopen Alert workflow with Mass Actions
       | subject_name          | Shahabuddin DELAWAR  |
     And I am logging out
 
+  @Outline_WlmEsMass3
   Scenario Outline: <Jira Id> Verify Alert workflow mass action from "<From Status>" to "<To Status>"
     When I log into NetReveal as "<User>"
     And I am on Main Menu
