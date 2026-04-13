@@ -139,6 +139,7 @@ public class SoapApiStepDefs {
         List<String> files = dataTable.asList();
         List<String> allTrxIds = new ArrayList<>();
         List<String> allMessageIds = new ArrayList<>();
+        Map<String, String> failures = new LinkedHashMap<>();
 
         SvnClient svnClient = new SvnClient();
         for (String messagesFileName : files) {
@@ -152,9 +153,9 @@ public class SoapApiStepDefs {
             // Extract message IDs from the SOAP content before sending
             // Try multiple patterns to be more robust
             java.util.regex.Pattern[] idPatterns = {
-                java.util.regex.Pattern.compile("<Id>(.*?)</Id>", java.util.regex.Pattern.CASE_INSENSITIVE),
-                java.util.regex.Pattern.compile("<soap:messageId>(.*?)</soap:messageId>", java.util.regex.Pattern.CASE_INSENSITIVE),
-                java.util.regex.Pattern.compile("<MessageId>(.*?)</MessageId>", java.util.regex.Pattern.CASE_INSENSITIVE)
+                    java.util.regex.Pattern.compile("<Id>(.*?)</Id>", java.util.regex.Pattern.CASE_INSENSITIVE),
+                    java.util.regex.Pattern.compile("<soap:messageId>(.*?)</soap:messageId>", java.util.regex.Pattern.CASE_INSENSITIVE),
+                    java.util.regex.Pattern.compile("<MessageId>(.*?)</MessageId>", java.util.regex.Pattern.CASE_INSENSITIVE)
             };
 
             int totalMatches = 0;
@@ -174,34 +175,35 @@ public class SoapApiStepDefs {
             SOAPMessage soapMessage = createSOAPRequest(soapMessageContent);
             addBasicAuthHeader(soapMessage, Config.getSoapUsername(), Config.getSoapPassword());
             SOAPConnection soapConnection = null;
+            String message = null;
             try {
                 soapConnection = SOAPConnectionFactory.newInstance().createConnection();
                 String url = Config.getSoapServerHost();
                 SOAPMessage soapResponse = soapConnection.call(soapMessage, url);
                 ByteArrayOutputStream baos = new ByteArrayOutputStream();
                 soapResponse.writeTo(baos);
-                String message = org.apache.commons.lang3.StringEscapeUtils.unescapeHtml4(baos.toString("UTF-8"));
+                message = org.apache.commons.lang3.StringEscapeUtils.unescapeHtml4(baos.toString("UTF-8"));
                 System.out.println(message);
 
-                String responseFile = "./soap_response_" + System.currentTimeMillis() + ".xml";
-                Files.write(Paths.get(responseFile), message.getBytes());
+                try {
+                    String responseFile = "./soap_response_" + System.currentTimeMillis() + ".xml";
+                    Files.write(Paths.get(responseFile), message.getBytes());
 
-                // First try existing XML file extraction
-                List<String> trxIds = TestDataHandler.getInstance().extractTrxIdsFromResponseFile(responseFile);
+                    // First try existing XML file extraction
+                    List<String> trxIds = TestDataHandler.getInstance().extractTrxIdsFromResponseFile(responseFile);
 
-                // Fallback: pipe-delimited ns5:return content
-                if (trxIds.isEmpty()) {
-                    trxIds = extractTrxIdsFromPipeDelimited(message);
-                }
-                allTrxIds.addAll(trxIds);
-
-                if (Objects.equals(HitNoHit, "HIT")) {
-                    assertThat(containsHit(message)).isTrue();
-                } else {
-                    assertThat(containsNoHit(message)).isTrue();
+                    // Fallback: pipe-delimited ns5:return content
+                    if (trxIds.isEmpty()) {
+                        trxIds = extractTrxIdsFromPipeDelimited(message);
+                    }
+                    allTrxIds.addAll(trxIds);
+                } catch (Exception extractEx) {
+                    System.err.println("Warning: Could not extract trxIds from response for "
+                            + messagesFileName + ": " + extractEx.getMessage());
+                    extractEx.printStackTrace();
                 }
             } catch (Exception e) {
-                System.err.println("Error occurred: " + e.getMessage());
+                System.err.println("Error occurred during SOAP call for " + messagesFileName + ": " + e.getMessage());
                 e.printStackTrace();
             } finally {
                 if (soapConnection != null) {
@@ -210,6 +212,17 @@ public class SoapApiStepDefs {
                     } catch (Exception ex) {
                         ex.printStackTrace();
                     }
+                }
+            }
+
+            // Collect result instead of asserting immediately — enables full report across all files
+            if (message == null) {
+                failures.put(messagesFileName, "SOAP call failed - no response received");
+            } else {
+                boolean passed = Objects.equals(HitNoHit, "HIT") ? containsHit(message) : containsNoHit(message);
+                if (!passed) {
+                    String snippet = message.length() > 500 ? message.substring(0, 500) + "..." : message;
+                    failures.put(messagesFileName, "Expected " + HitNoHit + " but response did not match. Snippet: " + snippet);
                 }
             }
         }
@@ -222,6 +235,17 @@ public class SoapApiStepDefs {
 
         ScenarioDataContainer.getInstance().putValue("transactionIds", String.join(",", allTrxIds));
         System.out.println("DEBUG: All remembered transaction IDs so far: " + allTrxIds);
+
+        if (!failures.isEmpty()) {
+            StringBuilder report = new StringBuilder();
+            report.append(failures.size()).append(" out of ").append(files.size())
+                    .append(" SOAP message(s) failed (expected ").append(HitNoHit).append("):\n");
+            for (Map.Entry<String, String> entry : failures.entrySet()) {
+                report.append("  - ").append(entry.getKey()).append(" => ").append(entry.getValue()).append("\n");
+            }
+            System.err.println(report);
+            throw new AssertionError(report.toString());
+        }
     }
 
     @When("I send unique messages via SOAP API from files and return with {string} and remember transaction IDs")
@@ -500,7 +524,12 @@ public class SoapApiStepDefs {
                     String message = org.apache.commons.lang3.StringEscapeUtils.unescapeHtml4(baos.toString("UTF-8"));
                     System.out.println(message);
 
-                    if (!containsPropertyKeyValue(message, expectedKey, expectedValue)) {
+                    // Immediately block on NOHIT regardless of the expected key/value
+                    if (containsResponse(message, "NOHIT")) {
+                        String snippet = message.length() > 500 ? message.substring(0, 500) + "..." : message;
+                        failures.put(runLabel, "NOHIT received (expected [" + expectedKey + "]=[" + expectedValue
+                                + "]). Snippet: " + snippet);
+                    } else if (!containsPropertyKeyValue(message, expectedKey, expectedValue)) {
                         String snippet = message.length() > 500 ? message.substring(0, 500) + "..." : message;
                         failures.put(runLabel, "Expected property [" + expectedKey + "]=[" + expectedValue
                                 + "] but not found. Snippet: " + snippet);
@@ -575,8 +604,7 @@ public class SoapApiStepDefs {
     public static boolean containsResponse(String soapResponse, String expectedCode) {
         try {
             return soapResponse.contains("<![CDATA[" + expectedCode + "]]>")
-                    || soapResponse.matches("(?s).*\\bcode\\|" + java.util.regex.Pattern.quote(expectedCode) + "\\b.*")
-                    || soapResponse.contains(expectedCode);
+                    || soapResponse.matches("(?s).*\\bcode\\|" + java.util.regex.Pattern.quote(expectedCode) + "\\b.*");
         } catch (Exception e) {
             e.printStackTrace();
             return false;
