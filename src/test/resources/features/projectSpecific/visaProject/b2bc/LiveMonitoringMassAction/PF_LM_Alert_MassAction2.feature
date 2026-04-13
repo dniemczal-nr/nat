@@ -43,7 +43,7 @@ Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions 2
     Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action for Payment Fraud
 
     Examples:
-      | Jira Id    | From Status      | To Status               | Organization | Alert Type      | Action                       | Reason                   | Comment      | Is Document Required |
-      | VSAML-1683 | Ready            | In Process              | B2BC         | FRAUD - PAYMENT | In Process Mass              | Other                    |              | false                |
-      | VSAML-1686 | In Process       | 2nd Level Review        | B2BC         | FRAUD - PAYMENT | 2nd Level Review Mass        | Second opinion needed    |              | false                |
-      | VSAML-1691 | 2nd Level Review | Under Compliance Review | B2BC         | FRAUD - PAYMENT | Under Compliance Review Mass | Compliance Review needed | Test Comment | true                 |
+      | Jira Id      | From Status      | To Status               | Organization | Alert Type      | Action                       | Reason                   | Comment      | Is Document Required |
+      | R_VSAML-1683 | Ready            | In Process              | B2BC         | FRAUD - PAYMENT | In Process Mass              | Other                    |              | false                |
+      | VSAML-1686   | In Process       | 2nd Level Review        | B2BC         | FRAUD - PAYMENT | 2nd Level Review Mass        | Second opinion needed    |              | false                |
+      | VSAML-1691   | 2nd Level Review | Under Compliance Review | B2BC         | FRAUD - PAYMENT | Under Compliance Review Mass | Compliance Review needed | Test Comment | true                 |
