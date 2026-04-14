@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_105_ID&V_Statuschange_NewtoUnderInvestigation_AssigntoMe"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
 @PRO_105_ID&V_Statuschange_NewtoUnderInvestigation_AssigntoMe

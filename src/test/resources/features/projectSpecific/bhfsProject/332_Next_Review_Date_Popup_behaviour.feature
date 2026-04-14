@@ -1,7 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@331_Check_if_exlusion_list_is_not_visible_alert"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 #todo
 
-@NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
 @331_Check_if_exlusion_list_is_not_visible_alert
@@ -41,6 +40,7 @@ Feature: Project Specific - 332 - Verifying Next Review Date changes
       | admin  | Corporate     | Prospect          |
 #      | admin  | Corporate     | Retail            |
 
+  @NetRevealGenericPermissions
   @BHFS-4316
   @Negative
   Scenario Outline: Verifying if change Next Review Date is not visible

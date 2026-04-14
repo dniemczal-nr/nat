@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@411_IDVInterfaceProcessCustomer" browser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
 @411_IDVInterfaceProcessCustomer
