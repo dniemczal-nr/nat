@@ -145,6 +145,7 @@ Feature: Validation of screen for wlm positive scenario
     Then I see link with text: "<screen>"
     And I see and expand "Other Classification Attributes" section
     And I assert that "Organization Unit,BIC,Registration Country Name" is displayed
+
     Examples:
       | customerType | screen               |
       | Corporate    | Company Overview     |
