@@ -7,6 +7,7 @@
 @SSSMP1VUIO-636
 @snb_apps_93_1.1.0
 @snb_apps_93_004
+@smoketesting
 
 Feature: SSSMP1VUIO-636-Import the list of internal BIC codes
 

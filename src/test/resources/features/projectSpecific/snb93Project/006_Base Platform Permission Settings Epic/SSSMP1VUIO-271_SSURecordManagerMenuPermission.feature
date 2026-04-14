@@ -6,7 +6,7 @@
 @SSSMP1VUIO-271
 @snb_apps_93_1.6.0
 @snb_apps_93_006
-@SanityMenuItems
+@smoketesting
 
 Feature: SSSMP1VUIO-271-Verify SSU Record Manager user
 
