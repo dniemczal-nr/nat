@@ -9,7 +9,7 @@ Feature: 1 Search for alerts of all possible types
     And I log into NetReveal as "qa_all_groups"
     And I am on Main Menu
 
-  @1-1
+    @1-1
     @Sanity1-1
     @AML
     @CSS
@@ -41,7 +41,7 @@ Feature: 1 Search for alerts of all possible types
       | AML - Capital Markets     | MANUAL       |
 
 
-  @1-2
+    @1-2
     @Sanity1-2
     @WLM
     @Alerts
@@ -68,6 +68,13 @@ Feature: 1 Search for alerts of all possible types
       | WLM           | CreditCardP2P |
 
 
+    @1-3
+    @Sanity1-3
+    @WLM
+    @Alerts
+    @Positive
+    @Sanity95
+    @Sanity95_WLM
   Scenario Outline: 1-3 Search for alert of type: <Type/Sub-Type>, <Alert Source> on All Alerts screen
     When I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Generic"
