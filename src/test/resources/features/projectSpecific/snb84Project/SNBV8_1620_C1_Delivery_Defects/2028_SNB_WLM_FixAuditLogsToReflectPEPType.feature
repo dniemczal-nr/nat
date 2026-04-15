@@ -1,4 +1,4 @@
-#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa1 -Dcucumber.filter.tags="@SNBv8_1744_SNB_WLM_RemoveAssignActionAfterEscalateToSanction"
+#mvn clean verify -Dcucumber.filter.tags="@SNBv8_1744_SNB_WLM_RemoveAssignActionAfterEscalateToSanction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SNBv8_1620_C1DeliveryDefects
 @SNBv8_2028_SNB_WLM_FixAuditLogsToReflectPEPType

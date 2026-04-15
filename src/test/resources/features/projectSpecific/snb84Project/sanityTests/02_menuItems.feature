@@ -1,5 +1,4 @@
-#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=
-#snb_qa1 -Dcucumber.filter.tags=@SNBv8_MenuItems
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa1 -Dcucumber.filter.tags=@SNBv8_MenuItems
 
 @SNBv8_MenuItems
 
