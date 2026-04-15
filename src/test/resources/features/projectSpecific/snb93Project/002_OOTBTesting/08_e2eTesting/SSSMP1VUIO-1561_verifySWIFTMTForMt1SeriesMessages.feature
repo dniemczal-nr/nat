@@ -127,7 +127,7 @@ Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series
       | client_bic       | IBCBAQUU                             |
       | direction        | I                                    |
       | fp_account       | Val_50_acc                           |
-      | fp_bic           | AIBKIT20                             |
+      | fp_bic           | AIBKIT20                             |
       | message_priority | N                                    |
       | mti              | 103                                  |
       | organisation     | Default                              |
@@ -137,7 +137,7 @@ Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series
       | senderbic_iso2   | IT                                   |
       | sla_id           | 011                                  |
       | sp_account       | Val_59_acc                           |
-      | sp_bic           | BNLIITR1                          |
+      | sp_bic           | BNLIITR1                             |
       | uetr             | abcdefghijabcdefghijabcdefghij123456 |
       | value_date       | 2024/06/15                           |
 
