@@ -121,9 +121,13 @@ Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series
       | 95_qualifier     | OWND                                 |
       | 95_qualifier     | DEAG                                 |
       | 95_text          | CUST/JOHNDOE                         |
+      | account          | Val_59_acc                           |
       | agent_bic        | BNLIITR1                             |
       | banking_priority | NYNN                                 |
+      | client_bic       | IBCBAQUU                             |
       | direction        | I                                    |
+      | fp_account       | Val_50_acc                           |
+      | fp_bic           | AIBKIT20                             |
       | message_priority | N                                    |
       | mti              | 103                                  |
       | organisation     | Default                              |
@@ -132,6 +136,8 @@ Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series
       | senderbic        | AIBKIT20                             |
       | senderbic_iso2   | IT                                   |
       | sla_id           | 011                                  |
+      | sp_account       | Val_59_acc                           |
+      | sp_bic           | BNLIITR1                          |
       | uetr             | abcdefghijabcdefghijabcdefghij123456 |
       | value_date       | 2024/06/15                           |
 
