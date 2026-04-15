@@ -77,7 +77,7 @@ Feature: 1 Search for alerts of all possible types
     @Sanity95_WLM
   Scenario Outline: 1-3 Search for alert of type: <Type/Sub-Type>, <Alert Source> on All Alerts screen
     When I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Generic"
+    And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
       | Type/Sub-Type          | <Type/Sub-Type> |
