@@ -41,9 +41,8 @@ Feature: 1 Search for alerts of all possible types
       | AML - Capital Markets     | MANUAL       |
 
 
-    #Na razie nie działa gdyż na środowisku nie ma statusu Auto Cancelled
-  @1-3
-    @Sanity1-3
+  @1-2
+    @Sanity1-2
     @WLM
     @Alerts
     @Positive
@@ -65,16 +64,32 @@ Feature: 1 Search for alerts of all possible types
     And I log out
 
     Examples:
-      | Type/Sub-Type          | Data Source   |
-      | WLM                    | CreditCardP2P |
+      | Type/Sub-Type | Data Source   |
+      | WLM           | CreditCardP2P |
+
+
+  Scenario Outline: 1-3 Search for alert of type: <Type/Sub-Type>, <Alert Source> on All Alerts screen
+    When I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Generic"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value           |
+      | Type/Sub-Type          | <Type/Sub-Type> |
+      | Alert Source           | <Alert Source>  |
+      | Created Between (From) | 1/1/2025        |
+    Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Type/Sub-Type          | Alert Source    |
       | WLM                    | Connected_Party |
-      | WLM                    | Customer |
-      | WLM                    | SWIFT |
-      | WLM                    | SWIFT_MX |
-      | WLM                    | Securities |
-      | Filtering Transactions | CreditCardP2P |
-      | Filtering Transactions | SWIFT |
-      | Filtering Transactions | SWIFT_MX |
-      | ISIN/Securities | Securities |
-      | Sanctions & PEP | Connected_Party |
-      | Sanctions & PEP | Customer |
+      | WLM                    | Customer        |
+      | WLM                    | SWIFT           |
+      | WLM                    | SWIFT_MX        |
+      | WLM                    | Securities      |
+      | Filtering Transactions | CreditCardP2P   |
+      | Filtering Transactions | SWIFT           |
+      | Filtering Transactions | SWIFT_MX        |
+      | ISIN/Securities        | Securities      |
+      | Sanctions & PEP        | Connected_Party |
+      | Sanctions & PEP        | Customer        |
