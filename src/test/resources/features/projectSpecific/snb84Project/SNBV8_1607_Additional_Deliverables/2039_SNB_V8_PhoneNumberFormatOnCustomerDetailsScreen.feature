@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags=@SNBv8_2039_SNB_V8_PhoneNumberFormatOnCustomerDetailsScreen -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=
+#mvn clean verify -Dcucumber.filter.tags=@SNBv8_2039_SNB_V8_PhoneNumberFormatOnCustomerDetailsScreen -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SNBv8_1607_AdditionalDeliverables
 @SNBv8_2039_SNB_V8_PhoneNumberFormatOnCustomerDetailsScreen

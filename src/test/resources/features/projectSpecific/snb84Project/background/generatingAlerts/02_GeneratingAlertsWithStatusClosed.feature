@@ -1,5 +1,4 @@
-#mvn clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=
-#snb_dev2 -Dcucumber.filter.tags=@SNBv8_GeneratingAlertsWithStatusClosed
+#mvn clean verify -Dcucumber.filter.tags=@SNBv8_GeneratingAlertsWithStatusClosed -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_dev2
 
 @SNBv8_GeneratingAlertsWithStatusClosed
 

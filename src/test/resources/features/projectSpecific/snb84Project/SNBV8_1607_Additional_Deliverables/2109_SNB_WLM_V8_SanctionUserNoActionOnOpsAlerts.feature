@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags=@SNBv8_2109_SanctionUserNoActionOnOpsAlerts -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=
+#mvn clean verify -Dcucumber.filter.tags=@SNBv8_2109_SanctionUserNoActionOnOpsAlerts -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SNBv8_1607_AdditionalDeliverables
 @SNBv8_2109_SanctionUserNoActionOnOpsAlerts
