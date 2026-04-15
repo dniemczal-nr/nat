@@ -81,14 +81,14 @@ Feature: 1 Search for alerts of all possible types
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
       | Type/Sub-Type          | <Type/Sub-Type> |
-      | Alert Source           | <Alert Source>  |
+      | Data Source            | <Data Source>   |
       | Created Between (From) | 1/1/2025        |
     Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
     And I am on Main Menu
     And I log out
 
     Examples:
-      | Type/Sub-Type          | Alert Source    |
+      | Type/Sub-Type          | Data Source     |
       | WLM                    | Connected_Party |
       | WLM                    | Customer        |
       | WLM                    | SWIFT           |
