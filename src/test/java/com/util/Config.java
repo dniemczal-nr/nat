@@ -222,6 +222,14 @@ public class Config {
         return getProperty(sUserDataAdminPassword, false);
     }
 
+    public static String getUserDataQaAllGroupsUsername() {
+        return getProperty(sUserDataQaAllGroupsUsername, false);
+    }
+
+    public static String getUserDataQaAllGroupsPassword() {
+        return getProperty(sUserDataQaAllGroupsPassword, false);
+    }
+
     public static String getCommonQaUserPassword() {
         return getProperty(sCommonQaUserPassword, false);
     }

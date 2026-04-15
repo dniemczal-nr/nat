@@ -54,6 +54,8 @@ public class Constants {
     public static final String sZeppelinPortKey = "zeppelinPort";
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
+    public static final String sUserDataQaAllGroupsUsername = "userDataQaAllGroupsUsername";
+    public static final String sUserDataQaAllGroupsPassword = "userDataQaAllGroupsPassword";
     public static final String sCommonQaUserPassword = "commonQaUserPassword";
 
     // WLM RT (archaic)

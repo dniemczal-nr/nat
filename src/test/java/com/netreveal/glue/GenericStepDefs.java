@@ -93,6 +93,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             waits.waitForElementToBeClickableAndClick(filter);
             filter.sendKeys(linkText);
             waits.waitForElementVisibility(By.partialLinkText(utils.getOrConvertValue(linkText)));
+            waits.waitForElementToBeClickable(By.partialLinkText(utils.getOrConvertValue(linkText)));
             driver.findElement(By.partialLinkText(utils.getOrConvertValue(linkText))).click();
         } catch (StaleElementReferenceException exeption) {
             driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);

@@ -6,7 +6,7 @@ Feature: 1 Search for alerts of all possible types
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    And I log into NetReveal as "qa_all_groups"
     And I am on Main Menu
 
   @1-1
@@ -35,10 +35,10 @@ Feature: 1 Search for alerts of all possible types
       | AML - Suspicious Activity | SM           |
       | AML                       | MANUAL       |
       | AML                       | SM           |
-      | AML - Trade Finance         | EXTERNAL     |
-      | AML - Trade Finance         | MANUAL       |
-      | AML - Capital Markets       | EXTERNAL     |
-      | AML - Capital Markets       | MANUAL       |
+      | AML - Trade Finance       | EXTERNAL     |
+      | AML - Trade Finance       | MANUAL       |
+      | AML - Capital Markets     | EXTERNAL     |
+      | AML - Capital Markets     | MANUAL       |
 
 
     #Na razie nie działa gdyż na środowisku nie ma statusu Auto Cancelled
@@ -65,5 +65,16 @@ Feature: 1 Search for alerts of all possible types
     And I log out
 
     Examples:
-      | Type/Sub-Type | Data Source   |
-      | WLM           | CreditCardP2P |
+      | Type/Sub-Type          | Data Source   |
+      | WLM                    | CreditCardP2P |
+      | WLM                    | Connected_Party |
+      | WLM                    | Customer |
+      | WLM                    | SWIFT |
+      | WLM                    | SWIFT_MX |
+      | WLM                    | Securities |
+      | Filtering Transactions | CreditCardP2P |
+      | Filtering Transactions | SWIFT |
+      | Filtering Transactions | SWIFT_MX |
+      | ISIN/Securities | Securities |
+      | Sanctions & PEP | Connected_Party |
+      | Sanctions & PEP | Customer |

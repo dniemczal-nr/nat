@@ -16,7 +16,7 @@ public class UserGroupDetailsPage extends CommonNetRevealPage<UserGroupDetailsPa
     @FindBy(xpath = "//select[contains(@id, '_toList')]")
     private WebElement groupMembersOfList;
 
-    @FindBy(xpath = "//input[@type='image' and contains(@src, 'right')]")
+    @FindBy(xpath = "//span[contains(@title, 'Move to right')]/span")
     private WebElement addUserToGroupArrow;
 
     @FindBy(xpath = "//span[contains(@id, 'Save')]")

@@ -17,6 +17,10 @@ public class LoginHelper {
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword(), 5);
                 break;
+            case "qa_all_groups":
+                loginPage.loginToNetReveal(Config.getUserDataQaAllGroupsUsername(),
+                        Config.getUserDataQaAllGroupsPassword(), 5);
+                break;
                 // WLM RT (archaic)
             case "wlm real-time l1 investigator (4-eyes on)":
                 loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesOnUsername(),

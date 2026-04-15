@@ -64,6 +64,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[text() = 'Watch List Manager'][contains(@id, 'ContextSwitch')]")
     private WebElement watchListManagerViewButton;
 
+    @FindBy(xpath = "//span[text() = 'CSS Watchlist Manager'][contains(@id, 'ContextSwitch')]")
+    private WebElement cssWatchListManagerViewButton;
+
     @FindBy(xpath = "//span[text() = 'Watch List Manager Sanctions'][contains(@id, 'ContextSwitch')]")
     private WebElement sanctionsViewButton;
 
@@ -337,6 +340,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     break;
                 case "Watch List Manager":
                     waits.waitForElementToBeClickableAndClick(watchListManagerViewButton);
+                    utils.waitForTableProcessingToFinish();
+                    break;
+                case "CSS Watchlist Manager":
+                    waits.waitForElementToBeClickableAndClick(cssWatchListManagerViewButton);
                     utils.waitForTableProcessingToFinish();
                     break;
                 case "Watch List Manager Sanctions":
