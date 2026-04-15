@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags=@SNBv8_1843_SNB_WLM_AddingDocumentsAndNotesToClosedAlert -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=
+#mvn clean verify -Dcucumber.filter.tags=@SNBv8_1843_SNB_WLM_AddingDocumentsAndNotesToClosedAlert -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SNBv8_1607_AdditionalDeliverables
 @SNBv8_1843_SNB_WLM_AddingDocumentsAndNotesToClosedAlert
