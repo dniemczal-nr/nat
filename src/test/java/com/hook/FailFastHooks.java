@@ -2,7 +2,6 @@ package com.hook;
 
 import io.cucumber.java.After;
 import io.cucumber.java.Scenario;
-import io.cucumber.java.Status;
 import org.testng.SkipException;
 
 public class FailFastHooks {
