@@ -25,7 +25,7 @@ Feature: Validation of Test Cases for Rule 135081 - Field: str.transaction.compl
     And I click on Edit Transaction linked to Disclosure
     And I click on Completing Action
     And I click on Edit for Completing Action
-    And I enter value: "123456789012345678.123" to text field: "EXCHANGE_RATE"
+    And I enter value: "123456789012345678.123" to text field with ValueName: "EXCHANGE_RATE"
     And I click button with label: "Validate and Save"
     Then I see warning containing message: "CFG-10059 - There were validation errors, see below."
     When I am logging out

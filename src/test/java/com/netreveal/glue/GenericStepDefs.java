@@ -689,6 +689,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I click on Edit Transaction 3 linked to Disclosure")
+    public void iClickOnEditTransaction3LinkedToDisclosure() throws Throwable {
+        By elementXpath =
+                By.xpath("//tr [contains(@id,'OPE_SLCSI04_SLF0200054')]/td[contains(@class,' EDIT_IMG_SRC')]/a");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+        iWaitForProcessingEnd();
+    }
+
     @When("^I click on Edit Transaction 2 linked to Disclosure")
     public void iClickOnEditTransaction2LinkedToDisclosure() throws Throwable {
         By elementXpath =
