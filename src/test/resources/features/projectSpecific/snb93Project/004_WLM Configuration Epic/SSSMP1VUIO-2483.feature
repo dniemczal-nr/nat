@@ -4,6 +4,7 @@
 @SSSMP1VUIO-2483
 @snb_apps_93_2.2.0
 @snb_apps_93_004
+@smoketesting
 
 Feature: SSSMP1VUIO-2483 - Reviewing if Normalization Rules didn't change
 

@@ -6,7 +6,7 @@
 @snb_apps_93_2.02.0
 @snb_apps_93_006
 @list_permission_1
-@SanityMenuItems
+@smoketesting
 
 Feature: SSSMP1VUIO-1635-Export LC Supervisor Menu permissions
 

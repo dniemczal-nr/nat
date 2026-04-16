@@ -7,7 +7,7 @@
 @snb_apps_93_1.7.0
 @snb_apps_93_006
 @list_permission_1
-@SanityMenuItems
+@smoketesting
 
 Feature: SSSMP1VUIO-262-Payment Operations Supervisor Menu permissions
 

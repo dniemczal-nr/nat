@@ -6,7 +6,7 @@
 @SSSMP1VUIO-263
 @snb_apps_93_1.3.0
 @snb_apps_93_006
-@SanityMenuItems
+@smoketesting
 
 Feature: SSSMP1VUIO-263-AML Investigator Menu permissions
   

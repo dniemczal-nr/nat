@@ -2,6 +2,7 @@
 
 @002_send_test_messages
 @snb_apps_93_001
+@smoketesting
 
 Feature: 002 Verification of SOAP message processing in real-time
 

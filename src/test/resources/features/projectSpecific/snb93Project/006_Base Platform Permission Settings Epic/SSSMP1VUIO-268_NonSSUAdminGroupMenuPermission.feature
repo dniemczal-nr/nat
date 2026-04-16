@@ -8,7 +8,7 @@
 @snb_apps_93_1.8.0
 @snb_apps_93_006
 @list_permission_1
-@SanityMenuItems
+@smoketesting
 
 Feature: SSSMP1VUIO-268-Verify Non SSU Admin user
 

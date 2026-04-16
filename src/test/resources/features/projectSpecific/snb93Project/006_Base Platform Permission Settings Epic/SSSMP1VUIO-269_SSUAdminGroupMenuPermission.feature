@@ -7,7 +7,7 @@
 @SSSMP1VUIO-269
 @snb_apps_93_1.2.0
 @snb_apps_93_006
-@SanityMenuItems
+@smoketesting
 
 Feature: SSSMP1VUIO-269-Verify SSU Admin user
 

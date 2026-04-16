@@ -3,6 +3,7 @@
 @snb_apps_93
 @001_send_test_messages
 @snb_apps_93_001
+@smoketesting
 
 Feature: 001 Send test MQ messages and check if HIT as expected
   

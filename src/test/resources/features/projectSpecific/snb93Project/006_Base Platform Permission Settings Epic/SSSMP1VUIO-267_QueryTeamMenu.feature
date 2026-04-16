@@ -6,7 +6,7 @@
 @SSSMP1VUIO-267Menu
 @snb_apps_93_1.3.0
 @snb_apps_93_006
-@SanityMenuItems
+@smoketesting
 
 Feature: SSSMP1VUIO-267-Query Team Menu permissions
 
