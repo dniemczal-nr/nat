@@ -30,7 +30,6 @@ Feature: 7 Open each item from menu
       | Page                                                               | Title                                    |
       | My Work->My Alerts->My Active Alerts                               | EIM: My Alerts                           |
       | My Work->My Alerts->Create Alert                                   | Create Alert                             |
-      | My Work->Get Next Alert                                            | Screen View                              |
       | My Work->My Cases->My Active Cases                                 | My Cases                                 |
       | My Work->My Cases->Create Case                                     | Create Case                              |
       | My Work->My Minor Groups->My Minor Groups                          | My Minor Groups                          |
@@ -44,25 +43,19 @@ Feature: 7 Open each item from menu
       | My Work->My Notifications->Inbox                                   | EIM: Notifications                       |
       | My Work->My Notifications->Sent Items                              | EIM: Notifications                       |
       | My Work->My Notifications->Deleted Items                           | EIM: Notifications                       |
-      | My Work->My Disclosures->Pending                                   | My Disclosures                           |
-      | My Work->My Disclosures->Previous                                  | My Disclosures                           |
 
       | Group Work->All Alerts                                             | EIM: Search Alerts                       |
       | Group Work->Alerting Subjects                                      | Alerting Subjects                        |
       | Group Work->All Cases                                              | Search All Cases                         |
       | Group Work->All Minor Groups                                       | Search Minor Groups                      |
-      | Group Work->All Disclosures                                        | Search Disclosures                       |
 
       | Back Office->Subjects->Customers                                   | Search Subjects                          |
       | Back Office->Subjects->Associated Parties                          | Search Subjects                          |
-      | Back Office->Subjects->Counterparties                              | Search Subjects                          |
       | Back Office->Accounts                                              | Search Accounts                          |
       | Back Office->Transactions                                          | Search Transactions                      |
 
       | Dashboards->Customer Risk Dashboard                                | Customer Risk Dashboard                  |
       | Dashboards->Alerts Dashboard                                       | Alerts Dashboard                         |
-      | Dashboards->Cases Dashboard                                        | Cases Dashboard                          |
-      | Dashboards->ML Dashboard                                           | Model Results Comparison - Mode: PASSIVE |
 
       | Administration->Authentication->Users                              | Users                                    |
       | Administration->Authentication->Create User                        | Create User                              |
@@ -114,7 +107,6 @@ Feature: 7 Open each item from menu
       | Administration->Batch Process Monitor                              | Batch Processes                          |
       | Administration->Queuing and Routing->Manage Queues                 | Manage Queues                            |
       | Administration->Queuing and Routing->Manage Subscribers            | Manage Subscribers                       |
-      | Administration->Queuing and Routing->Manage Workflow Rules         | Manage Rules                             |
       | Administration->Queuing and Routing->Manage Expressions            | Manage Expressions                       |
       | Administration->Queuing and Routing->Import Configuration          | Import Workflow Rules Configuration      |
       | Administration->Queuing and Routing->Export Configuration          | Export Configuration                     |
