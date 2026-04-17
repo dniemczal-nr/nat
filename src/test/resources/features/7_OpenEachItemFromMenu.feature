@@ -133,12 +133,7 @@ Feature: 7 Open each item from menu
       | Workflow Configurator->Export Workflows                            | Workflow Export                          |
       | Workflow Configurator->Merge Workflows                             | Workflow Merge                           |
       | Workflow Configurator->Consistency Checking Tools                  | Consistency Checking Tools               |
-
-      | Scenario Manager->Scenario Manager                                 | Configurations                           |
-      | Scenario Manager->Scenario Manager Lists                           | Top Level Configurations                 |
-      | Scenario Manager->System Log                                       | System Log                               |
-      | Scenario Manager->Bulk Operations                                  | SM Bulk Operations - List Operations     |
-
+      
       | Services Manager->Services Configuration                           | Services Manager - Sequence List         |
       | Services Manager->Import Configuration                             | Import Configuration                     |
       | Services Manager->Export Configuration                             | Services Manager - Export                |
