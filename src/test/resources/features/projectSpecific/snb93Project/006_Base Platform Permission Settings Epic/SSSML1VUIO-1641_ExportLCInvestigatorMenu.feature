@@ -6,7 +6,7 @@
 @SSSMP1VUIO-1641Menu
 @snb_apps_93_2.02.0
 @snb_apps_93_006
-@SanityMenuItems
+@smoketesting
 
 Feature: SSSMP1VUIO-1641- Export LC Investigator menu permission
   

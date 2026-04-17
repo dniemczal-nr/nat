@@ -6,7 +6,7 @@
 @SSSMP1VUIO-1361Menu
 @snb_apps_93_2.03.0
 @snb_apps_93_006
-@SanityMenuItems
+@smoketesting
 
 Feature: SSSMP1VUIO-1361-PreScreening Investigator Menu permissions
 

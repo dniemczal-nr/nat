@@ -6,6 +6,7 @@
 @SSSMP1VUIO-e2eReleaseReject
 @snb_apps_93_005
 @SSSMP1VUIO-e2e
+@smoketesting
 
   #THIS FEATURES COVERS TICKETS:
     # 2268: MVP Create e2e NAT TC (Release + Reject Use Case) 2nd resp for MG message (MONEYGRAM-IN-SNB sequence) for transactions with multiple alerts
