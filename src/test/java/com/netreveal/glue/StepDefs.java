@@ -295,12 +295,14 @@ public class StepDefs {
     @Then("I assert that for each detection rule check Detail,data source conditions is expected")
     public void iAssertThatDetectionMangerPageIsAsExpectedForEntityB2bc() {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        String keywords = "None|Test|Reason 2|Reason 3|Sanction|PEP|Adverse Media|ASOP|Other";
+        String regex = "Check Reason:(?:\\s*(?:" + keywords + "))*";
         List<String> actualRules = commonNetRevealPage.getAllDetectionCheckRuleName();
         for (String actualRule : actualRules) {
             commonNetRevealPage.clickOnDetectionCheckRuleName(actualRule);
             String expectedCheckName = commonNetRevealPage.getWlmDetectionCheckName();
             String actualDataSourceCondition = commonNetRevealPage.getDataSourceConditions();
-            String actualListCheck = commonNetRevealPage.getListCheckConditions().replaceAll("Check Reason: None Test Reason 2 ASOP Sanction Other PEP Adverse Media", "");
+            String actualListCheck = commonNetRevealPage.getListCheckConditions().replaceAll(regex, "").trim();
             String expectedListCheck = LIST_CHECKS.get(actualRule);
             SoftAssertManager.getInstance().assertEqual(expectedCheckName, actualRule);
             SoftAssertManager.getInstance().assertEqual(actualListCheck, expectedListCheck, actualRule);
@@ -312,12 +314,14 @@ public class StepDefs {
     @Then("I assert that for each detection rule check Detail,data source conditions for payment b2bc is expected")
     public void iAssertThatDetectionMangerPageIsAsExpectedForPaymentB2bc() {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        String keywords = "None|Test|Reason 2|Reason 3|Sanction|PEP|Adverse Media|ASOP|Other";
+        String regex = "Check Reason:(?:\\s*(?:" + keywords + "))*";
         List<String> actualRules = commonNetRevealPage.getAllDetectionCheckRuleName();
         for (String actualRule : actualRules) {
             commonNetRevealPage.clickOnDetectionCheckRuleName(actualRule);
             String expectedCheckName = commonNetRevealPage.getWlmDetectionCheckName();
             String actualDataSourceCondition = commonNetRevealPage.getDataSourceConditions();
-            String actualListCheck = commonNetRevealPage.getListCheckConditions().replaceAll("Check Reason: None Test Reason 2 ASOP Sanction Other PEP Adverse Media", "");
+            String actualListCheck = commonNetRevealPage.getListCheckConditions().replaceAll(regex, "").trim();
             String expectedListCheck = PAYMENT_B2BC_LIST_CHECKS.get(actualRule);
             String expectedDataSourceCondition = PAYMENT_B2BC_DATA_SOURCE_CONDITIONS.get(actualRule);
             SoftAssertManager.getInstance().assertEqual(expectedCheckName, actualRule);
