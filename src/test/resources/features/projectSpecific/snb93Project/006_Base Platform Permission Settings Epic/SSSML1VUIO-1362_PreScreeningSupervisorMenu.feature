@@ -80,6 +80,7 @@ Feature: SSSML1VUIO-1362-PreScreening Supervisor Menu permissions
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     And I see page with title: "Worldcheck List Manager"
+    And I filter results by "List Name" column with "OFAC_LISTS_PRE_SCREEN" value
     And I click on link with text: "OFAC_LISTS_PRE_SCREEN"
 
 #Check HomePage and Get Next TF Alert
