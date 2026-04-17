@@ -8,6 +8,7 @@
 @snb_apps_93_mqe2e
 
 
+
 Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series
 
   Background:
@@ -428,7 +429,7 @@ Feature: SSSMP1VUIO-1561 verify SWIFT MT for MT1 series
     # Check second response after alert is Released
 
     And I wait for end of the processing
-    And I save the WLM TF responses on queue "TCS_PE.OUT.2"
+    And I save the WLM TF responses on queue "BESS.OUT.2"
     And I save all responses to file "testFiles/MxMessages/1561secondResponse.xml.out"
     And I read the checks from the response file and confirm DISAPPROVED for second <value> tags for unique message Id in file "testFiles/MxMessages/1561secondResponse.xml.out"
 
