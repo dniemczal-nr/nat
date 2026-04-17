@@ -17,6 +17,7 @@ Feature: 7 Open each item from menu
     @Visibility
     @Sanity94
     @Sanity95
+    @Sanity95_WLM
   Scenario Outline: 7-1 Open <Page> item from menu and verify that its title is displayed correctly
     When I log into NetReveal as "admin"
     And I am on Main Menu

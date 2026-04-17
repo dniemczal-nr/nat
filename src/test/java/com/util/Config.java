@@ -227,7 +227,7 @@ public class Config {
     }
 
     public static String getUserDataQaAllGroupsPassword() {
-        return getProperty(sUserDataQaAllGroupsPassword, false);
+        return getProperty(sCommonQaUserPassword, false);
     }
 
     public static String getCommonQaUserPassword() {
