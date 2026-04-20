@@ -36,6 +36,7 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
     And I assert that menu item: "My Work->My Alerts->Create Alert" "is" available
     And I open menu item: "My Work->My Alerts->Create Alert"
     And I see page with title: "Create Alert"
+    And I click button with label: "Cancel"
     And I am on Main Menu
 
     And I assert that menu item: "My Work->Get Next SP Alert" "is" available
@@ -821,4 +822,204 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
 
     And I assert that menu item: "Compliance Simulation" "is" available
     And I am on Main Menu
+
+  # ==========================================================================
+  # SNB_IT_ADMIN - specific menu access
+  # Based on SSSMP1VUIO-272 Scenario 2
+  # snb_it_admin has Administration (except Queuing and Routing) + partial
+  # Application Builder + partial Workflow Configurator + full WLM
+  # ==========================================================================
+  Scenario: Verify snb_it_admin can access all expected menu items
+    When I log into NetReveal as "snb_it_admin"
+    And I am on Main Menu
+    And I fetch and store all of the menu items available
+    Then I compare the actual menu items with expected
+    #    | path to menu item | is path expected | is submenu |
+      | Administration->Authentication->Users                   | True | False |
+      | Administration->Authentication->Create User             | True | False |
+      | Administration->Authentication->Groups                  | True | False |
+      | Administration->Authentication->Create Group            | True | False |
+      | Administration->Authentication->Home Page Editor        | True | False |
+      | Administration->Authentication->LDAP Servers            | True | False |
+      | Administration->User Monitoring->User Trace Results     | True | False |
+      | Administration->Authorisation->Roles                    | True | False |
+      | Administration->Authorisation->Permission Editor        | True | False |
+      | Administration->Authorisation->Domains                  | True | False |
+      | Administration->Authorisation->Organizational Units     | True | False |
+      | Administration->Auditing->Audit Log Search              | True | False |
+      | Administration->Auditing->Audit Configuration           | True | False |
+      | Administration->Auditing->User Summary                  | True | False |
+      | Administration->Auditing->Permission Analysis           | True | False |
+      | Administration->Auditing->Role Analysis                 | True | False |
+      | Administration->Security->Security Classifications      | True | False |
+      | Administration->Security->Authentication Control        | True | False |
+      | Administration->Session Management->Active Sessions     | True | False |
+      | Administration->Session Management->Session Parameters  | True | False |
+      | Administration->Scheduler->Job Schedules                | True | False |
+      | Administration->Connectivity->Dynamic DataSources       | True | False |
+      | Administration->Connectivity->DataSource Parameters     | True | False |
+      | Administration->Connectivity->External Connectors       | True | False |
+      | Administration->Maintenance->Account Statuses           | True | False |
+      | Administration->Maintenance->Product Source Types       | True | False |
+      | Administration->Maintenance->Branches                   | True | False |
+      | Administration->Maintenance->Countries                  | True | False |
+      | Administration->Maintenance->Currencies                 | True | False |
+      | Administration->Maintenance->Customer Statuses          | True | False |
+      | Administration->Maintenance->Customer Types             | True | False |
+      | Administration->Maintenance->Lookup List                | True | False |
+      | Administration->Maintenance->Lookup Range List          | True | False |
+      | Administration->Maintenance->Transaction Types          | True | False |
+      | Administration->System->Installed Modules               | True | False |
+      | Administration->System->System Parameters               | True | False |
+      | Administration->System->Licencing                       | True | False |
+      | Administration->Config Management->Menu Editor          | True | False |
+      | Administration->Config Management->Import Configuration | True | False |
+      | Administration->Config Management->Export Configuration | True | False |
+      | Administration->Operations->Lock Manager                | True | False |
+      | Administration->Operations->System Metrics              | True | False |
+      | Administration->Operations->Server States               | True | False |
+      | Administration->Operations->User Activity Traces        | True | False |
+      | Administration->Operations->Tracing Parameters          | True | False |
+      | Administration->Operations->Database Release History    | True | False |
+      | Administration->Operations->Login Notices               | True | False |
+      | Administration->Batch Process Monitor                   | True | False |
+      | Application Builder->Import Application                 | True | False |
+      | Application Builder->Reload Applications                | True | False |
+      | Application Builder->SQL Test Results                   | True | False |
+      | Workflow Configurator->Import Workflows                 | True | False |
+      | Workflow Configurator->Export Workflows                 | True | False |
+      | Workflow Configurator->Reload Workflows                 | True | False |
+      | My Work                                                 | False | False |
+      | Group Work                                              | False | False |
+      | Back Office                                             | False | False |
+      | Administration->Queuing and Routing                     | False | False |
+      | Scenario Manager - IETWLMTF                             | False | False |
+      | Scenario Manager - IETWLMSP                             | False | False |
+      | Services Manager                                        | False | False |
+      | Command And Control                                     | False | False |
+      | Compliance Simulation                                   | False | False |
+
+  # ==========================================================================
+  # NON_SSU_ADMIN - specific menu access
+  # Based on SSSMP1VUIO-268 Scenario 2 & 3
+  # non_ssu_admin has Administration->Queuing and Routing + full WLM
+  # (NO My Work, Group Work, Back Office, main Administration sections)
+  # ==========================================================================
+  Scenario: Verify non_ssu_admin can access all expected menu items
+    When I log into NetReveal as "non_ssu_admin"
+    And I am on Main Menu
+    And I fetch and store all of the menu items available
+    Then I compare the actual menu items with expected
+    #    | path to menu item | is path expected | is submenu |
+      | Administration->Queuing and Routing->Manage Queues          | True | False |
+      | Administration->Queuing and Routing->Manage My Queues        | True | False |
+      | Administration->Queuing and Routing->Manage Subscribers      | True | False |
+      | Administration->Queuing and Routing->Manage Workflow Rules   | True | False |
+      | Administration->Queuing and Routing->Manage Expressions      | True | False |
+      | Administration->Queuing and Routing->Import Configuration    | True | False |
+      | Administration->Queuing and Routing->Export Configuration    | True | False |
+      | Watchlist Manager->Lists->Standard Lists                     | True | False |
+      | Watchlist Manager->Lists->Worldcheck                         | True | False |
+      | Watchlist Manager->Administration->Model Repository          | True | False |
+      | Watchlist Manager->Administration->Data Source Manager       | True | False |
+      | Watchlist Manager->Administration->Data Source Checks        | True | False |
+      | Watchlist Manager->Administration->Data Labels               | True | False |
+      | Watchlist Manager->Administration->Export WLM config         | True | False |
+      | Watchlist Manager->Administration->Import WLM config         | True | False |
+      | Watchlist Manager->Administration->Detection Algorithm Manager | True | False |
+      | Watchlist Manager->Administration->Check Reason Manager      | True | False |
+      | Watchlist Manager->Administration->Text Normalization Rule Sets | True | False |
+      | Watchlist Manager->Administration->Text Normalization Data Source Rules | True | False |
+      | Watchlist Manager->Administration->Text Normalization Watch List Rules | True | False |
+      | Watchlist Manager->Administration->Text Normalization Test   | True | False |
+      | Watchlist Manager->Administration->Normalization Manager     | True | False |
+      | Watchlist Manager->Administration->View Coverage Report      | True | False |
+      | Watchlist Manager->Business Areas->Business Area Listing     | True | False |
+      | Watchlist Manager->Business Areas->Create Business Area      | True | False |
+      | Watchlist Manager->Processing->Batch Processing              | True | False |
+      | Watchlist Manager->Processing->Business Area processing      | True | False |
+      | Watchlist Manager->Match Exclusion->Match Exclusion Rules    | True | False |
+      | Watchlist Manager->Match Exclusion->Recorded Match Exclusions | True | False |
+      | Watchlist Manager->Match Exclusion->Match Exclusion Groups   | True | False |
+      | Watchlist Manager->Match Exclusion->Reload Match Exclusion Configuration | True | False |
+      | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | True | False |
+      | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | True | False |
+      | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker | True | False |
+      | My Work                               | False | False |
+      | Group Work                            | False | False |
+      | Back Office                           | False | False |
+      | Administration->Authentication        | False | False |
+      | Administration->Authorisation         | False | False |
+      | Administration->User Monitoring       | False | False |
+      | Administration->Auditing              | False | False |
+      | Administration->Session Management    | False | False |
+      | Administration->Security              | False | False |
+      | Administration->Schedulers            | False | False |
+      | Administration->Connectivity          | False | False |
+      | Administration->Config Management     | False | False |
+      | Administration->Batch Process Monitor | False | False |
+      | Administration->Operations            | False | False |
+      | Application Builder                   | False | False |
+      | Workflow Configurator                 | False | False |
+      | Scenario Manager - IETWLMTF           | False | False |
+      | Scenario Manager - IETWLMSP           | False | False |
+      | Services Manager                      | False | False |
+      | Command And Control                   | False | False |
+      | Compliance Simulation                 | False | False |
+
+  # ==========================================================================
+  # SSU_ADMIN - specific menu access
+  # Based on SSSMP1VUIO-269
+  # ssu_admin has Administration->Queuing and Routing + WLM->Match Exclusion
+  # (NO My Work, Group Work, Back Office, main Administration sections,
+  #  NO WLM->Administration, WLM->Lists->Worldcheck, WLM->Business Areas, WLM->Processing)
+  # ==========================================================================
+  Scenario: Verify ssu_admin can access all expected menu items
+    When I log into NetReveal as "ssu_admin"
+    And I am on Main Menu
+    And I fetch and store all of the menu items available
+    Then I compare the actual menu items with expected
+    #    | path to menu item | is path expected | is submenu |
+      | Administration->Queuing and Routing->Manage Queues          | True | False |
+      | Administration->Queuing and Routing->Manage My Queues        | True | False |
+      | Administration->Queuing and Routing->Manage Subscribers      | True | False |
+      | Administration->Queuing and Routing->Manage Workflow Rules   | True | False |
+      | Administration->Queuing and Routing->Manage Expressions      | True | False |
+      | Administration->Queuing and Routing->Import Configuration    | True | False |
+      | Administration->Queuing and Routing->Export Configuration    | True | False |
+      | Administration->Queuing and Routing->Reload Configuration    | True | False |
+      | Watchlist Manager->Lists->Standard Lists                     | True | False |
+      | Watchlist Manager->Match Exclusion->Match Exclusion Rules    | True | False |
+      | Watchlist Manager->Match Exclusion->Recorded Match Exclusions | True | False |
+      | Watchlist Manager->Match Exclusion->Match Exclusion Groups   | True | False |
+      | Watchlist Manager->Match Exclusion->Reload Match Exclusion Configuration | True | False |
+      | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | True | False |
+      | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | True | False |
+      | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker | True | False |
+      | My Work                                  | False | False |
+      | Group Work                               | False | False |
+      | Back Office                              | False | False |
+      | Administration->Authentication           | False | False |
+      | Administration->Authorisation            | False | False |
+      | Administration->User Monitoring          | False | False |
+      | Administration->Auditing                 | False | False |
+      | Administration->Session Management       | False | False |
+      | Administration->Security                 | False | False |
+      | Administration->Schedulers               | False | False |
+      | Administration->Connectivity             | False | False |
+      | Administration->Config Management        | False | False |
+      | Administration->Batch Process Monitor    | False | False |
+      | Administration->Operations               | False | False |
+      | Application Builder                      | False | False |
+      | Workflow Configurator                    | False | False |
+      | Watchlist Manager->Administration        | False | False |
+      | Watchlist Manager->Lists->Worldcheck     | False | False |
+      | Watchlist Manager->Business Areas        | False | False |
+      | Watchlist Manager->Processing            | False | False |
+      | Scenario Manager - IETWLMTF              | False | False |
+      | Scenario Manager - IETWLMSP              | False | False |
+      | Services Manager                         | False | False |
+      | Command And Control                      | False | False |
+      | Compliance Simulation                    | False | False |
+
 
