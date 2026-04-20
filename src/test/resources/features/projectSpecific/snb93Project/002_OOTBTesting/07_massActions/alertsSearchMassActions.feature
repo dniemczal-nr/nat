@@ -16,7 +16,7 @@ Feature:  OOTB - Mass Actions - Add Note, Task, Email, Notification and Export C
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-And I change search view to "Watch List Manager" on All Alerts Page
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I assert that I can see any element with the following ids
       | SNB_WLM_AlertsSearchResultsEIM__AlertsList_AddNote_Popup1_spanicon          |
       | SNB_WLM_AlertsSearchResultsEIM_AlertSearchNotify_62_spanicon                |
@@ -25,7 +25,7 @@ And I change search view to "Watch List Manager" on All Alerts Page
       | SNB_WLM_AlertsSearchResultsSNB_WLM_AlertsSearchResultsExpToExcel10_spanicon |
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-And I change search view to "Watch List Manager" on All Alerts Page
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I assert that I can see any element with the following ids
       | SNB_WLM_MyAlertsSearchResultsEIM__AlertsList_AddNote_Popup10_spanicon  |
       | SNB_WLM_MyAlertsSearchResultsEIM_SendNotificationLinkAlerts20_spanicon |
@@ -35,29 +35,30 @@ And I change search view to "Watch List Manager" on All Alerts Page
     Then I am logging out
 
     Examples:
-      | user                        |
-      | aml_investigator            |
-      | aml_supervisor              |
-      | payment_ops_investigator    |
-      | payment_ops_supervisor      |
-      | compliance_investigator     |
-      | compliance_supervisor       |
-      | ssu_investigator            |
-      | ssu_supervisor              |
-      | legal_supervisor            |
-      | outgoing_coll_investigator  |
-      | outgoing_coll_supervisor    |
-      | inward_lg_investigator      |
-      | inward_lg_supervisor        |
-      | incoming_coll_investigator  |
-      | incoming_coll_supervisor    |
-      | import_lc_investigator      |
-      | outward_lg_investigator     |
-      | outward_lg_supervisor       |
-      | import_lc_supervisor        |
-      | export_lc_investigator      |
-      | export_lc_supervisor        |
-      | prescreening_investigator   |
-      | prescreening_supervisor     |
+      | user                       |
+      | aml_investigator           |
+      | aml_supervisor             |
+      | payment_ops_investigator   |
+      | payment_ops_supervisor     |
+      | compliance_investigator    |
+      | compliance_supervisor      |
+      | ssu_investigator           |
+      | ssu_supervisor             |
+      | legal_supervisor           |
+      | outgoing_coll_investigator |
+      | outgoing_coll_supervisor   |
+      | inward_lg_investigator     |
+      | inward_lg_supervisor       |
+      | incoming_coll_investigator |
+      | incoming_coll_supervisor   |
+      | import_lc_investigator     |
+      | outward_lg_investigator    |
+      | outward_lg_supervisor      |
+      | import_lc_supervisor       |
+      | export_lc_investigator     |
+      | export_lc_supervisor       |
+      | prescreening_investigator  |
+      | prescreening_supervisor    |
+      | fraud_supervisor           |
 
 

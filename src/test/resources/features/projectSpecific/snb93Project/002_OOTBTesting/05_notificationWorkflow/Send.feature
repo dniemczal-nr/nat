@@ -32,27 +32,28 @@ Feature:  Permissions - 180 - Notifications - Send
     Then I am logging out
 
     Examples:
-      | user                       | actionUser                                  | search             |
-      | aml_investigator           | SNB AML Investigator Test                   | %AML%              |
-      | aml_supervisor             | SNB AML Supervisor Test                     | %AML%              |
-      | payment_ops_investigator   | SNB Payment Operations Investigator         | %Payment%          |
-      | payment_ops_supervisor     | SNB Payment Operations Supervisor Test User | %Payment%          |
-      | compliance_investigator    | SNB Compliance Investigator Test User       | %Compliance%       |
-      | compliance_supervisor      | SNB Compliance Supervisor Test User         | %Compliance%       |
-      | ssu_investigator           | SSU Investigator Testing                    | %SSU%              |
-      | ssu_supervisor             | SSU Supervisor Test User                    | %SSU%              |
-      | legal_supervisor           | SNB Legal Supervisor Test                   | %Legal%            |
-      | outgoing_coll_investigator | Outgoing Coll Investigator Test User        | %Outgoing%         |
-      | outgoing_coll_supervisor   | Outgoing Coll Supervisor Test User          | %Outgoing%         |
-      | inward_lg_investigator     | Inward LG Investigator                      | %Inward LG%        |
-      | inward_lg_supervisor       | Inward LG Supervisor                        | %Inward LG%        |
-      | incoming_coll_investigator | Incoming Coll Investigator                  | %Incoming Coll%    |
-      | incoming_coll_supervisor   | Incoming Coll Supervisor                    | %Incoming Coll%    |
-      | import_lc_investigator     | Import LC Investigator                      | %Import LC%        |
-      | outward_lg_investigator    | Outward LG Investigator                     | %Outward LG%       |
-      | outward_lg_supervisor      | Outward LG Supervisor                       | %Outward LG%       |
-      | import_lc_supervisor       | Import LC Supervisor                        | %Import LC%        |
-      | export_lc_investigator     | Export LC Investigator                      | %Export LC%        |
-      | export_lc_supervisor       | Export LC Supervisor                        | %Export LC%        |
-      | prescreening_investigator  | PreScreening Investigator                   | %PreScreening%     |
-      | prescreening_supervisor    | Prescreening Supervisor                     | %PreScreening%     |
+      | user                       | actionUser                                  | search          |
+      | aml_investigator           | SNB AML Investigator Test                   | %AML%           |
+      | aml_supervisor             | SNB AML Supervisor Test                     | %AML%           |
+      | payment_ops_investigator   | SNB Payment Operations Investigator         | %Payment%       |
+      | payment_ops_supervisor     | SNB Payment Operations Supervisor Test User | %Payment%       |
+      | compliance_investigator    | SNB Compliance Investigator Test User       | %Compliance%    |
+      | compliance_supervisor      | SNB Compliance Supervisor Test User         | %Compliance%    |
+      | ssu_investigator           | SSU Investigator Testing                    | %SSU%           |
+      | ssu_supervisor             | SSU Supervisor Test User                    | %SSU%           |
+      | legal_supervisor           | SNB Legal Supervisor Test                   | %Legal%         |
+      | outgoing_coll_investigator | Outgoing Coll Investigator Test User        | %Outgoing%      |
+      | outgoing_coll_supervisor   | Outgoing Coll Supervisor Test User          | %Outgoing%      |
+      | inward_lg_investigator     | Inward LG Investigator                      | %Inward LG%     |
+      | inward_lg_supervisor       | Inward LG Supervisor                        | %Inward LG%     |
+      | incoming_coll_investigator | Incoming Coll Investigator                  | %Incoming Coll% |
+      | incoming_coll_supervisor   | Incoming Coll Supervisor                    | %Incoming Coll% |
+      | import_lc_investigator     | Import LC Investigator                      | %Import LC%     |
+      | outward_lg_investigator    | Outward LG Investigator                     | %Outward LG%    |
+      | outward_lg_supervisor      | Outward LG Supervisor                       | %Outward LG%    |
+      | import_lc_supervisor       | Import LC Supervisor                        | %Import LC%     |
+      | export_lc_investigator     | Export LC Investigator                      | %Export LC%     |
+      | export_lc_supervisor       | Export LC Supervisor                        | %Export LC%     |
+      | prescreening_investigator  | PreScreening Investigator                   | %PreScreening%  |
+      | prescreening_supervisor    | PreScreening Supervisor                     | %PreScreening%  |
+      | fraud_supervisor           | Fraud Supervisor                            | %Fraud%         |
