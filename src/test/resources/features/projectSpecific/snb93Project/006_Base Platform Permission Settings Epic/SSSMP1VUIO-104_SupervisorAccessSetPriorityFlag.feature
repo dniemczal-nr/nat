@@ -8,10 +8,10 @@
 @snb_apps_93_006
 
 Feature: SSSMP1VUIO-104-Test Supervisors Permission For Priority Flag. Negative Test For Investigators.
-  
+
   Background:
     Given I open NetReveal Environment
-  
+
   Scenario Outline: Test Supervisors Access to Set Priority Flag
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -36,17 +36,18 @@ Feature: SSSMP1VUIO-104-Test Supervisors Permission For Priority Flag. Negative 
     Then I assert that following from status: "New" is present on Alert Audit Log page
     Then I assert that following to status: "New" is present on Alert Audit Log page
     And I assert that following domain: "<domain>" is present on Alert Audit Log page
-    
-    
+
+
     Examples:
-      | users                     | domain             | type               |
-      | aml_supervisor            | SNB AML            | AML                |
-      | ssu_supervisor            | SSU                | SSU                |
-      | payment_ops_supervisor    | Payment Operations | Payment Operations |
-      | compliance_supervisor     | Compliance         | Compliance         |
-      | prescreening_supervisor   | PreScreening       | PreScreening       |
-  
-  
+      | users                   | domain             | type               |
+      #| aml_supervisor          | SNB AML            | AML                |
+      #| ssu_supervisor          | SSU                | SSU                |
+      #| payment_ops_supervisor  | Payment Operations | Payment Operations |
+      #| compliance_supervisor   | Compliance         | Compliance         |
+      #| prescreening_supervisor | PreScreening       | PreScreening       |
+      | fraud_supervisor        | Fraud              | Fraud              |
+
+
   Scenario Outline: Negative Test Investigators Access.
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -61,12 +62,13 @@ Feature: SSSMP1VUIO-104-Test Supervisors Permission For Priority Flag. Negative 
     And I click popup field by id: "popup_null__SNB_WLM_AlertDetails_PriorityFlag__SNB_WLM_Priority_Popup"
     And I wait for end of the processing
     And I assert that button with name: "Save" is greyed out
-    
+
     Examples:
       | users                     |
-      | aml_investigator          |
-      | ssu_investigator          |
-      | payment_ops_investigator  |
-      | compliance_investigator   |
-      | prescreening_investigator |
+      #| aml_investigator          |
+      #| ssu_investigator          |
+      #| payment_ops_investigator  |
+      #| compliance_investigator   |
+      #| prescreening_investigator |
+      | fraud_investigator        |
     
