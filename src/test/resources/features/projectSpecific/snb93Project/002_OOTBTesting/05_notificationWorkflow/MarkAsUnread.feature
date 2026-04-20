@@ -42,6 +42,7 @@ Feature:  Permissions - 184 - Notifications - Mark As Unread
       | ssu_investigator           | SSU Investigator Testing                    | %SSU%           |
       | ssu_supervisor             | SSU Supervisor Test User                    | %SSU%           |
       | legal_supervisor           | SNB Legal Supervisor Test                   | %Legal%         |
+      | legal_investigator         | SNB Legal Investigator Test                 | %Legal%         |
       | outgoing_coll_investigator | Outgoing Coll Investigator Test User        | %Outgoing%      |
       | outgoing_coll_supervisor   | Outgoing Coll Supervisor Test User          | %Outgoing%      |
       | inward_lg_investigator     | Inward LG Investigator                      | %Inward LG%     |
