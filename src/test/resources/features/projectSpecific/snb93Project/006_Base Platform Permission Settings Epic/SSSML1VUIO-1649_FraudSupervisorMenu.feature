@@ -5,7 +5,6 @@
 @snb_apps_93
 @SSSMP1VUIO-1649Menu
 @snb_apps_93_2.02.0
-@smoketesting
 @snb_apps_93_006
 #@SanityMenuItems
 
