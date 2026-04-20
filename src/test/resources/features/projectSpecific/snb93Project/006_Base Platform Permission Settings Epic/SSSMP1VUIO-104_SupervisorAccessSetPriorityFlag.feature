@@ -40,11 +40,11 @@ Feature: SSSMP1VUIO-104-Test Supervisors Permission For Priority Flag. Negative 
 
     Examples:
       | users                   | domain             | type               |
-      #| aml_supervisor          | SNB AML            | AML                |
-      #| ssu_supervisor          | SSU                | SSU                |
-      #| payment_ops_supervisor  | Payment Operations | Payment Operations |
-      #| compliance_supervisor   | Compliance         | Compliance         |
-      #| prescreening_supervisor | PreScreening       | PreScreening       |
+      | aml_supervisor          | SNB AML            | AML                |
+      | ssu_supervisor          | SSU                | SSU                |
+      | payment_ops_supervisor  | Payment Operations | Payment Operations |
+      | compliance_supervisor   | Compliance         | Compliance         |
+      | prescreening_supervisor | PreScreening       | PreScreening       |
       | fraud_supervisor        | Fraud              | Fraud              |
 
 
@@ -65,10 +65,10 @@ Feature: SSSMP1VUIO-104-Test Supervisors Permission For Priority Flag. Negative 
 
     Examples:
       | users                     |
-      #| aml_investigator          |
-      #| ssu_investigator          |
-      #| payment_ops_investigator  |
-      #| compliance_investigator   |
-      #| prescreening_investigator |
+      | aml_investigator          |
+      | ssu_investigator          |
+      | payment_ops_investigator  |
+      | compliance_investigator   |
+      | prescreening_investigator |
       | fraud_investigator        |
     
