@@ -6,15 +6,24 @@
 @smoketesting
 
 Feature: SNB Admin - Consolidated Menu Options Smoke Test
+  Covers all menu permission tests from:
+  SSSML1VUIO-213, 237, 263, 264, 1362, 1639, 1641, 1643, 1644, 1645, 1646, 1649, 1650
+  SSSMP1VUIO-229, 262, 265, 266, 267, 268, 269, 270, 271, 272, 1361, 1635, 1636, 1637, 1638, 1640, 1642, 1647, 1650
+  Single admin login replaces ~30 separate per-user logins.
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario: Verify ALL menu options exist - using single admin login (My Work section)
+  # ==========================================================================
+  # MY WORK
+  # Referenced in: SSSML1VUIO-263, 264, 213, 237, 1649, 1650, SSSMP1VUIO-229,
+  #                262, 265, 266, 267, 1361, 1362, 1635, 1636, 1637, 1638, 1640,
+  #                1641, 1642, 1643, 1644, 1645, 1646, 1647, 1650
+  # ==========================================================================
+  Scenario: Verify ALL My Work menu options are accessible as admin
     When I log into NetReveal as "admin"
     And I am on Main Menu
 
-    # --- MY WORK ---
     And I assert that menu item: "My Work->Home" "is" available
     And I open menu item: "My Work->Home"
     And I am on Main Menu
@@ -100,24 +109,29 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
     And I see page with title: "Notifications - Deleted Items"
     And I am on Main Menu
 
-  Scenario: Verify ALL menu options exist - using single admin login (Group Work + Back Office + Dashboards)
+  # ==========================================================================
+  # GROUP WORK
+  # Referenced in: SSSML1VUIO-263, 264, 213, 237, 1649, 1650, SSSMP1VUIO-229,
+  #                262, 265, 266, 267, 1361, 1362, 1635, 1636, 1637, 1638, 1640,
+  #                1641, 1642, 1643, 1644, 1645, 1646, 1647, 1650
+  # ==========================================================================
+  Scenario: Verify ALL Group Work menu options are accessible as admin
     When I log into NetReveal as "admin"
     And I am on Main Menu
 
-    # --- GROUP WORK ---
     And I assert that menu item: "Group Work->All Alerts" "is" available
     And I open menu item: "Group Work->All Alerts"
     And I see page with title: "Search Alerts"
     And I am on Main Menu
 
-    And I assert that menu item: "Group Work->All Cases" "is" available
-    And I open menu item: "Group Work->All Cases"
-    And I see page with title: "Search All Cases"
-    And I am on Main Menu
-
     And I assert that menu item: "Group Work->Transaction Worklist" "is" available
     And I open menu item: "Group Work->Transaction Worklist"
     And I see page with title: "Transaction Worklist"
+    And I am on Main Menu
+
+    And I assert that menu item: "Group Work->All Cases" "is" available
+    And I open menu item: "Group Work->All Cases"
+    And I see page with title: "Search All Cases"
     And I am on Main Menu
 
     And I assert that menu item: "Group Work->All Minor Groups" "is" available
@@ -135,12 +149,20 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
     And I see page with title: "Alerting Subjects"
     And I am on Main Menu
 
-    # Query Team menu item - tested per SSSMP1VUIO-267
+    # Query Team menu item - SSSMP1VUIO-267
     And I assert that menu item: "Group Work->Query Team Alert Search" "is" available
     And I open menu item: "Group Work->Query Team Alert Search"
     And I am on Main Menu
 
-    # --- BACK OFFICE ---
+  # ==========================================================================
+  # BACK OFFICE
+  # Referenced in: SSSML1VUIO-263, 264, 213, 237, SSSMP1VUIO-229, 262, 265, 266
+  # (all non-admin users do NOT have access - admin does)
+  # ==========================================================================
+  Scenario: Verify ALL Back Office menu options are accessible as admin
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+
     And I assert that menu item: "Back Office->Subjects->Customers" "is" available
     And I open menu item: "Back Office->Subjects->Customers"
     And I see page with title: "Search Subjects"
@@ -166,7 +188,15 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
     And I see page with title: "Search Cards"
     And I am on Main Menu
 
-    # --- DASHBOARDS ---
+  # ==========================================================================
+  # DASHBOARDS
+  # Referenced in: SSSML1VUIO-264, 1649, 1650, SSSMP1VUIO-229, 262, 265, 266,
+  #                1362, 1635, 1636, 1637, 1638, 1640, 1642, 1647, 1650
+  # ==========================================================================
+  Scenario: Verify ALL Dashboards menu options are accessible as admin
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+
     And I assert that menu item: "Dashboards->Alerts Dashboard" "is" available
     And I open menu item: "Dashboards->Alerts Dashboard"
     And I see page with title: "Alerts Dashboard"
@@ -182,11 +212,16 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
     And I see page with title: "MIS Alerts Report: Transaction Filtering"
     And I am on Main Menu
 
-  Scenario: Verify ALL menu options exist - using single admin login (Administration section)
+  # ==========================================================================
+  # ADMINISTRATION - Authentication + User Monitoring + Authorisation + Auditing
+  # Referenced in: SSSMP1VUIO-272, 268 (non_ssu_admin), 269 (ssu_admin)
+  # (all investigator/supervisor users do NOT have Administration access)
+  # ==========================================================================
+  Scenario: Verify ALL Administration - Authentication, User Monitoring, Authorisation, Auditing menu options as admin
     When I log into NetReveal as "admin"
     And I am on Main Menu
 
-    # --- ADMINISTRATION > Authentication (tested per SSSMP1VUIO-272 IT Admin) ---
+    # --- Authentication ---
     And I assert that menu item: "Administration->Authentication->Users" "is" available
     And I open menu item: "Administration->Authentication->Users"
     And I see page with title: "Users"
@@ -217,13 +252,13 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
     And I see page with title: "LDAP Server List"
     And I am on Main Menu
 
-    # --- ADMINISTRATION > User Monitoring ---
+    # --- User Monitoring ---
     And I assert that menu item: "Administration->User Monitoring->User Trace Results" "is" available
     And I open menu item: "Administration->User Monitoring->User Trace Results"
     And I see page with title: "User Trace Results"
     And I am on Main Menu
 
-    # --- ADMINISTRATION > Authorisation ---
+    # --- Authorisation ---
     And I assert that menu item: "Administration->Authorisation->Roles" "is" available
     And I open menu item: "Administration->Authorisation->Roles"
     And I see page with title: "Roles"
@@ -244,7 +279,7 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
     And I see page with title: "Organizational Units"
     And I am on Main Menu
 
-    # --- ADMINISTRATION > Auditing ---
+    # --- Auditing ---
     And I assert that menu item: "Administration->Auditing->Audit Log Search" "is" available
     And I open menu item: "Administration->Auditing->Audit Log Search"
     And I see page with title: "Audit Log Search"
@@ -260,12 +295,24 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
     And I see page with title: "User Summary"
     And I am on Main Menu
 
+    And I assert that menu item: "Administration->Auditing->Permission Analysis" "is" available
+    And I open menu item: "Administration->Auditing->Permission Analysis"
+    And I am on Main Menu
+
     And I assert that menu item: "Administration->Auditing->Role Analysis" "is" available
     And I open menu item: "Administration->Auditing->Role Analysis"
     And I see page with title: "Role Analysis"
     And I am on Main Menu
 
-    # --- ADMINISTRATION > Security ---
+  # ==========================================================================
+  # ADMINISTRATION - Security + Session Management + Scheduler + Connectivity
+  # Referenced in: SSSMP1VUIO-272
+  # ==========================================================================
+  Scenario: Verify ALL Administration - Security, Session Management, Scheduler, Connectivity menu options as admin
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+
+    # --- Security ---
     And I assert that menu item: "Administration->Security->Security Classifications" "is" available
     And I open menu item: "Administration->Security->Security Classifications"
     And I see page with title: "Security Classifications"
@@ -276,7 +323,7 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
     And I see page with title: "Authentication Control"
     And I am on Main Menu
 
-    # --- ADMINISTRATION > Session Management ---
+    # --- Session Management ---
     And I assert that menu item: "Administration->Session Management->Active Sessions" "is" available
     And I open menu item: "Administration->Session Management->Active Sessions"
     And I see page with title: "Active Sessions"
@@ -287,16 +334,45 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
     And I see page with title: "Session Parameters"
     And I am on Main Menu
 
-    # --- ADMINISTRATION > Scheduler ---
+    # --- Scheduler ---
     And I assert that menu item: "Administration->Scheduler->Job Schedules" "is" available
     And I open menu item: "Administration->Scheduler->Job Schedules"
     And I see page with title: "Job Schedules"
     And I am on Main Menu
 
-    # --- ADMINISTRATION > Maintenance ---
+    # --- Connectivity ---
+    And I assert that menu item: "Administration->Connectivity->Dynamic DataSources" "is" available
+    And I open menu item: "Administration->Connectivity->Dynamic DataSources"
+    And I am on Main Menu
+
+    And I assert that menu item: "Administration->Connectivity->DataSource Parameters" "is" available
+    And I open menu item: "Administration->Connectivity->DataSource Parameters"
+    And I am on Main Menu
+
+    And I assert that menu item: "Administration->Connectivity->External Connectors" "is" available
+    And I open menu item: "Administration->Connectivity->External Connectors"
+    And I am on Main Menu
+
+  # ==========================================================================
+  # ADMINISTRATION - Maintenance + System + Config Management + Operations + Batch + Queuing and Routing
+  # Referenced in: SSSMP1VUIO-272, 268, 269
+  # ==========================================================================
+  Scenario: Verify ALL Administration - Maintenance, System, Config Management, Operations, Batch, Queuing and Routing menu options as admin
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+
+    # --- Maintenance ---
     And I assert that menu item: "Administration->Maintenance->Account Statuses" "is" available
     And I open menu item: "Administration->Maintenance->Account Statuses"
     And I see page with title: "Account Statuses"
+    And I am on Main Menu
+
+    And I assert that menu item: "Administration->Maintenance->Product Source Types" "is" available
+    And I open menu item: "Administration->Maintenance->Product Source Types"
+    And I am on Main Menu
+
+    And I assert that menu item: "Administration->Maintenance->Branches" "is" available
+    And I open menu item: "Administration->Maintenance->Branches"
     And I am on Main Menu
 
     And I assert that menu item: "Administration->Maintenance->Countries" "is" available
@@ -309,9 +385,21 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
     And I see page with title: "Currencies"
     And I am on Main Menu
 
+    And I assert that menu item: "Administration->Maintenance->Customer Statuses" "is" available
+    And I open menu item: "Administration->Maintenance->Customer Statuses"
+    And I am on Main Menu
+
+    And I assert that menu item: "Administration->Maintenance->Customer Types" "is" available
+    And I open menu item: "Administration->Maintenance->Customer Types"
+    And I am on Main Menu
+
     And I assert that menu item: "Administration->Maintenance->Lookup List" "is" available
     And I open menu item: "Administration->Maintenance->Lookup List"
     And I see page with title: "Lookup Types"
+    And I am on Main Menu
+
+    And I assert that menu item: "Administration->Maintenance->Lookup Range List" "is" available
+    And I open menu item: "Administration->Maintenance->Lookup Range List"
     And I am on Main Menu
 
     And I assert that menu item: "Administration->Maintenance->Transaction Types" "is" available
@@ -319,10 +407,27 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
     And I see page with title: "Transaction Types"
     And I am on Main Menu
 
-    # --- ADMINISTRATION > Config Management ---
+    # --- System ---
+    And I assert that menu item: "Administration->System->Installed Modules" "is" available
+    And I open menu item: "Administration->System->Installed Modules"
+    And I am on Main Menu
+
+    And I assert that menu item: "Administration->System->System Parameters" "is" available
+    And I open menu item: "Administration->System->System Parameters"
+    And I am on Main Menu
+
+    And I assert that menu item: "Administration->System->Licencing" "is" available
+    And I open menu item: "Administration->System->Licencing"
+    And I am on Main Menu
+
+    # --- Config Management ---
     And I assert that menu item: "Administration->Config Management->Menu Editor" "is" available
     And I open menu item: "Administration->Config Management->Menu Editor"
     And I see page with title: "Menu Editor"
+    And I am on Main Menu
+
+    And I assert that menu item: "Administration->Config Management->Import Configuration" "is" available
+    And I open menu item: "Administration->Config Management->Import Configuration"
     And I am on Main Menu
 
     And I assert that menu item: "Administration->Config Management->Export Configuration" "is" available
@@ -330,7 +435,7 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
     And I see page with title: "Base Platform Configuration Export"
     And I am on Main Menu
 
-    # --- ADMINISTRATION > Operations ---
+    # --- Operations ---
     And I assert that menu item: "Administration->Operations->Lock Manager" "is" available
     And I open menu item: "Administration->Operations->Lock Manager"
     And I see page with title: "Lock Manager"
@@ -346,18 +451,30 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
     And I see page with title: "Server States"
     And I am on Main Menu
 
+    And I assert that menu item: "Administration->Operations->User Activity Traces" "is" available
+    And I open menu item: "Administration->Operations->User Activity Traces"
+    And I am on Main Menu
+
+    And I assert that menu item: "Administration->Operations->Tracing Parameters" "is" available
+    And I open menu item: "Administration->Operations->Tracing Parameters"
+    And I am on Main Menu
+
+    And I assert that menu item: "Administration->Operations->Database Release History" "is" available
+    And I open menu item: "Administration->Operations->Database Release History"
+    And I am on Main Menu
+
     And I assert that menu item: "Administration->Operations->Login Notices" "is" available
     And I open menu item: "Administration->Operations->Login Notices"
     And I see page with title: "Login Notices"
     And I am on Main Menu
 
-    # --- ADMINISTRATION > Batch Process Monitor ---
+    # --- Batch Process Monitor ---
     And I assert that menu item: "Administration->Batch Process Monitor" "is" available
     And I open menu item: "Administration->Batch Process Monitor"
     And I see page with title: "Batch Processes"
     And I am on Main Menu
 
-    # --- ADMINISTRATION > Queuing and Routing (tested per SSSMP1VUIO-268 NonSSUAdmin / SSSMP1VUIO-269 SSUAdmin) ---
+    # --- Queuing and Routing - SSSMP1VUIO-268, 269 ---
     And I assert that menu item: "Administration->Queuing and Routing->Manage Queues" "is" available
     And I open menu item: "Administration->Queuing and Routing->Manage Queues"
     And I see page with title: "Manage Queues"
@@ -393,11 +510,20 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
     And I see page with title: "Export Configuration"
     And I am on Main Menu
 
-  Scenario: Verify ALL menu options exist - using single admin login (Watchlist Manager section)
+    And I assert that menu item: "Administration->Queuing and Routing->Reload Configuration" "is" available
+    And I am on Main Menu
+
+  # ==========================================================================
+  # WATCHLIST MANAGER - Lists & Administration
+  # Referenced in: SSSML1VUIO-264, 1649, 1650, SSSMP1VUIO-229, 262, 265, 266,
+  #                268, 269, 270, 271, 272, 1362, 1635, 1636, 1637, 1638, 1640, 1642,
+  #                1643, 1644, 1645, 1646, 1647, 1650
+  # ==========================================================================
+  Scenario: Verify ALL Watchlist Manager - Lists and Administration menu options as admin
     When I log into NetReveal as "admin"
     And I am on Main Menu
 
-    # --- WATCHLIST MANAGER > Lists ---
+    # --- Lists ---
     And I assert that menu item: "Watchlist Manager->Lists->Standard Lists" "is" available
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     And I see page with title: "Standard List Manager"
@@ -408,7 +534,7 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
     And I see page with title: "Worldcheck List Manager"
     And I am on Main Menu
 
-    # --- WATCHLIST MANAGER > Administration (tested per SSSMP1VUIO-268 NonSSUAdmin, SSSMP1VUIO-272 ITAdmin) ---
+    # --- Administration - SSSMP1VUIO-268, 272 ---
     And I assert that menu item: "Watchlist Manager->Administration->Model Repository" "is" available
     And I open menu item: "Watchlist Manager->Administration->Model Repository"
     And I see page with title: "Model Repository"
@@ -427,6 +553,16 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
     And I assert that menu item: "Watchlist Manager->Administration->Data Labels" "is" available
     And I open menu item: "Watchlist Manager->Administration->Data Labels"
     And I see page with title: "Data Label Manager"
+    And I am on Main Menu
+
+    And I assert that menu item: "Watchlist Manager->Administration->Export WLM config" "is" available
+    And I open menu item: "Watchlist Manager->Administration->Export WLM config"
+    And I see page with title: "Export WLM Configuration"
+    And I am on Main Menu
+
+    And I assert that menu item: "Watchlist Manager->Administration->Import WLM config" "is" available
+    And I open menu item: "Watchlist Manager->Administration->Import WLM config"
+    And I see page with title: "Import WLM Configuration"
     And I am on Main Menu
 
     And I assert that menu item: "Watchlist Manager->Administration->Detection Algorithm Manager" "is" available
@@ -469,7 +605,15 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
     And I see page with title: "WLM Coverage Report"
     And I am on Main Menu
 
-    # --- WATCHLIST MANAGER > Match Exclusion (tested per SSSMP1VUIO-268, 269, 272) ---
+  # ==========================================================================
+  # WATCHLIST MANAGER - Match Exclusion + Business Areas + Processing + Ad hoc Lookup
+  # Referenced in: SSSMP1VUIO-268, 269, 270, 272
+  # ==========================================================================
+  Scenario: Verify ALL Watchlist Manager - Match Exclusion, Business Areas, Processing and Ad hoc Lookup menu options as admin
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+
+    # --- Match Exclusion - SSSMP1VUIO-268, 269, 272 ---
     And I assert that menu item: "Watchlist Manager->Match Exclusion->Match Exclusion Rules" "is" available
     And I open menu item: "Watchlist Manager->Match Exclusion->Match Exclusion Rules"
     And I see page with title: "Match Exclusion Rules"
@@ -483,6 +627,11 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
     And I assert that menu item: "Watchlist Manager->Match Exclusion->Match Exclusion Groups" "is" available
     And I open menu item: "Watchlist Manager->Match Exclusion->Match Exclusion Groups"
     And I see page with title: "Match Exclusion Groups"
+    And I am on Main Menu
+
+    And I assert that menu item: "Watchlist Manager->Match Exclusion->Reload Match Exclusion Configuration" "is" available
+    And I open menu item: "Watchlist Manager->Match Exclusion->Reload Match Exclusion Configuration"
+    And I see page with title: "Reload Match Exclusion Configuration"
     And I am on Main Menu
 
     And I assert that menu item: "Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration" "is" available
@@ -500,7 +649,7 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
     And I see page with title: "Match Exclusion Rule Checker"
     And I am on Main Menu
 
-    # --- WATCHLIST MANAGER > Business Areas ---
+    # --- Business Areas - SSSMP1VUIO-268, 272 ---
     And I assert that menu item: "Watchlist Manager->Business Areas->Business Area Listing" "is" available
     And I open menu item: "Watchlist Manager->Business Areas->Business Area Listing"
     And I see page with title: "Business Area Listing"
@@ -511,7 +660,7 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
     And I see page with title: "Create Business Area"
     And I am on Main Menu
 
-    # --- WATCHLIST MANAGER > Processing ---
+    # --- Processing - SSSMP1VUIO-268, 272 ---
     And I assert that menu item: "Watchlist Manager->Processing->Batch Processing" "is" available
     And I open menu item: "Watchlist Manager->Processing->Batch Processing"
     And I see page with title: "Batch Processing"
@@ -523,17 +672,21 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
     And I click button with label: "Cancel"
     And I am on Main Menu
 
-    # --- WATCHLIST MANAGER > Ad hoc Lookup ---
+    # --- Ad hoc Lookup ---
     And I assert that menu item: "Watchlist Manager->Ad hoc Lookup" "is" available
     And I open menu item: "Watchlist Manager->Ad hoc Lookup"
     And I see page with title: "Ad hoc Lookup"
     And I am on Main Menu
 
-  Scenario: Verify ALL menu options exist - using single admin login (Workflow / App Builder / Cmd&Control)
+  # ==========================================================================
+  # WORKFLOW CONFIGURATOR
+  # Referenced in: SSSMP1VUIO-272 (IT Admin has partial access)
+  # (all investigator/supervisor users do NOT have access)
+  # ==========================================================================
+  Scenario: Verify ALL Workflow Configurator menu options are accessible as admin
     When I log into NetReveal as "admin"
     And I am on Main Menu
 
-    # --- WORKFLOW CONFIGURATOR (tested per SSSMP1VUIO-272 ITAdmin) ---
     And I assert that menu item: "Workflow Configurator->Workflows" "is" available
     And I open menu item: "Workflow Configurator->Workflows"
     And I see page with title: "Workflow List"
@@ -559,7 +712,18 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
     And I see page with title: "Consistency Checking Tools"
     And I am on Main Menu
 
-    # --- APPLICATION BUILDER (tested per SSSMP1VUIO-272 ITAdmin) ---
+    And I assert that menu item: "Workflow Configurator->Reload Workflows" "is" available
+    And I am on Main Menu
+
+  # ==========================================================================
+  # APPLICATION BUILDER
+  # Referenced in: SSSMP1VUIO-272 (IT Admin has partial access)
+  # (all investigator/supervisor users do NOT have access)
+  # ==========================================================================
+  Scenario: Verify ALL Application Builder menu options are accessible as admin
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+
     And I assert that menu item: "Application Builder->View All Applications" "is" available
     And I open menu item: "Application Builder->View All Applications"
     And I see page with title: "Application List"
@@ -568,6 +732,13 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
     And I assert that menu item: "Application Builder->Import Application" "is" available
     And I open menu item: "Application Builder->Import Application"
     And I see page with title: "Upload"
+    And I am on Main Menu
+
+    And I assert that menu item: "Application Builder->Reload Applications" "is" available
+    And I am on Main Menu
+
+    And I assert that menu item: "Application Builder->SQL Test Results" "is" available
+    And I open menu item: "Application Builder->SQL Test Results"
     And I am on Main Menu
 
     And I assert that menu item: "Application Builder->Application Parameters" "is" available
@@ -580,7 +751,17 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
     And I see page with title: "Dashboard Manager"
     And I am on Main Menu
 
-    # --- COMMAND AND CONTROL ---
+  # ==========================================================================
+  # COMMAND AND CONTROL
+  # Referenced in: SSSML1VUIO-263, 264, 213, 237, 1649, 1650, SSSMP1VUIO-229,
+  #                262, 265, 266, 267, 268, 269, 270, 271, 272, 1361, 1362, 1635,
+  #                1636, 1637, 1638, 1640, 1641, 1642, 1643, 1644, 1645, 1646, 1647, 1650
+  # (all investigator/supervisor users do NOT have access)
+  # ==========================================================================
+  Scenario: Verify ALL Command And Control menu options are accessible as admin
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+
     And I assert that menu item: "Command And Control->Configuration" "is" available
     And I open menu item: "Command And Control->Configuration"
     And I see page with title: "Command And Control"
@@ -596,7 +777,17 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
     And I see page with title: "Metric Populator Jobs"
     And I am on Main Menu
 
-    # --- SERVICES MANAGER ---
+  # ==========================================================================
+  # SERVICES MANAGER
+  # Referenced in: SSSML1VUIO-263, 264, 213, 237, 1649, 1650, SSSMP1VUIO-229,
+  #                262, 265, 266, 267, 268, 269, 270, 271, 272, 1361, 1362, 1635,
+  #                1636, 1637, 1638, 1640, 1641, 1642, 1643, 1644, 1645, 1646, 1647, 1650
+  # (all investigator/supervisor users do NOT have access)
+  # ==========================================================================
+  Scenario: Verify ALL Services Manager menu options are accessible as admin
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+
     And I assert that menu item: "Services Manager->Services Configuration" "is" available
     And I open menu item: "Services Manager->Services Configuration"
     And I see page with title: "Services Manager"
@@ -615,5 +806,19 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
     And I assert that menu item: "Services Manager->Acquisition Progress" "is" available
     And I open menu item: "Services Manager->Acquisition Progress"
     And I see page with title: "Acquisition Progress"
+    And I am on Main Menu
+
+  # ==========================================================================
+  # COMPLIANCE SIMULATION
+  # Referenced in: SSSML1VUIO-263, 264, 213, 237, 1649, 1650, SSSMP1VUIO-229,
+  #                262, 265, 266, 267, 268, 269, 270, 271, 272, 1361, 1362, 1635,
+  #                1636, 1637, 1638, 1640, 1641, 1642, 1643, 1644, 1645, 1646, 1647, 1650
+  # (all investigator/supervisor users do NOT have access)
+  # ==========================================================================
+  Scenario: Verify Compliance Simulation menu option is accessible as admin
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+
+    And I assert that menu item: "Compliance Simulation" "is" available
     And I am on Main Menu
 
