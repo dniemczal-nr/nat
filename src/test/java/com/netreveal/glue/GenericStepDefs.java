@@ -1493,6 +1493,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                     if (resolvedExpectedValue.contains("TODAYS_DATE")) {
                         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
                         String today = LocalDate.now().format(formatter);
+                        String currentDateTime = java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"));
+                        logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: Date used for TODAYS_DATE resolution is exactly: {}", currentDateTime);
                         resolvedExpectedValue = resolvedExpectedValue.replace("TODAYS_DATE", today);
                     }
                     logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: expectedRaw='{}', expectedResolved='{}'",
