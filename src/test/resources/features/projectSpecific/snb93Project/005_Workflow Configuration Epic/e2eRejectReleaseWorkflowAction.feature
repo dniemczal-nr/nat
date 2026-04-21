@@ -152,7 +152,7 @@ Feature: e2e NAT TC (Reject + Release) Second Response on two alerts from the sa
     And I wait here for: "2" seconds
     And I save WLM TF responses for previously sent messages from queue "<1st Response Queue>" in memory
     Then I confirm NOHIT for unique messages Id from stored responses in memory
-#
+
     Examples:
       | XML File                    | Incoming Queue | 1st Response Queue |
       | SWIFT_IN_NoHIT_TESTDATA.xml | BESS.IN        | BESS.OUT.1         |
