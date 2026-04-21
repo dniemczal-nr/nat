@@ -1490,8 +1490,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                         sectionName, columnName, rowNumber, actualValue);
                 try {
                     logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: expectedValue BEFORE conversion='{}'", expectedValue);
+                    System.out.println("DEBUG iSeeValueInColumnInRowInSectionName: expectedValue BEFORE conversion='" + expectedValue + "'");
+
                     String resolvedExpectedValue = utils.getOrConvertValue(expectedValue);
                     logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: expectedValue AFTER getOrConvertValue='{}'", resolvedExpectedValue);
+                    System.out.println("DEBUG iSeeValueInColumnInRowInSectionName: expectedValue AFTER getOrConvertValue='" + resolvedExpectedValue + "'");
 
                     // Detailed timezone and time debugging
                     java.time.ZoneId systemZone = java.time.ZoneId.systemDefault();
@@ -1501,23 +1504,47 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                     java.time.LocalDate todayUTC = java.time.LocalDate.now(java.time.ZoneId.of("UTC"));
 
                     String currentDateTime = java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"));
+                    String systemZoneStr = "System Default Zone: " + systemZone;
+                    String localTimeStr = "Local Time (System Zone): " + nowSystemZone.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss z")) + " (Date: " + todaySystemZone + ")";
+                    String utcTimeStr = "UTC Time: " + nowUTC.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss z")) + " (Date: " + todayUTC + ")";
+                    String localDateStr = "LocalDate.now() resolves to: " + todaySystemZone;
+                    String currentDateTimeStr = "Current DateTime is exactly: " + currentDateTime;
+                    String actualValueStr = "actualValue from element: '" + actualValue + "'";
+
                     logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: ===== TIMEZONE INFO =====");
-                    logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: System Default Zone: {}", systemZone);
-                    logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: Local Time (System Zone): {} (Date: {})", nowSystemZone.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss z")), todaySystemZone);
-                    logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: UTC Time: {} (Date: {})", nowUTC.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss z")), todayUTC);
-                    logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: LocalDate.now() resolves to: {}", todaySystemZone);
-                    logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: Current DateTime is exactly: {}", currentDateTime);
-                    logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: actualValue from element: '{}'", actualValue);
+                    System.out.println("DEBUG iSeeValueInColumnInRowInSectionName: ===== TIMEZONE INFO =====");
+
+                    logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: " + systemZoneStr);
+                    System.out.println("DEBUG iSeeValueInColumnInRowInSectionName: " + systemZoneStr);
+
+                    logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: " + localTimeStr);
+                    System.out.println("DEBUG iSeeValueInColumnInRowInSectionName: " + localTimeStr);
+
+                    logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: " + utcTimeStr);
+                    System.out.println("DEBUG iSeeValueInColumnInRowInSectionName: " + utcTimeStr);
+
+                    logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: " + localDateStr);
+                    System.out.println("DEBUG iSeeValueInColumnInRowInSectionName: " + localDateStr);
+
+                    logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: " + currentDateTimeStr);
+                    System.out.println("DEBUG iSeeValueInColumnInRowInSectionName: " + currentDateTimeStr);
+
+                    logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: " + actualValueStr);
+                    System.out.println("DEBUG iSeeValueInColumnInRowInSectionName: " + actualValueStr);
+
                     logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: ===== END TIMEZONE INFO =====");
+                    System.out.println("DEBUG iSeeValueInColumnInRowInSectionName: ===== END TIMEZONE INFO =====");
 
                     if (resolvedExpectedValue.contains("TODAYS_DATE")) {
                         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
                         String today = LocalDate.now().format(formatter);
                         logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: TODAYS_DATE found - replacing '{}' with '{}' (from LocalDate.now())", "TODAYS_DATE", today);
+                        System.out.println("DEBUG iSeeValueInColumnInRowInSectionName: TODAYS_DATE found - replacing 'TODAYS_DATE' with '" + today + "' (from LocalDate.now())");
                         resolvedExpectedValue = resolvedExpectedValue.replace("TODAYS_DATE", today);
                     }
                     logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: expectedRaw='{}', expectedResolved='{}'",
                             expectedValue, resolvedExpectedValue);
+                    System.out.println("DEBUG iSeeValueInColumnInRowInSectionName: expectedRaw='" + expectedValue + "', expectedResolved='" + resolvedExpectedValue + "'");
                     if (resolvedExpectedValue.contains(".*") || resolvedExpectedValue.contains(".+") || resolvedExpectedValue.contains("\\d") || resolvedExpectedValue.contains("[") || resolvedExpectedValue.contains("(")) {
                         Assertions.assertThat(actualValue).matches(resolvedExpectedValue);
                     } else {
