@@ -1,7 +1,0 @@
-ROW_ID|ISO_CODE|COUNTRY
-300|TE|TEST
-400|FR|France
-500|UA|Ukraine
-501|RU|Russia
-502|BE|Belgium
-503|DE|Germany

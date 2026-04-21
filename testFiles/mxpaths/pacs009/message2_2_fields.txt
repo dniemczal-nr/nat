@@ -1,5 +1,0 @@
-creditor_account_name:creditor_account_name_1
-bicfi:ISPP
-anybic:AnyBIC
-debtor_account_name:debtor_account_name_1
-debtor_unique_identification:Identifier

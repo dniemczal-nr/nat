@@ -1,3 +1,0 @@
-debtor_account_name:debtor_account_name_1
-bicfi:ISPP
-debtor_identification_scheme_coded:ABBA
