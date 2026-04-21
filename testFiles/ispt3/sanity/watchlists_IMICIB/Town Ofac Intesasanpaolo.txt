@@ -1,9 +1,0 @@
-ID|LIST NAME|ACTIVATION FLAG|LAST NAME|FIRST NAME|ACTIVATION FROM|ACTIVATION TO|ALIASES~|LOW QUALITIVE ALIASES~|ALTERNATIVE SPELLING~|CATEGORY|SUB CATEGORY|POSITION|AGE|DOB|PLACE OF BIRTH|DECEASED|COMPANIES|PASSAPORT|SSN|ADDRESS|COUNTRY|GENDER|LINKED TO~|ADDITIONAL INFO|KEYWORDS~|EXTERNAL SOURCES~|UPDATED CATEGORY|CITIZENSHIP~|ENTERED|UPDATED|EDITOR|AGE DATE|USER|ENTERED TIME STAMP|UPDATED TIME STAMP|ID NUMBERS~|DOBS~
-100||Y|additional_information||||||||||||||||||||||||||||||||||
-101||Y|||||additional_remittance_information||||||||||||||||||||||||||||||
-300||Y|%82_city%||||||||||||||||||||||||||||||||||
-301||Y|%83_city%||||||||||||||||||||||||||||||||||
-302||Y|%84_city%||||||||||||||||||||||||||||||||||
-303||Y|||||%85_city%||||||||||||||||||||||||||||||
-304||Y|||||%87_city%||||||||||||||||||||||||||||||
-305||Y|||||%88_city%||||||||||||||||||||||||||||||

@@ -1,8 +1,0 @@
-ID|LIST NAME|ACTIVATION FLAG|LAST NAME|FIRST NAME|ACTIVATION FROM|ACTIVATION TO|ALIASES~|LOW QUALITIVE ALIASES~|ALTERNATIVE SPELLING~|CATEGORY|SUB CATEGORY|POSITION|AGE|DOB|PLACE OF BIRTH|DECEASED|COMPANIES|PASSAPORT|SSN|ADDRESS|COUNTRY|GENDER|LINKED TO~|ADDITIONAL INFO|KEYWORDS~|EXTERNAL SOURCES~|UPDATED CATEGORY|CITIZENSHIP~|ENTERED|UPDATED|EDITOR|AGE DATE|USER|ENTERED TIME STAMP|UPDATED TIME STAMP|ID NUMBERS~|DOBS~
-100||Y|instruction_information||||||||||||||||||||||||||||||||||
-101||Y|||||province_of_birth||||||||||||||||||||||||||||||
-300||Y|||||%54_na%||||||||||||||||||||||||||||||
-301||Y|||||%55_na%||||||||||||||||||||||||||||||
-302||Y|%56_na%||||||||||||||||||||||||||||||||||
-303||Y|%56_text%||||||||||||||||||||||||||||||||||
-304||Y|||||%56_text%||||||||||||||||||||||||||||||
