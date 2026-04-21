@@ -60,6 +60,7 @@ Feature:  OOTB - Mass Actions - Add Note, Task, Email, Notification and Export C
       | export_lc_supervisor       |
       | prescreening_investigator  |
       | prescreening_supervisor    |
+      | fraud_investigator         |
       | fraud_supervisor           |
 
 

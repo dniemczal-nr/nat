@@ -54,4 +54,5 @@ Feature:  OOTB - Tasks - Create Task
       | export_lc_supervisor       |
       | prescreening_investigator  |
       | prescreening_supervisor    |
+      | fraud_investigator         |
       | fraud_supervisor           |

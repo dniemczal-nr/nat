@@ -64,4 +64,5 @@ Feature:  OOTB - Notes and Files - Add and delete files
       | export_lc_supervisor       | Export LC          |
       | prescreening_investigator  | PreScreening       |
       | prescreening_supervisor    | PreScreening       |
+      | fraud_investigator         | Fraud              |
       | fraud_supervisor           | Fraud              |

@@ -6,6 +6,7 @@
 @Permission-OOTB
 @snb_apps_93_2.03.0
 @snb_apps_93_002
+@AddNotePablo
 
 Feature:  OOTB - Notes and Files - Add Note
 
@@ -60,4 +61,5 @@ Feature:  OOTB - Notes and Files - Add Note
       | export_lc_supervisor       | Export LC          |
       | prescreening_investigator  | PreScreening       |
       | prescreening_supervisor    | PreScreening       |
+      | fraud_investigator         | Fraud              |
       | fraud_supervisor           | Fraud              |
