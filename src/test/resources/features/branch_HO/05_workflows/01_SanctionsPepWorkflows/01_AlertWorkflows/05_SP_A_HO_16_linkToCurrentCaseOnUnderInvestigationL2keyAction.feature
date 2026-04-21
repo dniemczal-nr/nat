@@ -33,6 +33,7 @@ Feature: 05 SP Alert HO Workflows - 16 - Link to Current Case on an Under Invest
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
+    And I remember alert Id
     And I hove over Key Actions button
     And I select key action type: "Link to Current Case"
     And I verify the reasons available
@@ -71,6 +72,7 @@ Feature: 05 SP Alert HO Workflows - 16 - Link to Current Case on an Under Invest
       | Status          | Under Investigation L2 |
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
+    And I remember alert Id
     And I select key action type: "Link to Current Case"
     And I fill the comment, reason and hit save on "Regrouping of Alerts" and Comment screen
     And I am going back to current Alert
