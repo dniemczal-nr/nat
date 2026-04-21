@@ -477,7 +477,33 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         ArrayList<String> CaseIdResult = netRevealDatabase.getSingleColumnValuesFromResultSet("CASE_IDENTIFIER");
         return CaseIdResult.isEmpty() ? null : CaseIdResult;
     }
+
+    public boolean isLatestAlertNotFlagged() {
+        String sql =
+                "SELECT COUNT(f.WORKFLOW_WORKITEM_ID) AS FLAG_CNT " +
+                        "FROM ( " +
+                        "  SELECT DISTINCT w.ID " +
+                        "  FROM ALERT_HEADER a " +
+                        "  JOIN WORKFLOW_WORKITEM w ON w.ENTITY_KEY_NUM = a.ALERT_KEY " +
+                        "  ORDER BY w.STATUS_TIMESTAMP DESC " +
+                        "  FETCH FIRST 1 ROW ONLY " +
+                        ") lw " +
+                        "LEFT JOIN WORKFLOW_WORKITEM_FLAG f ON f.WORKFLOW_WORKITEM_ID = lw.ID";
+
+        String cntStr = netRevealDatabase.loadQueryAndGetColumn(sql, "FLAG_CNT");
+        int cnt;
+        try {
+            cnt = (cntStr == null || cntStr.isBlank()) ? 0 : Integer.parseInt(cntStr.trim());
+        } catch (NumberFormatException e) {
+            // Treat unexpected values as flagged (or replace with logging and rethrow if you prefer)
+            cnt = Integer.MAX_VALUE;
+        }
+        return cnt == 0; // true => latest alert has no flag
+    }
 }
+
+
+
 
 
 
