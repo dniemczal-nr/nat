@@ -7,7 +7,6 @@
 @snb_apps_93_1.7.0
 @snb_apps_93_006
 @list_permission
-@smoketesting
 
 Feature: SSSMP1VUIO-229-SSU Supervisor Menu permissions
   

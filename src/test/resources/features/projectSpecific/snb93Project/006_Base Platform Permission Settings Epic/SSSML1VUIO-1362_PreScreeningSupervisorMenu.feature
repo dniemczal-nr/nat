@@ -7,7 +7,6 @@
 @snb_apps_93_2.03.0
 @snb_apps_93_006
 @list_permission
-@smoketesting
 
 Feature: SSSML1VUIO-1362-PreScreening Supervisor Menu permissions
 
