@@ -21,7 +21,7 @@ Feature: 05 TF Case HO Workflows - 19 - Block and Freeze L2 a TF Case functional
     And I select key action type: "<value>"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
-   # And I assert that linked Alerts status is "Linked - Blocked and Freezed L2" on Alert Details Page
+    And I assert that linked Alerts status is "Linked - Blocked and Freezed L2" on Alert Details Page
     When I click on Audit button on Case Details Page
     Then I assert that Case status is "Blocked and Freezed L2" on Case Details Page
     And I assert that case "<value>" action record is present in the Audit Log on Case Log page

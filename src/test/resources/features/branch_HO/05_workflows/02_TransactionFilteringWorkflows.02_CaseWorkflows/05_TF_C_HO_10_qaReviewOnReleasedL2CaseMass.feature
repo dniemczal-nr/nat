@@ -41,7 +41,6 @@ Feature: 05 TF Case HO Workflows - 10 - QA Review for a TF Case functionality (m
       | From Status                | Released L2            |
       | To Status                  | Case QA                |
       | Reason                     | <reason>               |
-          # QA review status in spec!!!!!!!!!!!!!!
 
 
     Examples:

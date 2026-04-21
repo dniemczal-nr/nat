@@ -23,6 +23,8 @@ import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
+import static org.assertj.core.api.Fail.fail;
+import static org.junit.Assert.assertTrue;
 
 public class GroupWorkStepDefs {
     private AlertDetailsManualPage alertDetailsManualPage;
@@ -68,7 +70,6 @@ public class GroupWorkStepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllAlerts(list);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        LogManager.getLogger().debug(simpleSupport.getAllAlerts().getStatus());
         allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts(), list);
         allAlertsPage.clickSearch();
     }
@@ -258,7 +259,7 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.openFirstNonArmamentNotLockedAlertFaster();
     }
-    
+
     @When("^I select the first not locked alert on All Alerts Page$")
     public void iSelectTheFirstNotLockedAlertOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -2572,9 +2573,8 @@ public class GroupWorkStepDefs {
         } else {
             System.out.println("No flagged case identifiers fetched!");
         }
-
-
     }
+
     @When("I search for remembered available open for qa case")
     public void iSearchForRememberedCase() {
         allCasesPage = AllCasesPage.initAllCasesPage();
@@ -2589,5 +2589,16 @@ public class GroupWorkStepDefs {
             System.out.println("Entity key number list is empty or not found!");
         }
     }
+
+    @When("I assert that last updated alert is not flagged")
+    public void assertLatestAlertIsNotFlagged() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        try {
+            boolean notFlagged = databaseDataHandler.isLatestAlertNotFlagged();
+            assertTrue("Expected latest alert to be unflagged, but it is flagged.", notFlagged);
+        } catch (Exception e) {
+            fail("DB check failed: " + e.getMessage());
         }
+    }
+}
 
