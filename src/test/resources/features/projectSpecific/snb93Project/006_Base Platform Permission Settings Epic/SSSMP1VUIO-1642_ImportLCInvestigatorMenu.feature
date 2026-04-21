@@ -6,7 +6,6 @@
 @SSSMP1VUIO-1642Menu
 @snb_apps_93_2.02.0
 @snb_apps_93_006
-@smoketesting
 
 Feature: SSSMP1VUIO-1642-Import LC Investigator permissions
   

@@ -8,7 +8,6 @@
 @snb_apps_93_1.8.0
 @snb_apps_93_006
 @list_permission_1
-@smoketesting
 
 Feature: SSSMP1VUIO-272-Verify IT Admin user
 
