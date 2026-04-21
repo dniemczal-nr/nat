@@ -67,6 +67,7 @@ Feature: SSSMP1VUIO-1927-Check if all users can access Data Source fields
       | export_lc_supervisor       |
       | prescreening_investigator  |
       | legal_supervisor           |
+      | legal_investigator         |
       | prescreening_supervisor    |
       | fraud_supervisor           |
 

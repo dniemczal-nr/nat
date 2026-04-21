@@ -71,4 +71,5 @@ Feature: SSSMP1VUIO-104-Test Supervisors Permission For Priority Flag. Negative 
       | compliance_investigator   |
       | prescreening_investigator |
       | fraud_investigator        |
+      | legal_investigator        |
     
