@@ -4,7 +4,7 @@
 @snb_apps_93
 @snb_apps_93_2.3.0
 @SSSMP1VUIO-2446
-@snb_apps_93_005
+@snb_apps_93_004
 
 Feature: SSSMP1VUIO-2446 - Exclusion WF testing for PreScreening
 

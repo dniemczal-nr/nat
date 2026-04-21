@@ -57,4 +57,5 @@ Feature:  Permissions - 174 - Tasks - Mark as Done
       | export_lc_supervisor       |
       | prescreening_investigator  |
       | prescreening_supervisor    |
+      | fraud_investigator         |
       | fraud_supervisor           |
