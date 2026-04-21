@@ -1,5 +1,7 @@
 package com.netreveal.support;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.frameworkium.core.ui.pages.BasePage;
 import com.ibm.msg.client.jms.JmsConnectionFactory;
 import com.ibm.msg.client.jms.JmsFactoryFactory;
@@ -282,6 +284,22 @@ public class Utils extends BasePage<Utils> {
         waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor));
     }
 
+    public void moveToAndClickActionForElement(WebElement element) {
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
+        Actions action = new Actions(driver);
+        try {
+            Thread.sleep(500);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        action.moveToElement(element).perform();
+        action.click().perform();
+    }
+
+    public void scrollTillLast() {
+        ((JavascriptExecutor) driver).executeScript("window.scrollTo(0, document.body.scrollHeight);");
+    }
+
     public void callScreen(String menuOption) {
         List<String> menuPath = new ArrayList<String>(Arrays.asList(menuOption.split("->")));
         String lastElementXpath = "//nav//li[contains(.,\'" + menuPath.get(0) + "\')]";
@@ -327,6 +345,11 @@ public class Utils extends BasePage<Utils> {
         Actions action = new Actions(driver);
         action.moveToElement(element).perform();
         waits.waitForElementToBeClickable(menuElementToWaitFor);
+    }
+
+    public void hoverActionForElement(WebElement element) {
+        Actions action = new Actions(driver);
+        action.moveToElement(element).perform();
     }
 
     public String findMessage(String fileName, String messageToFind, String searchType) throws Throwable {
@@ -566,8 +589,12 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void filterResultsByColumnAndValue(String columnName, String filterValue) {
+        String alertSearchResultsTable = "//table[contains(@id,'AlertsSearchResults')]";
+        waits.waitForElementVisibility(By.xpath(alertSearchResultsTable));
         waitForTableProcessingToFinish();
         WebElement filter = driver.findElement(By.xpath("//input[@title='" + columnName + "']"));
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].scrollIntoView(true);", filter);
         filter.clear();
         filter.sendKeys(filterValue + Keys.ENTER);
         waitForTableProcessingToFinish();
@@ -947,5 +974,10 @@ public class Utils extends BasePage<Utils> {
             Assert.fail(String.format("Element with locator %s was not found", locator.toString()));
             return null;
         }
+    }
+
+    public static JsonNode getJsonFromFile(String filePath) throws IOException {
+        ObjectMapper mapper = new ObjectMapper();
+        return mapper.readTree(new File(filePath));
     }
 }

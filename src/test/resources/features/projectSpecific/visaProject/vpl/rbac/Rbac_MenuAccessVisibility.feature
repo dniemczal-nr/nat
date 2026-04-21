@@ -1,9 +1,6 @@
 #mvn clean verify -Dtags="@VisaNetRevealMenuItemsRBAC" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@VisaNetReveal
-@VisaNetRevealMenuItemsRBAC
-@VisaVplMenuVisibility
-@Visa_Regression
+@VisaRBAC @VisaNetRevealMenuItemsRBAC @VisaVplMenuVisibility @Visa_Regression @Visa_VPL @Visa_VPL_RBAC
 
 Feature: Test of accessibility of NetReveal menu items for VPL users
 
@@ -19,8 +16,8 @@ Feature: Test of accessibility of NetReveal menu items for VPL users
 
     @MenuItems_VisaVplSanctionsManagerUser @Visa_Smoke
     Examples:
-      | user           | page                                                       | title                                    | isItemAvailable | isStepActive |
-      | test_vpl_sm_01 | My Work->Home                                              | Home Page                                | is              | is           |
+      | user           | page          | title     | isItemAvailable | isStepActive |
+      | test_vpl_sm_01 | My Work->Home | Home Page | is              | is           |
 
     @MenuItems_VisaVplSanctionsManagerUser
     Examples:
@@ -77,8 +74,8 @@ Feature: Test of accessibility of NetReveal menu items for VPL users
 
     @MenuItems_VisaVplSanctionsAnalystUser @Visa_Smoke
     Examples:
-      | user           | page                                               | title                        | isItemAvailable | isStepActive |
-      | test_vpl_sa_01 | My Work->Home                                      | Home Page                    | is              | is           |
+      | user           | page          | title     | isItemAvailable | isStepActive |
+      | test_vpl_sa_01 | My Work->Home | Home Page | is              | is           |
 
     @MenuItems_VisaVplSanctionsAnalystUser
     Examples:
@@ -117,40 +114,40 @@ Feature: Test of accessibility of NetReveal menu items for VPL users
 
     @MenuItems_VisaVplQaQcUser @Visa_Smoke
     Examples:
-      | user           | page                                                           | title                        | isItemAvailable | isStepActive |
-      | test_vpl_qa_01 | Group Work->All Alerts                                         | Search Alerts - Generic View | is              | is           |
+      | user           | page                   | title                        | isItemAvailable | isStepActive |
+      | test_vpl_qa_01 | Group Work->All Alerts | Search Alerts - Generic View | is              | is           |
 
     @MenuItems_VisaVplQaQcUser
     Examples:
-      | user           | page                                                           | title                        | isItemAvailable | isStepActive |
-      | test_vpl_qa_01 | Group Work                                                     |                              | is              | is not       |
-      | test_vpl_qa_01 | Group Work->All Cases                                          | Search All Cases             | is              | is           |
-      | test_vpl_qa_01 | Back Office                                                    |                              | is              | is not       |
-      | test_vpl_qa_01 | Back Office->Subjects                                          |                              | is              | is not       |
-      | test_vpl_qa_01 | Back Office->Subjects->Customers                               | Search Subjects              | is              | is           |
-      | test_vpl_qa_01 | Back Office->Subjects->Associated Parties                      | Search Subjects              | is              | is           |
-      | test_vpl_qa_01 | Back Office->Accounts                                          | Search Accounts              | is              | is           |
-      | test_vpl_qa_01 | Back Office->Transactions                                      | Search Transactions          | is              | is           |
-      | test_vpl_qa_01 | Back Office->Cards                                             | Search Cards                 | is              | is           |
-      | test_vpl_qa_01 | Back Office->Events                                            | Search Events                | is              | is           |
-      | test_vpl_qa_01 | Back Office->Applications                                      | Search for Applications      | is              | is           |
-      | test_vpl_qa_01 | Dashboards->Customer Risk Dashboard                            | Customer Risk Dashboard      | is              | is           |
-      | test_vpl_qa_01 | Dashboards->Alerts Dashboard                                   | Alerts Dashboard             | is              | is           |
-      | test_vpl_qa_01 | Dashboards->Cases Dashboard                                    | Cases Dashboard              | is              | is           |
-      | test_vpl_qa_01 | Dashboards->Detection Dashboard                                | Detection Dashboard          | is              | is           |
-      | test_vpl_qa_01 | Dashboards->Fraud Detection Dashboard                          | Fraud Detection Dashboard    | is              | is           |
-      | test_vpl_qa_01 | Dashboards->Fraud Payments Dashboard                           | Payments Dashboard           | is              | is           |
-      | test_vpl_qa_01 | Administration                                                 |                              | is              | is not       |
-      | test_vpl_qa_01 | Administration->Auditing                                       |                              | is              | is not       |
-      | test_vpl_qa_01 | Administration->Auditing->Audit Log Search                     | Audit Log Search             | is              | is           |
-      | test_vpl_qa_01 | Watchlist Manager->Administration->Detection Algorithm Manager | Detection Algorithm Manager  | is              | is           |
-      | test_vpl_qa_01 | Command And Control                                            |                              | is              | is not       |
-      | test_vpl_qa_01 | Command And Control->Report Builder                            | Report Builder               | is              | is           |
+      | user           | page                                                           | title                       | isItemAvailable | isStepActive |
+      | test_vpl_qa_01 | Group Work                                                     |                             | is              | is not       |
+      | test_vpl_qa_01 | Group Work->All Cases                                          | Search All Cases            | is              | is           |
+      | test_vpl_qa_01 | Back Office                                                    |                             | is              | is not       |
+      | test_vpl_qa_01 | Back Office->Subjects                                          |                             | is              | is not       |
+      | test_vpl_qa_01 | Back Office->Subjects->Customers                               | Search Subjects             | is              | is           |
+      | test_vpl_qa_01 | Back Office->Subjects->Associated Parties                      | Search Subjects             | is              | is           |
+      | test_vpl_qa_01 | Back Office->Accounts                                          | Search Accounts             | is              | is           |
+      | test_vpl_qa_01 | Back Office->Transactions                                      | Search Transactions         | is              | is           |
+      | test_vpl_qa_01 | Back Office->Cards                                             | Search Cards                | is              | is           |
+      | test_vpl_qa_01 | Back Office->Events                                            | Search Events               | is              | is           |
+      | test_vpl_qa_01 | Back Office->Applications                                      | Search for Applications     | is              | is           |
+      | test_vpl_qa_01 | Dashboards->Customer Risk Dashboard                            | Customer Risk Dashboard     | is              | is           |
+      | test_vpl_qa_01 | Dashboards->Alerts Dashboard                                   | Alerts Dashboard            | is              | is           |
+      | test_vpl_qa_01 | Dashboards->Cases Dashboard                                    | Cases Dashboard             | is              | is           |
+      | test_vpl_qa_01 | Dashboards->Detection Dashboard                                | Detection Dashboard         | is              | is           |
+      | test_vpl_qa_01 | Dashboards->Fraud Detection Dashboard                          | Fraud Detection Dashboard   | is              | is           |
+      | test_vpl_qa_01 | Dashboards->Fraud Payments Dashboard                           | Payments Dashboard          | is              | is           |
+      | test_vpl_qa_01 | Administration                                                 |                             | is              | is not       |
+      | test_vpl_qa_01 | Administration->Auditing                                       |                             | is              | is not       |
+      | test_vpl_qa_01 | Administration->Auditing->Audit Log Search                     | Audit Log Search            | is              | is           |
+      | test_vpl_qa_01 | Watchlist Manager->Administration->Detection Algorithm Manager | Detection Algorithm Manager | is              | is           |
+      | test_vpl_qa_01 | Command And Control                                            |                             | is              | is not       |
+      | test_vpl_qa_01 | Command And Control->Report Builder                            | Report Builder              | is              | is           |
 
     @MenuItems_VisaVplComplianceBusinessAdministratorUser @Visa_Smoke
     Examples:
-      | user            | page                                                                      | title                                               | isItemAvailable | isStepActive |
-      | test_vpl_cba_01 | Administration->Authentication->Users                                     | Users                                               | is              | is           |
+      | user            | page                                  | title | isItemAvailable | isStepActive |
+      | test_vpl_cba_01 | Administration->Authentication->Users | Users | is              | is           |
 
     @MenuItems_VisaVplComplianceBusinessAdministratorUser
     Examples:
@@ -279,11 +276,11 @@ Feature: Test of accessibility of NetReveal menu items for VPL users
       | test_vpl_cba_01 | Scenario Manager - Payment Fraud->Refresh                                 | Refresh PF Configuration                            | is              | is           |
       | test_vpl_cba_01 | Scenario Manager - PF B2BC                                                |                                                     | is              | is not       |
       | test_vpl_cba_01 | Scenario Manager - PF B2BC->Scenario Manager                              | Configurations                                      | is              | is           |
-      | test_vpl_cba_01 | Scenario Manager - PF B2BC->Shared List Management                        | Fraud - Payment B2BC Configurations                 | is              | is           |
+      | test_vpl_cba_01 | Scenario Manager - PF B2BC->Shared List Manager                           | Fraud - Payment B2BC Configurations                 | is              | is           |
       | test_vpl_cba_01 | Scenario Manager - PF B2BC->Refresh                                       | Refresh Fraud - Payment B2BC Configuration          | is              | is           |
       | test_vpl_cba_01 | Scenario Manager - PF VPL                                                 |                                                     | is              | is not       |
       | test_vpl_cba_01 | Scenario Manager - PF VPL->Scenario Manager                               | Configurations                                      | is              | is           |
-      | test_vpl_cba_01 | Scenario Manager - PF VPL->Shared List Management                         | Fraud - Payment VPL Configurations                  | is              | is           |
+      | test_vpl_cba_01 | Scenario Manager - PF VPL->Shared List Manager                            | Fraud - Payment VPL Configurations                  | is              | is           |
       | test_vpl_cba_01 | Scenario Manager - PF VPL->Refresh                                        | Refresh Fraud - Payment VPL Configuration           | is              | is           |
       | test_vpl_cba_01 | Scenario Manager - IETWLMTF                                               |                                                     | is              | is not       |
       | test_vpl_cba_01 | Scenario Manager - IETWLMTF->Scenario Manager                             | Configurations                                      | is              | is           |
@@ -310,31 +307,31 @@ Feature: Test of accessibility of NetReveal menu items for VPL users
 
     @MenuItems_VisaVplReadOnlyUser @Visa_Smoke
     Examples:
-      | user           | page                                  | title                        | isItemAvailable | isStepActive |
-      | test_vpl_ro_01 | Group Work->All Alerts                | Search Alerts - Generic View | is              | is           |
+      | user           | page                   | title                        | isItemAvailable | isStepActive |
+      | test_vpl_ro_01 | Group Work->All Alerts | Search Alerts - Generic View | is              | is           |
 
     @MenuItems_VisaVplReadOnlyUser
     Examples:
-      | user           | page                                  | title                        | isItemAvailable | isStepActive |
-      | test_vpl_ro_01 | Group Work                            |                              | is              | is not       |
-      | test_vpl_ro_01 | Group Work->All Cases                 | Search All Cases             | is              | is           |
-      | test_vpl_ro_01 | Dashboards->Alerts Dashboard          | Alerts Dashboard             | is              | is           |
-      | test_vpl_ro_01 | Dashboards->Cases Dashboard           | Cases Dashboard              | is              | is           |
-      | test_vpl_ro_01 | Dashboards->Detection Dashboard       | Detection Dashboard          | is              | is           |
-      | test_vpl_ro_01 | Dashboards->Fraud Detection Dashboard | Fraud Detection Dashboard    | is              | is           |
-      | test_vpl_ro_01 | Dashboards->Fraud Payments Dashboard  | Payments Dashboard           | is              | is           |
+      | user           | page                                  | title                     | isItemAvailable | isStepActive |
+      | test_vpl_ro_01 | Group Work                            |                           | is              | is not       |
+      | test_vpl_ro_01 | Group Work->All Cases                 | Search All Cases          | is              | is           |
+      | test_vpl_ro_01 | Dashboards->Alerts Dashboard          | Alerts Dashboard          | is              | is           |
+      | test_vpl_ro_01 | Dashboards->Cases Dashboard           | Cases Dashboard           | is              | is           |
+      | test_vpl_ro_01 | Dashboards->Detection Dashboard       | Detection Dashboard       | is              | is           |
+      | test_vpl_ro_01 | Dashboards->Fraud Detection Dashboard | Fraud Detection Dashboard | is              | is           |
+      | test_vpl_ro_01 | Dashboards->Fraud Payments Dashboard  | Payments Dashboard        | is              | is           |
 
     @MenuItems_VisaVplBusinessAdministratorUser @Visa_Smoke
     Examples:
-      | user           | page                                      | title                              | isItemAvailable | isStepActive |
-      | test_vpl_ba_01 | Command And Control->Configuration        | Command And Control - Channel List | is              | is           |
+      | user           | page                               | title                              | isItemAvailable | isStepActive |
+      | test_vpl_ba_01 | Command And Control->Configuration | Command And Control - Channel List | is              | is           |
 
     @MenuItems_VisaVplBusinessAdministratorUser
     Examples:
-      | user           | page                                      | title                              | isItemAvailable | isStepActive |
-      | test_vpl_ba_01 | Command And Control                       |                                    | is              | is not       |
-      | test_vpl_ba_01 | Command And Control->Export Configuration | Command And Control - Export       | is              | is           |
-      | test_vpl_ba_01 | Command And Control->Import Configuration | Import Configuration               | is              | is           |
-      | test_vpl_ba_01 | Command And Control->Reload Configuration |                                    | is              | is not       |
-      | test_vpl_ba_01 | Command And Control->Report Builder       | Report Builder                     | is              | is           |
-      | test_vpl_ba_01 | Command And Control->Metric Jobs          | Metric Populator Jobs              | is              | is           |
+      | user           | page                                      | title                        | isItemAvailable | isStepActive |
+      | test_vpl_ba_01 | Command And Control                       |                              | is              | is not       |
+      | test_vpl_ba_01 | Command And Control->Export Configuration | Command And Control - Export | is              | is           |
+      | test_vpl_ba_01 | Command And Control->Import Configuration | Import Configuration         | is              | is           |
+      | test_vpl_ba_01 | Command And Control->Reload Configuration |                              | is              | is not       |
+      | test_vpl_ba_01 | Command And Control->Report Builder       | Report Builder               | is              | is           |
+      | test_vpl_ba_01 | Command And Control->Metric Jobs          | Metric Populator Jobs        | is              | is           |

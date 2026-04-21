@@ -1,9 +1,7 @@
 #mvn clean verify -Dtags="@VisaNetRevealMenuItemsRBAC" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@VisaNetReveal
-@VisaNetRevealMenuItemsRBAC
-@VisaB2bcMenuVisibility
-@Visa_Regression
+@VisaRBAC @VisaNetRevealMenuItemsRBAC @VisaB2bcMenuVisibility @Visa_B2BC @Visa_B2BC_RBAC
+#@Visa_Regression         # Tag is commented out as VPL users also have same menu access as B2BC users, so this test will be part of both regression and smoke suites, to avoid running it twice in regression suite, we will keep it only in smoke suite.
 
 Feature: Test of accessibility of NetReveal menu items for B2BC users
 
@@ -19,8 +17,8 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
 
     @MenuItems_VisaB2bcSanctionsManagerUser @Visa_Smoke
     Examples:
-      | user            | page                                                       | title                                    | isItemAvailable | isStepActive |
-      | test_b2bc_sm_02 | My Work->Home                                              | Home Page                                | is              | is           |
+      | user            | page          | title     | isItemAvailable | isStepActive |
+      | test_b2bc_sm_02 | My Work->Home | Home Page | is              | is           |
 
     @MenuItems_VisaB2bcSanctionsManagerUser
     Examples:
@@ -77,8 +75,8 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
 
     @MenuItems_VisaB2bcSanctionsAnalystUser @Visa_Smoke
     Examples:
-      | user            | page                                               | title               | isItemAvailable | isStepActive |
-      | test_b2bc_sa_01 | My Work->Home                                      | Home Page           | is              | is           |
+      | user            | page          | title     | isItemAvailable | isStepActive |
+      | test_b2bc_sa_01 | My Work->Home | Home Page | is              | is           |
 
     @MenuItems_VisaB2bcSanctionsAnalystUser
     Examples:
@@ -113,8 +111,8 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
 
     @MenuItems_VisaB2bcQaQcUser @Visa_Smoke
     Examples:
-      | user            | page                                                           | title                       | isItemAvailable | isStepActive |
-      | test_b2bc_qa_01 | Group Work->All Alerts                                         | Search Alerts               | is              | is           |
+      | user            | page                   | title         | isItemAvailable | isStepActive |
+      | test_b2bc_qa_01 | Group Work->All Alerts | Search Alerts | is              | is           |
 
     @MenuItems_VisaB2bcQaQcUser
     Examples:
@@ -145,8 +143,8 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
 
     @MenuItems_VisaB2bcComplianceBusinessAdministratorUser @Visa_Smoke
     Examples:
-      | user             | page                                                                      | title                                               | isItemAvailable | isStepActive |
-      | test_b2bc_cba_01 | Administration->Authentication->Users                                     | Users                                               | is              | is           |
+      | user             | page                                  | title | isItemAvailable | isStepActive |
+      | test_b2bc_cba_01 | Administration->Authentication->Users | Users | is              | is           |
 
     @MenuItems_VisaB2bcComplianceBusinessAdministratorUser
     Examples:
@@ -269,18 +267,10 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_cba_01 | Scenario Manager - CDD Automated Alert Triage                             |                                                     | is              | is not       |
       | test_b2bc_cba_01 | Scenario Manager - CDD Automated Alert Triage->Scenario Manager           | Configurations                                      | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - CDD Automated Alert Triage->Refresh                    | Refresh Automated Alert Triage configuration        | is              | is           |
-      | test_b2bc_cba_01 | Scenario Manager - Payment Fraud                                          |                                                     | is              | is not       |
-      | test_b2bc_cba_01 | Scenario Manager - Payment Fraud->Scenario Manager                        | Configurations                                      | is              | is           |
-      | test_b2bc_cba_01 | Scenario Manager - Payment Fraud->Shared List Management                  | Fraud - Payment Configurations                      | is              | is           |
-      | test_b2bc_cba_01 | Scenario Manager - Payment Fraud->Refresh                                 | Refresh PF Configuration                            | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - PF B2BC                                                |                                                     | is              | is not       |
       | test_b2bc_cba_01 | Scenario Manager - PF B2BC->Scenario Manager                              | Configurations                                      | is              | is           |
-      | test_b2bc_cba_01 | Scenario Manager - PF B2BC->Shared List Management                        | Fraud - Payment B2BC Configurations                 | is              | is           |
+      | test_b2bc_cba_01 | Scenario Manager - PF B2BC->Shared List Manager                           | Fraud - Payment B2BC Configurations                 | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - PF B2BC->Refresh                                       | Refresh Fraud - Payment B2BC Configuration          | is              | is           |
-      | test_b2bc_cba_01 | Scenario Manager - PF VPL                                                 |                                                     | is              | is not       |
-      | test_b2bc_cba_01 | Scenario Manager - PF VPL->Scenario Manager                               | Configurations                                      | is              | is           |
-      | test_b2bc_cba_01 | Scenario Manager - PF VPL->Shared List Management                         | Fraud - Payment VPL Configurations                  | is              | is           |
-      | test_b2bc_cba_01 | Scenario Manager - PF VPL->Refresh                                        | Refresh Fraud - Payment VPL Configuration           | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - IETWLMTF                                               |                                                     | is              | is not       |
       | test_b2bc_cba_01 | Scenario Manager - IETWLMTF->Scenario Manager                             | Configurations                                      | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - IETWLMTF->Shared List Management                       | Transaction Filtering Configurations                | is              | is           |
@@ -306,8 +296,8 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
 
     @MenuItems_VisaB2bcReadOnlyUser @Visa_Smoke
     Examples:
-      | user            | page                                  | title                     | isItemAvailable | isStepActive |
-      | test_b2bc_ro_01 | Group Work->All Alerts                | Search Alerts             | is              | is           |
+      | user            | page                   | title         | isItemAvailable | isStepActive |
+      | test_b2bc_ro_01 | Group Work->All Alerts | Search Alerts | is              | is           |
 
     @MenuItems_VisaB2bcReadOnlyUser
     Examples:

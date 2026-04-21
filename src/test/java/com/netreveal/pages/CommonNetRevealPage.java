@@ -6,6 +6,7 @@ import org.openqa.selenium.*;
 import org.openqa.selenium.support.*;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BasePage<T> {
     private static final String sHeaderPath = "//h1";
@@ -40,9 +41,49 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     private WebElement notificationMessage;
     @FindBy(xpath = "//nav[contains(@id,'mainMenu')]")
     private WebElement navigationMenu;
+    @FindBy(xpath = "//a[contains(@id,'import')]")
+    private WebElement importList;
+    @FindBy(xpath = "//a[contains(@id,'export')]")
+    private WebElement exportList;
+    @FindBy(xpath = "//a[contains(@id,'addrow')]")
+    private WebElement addRow;
+    @FindBy(xpath = "//table[contains(@class,'shared-list-data-table-wrapper')]//tbody/tr[1]//span[@title='Click to edit']")
+    private WebElement editFirstRowListPage;
+    @FindBy(xpath = "//a[contains(@id,'Yes')]")
+    private WebElement yesButtonOnConfirmationDialog;
+    @FindBy(xpath = "//a[contains(@id,'No')]")
+    private WebElement noButtonOnConfirmationDialog;
+    @FindBy(xpath = "//table[contains(@class,'data medium shared-list-data-table')]//tbody/tr[1]/td[1]")
+    private WebElement editFirstCellListPage;
+    @FindBy(xpath = "//table[contains(@class,'data medium shared-list-data-table')]//tbody/tr[1]/td[2]")
+    private WebElement editSecondCellListPage;
+    @FindBy(xpath = "//table[contains(@class,'data medium shared-list-data-table')]//tbody/tr[1]/td[3]")
+    private WebElement editThirdCellListPage;
+    @FindBy(xpath = "//table[contains(@class,'data medium shared-list-data-table')]//tbody/tr[1]/td[4]")
+    private WebElement editFourthCellListPage;
+    @FindBy(xpath = "//a[@id='SYSWLMAP__DCMgr_Checkstab']")
+    private WebElement detectionCheckName;
+    @FindBy(xpath = "(//td[@class='mainScreenTableCell opened_horizontal']//span[@class='ab-value ab-read-only'])[1]")
+    private WebElement wlmDetectionCheckName;
 
-    public static CommonNetRevealPage initCommonNetRevealPage() {
-        return (CommonNetRevealPage) new CommonNetRevealPage().get();
+    @FindAll({
+            @FindBy(xpath = "//td[@class='CHECK_NAME sorting_1']")
+    })
+    private List<WebElement> allDataSourceCheckNames;
+
+    @FindAll({
+            @FindBy(xpath = "//h3[contains(text(),'Data Source Conditions')]//ancestor::ul//following-sibling::div[1]//div[contains(@class,'ab-ruleset-')]")
+    })
+    private List<WebElement> dataSourceConditions;
+
+    @FindAll({
+            @FindBy(xpath = "//h3[contains(text(),'List Checks')]//ancestor::ul//following-sibling::div[1]//div[contains(@class,'ab-ruleset-')]")
+    })
+    private List<WebElement> listCheckConditions;
+
+
+    public static <T extends CommonNetRevealPage<T>> CommonNetRevealPage<T> initCommonNetRevealPage() {
+        return new CommonNetRevealPage<T>().get();
     }
 
     public String getsHeaderPath() {
@@ -89,6 +130,46 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     public void clickBackButton() {
         waits.waitForElementToBeClickableAndClick(backButton);
         waits.waitForProcessingToFinish(processingTable);
+    }
+
+    public void clickImportButton() {
+        waits.waitForElementToBeClickableAndClick(importList);
+    }
+
+    public void clickExportButton() {
+        waits.waitForElementToBeClickableAndClick(exportList);
+    }
+
+    public void clickEditButtonFirstRow() {
+        waits.waitForElementToBeClickableAndClick(editFirstRowListPage);
+    }
+
+    public void clickAddRowButton() {
+        waits.waitForElementToBeClickableAndClick(addRow);
+    }
+
+    public void clickEditFirstCell() {
+        waits.waitForElementToBeClickableAndClick(editFirstCellListPage);
+    }
+
+    public void clickEditSecondCell() {
+        waits.waitForElementToBeClickableAndClick(editSecondCellListPage);
+    }
+
+    public void clickEditThirdCell() {
+        waits.waitForElementToBeClickableAndClick(editThirdCellListPage);
+    }
+
+    public void clickEditFourthCell() {
+        waits.waitForElementToBeClickableAndClick(editFourthCellListPage);
+    }
+
+    public void clickYesButton() {
+        waits.waitForElementToBeClickableAndClick(yesButtonOnConfirmationDialog);
+    }
+
+    public void clickNoButton() {
+        waits.waitForElementToBeClickableAndClick(noButtonOnConfirmationDialog);
     }
 
     public WebElement getBackButton() {
@@ -196,4 +277,42 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         }
         return toReturn;
     }
+
+    public String getDetectionCheckName() {
+        waits.waitForElementVisibility(detectionCheckName);
+        return detectionCheckName.getText();
+    }
+
+    public List<String> getAllDetectionCheckRuleName() {
+        waits.waitForElementVisibility(allDataSourceCheckNames.get(0));
+        return allDataSourceCheckNames.stream()
+                .map(WebElement::getText)
+                .collect(Collectors.toList());
+    }
+
+    public void clickOnDetectionCheckRuleName(String ruleName) {
+        String rule = String.format("//a[contains(text(),'%s')]", ruleName);
+        waits.waitForElementVisibility(By.xpath(rule));
+        driver.findElement(By.xpath(rule)).click();
+    }
+
+    public String getDataSourceConditions() {
+        waits.waitForElementVisibility(dataSourceConditions.get(0));
+        return dataSourceConditions.stream()
+                .map(e -> e.getText().replaceAll("\\s+", " ").trim())
+                .collect(Collectors.joining(" "));
+    }
+
+    public String getListCheckConditions() {
+        waits.waitForElementVisibility(listCheckConditions.get(0));
+        return listCheckConditions.stream()
+                .map(e -> e.getText().replaceAll("\\s+", " ").trim())
+                .collect(Collectors.joining(" "));
+    }
+
+    public String getWlmDetectionCheckName() {
+        waits.waitForElementVisibility(wlmDetectionCheckName);
+        return wlmDetectionCheckName.getText();
+    }
+
 }

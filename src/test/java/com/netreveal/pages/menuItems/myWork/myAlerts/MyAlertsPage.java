@@ -108,6 +108,9 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_RcaFlag')]")
     private WebElement rcaFilterCell;
 
+    @FindBy(xpath = "//div[@class='ab-list-wrapper']//tbody//tr//td[@class='dataTables_empty']")
+    private WebElement noAlertRecordCell;
+
     public void clickSearch() {
         waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(searchButton);
@@ -364,5 +367,10 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
                 }
             }
         }
+    }
+
+    public String getNoAlertRecordText() {
+        waits.waitForElementToBeClickableAndClick(noAlertRecordCell);
+        return noAlertRecordCell.getText();
     }
 }

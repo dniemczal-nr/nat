@@ -210,7 +210,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[contains(@id,'LinkAlertToCurrentCase')]")
     private WebElement linkAlertToCurrentCaseButton;
 
-    @FindBy(xpath = "//textarea[contains(@id,'Mandatory_Comment')]")
+    @FindBy(xpath = "//textarea[contains(@id,'Comment')]")
     private WebElement commentField;
 
     @FindBy(xpath = "//span[contains(@id,'Save')]")
@@ -221,6 +221,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstAvailableAlert;
+
+    @FindBy(xpath = "//div[@class='ab-list-wrapper']//tbody//a[contains(@title,'Alert Identifier:')]")
+    private WebElement firstClickAlert;
 
     @FindBy(xpath = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]]"
             + "[not(following-sibling::td[@class=' ROW_LOCK']/img)])[1]")
@@ -318,6 +321,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id, 'CreatedBetween__FROM')]")
     private WebElement createdBetweenFromInput;
 
+    @FindBy(xpath = "//button[@data-handler='today']")
+    private WebElement todayButton;
+
+    @FindBy(xpath = "//a[contains(@title, 'clear or hide/show filters')]")
+    private WebElement clearOrHideShowFiltersButton;
+
+    @FindBy(xpath = "//span[text()='Clear Filters']/parent::a")
+    private WebElement clearFiltersButton;
+
     @FindBy(xpath = "//a[contains(text(), 'Assign to me')][1]")
     private WebElement assignToMeLink;
 
@@ -379,6 +391,34 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//button[@class='ui-datepicker-close ui-state-default ui-priority-primary ui-corner-all']")
     private WebElement datePickerDoneButton;
+
+    @FindBy(css = "#EIM_buttonSection_14_context_alertPF_ContextSwitch_Alert_PaymentFraudEIM_Toolbar_Item_ContextSwitch_Alert3_spanicon")
+    private WebElement selectFraudPaymentViewButton;
+
+    //@FindBy(css = "#sectionContent-section3178")
+    //*[@id="sectionContent-section3096"]/table/tbody/tr/td/span
+    @FindBy(xpath = "//div[@role='dialog']//div[contains(@id,'sectionContent-section')]/table/tbody//span")
+    private WebElement alertDescriptionPopUpMessage;
+
+    @FindBy(xpath = "//td[contains(@class, 'SHORT_DESCRIPTION')]//a")
+    private WebElement alertDescriptionPopUpMessageButton;
+
+    @FindBy(xpath = "//td[@class='dataTables_empty']")
+    private WebElement emptyDataTableMessage;
+
+    public boolean isTableEmpty() {
+        try {
+            String expectedMessage = "No records found";
+            String actualMessage = emptyDataTableMessage.getText();
+            return actualMessage.equals(expectedMessage);
+        } catch (NoSuchElementException e) {
+            return false;
+        }
+    }
+
+    public boolean dataDisplayed() {
+        return alertDescriptionPopUpMessageButton.isDisplayed();
+    }
 
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
@@ -469,7 +509,50 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void fillWlmViewSearchCriteria(AllAlerts allAlerts, List<Map<String, String>> mapList) {
         expandSupplementaryAttributesLabel();
-        //expandAssignmentAttributesLabel();
+        //  expandAssignmentAttributesLabel();
+        for (Map<String, String> aList : mapList) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            if (value != null) {
+                switch (field) {
+                    case "Alert ID":
+                        waits.waitForElementVisibility(searchAlertId);
+                        searchAlertId.clear();
+                        searchAlertId.sendKeys(allAlerts.getSearchAlertId());
+                        break;
+                    case "Date From":
+                        waits.waitForElementVisibility(dateFrom);
+                        dateFrom.clear();
+                        dateFrom.sendKeys(allAlerts.getDateFrom());
+                        break;
+                    case "Active/Inactive":
+                        waits.waitForElementVisibility(activeFlag);
+                        utils.chooseValueFromSelectDropdown(activeFlag, allAlerts.getActiveInactive());
+                        break;
+                    case "Status":
+                        waits.waitForElementVisibility(alertStatus);
+                        utils.chooseValueFromSelectDropdown(alertStatus, allAlerts.getStatus());
+                        break;
+                    case "Type/Sub-Type":
+                        waits.waitForElementVisibility(typeSubTypeDropDown);
+                        utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, value);
+                        break;
+                    case "Organization Unit":
+                        waits.waitForElementVisibility(organizationUnitDropDown);
+                        utils.chooseValueFromSelectDropdown(organizationUnitDropDown, value);
+                        break;
+                    case "Assignment Status":
+                        System.out.println("NOT IMPLEMENTED - do it if needed");
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+    }
+
+    public void fillFraudPaymentViewSearchCriteria(AllAlerts allAlerts, List<Map<String, String>> mapList) {
+        expandSupplementaryAttributesLabelForPfView();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
@@ -565,6 +648,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             waits.waitForElementToBeClickableAndClick(selectWatchListManagerViewButton);
         } else if (view.equals("Insurance")) {
             waits.waitForElementToBeClickableAndClick(selectInsuranceViewButton);
+        } else if (view.equals("Fraud - Payment")) {
+            waits.waitForElementToBeClickableAndClick(selectFraudPaymentViewButton);
         } else {
             logger.error("FAIL  {}", "There is no such view to choose");
         }
@@ -719,6 +804,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
+    private void expandSupplementaryAttributesLabelForPfView() {
+        if (!typeSubTypeDropDown.isDisplayed()) {
+            waits.waitForElementToBeClickableAndClick(supplementaryAttributesLabel);
+            waits.waitForElementVisibility(typeSubTypeDropDown);
+        }
+    }
+
     private void expandAssignmentAttributesLabel() {
         if (!unassignedRadioButton.isDisplayed()) {
             waits.waitForElementToBeClickableAndClick(assignmentAttributesLabel);
@@ -808,7 +900,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectFirstAvailableAlert() {
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", firstAvailableAlert);
         waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
+    }
+
+    public void clickOnFirstAvailableAlert() {
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", firstClickAlert);
+        waits.waitForElementToBeClickableAndClick(firstClickAlert);
     }
 
     public void selectFirstAvailableAlertWaitingForSeconds(int seconds) {
@@ -962,6 +1060,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForProcessingToFinish(processingTable);
         String alertId = firstAvailableAlert.getText();
         scenarioDataContainer.putValue("alertId", alertId);
+    }
+
+    public String returnFirstAlertId() {
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementVisibility(firstAlert);
+        return firstNotLockedAlert.getText();
     }
 
     public String getAssignment() {
@@ -1162,6 +1266,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectSpecificAlertIdCheckboxes(String xPath) {
+        waits.waitForElementToBeClickable(By.xpath(xPath));
         WebElement alertcbx = driver.findElement(By.xpath(xPath));
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].scrollIntoView(true);", alertcbx);
@@ -1187,15 +1292,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     case "SANCTIONS AND PEP":
                         mAction2id = "EIM_AlertsSearchResultsVISA_WLM_MassActionWorkflowBatchVISA_WLM_B2BC_MassActionWorkflows20_spanicon";
                         break;
-                    case "PAYMENTS":
-                        mAction2id = "EIM_AlertsSearchResultsVISA_WLM_MassActionWorkflowPFVISA_WLM_B2BC_MassActionWorkflows30";
+                    case "FRAUD - PAYMENT":
+                        mAction2id = "EIM_AlertsSearchResultsVISA_WLM_MassActionWorkflowPFVISA_WLM_B2BC_MassActionWorkflows30_spanicon";
                         break;
                     default:
                         logger.info("\"" + AlertType + "\"" + " - NO SUCH ALERT TYPE IMPLEMENTED");
                 }
                 break;
             case "VPL":
-                mAction1id = "EIM_AlertsSearchResultsVISA_WLM_VPL_MassActionWorkflows100_spanicon";
+                mAction1id = "EIM_AlertsSearchResultsVISA_WLM_VPL_MassActionWorkflows100";
                 switch (AlertType.toUpperCase()) {
                     case "FILTERING TRANSACTIONS":
                         mAction2id = "EIM_AlertsSearchResultsVISA_VPL_TF_WLM_MassActionWorkflowVISA_WLM_VPL_MassActionWorkflows10_spanicon";
@@ -1207,6 +1312,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         mAction2id = "EIM_AlertsSearchResultsWLM_VPL_RT_MassActionWorkflowVISA_WLM_VPL_MassActionWorkflows30_spanicon";
                         break;
                     case "PAYMENTS":
+                    case "FRAUD - PAYMENT":
                         mAction2id = "EIM_AlertsSearchResultsVISA_VPL_LM_MassActionWorkflowPFVISA_WLM_VPL_MassActionWorkflows40_spanicon";
                         break;
                     default:
@@ -1499,4 +1605,52 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
+    public String getAlertDescriptionPopUpMessage() {
+        waits.waitForElementVisibility(alertDescriptionPopUpMessageButton);
+        utils.hoverActionForElement(alertDescriptionPopUpMessageButton);
+        waits.waitForElementToBeClickableAndClick(alertDescriptionPopUpMessage);
+        return alertDescriptionPopUpMessage.getText();
+    }
+
+    public void sortAlertIdentifierColumnDescending() {
+        String ariaSort = alertIdentifierSearchResultSortButton.getAttribute("aria-sort");
+        if ("ascending".equalsIgnoreCase(ariaSort)) {
+            resetResultView();
+            waits.waitForSeconds(5);
+            JavascriptExecutor executor = (JavascriptExecutor) driver;
+            executor.executeScript("arguments[0].scrollIntoView(true);", alertIdentifierSearchResultSortButton);
+            waits.waitForElementToBeClickableAndClick(alertIdentifierSearchResultSortButton);
+            waits.waitForProcessingToFinish(processingTable);
+        }
+    }
+
+    public void clearFiltersFromMatchingAlertsTable() {
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementToBeClickableAndClick(clearOrHideShowFiltersButton);
+        waits.waitForElementToBeClickableAndClick(clearFiltersButton);
+        waits.waitForProcessingToFinish(processingTable);
+    }
+
+    public void selectCreatedBetweenFromToday() {
+        waits.waitForElementToBeClickableAndClick(createdBetweenFromInput);
+        waits.waitForElementToBeClickableAndClick(todayButton);
+    }
+
+    public void collapseSupplementaryAttributesLabel() {
+        if (activeFlag.isDisplayed()) {
+            waits.waitForElementToBeClickableAndClick(supplementaryAttributesLabel);
+            waits.waitForElementInvisibility(activeFlag);
+        }
+    }
+
+    public String getAlertDescriptionPopUp() {
+        waits.waitForElementVisibility(alertDescriptionPopUpMessageButton);
+        utils.hoverActionForElement(alertDescriptionPopUpMessageButton);
+        waits.waitForElementToBeClickableAndClick(alertDescriptionPopUpMessage);
+        return alertDescriptionPopUpMessage.getText().split("-")[0].trim();
+    }
+
+    public String getTextFromWarningForAlerts() {
+        return warningMessage.getText();
+    }
 }

@@ -1,5 +1,7 @@
 package com.netreveal.glue;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.netreveal.pages.*;
 import com.netreveal.pages.alert.CreateAlertStepOnePage;
 import com.netreveal.pages.alert.CreateAlertStepTwoPage;
@@ -7,10 +9,13 @@ import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.other.AlertAuditLogPage;
 import com.netreveal.support.*;
+import com.netreveal.support.helperRecords.EntityB2BCListCheckDetails;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.apache.logging.log4j.*;
+import org.testng.asserts.SoftAssert;
 
+import java.text.DecimalFormat;
 import java.util.*;
 import java.util.stream.*;
 
@@ -257,7 +262,12 @@ public class AlertStepDefs {
     @Then("^I assert that following to status: \"(.*)\" is present on Alert Audit Log page$")
     public void iAssertThatFollowingToStatusIsPresentOnAlertAuditLogPage(String message) {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
-        assertThat(alertAuditLogPage.getLastToAlertStatus().contains(message)).isTrue();
+        if (message.contains("->")) {
+            String[] statuses = message.split("->");
+            assertThat(alertAuditLogPage.getLastToAlertStatus().contains(statuses[1].trim())).isTrue();
+        } else {
+            assertThat(alertAuditLogPage.getLastToAlertStatus().contains(message)).isTrue();
+        }
     }
 
     @Then("^I assert that following domain: \"(.*)\" is present on Alert Audit Log page$")
@@ -419,5 +429,168 @@ public class AlertStepDefs {
     public void iAssertThatSnbInformationRequestedFlagIsAsExpected(String flagValue) {
         String storedFlag = scenarioDataContainer.getValue("snbInformationRequestedFlag");
         assertThat(storedFlag.equalsIgnoreCase(flagValue)).isTrue();
+    }
+
+    @Then("I assert field values in Alert Details Page:")
+    public void iAssertFieldValuesInAlertDetailsPage(io.cucumber.datatable.DataTable dataTable) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        List<Map<String, String>> fields = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> field : fields) {
+            String fieldName = field.get("fieldName");
+            String expectedValue = field.get("expectedValue");
+            SoftAssertManager.getInstance().assertEqual(alertDetailsManualPage.getAlertDetailFieldText(fieldName), expectedValue);
+        }
+    }
+
+    @Then("I assert field values in score details on Alert Details Page:")
+    public void iAssertFieldValuesInScoreDetailsTable(io.cucumber.datatable.DataTable dataTable) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        List<Map<String, String>> fields = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> field : fields) {
+            String fieldName = field.get("fieldName");
+            String expectedValue = field.get("expectedValue");
+            SoftAssertManager.getInstance().assertEqual(alertDetailsManualPage.getScoreDetailsTable(fieldName).replaceAll("\\r?\\n", " ").replaceAll("\\s+", " ").trim(), expectedValue);
+
+        }
+    }
+
+    @When("I select {string} from the check name dropdown")
+    public void iSelectCheckNameFromDropdown(String checkName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectValueFromCheckNameDropDown(checkName);
+    }
+
+    @Then("I assert detection details for live monitoring on Alert Details Page:")
+    public void iAssertDetectionDetailsForLiveMonitoringInAlertDetailsPage(io.cucumber.datatable.DataTable dataTable) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        List<Map<String, String>> fields = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> field : fields) {
+            String fieldName = field.get("fieldName");
+            String expectedValue = field.get("expectedValue");
+            List<String> liveMonitoringField = alertDetailsManualPage.getDetectionDetailsForLiveMonitoring(fieldName);
+            if (Objects.equals(fieldName, "Detection Description")) {
+                expectedValue = expectedValue + " " + ScenarioDataContainer.getInstance().getValue("paymentId");
+            }
+            assertThat(liveMonitoringField).contains(expectedValue);
+        }
+    }
+
+    @Then("I assert detection details for live monitoring Sanctioned on Alert Details Page:")
+    public void iAssertDetectionDetailsForLiveMonitoringInSanctionedAlertDetailsPage(io.cucumber.datatable.DataTable dataTable) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        List<Map<String, String>> fields = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> field : fields) {
+            String fieldName = field.get("fieldName");
+            String expectedValue = field.get("expectedValue");
+            List<String> liveMonitoringField = alertDetailsManualPage.getDetectionDetailsForLiveMonitoringSanction(fieldName);
+            System.out.println("Live monitoring field value: " + liveMonitoringField);
+            if (Objects.equals(fieldName, "Detection Description")) {
+                expectedValue = expectedValue;
+            }
+            assertThat(liveMonitoringField.toString()).contains(expectedValue);
+        }
+    }
+
+    @Then("I assert that below fields value are present on Alert Audit Log page")
+    public void iAssertFieldValuesInAuditDetailPage(io.cucumber.datatable.DataTable dataTable) {
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        List<Map<String, String>> fields = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> field : fields) {
+            String fieldName = field.get("fieldName");
+            String expectedValue = field.get("expectedValue");
+            if (expectedValue.contains("->")) {
+                String[] values = expectedValue.split("->");
+                expectedValue = values[1].trim();
+            }
+            SoftAssertManager.getInstance().assertEqual(alertAuditLogPage.getAuditDetailFieldText(fieldName), expectedValue);
+        }
+    }
+
+    @When("I click on sorted filter button for date on Alert Audit Log page to sort by latest log")
+    public void iClickOnDateSortFilterToSortLogsByLatestEntry() {
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        alertAuditLogPage.sortAuditLogByLatest();
+    }
+
+    @Then("^I validate that the following tabs are displayed on Payment Details page:$")
+    public void iValidateThatTheFollowingTabsAreDisplayedOnPaymentDetailsPage(List<Map<String, String>> tabsList) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        List<String> tabs = tabsList.stream().map(map -> map.get("tabName")).collect(Collectors.toList());
+        SoftAssert softAssert = new SoftAssert();
+        for (String tab : tabs) {
+            boolean isTabDisplayed = alertDetailsManualPage.isTabDisplayedOnPaymentDetailsPage(tab);
+            softAssert.assertTrue(isTabDisplayed, "Tab '" + tab + "' is not displayed on Payment Details page");
+        }
+        softAssert.assertAll();
+    }
+
+    @When("^I assert that Payment Details section visible and validate the following headers with values from request:$")
+    public void iAssertThatPaymentDetailsSectionVisibleAndValidateTheFollowingHeadersWithValuesFromRequest(List<Map<String, String>> headersTable) throws Exception {
+        SoftAssert softAssert = new SoftAssert();
+        String testDataFilePath = "testFiles/detactionRequest/Wlm_All_Fields_Caas_Request.txt";
+        JsonNode root = Utils.getJsonFromFile(testDataFilePath);
+        JsonNode data = root.path("data");
+        if (data.isTextual()) {
+            data = new ObjectMapper().readTree(data.asText());
+        }
+        JsonNode paymentNotes = data.path("paymentDetails");
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.isPaymentDetailsSectionDisplayed();
+        Map<String, String> paymentDetailsHeadersToCaasFieldMap = EntityB2BCListCheckDetails.getPaymentDetailsHeaderToCaasFieldMap();
+        DecimalFormat format = new DecimalFormat("0");
+        for (Map<String, String> row : headersTable) {
+            String normalizedActualValue = "";
+            String headerName = row.get("headerName");
+            JsonNode jsonField = paymentNotes.path(paymentDetailsHeadersToCaasFieldMap.get(headerName));
+            String expectedValue = jsonField.isNumber() ? format.format(jsonField.asDouble()) : jsonField.asText();
+            String actualValue = alertDetailsManualPage.getHeaderValueForPaymentDetailsSection(headerName);
+            if ("Version".equals(headerName)) {
+                expectedValue = jsonField.asText();
+                actualValue = actualValue.trim();
+            } else {
+                normalizedActualValue = actualValue.contains(".") ? format.format(Double.parseDouble(actualValue)) : actualValue;
+                actualValue = normalizedActualValue;
+            }
+            softAssert.assertEquals(actualValue, expectedValue, "Mismatched values for header: " + headerName);
+        }
+        softAssert.assertAll();
+    }
+
+    @When("^I click on \"([^\"]*)\" tab and validate the following headers with values from request:$")
+    public void iClickOnTabAndValidateTheFollowingHeadersWithValuesFromRequest(String tabName, List<Map<String, String>> headersTable) throws Exception {
+        SoftAssert softAssert = new SoftAssert();
+        String testDataFilePath = "testFiles/detactionRequest/Wlm_All_Fields_Caas_Request.txt";
+        JsonNode root = Utils.getJsonFromFile(testDataFilePath);
+        JsonNode data = root.path("data");
+        if (data.isTextual()) {
+            data = new ObjectMapper().readTree(data.asText());
+        }
+        JsonNode relevantDataNode = getRelevantDataForTab(tabName, data);
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        utils.scrollTillLast();
+        alertDetailsManualPage.clickOnPaymentDetailsTab(tabName);
+        Map<String, String> tabDetailsHeadersToCaasFieldMap = EntityB2BCListCheckDetails.getTabDetailsHeaderToCaasFieldMap();
+        for (Map<String, String> row : headersTable) {
+            String headerName = row.get("headerName");
+            String expectedValue = relevantDataNode.path(tabDetailsHeadersToCaasFieldMap.get(headerName)).asText();
+            String actualValue = alertDetailsManualPage.getHeaderValueForTab(tabName, headerName);
+            softAssert.assertEquals(actualValue, expectedValue, "Mismatched values for header: " + headerName);
+        }
+        softAssert.assertAll();
+    }
+
+    private JsonNode getRelevantDataForTab(String tabName, JsonNode data) {
+        switch (tabName) {
+            case "Payment Notes":
+                return data.path("paymentDetails").path("notes").get(0);
+            case "Payment Purpose":
+                return data.path("paymentDetails").path("purpose").get(0);
+            case "Invoice Details":
+                return data.path("paymentDetails").path("invoiceDetails").get(0);
+            case "Payment Customers":
+                return data.path("entities").get(0);
+            default:
+                throw new IllegalArgumentException("Unknown tab name: " + tabName);
+        }
     }
 }

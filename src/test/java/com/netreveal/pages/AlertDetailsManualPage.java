@@ -13,6 +13,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.stream.Collectors;
 
 public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManualPage> {
 
@@ -507,6 +508,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id,'AlertManagement')]")
     private WebElement alertManagementTab;
 
+    @FindBy(xpath = "//a[contains(@id,'WLM_BatchAlertDetails_Section')] [contains(text(),'Alert Management')]")
+    private WebElement alertManagementSection;
+
     @FindBy(xpath = "//a[contains(@id,'AlertDetails')][contains(text(),'Alert Details')]")
     private WebElement slAlertManagementTab;
 
@@ -926,6 +930,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Entity Rejected')]")
     private WebElement entityRejectedKeyActionButton;
 
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Enhanced Due Diligence')]")
+    private WebElement enhancedDueDiligence;
+
     @FindBy(css = "#ab-notification-description")
     private WebElement makerCheckerPopup;
 
@@ -941,9 +948,52 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Enhanced Due Dilligence')]")
     private WebElement enhancedDueDilligenceKeyActionButton;
 
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'In Process')]")
+    private WebElement inProcessKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Payment Rejected')]")
+    private WebElement paymentRejectedKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Payment Released')]")
+    private WebElement paymentReleasedKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Source Rejected/Recalled')]")
+    private WebElement sourceRejectedKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//a[contains(@id, 'VISA_PF')][1]")
+    private WebElement anyFraudPaymentAlertKeyActionButton;
+
+    @FindBy(css = "#EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Content40_spanicon")
+    private WebElement contentDropdown;
+
+    @FindBy(xpath = "//input[@title='Check Name']")
+    private WebElement checkNameTextBox;
+
+    @FindBy(xpath = "//td[contains(@class, 'MatchData')]")
+    private WebElement checkScoreDetailsMatchData;
+
+    @FindBy(xpath = "//label[text()='Payment ID']/..//following-sibling::span//span")
+    private WebElement paymentIdInAlertDetailsTab;
+
+    @FindBy(xpath = "//div[@class='ab-tab-key-wrapper-tabs']//li//a[text()='Related Alerts']")
+    private WebElement relatedAlertTab;
+
+    @FindBy(xpath = "//a[contains(@id,'WLM_AlertDetailsSWIFT')] [contains(text(),'Alert Details')]")
+    private WebElement alertDetailsHeader;
+
+    @FindBy(xpath = "//a[contains(@id,'WLM_BatchAlertDetails')] [contains(text(),'Alert Management')]")
+    private WebElement alertMgmtTab;
+
+    @FindBy(xpath = "//div[contains(@id,'outerSectionVISA_PF__PaymentDetails')]//a[contains(@data-toggle,'tab')]")
+    private WebElement paymentDetailsSection;
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
+    }
+
+    public boolean isPaymentDetailsSectionDisplayed() {
+        waits.waitForElementVisibility(paymentDetailsSection);
+        return paymentDetailsSection.isDisplayed();
     }
 
     public boolean isThereSuccessLabel() {
@@ -955,6 +1005,16 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public boolean isThereStatus(String status) {
         waits.waitForProcessingToFinish(processingTable);
         return alertStatus.getText().contains(status);
+    }
+
+    public String getPaymentIdValue() {
+        waits.waitForElementVisibility(paymentIdInAlertDetailsTab);
+        return paymentIdInAlertDetailsTab.getText();
+    }
+
+    public boolean isPaymentIdHeaderPresent() {
+        waits.waitForElementVisibility(paymentIdInAlertDetailsTab);
+        return paymentIdInAlertDetailsTab.isDisplayed();
     }
 
     public void assignAlertToUserFromGroup(String username, String group) {
@@ -2124,7 +2184,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void fillRequiredToAttachFileFields() {
         waits.waitForProcessingToFinish(processingTable);
-        String fileName = "Test.jpg";
+        String fileName = "TEST.jpg";
         String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
         scenarioDataContainer.putValue("documentComment", uniqueText);
         File file = new File(Config.getAttachmentsTestFilesFolderPath() + File.separator + fileName);
@@ -2594,7 +2654,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "Under Compliance Review":
                 keyAction(underComplianceReviewActionButton);
                 break;
-            case "Closed With Issue":
+            case "Closed with Issue":
                 keyAction(closedWithIssueKeyActionButton);
                 break;
             case "Entity Rejected":
@@ -2603,17 +2663,55 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "RFI Raised":
                 keyAction(rfiRaisedKeyActionButton);
                 break;
-            case "Enhanced Due Dilligence":
-                keyAction(enhancedDueDilligenceKeyActionButton);
+            case "Payment Released":
+                keyAction(paymentReleasedKeyActionButton);
                 break;
             case "Payment Rejected":
-                keyAction(paymentRejectedActionButton);
+                keyAction(paymentRejectedKeyActionButton);
                 break;
             case "Payment Blocked":
                 keyAction(paymentBlockedActionButton);
                 break;
+            case "Enhanced Due Diligence":
+                keyAction(enhancedDueDiligence);
+                break;
+            default:
+                System.out.println("Action not found");
+                break;
+        }
+    }
+
+    public void selectFraudPaymentAlertKeyAction(String action) {
+        waits.waitForProcessingToFinish(processingTable);
+        Actions actionLinkNewCase = new Actions(driver);
+        actionLinkNewCase.moveToElement(anyFraudPaymentAlertKeyActionButton).perform();
+        switch (action) {
+            case "In Process":
+                keyAction(inProcessKeyActionButton);
+                break;
+            case "Payment Rejected":
+                keyAction(paymentRejectedKeyActionButton);
+                break;
             case "Payment Released":
-                keyAction(paymentReleasedActionButton);
+                keyAction(paymentReleasedKeyActionButton);
+                break;
+            case "2nd Level Review":
+                keyAction(secondLevelReviewActionButton);
+                break;
+            case "Under Compliance Review":
+                keyAction(underComplianceReviewActionButton);
+                break;
+            case "RFI Raised":
+                keyAction(rfiRaisedKeyActionButton);
+                break;
+            case "Reopen":
+                keyAction(reopenKeyActionButton);
+                break;
+            case "Source Rejected/Recalled":
+                keyAction(sourceRejectedKeyActionButton);
+                break;
+            case "Payment Blocked":
+                keyAction(paymentBlockedActionButton);
                 break;
             default:
                 System.out.println("Action not found");
@@ -2782,7 +2880,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isRowDisplayedInAllMatchesTab(String row) {
         String rowXpath = "(//tr[contains(@id,'ListMatches')]//input[(contains(@id,'listrow'))])[" + row + "]";
-        waits.waitForElementVisibility(By.cssSelector("#sort3643_HeaderRow"));
+        //waits.waitForElementVisibility(By.cssSelector("#sort3643_HeaderRow"));
         return utils.isElementPresent(By.xpath(rowXpath));
     }
 
@@ -3208,5 +3306,95 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementVisibility(allMatchesTabOnPaymentScreenAlertDetailsPage);
         waits.waitForElementToBeClickableAndClick(allMatchesTabOnPaymentScreenAlertDetailsPage);
         makerCheckerPopup.click();
+    }
+
+    public void clickOnSelectDropdownAllMatchesTabOnAlertDetailPage() {
+        waits.waitForElementToBeClickableAndClick(contentDropdown);
+    }
+
+    public String getAlertDetailFieldText(String fieldName) {
+        String columnName = String.format("//table[@id='WLM_AlertDetailsAllMatches_EimInt_v46_interactiveListTable']//tbody//tr/td[count(preceding-sibling::td)=count(//table[@id='WLM_AlertDetailsAllMatches_EimInt_v46_interactiveListTable']//th[normalize-space()='%s']/preceding-sibling::th)]", fieldName);
+        waits.waitForElementVisibility(By.xpath(columnName));
+        return driver.findElement(By.xpath(columnName)).getText();
+    }
+
+    public void selectValueFromCheckNameDropDown(String checkName) {
+        waits.waitForElementToBeClickableAndClick(checkNameTextBox);
+        checkNameTextBox.sendKeys(checkName,Keys.ENTER);
+        checkNameTextBox.click();
+    }
+
+    public List<String> getDetectionDetailsForLiveMonitoring(String fieldName) {
+        String columnName = String.format("//table[@id='PF__Detection_listTable']//tbody//tr/td[position() = count(//table[@id='PF__Detection_listTable']//thead//tr/th[a[normalize-space(text())='%s']]/preceding-sibling::th) + 1 ]", fieldName);
+        waits.waitForElementVisibility(By.xpath(columnName));
+        List<WebElement> liveMonitoringDetectionDetail = driver.findElements(By.xpath(columnName));
+        return liveMonitoringDetectionDetail.stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    public List<String> getDetectionDetailsForLiveMonitoringSanction(String fieldName) {
+        String columnName = String.format("//table[@id='PF__Detection_listTable']//tbody//tr//td[4]", fieldName);
+        waits.waitForElementVisibility(By.xpath(columnName));
+        List<WebElement> liveMonitoringDetectionDetail = driver.findElements(By.xpath(columnName));
+        return liveMonitoringDetectionDetail.stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    public void clickOnAlertDetailHeader() {
+        waits.waitForElementToBeClickableAndClick(alertDetailHeader);
+    }
+
+    public void clickAlertDetailHeader() {
+        waits.waitForElementToBeClickableAndClick(alertDetailsHeader);
+    }
+
+    public void clickAlertMgmtTab() {
+        waits.waitForElementToBeClickableAndClick(alertMgmtTab);
+    }
+
+    public void clickOnRelatedAlertTab() {
+        waits.waitForElementToBeClickableAndClick(relatedAlertTab);
+    }
+
+    public void clickOnPaymentId() {
+        waits.waitForElementToBeClickableAndClick(paymentIdInAlertDetailsTab);
+    }
+
+    public String getScoreDetailsTable(String fieldName) {
+        if (fieldName.equals("Match Data")) {
+            waits.waitForElementVisibility(checkScoreDetailsMatchData);
+            return checkScoreDetailsMatchData.getText();
+        } else {
+            String columnValues = String.format("//table[contains(@id, 'ScoreDetails')]//tr/td[count(//table[contains(@id, 'ScoreDetails')]//th[./a[normalize-space()='%s']]/preceding-sibling::th) + 1]", fieldName);
+            waits.waitForElementVisibility(By.xpath(columnValues));
+            return driver.findElement(By.xpath(columnValues)).getText();
+        }
+    }
+
+    public boolean isTabDisplayedOnPaymentDetailsPage(String tabName) {
+        String modifiedTagName = tabName.trim().replaceAll("\\s+", "");
+        String path = "//table[contains(@data-screen-name,'PaymentDetails_Summary')]//a[contains(@id,'" + modifiedTagName + "')]";
+        WebElement tabValue = driver.findElement(By.xpath(path));
+        waits.waitForElementVisibility(tabValue);
+        return tabValue.getText().contains(tabName);
+    }
+
+    public void clickOnPaymentDetailsTab(String tabName) {
+        String modifiedTagName = tabName.trim().replaceAll("\\s+", "");
+        String path = "//div[@class='ab-tab-key-wrapper']//a[contains(@id,'" + modifiedTagName + "')]";
+        WebElement tabValue = driver.findElement(By.xpath(path));
+        waits.waitForElementToBeClickableAndClick(tabValue);
+    }
+
+    public String getHeaderValueForPaymentDetailsSection(String headerName) {
+        String path = "//div[@class='tabArea standard']//form//div[@id]//label[text()='" + headerName + "']//parent::span//following-sibling::span//span";
+        WebElement value = driver.findElement(By.xpath(path));
+        return value.getText().trim();
+    }
+
+    public String getHeaderValueForTab(String tabName, String headerName) {
+        String modifiedTagName = headerName.trim().toUpperCase().replace(" ","_");
+        String path = "//div[@class='ab-list-wrapper']//th/div[contains(text(),'" + headerName + "')]//ancestor::thead//following-sibling::tbody//tr[@class='odd']//td[contains(@class,'" + modifiedTagName + "')]";
+        waits.waitForElementVisibility(By.xpath(path));
+        WebElement value = driver.findElement(By.xpath(path));
+        return value.getText().trim();
     }
 }
