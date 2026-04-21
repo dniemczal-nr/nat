@@ -1497,40 +1497,35 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                     System.out.println("DEBUG iSeeValueInColumnInRowInSectionName: expectedValue AFTER getOrConvertValue='" + resolvedExpectedValue + "'");
 
                     // Detailed timezone and time debugging
-                    java.time.ZoneId systemZone = java.time.ZoneId.systemDefault();
-                    java.time.ZonedDateTime nowSystemZone = java.time.ZonedDateTime.now(systemZone);
-                    java.time.ZonedDateTime nowUTC = java.time.ZonedDateTime.now(java.time.ZoneId.of("UTC"));
-                    java.time.LocalDate todaySystemZone = java.time.LocalDate.now(systemZone);
-                    java.time.LocalDate todayUTC = java.time.LocalDate.now(java.time.ZoneId.of("UTC"));
-
-                    String currentDateTime = java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"));
-                    String systemZoneStr = "System Default Zone: " + systemZone;
-                    String localTimeStr = "Local Time (System Zone): " + nowSystemZone.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss z")) + " (Date: " + todaySystemZone + ")";
-                    String utcTimeStr = "UTC Time: " + nowUTC.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss z")) + " (Date: " + todayUTC + ")";
-                    String localDateStr = "LocalDate.now() resolves to: " + todaySystemZone;
-                    String currentDateTimeStr = "Current DateTime is exactly: " + currentDateTime;
-                    String actualValueStr = "actualValue from element: '" + actualValue + "'";
-
                     logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: ===== TIMEZONE INFO =====");
                     System.out.println("DEBUG iSeeValueInColumnInRowInSectionName: ===== TIMEZONE INFO =====");
 
-                    logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: " + systemZoneStr);
-                    System.out.println("DEBUG iSeeValueInColumnInRowInSectionName: " + systemZoneStr);
+                    java.time.ZoneId systemZone = java.time.ZoneId.systemDefault();
+                    logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: System Default Zone: {}", systemZone);
+                    System.out.println("DEBUG iSeeValueInColumnInRowInSectionName: System Default Zone: " + systemZone);
 
+                    java.time.ZonedDateTime nowSystemZone = java.time.ZonedDateTime.now(systemZone);
+                    java.time.LocalDate todaySystemZone = java.time.LocalDate.now(systemZone);
+                    String localTimeStr = "Local Time (System Zone): " + nowSystemZone.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss z")) + " (Date: " + todaySystemZone + ")";
                     logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: " + localTimeStr);
                     System.out.println("DEBUG iSeeValueInColumnInRowInSectionName: " + localTimeStr);
 
+                    java.time.ZonedDateTime nowUTC = java.time.ZonedDateTime.now(java.time.ZoneId.of("UTC"));
+                    java.time.LocalDate todayUTC = java.time.LocalDate.now(java.time.ZoneId.of("UTC"));
+                    String utcTimeStr = "UTC Time: " + nowUTC.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss z")) + " (Date: " + todayUTC + ")";
                     logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: " + utcTimeStr);
                     System.out.println("DEBUG iSeeValueInColumnInRowInSectionName: " + utcTimeStr);
 
-                    logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: " + localDateStr);
-                    System.out.println("DEBUG iSeeValueInColumnInRowInSectionName: " + localDateStr);
+                    java.time.LocalDate resolvedToday = java.time.LocalDate.now(systemZone);
+                    logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: LocalDate.now() resolves to: {}", resolvedToday);
+                    System.out.println("DEBUG iSeeValueInColumnInRowInSectionName: LocalDate.now() resolves to: " + resolvedToday);
 
-                    logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: " + currentDateTimeStr);
-                    System.out.println("DEBUG iSeeValueInColumnInRowInSectionName: " + currentDateTimeStr);
+                    String currentDateTime = java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"));
+                    logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: Current DateTime is exactly: {}", currentDateTime);
+                    System.out.println("DEBUG iSeeValueInColumnInRowInSectionName: Current DateTime is exactly: " + currentDateTime);
 
-                    logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: " + actualValueStr);
-                    System.out.println("DEBUG iSeeValueInColumnInRowInSectionName: " + actualValueStr);
+                    logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: actualValue from element: '{}'", actualValue);
+                    System.out.println("DEBUG iSeeValueInColumnInRowInSectionName: actualValue from element: '" + actualValue + "'");
 
                     logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: ===== END TIMEZONE INFO =====");
                     System.out.println("DEBUG iSeeValueInColumnInRowInSectionName: ===== END TIMEZONE INFO =====");
