@@ -216,10 +216,10 @@ public class Config {
         return switch (host) {
             case "BATCH" -> getBatchServerHost();
             case "RTDE" -> getRtdeServerHost();
-            case "RT" -> getRtServerHost();
+            case "RT1" -> getRtServerHost();
             case "RT2" -> getRt2ServerHost();
             case "RT-LB" -> getRtLbServerHost();
-            case "UI" -> getUiServerHost();
+            case "UI1" -> getUiServerHost();
             case "UI2" -> getUi2ServerHost();
             case "MQ" -> getMqServerHost();
             default -> null;
