@@ -11,6 +11,7 @@
 Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to Rejected status
 
   Background:
+  Scenario Outline: SNB 4: Workflow for Payment Operations New > Under Investigation > Reject Requested > Rejected
     Given I open NetReveal Environment
 #     there are already alerts in the correct domains
 
