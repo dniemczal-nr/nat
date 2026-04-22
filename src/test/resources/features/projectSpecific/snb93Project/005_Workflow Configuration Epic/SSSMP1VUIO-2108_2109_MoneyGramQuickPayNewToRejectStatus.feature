@@ -5,7 +5,7 @@
 @SSSMP1VUIO-2108_2109_2766
 @snb_apps_93
 @snb_apps_93_2.03.0
-@snb_apps_93_005
+#@snb_apps_93_005 - disabled as it will be covered by NewToRejected.feature
 
   #SNB 1: Workflow for AML/SSU/Compliance MoneyGram & QuickPay & NeoIndonesia (New > Under Investigation > Reject Requested > Rejected)
   #SNB 2: Workflow for AML/SSU/Compliance MoneyGram & QuickPay & NeoIndonesia (New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected)
