@@ -102,9 +102,9 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that Alert status is "Reject Requested"
         #Audit Log
     When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
-    Then I assert that following action: "Compliance Request Release" is present on Alert Audit Log page
+    Then I assert that following action: "Compliance Request Reject" is present on Alert Audit Log page
     And I assert that following from status: "Compliance Confirmation" is present on Alert Audit Log page
-    And I assert that following to status: "Release Requested" is present on Alert Audit Log page
+    And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
     #Execute Reject
     And I select key action type: "Reject"
