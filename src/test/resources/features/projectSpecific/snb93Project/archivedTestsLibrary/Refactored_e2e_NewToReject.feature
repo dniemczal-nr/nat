@@ -13,7 +13,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline:  SNB 7: Workflow for Payment Operations (New > Under Investigation > Escalation Requested > Compliance Confirmation > Reject Requested > Rejected)
+  Scenario Outline: SNB 8: Workflow for Payment Operations New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Reject Requested > Rejected
     When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | <XML SOAP File> |
     Then I clear the message queue "<Queue>"
@@ -31,21 +31,21 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
-    Then I see following values in dropdown field
+    And I see following values in dropdown field
       | VALUE                             | DROPDOWN FIELD NAME |
       | <Alert Domain Investigator Group> | GROUP_ID            |
-    When I search and select for "%System User%" user in "<Alert Domain Investigator Group>" group on the Search EIM User Page
+    And I search and select for "%System User%" user in "<Alert Domain Investigator Group>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
-    Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Under Investigation"
      # Audit Log
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    And I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
     Then I assert that following action: "Assign" is present on Alert Audit Log page
-    And I assert that following from status: "New" is present on Alert Audit Log page
-    And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
+    Then I assert that following from status: "New" is present on Alert Audit Log page
+    Then I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
      #Execute REQUEST ESCALATION ACTION (Under Investigation > Escalation Requested)
-    And I select key action type: "Request Escalation"
+    Then I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System User%" user in "<Alert Domain Supervisor Group>" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
@@ -68,13 +68,38 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following from status: "Escalation Requested" is present on Alert Audit Log page
     And I assert that following to status: "Compliance Confirmation" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
-   #Execute COMPLIANCE REQUEST REJECT ACTION (Compliance Confirmation > Request Reject)
+      #Execute COMPLIANCE REQUEST INFORMATION ACTION (Compliance Confirmation > Compliance Request Information)
+    And I select key action type: "Compliance Request Information"
+    And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%System User%" user in "Query Team Group" group on the Search EIM User Page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "Information Requested"
+     # Audit Log
+    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    And I assert that following action: "Compliance Request Information" is present on Alert Audit Log page
+    And I assert that following from status: "Compliance Confirmation" is present on Alert Audit Log page
+    And I assert that following to status: "Information Requested" is present on Alert Audit Log page
+    And I assert that following domain: "Compliance" is present on Alert Audit Log page
+   #Execute COMPLIANCE INFORMATION RECEIVED (Compliance Request Information > Compliance Confirmation (via Compliance Information Received))
+    And I select key action type: "Compliance Information Received"
+    And I add and save comment on the Reason and Comment page
+    And I search and select for "%System User%" user in "Compliance Investigator Group" group on the Search EIM User Page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "Compliance Confirmation"
+     # Audit Log
+    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    Then I assert that following action: "Compliance Information Received" is present on Alert Audit Log page
+    And I assert that following from status: "Information Requested" is present on Alert Audit Log page
+    And I assert that following to status: "Compliance Confirmation" is present on Alert Audit Log page
+    And I assert that following domain: "Compliance" is present on Alert Audit Log page
+    #Execute Compliance Request Reject
     And I select key action type: "Compliance Request Reject"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System User%" user in "Compliance Supervisor Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Reject Requested"
-     # Audit Log
+    #Audit Log
     When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
     Then I assert that following action: "Compliance Request Reject" is present on Alert Audit Log page
     And I assert that following from status: "Compliance Confirmation" is present on Alert Audit Log page
