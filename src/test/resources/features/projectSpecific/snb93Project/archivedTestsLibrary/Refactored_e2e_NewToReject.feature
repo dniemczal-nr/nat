@@ -61,7 +61,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
       #Execute INFORMATION RECEIVED (Information Requested > Under Investigation)
     And I select key action type: "Information Received"
-    And I search and select for "%System User%" user in "<lert Domain Investigator Group>" group on the Search EIM User Page
+    And I search and select for "%System User%" user in "<Alert Domain Investigator Group>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page staying on the current Alert
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Under Investigation"
