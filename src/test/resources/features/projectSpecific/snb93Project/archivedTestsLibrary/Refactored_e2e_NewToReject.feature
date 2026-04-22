@@ -13,7 +13,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline:  SNB 5: Workflow for Payment Operations (New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected)
+  Scenario Outline:  SNB 6: Workflow for Payment Operations (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
     When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | <XML SOAP File> |
     Then I clear the message queue "<Queue>"
@@ -57,17 +57,17 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following from status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following to status: "Information Requested" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
-     #Execute INFORMATION RECEIVED (Information Requested > Under Investigation)
-    And I select key action type: "Information Received"
+     #Execute No Response (Information Requested > No Response)
+    And I select key action type: "No Response"
+    And I add and save comment on the Reason and Comment page
     And I search and select for "%System User%" user in "<Alert Domain Investigator Group>" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page staying on the current Alert
     Then I assert that Workflow completion success message is visible on Alert Details Page
-    And I assert that Alert status is "Under Investigation"
+    And I assert that Alert status is "No Response"
      # Audit Log
     When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
-    Then I assert that following action: "Information Received" is present on Alert Audit Log page
+    Then I assert that following action: "No Response" is present on Alert Audit Log page
     And I assert that following from status: "Information Requested" is present on Alert Audit Log page
-    And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
+    And I assert that following to status: "No Response" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
     #Execute Request Reject
     And I select key action type: "Request Reject"
@@ -78,10 +78,11 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     #Audit Log
     When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
     Then I assert that following action: "Request Reject" is present on Alert Audit Log page
-    And I assert that following from status: "Under Investigation" is present on Alert Audit Log page
+    And I assert that following from status: "No Response" is present on Alert Audit Log page
     And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
     #Execute Reject
+#        When I hove over Key Actions button
     And I select key action type: "Reject"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I click button with label: "Confirm"
@@ -94,7 +95,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     Then I assert that following action: "Reject" is present on Alert Audit Log page
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
-    And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
+    And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
     Examples:
       | XML SOAP File                                                | Queue                | Alert Domain       | Alert Domain Investigator Group       | Alert Domain Supervisor Group       | dataSource |
       | QUICKPAY_PAYOPS_TESTDATA_SOAP_1357_1358.xml                  | QPMG.OUT.1           | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | QuickPay   |
