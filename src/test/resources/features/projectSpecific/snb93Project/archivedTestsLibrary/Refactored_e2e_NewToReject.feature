@@ -14,8 +14,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     Given I open NetReveal Environment
 #     there are already alerts in the correct domains
 
- #SCENARIO 3:
-  Scenario Outline:  SNB 3: Workflow for AML/SSU/Compliance (New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected)
+   #SCENARIO 4:
     When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | <XML SOAP File> |
     Then I clear the message queue "<Queue>"
@@ -30,67 +29,38 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
       | Message ID      | remembered     |
       | Data Source     | <dataSource>   |
       | Type/Sub-Type   | <Alert Domain> |
-    Then I select the first not locked Wlm Alert on the All Alerts Page
-  #Assigning the alert New -> Under Investigation
+    And I select the first not locked Wlm Alert on the All Alerts Page
+   #Assigning the alert New -> Under Investigation
     And I select key action type: "Assign"
-    And I see following values in dropdown field
+    Then I see following values in dropdown field
       | VALUE                             | DROPDOWN FIELD NAME |
       | <Alert Domain Investigator Group> | GROUP_ID            |
     When I search and select for "%System User%" user in "<Alert Domain Investigator Group>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Workflow completion success message is visible on Alert Details Page
-    And I assert that Alert status is "Under Investigation"
-      # Audit Log
+    Then I assert that Alert status is "Under Investigation"
     When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
     Then I assert that following action: "Assign" is present on Alert Audit Log page
     And I assert that following from status: "New" is present on Alert Audit Log page
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
-     #Execute REQUEST INFORMATION ACTION (Under Investigation > Information Requested)
-    And I select key action type: "Request Information"
-    And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
-    And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System User%" user in "Query Team Group" group on the Search EIM User Page
-    Then I assert that Workflow completion success message is visible on Alert Details Page
-    And I assert that Alert status is "Information Requested"
-     # Audit Log
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
-    Then I assert that following action: "Request Information" is present on Alert Audit Log page
-    And I assert that following from status: "Under Investigation" is present on Alert Audit Log page
-    And I assert that following to status: "Information Requested" is present on Alert Audit Log page
-    And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
-     #Execute No Response (Information Requested > No Response)
-    And I select key action type: "No Response"
-    And I add and save comment on the Reason and Comment page
-    And I search and select for "%System User%" user in "<Alert Domain Investigator Group>" group on the Search EIM User Page
-    And I assert that Workflow completion success message is visible on Alert Details Page
-    And I assert that Alert status is "No Response"
-     #Audit Log
-    And I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
-    Then I assert that following action: "No Response" is present on Alert Audit Log page
-    Then I assert that following from status: "Information Requested" is present on Alert Audit Log page
-    Then I assert that following to status: "No Response" is present on Alert Audit Log page
-    And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
-  #Execute Request Reject
-#        When I hove over Key Actions button
+   #Execute Request Reject
     And I select key action type: "Request Reject"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System User%" user in "<Alert Domain Supervisor Group>" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Reject Requested"
-  # Audit Log
     When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
     Then I assert that following action: "Request Reject" is present on Alert Audit Log page
-    And I assert that following from status: "No Response" is present on Alert Audit Log page
+    And I assert that following from status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
-  #Execute Reject
-#        When I hove over Key Actions button
+   #Execute Reject
     And I select key action type: "Reject"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I click button with label: "Confirm"
-    And I assert that Workflow completion success message is visible on Alert Details Page
-    Then I assert that Alert status is "Rejected"
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "Rejected"
     #Audit Log
     When I navigate to "Alert Details" tab on TF Alert Details Page
     Then I see value: "System User" in field: "pairRight fieldspan_SNB_WLM_AlertDetails_RejectedBy"
@@ -100,5 +70,5 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
     Examples:
-      | XML SOAP File                                    | Queue                | Alert Domain | Alert Domain Investigator Group | Alert Domain Supervisor Group | dataSource |
-      | QUICKPAY_COMPLIANCE_TESTDATA_SOAP_1357_1358.xml  | QPMG.OUT.1           | Compliance   | Compliance Investigator Group   | Compliance Supervisor Group   | QuickPay   |
+      | XML SOAP File                                                | Queue                | Alert Domain       | Alert Domain Investigator Group       | Alert Domain Supervisor Group       | dataSource |
+      | QUICKPAY_PAYOPS_TESTDATA_SOAP_1357_1358.xml                  | QPMG.OUT.1           | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | QuickPay   |
