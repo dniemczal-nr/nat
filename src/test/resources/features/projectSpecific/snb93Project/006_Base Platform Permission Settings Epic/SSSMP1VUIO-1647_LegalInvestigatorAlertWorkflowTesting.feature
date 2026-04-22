@@ -24,7 +24,6 @@ Feature: SSSMP1VUIO-1647 - Legal Investigator Alert Workflow permissions
       | Status          | New          |
       | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     #MAKING ASSIGN ACTION ON ALERT
@@ -36,6 +35,10 @@ Feature: SSSMP1VUIO-1647 - Legal Investigator Alert Workflow permissions
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Key Action "Request Reject" is present on Alert Details Page
+    And I assert that Key Action "Request Release" is present on Alert Details Page
+    And I assert that Key Action "Request Information" is present on Alert Details Page
+    And I assert that Key Action "Request Escalation" is not present on Alert Details Page
     #MAKING REQUEST REJECT/Release ACTION ON ALERT
     And I select key action type: "<Action1>"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -44,10 +47,14 @@ Feature: SSSMP1VUIO-1647 - Legal Investigator Alert Workflow permissions
     Then I assert that Workflow completion success message is visible on Alert Details Page
     #Negative testing to ensure Legal Investigator does not have visibility on Investigation Required key action
     And I assert that Key Action "Investigation Required" is not present on Alert Details Page
+    And I assert that Key Action "Compliance Investigation Required" is not present on Alert Details Page
+    And I assert that Key Action "Release" is not present on Alert Details Page
+    And I assert that Key Action "Reject" is not present on Alert Details Page
 
     Examples:
-      | alerts | users              | GroupName                | GroupName2             | Domain | Action1        | Status2          | DataSource   |
-      | W%     | legal_investigator | Legal Investigator Group | Legal Supervisor Group | Legal  | Request Reject | Reject Requested | PreScreening |
+      | alerts | users              | GroupName                | GroupName2             | Domain | Action1         | Status2           | DataSource   |
+      | W%     | legal_investigator | Legal Investigator Group | Legal Supervisor Group | Legal  | Request Reject  | Reject Requested  | PreScreening |
+      | W%     | legal_investigator | Legal Investigator Group | Legal Supervisor Group | Legal  | Request Release | Release Requested | PreScreening |
 
 
   Scenario Outline: Verify if Legal Investigator can Request Release and Request Reject from No Response
@@ -61,9 +68,7 @@ Feature: SSSMP1VUIO-1647 - Legal Investigator Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-#    And I am searching for alert with ID "<alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
-#    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     #Perform initial assign action
@@ -96,6 +101,9 @@ Feature: SSSMP1VUIO-1647 - Legal Investigator Alert Workflow permissions
       | <GroupName1> | GROUP_ID            |
     And I search and select for "%<Domain>%" user in "<GroupName1>" group on the Search EIM User Page
     And I assert that Alert status is "No Response"
+    And I assert that Key Action "Request Reject" is present on Alert Details Page
+    And I assert that Key Action "Request Release" is present on Alert Details Page
+    And I assert that Key Action "Request Escalation" is not present on Alert Details Page
     And I select key action type: "<ActionFromNoResponse1>"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System%" user in "<GroupName3>" group on the Search EIM User Page
@@ -105,6 +113,7 @@ Feature: SSSMP1VUIO-1647 - Legal Investigator Alert Workflow permissions
     Examples:
       | alerts | users              | GroupName1               | Domain | ActionFromNoResponse1 | GroupName3             | Status4           | DataSource   |
       | W%     | legal_investigator | Legal Investigator Group | Legal  | Request Release       | Legal Supervisor Group | Release Requested | PreScreening |
+      | W%     | legal_investigator | Legal Investigator Group | Legal  | Request Reject        | Legal Supervisor Group | Reject Requested  | PreScreening |
 
   Scenario Outline: Verify if Legal Investigator can Request Information from No Response
     When I log into NetReveal as "<users>"
@@ -160,6 +169,8 @@ Feature: SSSMP1VUIO-1647 - Legal Investigator Alert Workflow permissions
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
     And I assert that Alert status is "Information Requested"
+    And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
+    And I assert that Key Action "Compliance No Response" is not present on Alert Details Page
 
 
     Examples:
