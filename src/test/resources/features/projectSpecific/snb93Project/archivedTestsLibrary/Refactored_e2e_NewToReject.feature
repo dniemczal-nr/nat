@@ -13,7 +13,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline:  SNB 6: Workflow for Payment Operations (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
+  Scenario Outline:  SNB 7: Workflow for Payment Operations (New > Under Investigation > Escalation Requested > Compliance Confirmation > Reject Requested > Rejected)
     When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | <XML SOAP File> |
     Then I clear the message queue "<Queue>"
@@ -29,7 +29,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
       | Data Source     | <dataSource>   |
       | Type/Sub-Type   | <Alert Domain> |
     Then I select the first not locked Wlm Alert on the All Alerts Page
-   #Execute ASSIGN ACTION (New > Under Investigation)
+    #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
     Then I see following values in dropdown field
       | VALUE                             | DROPDOWN FIELD NAME |
@@ -44,45 +44,43 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     And I assert that following from status: "New" is present on Alert Audit Log page
     And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
-     #Execute REQUEST INFORMATION ACTION (Under Investigation > Information Requested)
-    And I select key action type: "Request Information"
-    And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
-    And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System User%" user in "Query Team Group" group on the Search EIM User Page
-    Then I assert that Workflow completion success message is visible on Alert Details Page
-    And I assert that Alert status is "Information Requested"
-     # Audit Log
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
-    Then I assert that following action: "Request Information" is present on Alert Audit Log page
-    And I assert that following from status: "Under Investigation" is present on Alert Audit Log page
-    And I assert that following to status: "Information Requested" is present on Alert Audit Log page
-    And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
-     #Execute No Response (Information Requested > No Response)
-    And I select key action type: "No Response"
-    And I add and save comment on the Reason and Comment page
-    And I search and select for "%System User%" user in "<Alert Domain Investigator Group>" group on the Search EIM User Page
-    Then I assert that Workflow completion success message is visible on Alert Details Page
-    And I assert that Alert status is "No Response"
-     # Audit Log
-    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
-    Then I assert that following action: "No Response" is present on Alert Audit Log page
-    And I assert that following from status: "Information Requested" is present on Alert Audit Log page
-    And I assert that following to status: "No Response" is present on Alert Audit Log page
-    And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
-    #Execute Request Reject
-    And I select key action type: "Request Reject"
+     #Execute REQUEST ESCALATION ACTION (Under Investigation > Escalation Requested)
+    And I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System User%" user in "<Alert Domain Supervisor Group>" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
-    And I assert that Alert status is "Reject Requested"
-    #Audit Log
+    And I assert that Alert status is "Escalation Requested"
+     # Audit Log
     When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
-    Then I assert that following action: "Request Reject" is present on Alert Audit Log page
-    And I assert that following from status: "No Response" is present on Alert Audit Log page
-    And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
+    Then I assert that following action: "Request Escalation" is present on Alert Audit Log page
+    And I assert that following from status: "Under Investigation" is present on Alert Audit Log page
+    And I assert that following to status: "Escalation Requested" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
+     #Execute ESCALATE TO COMPLIANCE ACTION (Escalation Requested > Compliance Confirmation)
+    And I select key action type: "Escalate to Compliance"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%System User%" user in "Compliance Investigator Group" group on the Search EIM User Page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "Compliance Confirmation"
+     # Audit Log
+    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    Then I assert that following action: "Escalate to Compliance" is present on Alert Audit Log page
+    And I assert that following from status: "Escalation Requested" is present on Alert Audit Log page
+    And I assert that following to status: "Compliance Confirmation" is present on Alert Audit Log page
+    And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
+   #Execute COMPLIANCE REQUEST REJECT ACTION (Compliance Confirmation > Request Reject)
+    And I select key action type: "Compliance Request Reject"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%System User%" user in "Compliance Supervisor Group" group on the Search EIM User Page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "Reject Requested"
+     # Audit Log
+    When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    Then I assert that following action: "Compliance Request Reject" is present on Alert Audit Log page
+    And I assert that following from status: "Compliance Confirmation" is present on Alert Audit Log page
+    And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
+    And I assert that following domain: "Compliance" is present on Alert Audit Log page
     #Execute Reject
-#        When I hove over Key Actions button
     And I select key action type: "Reject"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I click button with label: "Confirm"
@@ -95,7 +93,7 @@ Feature: SSSMP1VUIO-2108_2109 Testing - Workflow - MoneyGram & QuickPay New to R
     Then I assert that following action: "Reject" is present on Alert Audit Log page
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
-    And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
+    And I assert that following domain: "Compliance" is present on Alert Audit Log page
     Examples:
       | XML SOAP File                                                | Queue                | Alert Domain       | Alert Domain Investigator Group       | Alert Domain Supervisor Group       | dataSource |
       | QUICKPAY_PAYOPS_TESTDATA_SOAP_1357_1358.xml                  | QPMG.OUT.1           | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | QuickPay   |
