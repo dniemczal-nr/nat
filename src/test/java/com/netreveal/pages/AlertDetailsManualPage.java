@@ -8,6 +8,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
 import java.io.File;
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -986,6 +987,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//div[contains(@id,'outerSectionVISA_PF__PaymentDetails')]//a[contains(@data-toggle,'tab')]")
     private WebElement paymentDetailsSection;
+
+    @FindBy(xpath = "//td[contains(@class, 'MatchData')]")
+    private List<WebElement> checkScoreDetailMatchDataS;
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
@@ -3367,6 +3371,50 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             waits.waitForElementVisibility(By.xpath(columnValues));
             return driver.findElement(By.xpath(columnValues)).getText();
         }
+    }
+
+    public String getScoreDetailsTableValue(String fieldName, String expectedValue) {
+        String value = "";
+        StringBuilder concatenatedText = new StringBuilder();
+        String columnXPath = String.format("//table[contains(@id, 'ScoreDetails')]//tr/td[count(//table[contains(@id, 'ScoreDetails')]//th[./a[normalize-space()='%s']]/preceding-sibling::th) + 1]", fieldName);
+        waits.waitForElementVisibility(checkScoreDetailsMatchData);
+        List<WebElement> elements = driver.findElements(By.xpath(columnXPath));
+
+        if (elements.size() == 1) {
+            waits.waitForElementVisibility(checkScoreDetailsMatchData);
+            String normalized;
+            if (fieldName.equals("Match Data")) {
+                normalized = Normalizer.normalize(checkScoreDetailsMatchData.getText(), Normalizer.Form.NFD);
+            } else {
+                normalized = Normalizer.normalize(elements.get(0).getText(), Normalizer.Form.NFD);
+            }
+            value = normalized.replaceAll("[\\.…]+$", "").replaceAll("\\p{M}", "");
+        } else {
+            String fullText = "";
+            if (fieldName.equals("Match Data")) {
+                for (WebElement oneMatch : checkScoreDetailMatchDataS) {
+                    if (concatenatedText.length() > 0) {
+                        concatenatedText.append(" ");
+                    }
+                    fullText = String.valueOf(concatenatedText.append(oneMatch.getText().replaceAll("\\s+", " ").replaceAll("\r?\n"," ").trim()));
+                    String normalized = Normalizer.normalize(fullText, Normalizer.Form.NFD);
+                    fullText = normalized.replaceAll("[\\.…]+$", "").replaceAll("\\p{M}", "");
+                }
+            } else {
+                for (WebElement element : elements) {
+                    if (concatenatedText.length() > 0) {
+                        concatenatedText.append(" ");
+                    }
+                    fullText = String.valueOf(concatenatedText.append(element.getText().replaceAll("\\s+", " ").replaceAll("\r?\n"," ").trim()));
+                    String normalized = Normalizer.normalize(fullText, Normalizer.Form.NFD);
+                    fullText = normalized.replaceAll("[\\.…]+$", "").replaceAll("\\p{M}", "");
+                }
+            }
+            if (fullText.contains(expectedValue)) {
+                value = expectedValue;
+            }
+        }
+        return value;
     }
 
     public boolean isTabDisplayedOnPaymentDetailsPage(String tabName) {
