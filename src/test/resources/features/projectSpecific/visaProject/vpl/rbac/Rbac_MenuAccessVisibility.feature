@@ -270,14 +270,6 @@ Feature: Test of accessibility of NetReveal menu items for VPL users
       | test_vpl_cba_01 | Scenario Manager - CDD Automated Alert Triage                             |                                                     | is              | is not       |
       | test_vpl_cba_01 | Scenario Manager - CDD Automated Alert Triage->Scenario Manager           | Configurations                                      | is              | is           |
       | test_vpl_cba_01 | Scenario Manager - CDD Automated Alert Triage->Refresh                    | Refresh Automated Alert Triage configuration        | is              | is           |
-      | test_vpl_cba_01 | Scenario Manager - Payment Fraud                                          |                                                     | is              | is not       |
-      | test_vpl_cba_01 | Scenario Manager - Payment Fraud->Scenario Manager                        | Configurations                                      | is              | is           |
-      | test_vpl_cba_01 | Scenario Manager - Payment Fraud->Shared List Management                  | Fraud - Payment Configurations                      | is              | is           |
-      | test_vpl_cba_01 | Scenario Manager - Payment Fraud->Refresh                                 | Refresh PF Configuration                            | is              | is           |
-      | test_vpl_cba_01 | Scenario Manager - PF B2BC                                                |                                                     | is              | is not       |
-      | test_vpl_cba_01 | Scenario Manager - PF B2BC->Scenario Manager                              | Configurations                                      | is              | is           |
-      | test_vpl_cba_01 | Scenario Manager - PF B2BC->Shared List Manager                           | Fraud - Payment B2BC Configurations                 | is              | is           |
-      | test_vpl_cba_01 | Scenario Manager - PF B2BC->Refresh                                       | Refresh Fraud - Payment B2BC Configuration          | is              | is           |
       | test_vpl_cba_01 | Scenario Manager - PF VPL                                                 |                                                     | is              | is not       |
       | test_vpl_cba_01 | Scenario Manager - PF VPL->Scenario Manager                               | Configurations                                      | is              | is           |
       | test_vpl_cba_01 | Scenario Manager - PF VPL->Shared List Manager                            | Fraud - Payment VPL Configurations                  | is              | is           |

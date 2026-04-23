@@ -454,6 +454,17 @@ public class AlertStepDefs {
         }
     }
 
+    @Then("I assert field values in score detail table on Alert Details Page:")
+    public void iAssertFieldValuesInScoreDetailTable(io.cucumber.datatable.DataTable dataTable) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        List<Map<String, String>> fields = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> field : fields) {
+            String fieldName = field.get("fieldName");
+            String expectedValue = field.get("expectedValue");
+            SoftAssertManager.getInstance().assertEqual(alertDetailsManualPage.getScoreDetailsTableValue(fieldName, expectedValue).replaceAll("\\r?\\n", " ").replaceAll("\\s+", " ").trim(), expectedValue);
+        }
+    }
+
     @When("I select {string} from the check name dropdown")
     public void iSelectCheckNameFromDropdown(String checkName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
