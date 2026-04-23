@@ -5,7 +5,7 @@
 
 Feature: 01 Smoke - 01 - Application status check
 
-  Scenario Outline: Checking the status of "<applicationHost>"
+  Scenario Outline: Checking the status of "<host>"
     When I open connection with the "<host>" and send the "<command>"
     Then I assert that the response "<contains>" the expected result
 

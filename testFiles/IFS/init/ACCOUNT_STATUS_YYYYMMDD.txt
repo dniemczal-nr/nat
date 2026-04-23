@@ -1,0 +1,4 @@
+ACTIVE|The account is active.
+BLOCKED|Account has been blocked.
+CLOSED|Account is closed.
+PENDING|New account not approved.
