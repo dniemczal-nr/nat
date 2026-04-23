@@ -8,18 +8,18 @@
 @snb_apps_93_005
 @SSSMP1VUIO-e2e1
 
-  #SNB 1: Workflow for AML/SSU/Compliance SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia (New > Under Investigation > Reject Requested > Rejected)
-  #SNB 2: Workflow for AML/SSU/Compliance SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia (New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected)
-  #SNB 3: Workflow for AML/SSU/Compliance SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia (New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected)
-  #SNB 4: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia (New > Under Investigation > Reject Requested > Rejected)
-  #SNB 5: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia (New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected)
-  #SNB 6: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia (New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected)
-  #SNB 7: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia (New > Under Investigation > Escalation Requested > Compliance Confirmation > Reject Requested > Rejected)
-  #SNB 8: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Reject Requested > Rejected)
-  #SNB 9: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance No Response) > Reject Requested > Rejected)
-  #SNB 10: Workflow for AML BankTrade(New > Under Investigation > Reject Requested > Rejected)
-  #SNB 11: Workflow for SSU BankTrade (New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected)
-  #SNB 12: Workflow for Compliance BankTrade (New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected)
+  #SNB 1: Workflow for AML/SSU/Compliance SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia,Prescreening (New > Under Investigation > Reject Requested > Rejected)
+  #SNB 2: Workflow for AML/SSU/Compliance SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia,Prescreening (New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected)
+  #SNB 3: Workflow for AML/SSU/Compliance SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia,Prescreening (New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected)
+  #SNB 4: Workflow for Payment Operations/PreScreening SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia,Prescreening (New > Under Investigation > Reject Requested > Rejected)
+  #SNB 5: Workflow for Payment Operations/PreScreening SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia,Prescreening (New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected)
+  #SNB 6: Workflow for Payment Operations/PreScreening SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia,Prescreening (New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected)
+  #SNB 7: Workflow for Payment Operations/PreScreening SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia,Prescreening (New > Under Investigation > Escalation Requested > Compliance Confirmation > Reject Requested > Rejected)
+  #SNB 8: Workflow for Payment Operations/PreScreening SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia,Prescreening (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Reject Requested > Rejected)
+  #SNB 9: Workflow for Payment Operations/PreScreening SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia,Prescreening (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance No Response) > Reject Requested > Rejected)
+  #SNB 10: Workflow for Alerts created via MQ (New > Under Investigation > Reject Requested > Rejected)
+  #SNB 11: Workflow for Alerts created via MQ (New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected)
+  #SNB 12: Workflow for Alerts created via MQ (New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected)
 
 Feature: New To Reject Workflow Action TC
 
@@ -27,7 +27,7 @@ Feature: New To Reject Workflow Action TC
         Given I open NetReveal Environment
 
     #SCENARIO 1
-    Scenario Outline:  SNB 1: Workflow for AML/SSU/Compliance (New > Under Investigation > Reject Requested > Rejected)
+    Scenario Outline:  SNB 1: Workflow for AML/SSU/Compliance/PreScreening (New > Under Investigation > Reject Requested > Rejected)
         When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs
             | <XML SOAP File> |
         Then I clear the message queue "<Queue>"
@@ -89,9 +89,10 @@ Feature: New To Reject Workflow Action TC
             | SSSMP1VUIO-1356-SARIEMTMessageForAMLDomain.xml | SNB.FROM.NETREVEAL.1 | AML          | AML Investigator Group          | AML Supervisor Group          | SARIE        |
             | SSSMP1VUIO-1332-SWIFTMTMessageForAMLDomain.xml | SNB.FROM.NETREVEAL.1 | AML          | AML Investigator Group          | AML Supervisor Group          | SWIFT        |
             | NUSUK_AML_TESTDATA_SOAP_2767.xml               | NUSUK.OUT.2          | AML          | AML Investigator Group          | AML Supervisor Group          | NeoIndonesia |
+            | PRESCREENING_AML_TESTDATA_SOAP.xml             | PS.OUT.1             | AML          | AML Investigator Group          | AML Supervisor Group          | PreScreening |
 
  #SCENARIO 2:
-    Scenario Outline:  SNB 2: Workflow for AML/SSU/Compliance (New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected)
+    Scenario Outline:  SNB 2: Workflow for AML/SSU/Compliance/PreScreening (New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected)
         When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs
             | <XML SOAP File> |
         Then I clear the message queue "<Queue>"
@@ -180,9 +181,10 @@ Feature: New To Reject Workflow Action TC
             | SSSMP1VUIO-1356-SARIEMTMessageForAMLDomain.xml | SNB.FROM.NETREVEAL.1 | AML          | AML Investigator Group          | AML Supervisor Group          | SARIE        |
             | SSSMP1VUIO-1332-SWIFTMTMessageForAMLDomain.xml | SNB.FROM.NETREVEAL.1 | AML          | AML Investigator Group          | AML Supervisor Group          | SWIFT        |
             | NUSUK_AML_TESTDATA_SOAP_2767.xml               | NUSUK.OUT.2          | AML          | AML Investigator Group          | AML Supervisor Group          | NeoIndonesia |
+            | PRESCREENING_AML_TESTDATA_SOAP.xml             | PS.OUT.1             | AML          | AML Investigator Group          | AML Supervisor Group          | PreScreening |
 
  #SCENARIO 3:
-    Scenario Outline:  SNB 3: Workflow for AML/SSU/Compliance (New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected)
+    Scenario Outline:  SNB 3: Workflow for AML/SSU/Compliance/PreScreening (New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected)
         When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs
             | <XML SOAP File> |
         Then I clear the message queue "<Queue>"
@@ -273,6 +275,7 @@ Feature: New To Reject Workflow Action TC
             | SSSMP1VUIO-1356-SARIEMTMessageForAMLDomain.xml   | SNB.FROM.NETREVEAL.1 | AML          | AML Investigator Group          | AML Supervisor Group          | SARIE        |
             | SSSMP1VUIO-1332-SWIFTMTMessageForAMLDomain.xml   | SNB.FROM.NETREVEAL.1 | AML          | AML Investigator Group          | AML Supervisor Group          | SWIFT        |
             | NUSUK_AML_TESTDATA_SOAP_2767.xml                 | NUSUK.OUT.2          | AML          | AML Investigator Group          | AML Supervisor Group          | NeoIndonesia |
+            | PRESCREENING_AML_TESTDATA_SOAP.xml               | PS.OUT.1             | AML          | AML Investigator Group          | AML Supervisor Group          | PreScreening |
 
    #SCENARIO 4:
     Scenario Outline: SNB 4: Workflow for Payment Operations New > Under Investigation > Reject Requested > Rejected
@@ -337,6 +340,7 @@ Feature: New To Reject Workflow Action TC
             | SSSMP1VUIO-1356-SARIEMTMessageForPaymentOperationsDomain.xml | SNB.FROM.NETREVEAL.1 | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SARIE        |
             | SSSMP1VUIO-1332-SWIFTMTMessageForPaymentOperationsDomain.xml | SNB.FROM.NETREVEAL.1 | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SWIFT        |
             | NUSUK_PAYOPS_TESTDATA_SOAP_2767.xml                          | NUSUK.OUT.2          | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | NeoIndonesia |
+            | PRESCREENING_PRESCRE_TESTDATA_SOAP.xml                       | PS.OUT.1             | PreScreening       | PreScreening Investigator Group       | PreScreening Supervisor Group       | PreScreening |
 
    #SCENARIO 5:
     Scenario Outline:  SNB 5: Workflow for Payment Operations (New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected)
@@ -428,7 +432,7 @@ Feature: New To Reject Workflow Action TC
             | SSSMP1VUIO-1356-SARIEMTMessageForPaymentOperationsDomain.xml | SNB.FROM.NETREVEAL.1 | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SARIE        |
             | SSSMP1VUIO-1332-SWIFTMTMessageForPaymentOperationsDomain.xml | SNB.FROM.NETREVEAL.1 | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SWIFT        |
             | NUSUK_PAYOPS_TESTDATA_SOAP_2767.xml                          | NUSUK.OUT.2          | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | NeoIndonesia |
-
+            | PRESCREENING_PRESCRE_TESTDATA_SOAP.xml                       | PS.OUT.1             | PreScreening       | PreScreening Investigator Group       | PreScreening Supervisor Group       | PreScreening |
 
 #SCENARIO 6:
     Scenario Outline:  SNB 6: Workflow for Payment Operations (New > Under Investigation > Information Requested > No Response > Reject Requested > Rejected)
@@ -521,6 +525,7 @@ Feature: New To Reject Workflow Action TC
             | SSSMP1VUIO-1356-SARIEMTMessageForPaymentOperationsDomain.xml | SNB.FROM.NETREVEAL.1 | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SARIE        |
             | SSSMP1VUIO-1332-SWIFTMTMessageForPaymentOperationsDomain.xml | SNB.FROM.NETREVEAL.1 | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SWIFT        |
             | NUSUK_PAYOPS_TESTDATA_SOAP_2767.xml                          | NUSUK.OUT.2          | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | NeoIndonesia |
+            | PRESCREENING_PRESCRE_TESTDATA_SOAP.xml                       | PS.OUT.1             | PreScreening       | PreScreening Investigator Group       | PreScreening Supervisor Group       | PreScreening |
 
 #SCENARIO 7:
     Scenario Outline:  SNB 7: Workflow for Payment Operations (New > Under Investigation > Escalation Requested > Compliance Confirmation > Reject Requested > Rejected)
@@ -611,6 +616,7 @@ Feature: New To Reject Workflow Action TC
             | SSSMP1VUIO-1356-SARIEMTMessageForPaymentOperationsDomain.xml | SNB.FROM.NETREVEAL.1 | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SARIE        |
             | SSSMP1VUIO-1332-SWIFTMTMessageForPaymentOperationsDomain.xml | SNB.FROM.NETREVEAL.1 | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SWIFT        |
             | NUSUK_PAYOPS_TESTDATA_SOAP_2767.xml                          | NUSUK.OUT.2          | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | NeoIndonesia |
+            | PRESCREENING_PRESCRE_TESTDATA_SOAP.xml                       | PS.OUT.1             | PreScreening       | PreScreening Investigator Group       | PreScreening Supervisor Group       | PreScreening |
 
      #SCENARIO 8
     Scenario Outline: SNB 8: Workflow for Payment Operations New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Reject Requested > Rejected
@@ -726,6 +732,7 @@ Feature: New To Reject Workflow Action TC
             | SSSMP1VUIO-1356-SARIEMTMessageForPaymentOperationsDomain.xml | SNB.FROM.NETREVEAL.1 | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SARIE        |
             | SSSMP1VUIO-1332-SWIFTMTMessageForPaymentOperationsDomain.xml | SNB.FROM.NETREVEAL.1 | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SWIFT        |
             | NUSUK_PAYOPS_TESTDATA_SOAP_2767.xml                          | NUSUK.OUT.2          | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | NeoIndonesia |
+            | PRESCREENING_PRESCRE_TESTDATA_SOAP.xml                       | PS.OUT.1             | PreScreening       | PreScreening Investigator Group       | PreScreening Supervisor Group       | PreScreening |
 
     #SCENARIO 9:
     Scenario Outline: SNB 9: Workflow for Payment Operations New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested >  Compliance Confirmation (via Compliance No Response) > Reject Requested > Rejected
@@ -842,6 +849,7 @@ Feature: New To Reject Workflow Action TC
             | SSSMP1VUIO-1356-SARIEMTMessageForPaymentOperationsDomain.xml | SNB.FROM.NETREVEAL.1 | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SARIE        |
             | SSSMP1VUIO-1332-SWIFTMTMessageForPaymentOperationsDomain.xml | SNB.FROM.NETREVEAL.1 | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SWIFT        |
             | NUSUK_PAYOPS_TESTDATA_SOAP_2767.xml                          | NUSUK.OUT.2          | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | NeoIndonesia |
+            | PRESCREENING_PRESCRE_TESTDATA_SOAP.xml                       | PS.OUT.1             | PreScreening       | PreScreening Investigator Group       | PreScreening Supervisor Group       | PreScreening |
 
             #SCENARIO 10:
     Scenario Outline: SNB 10: Workflow for Alerts created via MQ (New > Under Investigation > Reject Requested > Rejected)
