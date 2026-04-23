@@ -1,0 +1,183 @@
+NAICS|721|Accommodation
+NAICS|722|Food Services and Drinking Places
+NAICS|561|Administrative and Support Services
+NAICS|562|Waste Management and Remediation Services
+NAICS|112|Animal Production
+NAICS|111|Crop Production
+NAICS|114|Fishing, Hunting and Trapping
+NAICS|113|Forestry and Logging
+NAICS|115|Support Activities for Agriculture and Forestry
+NAICS|7131|Amusement Parks and Arcades
+NAICS|713|Amusement, Gambling, and Recreation Industries
+NAICS|7132|Gambling Industries
+NAICS|712|Museums, Historical Sites, and Similar Institutions
+NAICS|7139|Other Amusement and Recreation Industries
+NAICS|711|Performing Arts, Spectator Sports, and Related Industries
+NAICS|236|Construction of Buildings
+NAICS|237|Heavy and Civil Engineering Construction
+NAICS|238|Specialty Trade Contractors
+NAICS|611|Educational Services
+NAICS|5223|Activities Related to Credit Intermediation
+NAICS|5242|Agencies, Brokerages, and Other Insurance Related Activities
+NAICS|522|Credit Intermediation and Related Activities
+NAICS|5221|Depository Credit Intermediation
+NAICS|525|Funds, Trusts, and Other Financial Vehicles
+NAICS|5251|Insurance and Employee Benefit Funds
+NAICS|5241|Insurance Carriers
+NAICS|524|Insurance Carriers and Related Activities
+NAICS|521|Monetary Authorities-Central Bank
+NAICS|52231|Mortgage and nonmortgage loan brokers
+NAICS|5239|Other Financial Investment Activities
+NAICS|5259|Other Investment Pools and Funds
+NAICS|5231|Securities and Commodity Contracts Intermediation and Brokerage
+NAICS|5232|Securities and Commodity Exchanges
+NAICS|523|Securities, Commodity Contracts, and Other Financial Investments and Related Activities
+NAICS|621|Ambulatory Health Care Services
+NAICS|6233|Community Care Facilities for the Elderly
+NAICS|6221|General Medical and Surgical Hospitals
+NAICS|6216|Home Health Care Services
+NAICS|622|Hospitals
+NAICS|6215|Medical and Diagnostic Laboratories
+NAICS|623|Nursing and Residential Care Facilities
+NAICS|6231|Nursing Care Facilities
+NAICS|6212|Offices of Dentists
+NAICS|6213|Offices of Other Health Practitioners
+NAICS|6211|Offices of Physicians
+NAICS|6219|Other Ambulatory Health Care Services
+NAICS|6239|Other Residential Care Facilities
+NAICS|6214|Outpatient Care Centers
+NAICS|6222|Psychiatric and Substance Abuse Hospitals
+NAICS|6232|Residential Mental Retardation, Mental Health and Substance Abuse Facilities
+NAICS|624|Social Assistance
+NAICS|6223|Specialty (except Psychiatric and Substance Abuse) Hospitals
+NAICS|515|Broadcasting (except Internet)
+NAICS|518|Data Processing, Hosting and Related Services
+NAICS|512|Motion Picture and Sound Recording Industries
+NAICS|519|Other Information Services
+NAICS|5179|Other Telecommunications
+NAICS|511|Publishing Industries (except Internet)
+NAICS|5174|Satellite Telecommunications
+NAICS|517|Telecommunications
+NAICS|5171|Wired Telecommunications Carriers
+NAICS|5172|Wireless Telecommunications Carriers (except Satellite)
+NAICS|551|Management of Companies and Enterprises
+NAICS|315|Apparel Manufacturing
+NAICS|312|Beverage and Tobacco Product Manufacturing
+NAICS|325|Chemical Manufacturing
+NAICS|334|Computer and Electronic Product Manufacturing
+NAICS|335|Electrical Equipment, Appliance, and Component Manufacturing
+NAICS|332|Fabricated Metal Product Manufacturing
+NAICS|311|Food Manufacturing
+NAICS|337|Furniture and Related Product Manufacturing
+NAICS|316|Leather and Allied Product Manufacturing
+NAICS|333|Machinery Manufacturing
+NAICS|339|Miscellaneous Manufacturing
+NAICS|327|Nonmetallic Mineral Product Manufacturing
+NAICS|322|Paper Manufacturing
+NAICS|324|Petroleum and Coal Products Manufacturing
+NAICS|326|Plastics and Rubber Products Manufacturing
+NAICS|331|Primary Metal Manufacturing
+NAICS|323|Printing and Related Support Activities
+NAICS|313|Textile Mills
+NAICS|314|Textile Product Mills
+NAICS|336|Transportation Equipment Manufacturing
+NAICS|321|Wood Product Manufacturing
+NAICS|212|Mining (except Oil and Gas)
+NAICS|211|Oil and Gas Extraction
+NAICS|213|Support Activities for Mining
+NAICS|5412|Accounting, Tax Preparation, Bookkeeping, and Payroll Services
+NAICS|5418|Advertising, Public Relations, and Related Services
+NAICS|5413|Architectural, Engineering, and Related Services
+NAICS|5415|Computer Systems Design and Related Services
+NAICS|5411|Legal Services
+NAICS|5416|Management, Scientific, and Technical Consulting Services
+NAICS|5419|Other Professional, Scientific, and Technical Services
+NAICS|541|Professional, Scientific, and Technical Services
+NAICS|5417|Scientific Research and Development Services
+NAICS|5414|Specialized Design Services
+NAICS|926|Administration of Economic Programs
+NAICS|924|Administration of Environmental Quality Programs
+NAICS|925|Administration of Housing Programs, Urban Planning, and Community Development
+NAICS|923|Administration of Human Resource Programs
+NAICS|921|Executive, Legislative, and Other General Government Support
+NAICS|922|Justice, Public Order, and Safety Activities
+NAICS|928|National Security and International Affairs
+NAICS|927|Space Research and Technology
+NAICS|5313|Activities Related to Real Estate
+NAICS|5321|Automotive Equipment Rental and Leasing
+NAICS|5324|Commercial and Industrial Machinery and Equipment Rental and Leasing
+NAICS|5322|Consumer Goods Rental
+NAICS|5323|General Rental Centers
+NAICS|533|Lessors of Nonfinancial Intangible Assets (except Copyrighted Works)
+NAICS|5311|Lessors of Real Estate
+NAICS|5312|Offices of Real Estate Agents and Brokers
+NAICS|531|Real Estate
+NAICS|532|Rental and Leasing Services
+NAICS|4411|Automobile Dealers
+NAICS|4413|Automotive Parts, Accessories, and Tire Stores
+NAICS|444|Building Material and Garden Equipment and Supplies Dealers
+NAICS|448|Clothing and Clothing Accessories Stores
+NAICS|4481|Clothing Stores
+NAICS|4543|Direct Selling Establishments
+NAICS|4541|Electronic Shopping and Mail-Order Houses
+NAICS|443|Electronics and Appliance Stores
+NAICS|445|Food and Beverage Stores
+NAICS|442|Furniture and Home Furnishings Stores
+NAICS|447|Gasoline Stations
+NAICS|452|General Merchandise Stores
+NAICS|446|Health and Personal Care Stores
+NAICS|4483|Jewelry, Luggage, and Leather Goods Stores
+NAICS|453|Miscellaneous Store Retailers
+NAICS|441|Motor Vehicle and Parts Dealers
+NAICS|454|Nonstore Retailers
+NAICS|4412|Other Motor Vehicle Dealers
+NAICS|4482|Shoe Stores
+NAICS|451|Sporting Goods, Hobby, Book, and Music Stores
+NAICS|4542|Vending Machine Operators
+NAICS|481|Air Transportation
+NAICS|4921|Couriers and Express Delivery Services
+NAICS|492|Couriers and Messengers
+NAICS|4922|Local Messengers and Local Delivery
+NAICS|4869|Other Pipeline Transportation
+NAICS|486|Pipeline Transportation
+NAICS|4861|Pipeline Transportation of Crude Oil
+NAICS|4862|Pipeline Transportation of Natural Gas
+NAICS|491|Postal Service
+NAICS|482|Rail Transportation
+NAICS|487|Scenic and Sightseeing Transportation
+NAICS|488|Support Activities for Transportation
+NAICS|485|Transit and Ground Passenger Transportation
+NAICS|484|Truck Transportation
+NAICS|493|Warehousing and Storage
+NAICS|483|Water Transportation
+NAICS|221|Utilities
+NAICS|4243|Apparel, Piece Goods, and Notions Merchant Wholesalers
+NAICS|4248|Beer, Wine, and Distilled Alcoholic Beverage Merchant Wholesalers
+NAICS|4246|Chemical and Allied Products Merchant Wholesalers
+NAICS|4242|Drugs and Druggists' Sundries Merchant Wholesalers
+NAICS|4236|Electrical and Electronic Goods Merchant Wholesalers
+NAICS|4245|Farm Product Raw Material Merchant Wholesalers
+NAICS|4232|Furniture and Home Furnishing Merchant Wholesalers
+NAICS|4244|Grocery and Related Product Merchant Wholesalers
+NAICS|4237|Hardware, and Plumbing and Heating Equipment and Supplies Merchant Wholesalers
+NAICS|4233|Lumber and Other Construction Materials Merchant Wholesalers
+NAICS|4238|Machinery, Equipment, and Supplies Merchant Wholesalers
+NAICS|423|Merchant Wholesalers, Durable Goods
+NAICS|424|Merchant Wholesalers, Nondurable Goods
+NAICS|4235|Metal and Mineral (except Petroleum) Merchant Wholesalers
+NAICS|4239|Miscellaneous Durable Goods Merchant Wholesalers
+NAICS|4249|Miscellaneous Nondurable Goods Merchant Wholesalers
+NAICS|4231|Motor Vehicle and Motor Vehicle Parts and Supplies Merchant Wholesalers
+NAICS|4241|Paper and Paper Product Merchant Wholesalers
+NAICS|4247|Petroleum and Petroleum Products Merchant Wholesalers
+NAICS|4234|Professional and Commercial Equipment and Supplies Merchant Wholesalers
+NAICS|425|Wholesale Electronic Markets and Agents and Brokers
+NAICS|8139|Business, Professional, Labor, Political, and Similar Organizations
+NAICS|8134|Civic and Social Organizations
+NAICS|8132|Grantmaking and Giving Services
+NAICS|812|Personal and Laundry Services
+NAICS|814|Private Households
+NAICS|8131|Religious Organizations
+NAICS|813|Religious, Grantmaking, Civic, Professional, and Similar Organizations
+NAICS|811|Repair and Maintenance
+NAICS|8133|Social Advocacy Organizations

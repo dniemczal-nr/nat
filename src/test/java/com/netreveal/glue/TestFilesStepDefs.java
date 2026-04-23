@@ -14,6 +14,7 @@ import org.apache.logging.log4j.LogManager;
 
 import java.io.File;
 import java.util.Arrays;
+import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -99,6 +100,27 @@ public class TestFilesStepDefs {
                 Config.getAcquisitionWaitingFolderOnBatchServerPath().replace("80026", orgunit));
         File fileToRemove = new File(outputPath);
         fileToRemove.delete();
+    }
+
+    @When("^I insert file \"([^\"]*)\" from \"([^\"]*)\" with correct end of day into default orgunit directory$")
+    public void iInsertFileFromWithCorrectEndofdayIntoDefaultOrgunitDirectory(String filename, String filepath) {
+        String outputPath = filepath + filename.replace("YYYYMMDD", utils.getVariable("endofday"));
+        testDataHandler.copyExplicitFile(filepath + filename, outputPath);
+        remoteServerConnection.putFileInRemoteDirectory(outputPath,
+                Config.getAcquisitionWaitingFolderOnBatchServerPath());
+        File fileToRemove = new File(outputPath);
+        boolean ignored = fileToRemove.delete();
+    }
+
+    @When("^I insert files with correct end of day into default orgunit directory$")
+    public void iInsertFilesWithCorrectEndOfDayIntoDefaultOrgunitDirectory(List<String> pathnames) {
+        for (String path : pathnames) {
+            String tempPath = path.replace("YYYYMMDD", utils.getVariable("endofday"));
+            testDataHandler.copyExplicitFile(path, tempPath);
+            remoteServerConnection.putFileInRemoteDirectory(tempPath,
+                    Config.getAcquisitionWaitingFolderOnBatchServerPath());
+            var ignored = new File(path.replace("YYYYMMDD", utils.getVariable("endofday"))).delete();
+        }
     }
 
     @When("^I insert file \"([^\"]*)\" from \"([^\"]*)\" with correct end of day into \"([^\"]*)\" SMBD directory")
@@ -269,7 +291,14 @@ public class TestFilesStepDefs {
     @When("I read and store date from endofday file from BATCH server for orgUnit code: {string}")
     public void iReadDateFromEndofdayFileOnBatchServer(String orgUnitCode) {
         String endofday = remoteServerConnection.readFileFromRemoteDirectory("endofday" + orgUnitCode + ".txt",
-                Config.getAcquisitionFolderOnBatchServerPath().replace("80026", orgUnitCode));
+                Config.getAcquisitionFolderOnBatchServerPath() + orgUnitCode);
+        utils.putVariable("endofday", endofday);
+    }
+
+    @When("^I read and store date from endofday file from BATCH server for default orgunit$")
+    public void iReadDateFromEndofdayFileOnBatchServerForDefaultOrgunit() {
+        String endofday = remoteServerConnection.readFileFromRemoteDirectory("endofday.txt",
+                Config.getAcquisitionFolderOnBatchServerPath());
         utils.putVariable("endofday", endofday);
     }
 
@@ -290,7 +319,8 @@ public class TestFilesStepDefs {
         assertThat(testDataHandler.areGeneratedAlertsFromRtMessagesSavedInDbAsExpected()).isTrue();
     }
 
-    @Then("I assert that selected data for generated Batch alert in the DB is the same as that in the XML CUSTOMER file {string}")
+    @Then("I assert that selected data for generated Batch alert in the DB is the same as that in the XML CUSTOMER " +
+          "file {string}")
     public void iAssertThatSelectedDataForGeneratedBatchAlertInDbIsTheSameAsThatInXmlCustomerFile(String customerFileName) {
         testDataHandler = new TestDataHandler();
         assertThat(testDataHandler.areGeneratedAlertsInBatchProcessSavedInDbAsExpected(customerFileName)).isTrue();
@@ -316,8 +346,10 @@ public class TestFilesStepDefs {
         testDataHandler.createNewFile(".", filename, "\n");
     }
 
-    @When("^I create a customer with \"([^\"]*)\" from template, for \"([^\"]*)\", edit it with \"([^\"]*)\" and put it into the file$")
-    public void iCreateACustomerWithFromTemplateEditItWithAndPutItIntoTheFile(String prefix, String orgunit, String edit) {
+    @When("^I create a customer with \"([^\"]*)\" from template, for \"([^\"]*)\", edit it with \"([^\"]*)\" and put " +
+          "it into the file$")
+    public void iCreateACustomerWithFromTemplateEditItWithAndPutItIntoTheFile(String prefix, String orgunit,
+                                                                              String edit) {
         CustomerBatchGenerator batchGenerator = new CustomerBatchGenerator(Config.getCustomersTemplateBatch());
         batchGenerator.generateRowFromTemplate(edit);
         batchGenerator.randomizeIds(prefix);

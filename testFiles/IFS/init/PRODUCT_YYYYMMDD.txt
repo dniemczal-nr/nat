@@ -1,0 +1,21 @@
+AT0001|Basic|Basic|S|
+AT0002|Business|Business|S|
+AT0003|Cheque/Check|Cheque/Check|S|
+AT0004|Current|Current|S|
+AT0005|Currency|Currency|S|
+AT0006|Graduate|Graduate|S|
+AT0007|Loan|Loan|L|
+AT0008|Mortgage|Mortgage|L|
+AT0009|Other|Other|S|
+AT0010|Premier Current|Premier Current|S|
+AT0011|Savings|Savings|S|
+AT0012|Student|Student|S|
+AT0013|Unknown|Unknown|S|
+AT0014|Young Adult|Young Adult|S|
+AT0015|Young Persons|Young Persons|S|
+AT0016|Card|Card|S|
+AT0017|Insurance|Insurance|S|
+AT0018|Investment|Investment|S|
+AT0019|Unit Trust|Unit Trust|S|
+AT0020|Time Deposit|Time Deposit|S|
+AT0021|Trust|Trust|S|
