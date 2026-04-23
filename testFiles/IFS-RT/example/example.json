@@ -1,0 +1,11 @@
+{
+  "partition_id": 0,
+  "key": {
+    "type": "STRING",
+    "data": "%identifier%"
+  },
+  "value": {
+    "type": "STRING",
+    "data": "%payload%"
+  }
+}
