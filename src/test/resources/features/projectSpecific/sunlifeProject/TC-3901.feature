@@ -1,9 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@NetRevealLogin" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@WIP
 @NetReveal
 @NetRevealSanity
 @NetRevealLogin
-@TC_4519
+@TC_3901
 @SunlifeRegression
 
 Feature: Validation of Test Cases for Rule 130780 - Field: str.transaction.startingActions.details.referenceNumberOtherRelatedNumber
