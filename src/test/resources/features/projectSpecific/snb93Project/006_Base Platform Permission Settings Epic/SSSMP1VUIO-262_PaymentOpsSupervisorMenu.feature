@@ -103,6 +103,10 @@ Feature: SSSMP1VUIO-262-Payment Operations Supervisor Menu permissions
       | WC_SANCTIONS_QUICKPAY  | Group List     |
       | WC_SANCTIONS_SARIE     | Group List     |
       | WC_SANCTIONS_SWIFT     | Group List     |
+#Access Command and Control
+    And I am on Main Menu
+    And I open menu item: "Command And Control->Report Builder"
+    And I see page with title: "Report Builder"
 #Check HomePage and Get Next TF Alert
     And I am on Main Menu
     And I fetch and store all of the menu items available
@@ -142,7 +146,6 @@ Feature: SSSMP1VUIO-262-Payment Operations Supervisor Menu permissions
       | Scenario Manager - IETWLMTF         | False | False |
       | Scenario Manager - IETWLMSP         | False | False |
       | Services Manager                    | False | False |
-      | Command And Control                 | False | False |
       | Compliance Simulation               | False | False |
 
 
