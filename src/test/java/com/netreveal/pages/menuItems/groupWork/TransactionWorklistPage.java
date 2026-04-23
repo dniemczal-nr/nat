@@ -14,7 +14,7 @@ import java.util.Map;
 public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWorklistPage> {
 
     private static final String XPATH_SECTION_TO_EXPAND = "//span[contains(@class,'minMaxButton ab-collapse')]";
-    private static final String XPATH_MESSAGE_ID_FILTER = "//input[@id='SNB_WLM_TransactionWorklist_SelectedActiveTransactions_interactiveListTable_WLM_SelectedTransactions_MessageID_filterCell_0']";
+    private static final String XPATH_MESSAGE_ID_FILTER = "//input[contains(@id,'_interactiveListTable_WLM_SelectedTransactions_MessageID_filterCell_0')]";
     private static final String XPATH_COLUMN_CHECKBOX_TEMPLATE = "//span[text()='%s']/preceding-sibling::input";
     private static final String XPATH_COLUMN_LABEL_TEMPLATE = "//div[text()=\"%s\"]";
     private static final String XPATH_NO_OF_ALERTS_FIRST = "(//td[@class='NO_OF_ALERTS sorting_1']/a)[1]";
