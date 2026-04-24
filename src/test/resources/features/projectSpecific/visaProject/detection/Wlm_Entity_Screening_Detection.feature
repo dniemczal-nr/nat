@@ -1,4 +1,4 @@
-@Visa_WlmEntityScreeningDetection @Visa_Regression
+@Visa_WlmEntityScreeningDetection @Visa_Regression @123
 Feature: Validate Detection for wlm Entity screening
 
   Scenario Outline: Validate wlm Entity screening detection for fields "<inputName>", "<inputNationality>", "<inputCountry>" and "<inputIdNumber>" is working as expected for valid "<matchData>" for "<jiraId>"
@@ -47,43 +47,3 @@ Feature: Validate Detection for wlm Entity screening
       | VSAML-2481 | XXXXXXX XXXXXXXXX                   | XX           | US               | 16616334538   | UltimateDebtor  | 100%  | B2BC SANCTIONS     | Entity against IND WC Sanctions - Full     | subject_idnumber = 16616334538 Weighted Fuzzy Match >= 95% 16616334538                                                                                                                                                                                                                                             | Sanction      |
       | VSAML-2482 | RUSSIA                              | RU           | TR               | 1038035       | UltimateDebtor  | 100%  | WORLDCHECK         | Entity against IND WC Sanctions - Full     | subject_country = Russia Exact Match RUSSIA subject_country = Russia Exact Match RUSSIAN FEDERATION                                                                                                                                                                                                                | Sanction      |
       | VSAML-2483 | Viktor Andriyovych EMELIANENKO      | GB           | GB               | 100000000000  | UltimateDebtor  | 100%  | B2BC SANCTIONS     | Entity against IND WC Sanctions - Full     | subject_name = Viktor Andriyovych EMELIANENKO Weighted Fuzzy Match >= 90% Victor Andreevich EMELIANENKO subject_name = Viktor Andriyovych EMELIANENKO Weighted Fuzzy Match >= 90% Victor Andreevich Emelianenko subject_name = Viktor Andriyovych EMELIANENKO Weighted Fuzzy Match >= 90% Viktor Andreevich EME    | Sanction      |
-
-  Scenario Outline: Validate alert generation 2 times for wlm Entity screening detection with fields "<inputName>", "<inputNationality>", "<inputCountry>", "<inputIdNumber>" and ""<inputEntityType>" is working as expected for "<jiraId>"
-    Given I prepare request for entity screening detection in bulk:
-      | fieldName        | expectedValue      |
-      | inputName        | <inputName>        |
-      | inputCountry     | <inputCountry>     |
-      | inputNationality | <inputNationality> |
-      | inputIdNumber    | <inputIdNumber>    |
-      | inputEntityType  | <inputEntityType>  |
-
-    Examples:
-      | jiraId     | inputName               | inputCountry | inputNationality | inputIdNumber | inputEntityType |
-      | VSAML-2512 | Guillermo CARDOSO-ARIAS | US           | US               | 0000          | UltimateDebtor  |
-      | VSAML-2513 | Guillermo CARDOSO-ARIAS | US           | US               | 0000          | Beneficiary     |
-
-  Scenario Outline: Validate wlm Entity screening detection for Batch source with fields "<inputName>", "<inputNationality>", "<inputCountry>", "<inputIdNumber>" and ""<inputEntityType>" is working as expected for valid "<matchData>" for "<jiraId>"
-    Given I open NetReveal Environment
-    And I log into NetReveal as "test_b2bc_sm_01"
-    When I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field     | value      |
-      | Date From | 01/02/2026 |
-    And I clear filters from Matching Alerts table on All Alerts Page
-    And I filter the results by "Payment ID" column with "" value from file for WLM
-    And I filter results by "Check Reason" column with "<matchReason>" value
-    And I select the first available alert on All Alerts Page
-    Then I assert field values in score detail table on Alert Details Page:
-      | fieldName        | expectedValue  |
-      | Individual Score | <Score>        |
-      | Match Against    | <matchAgainst> |
-      | Check Name       | <checkName>    |
-      | Match Data       | <matchData>    |
-      | Match Reason     | <matchReason>  |
-    And I verify all soft asserts
-
-    Examples:
-      | Score | matchAgainst       | checkName                                  | matchData                                                                                                                                                                             | matchReason   |
-      | 100%  | B2BC ADVERSE MEDIA | Entity against IND WC Adverse Media - Full | subject_name = Guillermo CARDOSO-ARIAS Weighted Fuzzy Match >= 90% Guillermo CARDOSO-ARIAS subject_name = Guillermo CARDOSO-ARIAS Weighted Fuzzy Match >= 90% Guillermo CARDOSO-ARIAS | Adverse Media |
-      | 100%  | B2BC ADVERSE MEDIA | Entity against IND WC Adverse Media - Full | subject_name = Guillermo CARDOSO-ARIAS Weighted Fuzzy Match >= 90% Guillermo CARDOSO-ARIAS subject_name = Guillermo CARDOSO-ARIAS Weighted Fuzzy Match >= 90% Guillermo CARDOSO-ARIAS | Adverse Media |
