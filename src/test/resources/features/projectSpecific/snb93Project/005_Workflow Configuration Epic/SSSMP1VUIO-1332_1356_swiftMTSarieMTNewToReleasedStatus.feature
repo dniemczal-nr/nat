@@ -7,7 +7,7 @@
 @snb_apps_93
 @snb_apps_93_1.9.0
 #Moving for the time saving to snb_apps_93_005
-@snb_apps_93_005
+#@snb_apps_93_005 - disabled as it will be covered by NewToReleased.feature
 
   #SNB 1: Workflow for AML/SSU/Compliance SWIFT MT & SARIE MT (New > Under Investigation > Release Requested > Released)
   #SNB 2: Workflow for AML/SSU/Compliance SWIFT MT & SARIE MT (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
