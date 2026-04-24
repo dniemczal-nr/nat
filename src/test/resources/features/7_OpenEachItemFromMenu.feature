@@ -133,7 +133,7 @@ Feature: 7 Open each item from menu
       | Workflow Configurator->Export Workflows                            | Workflow Export                          |
       | Workflow Configurator->Merge Workflows                             | Workflow Merge                           |
       | Workflow Configurator->Consistency Checking Tools                  | Consistency Checking Tools               |
-      
+
       | Services Manager->Services Configuration                           | Services Manager - Sequence List         |
       | Services Manager->Import Configuration                             | Import Configuration                     |
       | Services Manager->Export Configuration                             | Services Manager - Export                |
