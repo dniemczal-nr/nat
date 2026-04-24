@@ -234,6 +234,12 @@ public class SoapApiStepDefs {
         }
 
         ScenarioDataContainer.getInstance().putValue("transactionIds", String.join(",", allTrxIds));
+        if (!allTrxIds.isEmpty()) {
+            ScenarioDataContainer.getInstance().putValue("currentTransactionId", allTrxIds.get(0));
+        }
+        if (!allMessageIds.isEmpty()) {
+            ScenarioDataContainer.getInstance().putValue("messageId", allMessageIds.get(0));
+        }
         System.out.println("DEBUG: All remembered transaction IDs so far: " + allTrxIds);
 
         if (!failures.isEmpty()) {
@@ -347,6 +353,12 @@ public class SoapApiStepDefs {
         }
 
         ScenarioDataContainer.getInstance().putValue("transactionIds", String.join(",", allTrxIds));
+        if (!allTrxIds.isEmpty()) {
+            ScenarioDataContainer.getInstance().putValue("currentTransactionId", allTrxIds.get(0));
+        }
+        if (!allMessageIds.isEmpty()) {
+            ScenarioDataContainer.getInstance().putValue("messageId", allMessageIds.get(0));
+        }
         System.out.println("DEBUG: All remembered transaction IDs so far: " + allTrxIds);
     }
 

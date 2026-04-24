@@ -118,35 +118,30 @@ public class LookupListPage extends CommonNetRevealPage<LookupListPage> {
         return Integer.parseInt(text);
     }
 
-    /**
-     * Universal method to open a lookup type or code from either the lookup type table or the lookup details table.
-     * Tries both tables and clicks the first match found.
-     *
-     * @param value lookup type name or code
-     */
     public void openLookupType(String value) {
-        // Try lookup type column in type table
-        if (clickRowByValueUniversal(value, "type")) {
-            return;
-        }
-        // Try lookup code column in details table
-        if (clickRowByValueUniversal(value, "code")) {
-            return;
-        }
-        // Try lookup description column in details table
-        if (clickRowByValueUniversal(value, "desc")) {
-            return;
+        Waits waits = new Waits();
+        Set<String> visitedPages = new HashSet<>();
+        visitedPages.add(getCurrentPageNumber());
+
+        while (true) {
+            if (clickRowByValueUniversal(value, "type")) {
+                return;
+            }
+            if (clickRowByValueUniversal(value, "code")) {
+                return;
+            }
+            if (clickRowByValueUniversal(value, "desc")) {
+                return;
+            }
+
+            boolean nextPageClicked = clickNextUnvisitedPageButton(visitedPages, waits);
+            if (!nextPageClicked) {
+                break;
+            }
         }
         throw new IllegalStateException("Could not find lookup type or code: " + value);
     }
 
-    /**
-     * Universal helper to click a row by value (type, code, or description) in either lookup type or lookup details table.
-     *
-     * @param value  value to search for
-     * @param column type: 'type', 'code', or 'desc'
-     * @return true if found and clicked, false otherwise
-     */
     private boolean clickRowByValueUniversal(String value, String column) {
         final String xpath;
 
