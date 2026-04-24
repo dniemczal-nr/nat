@@ -940,7 +940,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForProcessingToFinish(processingTable);
         scenarioDataContainer.removeValue("messageId");
         String messageId = messageIdentifier.getAttribute("value");
+        System.out.println("DEBUG [getMessageIdFromMainContent]: raw attribute value = [" + messageId + "]");
+        if (messageId == null || messageId.trim().isEmpty()) {
+            System.err.println("DEBUG [getMessageIdFromMainContent]: WARNING - messageId is null or empty!");
+        }
         scenarioDataContainer.putValue("messageId", messageId);
+        System.out.println("DEBUG [getMessageIdFromMainContent]: stored messageId = [" + scenarioDataContainer.getValue("messageId") + "]");
     }
 
     public void comeBackToAllAlertsPage() {
