@@ -34,13 +34,13 @@ public class LookupListPage extends CommonNetRevealPage<LookupListPage> {
     @FindBy(xpath = "//a[@id='EIM_Lookup_Type_List_sort1']")
     private WebElement sortByNoPerTypeLink;
 
-    @FindBy(xpath = "//form[@name='gotoPageForm3259']//a[contains(@data-cspid,'GoToPreviousPage')]")
+    @FindBy(xpath = "//form[starts-with(@name,'gotoPageForm')]//a[contains(@data-cspid,'GoToPreviousPage')]")
     private WebElement paginationPrevious;
 
-    @FindBy(xpath = "//form[@name='gotoPageForm3259']//a[contains(@data-cspid,'GoToNextPage')]")
+    @FindBy(xpath = "//form[starts-with(@name,'gotoPageForm')]//a[contains(@data-cspid,'GoToNextPage')]")
     private WebElement paginationNext;
 
-    @FindBy(xpath = "//form[@name='gotoPageForm3259']//span[contains(@class,'currentPageNumber')]")
+    @FindBy(xpath = "//form[starts-with(@name,'gotoPageForm')]//span[contains(@class,'currentPageNumber')]")
     private WebElement paginationCurrentPage;
 
     private static final By LOOKUP_COUNT_CELL = By.xpath(
@@ -62,14 +62,14 @@ public class LookupListPage extends CommonNetRevealPage<LookupListPage> {
             ".//tr[contains(@class,'ab-table-row') or contains(@class,'even') or contains(@class,'odd')]";
 
     private static final By PAGINATION_BUTTONS = By.cssSelector(
-            "form[name='gotoPageForm3259'] a.btn.btn-tool"
+            "form[name^='gotoPageForm'] a.btn.btn-tool"
     );
 
     private static final By LOOKUP_TYPE_CELL_CSS = By.cssSelector(
             "td.cell_EIM_Lookup_Type span.ab-value.ab-read-only.ab-text-field"
     );
 
-    private static final String GOTO_PAGE_FORM_NAME = "gotoPageForm3259";
+    private static final String GOTO_PAGE_FORM_NAME_PREFIX = "gotoPageForm";
 
     // XPaths for Lookup List Table
     private static final By LOOKUP_TYPE_ROW_BY_CODE = By.xpath(
@@ -190,7 +190,7 @@ public class LookupListPage extends CommonNetRevealPage<LookupListPage> {
 
     public void goToPage(int pageNumber) {
         String pageXpath =
-                "//form[@name='" + GOTO_PAGE_FORM_NAME + "']//a[@class=' btn btn-tool' and normalize-space(text())='"
+                "//form[starts-with(@name,'" + GOTO_PAGE_FORM_NAME_PREFIX + "')]//a[contains(@class,'btn-tool') and normalize-space(text())='"
                         +
                         pageNumber
                         +
