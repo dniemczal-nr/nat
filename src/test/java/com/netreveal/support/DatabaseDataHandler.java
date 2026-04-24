@@ -381,52 +381,10 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         return netRevealDatabase.getSingleColumnValuesFromResultSet("reason_group");
     }
 
-    public boolean isMatchFoundForTransactionIdAndCheckName(String transactionId, String expectedMatch) {
-        if (transactionId == null || transactionId.isEmpty()) {
-            return false;
-        }
-        String query = """
-                SELECT count(1) FROM
-                alert_reasons
-                WHERE DATASOURCE_RECORD_ID
-                IN (SELECT at_id
-                FROM TRANSACTION_WORKLIST tw
-                WHERE
-                tw.AT_TRANSACTION_GROUP_ID ='%s')
-                AND reason_group = '%s'
-                """.formatted(transactionId, expectedMatch);
-        try {
-            netRevealDatabase.setConnection();
-            netRevealDatabase.loadQueryResultSet(query);
-            return Integer.parseInt(
-                    netRevealDatabase.getSingleColumnValuesFromResultSet("count(1)").get(0)) > 0;
-        } finally {
-            netRevealDatabase.closeConnection();
-        }
-    }
-
     public void connectionResourcesAllocation() {
         netRevealDatabase.setConnection();
     }
 
-    public boolean isMatchFoundNoRsrcReallocation(String transactionId, String expectedMatch) {
-        if (transactionId == null || transactionId.isEmpty()) {
-            return false;
-        }
-        String query = """
-                SELECT count(1) FROM
-                alert_reasons
-                WHERE DATASOURCE_RECORD_ID
-                IN (SELECT at_id
-                FROM TRANSACTION_WORKLIST tw
-                WHERE
-                tw.AT_TRANSACTION_GROUP_ID ='%s')
-                AND reason_group = '%s'
-                """.formatted(transactionId, expectedMatch);
-        logger.debug(query);
-        return Integer.parseInt(netRevealDatabase.loadQueryAndGetColumn(query, "count(1)")) > 0;
-    }
-    
     public boolean isMatchFoundNoRsrcReallocationId(String entityRefId, String expectedMatch) {
         if (entityRefId == null || entityRefId.isEmpty()) {
             return false;
@@ -499,6 +457,17 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
             cnt = Integer.MAX_VALUE;
         }
         return cnt == 0; // true => latest alert has no flag
+    }
+    
+    public ResultSet executeQueryAndGetResultSet(String query) {
+        try {
+            netRevealDatabase.setConnection();
+            netRevealDatabase.loadQueryResultSet(query);
+            return netRevealDatabase.getQueryResultSet();
+        } catch (Exception e) {
+            logger.error("Error executing query: {}", e.getMessage());
+            return null;
+        }
     }
 }
 
