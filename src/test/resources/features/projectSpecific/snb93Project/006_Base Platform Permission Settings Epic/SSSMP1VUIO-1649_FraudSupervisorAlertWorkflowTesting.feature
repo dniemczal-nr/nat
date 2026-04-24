@@ -7,7 +7,7 @@
 @snb_apps_93_2.03.0
 @snb_apps_93_006
 
-Feature: Fraud Supervisor Alert Workflow permissions
+Feature: SSSMP1VUIO-1649-Fraud Supervisor Alert Workflow permissions
 
   Background:
     Given I open NetReveal Environment
