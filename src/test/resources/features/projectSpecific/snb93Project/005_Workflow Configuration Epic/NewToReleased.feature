@@ -8,18 +8,18 @@
 @snb_apps_93_005
 @SSSMP1VUIO-e2e1
 
-  #SNB 1: Workflow for AML/SSU/Compliance SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia (New > Under Investigation > Release Requested > Released)
-  #SNB 2: Workflow for AML/SSU/Compliance SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
-  #SNB 3: Workflow for AML/SSU/Compliance SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
-  #SNB 4: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia (New > Under Investigation > Release Requested > Released)
-  #SNB 5: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
-  #SNB 6: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
-  #SNB 7: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia (New > Under Investigation > Escalation Requested > Compliance Confirmation > Release Requested > Released)
-  #SNB 8: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Release Requested > Released)
-  #SNB 9: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance No Response) > Release Requested > Released
+  #SNB 1: Workflow for AML/SSU/Compliance SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia,Prescreening (New > Under Investigation > Release Requested > Released)
+  #SNB 2: Workflow for AML/SSU/Compliance SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia,Prescreening (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
+  #SNB 3: Workflow for AML/SSU/Compliance SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia,Prescreening (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
+  #SNB 4: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia,Prescreening (New > Under Investigation > Release Requested > Released)
+  #SNB 5: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia,Prescreening (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
+  #SNB 6: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia,Prescreening (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
+  #SNB 7: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia,Prescreening (New > Under Investigation > Escalation Requested > Compliance Confirmation > Release Requested > Released)
+  #SNB 8: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia,Prescreening (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Release Requested > Released)
+  #SNB 9: Workflow for Payment Operations SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia,Prescreening (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance No Response) > Release Requested > Released
   #SNB 10: Workflow for Alerts created via MQ (New > Under Investigation > Release Requested > Released)
-  #SNB 11: Workflow for Alerts created via MQ (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Rejected)
-  #SNB 12: Workflow for Alerts created via MQ (New > Under Investigation > Information Requested > No Response > Release Requested > Rejected)
+  #SNB 11: Workflow for Alerts created via MQ (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
+  #SNB 12: Workflow for Alerts created via MQ (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
 
 Feature: New To Release Workflow Action TC
 
@@ -855,30 +855,30 @@ Feature: New To Release Workflow Action TC
         And I assert that following from status: "New" is present on Alert Audit Log page
         And I assert that following to status: "Under Investigation" is present on Alert Audit Log page
         And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
-    #Execute Request Reject
-        And I select key action type: "Request Reject"
+    #Execute Request Release
+        And I select key action type: "Request Release"
         And I add and save comment on the Reason and Comment page staying on the current Alert
         And I search and select for "%System User%" user in "<Alert Domain Supervisor Group>" group on the Search EIM User Page
         Then I assert that Workflow completion success message is visible on Alert Details Page
         And I assert that Alert status is "Reject Requested"
         When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
-        Then I assert that following action: "Request Reject" is present on Alert Audit Log page
+        Then I assert that following action: "Request Release" is present on Alert Audit Log page
         And I assert that following from status: "Under Investigation" is present on Alert Audit Log page
         And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
         And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
     #Execute Reject
-        And I select key action type: "Reject"
+        And I select key action type: "Release"
         And I add and save comment on the Reason and Comment page staying on the current Alert
         And I click button with label: "Confirm"
         Then I assert that Workflow completion success message is visible on Alert Details Page
-        And I assert that Alert status is "Rejected"
+        And I assert that Alert status is "Released"
     #Audit Log
         When I navigate to "Alert Details" tab on TF Alert Details Page
         Then I see value: "System User" in field: "pairRight fieldspan_SNB_WLM_AlertDetails_RejectedBy"
         When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
-        Then I assert that following action: "Reject" is present on Alert Audit Log page
+        Then I assert that following action: "Release" is present on Alert Audit Log page
         And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
-        And I assert that following to status: "Rejected" is present on Alert Audit Log page
+        And I assert that following to status: "Released" is present on Alert Audit Log page
         And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
         Examples:
             | SVN File                                   | MQ Send Queue      | MQ Response Queue  | Unique Message Reference | dataSource | Alert Domain | Alert Domain Investigator Group | Alert Domain Supervisor Group |
@@ -937,30 +937,30 @@ Feature: New To Release Workflow Action TC
         Then I assert that following from status: "Information Requested" is present on Alert Audit Log page
         Then I assert that following to status: "Under Investigation" is present on Alert Audit Log page
         And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
-    #Execute Request Reject
-        And I select key action type: "Request Reject"
+    #Execute Request Release
+        And I select key action type: "Request Release"
         And I add and save comment on the Reason and Comment page staying on the current Alert
         And I search and select for "%System User%" user in "<Alert Domain Supervisor Group>" group on the Search EIM User Page
         Then I assert that Workflow completion success message is visible on Alert Details Page
         And I assert that Alert status is "Reject Requested"
         When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
-        Then I assert that following action: "Request Reject" is present on Alert Audit Log page
+        Then I assert that following action: "Request Release" is present on Alert Audit Log page
         And I assert that following from status: "Under Investigation" is present on Alert Audit Log page
         And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
         And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
     #Execute Reject
-        And I select key action type: "Reject"
+        And I select key action type: "Release"
         And I add and save comment on the Reason and Comment page staying on the current Alert
         And I click button with label: "Confirm"
         Then I assert that Workflow completion success message is visible on Alert Details Page
-        And I assert that Alert status is "Rejected"
+        And I assert that Alert status is "Released"
     #Audit Log
         When I navigate to "Alert Details" tab on TF Alert Details Page
         Then I see value: "System User" in field: "pairRight fieldspan_SNB_WLM_AlertDetails_RejectedBy"
         When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
-        Then I assert that following action: "Reject" is present on Alert Audit Log page
+        Then I assert that following action: "Release" is present on Alert Audit Log page
         Then I assert that following from status: "Reject Requested" is present on Alert Audit Log page
-        Then I assert that following to status: "Rejected" is present on Alert Audit Log page
+        Then I assert that following to status: "Released" is present on Alert Audit Log page
         And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
         Examples:
             | SVN File                                   | MQ Send Queue      | MQ Response Queue  | Unique Message Reference | dataSource | Alert Domain | Alert Domain Investigator Group | Alert Domain Supervisor Group |
@@ -1020,30 +1020,30 @@ Feature: New To Release Workflow Action TC
         Then I assert that following from status: "Information Requested" is present on Alert Audit Log page
         Then I assert that following to status: "No Response" is present on Alert Audit Log page
         And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
-    #Execute Request Reject
-        And I select key action type: "Request Reject"
+    #Execute Request Release
+        And I select key action type: "Request Release"
         And I add and save comment on the Reason and Comment page staying on the current Alert
         And I search and select for "%System User%" user in "<Alert Domain Supervisor Group>" group on the Search EIM User Page
         Then I assert that Workflow completion success message is visible on Alert Details Page
         And I assert that Alert status is "Reject Requested"
         When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
-        Then I assert that following action: "Request Reject" is present on Alert Audit Log page
+        Then I assert that following action: "Request Release" is present on Alert Audit Log page
         And I assert that following from status: "No Response" is present on Alert Audit Log page
         And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
         And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
     #Execute Reject
-        And I select key action type: "Reject"
+        And I select key action type: "Release"
         And I add and save comment on the Reason and Comment page staying on the current Alert
         And I click button with label: "Confirm"
         And I assert that Workflow completion success message is visible on Alert Details Page
-        Then I assert that Alert status is "Rejected"
+        Then I assert that Alert status is "Released"
     #Audit Log
         When I navigate to "Alert Details" tab on TF Alert Details Page
         Then I see value: "System User" in field: "pairRight fieldspan_SNB_WLM_AlertDetails_RejectedBy"
         When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
-        Then I assert that following action: "Reject" is present on Alert Audit Log page
+        Then I assert that following action: "Release" is present on Alert Audit Log page
         And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
-        And I assert that following to status: "Rejected" is present on Alert Audit Log page
+        And I assert that following to status: "Released" is present on Alert Audit Log page
         And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
         Examples:
             | SVN File                                   | MQ Send Queue      | MQ Response Queue  | Unique Message Reference | dataSource | Alert Domain | Alert Domain Investigator Group | Alert Domain Supervisor Group |

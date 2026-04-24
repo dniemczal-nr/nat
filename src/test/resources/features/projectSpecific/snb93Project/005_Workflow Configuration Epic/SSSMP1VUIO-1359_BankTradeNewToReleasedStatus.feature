@@ -4,7 +4,7 @@
 @SSSMP1VUIO-1359
 @snb_apps_93
 @snb_apps_93_2.02.0
-@snb_apps_93_005
+#@snb_apps_93_005 - disabled as it will be covered by NewToReleased.feature
 
   #SNB 1: Workflow for AML BankTrade(New > Under Investigation > Release Requested > Released)
   #SNB 2: Workflow for SSU BankTrade (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
