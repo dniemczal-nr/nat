@@ -45,4 +45,4 @@ Feature: Verify single action workflow for b2bc live monitoring alert 4
     Examples:
       | Jira Id      | user            | fromStatus | toStatus         | reason         | isDocumentAttachedRequired | assignedUser |
       | R_VSAML-1704 | test_b2bc_sm_01 | Ready      | In Process       | Other          | false                      | false        |
-      | VSAML-1997   | test_b2bc_sm_02 | In Process | Payment Released | Non Suspicious | false                      | false        |
+      | VSAML-1997   | ttest_b2bc_sm_01 | In Process | Payment Released | Non Suspicious | false                      | false        |

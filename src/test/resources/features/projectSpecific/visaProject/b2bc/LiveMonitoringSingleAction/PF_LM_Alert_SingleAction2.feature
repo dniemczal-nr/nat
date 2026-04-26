@@ -46,6 +46,6 @@ Feature: Verify single action workflow for b2bc live monitoring alert 2
       | Jira Id      | user            | fromStatus       | toStatus                   | reason                            | isDocumentAttachedRequired | assignedUser |
       | R_VSAML-1704 | test_b2bc_sm_01 | Ready            | In Process                 | Other                             | false                      | false        |
       | VSAML-1996   | test_b2bc_sm_01 | In Process       | RFI Raised                 | Information Required              | false                      | true         |
-      | VSAML-1710   | test_b2bc_sm_02 | RFI Raised       | Payment Released           | Non Suspicious                    | true                       | false        |
+      | VSAML-1710   | ttest_b2bc_sm_01 | RFI Raised       | Payment Released           | Non Suspicious                    | true                       | false        |
       | R_VSAML-1714 | test_b2bc_sm_01 | Payment Released | Reopen -> 2nd Level Review | Additional Investigation Required | false                      | true         |
-      | VSAML-1998   | test_b2bc_sm_02 | 2nd Level Review | Payment Rejected           | Suspicious                        | false                      | false        |
+      | VSAML-1998   | ttest_b2bc_sm_01 | 2nd Level Review | Payment Rejected           | Suspicious                        | false                      | false        |

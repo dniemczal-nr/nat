@@ -45,6 +45,6 @@ Feature: Verify single action workflow for b2bc live monitoring alert 7
     Examples:
       | Jira Id      | user            | fromStatus               | toStatus                 | reason                            | isDocumentAttachedRequired | assignedUser |
       | R_VSAML-1704 | test_b2bc_sm_01 | Ready                    | In Process               | Other                             | false                      | false        |
-      | VSAML-1715   | test_b2bc_sm_02 | In Process               | Source Rejected/Recalled | Other                             | false                      | false        |
-      | VSAML-2007   | test_b2bc_sm_02 | Source Rejected/Recalled | Reopen -> Ready          | Additional Investigation Required | false                      | true         |
-      | VSAML-1995   | test_b2bc_sm_02 | Ready                    | Source Rejected/Recalled | Other                             | false                      | false        |
+      | VSAML-1715   | ttest_b2bc_sm_01 | In Process               | Source Rejected/Recalled | Other                             | false                      | false        |
+      | VSAML-2007   | ttest_b2bc_sm_01 | Source Rejected/Recalled | Reopen -> Ready          | Additional Investigation Required | false                      | true         |
+      | VSAML-1995   | ttest_b2bc_sm_01 | Ready                    | Source Rejected/Recalled | Other                             | false                      | false        |

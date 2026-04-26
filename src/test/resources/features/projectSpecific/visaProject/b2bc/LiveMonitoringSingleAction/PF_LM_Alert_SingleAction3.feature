@@ -46,4 +46,4 @@ Feature: Verify single action workflow for b2bc live monitoring alert 3
       | Jira Id      | user            | fromStatus              | toStatus                | reason                   | isDocumentAttachedRequired | assignedUser |
       | R_VSAML-1704 | test_b2bc_sm_01 | Ready                   | In Process              | Other                    | false                      | false        |
       | VSAML-1707   | test_b2bc_sm_01 | In Process              | Under Compliance Review | Compliance Review needed | false                      | false        |
-      | VSAML-1713   | test_b2bc_sm_02 | Under Compliance Review | Payment Released        | Other                    | true                       | false        |
+      | VSAML-1713   | ttest_b2bc_sm_01 | Under Compliance Review | Payment Released        | Other                    | true                       | false        |
