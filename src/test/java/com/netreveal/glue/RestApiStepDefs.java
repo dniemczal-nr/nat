@@ -247,6 +247,48 @@ public class RestApiStepDefs {
         ScenarioDataContainer.getInstance().putValue("paymentId", "PAYID-" + uniquePaymentId);
     }
 
+    @Given("I prepare request for entity screening detection in bulk:")
+    public void iPrepareRequestForEntityScreeningDetectionInBulk(DataTable dataTable) throws IOException {
+        String requestBody = FileUtils.readFileToString(new java.io.File("testFiles/detactionRequest/Wlm_Entity_Screening.txt"), StandardCharsets.UTF_8);
+        List<Map<String, String>> fields = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> field : fields) {
+            String fieldName = field.get("fieldName");
+            String expectedValue = field.get("expectedValue");
+            requestBody = requestBody.replaceAll(fieldName, expectedValue);
+        }
+        String uniquePaymentId = UUID.randomUUID().toString().replace("-", "").substring(0, 8);
+        requestBody = requestBody.replace("uniquePaymentId", uniquePaymentId);
+        ScenarioDataContainer.getInstance().putValue("requestBody", requestBody);
+        ScenarioDataContainer.getInstance().putValue("paymentId", "PAYID-" + uniquePaymentId);
+
+        RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
+        restApiOperations.sendPostRequestToProcessCaasMessage(ScenarioDataContainer.getInstance().getValue("requestBody"));
+
+        Assert.assertEquals(Integer.parseInt("200"), ScenarioDataContainer.getInstance().getRestAssuredResponse("response").getStatusCode());
+        Response response = ScenarioDataContainer.getInstance().getRestAssuredResponse("response");
+
+        String alertStatusValue = null;
+        try {
+            alertStatusValue = response.jsonPath().getString("screeningResult.find { it.type == 'Entity' }.status");
+        } catch (Exception e) {
+            Assert.fail("Failed to extract alert status from response: " + e.getMessage());
+        }
+        if ("Alert".equals(alertStatusValue)) {
+            String paymentIdToStore = ScenarioDataContainer.getInstance().getValue("paymentId");
+            java.io.File outFile = new java.io.File("testFiles/detactionRequest/entity_payment_ids.txt");
+            if (outFile.exists()) {
+                boolean deleted = outFile.delete();
+                if (!deleted) {
+                    System.err.println("Warning: Failed to delete existing file " + outFile.getAbsolutePath() + ". Will attempt to overwrite it.");
+                }
+            }
+            outFile.getParentFile().mkdirs();
+            FileUtils.writeStringToFile(outFile, paymentIdToStore + System.lineSeparator(), StandardCharsets.UTF_8, false);
+        } else {
+            Assert.fail("Expected Entity alert status to be 'Alert' but was: " + alertStatusValue);
+        }
+    }
+
     @Given("I prepare request for all screening detection")
     public void iPrepareRequestForAllScreeningDetection() throws IOException {
         String requestBody = FileUtils.readFileToString(new java.io.File("testFiles/detactionRequest/Wlm_Screening_Detection.txt"), StandardCharsets.UTF_8);
