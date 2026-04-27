@@ -860,13 +860,13 @@ Feature: New To Release Workflow Action TC
         And I add and save comment on the Reason and Comment page staying on the current Alert
         And I search and select for "%System User%" user in "<Alert Domain Supervisor Group>" group on the Search EIM User Page
         Then I assert that Workflow completion success message is visible on Alert Details Page
-        And I assert that Alert status is "Reject Requested"
+        And I assert that Alert status is "Release Requested"
         When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
         Then I assert that following action: "Request Release" is present on Alert Audit Log page
         And I assert that following from status: "Under Investigation" is present on Alert Audit Log page
-        And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
+        And I assert that following to status: "Release Requested" is present on Alert Audit Log page
         And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
-    #Execute Reject
+    #Execute Release
         And I select key action type: "Release"
         And I add and save comment on the Reason and Comment page staying on the current Alert
         And I click button with label: "Confirm"
@@ -874,10 +874,10 @@ Feature: New To Release Workflow Action TC
         And I assert that Alert status is "Released"
     #Audit Log
         When I navigate to "Alert Details" tab on TF Alert Details Page
-        Then I see value: "System User" in field: "pairRight fieldspan_SNB_WLM_AlertDetails_RejectedBy"
+        Then I see value: "System User" in field: "pairRight fieldspan_SNB_WLM_AlertDetails_ReleasedBy"
         When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
         Then I assert that following action: "Release" is present on Alert Audit Log page
-        And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
+        And I assert that following from status: "Release Requested" is present on Alert Audit Log page
         And I assert that following to status: "Released" is present on Alert Audit Log page
         And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
         Examples:
@@ -942,13 +942,13 @@ Feature: New To Release Workflow Action TC
         And I add and save comment on the Reason and Comment page staying on the current Alert
         And I search and select for "%System User%" user in "<Alert Domain Supervisor Group>" group on the Search EIM User Page
         Then I assert that Workflow completion success message is visible on Alert Details Page
-        And I assert that Alert status is "Reject Requested"
+        And I assert that Alert status is "Release Requested"
         When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
         Then I assert that following action: "Request Release" is present on Alert Audit Log page
         And I assert that following from status: "Under Investigation" is present on Alert Audit Log page
-        And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
+        And I assert that following to status: "Release Requested" is present on Alert Audit Log page
         And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
-    #Execute Reject
+    #Execute Release
         And I select key action type: "Release"
         And I add and save comment on the Reason and Comment page staying on the current Alert
         And I click button with label: "Confirm"
@@ -956,10 +956,10 @@ Feature: New To Release Workflow Action TC
         And I assert that Alert status is "Released"
     #Audit Log
         When I navigate to "Alert Details" tab on TF Alert Details Page
-        Then I see value: "System User" in field: "pairRight fieldspan_SNB_WLM_AlertDetails_RejectedBy"
+        Then I see value: "System User" in field: "pairRight fieldspan_SNB_WLM_AlertDetails_ReleasedBy"
         When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
         Then I assert that following action: "Release" is present on Alert Audit Log page
-        Then I assert that following from status: "Reject Requested" is present on Alert Audit Log page
+        Then I assert that following from status: "Release Requested" is present on Alert Audit Log page
         Then I assert that following to status: "Released" is present on Alert Audit Log page
         And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
         Examples:
@@ -1025,13 +1025,13 @@ Feature: New To Release Workflow Action TC
         And I add and save comment on the Reason and Comment page staying on the current Alert
         And I search and select for "%System User%" user in "<Alert Domain Supervisor Group>" group on the Search EIM User Page
         Then I assert that Workflow completion success message is visible on Alert Details Page
-        And I assert that Alert status is "Reject Requested"
+        And I assert that Alert status is "Release Requested"
         When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
         Then I assert that following action: "Request Release" is present on Alert Audit Log page
         And I assert that following from status: "No Response" is present on Alert Audit Log page
-        And I assert that following to status: "Reject Requested" is present on Alert Audit Log page
+        And I assert that following to status: "Release Requested" is present on Alert Audit Log page
         And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
-    #Execute Reject
+    #Execute Release
         And I select key action type: "Release"
         And I add and save comment on the Reason and Comment page staying on the current Alert
         And I click button with label: "Confirm"
@@ -1039,10 +1039,10 @@ Feature: New To Release Workflow Action TC
         Then I assert that Alert status is "Released"
     #Audit Log
         When I navigate to "Alert Details" tab on TF Alert Details Page
-        Then I see value: "System User" in field: "pairRight fieldspan_SNB_WLM_AlertDetails_RejectedBy"
+        Then I see value: "System User" in field: "pairRight fieldspan_SNB_WLM_AlertDetails_ReleasedBy"
         When I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
         Then I assert that following action: "Release" is present on Alert Audit Log page
-        And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
+        And I assert that following from status: "Release Requested" is present on Alert Audit Log page
         And I assert that following to status: "Released" is present on Alert Audit Log page
         And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
         Examples:
