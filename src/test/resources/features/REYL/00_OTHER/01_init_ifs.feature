@@ -22,3 +22,10 @@ Feature: Insert env data needed for later processing
       | ./testFiles/IFS/init/CUSTOMER_TYPE_YYYYMMDD.txt           |
       | ./testFiles/IFS/init/PRODUCT_SOURCE_TYPE_YYYYMMDD.txt     |
       | ./testFiles/IFS/init/PRODUCT_YYYYMMDD.txt                 |
+
+  Scenario: I import QA users
+    Given I set connection with BATCH server
+    And I set SFTP Channel connection with BATCH server
+    And I copy file "./testFiles/config/base-qa-users.xml" into remote directory "/opt/netreveal_batch/configuration/Base-BP"
+    And I copy file "./testFiles/config/import_REQYL_QA_users.lst" into remote directory "/opt/netreveal_batch/conf/importexport"
+    When I open connection with the "BATCH" and send the "touch /opt/netreveal_batch/conf/importexport/import_REQYL_QA_users.lst"
