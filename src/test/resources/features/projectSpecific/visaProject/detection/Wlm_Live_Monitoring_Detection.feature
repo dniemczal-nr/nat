@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags=c -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true "-Dmaven.surefire.debug=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.xcompiler=NONE" -Dapplication.environment=visa_qa4
 
 @LiveMonitoringDetection @Visa_Regression
-Feature: Validate live monitoring detection test
+Feature: Validate B2BC Payment Fraud / Live Monitoring Detection Test
 
   Scenario Outline: Validate Live monitoring detection is working as Expected for Jira id "<jiraId>".
     Given I prepare request for live monitoring screening detection:
