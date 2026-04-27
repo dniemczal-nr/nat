@@ -117,6 +117,7 @@ Feature: SNBV8-2760 - Automated Tests for acquisition of Historical Customers
     And I search remembered Alert on All Alerts Page
     And I select the first available alert on All Alerts Page
     And I click on tab with label: "Subject Details"
+    And I refresh the screen
     Then I see following values in Subject Details on Alert Details screen
       | FIELD_NAME         | VALUE           |
       | SUBJECT_NAME       | Riko Hoshino    |

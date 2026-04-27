@@ -2,7 +2,7 @@
 
 @SNBv8_1607_AdditionalDeliverables
 @2762_SNB_V8_AcquisitionOfHistoricalSpecialCases
-  
+
 Feature: SNBV8-2762 - Automated Tests for acquisition of Historical Special Cases
 
   Background:
@@ -121,6 +121,7 @@ Feature: SNBV8-2762 - Automated Tests for acquisition of Historical Special Case
     And I search remembered Alert on All Alerts Page
     And I select the first available alert on All Alerts Page
     And I click on tab with label: "Subject Details"
+    And I refresh the screen
     Then I see following values in Subject Details on Alert Details screen
       | FIELD_NAME         | VALUE            |
       | SUBJECT_NAME       | Mikko Nieminen   |
