@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags=@visaWlmPaymentScreeningDetection -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true "-Dmaven.surefire.debug=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.xcompiler=NONE" -Dapplication.environment=visa_azureqa3
 
-@visaWlmPaymentScreeningDetection @Visa_Regression @Visa_Detections
+@visaWlmPaymentScreeningDetection @Visa_Regression @Visa_Detections @122
 Feature: Validate Detection for WLM B2BC Payment Screening Tests
 
   Scenario Outline: Validate wlm payment screening detection for field "<fieldName>" with value "<valueName>" is working as expected for "<jiraId>"

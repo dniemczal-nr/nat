@@ -1,4 +1,4 @@
-@Visa_WlmDetection @Visa_Regression @Visa_Smoke
+@Visa_WlmDetection @Visa_Regression @Visa_Smoke @122
 Feature: Validate static Detection for wlm.
 
   Scenario: Validate wlm b2bc wlm entity static detection is working as expected
