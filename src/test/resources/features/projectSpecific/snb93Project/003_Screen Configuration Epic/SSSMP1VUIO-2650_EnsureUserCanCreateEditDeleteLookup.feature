@@ -2,7 +2,7 @@
 
 
 @snb_apps_93
-@SSSMP1VUIO-2650Pablo
+@SSSMP1VUIO-2650
 @snb_apps_93_2.03.0
 @snb_apps_93_003
 
