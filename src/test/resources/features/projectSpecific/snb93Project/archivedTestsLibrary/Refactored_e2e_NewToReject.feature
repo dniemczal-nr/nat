@@ -2,11 +2,11 @@
 
 
 
-@SSSMP1VUIO-NewToReject
-@snb_apps_93
-@snb_apps_93_2.04.0
-@snb_apps_93_005
-@SSSMP1VUIO-e2e1
+#@SSSMP1VUIO-NewToReject
+#@snb_apps_93
+#@snb_apps_93_2.04.0
+#@snb_apps_93_005
+#@SSSMP1VUIO-e2e1
 
   #SNB 1: Workflow for AML/SSU/Compliance SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia,Prescreening (New > Under Investigation > Reject Requested > Rejected)
   #SNB 2: Workflow for AML/SSU/Compliance SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia,Prescreening (New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected)
