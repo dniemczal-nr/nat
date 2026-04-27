@@ -24,8 +24,10 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.sql.Timestamp;
 import java.text.ParseException;
@@ -979,5 +981,20 @@ public class Utils extends BasePage<Utils> {
     public static JsonNode getJsonFromFile(String filePath) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
         return mapper.readTree(new File(filePath));
+    }
+
+    public String getLastNonEmptyLineFromFile(String relativePath) throws IOException {
+        Path p = Paths.get(System.getProperty("user.dir"), relativePath);
+        if (!Files.exists(p)) {
+            throw new IOException("File does not exist: " + p.toAbsolutePath());
+        }
+        List<String> lines = Files.readAllLines(p, StandardCharsets.UTF_8);
+        for (int i = 1; i <= lines.size(); i++) {
+            String line = lines.get(i).trim();
+            if (!line.isEmpty()) {
+                return line;
+            }
+        }
+        throw new IOException("No non-empty lines found in file: " + p.toAbsolutePath());
     }
 }
