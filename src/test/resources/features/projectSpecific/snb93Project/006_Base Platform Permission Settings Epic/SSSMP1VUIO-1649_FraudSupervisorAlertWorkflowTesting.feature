@@ -1,10 +1,10 @@
-#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SupervisorAlertWorkflow -Dheadless=false
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-1649 -Dheadless=false
 
 
 
 @snb_apps_93
 @SSSMP1VUIO-1649
-@snb_apps_93_2.03.0
+@snb_apps_93_2.04.0
 @snb_apps_93_006
 
 Feature: Fraud Supervisor Alert Workflow permissions
