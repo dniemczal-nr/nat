@@ -14,8 +14,37 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 public class BasePlatformSteps {
     private final Logger logger = LogManager.getLogger(this);
-    private DatabaseDataHandler databaseDataHandler;
     ArrayList<String> actualParentChildPairs;
+    private DatabaseDataHandler databaseDataHandler;
+
+    @Then("I verify the roles configured")
+    public void iVerifyTheRolesConfigured(DataTable dataTable) {
+        String queryTemplate = """
+                SELECT count(1) as PASSED from ROLES
+                where name = '%s'
+                and deleted <> 'Y'
+                """;
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        AtomicBoolean passed = new AtomicBoolean(true);
+        dataTable.asMaps().forEach(row -> {
+            String roleName = row.get("Role Name");
+            String query = String.format(queryTemplate, roleName);
+            int count = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query,
+                    "PASSED"));
+            if (count == 1) {
+                logger.info("Role with name %s exists in the database.".formatted(roleName));
+            } else {
+                passed.set(false);
+                logger.error("Role with name %s does NOT exist in the database.".formatted(roleName));
+            }
+        });
+        if (passed.get()) {
+            logger.info("All roles from the data table exist in the database.");
+        } else {
+            logger.error("Some roles from the data table do NOT exist in the database.");
+            throw new AssertionError("Role verification failed. Check logs for details.");
+        }
+    }
 
     @Then("I verify the org units contain")
     public void iVerifyTheOrgUnitsContain(DataTable dataTable) {
@@ -109,7 +138,8 @@ public class BasePlatformSteps {
             logger.error("Org unit hierarchy verification failed. Check logs for details.");
             throw new AssertionError("Org unit hierarchy verification failed. Check logs for details.");
         } else {
-            logger.info("Org unit hierarchy verification passed. All pairs from the data table exist in the database and all pairs from the database exist in the data table.");
+            logger.info("Org unit hierarchy verification passed. All pairs from the data table exist in the database " +
+                        "and all pairs from the database exist in the data table.");
         }
     }
 }
