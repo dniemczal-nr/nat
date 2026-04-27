@@ -3,15 +3,16 @@
 @NetReveal
 @NetRevealSanity
 @NetRevealLogin
-@TC_4025
+@TC_4024
 @SunlifeRegression
+@1stbatch
 
-Feature: Validation of Test Cases for Rule 131611 - Field: str.transaction.startingActions.conductors.entityDetails.address.city
+Feature: Validation of Test Cases for Rule 131591 - Field: str.transaction.startingActions.conductors.entityDetails.address.buildingNumber
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Validation of Test Cases for Rule 131611 - Field: str.transaction.startingActions.conductors.entityDetails.address.city
+  Scenario Outline: Validation of Test Cases for Rule 131591 - Field: str.transaction.startingActions.conductors.entityDetails.address.buildingNumber
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->FINTRAC STR Home"
@@ -23,13 +24,13 @@ Feature: Validation of Test Cases for Rule 131611 - Field: str.transaction.start
     When I click on next page button
     And I click on edit disclosure action button related to case id: "C260301237" on Fintrac STR Home Page
     And I click on link with text: "Transaction Information"
-    And I click on element with XPath: "//tr [contains(@id, 'OPE_POL_INDIA04_TD25')]/td[contains(@class,' EDIT_IMG_SRC')]/a"
-    And I click on element with XPath: "//a[@id='DSTR_TxnStartActionListtab']"
-    And I click on element with XPath: "//table[@id='DSTR_TxnStartActionList_listTable']//tr[.//td[normalize-space()='3683']]//td[contains(@class,'cell_DSTR_Edit_Txn_StartAction')]//a"
-    And I click on element with XPath: "//table[@id='DSTR_SA_Add_Conductor_Info_listTable']//tr[.//td[normalize-space()='1613']]//td[contains(@class,'cell_DSTR_Edit_Conductor')]//a"
-    And I enter value: "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean ma" to text field with ValueName: "CITY"
+    And I click on Edit Transaction linked to Disclosure
+    And I click on link with text: "Starting Action"
+    And I click on Edit for Starting Action
+    And I click on Edit for Conductor Entity Info
+    And I enter value: "Lorem ipsu" to text field with ValueName: "HOUSE_NUM"
     And I click button with label: "Validate and Save"
-    Then I see warning containing message: "CFG-10027 - City exceeds maximum length of 100."
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
     When I am logging out
     Then I assert that I am on the NetReveal LoginPage
 
