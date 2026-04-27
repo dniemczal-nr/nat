@@ -46,7 +46,7 @@ Feature: SSSMP1VUIO-1423-Ensure BankTrade fields are mapped correctly in matchin
 
         Examples:
             | users | XML SOAP File                                             |
-            | admin | 1423_SOAP_PRESCREENING.xml |
+            | admin | 1423_SOAP_BANKTRADE.xml |
 
     Scenario Outline: 2-SNB Attributes test on My Work My Active Alerts
         When I log into NetReveal as "<users>"
