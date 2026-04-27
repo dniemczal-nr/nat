@@ -3,34 +3,29 @@ package com.netreveal.support;
 import org.testng.asserts.SoftAssert;
 
 public class SoftAssertManager {
-    private static SoftAssertManager instance;
-    private SoftAssert softAssert;
+    private static final ThreadLocal<SoftAssertManager> instance = ThreadLocal.withInitial(SoftAssertManager::new);
+    private final ThreadLocal<SoftAssert> softAssert = ThreadLocal.withInitial(SoftAssert::new);
 
     private SoftAssertManager() {
-        softAssert = new org.testng.asserts.SoftAssert();
     }
 
     public static SoftAssertManager getInstance() {
-        if (instance == null) {
-            instance = new SoftAssertManager();
-        }
-        return instance;
+        return instance.get();
     }
 
     public void assertAll() {
-        softAssert.assertAll();
+        softAssert.get().assertAll();
     }
 
-    // Example method to add a soft assertion
     public void assertTrue(boolean condition, String message) {
-        softAssert.assertTrue(condition, message);
+        softAssert.get().assertTrue(condition, message);
     }
 
-    public void assertEqual(String expected,String actual) {
-        softAssert.assertEquals(expected,actual, "expected : " + expected + " but found :\n " + actual);
+    public void assertEqual(String expected, String actual) {
+        softAssert.get().assertEquals(expected, actual, "expected : " + expected + " but found :\n " + actual);
     }
 
     public void assertEqual(String expected, String actual, String message) {
-        softAssert.assertEquals(expected, actual, message);
+        softAssert.get().assertEquals(expected, actual, message);
     }
 }
