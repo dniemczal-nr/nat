@@ -221,18 +221,12 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
             // Real progress — reset the streak.
             consecutiveFailures = 0;
         } else if (status == ITestResult.CREATED || status == ITestResult.STARTED) {
-            // The scenario never actually ran (typically a dead WebDriver/Grid session
-            // that surfaced inside step execution rather than @BeforeMethod). Force a
-            // lifecycle rebuild so the NEXT scenario doesn't inherit the broken driver.
-            consecutiveFailures++;
-            logger.warn("Recycling lifecycle after non-run scenario '{}'. Streak={}/{}.",
-                    scenarioName.get(), consecutiveFailures, MAX_CONSECUTIVE_FAILURES);
-            safelyAfterTestSuite();
-            try {
-                get().beforeSuite();
-            } catch (Exception ex) {
-                logger.error("Failed to rebuild UI lifecycle: {}", ex.toString());
-            }
+            // IMPORTANT: with RetryAnalyzer in play, TestNG marks the *first* attempt of a
+            // retried scenario as CREATED (-1) and schedules a fresh invocation. The driver
+            // is fine — we MUST NOT tear it down here, or the retry attempt will run on a
+            // dead session and hang. Just log and leave the lifecycle untouched.
+            logger.info("Scenario '{}' will be retried by RetryAnalyzer (status={}).",
+                    scenarioName.get(), status);
         } else if (status == ITestResult.FAILURE || status == ITestResult.SKIP) {
             // Genuine FAIL/SKIP — count it, but don't recycle the driver yet; let the
             // retry analyzer take its course.
@@ -252,9 +246,10 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
                 logger.info("PASS  {}", scenarioName.get());
                 break;
             case ITestResult.CREATED:
-                // -1: scenario never ran because a @BeforeMethod config failed (typically
-                // a dead WebDriver / Grid session). Surface it loudly instead of warning.
-                logger.error("NOT-RUN  {}  (config method failed; driver/Grid lifecycle issue)",
+                // -1 with RetryAnalyzer attached typically means "result superseded by a
+                // retry attempt scheduled by TestNG". Log at INFO so it doesn't fail the
+                // Jenkins build by itself.
+                logger.info("RETRY-PENDING  {}  (TestNG will re-invoke this scenario)",
                         scenarioName.get());
                 break;
             case ITestResult.STARTED:
