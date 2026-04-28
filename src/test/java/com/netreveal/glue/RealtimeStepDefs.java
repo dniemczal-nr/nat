@@ -1151,6 +1151,19 @@ public class RealtimeStepDefs {
         System.out.println("Validation passed: No unexpected second response (APPROVED/DISAPPROVED) for Id " + expectedId);
     }
 
+    @When("^I confirm there is no second response for remembered unique message id on queue \"(.*)\"$")
+    public void iConfirmNoSecondResponseOnQueue(String queueName) {
+        // Step 1 — browse messages from queue (reuse logic of iSaveTheWlmTfResponsesOnQueue)
+        iSaveTheWlmTfResponsesOnQueue(queueName);
+
+        // Step 2 — write to a temp file
+        String tempFile = "testFiles/MxMessages/noSecondResponse_" + System.currentTimeMillis() + ".xml.out";
+        iSaveAllResponsesToFile(tempFile);
+
+        // Step 3 — assert no second response
+        iConfirmNoApprovedOrDisapprovedSecondResponseForUniqueId(tempFile);
+    }
+
     @When("^I remember the transaction ID from the response file \"([^\"]*)\"$")
     public void rememberTransactionId(String responseFile) {
         TestDataHandler.getInstance().rememberTrxIdFromResponseFile(responseFile);

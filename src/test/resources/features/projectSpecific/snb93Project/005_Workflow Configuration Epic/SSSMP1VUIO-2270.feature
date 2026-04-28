@@ -84,9 +84,7 @@ Feature: SSSMP1VUIO-2270
         And I search for the remembered transaction ID in the Message Id field
         And I should see "Open" in the "Response" column
      #Check no second response after alert is Released
-        And I save the WLM TF responses on queue "PS.OUT.1"
-        And I save all responses to file "testFiles/MxMessages/2270noSecondResponse.xml.out"
-        Then I confirm there is no second response for remembered unique message id in file "testFiles/MxMessages/2270noSecondResponse.xml.out"
+        Then I confirm there is no second response for remembered unique message id on queue "PS.OUT.1"
         Examples:
             | users | Action | Comment          | AuditFromStatus  | AuditToStatus | Reason | Domain |
             | admin | Reject | Autotest Comment | Reject Requested | Rejected      | Others | SSU    |
