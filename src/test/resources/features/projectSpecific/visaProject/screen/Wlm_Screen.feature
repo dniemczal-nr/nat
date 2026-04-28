@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags=@wlmPaymentScreening -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true "-Dmaven.surefire.debug=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.xcompiler=NONE" -Dapplication.environment=visa_azureqa3
 
 @Visa_Screen @Visa_Regression
-Feature: Validation of screen for wlm positive scenario
+Feature: Validation of screen for all screening Detections scenarios
 
   Scenario: Validate paymentId for wlm Payment screening detection on Alert Details Page
     Given I prepare request for all screening detection
@@ -12,10 +12,10 @@ Feature: Validation of screen for wlm positive scenario
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field     | value      |
-      | Date From | 03/01/2026 |
+      | field         | value                 |
+      | Date From     | 01/02/2026            |
+      | Type/Sub-Type | Transaction Filtering |
     And I filter the results by "Payment ID" column with "" value
-    And I filter results by "Transaction Filtering" in typeSubType dropdown
     And I select the first available alert on All Alerts Page
     And I click Alert Detail header to navigate to Alert Details page
     Then I assert payment Id display in Alert Management tab
@@ -34,10 +34,10 @@ Feature: Validation of screen for wlm positive scenario
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field     | value      |
-      | Date From | 03/01/2026 |
+      | field         | value                 |
+      | Date From     | 01/02/2026            |
+      | Type/Sub-Type | Sanctions & PEP       |
     And I filter the results by "Payment ID" column with "" value
-    And I filter results by "Sanctions & PEP" in typeSubType dropdown
     And I select the first available alert on All Alerts Page
     And I click Alert Management tab to navigate to Alert Details page
     Then I assert payment Id display in Alert Management tab
@@ -46,7 +46,7 @@ Feature: Validation of screen for wlm positive scenario
     And I assert payment Id on Payment Details page
 
   Scenario: Validate paymentId for Live Monitoring screening detection on Alert Details Page
-    Given I prepare request for all screening detection
+    Given I prepare request for Live monitor screening detection
     When I send post request to caas API endpoint
     Then I validate status code is "200"
     When I open NetReveal Environment
@@ -73,10 +73,10 @@ Feature: Validation of screen for wlm positive scenario
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field     | value      |
-      | Date From | 03/01/2026 |
+      | field         | value                 |
+      | Date From     | 01/02/2026            |
+      | Type/Sub-Type | Transaction Filtering |
     And I filter the results by "Payment ID" column with "" value
-    And I filter results by "Transaction Filtering" in typeSubType dropdown
     And I select the first available alert on All Alerts Page
     And I click Alert Detail header to navigate to Alert Details page
     And I click on payment Id to navigate to Payment Details page
@@ -134,19 +134,26 @@ Feature: Validation of screen for wlm positive scenario
       | Nationality              |
       | Sender Reference Number  |
 
-  Scenario Outline: Validate Visa specific fields for Personal and Corporate Entity
+  Scenario: Validate Visa specific fields for Personal Entity
     Given I open NetReveal Environment
     And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for all customers with type "<customerType>"
+    And I am searching for all customers with type "Personal"
     And I get first Customer Name on Customers Page
     And I select the first available Customer on Customers Page
-    Then I see link with text: "<screen>"
+    Then I see link with text: "Biographical Summary"
     And I see and expand "Other Classification Attributes" section
     And I assert that "Organization Unit,BIC,Registration Country Name" is displayed
 
-    Examples:
-      | customerType | screen               |
-      | Corporate    | Company Overview     |
-      | Personal     | Biographical Summary |
+  Scenario: Validate Visa specific fields for Corporate Entity
+    Given I open NetReveal Environment
+    And I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Customers"
+    And I am searching for all customer with type "Corporate"
+    And I get first Customer Name on Customers Page
+    And I select the first available Customer on Customers Page
+    Then I see link with text: "Company Overview"
+    And I see and expand "Other Classification Attributes" section
+    And I assert that "Organization Unit,BIC,Registration Country Name" is displayed
