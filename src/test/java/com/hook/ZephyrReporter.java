@@ -1,6 +1,5 @@
 package com.hook;
 
-import io.cucumber.java.After;
 import io.cucumber.java.Scenario;
 
 import java.io.OutputStream;
