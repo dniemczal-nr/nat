@@ -6,6 +6,7 @@ Feature: Verify WLM Payment Screening Alert workflows
 
   Background:
     Given I open NetReveal Environment
+
   @Outline_WlmPs1_A
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
     Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
@@ -15,6 +16,7 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
       | Date From | 01/02/2026 |
+      | Type/Sub-Type | Transaction Filtering |
     And I filter the results by "Payment ID" column with "" value
     And I filter results by "Transaction Filtering" in typeSubType dropdown
     And I select the first available alert on My Alerts Page
@@ -49,6 +51,7 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
       | Date From | 01/02/2026 |
+      | Type/Sub-Type | Transaction Filtering |
     And I filter the results by "Payment ID" column with "" value
     And I filter results by "Transaction Filtering" in typeSubType dropdown
     And I select the first available alert on My Alerts Page
@@ -83,6 +86,7 @@ Feature: Verify WLM Payment Screening Alert workflows
       And I am providing and submitting a search criteria in WLM view on All Alerts:
         | field     | value      |
         | Date From | 01/02/2026 |
+        | Type/Sub-Type | Transaction Filtering |
       And I filter the results by "Payment ID" column with "" value
       And I filter results by "Transaction Filtering" in typeSubType dropdown
       And I select the first available alert on My Alerts Page
@@ -120,6 +124,7 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
       | Date From | 01/02/2026 |
+      | Type/Sub-Type | Transaction Filtering |
     And I filter the results by "Payment ID" column with "" value
     And I filter results by "Transaction Filtering" in typeSubType dropdown
     And I select the first available alert on My Alerts Page
@@ -148,6 +153,7 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
       | Date From | 01/02/2026 |
+      | Type/Sub-Type | Transaction Filtering |
     And I filter the results by "Payment ID" column with "" value
     And I filter results by "Transaction Filtering" in typeSubType dropdown
     And I select the first available alert on My Alerts Page

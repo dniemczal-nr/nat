@@ -434,12 +434,14 @@ public class AlertStepDefs {
     @Then("I assert field values in Alert Details Page:")
     public void iAssertFieldValuesInAlertDetailsPage(io.cucumber.datatable.DataTable dataTable) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        SoftAssert softAssert = new SoftAssert();
         List<Map<String, String>> fields = dataTable.asMaps(String.class, String.class);
         for (Map<String, String> field : fields) {
             String fieldName = field.get("fieldName");
             String expectedValue = field.get("expectedValue");
-            SoftAssertManager.getInstance().assertEqual(alertDetailsManualPage.getAlertDetailFieldText(fieldName), expectedValue);
+            softAssert.assertEquals(alertDetailsManualPage.getAlertDetailFieldText(fieldName), expectedValue);
         }
+        softAssert.assertAll();
     }
 
     @Then("I assert field values in score details on Alert Details Page:")
@@ -457,12 +459,14 @@ public class AlertStepDefs {
     @Then("I assert field values in score detail table on Alert Details Page:")
     public void iAssertFieldValuesInScoreDetailTable(io.cucumber.datatable.DataTable dataTable) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        SoftAssert softAssert = new SoftAssert();
         List<Map<String, String>> fields = dataTable.asMaps(String.class, String.class);
         for (Map<String, String> field : fields) {
             String fieldName = field.get("fieldName");
             String expectedValue = field.get("expectedValue");
-            SoftAssertManager.getInstance().assertEqual(alertDetailsManualPage.getScoreDetailsTableValue(fieldName, expectedValue).replaceAll("\\r?\\n", " ").replaceAll("\\s+", " ").trim(), expectedValue);
+            softAssert.assertEquals(alertDetailsManualPage.getScoreDetailsTableValue(fieldName, expectedValue).replaceAll("\\r?\\n", " ").replaceAll("\\s+", " ").trim(), expectedValue);
         }
+        softAssert.assertAll();
     }
 
     @When("I select {string} from the check name dropdown")
@@ -505,6 +509,7 @@ public class AlertStepDefs {
     @Then("I assert that below fields value are present on Alert Audit Log page")
     public void iAssertFieldValuesInAuditDetailPage(io.cucumber.datatable.DataTable dataTable) {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        SoftAssert softAssert = new SoftAssert();
         List<Map<String, String>> fields = dataTable.asMaps(String.class, String.class);
         for (Map<String, String> field : fields) {
             String fieldName = field.get("fieldName");
@@ -513,8 +518,9 @@ public class AlertStepDefs {
                 String[] values = expectedValue.split("->");
                 expectedValue = values[1].trim();
             }
-            SoftAssertManager.getInstance().assertEqual(alertAuditLogPage.getAuditDetailFieldText(fieldName), expectedValue);
+            softAssert.assertEquals(alertAuditLogPage.getAuditDetailFieldText(fieldName), expectedValue);
         }
+        softAssert.assertAll();
     }
 
     @When("I click on sorted filter button for date on Alert Audit Log page to sort by latest log")
