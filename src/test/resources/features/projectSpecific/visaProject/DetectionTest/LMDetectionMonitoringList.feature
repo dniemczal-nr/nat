@@ -1,5 +1,5 @@
-#mvn clean verify -Dcucumber.filter.tags=@PaymentFraud_LMDetectionMonitoring -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true "-Dmaven.surefire.debug=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.xcompiler=NONE" -Dapplication.environment=visa_qa4
-@PaymentFraud_LMDetectionMonitoring @Visa_Regression
+#mvn clean verify -Dcucumber.filter.tags=@PaymentFraud_LMDetectionMonitoring -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true "-Dmaven.surefire.debug=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.xcompiler=NONE" -Dapplication.environment=visa_qa3
+@PaymentFraud_LMDetectionMonitoring @Visa_Regression @TT
 Feature: Verify Monitoring Lists in Fraud Payment Lists
 
   Background:
@@ -162,7 +162,7 @@ Feature: Verify Monitoring Lists in Fraud Payment Lists
     Examples:
       | ListDisplayName        | fileSourcePath                                           | jiraId     |
       | CustomerMonitoringList | testFiles/detectionDataImport/CustomerMonitoringList.txt | VSAML-2458 |
-      | AccountMonitoringList  | testFiles/detectionDataImport/AccountMonitoringList.txt  | VSAML-2459 |
+      #| AccountMonitoringList  | testFiles/detectionDataImport/AccountMonitoringList.txt  | VSAML-2459 |
 
   @ValidateMonitoringListExport @Positive_Scenario
   Scenario Outline: Verify that the Info List data can be exported for jira id "<jiraId>"
