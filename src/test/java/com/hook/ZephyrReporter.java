@@ -30,7 +30,9 @@ public class ZephyrReporter {
         System.out.println("[ZephyrReporter] Instance created (constructor)");
     }
 
-    @After
+    // TEMP: ZephyrReporter disabled in the runner. Re-enable by restoring the @After
+    // annotation below. The class itself is kept intact for easy reactivation.
+    // @After
     public void reportResult(Scenario scenario) {
         System.out.println("[ZephyrReporter] @After hook triggered for scenario: " + scenario.getName());
         String issueId = extractJiraId(scenario.getSourceTagNames());
