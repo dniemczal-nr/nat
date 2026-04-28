@@ -1,4 +1,4 @@
-@Visa_WlmEntityScreeningDetection @Visa_Regression @122
+@Visa_WlmEntityScreeningDetection @Visa_Regression
 Feature: Validate Detection for WLM B2BC Entity Screening Tests
 
   Scenario Outline: Validate WLM Entity screening detection for check name "<checkName>" and fields "<inputName>", "<inputNationality>", "<inputCountry>" and "<inputIdNumber>" is working as expected for valid "<matchData>" for "<jiraId>"
