@@ -281,15 +281,32 @@
                 <configuration>
                     <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
                     <properties>
+                        <!--
+                            Feature-level parallelism.
+                            UITestRunner uses a TestNG @Factory to create one instance per
+                            .feature file, so 'parallel=instances' + 'threadcount=N' means
+                            N features run concurrently. Scenarios within a feature run
+                            sequentially (the @DataProvider has parallel = false).
+
+                            Override at the cmd line, e.g.:
+                                mvn clean verify -Dthreads=4 \
+                                                 -DgridURL=http://my-grid:4444/wd/hub \
+                                                 -Dgrid=true \
+                                                 -Dconfig=ChromeGrid.yaml
+                        -->
                         <property>
-                            <!-- Used to run scenarios in parallel -->
-                            <name>dataproviderthreadcount</name>
+                            <name>parallel</name>
+                            <value>instances</value>
+                        </property>
+                        <property>
+                            <name>threadcount</name>
                             <value>${threads}</value>
                         </property>
+                        <property>
+                            <name>dataproviderthreadcount</name>
+                            <value>1</value>
+                        </property>
                     </properties>
-                    <parallel>classes</parallel>
-                    <!-- 1 runs API and UI runners sequentially, change to 2 to run in parallel -->
-                    <threadCount>1</threadCount>
                     <systemPropertyVariables>
                         <!-- For Frameworkium screenshots on test failure -->
                         <screenshotDirectory>${project.build.directory}/screenshots</screenshotDirectory>

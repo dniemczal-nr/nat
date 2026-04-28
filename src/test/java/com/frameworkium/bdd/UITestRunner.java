@@ -6,52 +6,121 @@ import org.apache.logging.log4j.Logger;
 import org.testng.ITestResult;
 import org.testng.annotations.*;
 
+import java.io.IOException;
 import java.lang.reflect.Method;
+import java.net.URI;
+import java.nio.file.*;
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import static com.frameworkium.core.ui.UITestLifecycle.get;
 
+/**
+ * Feature-level parallel UI runner.
+ *
+ * <p>One {@code UITestRunner} instance is created per {@code .feature} file via the TestNG
+ * {@link Factory}. Combined with {@code parallel="instances"} in the TestNG suite XML, this
+ * causes <strong>features</strong> to execute in parallel while <strong>scenarios within a
+ * single feature</strong> execute sequentially (the data provider is non-parallel).</p>
+ *
+ * <p>Each parallel instance gets its own {@code WebDriver} via Frameworkium's
+ * {@code UITestLifecycle}, so when configured against a Selenium Grid
+ * (e.g. {@code -Dconfig=ChromeGrid.yaml -Dgrid=true}) the Grid hands out one browser session
+ * per feature thread.</p>
+ */
 @CucumberOptions(
         features = {"src/test/resources/features/"},
         tags = "not @ignore and not @api",
         plugin = {
-                "pretty", // pretty console logging
-                "json:target/json/cucumber-results.json", // json results file
+                "pretty",
+                "json:target/json/cucumber-results.json",
                 "com.frameworkium.bdd.AllureScreenshotListener",
                 "io.qameta.allure.cucumber6jvm.AllureCucumber6Jvm"
         },
-        // NB: change these to match your glue packages.
         glue = {"com.netreveal.glue", "com.hook"})
 public class UITestRunner extends AbstractTestNGCucumberTests {
     private static final Logger logger = LogManager.getLogger();
+    private static final String FEATURES_ROOT = "src/test/resources/features";
 
     private TestNGCucumberRunner testNGCucumberRunner;
-    private ThreadLocal<String> scenarioName = new ThreadLocal<>();
+    private final ThreadLocal<String> scenarioName = new ThreadLocal<>();
+
+    /** Absolute URI of the single feature this instance owns; {@code null} = run them all. */
+    private final URI featureUri;
+
+    /** No-arg ctor preserved so the class remains a valid standalone TestNG class. */
+    public UITestRunner() {
+        this(null);
+    }
+
+    public UITestRunner(URI featureUri) {
+        this.featureUri = featureUri;
+    }
+
+    /**
+     * Discovers every {@code *.feature} file under {@link #FEATURES_ROOT} and produces one
+     * runner instance per feature. TestNG schedules those instances in parallel according to
+     * the suite XML ({@code parallel="instances"} + {@code thread-count="4"}).
+     */
+    @Factory
+    public static Object[] createPerFeatureInstances() {
+        Path root = Paths.get(FEATURES_ROOT);
+        if (!Files.isDirectory(root)) {
+            return new Object[]{new UITestRunner()};
+        }
+        try (Stream<Path> walk = Files.walk(root)) {
+            List<UITestRunner> instances = walk
+                    .filter(Files::isRegularFile)
+                    .filter(p -> p.getFileName().toString().endsWith(".feature"))
+                    .sorted()
+                    .map(p -> new UITestRunner(p.toAbsolutePath().toUri()))
+                    .collect(Collectors.toList());
+            return instances.isEmpty()
+                    ? new Object[]{new UITestRunner()}
+                    : instances.toArray();
+        } catch (IOException e) {
+            throw new IllegalStateException("Unable to scan features directory: " + root, e);
+        }
+    }
 
     @BeforeClass(alwaysRun = true)
     public void setUpClass() {
         testNGCucumberRunner = new TestNGCucumberRunner(this.getClass());
-        // This is the only UI Test Class so no need for separate @BeforeSuite
+        // Each parallel instance starts its own UI lifecycle => its own Grid browser session.
         get().beforeSuite();
     }
 
     @BeforeMethod(alwaysRun = true)
     public void setTestName(Method method, Object[] testData) {
         Pickle pickleEvent = ((PickleWrapper) testData[0]).getPickle();
-        String scenarioName = pickleEvent.getName();
-        this.scenarioName.set(scenarioName);
-        logger.info("START {}", scenarioName);
-        get().beforeTestMethod(scenarioName);
+        String name = pickleEvent.getName();
+        this.scenarioName.set(name);
+        logger.info("START {}", name);
+        get().beforeTestMethod(name);
     }
 
     @Test(dataProvider = "scenarios", retryAnalyzer = RetryAnalyzer.class)
     public void runScenario(PickleWrapper pickleWrapper, FeatureWrapper featureWrapper) {
-        // the 'featureWrapper' parameter solely exists to display the feature file in a test report
+        // 'featureWrapper' parameter exists only to surface the feature in test reports.
         testNGCucumberRunner.runScenario(pickleWrapper.getPickle());
     }
 
-    @DataProvider(parallel = true)
+    /**
+     * Non-parallel data provider: scenarios inside a feature run sequentially in the same
+     * browser/lifecycle. Feature-level parallelism is achieved by TestNG instance scheduling,
+     * not by this provider.
+     */
+    @DataProvider(parallel = false)
     public Object[][] scenarios() {
-        return testNGCucumberRunner.provideScenarios();
+        Object[][] all = testNGCucumberRunner.provideScenarios();
+        if (featureUri == null) {
+            return all;
+        }
+        return Arrays.stream(all)
+                .filter(row -> ((PickleWrapper) row[0]).getPickle().getUri().equals(featureUri))
+                .toArray(Object[][]::new);
     }
 
     @AfterMethod(alwaysRun = true)
@@ -83,7 +152,19 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
 
     @AfterClass(alwaysRun = true)
     public void tearDownClass() {
-        testNGCucumberRunner.finish();
+        if (testNGCucumberRunner != null) {
+            testNGCucumberRunner.finish();
+        }
         get().afterTestSuite();
+    }
+
+    /** Readable per-instance label in TestNG reports. */
+    @Override
+    public String toString() {
+        if (featureUri == null) {
+            return "UITestRunner[all-features]";
+        }
+        String s = featureUri.toString();
+        return "UITestRunner[" + s.substring(s.lastIndexOf('/') + 1) + "]";
     }
 }
