@@ -738,10 +738,35 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I click on Authorized Person")
+    public void iClickOnAuthorizedPerson() throws Throwable {
+        By elementXpath =
+                By.xpath("//a[@id='DSTR_SA_Cond_Subject_AuthPersontab']");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I click on Add Authorized Person")
+    public void iClickOnAddAuthorizedPerson() throws Throwable {
+        By elementXpath =
+                By.xpath("//a[@id='DSTR_Add_AuthPerson_PopupDSTR_Insert_AuthPerson0']");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+        iWaitForProcessingEnd();
+    }
+
+
     @When("^I click on Edit for Behalf Info")
     public void iClickOnEditForBehalfInfo() throws Throwable {
         By elementXpath =
                 By.xpath("//tr[contains(@id,'DSTR_Subject_onBehalfrow0')]/td[contains(@class,'cell_DSTR_OnBehalf_Edit')]/a");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I click on Edit Behalf Addresses")
+    public void iClickOnEditBehalfAddresses() throws Throwable {
+        By elementXpath =
+                By.xpath("//tr[contains(@id,'DSTR_Subject_Addressrow0')]/td[contains(@class,'cell_DSTR_Edit_Linked_Address')]/a");
         waits.waitForElementToBeClickableAndClick(elementXpath);
         iWaitForProcessingEnd();
     }
@@ -757,7 +782,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click on Edit for Conductor Info")
     public void iClickOnEditForConductorInfo() throws Throwable {
         By elementXpath =
-                By.xpath("//tr[contains(@id,'DSTR_SA_Add_Conductor_Inforow0')]/td[contains(@class,'cell_DSTR_Edit_Conductor')]/a");
+                By.xpath("//tr[contains(@id,'DSTR_SA_Add_Conductor_Inforow1')]/td[contains(@class,'cell_DSTR_Edit_Conductor')]/a");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I click on Edit for Conductor Info Entity")
+    public void iClickOnEditForConductorInfoEntity() throws Throwable {
+        By elementXpath =
+                By.xpath("//tr[contains(@id,'DSTR_SA_Add_Conductor_Inforow1')]/td[contains(@class,'cell_DSTR_Edit_Conductor')]/a");
         waits.waitForElementToBeClickableAndClick(elementXpath);
         iWaitForProcessingEnd();
     }
