@@ -160,6 +160,58 @@ public class DatabaseStepDefs {
                         scenarioName, scenarioVariant)).isEqualTo(0);
     }
 
+    @Then("^I assert that data source check \"(.*)\" is active$")
+    public void iAssertThatDataSourceCheckIsActive(String checkName) {
+        assertThat(databaseDataHandler.checkIfGivenDataSourceCheckExistInDbAndItIsActive(checkName))
+                .isEqualTo(1);
+    }
+
+    @Then("^I assert that data source check \"(.*)\" is inactive$")
+    public void iAssertThatDataSourceCheckIsInactive(String checkName) {
+        assertThat(databaseDataHandler.checkIfGivenDataSourceCheckExistInDbAndItIsActive(checkName))
+                .isEqualTo(0);
+    }
+
+    @When("I change ww_latest_action_timestamp for closed alert for dpa purposes and set year {int}")
+    public void iChangeWwLatestActionTimestampForClosedAlertForDpaPurposesAndSetYear(int year) {
+        databaseDataHandler.updateWwLatestActionTimestampForClosedAlert(year);
+    }
+
+    @When("I change last_updated_timestamp for deleted associated party for dpa purposes and set year {int}")
+    public void iChangeLastUpdatedTimestampForDeletedAssociatedPartyForDpaPurposesAndSetYear(int year) {
+        databaseDataHandler.updateLastUpdatedTimestampForDeletedAssociatedParty(year);
+    }
+
+    @When("I change closed_timestamp for closed case for dpa purposes and set year {int}")
+    public void iChangeClosedTimestampForClosedCaseForDpaPurposesAndSetYear(int year) {
+        databaseDataHandler.updateClosedTimestampForClosedCase(year);
+    }
+
+    @When("I change latest_action_timestamp for Notification for dpa purposes and set year {int}")
+    public void iChangeLatestActionTimestampForNotificationForDpaPurposes(int year) {
+        databaseDataHandler.updateLatestActionTimestampForDeletedNotification(year);
+    }
+
+    @Then("I assert that there are records to remove for DPA for table {string}")
+    public void iAssertThatThereAreRecordsToRemoveForDpaForTable(String tableName) {
+        assertThat(databaseDataHandler.checkNumberOfRecordsForDpa(tableName)).isGreaterThan(0);
+    }
+
+    @Then("I assert that all records are successfully removed after DPA for table {string}")
+    public void iAssertThatAllRecordsAreSuccessfullyRemovedAfterDpaForTable(String tableName) {
+        assertThat(databaseDataHandler.checkNumberOfRecordsForDpa(tableName)).isEqualTo(0);
+    }
+
+    @When("I change latest_action_timestamp for Task for dpa purposes and set year {int}")
+    public void iChangeLatestActionTimestampForTaskForDpaPurposes(int year) {
+        databaseDataHandler.updateLatestActionTimestampForDeletedTask(year);
+    }
+
+    @When("I change closed_timestamp for closed minor group for dpa purposes and set year {int}")
+    public void iChangeClosedTimestampForClosedMinorGroupForDpaPurposesAndSetYear(int year) {
+        databaseDataHandler.updateClosedTimestampForClosedMinorGroup(year);
+    }
+
     @Given("I check if there are no undeleted calendar signals to proceed batch processing")
     public void iCheckIfThereAreNoUndeletedCalendarSignalsToProceedBatchProcessing() {
         assertThat(databaseDataHandler.getNumberUndeletedCalendarSignals()).isEqualTo(0);
@@ -197,6 +249,12 @@ public class DatabaseStepDefs {
         databaseDataHandler.iCheckAndStoreCurrentDayDateInDb();
     }
 
+    @Then("I assert that param value from batch process with name {string} is equal to endofday")
+    public void iAssertThatParamValueFromBatchProcessWithNameIsEqualToEndofday(String processName) {
+        assertThat(databaseDataHandler.getParamValueFromAcqGroupRunParamForGroupName(processName))
+                .isEqualTo(databaseDataHandler.getEndofdayFromCalendarSignal());
+    }
+
     //zurichonly
     @When("I run an sql script to change some flags for the purposes of screening process")
     public void iRunSqlScriptToChangeSomeFlagsForThePurposesOfBatchProcessing() {
@@ -208,6 +266,18 @@ public class DatabaseStepDefs {
         List<Map<String, String>> listOfValuesMaps = dataTable.asMaps(String.class, String.class);
         boolean result = testDataHandler.isExpectedAlertDataAndDataFromDbConsistent(listOfValuesMaps);
         assertWithMessage(scenarioDataContainer.getValue("finalMessage")).that(result).isTrue();
+    }
+
+    @Then("I assert that calendar_signal with name {string} has started for the currentday")
+    public void iAssertThatCalendarSignalWithNameHasStartedForTheCurrentDay(String calendarSignalName) {
+        assertThat(databaseDataHandler.getNumberOfCalendarSignalsWithNameForTheCurrentDay(calendarSignalName))
+                .isGreaterThan(0);
+    }
+
+    @Then("I assert that calendar_signal with name {string} has not started for the currentday")
+    public void iAssertThatCalendarSignalWithNameHasNotStartedForTheCurrentDay(String calendarSignalName) {
+        assertThat(databaseDataHandler.getNumberOfCalendarSignalsWithNameForTheCurrentDay(calendarSignalName))
+                .isEqualTo(0);
     }
 
     @Then("I verify data in DB for generated Batch alerts and store results")

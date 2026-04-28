@@ -1,34 +1,31 @@
 package com.netreveal.glue;
 
-//import com.netreveal.enums.DetectionTestData;
-
 import com.netreveal.support.*;
-import io.cucumber.datatable.DataTable;
-import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import io.restassured.response.Response;
-import org.apache.commons.io.FileUtils;
 import org.junit.Assert;
 
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.stream.Collectors;
 
 import static com.google.common.truth.Truth.assertWithMessage;
-import static org.hamcrest.Matchers.equalTo;
 
 public class RestApiStepDefs {
     private ScenarioDataContainer scenarioDataContainer;
     private TerminalCommandExecutor terminalCommandExecutor;
+    private SimpleSupport simpleSupport;
+    DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
     TestDataHandler testDataHandler = TestDataHandler.getInstance();
 
-    @When("I run script that sends messages from file {string} on {string} testing environment via REST API" + "to generate new Real Time Alerts")
-    public void iRunScriptThatSendsMessagesFromFileOnTestEnvViaRestApiToGenerateNewRealTimeAlerts(String messagesFile, String testingEnvironment) {
+    @When("I run script that sends messages from file {string} on {string} testing environment via REST API"
+            + "to generate new Real Time Alerts")
+    public void iRunScriptThatSendsMessagesFromFileOnTestEnvViaRestApiToGenerateNewRealTimeAlerts(
+            String messagesFile,
+            String testingEnvironment) {
         TerminalCommandExecutor terminalCommandExecutor = TerminalCommandExecutor.initTerminalCommandExecutor();
-        terminalCommandExecutor.runCommand("cmd.exe /c (cd testFiles/externalScripts) " + "&& (zurich_send_messages_via_rest.sh " + testingEnvironment + " " + messagesFile + ")");
+        terminalCommandExecutor.runCommand("cmd.exe /c (cd testFiles/externalScripts) "
+                + "&& (zurich_send_messages_via_rest.sh " + testingEnvironment + " " + messagesFile + ")");
     }
 
     @When("I send xml RT messages via REST API from file {string} and store Response Info")
@@ -47,7 +44,9 @@ public class RestApiStepDefs {
     public void iAssertThatResponseToRtMessagesSentIsAsExpected() {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         TestDataHandler testDataHandler = TestDataHandler.getInstance();
-        boolean result = testDataHandler.isApiResponseOfProcessedRtMessagesAsExpected(scenarioDataContainer.getMapOfMaps("rtMessagesDataFromFile"), scenarioDataContainer.getMapOfMaps("responseInfo"));
+        boolean result = testDataHandler.isApiResponseOfProcessedRtMessagesAsExpected(
+                scenarioDataContainer.getMapOfMaps("rtMessagesDataFromFile"),
+                scenarioDataContainer.getMapOfMaps("responseInfo"));
         assertWithMessage(scenarioDataContainer.getTestFinalMessage()).that(result).isTrue();
     }
 
@@ -56,92 +55,49 @@ public class RestApiStepDefs {
         testDataHandler.getAndStoreListOfHitOrNoHitFromResponseInfo();
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         if (!(expectedResponse.equalsIgnoreCase(scenarioDataContainer.getList("hitOrNotList").get(0)))) {
-            Assert.fail(String.format("Actual response is %s, but should be %s", scenarioDataContainer.getList("hitOrNotList").get(0), expectedResponse));
+            Assert.fail(String.format("Actual response is %s, but should be %s",
+                    scenarioDataContainer.getList("hitOrNotList").get(0), expectedResponse));
         }
     }
 
-    @When("I send json Caas messages via REST API from file {string} and validate success Response")
-    public void iSendJsonCaasMessagesViaRestApiFromFileAndValidateSuccessResponse(String messagesFileName) {
-        if (messagesFileName == null || messagesFileName.isEmpty()) {
-            System.out.println("API is already processed in previous steps.");
-        } else {
-            RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
-            String strResponse = restApiOperations.sendCaaSMessagesFileViaRestAssuredAndGetResponse(messagesFileName);
-            System.out.println(strResponse);
-            scenarioDataContainer = ScenarioDataContainer.getInstance();
-            scenarioDataContainer.putValue("caasResponseInfo", strResponse);
-            if (!strResponse.contains("200")) {
-                Assert.fail("Message does not have 200 in Response");
+    @Then("I assert that expected responses are equal to responses from message after sending WLM Subject message")
+    public void iAssertThatExpectedResponsesAreEqualToResponsesFromMessageAfterSendingWlmSubjectMessage() throws Exception {
+        testDataHandler.getAndStoreListOfHitOrNoHitFromResponseInfo();
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        simpleSupport = new SimpleSupport();
+        List<String[]> errorMessages = new ArrayList<>();
+        List<String> expectedResponses = scenarioDataContainer.getMapOfMaps("rtMessagesDataFromFile").values()
+                .stream().map(dataMap -> dataMap.get("expected_response")).collect(Collectors.toList());
+        List<String> ids = scenarioDataContainer.getMapOfMaps("rtMessagesDataFromFile").values().stream().map(
+                dataMap -> dataMap.get("subject_id")).collect(Collectors.toList());
+        List<String> actualResponses = scenarioDataContainer.getList("hitOrNotList");
+        String errorText = "";
+
+        if ((expectedResponses.size() != actualResponses.size()) && (actualResponses.size() != ids.size())) {
+            Assert.fail("Sizes of lists are not equal: \n"
+                    + "Expected responses size: " + expectedResponses.size()
+                    + "\nActual responses size: " + actualResponses.size()
+                    + "\nIds size: " + ids.size() + "\n");
+        }
+
+        for (int i = 0; i < expectedResponses.size(); i++) {
+            if (expectedResponses.get(i).equals("NOHIT") && databaseDataHandler
+                    .isExpectedCheckHittedForAnAlert(ids.get(i))) {
+                errorText = "Desired check was hitted and it shouldn't be (NOHIT expected)";
+                errorMessages.add(new String[]{ids.get(i), expectedResponses.get(i), actualResponses.get(i),
+                        errorText});
+            }
+            if (expectedResponses.get(i).equals("HIT") && !(databaseDataHandler
+                    .isExpectedCheckHittedForAnAlert(ids.get(i)))) {
+                errorText = "Desired check was not hitted and it should be (HIT expected)";
+                errorMessages.add(new String[]{ids.get(i), expectedResponses.get(i), actualResponses.get(i),
+                        errorText});
             }
         }
-
-    }
-
-    /*  @Given("I prepare request for detection {string}")
-      public void iPrepareRequestForDetection(String detectionTestDataEnumName) {
-          DetectionTestData testCase = DetectionTestData.valueOf(detectionTestDataEnumName);
-          String requestJson = testCase.toRequestJson().toString();
-          ScenarioDataContainer.getInstance().putValue("requestBody", requestJson);
-      }*/
-    @When("I send post request to caas API endpoint")
-    public void iSendPostRequestToCaasApi() {
-        RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
-        restApiOperations.sendPostRequestToProcessCaasMessage(ScenarioDataContainer.getInstance().getValue("requestBody"));
-    }
-
-    @When("I validate status code is {string}")
-    public void iValidateStatusCode(String statusCode) {
-        Assert.assertEquals(Integer.parseInt(statusCode), ScenarioDataContainer.getInstance().getRestAssuredResponse("response").getStatusCode());
-    }
-
-    /*    @When("I created live monitoring alert using caas api")
-        public void iCreateLiveMonitoringAlert() {
-            iPrepareRequestForDetection("MSG_HF1");
-            iSendPostRequestToCaasApi();
-            iValidateStatusCode("200");
-        }*/
-    @Given("I prepare request for wlm payment screening detection for field {string} with value {string}")
-    public void iPrepareRequestForWlmPaymentScreeningDetection(String field, String value) throws IOException {
-        String template = FileUtils.readFileToString(new java.io.File("testFiles/detactionRequest/Wlm_Payment_Screening.txt"), StandardCharsets.UTF_8);
-        String uniqueSuffix = "QA3_" + UUID.randomUUID().toString().replace("-", "").substring(0, 8);
-        String requestBody = template.replaceAll("QA3_327", uniqueSuffix);
-        requestBody = requestBody.replace("valueName", value);
-        requestBody = requestBody.replace("fieldName", field);
-        ScenarioDataContainer.getInstance().putValue("requestBody", requestBody);
-        ScenarioDataContainer.getInstance().putValue("paymentId", "VISA_" + uniqueSuffix);
-    }
-
-    @When("I assert that status for alert type {string} is {string} in response")
-    public void iValidatePaymentStatusIsRejected(String alertType, String expectedStatus) {
-        Response response = ScenarioDataContainer.getInstance().getRestAssuredResponse("response");
-        String alertTypeStatus = String.format("screeningResult.find { it.Type == '%s' }.status", alertType);
-        response.then().body(alertTypeStatus, equalTo(expectedStatus));
-    }
-
-    @Given("I create alert for payment screening detection using caas api with field {string} and value {string}")
-    public void iCreatePaymentScreeningAlert(String fieldName, String value) throws IOException {
-        if (ScenarioDataContainer.getInstance().getValue("paymentId") == null) {
-            iPrepareRequestForWlmPaymentScreeningDetection(fieldName, value);
-            iSendPostRequestToCaasApi();
-            iValidateStatusCode("200");
-            iValidatePaymentStatusIsRejected("Payment", "REJECTED");
+        if (!errorMessages.isEmpty()) {
+            String[] headerColumns = {"message id/subject_id", "expected response", "actual response", "error message"};
+            Assert.fail("There is a mismatch between expected responses and actual ones: \n"
+                    + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
         }
     }
-
-    @Given("I prepare request for live monitoring screening detection:")
-    public void iPrepareRequestForLiveMonitoringScreeningDetection(DataTable dataTable) throws IOException {
-        String requestBody = FileUtils.readFileToString(new java.io.File("testFiles/detactionRequest/Live_Monitoring_Screening.txt"), StandardCharsets.UTF_8);
-        List<Map<String, String>> fields = dataTable.asMaps(String.class, String.class);
-        for (Map<String, String> field : fields) {
-            String fieldName = field.get("fieldName");
-            String expectedValue = field.get("expectedValue");
-            requestBody = requestBody.replaceAll(fieldName, expectedValue);
-        }
-        String uniquePaymentId = UUID.randomUUID().toString().replace("-", "").substring(0, 8);
-        requestBody = requestBody.replace("uniquePaymentId", uniquePaymentId);
-        ScenarioDataContainer.getInstance().putValue("requestBody", requestBody);
-        ScenarioDataContainer.getInstance().putValue("paymentId", "PAYID-" + uniquePaymentId);
-
-    }
-
 }

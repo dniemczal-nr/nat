@@ -1,7 +1,10 @@
 package com.util;
 
 public class Constants {
+
+    public static final String propertyFileKey = "prop.file";
     public static final String appHostnameKey = "application.hostname";
+    public static final int BATCHWATCH_TIMEOUT_SECONDS = 1200;
     public static final String appPortKey = "application.port";
     public static final String appTestEnvironmentKey = "application.environment";
     public static final String jenkinsBuildInfoKey = "jenkins.buildInfo";
@@ -109,6 +112,9 @@ public class Constants {
     public static final String sAcquisitionDoneFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/done";
     public static final String sAcquisitionBadFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/bad";
     public static final String sBatchTestFilesFolderPath = sTestDataFolderPath + "/batch";
+    public static final String sAquisitionFeedbackFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath
+            + "feedback";
+    public static final String sBatchServerPassword = "batchServerPassword";
     public static final String sEnvironmentDependentDataFolderPath = sTestDataFolderPath + "/environmentDependentData";
     public static final String sInsuranceAmlDetectionFolderPath = "/amlDetection/insuranceAmlDetection";
 
@@ -119,6 +125,7 @@ public class Constants {
     public static final String sRealTimeMessagesFolderPath = sTestDataFolderPath + "/realTimeMessages";
     public static final String sCaasMessagesFolderPath = sTestDataFolderPath + "/caasMessages";
     public static final String sSqlQueriesFolderPath = sTestDataFolderPath + "/sqlQueries";
+    public static final String sBatchwatchTestFilesFolderPath = sTestDataFolderPath + "/batchwatch";
 
     //ENVIRONMENT DEPENDENT DATA
     public static final String sTestDataAcquisitionFolderPath = "/testDataAcquisition";
@@ -143,12 +150,30 @@ public class Constants {
     public static final String sWlmHoOutputOneQueueName = "wlmHoOutputOneQueueName";
     public static final String sMqChannel = "mqChannel";
     public static final String sQManager = "qManager";
+    public static final String sCustomerInputQueueName = "customerInputQueueName";
+    public static final String sWlmImiCibInputQueueName = "wlmImiCibInputQueueName";
+    public static final String sWlmImiCibInputIsoQueueName = "wlmImiCibInputIsoQueueName";
+    public static final String sWlmImiCibOutputOneIsoQueueName = "wlmImiCibOutputOneIsoQueueName";
+    public static final String sWlmImiCibOutputTwoIsoQueueName = "wlmImiCibOutputTwoIsoQueueName";
+    public static final String sWlmHoInputQueueName = "wlmHoInputQueueName";
+    public static final String sWlmImiCibOutputTwoQueueName = "wlmImiCibOutputTwoQueueName";
+    public static final String sCusSloOneQueueName = "cusSloOneQueueName";
+    public static final String sAccountTemplateBatch = "_ACC|_ACC|_ACC||ACTIVE|D|EUR|20200531||1666.65||||000003|EMPLOYEE_ID||||||||||||||||||||||||||||||||||||||||||||||||||||||||||20200830||\n";
+    public static final String sCusRomOneQueueName = "cusRomOneQueueName";
     public static final String sMqUserId = "mqUserId";
     public static final String sMqUserPassword = "mqUserPassword";
     public static final String sMqServerHost = "mqServerHost";
-    public static final String sWlmImiCibInputQueueName = "wlmImiCibInputQueueName";
     public static final String sAppTestEnvironment = "application.environment";
     public static final String sApplicationHostName = "application.hostname";
-    public static final int DEFAULT_WAIT_INTERVAL_IN_SECONDS = 30;
-
+    public static final int DEFAULT_WAIT_INTERVAL_IN_SECONDS = 6;
+    public static String sMxMessageEnvelope =
+            "<Message>\n"
+                    + "    <Id>idplaceholder</Id>\n"
+                    + "    <Type>SWIFT-MX</Type>\n"
+                    + "    <Sequence>WLMAGS_GenericTransaction_RT_JMS</Sequence>\n"
+                    + "    <Data><![CDATA[\n"
+                    + "    QWERTY\n"
+                    + "    ]]>\n"
+                    + "    </Data>\n"
+                    + "</Message>\n";
 }

@@ -66,16 +66,26 @@ public class Config {
         return value;
     }
 
+    public static String getProperty(String s) {
+        return getProperty(s, false);
+    }
+
     public static String getLoginURL() {
-        String loginURL = "http://" + getAppHostName() + ":" + getAppPort() + appsLoginURL;
+        String loginURL = (Config.getProjectName().contains("SAAS")) ? "https://" + getAppHostName() + appsLoginURL
+                :  "http://" + getAppHostName() + ":" + getAppPort() + appsLoginURL;
         System.out.println("Login URL: " + loginURL);
         return loginURL;
     }
 
     public static String getLogoutURL() {
-        String logoutURL = "http://" + getAppHostName() + ":" + getAppPort() + appsLogoutURL;
+        String logoutURL = (Config.getProjectName().contains("SAAS")) ? "https://" + getAppHostName() + appsLogoutURL
+                :  "http://" + getAppHostName() + ":" + getAppPort() + appsLoginURL;
         System.out.println("Logout URL: " + logoutURL);
         return logoutURL;
+    }
+
+    public static String getBatchServerPassword() {
+        return getProperty(sBatchServerPassword, false);
     }
 
     public static String getAcquisitionFolderOnBatchServerPath() {
@@ -96,6 +106,14 @@ public class Config {
 
     public static String getAcquisitionWaitingFolderOnBatchServerPath() {
         return sAcquisitionWaitingFolderOnBatchServerPath;
+    }
+
+    public static String getBatchwatchTestFilesFolderPath() {
+        return sBatchwatchTestFilesFolderPath;
+    }
+
+    public static String getAcquisitionFeedbackFolderOnBatchServerPath() {
+        return sAquisitionFeedbackFolderOnBatchServerPath;
     }
 
     public static String getDetectionTestFilesPath() {
@@ -148,10 +166,6 @@ public class Config {
 
     public static String getRealTimeMessagesFolderPath() {
         return getEnvironmentFolderPath() + sRealTimeMessagesFolderPath;
-    }
-
-    public static String getCaasMessagesFolderPath() {
-        return sCaasMessagesFolderPath;
     }
 
     public static String getStandardListsFolderPath() {
@@ -250,14 +264,6 @@ public class Config {
         return getProperty(sRestApiPassword, false);
     }
 
-    public static String getRestCaasApiLoginName() {
-        return getProperty(sRestCaasApiLoginName, false);
-    }
-
-    public static String getRestCaasApiPassword() {
-        return getProperty(sRestCaasApiPassword, false);
-    }
-
     public static String getRestApiEnvironment() {
         return getProperty(sRestApiPassword, false);
     }
@@ -269,15 +275,6 @@ public class Config {
 
     public static String getRestApiUrlToProcessRtMessage() {
         return getProperty(sRestApiUrlToProcessRtMessage, false);
-    }
-
-    public static String getRestCaasApiUrlToGetToken() {
-        return getProperty(sRestCaasApiUrlToGetToken, false);
-
-    }
-
-    public static String getRestCaasApiUrlToProcessRtMessage() {
-        return getProperty(sRestCaasApiUrlToProcessRtMessage, false);
     }
 
     public static String getAppHostName() {
@@ -449,8 +446,28 @@ public class Config {
         return getProperty(sMqServerHost, false);
     }
 
-    public static String getMqPort() {
-        return getProperty(sMqPort, false);
+    public static String getWlmImiCibInputQueueName() {
+        return null;
+    }
+
+    public static String getWlmImiCibInputIsoQueueName() {
+        return null;
+    }
+
+    public static String getWlmImiCibOutputOneIsoQueueName() {
+        return null;
+    }
+
+    public static String getWlmImiCibOutputTwoIsoQueueName() {
+        return null;
+    }
+
+    public static String getWlmHoInputQueueName() {
+        return null;
+    }
+
+    public static String getCusSloOneQueueName() {
+        return null;
     }
 
     public static String getWlmImiCibOutputOneQueueName() {
@@ -477,7 +494,11 @@ public class Config {
         return getProperty(sMqUserPassword, false);
     }
 
-    public static String getWlmImiCibInputQueueName() {
-        return getProperty(sWlmImiCibInputQueueName, false);
+    public static String getMqPort() {
+        return null;
+    }
+
+    public static String getMessageEnvelope() {
+        return null;
     }
 }
