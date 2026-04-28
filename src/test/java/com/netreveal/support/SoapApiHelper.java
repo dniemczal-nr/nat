@@ -120,6 +120,9 @@ public class SoapApiHelper {
             if (ids.isEmpty()) {
                 ids = extractTrxIdsFromPipeDelimited(message);
             }
+            if (ids.isEmpty()) {
+                ids = extractTrxIdsFromPropertyBlock(message);
+            }
         } catch (Exception e) {
             System.err.println("Warning: Could not extract trxIds from response for "
                     + fileNameHint + ": " + e.getMessage());
@@ -140,6 +143,26 @@ public class SoapApiHelper {
             String[] parts = line.trim().split("\\|");
             if (parts.length >= 8 && "trxId".equalsIgnoreCase(parts[parts.length - 2])) {
                 ids.add(parts[parts.length - 1]);
+            }
+        }
+        return ids;
+    }
+
+    /**
+     * Extracts transaction IDs from the XML property-block format used by RT2 responses.
+     * Looks for {@code <key><![CDATA[WlmGroupTransactionId]]></key>} followed by a value element.
+     */
+    public static List<String> extractTrxIdsFromPropertyBlock(String message) {
+        List<String> ids = new ArrayList<>();
+        Pattern pattern = Pattern.compile(
+                "<key><!\\[CDATA\\[WlmGroupTransactionId]]></key>\\s*<value><!\\[CDATA\\[([^]]+)]]></value>",
+                Pattern.CASE_INSENSITIVE);
+        Matcher matcher = pattern.matcher(message);
+        while (matcher.find()) {
+            String id = matcher.group(1).trim();
+            if (!id.isEmpty() && !ids.contains(id)) {
+                ids.add(id);
+                System.out.println("DEBUG: Extracted WlmGroupTransactionId: " + id);
             }
         }
         return ids;
