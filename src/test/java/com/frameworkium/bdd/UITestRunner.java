@@ -6,12 +6,15 @@ import org.apache.logging.log4j.Logger;
 import org.testng.ITestResult;
 import org.testng.annotations.*;
 
+import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Method;
 import java.net.URI;
 import java.nio.file.*;
 import java.util.Arrays;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -43,6 +46,14 @@ import static com.frameworkium.core.ui.UITestLifecycle.get;
 public class UITestRunner extends AbstractTestNGCucumberTests {
     private static final Logger logger = LogManager.getLogger();
     private static final String FEATURES_ROOT = "src/test/resources/features";
+
+    /** Allure results dir Frameworkium writes environment.properties into. */
+    private static final String ALLURE_RESULTS_DIR =
+            System.getProperty("allure.results.directory", "target/allure-results");
+
+    /** Guards so suite-level lifecycle hooks fire exactly once across parallel instances. */
+    private static final AtomicBoolean SUITE_STARTED = new AtomicBoolean(false);
+    private static final AtomicInteger LIVE_INSTANCES = new AtomicInteger(0);
 
     private TestNGCucumberRunner testNGCucumberRunner;
     private final ThreadLocal<String> scenarioName = new ThreadLocal<>();
@@ -87,9 +98,26 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
 
     @BeforeClass(alwaysRun = true)
     public void setUpClass() {
+        // Pre-create the Allure results dir on every instance — cheap, idempotent, and
+        // protects Frameworkium's AllureProperties.save() against missing parent dir
+        // (FileNotFoundException on Jenkins after `mvn clean`).
+        ensureAllureResultsDir();
+
+        LIVE_INSTANCES.incrementAndGet();
         testNGCucumberRunner = new TestNGCucumberRunner(this.getClass());
-        // Each parallel instance starts its own UI lifecycle => its own Grid browser session.
-        get().beforeSuite();
+
+        // Frameworkium's beforeSuite() is global state; with parallel=instances we must call
+        // it exactly once across all UITestRunner instances in this JVM.
+        if (SUITE_STARTED.compareAndSet(false, true)) {
+            get().beforeSuite();
+        }
+    }
+
+    private static void ensureAllureResultsDir() {
+        File dir = new File(ALLURE_RESULTS_DIR);
+        if (!dir.exists() && !dir.mkdirs() && !dir.exists()) {
+            logger.warn("Could not create Allure results directory: {}", dir.getAbsolutePath());
+        }
     }
 
     @BeforeMethod(alwaysRun = true)
@@ -155,7 +183,18 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
         if (testNGCucumberRunner != null) {
             testNGCucumberRunner.finish();
         }
-        get().afterTestSuite();
+        // Only the LAST finishing instance triggers the suite-level Allure flush, mirroring
+        // the single beforeSuite() call. This avoids N concurrent writes to
+        // target/allure-results/environment.properties (the cause of the Jenkins
+        // FileNotFoundException stack trace).
+        if (LIVE_INSTANCES.decrementAndGet() == 0) {
+            ensureAllureResultsDir();
+            try {
+                get().afterTestSuite();
+            } catch (Exception ex) {
+                logger.warn("Suite-level afterTestSuite() failed: {}", ex.getMessage(), ex);
+            }
+        }
     }
 
     /** Readable per-instance label in TestNG reports. */
