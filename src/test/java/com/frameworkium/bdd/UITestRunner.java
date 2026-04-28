@@ -7,14 +7,12 @@ import org.testng.ITestResult;
 import org.testng.annotations.*;
 
 import java.io.File;
-import java.io.IOException;
 import java.lang.reflect.Method;
 import java.net.URI;
-import java.nio.file.*;
 import java.util.Arrays;
-import java.util.List;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
+import java.util.Comparator;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 import static com.frameworkium.core.ui.UITestLifecycle.get;
 
@@ -43,7 +41,6 @@ import static com.frameworkium.core.ui.UITestLifecycle.get;
         glue = {"com.netreveal.glue", "com.hook"})
 public class UITestRunner extends AbstractTestNGCucumberTests {
     private static final Logger logger = LogManager.getLogger();
-    private static final String FEATURES_ROOT = "src/test/resources/features";
 
     /** Allure results dir Frameworkium writes environment.properties into. */
     private static final String ALLURE_RESULTS_DIR =
@@ -66,28 +63,44 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
     }
 
     /**
-     * Discovers every {@code *.feature} file under {@link #FEATURES_ROOT} and produces one
-     * runner instance per feature. TestNG schedules those instances in parallel according to
-     * the suite XML ({@code parallel="instances"} + {@code thread-count="4"}).
+     * Discovers feature files that contain scenarios matching the active Cucumber filter
+     * ({@code -Dcucumber.filter.tags=...} plus the tags declared in {@link CucumberOptions})
+     * and produces ONE runner instance per such feature.
+     *
+     * <p>Pre-filtering here is critical: without it, TestNG would create an instance for
+     * every {@code .feature} file in the repo, each instance would run {@code @BeforeClass}
+     * (opening a Selenium Grid session via {@code UITestLifecycle.beforeSuite()}) only to
+     * find an empty data provider and immediately tear down. That manifests as a flood of
+     * "Detected dialect: W3C" handshakes with no test ever running.</p>
      */
     @Factory
     public static Object[] createPerFeatureInstances() {
-        Path root = Paths.get(FEATURES_ROOT);
-        if (!Files.isDirectory(root)) {
-            return new Object[]{new UITestRunner()};
-        }
-        try (Stream<Path> walk = Files.walk(root)) {
-            List<UITestRunner> instances = walk
-                    .filter(Files::isRegularFile)
-                    .filter(p -> p.getFileName().toString().endsWith(".feature"))
-                    .sorted()
-                    .map(p -> new UITestRunner(p.toAbsolutePath().toUri()))
-                    .collect(Collectors.toList());
-            return instances.isEmpty()
-                    ? new Object[]{new UITestRunner()}
-                    : instances.toArray();
-        } catch (IOException e) {
-            throw new IllegalStateException("Unable to scan features directory: " + root, e);
+        TestNGCucumberRunner discovery = new TestNGCucumberRunner(UITestRunner.class);
+        try {
+            Object[][] pickles = discovery.provideScenarios();
+            // Preserve discovery order so reports are deterministic.
+            Set<URI> featuresWithScenarios = new LinkedHashSet<>();
+            for (Object[] row : pickles) {
+                featuresWithScenarios.add(((PickleWrapper) row[0]).getPickle().getUri());
+            }
+            if (featuresWithScenarios.isEmpty()) {
+                logger.warn("No scenarios match the current Cucumber filter "
+                        + "(cucumber.filter.tags='{}'). No UI runner instances will be created.",
+                        System.getProperty("cucumber.filter.tags", ""));
+                // Returning an empty array tells TestNG there is nothing to run for this
+                // class instead of falling back to a no-op session-opening instance.
+                return new Object[0];
+            }
+            logger.info("Feature-level parallel run: {} feature(s) with matching scenarios.",
+                    featuresWithScenarios.size());
+            return featuresWithScenarios.stream()
+                    .sorted(Comparator.comparing(URI::toString))
+                    .map(UITestRunner::new)
+                    .toArray();
+        } finally {
+            try {
+                discovery.finish();
+            } catch (Exception ignored) { /* discovery-only runner; nothing to flush */ }
         }
     }
 
