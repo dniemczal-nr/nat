@@ -80,7 +80,7 @@ Feature: SSSMP1VUIO-2093-Verify User Productivity Command and Control Report
     And I click button with label: "sys_cc_report_summary_view_sectionsys_cc_report_summary_export_button1"
     And I wait for end of the processing
     And I assert that I can see any element with the following ids
-      | sectionContent-section1986                |
+      | sectionContent-sys_cc_report_summary_view_section |
     And I click on link with text: "Detailed View"
     And I click button with label: "sys_cc_report_detailed_view_sectionsys_cc_report_detail_export_button1"
     And I wait for end of the processing
