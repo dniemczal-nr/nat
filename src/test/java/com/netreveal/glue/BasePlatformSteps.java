@@ -247,4 +247,97 @@ public class BasePlatformSteps {
             throw new RuntimeException(e);
         }
     }
+
+    @Then("I verify the following user groups exist")
+    public void iVerifyTheFollowingUserGroupsExist(DataTable dataTable) {
+        String queryTemplate = """
+                SELECT count(1) as PASSED from GROUPS
+                where name = '%s'
+                and deleted <> 'Y'
+                """;
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        AtomicBoolean passed = new AtomicBoolean(true);
+        dataTable.asMaps().forEach(row -> {
+            String groupName = row.get("Group");
+            String query = String.format(queryTemplate, groupName);
+            int count = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query,
+                    "PASSED"));
+            if (count == 1) {
+                logger.info("Group with name %s exists in the database.".formatted(groupName));
+            } else {
+                passed.set(false);
+                logger.error("Group with name %s does NOT exist in the database.".formatted(groupName));
+            }
+        });
+        if (passed.get()) {
+            logger.info("All groups from the data table exist in the database.");
+        } else {
+            logger.error("Some groups from the data table do NOT exist in the database.");
+            throw new AssertionError("Group verification failed. Check logs for details.");
+        }
+    }
+
+    @Then("I verify the user groups configuration")
+    public void iVerifyTheUserGroupsConfiguration(DataTable dataTable) {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        AtomicBoolean passed = new AtomicBoolean(true);
+        dataTable.asMaps().forEach(row -> {
+            String groupName = row.get("Group");
+            String expectedRole = row.get("Role");
+            String expectedDomain = row.get("Domain");
+            String expectedOrgUnit = row.get("Organization Unit");
+            String expectedEmail = row.get("Email");
+
+            String query = """
+                        SELECT g.name as group_name, d.name as domain_name, org.name as orgunit_name, r.name as role_name, g.email_address as email
+                        FROM GROUPS g
+                        LEFT JOIN grp_org_dom_role_relations rel ON rel.group_id = g.id
+                        LEFT JOIN roles r ON rel.role_id = r.id
+                        LEFT JOIN domains d ON rel.domain_id = d.id
+                        LEFT JOIN organization_units org ON rel.organization_id = org.id
+                        WHERE g.name = '%s' AND g.deleted <> 'Y'
+                    """.formatted(groupName);
+            try (ResultSet rs = databaseDataHandler.executeQueryAndGetResultSet(query)) {
+                boolean found = false;
+                while (rs.next()) {
+                    String actualRole = rs.getString("role_name");
+                    String actualDomain = rs.getString("domain_name");
+                    String actualOrgUnit = rs.getString("orgunit_name");
+                    String actualEmail = rs.getString("email");
+                    logger.debug("""
+                                 Checking group '%s' with role '%s', domain '%s', org unit '%s' and email '%s'
+                                 against expected role '%s', domain '%s', org unit '%s' and email '%s'
+                                 """.formatted(groupName, actualRole, actualDomain, actualOrgUnit, actualEmail, expectedRole,
+                                         expectedDomain, expectedOrgUnit, expectedEmail));
+
+                    boolean roleMatch =
+                            expectedRole == null || expectedRole.isBlank() || expectedRole.equals(actualRole);
+                    boolean domainMatch =
+                            expectedDomain == null || expectedDomain.isBlank() || expectedDomain.equals(actualDomain);
+                    boolean orgUnitMatch =
+                            expectedOrgUnit == null || expectedOrgUnit.isBlank() || expectedOrgUnit.equals(actualOrgUnit);
+                    boolean emailMatch =
+                            expectedEmail == null || expectedEmail.isBlank() || expectedEmail.equals(actualEmail);
+
+                    if (roleMatch && domainMatch && orgUnitMatch && emailMatch) {
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found) {
+                    passed.set(false);
+                    logger.error("Configuration mismatch for group: %s".formatted(groupName));
+                }
+            } catch (Exception e) {
+                passed.set(false);
+                logger.error("Error checking configuration for group: %s".formatted(groupName), e);
+            }
+        });
+        if (passed.get()) {
+            logger.info("All group configurations from the data table match the database.");
+        } else {
+            logger.error("Some group configurations from the data table do NOT match the database.");
+            throw new AssertionError("Group configuration verification failed. Check logs for details.");
+        }
+    }
 }
