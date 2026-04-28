@@ -13,8 +13,6 @@ import java.net.URI;
 import java.nio.file.*;
 import java.util.Arrays;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -51,9 +49,6 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
     private static final String ALLURE_RESULTS_DIR =
             System.getProperty("allure.results.directory", "target/allure-results");
 
-    /** Guards so suite-level lifecycle hooks fire exactly once across parallel instances. */
-    private static final AtomicBoolean SUITE_STARTED = new AtomicBoolean(false);
-    private static final AtomicInteger LIVE_INSTANCES = new AtomicInteger(0);
 
     private TestNGCucumberRunner testNGCucumberRunner;
     private final ThreadLocal<String> scenarioName = new ThreadLocal<>();
@@ -103,14 +98,12 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
         // (FileNotFoundException on Jenkins after `mvn clean`).
         ensureAllureResultsDir();
 
-        LIVE_INSTANCES.incrementAndGet();
         testNGCucumberRunner = new TestNGCucumberRunner(this.getClass());
 
-        // Frameworkium's beforeSuite() is global state; with parallel=instances we must call
-        // it exactly once across all UITestRunner instances in this JVM.
-        if (SUITE_STARTED.compareAndSet(false, true)) {
-            get().beforeSuite();
-        }
+        // UITestLifecycle is THREAD-LOCAL: every TestNG worker thread must initialise its
+        // own driver/session here, otherwise scenarios on the other threads will hang
+        // waiting for state that was only created on the first instance's thread.
+        get().beforeSuite();
     }
 
     private static void ensureAllureResultsDir() {
@@ -178,22 +171,24 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
         }
     }
 
+    /** Serialises the Allure environment.properties write done inside afterTestSuite(). */
+    private static final Object ALLURE_WRITE_LOCK = new Object();
+
     @AfterClass(alwaysRun = true)
     public void tearDownClass() {
         if (testNGCucumberRunner != null) {
             testNGCucumberRunner.finish();
         }
-        // Only the LAST finishing instance triggers the suite-level Allure flush, mirroring
-        // the single beforeSuite() call. This avoids N concurrent writes to
-        // target/allure-results/environment.properties (the cause of the Jenkins
-        // FileNotFoundException stack trace).
-        if (LIVE_INSTANCES.decrementAndGet() == 0) {
-            ensureAllureResultsDir();
-            try {
+        // afterTestSuite() closes this thread's driver AND writes target/allure-results/
+        // environment.properties. The FileOutputStream there is not thread-safe across
+        // parallel instances, so serialise the call. The directory is pre-created above.
+        try {
+            synchronized (ALLURE_WRITE_LOCK) {
+                ensureAllureResultsDir();
                 get().afterTestSuite();
-            } catch (Exception ex) {
-                logger.warn("Suite-level afterTestSuite() failed: {}", ex.getMessage(), ex);
             }
+        } catch (Exception ex) {
+            logger.warn("afterTestSuite() failed: {}", ex.getMessage(), ex);
         }
     }
 
