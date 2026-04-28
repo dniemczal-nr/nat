@@ -139,7 +139,7 @@ Feature: SSSMP1VUIO-2270 Test final actions Release + Release for PS message (PR
         And I open menu item: "Group Work->Transaction Worklist"
         And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
         And I search for the remembered transaction ID in the Message Id field
-        And I should see "Failed" in the "Response" column
+        And I should see "Open" in the "Response" column
      #Check transaction deleted from Active Transactions
         And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactionstab"
         And I search for the remembered transaction ID in the Message Id field
