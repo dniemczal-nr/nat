@@ -16,6 +16,7 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
       | Date From | 01/02/2026 |
+      | Type/Sub-Type | Transaction Filtering |
     And I filter the results by "Payment ID" column with "" value
     And I filter results by "Transaction Filtering" in typeSubType dropdown
     And I select the first available alert on My Alerts Page
@@ -50,6 +51,7 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
       | Date From | 01/02/2026 |
+      | Type/Sub-Type | Transaction Filtering |
     And I filter the results by "Payment ID" column with "" value
     And I filter results by "Transaction Filtering" in typeSubType dropdown
     And I select the first available alert on My Alerts Page
@@ -84,6 +86,7 @@ Feature: Verify WLM Payment Screening Alert workflows
       And I am providing and submitting a search criteria in WLM view on All Alerts:
         | field     | value      |
         | Date From | 01/02/2026 |
+        | Type/Sub-Type | Transaction Filtering |
       And I filter the results by "Payment ID" column with "" value
       And I filter results by "Transaction Filtering" in typeSubType dropdown
       And I select the first available alert on My Alerts Page
@@ -121,6 +124,7 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
       | Date From | 01/02/2026 |
+      | Type/Sub-Type | Transaction Filtering |
     And I filter the results by "Payment ID" column with "" value
     And I filter results by "Transaction Filtering" in typeSubType dropdown
     And I select the first available alert on My Alerts Page
@@ -149,6 +153,7 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
       | Date From | 01/02/2026 |
+      | Type/Sub-Type | Transaction Filtering |
     And I filter the results by "Payment ID" column with "" value
     And I filter results by "Transaction Filtering" in typeSubType dropdown
     And I select the first available alert on My Alerts Page
