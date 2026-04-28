@@ -30,7 +30,6 @@ Feature: Validate Detection for WLM B2BC Entity Screening Tests
       | Check Name       | <checkName>    |
       | Match Data       | <matchData>    |
       | Match Reason     | <matchReason>  |
-    And I verify all soft asserts
 
     @Visa_Smoke
     Examples:

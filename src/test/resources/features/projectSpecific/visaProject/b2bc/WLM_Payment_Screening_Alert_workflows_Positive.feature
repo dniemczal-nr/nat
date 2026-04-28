@@ -6,6 +6,7 @@ Feature: Verify WLM Payment Screening Alert workflows
 
   Background:
     Given I open NetReveal Environment
+
   @Outline_WlmPs1_A
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
     Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"

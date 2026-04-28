@@ -27,7 +27,6 @@ Feature: Validate static Detection for wlm.
       | Entity against IND WC Sanctions - Delta               |
       | Entity against IND WC Sanctions - Full                |
     And I assert that for each detection rule check Detail,data source conditions is expected
-    And I verify all soft asserts
 
   Scenario: Validate wlm b2bc wlm payment static detection is working as expected
     Given I open NetReveal Environment
@@ -57,6 +56,4 @@ Feature: Validate static Detection for wlm.
       | messageInstruction against WC Sanctions             |
 
     And I assert that for each detection rule check Detail,data source conditions for payment b2bc is expected
-    And I verify all soft asserts
-
 

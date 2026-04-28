@@ -5,8 +5,8 @@ Feature: Verify alert workflow for entity Screening for b2bc workflow.
 
   Background:
     Given I open NetReveal Environment
-  @Outline_WlmEs1_A
 
+  @Outline_WlmEs1_A
   Scenario Outline: Verify alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
     Given  I created a entity alert using caas api with following details:
       | fieldName        | expectedValue   |
@@ -32,7 +32,6 @@ Feature: Verify alert workflow for entity Screening for b2bc workflow.
     Then I assert that following reason: "<reason>" is present on Alert Audit Log page
     And I assert that following from status: "<fromStatus>" is present on Alert Audit Log page
     And I assert that following to status: "<toStatus>" is present on Alert Audit Log page
-    And I am logging out
 
     Examples:
       | jiraId     | user            | fromStatus              | toStatus                | reason                                                                                         | outcome                            | documentAttached | assignedUser |
@@ -239,7 +238,6 @@ Feature: Verify alert workflow for entity Screening for b2bc workflow.
     Then I assert that following reason: "<reason>" is present on Alert Audit Log page
     And I assert that following from status: "<fromStatus>" is present on Alert Audit Log page
     And I assert that following to status: "<toStatus>" is present on Alert Audit Log page
-    And I am logging out
 
     Examples:
       | jiraId     | user            | fromStatus | toStatus        | reason               | outcome                            | documentAttached | assignedUser |
