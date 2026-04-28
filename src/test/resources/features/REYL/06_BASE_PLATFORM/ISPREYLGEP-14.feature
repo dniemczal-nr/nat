@@ -1,13 +1,12 @@
 #mvn clean verify -Dcucumber.filter.tags=@ISPREYLGEP-14 -Dbrowser=chrome -Dapplication.environment=QA3 -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 # [Base Platform] Create user groups, https://netreveal.atlassian.net/browse/ISPREYLGEP-14
-@ISPREYLGEP-14
-@ISPREYLGEP-72
 @REYL_BASE_PLATFORM
 Feature: Test the user groups configuration
 
   Background:
     Given I open NetReveal Environment
 
+  @ISPREYLGEP-14
   Scenario: Verify existence of required user groups
     Then I verify the following user groups exist
       | Group                         |
@@ -33,6 +32,8 @@ Feature: Test the user groups configuration
       | Mail Central File Switzerland |
       | Mail Central File Dubai       |
 
+  @ISPREYLGEP-14
+  @ISPREYLGEP-72
   Scenario: Verify user groups configuration
     Then I verify the user groups configuration
       | Group                         | Role                    | Domain    | Organization Unit | Email |
@@ -58,3 +59,15 @@ Feature: Test the user groups configuration
       | AFC Governance                | AFC Governance          | Top Level | Dubai             |       |
       | Mail Central File Switzerland |                         |           |                   |       |
       | Mail Central File Dubai       |                         |           |                   |       |
+
+  @ISPREYLGEP-18
+  Scenario: Verify existence of required user groups
+    Then I verify the following user groups exist
+      | Group            |
+      | IT Administrator |
+
+  @ISPREYLGEP-18
+  Scenario: Verify user groups configuration
+    Then I verify the user groups configuration
+      | Group            | Role             | Domain    | Organization Unit | Email |
+      | IT Administrator | IT Administrator | Top Level | Group             |       |
