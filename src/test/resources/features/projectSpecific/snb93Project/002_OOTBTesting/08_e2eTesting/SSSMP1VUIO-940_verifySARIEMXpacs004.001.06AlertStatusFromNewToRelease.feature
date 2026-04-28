@@ -3,11 +3,13 @@
 
 @snb_apps_93
 @snb_apps_93_2.0.0
+@snb_apps_93_2.04.0
 @SSSMP1VUIO-940
+@SSSMP1VUIO-2366
 @snb_apps_93_002
 @snb_apps_93_mqe2e
 
-Feature: SSSMP1VUIO-940 SARIEMX pacs.004.001.06 Alert (status from New-to-Release)
+Feature: SSSMP1VUIO-940 SARIEMX pacs.004.001.06 Alert (status from New-to-Release) / SSSMP1VUIO-2366 Add three MX fields to Alerts Search screen
 
   Background:
     Given I open NetReveal Environment
@@ -16,7 +18,7 @@ Feature: SSSMP1VUIO-940 SARIEMX pacs.004.001.06 Alert (status from New-to-Releas
     When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | SSSMP1VUIO-940_pacs.004_testMessage_SOAP.xml |
 
-  Scenario Outline: Test Alert from Hit New to Released
+  Scenario Outline: 1-Test Alert from Hit New to Released
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -55,6 +57,7 @@ Feature: SSSMP1VUIO-940 SARIEMX pacs.004.001.06 Alert (status from New-to-Releas
       | instructed_reimbursement_agent_name          | Saudi Instd Agent                  |
       | instructed_reimbursement_agent_name          | InstdRmbrsmntAgt Branch            |
       | instructed_reimbursement_agent_name          | Instd Rmb Account                  |
+      | transaction_reference                        | SSSMP1VUIO-940-INSTRID             |
       | endtoendid                                   | SSSMP1VUIO-940-E2E                 |
       | instructing_agent_address_ctry               | SA                                 |
       | instructing_agent_bic11                      | SARBAINSTGX                        |
@@ -154,8 +157,6 @@ Feature: SSSMP1VUIO-940 SARIEMX pacs.004.001.06 Alert (status from New-to-Releas
     And I assert that Alert status is "Under Investigation"
 
     # Request Escalation action
-
-
     And I wait here for: "2" seconds
     And I select key action type: "Request Escalation"
     And I select value: "Require Compliance Investigation" from dropdown list with name: "REASON_CODE"
@@ -166,8 +167,6 @@ Feature: SSSMP1VUIO-940 SARIEMX pacs.004.001.06 Alert (status from New-to-Releas
     And I assert that Alert status is "Escalation Requested"
 
     # Escalate to Compliance action
-
-
     And I wait here for: "2" seconds
     And I select key action type: "Escalate to Compliance"
     And I select value: "More Investigation Required" from dropdown list with name: "REASON_CODE"
@@ -178,8 +177,6 @@ Feature: SSSMP1VUIO-940 SARIEMX pacs.004.001.06 Alert (status from New-to-Releas
     And I assert that Alert status is "Compliance Confirmation"
 
     # Compliance Request Release action
-
-
     And I wait here for: "2" seconds
     And I select key action type: "Compliance Request Release"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
@@ -190,8 +187,6 @@ Feature: SSSMP1VUIO-940 SARIEMX pacs.004.001.06 Alert (status from New-to-Releas
     And I assert that Alert status is "Release Requested"
 
     # Release action
-
-
     And I wait here for: "2" seconds
     And I select key action type: "Release"
     And I see following values in dropdown field
@@ -209,7 +204,6 @@ Feature: SSSMP1VUIO-940 SARIEMX pacs.004.001.06 Alert (status from New-to-Releas
     And I assert that Alert status is "Released"
 
     # Audit log verification
-
     And I navigate to "Audit Log" tab on TF Alert Details Page
     Then I assert that following action: "<Action>" is present on Alert Audit Log page
     Then I assert that following comment: "<Comment>" is present on Alert Audit Log page
@@ -219,7 +213,6 @@ Feature: SSSMP1VUIO-940 SARIEMX pacs.004.001.06 Alert (status from New-to-Releas
     Then I assert that following domain: "<Domain>" is present on Alert Audit Log page
 
     # Check second response after alert is Released
-
     And I wait for end of the processing
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I save the response to file "testFiles/MxMessages/673secondResponse.xml.out"
@@ -228,3 +221,24 @@ Feature: SSSMP1VUIO-940 SARIEMX pacs.004.001.06 Alert (status from New-to-Releas
     Examples:
       | users | Action  | Comment          | AuditFromStatus   | AuditToStatus | Reason | Domain     |
       | admin | Release | Autotest Comment | Release Requested | Released      | Others | Compliance |
+
+  Scenario Outline: 2-SNB Attributes in Matching Alerts test on Group Work All Alerts
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field                      | value                  |
+      | Alert ID                   | W%                     |
+      | Transaction Message ID     | SSSMP1VUIO-940-UNIQUE  |
+      | Transaction End to End ID  | SSSMP1VUIO-940-E2E     |
+      | Transaction Instruction ID | SSSMP1VUIO-940-INSTRID |
+
+    #SNB Attributes in Matching Alerts section CHECK
+    And I see value: "SSSMP1VUIO-940-UNIQUE" in column: "Transaction Message ID" in row: "1" in section name: "Matching Alerts"
+    And I see value: "SSSMP1VUIO-940-E2E" in column: "Transaction End to End ID" in row: "1" in section name: "Matching Alerts"
+    And I see value: "SSSMP1VUIO-940-INSTRID" in column: "Transaction Instruction ID" in row: "1" in section name: "Matching Alerts"
+    And I wait for end of the processing
+
+    Examples:
+      | users |
+      | admin |

@@ -4,7 +4,7 @@
 
 @snb_apps_93
 @Permission-OOTB
-@snb_apps_93_2.03.0
+@snb_apps_93_2.04.0
 @snb_apps_93_002
 
 Feature:  OOTB - Mass Actions - Add Note, Task, Email, Notification and Export CSV

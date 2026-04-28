@@ -25,8 +25,8 @@ Feature: SSSMP1VUIO-1422-Ensure PreScreening fields are mapped correctly in matc
       | Active/Inactive                 | Active                             |
       | Status                          | New                                |
       | Message ID                      | remembered                         |
-    And I filter results by "Realtime Message ID" column with "PACS004_MAP_00111" value
-    And I filter results by "Type/Sub-Type" column with "PreScreening" value
+    And I filter results by "Realtime Message ID" column with "PreScreening1422MatchingAlertSection" value
+    And I filter results by "Type/Sub-Type" column with "Fraud" value
     #SNB Attributes CHECK
     #SNB Attributes in Matching Alerts section CHECK
     And I see value: "receiverIdNumber_DATest" in column: "Receiver Id" in row: "1" in section name: "Matching Alerts"
@@ -35,13 +35,9 @@ Feature: SSSMP1VUIO-1422-Ensure PreScreening fields are mapped correctly in matc
     And I see value: "receivername_DATest" in column: "Beneficiary Name" in row: "1" in section name: "Matching Alerts"
     And I see value: "requesterName_DATest" in column: "Remitter Name" in row: "1" in section name: "Matching Alerts"
     And I see value: "PreScreening" in column: "Data source" in row: "1" in section name: "Matching Alerts"
+    And I add the "Customer Id" column to the result section on all alerts
     And I see value: "requesterIdNumber_AKACustomerID_DATest" in column: "Customer Id" in row: "1" in section name: "Matching Alerts"
-    And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait for end of the processing
-    #MAKING ASSIGN ACTION ON ALERT
-    And I select key action type: "Assign"
-    And I search and select for "%System User%" user in "AML Investigator Group" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page
+    And I click on Assign To Me link on the All Alerts Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
@@ -57,7 +53,7 @@ Feature: SSSMP1VUIO-1422-Ensure PreScreening fields are mapped correctly in matc
     And I am providing and submitting a search criteria on My Alerts:
       | Message ID               | remembered         |
       | Alert ID                 | W%                 |
-    And I filter results by "Realtime Message ID" column with "PACS004_MAP_00111" value
+    And I filter results by "Realtime Message ID" column with "PreScreening1422MatchingAlertSection" value
     And I see value: "receiverIdNumber_DATest" in column: "Receiver Id" in row: "1" in section name: "My Alerts"
     And I see value: "DATstBchNm" in column: "Branch Number" in row: "1" in section name: "My Alerts"
     And I see value: "Open" in column: "Transaction Status" in row: "1" in section name: "My Alerts"
