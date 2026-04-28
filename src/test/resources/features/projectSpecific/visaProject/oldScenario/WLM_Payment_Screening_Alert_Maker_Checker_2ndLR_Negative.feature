@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@Negative_Scenario" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-#@Negative_Scenario @Visa_Regression @WFA_SINGLE
+#@b2bc @Negative_Scenario @WFA_SINGLE @WFA_S&P&AM @JIRA-VSAML-39 @JIRA-VSAML-900 @Visa_Regression
 Feature: Verify maker checker  test case for payment screening alert workflow from  2nd level Review to Payment Blocked
 
   Background:
