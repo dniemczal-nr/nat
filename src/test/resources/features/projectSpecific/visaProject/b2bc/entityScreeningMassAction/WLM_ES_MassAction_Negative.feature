@@ -1,7 +1,7 @@
 #mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
 @Visa_Regression @Visa_WFA_S&P&AM @Visa_WFA_MASS @Visa_B2BC @Visa_WLM_ES_Alert_MassAction
-Feature: Verify negative test cases for Alert workflow with Mass Actions
+Feature: Verify negative test cases for WLM Entity Screening Alert workflow with Mass Actions
 
   Background:
     Given I open NetReveal Environment

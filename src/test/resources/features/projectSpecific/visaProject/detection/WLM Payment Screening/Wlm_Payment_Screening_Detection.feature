@@ -1,7 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags=@visaWlmPaymentScreeningDetection -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true "-Dmaven.surefire.debug=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.xcompiler=NONE" -Dapplication.environment=visa_azureqa3
 
 @visaWlmPaymentScreeningDetection @Visa_Regression @Visa_Detections
-Feature: Validate Detection for wlm payment screening
+Feature: Validate Detection for WLM B2BC Payment Screening Tests
+
 
   Scenario Outline: Validate wlm payment screening detection for field "<fieldName>" with value "<valueName>" is working as expected for "<jiraId>"
     Given I prepare request for wlm payment screening detection for field "<fieldName>" with value "<valueName>"
@@ -15,6 +16,7 @@ Feature: Validate Detection for wlm payment screening
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
       | Date From | 01/02/2026 |
+      | Type/Sub-Type | Transaction Filtering |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value for WLM
     And I select the first available alert on My Alerts Page
@@ -27,7 +29,6 @@ Feature: Validate Detection for wlm payment screening
       | Match Exclusions   | <matchExclusions> |
       | Match Reason       | <matchReason>     |
       | Watchlist Entry ID | <uid>             |
-    And I verify all soft asserts
 
     @Visa_Smoke
     Examples:

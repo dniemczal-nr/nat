@@ -5,8 +5,8 @@ Feature: Verify alert workflow for entity Screening for b2bc workflow.
 
   Background:
     Given I open NetReveal Environment
-  @Outline_WlmEs1_A
 
+  @Outline_WlmEs1_A
   Scenario Outline: Verify alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
     Given  I created a entity alert using caas api with following details:
       | fieldName        | expectedValue   |
@@ -19,7 +19,8 @@ Feature: Verify alert workflow for entity Screening for b2bc workflow.
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
-      | Date From | 01/01/2000 |
+      | Date From | 01/02/2026 |
+      | Type/Sub-Type | Sanctions & PEP |
     And I filter the results by "Payment ID" column with "" value
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required
@@ -32,7 +33,6 @@ Feature: Verify alert workflow for entity Screening for b2bc workflow.
     Then I assert that following reason: "<reason>" is present on Alert Audit Log page
     And I assert that following from status: "<fromStatus>" is present on Alert Audit Log page
     And I assert that following to status: "<toStatus>" is present on Alert Audit Log page
-    And I am logging out
 
     Examples:
       | jiraId     | user            | fromStatus              | toStatus                | reason                                                                                         | outcome                            | documentAttached | assignedUser |
@@ -54,7 +54,8 @@ Feature: Verify alert workflow for entity Screening for b2bc workflow.
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
-      | Date From | 01/01/2000 |
+      | Date From | 01/02/2026 |
+      | Type/Sub-Type | Sanctions & PEP |
     And I filter the results by "Payment ID" column with "" value
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required
@@ -91,7 +92,8 @@ Feature: Verify alert workflow for entity Screening for b2bc workflow.
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
-      | Date From | 01/01/2000 |
+      | Date From | 01/02/2026 |
+      | Type/Sub-Type | Sanctions & PEP |
     And I filter the results by "Payment ID" column with "" value
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required
@@ -124,7 +126,8 @@ Feature: Verify alert workflow for entity Screening for b2bc workflow.
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
-      | Date From | 01/01/2000 |
+      | Date From | 01/02/2026 |
+      | Type/Sub-Type | Sanctions & PEP |
     And I filter the results by "Payment ID" column with "" value
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required
@@ -160,7 +163,8 @@ Feature: Verify alert workflow for entity Screening for b2bc workflow.
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
-      | Date From | 01/01/2000 |
+      | Date From | 01/02/2026 |
+      | Type/Sub-Type | Sanctions & PEP |
     And I filter the results by "Payment ID" column with "" value
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required
@@ -193,7 +197,8 @@ Feature: Verify alert workflow for entity Screening for b2bc workflow.
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
-      | Date From | 01/01/2000 |
+      | Date From | 01/02/2026 |
+      | Type/Sub-Type | Sanctions & PEP |
     And I filter the results by "Payment ID" column with "" value
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required
@@ -226,7 +231,8 @@ Feature: Verify alert workflow for entity Screening for b2bc workflow.
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
-      | Date From | 01/01/2000 |
+      | Date From | 01/02/2026 |
+      | Type/Sub-Type | Sanctions & PEP |
     And I filter the results by "Payment ID" column with "" value
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required
@@ -239,7 +245,6 @@ Feature: Verify alert workflow for entity Screening for b2bc workflow.
     Then I assert that following reason: "<reason>" is present on Alert Audit Log page
     And I assert that following from status: "<fromStatus>" is present on Alert Audit Log page
     And I assert that following to status: "<toStatus>" is present on Alert Audit Log page
-    And I am logging out
 
     Examples:
       | jiraId     | user            | fromStatus | toStatus        | reason               | outcome                            | documentAttached | assignedUser |

@@ -254,10 +254,10 @@ Feature: Test of accessibility of NetReveal menu items for VPL users
       | test_vpl_cba_01 | Scenario Manager->Scenario Manager Lists                                  | Top Level Configurations                            | is              | is           |
       | test_vpl_cba_01 | Scenario Manager->System Log                                              | System Log                                          | is              | is           |
       | test_vpl_cba_01 | Scenario Manager->Bulk Operations                                         | SM Bulk Operations - List Operations                | is              | is           |
-      | test_vpl_cba_01 | Scenario Manager - AML Suspicious Activity                                |                                                     | is              | is not       |
-      | test_vpl_cba_01 | Scenario Manager - AML Suspicious Activity->Scenario Manager              | Configurations                                      | is              | is           |
-      | test_vpl_cba_01 | Scenario Manager - AML Suspicious Activity->Shared List Management        | AML - Suspicious Activity Configurations            | is              | is           |
-      | test_vpl_cba_01 | Scenario Manager - AML Suspicious Activity->Refresh                       | Refresh AML Configuration                           | is              | is           |
+      | test_vpl_cba_01 | Scenario Manager - TM Suspicious Activity B2BC                            |                                                     | is              | is not       |
+      | test_vpl_cba_01 | Scenario Manager - TM Suspicious Activity B2BC->Scenario Manager          | Configurations                                      | is              | is           |
+      | test_vpl_cba_01 | Scenario Manager - TM Suspicious Activity B2BC->Shared List Management    | AML - Suspicious Activity Configurations            | is              | is           |
+      | test_vpl_cba_01 | Scenario Manager - TM Suspicious Activity B2BC->Refresh                   | Refresh AML Configuration                           | is              | is           |
       | test_vpl_cba_01 | Scenario Manager - CDD                                                    |                                                     | is              | is not       |
       | test_vpl_cba_01 | Scenario Manager - CDD->Risk Model Administration                         |                                                     | is              | is not       |
       | test_vpl_cba_01 | Scenario Manager - CDD->Risk Model Administration->Risk Model Manager CDD | Risk Model Manager                                  | is              | is           |
@@ -270,14 +270,6 @@ Feature: Test of accessibility of NetReveal menu items for VPL users
       | test_vpl_cba_01 | Scenario Manager - CDD Automated Alert Triage                             |                                                     | is              | is not       |
       | test_vpl_cba_01 | Scenario Manager - CDD Automated Alert Triage->Scenario Manager           | Configurations                                      | is              | is           |
       | test_vpl_cba_01 | Scenario Manager - CDD Automated Alert Triage->Refresh                    | Refresh Automated Alert Triage configuration        | is              | is           |
-      | test_vpl_cba_01 | Scenario Manager - Payment Fraud                                          |                                                     | is              | is not       |
-      | test_vpl_cba_01 | Scenario Manager - Payment Fraud->Scenario Manager                        | Configurations                                      | is              | is           |
-      | test_vpl_cba_01 | Scenario Manager - Payment Fraud->Shared List Management                  | Fraud - Payment Configurations                      | is              | is           |
-      | test_vpl_cba_01 | Scenario Manager - Payment Fraud->Refresh                                 | Refresh PF Configuration                            | is              | is           |
-      | test_vpl_cba_01 | Scenario Manager - PF B2BC                                                |                                                     | is              | is not       |
-      | test_vpl_cba_01 | Scenario Manager - PF B2BC->Scenario Manager                              | Configurations                                      | is              | is           |
-      | test_vpl_cba_01 | Scenario Manager - PF B2BC->Shared List Manager                           | Fraud - Payment B2BC Configurations                 | is              | is           |
-      | test_vpl_cba_01 | Scenario Manager - PF B2BC->Refresh                                       | Refresh Fraud - Payment B2BC Configuration          | is              | is           |
       | test_vpl_cba_01 | Scenario Manager - PF VPL                                                 |                                                     | is              | is not       |
       | test_vpl_cba_01 | Scenario Manager - PF VPL->Scenario Manager                               | Configurations                                      | is              | is           |
       | test_vpl_cba_01 | Scenario Manager - PF VPL->Shared List Manager                            | Fraud - Payment VPL Configurations                  | is              | is           |
