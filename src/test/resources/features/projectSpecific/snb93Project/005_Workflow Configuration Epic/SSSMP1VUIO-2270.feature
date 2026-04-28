@@ -47,21 +47,11 @@ Feature: SSSMP1VUIO-2270 Test final actions Release + Release for PS message (PR
 
         And I select key action type: "Release"
         And I see following values in dropdown field
-            | VALUE                                  | DROPDOWN FIELD NAME |
-            | No Response                            | REASON_CODE         |
-            | Incomplete beneficiary information     | REASON_CODE         |
-            | Incorrect beneficiary information      | REASON_CODE         |
-            | Incorrect remitter information         | REASON_CODE         |
-            | Incomplete remitter information        | REASON_CODE         |
-            | Due to internal policy                 | REASON_CODE         |
-            | Incomplete inquiry answers received    | REASON_CODE         |
-            | As per remitter request                | REASON_CODE         |
-            | As per beneficiary request             | REASON_CODE         |
-            | Incomplete documents received          | REASON_CODE         |
-            | Incorrect documents received           | REASON_CODE         |
-            | As per RM request                      | REASON_CODE         |
-            | Regulatory Requirements Non Compliance | REASON_CODE         |
-            | Others                                 | REASON_CODE         |
+            | VALUE                                                   | DROPDOWN FIELD NAME |
+            | No concern after reviewing the provided information     | REASON_CODE         |
+            | No match between the watchperson and the party involved | REASON_CODE         |
+            | No sanctions concern                                    | REASON_CODE         |
+            | Others                                                  | REASON_CODE         |
         And I select value: "Others" from dropdown list with name: "REASON_CODE"
         And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
         And I click radio button with label: "Stay on this alert"
