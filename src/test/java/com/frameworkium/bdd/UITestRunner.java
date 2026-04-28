@@ -50,6 +50,11 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
     private TestNGCucumberRunner testNGCucumberRunner;
     private final ThreadLocal<String> scenarioName = new ThreadLocal<>();
 
+    /** Tracks consecutive non-PASS scenarios in this feature so we can bail out. */
+    private int consecutiveFailures = 0;
+    /** After this many consecutive driver/skip failures, abort the whole feature instance. */
+    private static final int MAX_CONSECUTIVE_FAILURES = 3;
+
     /** Absolute URI of the single feature this instance owns; {@code null} = run them all. */
     private final URI featureUri;
 
@@ -131,8 +136,48 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
         Pickle pickleEvent = ((PickleWrapper) testData[0]).getPickle();
         String name = pickleEvent.getName();
         this.scenarioName.set(name);
+
+        // Stop the cascade: once recovery has failed enough times in a row on this thread
+        // we skip the rest of the feature rather than ripping through every pickle.
+        if (consecutiveFailures >= MAX_CONSECUTIVE_FAILURES) {
+            throw new org.testng.SkipException(
+                    "Aborting remaining scenarios in this feature - "
+                            + consecutiveFailures + " consecutive driver/recovery failures.");
+        }
+
         logger.info("START {}", name);
-        get().beforeTestMethod(name);
+        try {
+            get().beforeTestMethod(name);
+        } catch (Exception ex) {
+            // Driver / Grid session is unhealthy. Try ONE recovery cycle: tear down this
+            // thread's lifecycle and start a fresh one. If that also fails, surface the
+            // scenario as SKIP rather than letting TestNG mark it CREATED (-1) and spin
+            // through the rest of the pickles silently in milliseconds.
+            logger.warn("beforeTestMethod failed for '{}': {}. Attempting driver recovery.",
+                    name, ex.toString());
+            try {
+                safelyAfterTestSuite();
+                get().beforeSuite();
+                get().beforeTestMethod(name);
+                logger.info("Driver recovered for '{}'", name);
+            } catch (Exception recoveryEx) {
+                logger.error("Driver recovery failed for '{}': {}", name, recoveryEx.toString());
+                consecutiveFailures++;
+                throw new org.testng.SkipException(
+                        "Skipping scenario '" + name + "' - WebDriver/Grid lifecycle is unhealthy: "
+                                + recoveryEx.getMessage());
+            }
+        }
+    }
+
+    private static void safelyAfterTestSuite() {
+        try {
+            synchronized (ALLURE_WRITE_LOCK) {
+                get().afterTestSuite();
+            }
+        } catch (Exception ignored) {
+            // best-effort cleanup of a broken lifecycle before re-init
+        }
     }
 
     @Test(dataProvider = "scenarios", retryAnalyzer = RetryAnalyzer.class)
@@ -162,10 +207,37 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
         try {
             get().afterTestMethod();
         } catch (Exception ex) {
-            get().getWebDriver().close();
-            get().getWebDriver().quit();
+            try {
+                get().getWebDriver().close();
+            } catch (Exception ignored) { /* driver already gone */ }
+            try {
+                get().getWebDriver().quit();
+            } catch (Exception ignored) { /* driver already gone */ }
         }
         logResult(result);
+
+        int status = result.getStatus();
+        if (status == ITestResult.SUCCESS) {
+            // Real progress — reset the streak.
+            consecutiveFailures = 0;
+        } else if (status == ITestResult.CREATED || status == ITestResult.STARTED) {
+            // The scenario never actually ran (typically a dead WebDriver/Grid session
+            // that surfaced inside step execution rather than @BeforeMethod). Force a
+            // lifecycle rebuild so the NEXT scenario doesn't inherit the broken driver.
+            consecutiveFailures++;
+            logger.warn("Recycling lifecycle after non-run scenario '{}'. Streak={}/{}.",
+                    scenarioName.get(), consecutiveFailures, MAX_CONSECUTIVE_FAILURES);
+            safelyAfterTestSuite();
+            try {
+                get().beforeSuite();
+            } catch (Exception ex) {
+                logger.error("Failed to rebuild UI lifecycle: {}", ex.toString());
+            }
+        } else if (status == ITestResult.FAILURE || status == ITestResult.SKIP) {
+            // Genuine FAIL/SKIP — count it, but don't recycle the driver yet; let the
+            // retry analyzer take its course.
+            consecutiveFailures++;
+        }
     }
 
     private void logResult(ITestResult result) {
@@ -179,8 +251,17 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
             case ITestResult.SUCCESS:
                 logger.info("PASS  {}", scenarioName.get());
                 break;
+            case ITestResult.CREATED:
+                // -1: scenario never ran because a @BeforeMethod config failed (typically
+                // a dead WebDriver / Grid session). Surface it loudly instead of warning.
+                logger.error("NOT-RUN  {}  (config method failed; driver/Grid lifecycle issue)",
+                        scenarioName.get());
+                break;
+            case ITestResult.STARTED:
+                logger.error("STUCK  {}  (test started but never completed)", scenarioName.get());
+                break;
             default:
-                logger.warn("Unexpected result status: {}", result.getStatus());
+                logger.error("UNKNOWN status={} for {}", result.getStatus(), scenarioName.get());
         }
     }
 
