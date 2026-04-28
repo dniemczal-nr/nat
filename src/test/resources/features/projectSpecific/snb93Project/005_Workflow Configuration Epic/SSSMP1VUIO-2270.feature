@@ -53,7 +53,7 @@ Feature: SSSMP1VUIO-2270 Test final actions Release + Release for PS message (PR
             | No sanctions concern                                    | REASON_CODE         |
             | Others                                                  | REASON_CODE         |
         And I select value: "Others" from dropdown list with name: "REASON_CODE"
-        And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
+        And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNext__EIM_Comment"
         And I click radio button with label: "Stay on this alert"
         And I click button with label: "Save"
         And I click button with label: "Confirm"
