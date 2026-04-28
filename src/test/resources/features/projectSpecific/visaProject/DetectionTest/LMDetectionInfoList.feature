@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags=@PaymentFraud_LMDetectionStatic -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true "-Dmaven.surefire.debug=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.xcompiler=NONE" -Dapplication.environment=visa_qa3
 
-@PaymentFraud_LMDetectionStatic @Visa_Regression @TT
+@PaymentFraud_LMDetectionStatic @Visa_Regression
 Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
 
   Background:
@@ -419,7 +419,7 @@ Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
       | B2BC_Highvalue_Threshold_list | Row saved successfully | VSAML-2453 |
       | B2BC_Prohibited_Industry_list | Row saved successfully | VSAML-2457 |
       | B2BC_Rejected_Entity_list     | Row saved successfully | VSAML-2455 |
-      | B2BC_SanctionedCountriesList  | SCM-40004 - The following columns must be given values before the row can be saved: CROOK_COUNTRY_FLAG, TAX_HAVEN_FLAG, HIGHRISK_FLAG, FATF_FLAG, NARCOTIC_FLAG, SUSPICIOUS_FLAG, EUROPE_FLAG, TERRORISTHAVEN_FLAG, AMLCB_RISK_FLAG, HUMANTRAFFIC_FLAG, WILDLIFE_FLAG | VSAML-2452 |
+      | B2BC_SanctionedCountriesList  | Row saved successfully | VSAML-2452 |
 
 #  @ValidateEditSaveForColumnReadOnlyNOForSactioned @Positive_Scenario
 #  Scenario Outline: Verify Sanctioned Countries List that Read Only = No - Such columns can be edited and saved for jira id "<jiraId>"
