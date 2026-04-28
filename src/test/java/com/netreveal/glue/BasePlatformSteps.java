@@ -14,7 +14,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 public class BasePlatformSteps {
     private final Logger logger = LogManager.getLogger(this);
-    ArrayList<String> actualParentChildPairs; // For both org unit hierarchy and domain hierarchy, as they have the 
+    ArrayList<String> actualParentChildPairs; // For both org unit hierarchy and domain hierarchy, as they have the
     // same structure of parent-child pairs
     private DatabaseDataHandler databaseDataHandler;
 
@@ -30,7 +30,7 @@ public class BasePlatformSteps {
         dataTable.asMaps().forEach(row -> {
             String roleName = row.get("Role Name");
             String query = String.format(queryTemplate, roleName);
-            int count = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, 
+            int count = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query,
                     "PASSED"));
             if (count == 1) {
                 logger.info("Role with name %s exists in the database.".formatted(roleName));
@@ -60,7 +60,7 @@ public class BasePlatformSteps {
             String orgUnitCode = row.get("OrgUnit Code");
             String orgUnitName = row.get("Org Unit name");
             String query = String.format(queryTemplate, orgUnitCode, orgUnitName);
-            int count = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, 
+            int count = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query,
                     "PASSED"));
             if (count == 1) {
                 logger.info("Org unit with code %s and name %s exists in the database.".formatted(orgUnitCode,
@@ -154,7 +154,7 @@ public class BasePlatformSteps {
         dataTable.asMaps().forEach(row -> {
             String domainName = row.get("Domain Name");
             String query = String.format(queryTemplate, domainName);
-            int count = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, 
+            int count = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query,
                     "PASSED"));
             if (count == 1) {
                 logger.info("Domain with name %s exists in the database.".formatted(domainName));
@@ -176,7 +176,7 @@ public class BasePlatformSteps {
         AtomicBoolean failing = new AtomicBoolean(false);
         // each row in expected to be in db
         dataTable.asMaps().forEach(row -> {
-            // if parent is null then we are only checking for existence of child domain without parent, so expected 
+            // if parent is null then we are only checking for existence of child domain without parent, so expected
             // pair is " - child name"
             String expectedPair;
             if (row.get("parent name") == null || row.get("parent name").isEmpty()) {
@@ -238,7 +238,7 @@ public class BasePlatformSteps {
                 String parentName = set.getString("parent_name");
                 String childName = set.getString("child_name");
                 if (parentName == null || parentName.isEmpty()) {
-                    parentName = ""; // to have consistent format for pairs without parent, so it will be " - child 
+                    parentName = ""; // to have consistent format for pairs without parent, so it will be " - child
                     // name"
                 }
                 actualParentChildPairs.add(parentName + " - " + childName);
