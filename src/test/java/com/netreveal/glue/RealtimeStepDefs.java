@@ -1153,14 +1153,22 @@ public class RealtimeStepDefs {
 
     @When("^I confirm there is no second response for remembered unique message id on queue \"(.*)\"$")
     public void iConfirmNoSecondResponseOnQueue(String queueName) {
-        // Step 1 — browse messages from queue (reuse logic of iSaveTheWlmTfResponsesOnQueue)
-        iSaveTheWlmTfResponsesOnQueue(queueName);
+        // Try to browse the queue — an empty queue is a valid "no second response" outcome
+        try {
+            iSaveTheWlmTfResponsesOnQueue(queueName);
+        } catch (AssertionError emptyQueueError) {
+            if (emptyQueueError.getMessage() != null
+                    && emptyQueueError.getMessage().startsWith("No messages found on queue")) {
+                System.out.println("Validation passed: queue [" + queueName
+                        + "] is empty — no second response was sent.");
+                return;
+            }
+            throw emptyQueueError; // re-throw unexpected errors (e.g. JMS connection failure)
+        }
 
-        // Step 2 — write to a temp file
+        // Messages were found — write to temp file and assert no second response among them
         String tempFile = "testFiles/MxMessages/noSecondResponse_" + System.currentTimeMillis() + ".xml.out";
         iSaveAllResponsesToFile(tempFile);
-
-        // Step 3 — assert no second response
         iConfirmNoApprovedOrDisapprovedSecondResponseForUniqueId(tempFile);
     }
 
