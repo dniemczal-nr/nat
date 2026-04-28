@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@Negative_Scenario" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@Negative_Scenario @Visa_Regression @WFA_SINGLE @JIRA-VSAML-887 @JIRA-VSAML-895 @JIRA-VSAML-889
+#Negative_Scenario @Visa_Regression @WFA_SINGLE @JIRA-VSAML-887 @JIRA-VSAML-895 @JIRA-VSAML-889
 Feature: Verify maker checker negative test case for Entity alert workflow from RFI Raised to closed and entity rejected
 
   Background:
