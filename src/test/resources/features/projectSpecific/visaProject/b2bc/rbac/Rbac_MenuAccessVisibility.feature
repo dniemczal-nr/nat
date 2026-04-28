@@ -251,10 +251,10 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_cba_01 | Scenario Manager->Scenario Manager Lists                                  | Top Level Configurations                            | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager->System Log                                              | System Log                                          | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager->Bulk Operations                                         | SM Bulk Operations - List Operations                | is              | is           |
-      | test_b2bc_cba_01 | Scenario Manager - AML Suspicious Activity                                |                                                     | is              | is not       |
-      | test_b2bc_cba_01 | Scenario Manager - AML Suspicious Activity->Scenario Manager              | Configurations                                      | is              | is           |
-      | test_b2bc_cba_01 | Scenario Manager - AML Suspicious Activity->Shared List Management        | AML - Suspicious Activity Configurations            | is              | is           |
-      | test_b2bc_cba_01 | Scenario Manager - AML Suspicious Activity->Refresh                       | Refresh AML Configuration                           | is              | is           |
+      | test_b2bc_cba_01 | Scenario Manager - TM Suspicious Activity B2BC                            |                                                     | is              | is not       |
+      | test_b2bc_cba_01 | Scenario Manager - TM Suspicious Activity B2BC->Scenario Manager          | Configurations                                      | is              | is           |
+      | test_b2bc_cba_01 | Scenario Manager - TM Suspicious Activity B2BC->Shared List Management    | AML - Suspicious Activity Configurations            | is              | is           |
+      | test_b2bc_cba_01 | Scenario Manager - TM Suspicious Activity B2BC->Refresh                   | Refresh AML Configuration                           | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - CDD                                                    |                                                     | is              | is not       |
       | test_b2bc_cba_01 | Scenario Manager - CDD->Risk Model Administration                         |                                                     | is              | is not       |
       | test_b2bc_cba_01 | Scenario Manager - CDD->Risk Model Administration->Risk Model Manager CDD | Risk Model Manager                                  | is              | is           |

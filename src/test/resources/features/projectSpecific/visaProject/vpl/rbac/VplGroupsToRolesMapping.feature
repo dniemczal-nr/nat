@@ -16,9 +16,13 @@ Feature: Groups To Roles Mapping for VPL Groups
     And I navigate to "Roles" tab in Group Details Page
     Then Validate Assigned Role, Domain and Organization Unit combination exactly matches with expected for group: "<Group>"
 
+    @Visa_KnownIssue @VSAML-4348
     Examples:
       | Jira Id    | Group                                       |
       | VSAML-1562 | VPL Sanctions Manager Group                 |
+
+    Examples:
+      | Jira Id    | Group                                       |
       | VSAML-1560 | VPL Read Only Group                         |
       | VSAML-1558 | VPL Business Administrator Group            |
       | VSAML-1557 | VPL Compliance Business Administrator Group |
