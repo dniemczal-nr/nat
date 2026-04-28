@@ -1,5 +1,4 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-2270 -Dheadless=false
- #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-2270 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
 
 
 @snb_apps_93
@@ -8,7 +7,7 @@
 @snb_apps_93_005
 @afterfixtest
 
-Feature: SSSMP1VUIO-2270
+Feature: SSSMP1VUIO-2270 Test final actions Release + Release for PS message (PRE_SCREENING_SEQ-SNB sequence)
 
     Background:
         Given I open NetReveal Environment
@@ -36,17 +35,17 @@ Feature: SSSMP1VUIO-2270
         And I search and select for "%System%" user in "SSU Investigator Group" group on the Search EIM User Page
         And I add and save comment on the Reason and Comment page
         And I assert that Alert status is "Under Investigation"
-     #Execute Request Reject action
-        And I select key action type: "Request Reject"
+     #Execute Request Release action
+        And I select key action type: "Request Release"
         And I select value: "Others" from dropdown list with name: "REASON_CODE"
         And I add and save comment on the Reason and Comment page staying on the current Alert
         And I select value: "SSU Supervisor Group" from dropdown list with name: "GROUP_ID"
         And I click button with label: "Search"
         And I search and select for "%System%" user in "SSU Supervisor Group" group on the Search EIM User Page
-        And I assert that Alert status is "Reject Requested"
-    #Execute Reject action
+        And I assert that Alert status is "Release Requested"
+    #Execute Release action
 
-        And I select key action type: "Reject"
+        And I select key action type: "Release"
         And I see following values in dropdown field
             | VALUE                                  | DROPDOWN FIELD NAME |
             | No Response                            | REASON_CODE         |
@@ -68,7 +67,7 @@ Feature: SSSMP1VUIO-2270
         And I click radio button with label: "Stay on this alert"
         And I click button with label: "Save"
         And I click button with label: "Confirm"
-        And I assert that Alert status is "Rejected"
+        And I assert that Alert status is "Released"
      #Audit log verification
         And I navigate to "Audit Log" tab on TF Alert Details Page
         Then I assert that following action: "<Action>" is present on Alert Audit Log page
@@ -87,7 +86,7 @@ Feature: SSSMP1VUIO-2270
         Then I confirm there is no second response for remembered unique message id on queue "PS.OUT.1"
         Examples:
             | users | Action | Comment          | AuditFromStatus  | AuditToStatus | Reason | Domain |
-            | admin | Reject | Autotest Comment | Reject Requested | Rejected      | Others | SSU    |
+            | admin | Release | Autotest Comment | Release Requested | Released      | Others | SSU    |
 
 
     Scenario Outline: Move Second Alert To Released Status, Check Transaction Updated And Check Second Response Sent
@@ -147,7 +146,7 @@ Feature: SSSMP1VUIO-2270
         And I wait here for: "3" seconds
         And I assert that I can see any element with the following texts
             | No records found |
-#Check second response after alert is Rejected
+#Check second response after alert is Released
         And I save all WLM TF responses on queue "PS.OUT.1"
         And I save all responses to file "testFiles/MxMessages/2270secondResponse.xml.out"
         Then I read the checks from the response file and confirm APPROVED for second <value> tags for unique message Id in file "testFiles/MxMessages/2270secondResponse.xml.out"
