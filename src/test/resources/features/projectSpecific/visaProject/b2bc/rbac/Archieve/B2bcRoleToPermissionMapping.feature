@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@VisaRBAC @VisaRoleToPermissionMapping @VisaRoleToPermissionMapping_B2bc @Visa_Regression @Visa_B2BC @Visa_B2BC_RBAC
+#@VisaRBAC @VisaRoleToPermissionMapping @VisaRoleToPermissionMapping_B2bc @Visa_Regression @Visa_B2BC @Visa_B2BC_RBAC
 
 Feature: Role To Permission Mapping for B2BC Roles
 
@@ -15,7 +15,7 @@ Feature: Role To Permission Mapping for B2BC Roles
     And I select a role with name: "<Role>" on Roles Page
     Then Validate Assigned permissions exactly match with expected permissions for role: "<Role>"
 
-    @Visa_KnownIssue @VSAML-3839
+#    @Visa_KnownIssue @VSAML-3839
     Examples:
       | Jira Id    | Role                                             |
       | VSAML-1532 | VISA B2BC Sanctions Analyst Role                 |

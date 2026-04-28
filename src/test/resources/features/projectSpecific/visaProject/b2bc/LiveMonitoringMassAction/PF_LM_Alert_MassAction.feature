@@ -1,7 +1,7 @@
 #mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
 @Visa_Regression @Visa_WFA_PF_LM @Visa_WFA_MASS @Visa_B2BC @Visa_PF_LM_Alert_MassAction
-Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions 1
+Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions
 
   Background:
     Given I create "2" alerts for payment fraud using caas api
@@ -49,3 +49,44 @@ Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions 1
       | VSAML-1689 | RFI Raised       | 2nd Level Review        | B2BC         | FRAUD - PAYMENT | 2nd Level Review Mass        | Second opinion needed    |              | true                 |
       | VSAML-2025 | 2nd Level Review | RFI Raised              | B2BC         | FRAUD - PAYMENT | RFI Raised Mass              | Information Required     | Test Comment | false                |
       | VSAML-1690 | RFI Raised       | Under Compliance Review | B2BC         | FRAUD - PAYMENT | Under Compliance Review Mass | Compliance Review needed | Test Comment | true                 |
+
+
+  @Outline_PfLmMass2
+  Scenario Outline: <Jira Id> Verify Payment Fraud Live Monitoring alert workflow mass action from "<From Status>" to "<To Status>"
+    When I navigate and attach document to alerts for mass action on payment fraud if document attach is required "<Is Document Required>"
+    And I change search view to "Generic" on All Alerts Page
+    And I am providing and submitting a search criteria in Generic view on All Alerts:
+      | field             | value                |
+      | Type/Sub-Type     | Fraud - Payment B2BC |
+      | Organization Unit | B2BC                 |
+    And I am searching for all alerts created today
+    And I select multiple alerts for mass action on All Alerts Page
+    And I click appropriate Mass Action for "<Organization>" and "<Alert Type>" on All Alerts
+    And I enter Mass Action details "<Action>" "<Reason>" and "<Comment>" on All Alerts
+    Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action for Payment Fraud
+
+    Examples:
+      | Jira Id      | From Status      | To Status               | Organization | Alert Type      | Action                       | Reason                   | Comment      | Is Document Required |
+      | R_VSAML-1683 | Ready            | In Process              | B2BC         | FRAUD - PAYMENT | In Process Mass              | Other                    |              | false                |
+      | VSAML-1686   | In Process       | 2nd Level Review        | B2BC         | FRAUD - PAYMENT | 2nd Level Review Mass        | Second opinion needed    |              | false                |
+      | VSAML-1691   | 2nd Level Review | Under Compliance Review | B2BC         | FRAUD - PAYMENT | Under Compliance Review Mass | Compliance Review needed | Test Comment | true                 |
+
+
+  @Outline_PfLmMass3
+  Scenario Outline: <Jira Id> Verify Payment Fraud Live Monitoring alert workflow mass action from "<From Status>" to "<To Status>"
+    When I navigate and attach document to alerts for mass action on payment fraud if document attach is required "<Is Document Required>"
+    And I change search view to "Generic" on All Alerts Page
+    And I am providing and submitting a search criteria in Generic view on All Alerts:
+      | field             | value                |
+      | Type/Sub-Type     | Fraud - Payment B2BC |
+      | Organization Unit | B2BC                 |
+    And I am searching for all alerts created today
+    And I select multiple alerts for mass action on All Alerts Page
+    And I click appropriate Mass Action for "<Organization>" and "<Alert Type>" on All Alerts
+    And I enter Mass Action details "<Action>" "<Reason>" and "<Comment>" on All Alerts
+    Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action for Payment Fraud
+
+    Examples:
+      | Jira Id      | From Status | To Status               | Organization | Alert Type      | Action                       | Reason                   | Comment      | Is Document Required |
+      | R_VSAML-1683 | Ready       | In Process              | B2BC         | FRAUD - PAYMENT | In Process Mass              | Other                    |              | false                |
+      | VSAML-1992   | In Process  | Under Compliance Review | B2BC         | FRAUD - PAYMENT | Under Compliance Review Mass | Compliance Review needed | Test Comment | false                |

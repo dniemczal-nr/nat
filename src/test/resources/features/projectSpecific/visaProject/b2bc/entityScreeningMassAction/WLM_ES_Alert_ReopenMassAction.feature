@@ -1,7 +1,7 @@
 #mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
 @Visa_Regression @Visa_WFA_S&P&AM @Visa_WFA_MASS @Visa_B2BC @Visa_WLM_ES_Alert_MassAction
-Feature: Verify Reopen Alert workflow with Mass Actions
+Feature: Verify WLM Entity Screening Reopen Alert workflow with Mass Actions
 
   Background:
     Given I open NetReveal Environment
@@ -50,7 +50,6 @@ Feature: Verify Reopen Alert workflow with Mass Actions
     And I enter Mass Action details "<Action>" "<Reason>" and "<Comment>" on All Alerts
     Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action
 
-    @Visa_KnownIssue @VSAML-3845
     Examples:
       | Jira Id    | User            | From Status       | To Status        | Organization | Alert Type        | Action       | Reason                            | Comment      | Outcome For Prerequisite           | Is Maker For 2nd Level |
       | VSAML-1616 | test_b2bc_sm_01 | Closed            | 2nd Level Review | B2BC         | SANCTIONS AND PEP | Re-Open Mass | Additional Investigation Required | Test Comment | Name and country mismatch          | True                   |
