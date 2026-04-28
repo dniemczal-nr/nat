@@ -19,7 +19,8 @@ Feature: Verify alert workflow for entity Screening for b2bc workflow.
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
-      | Date From | 01/01/2000 |
+      | Date From | 01/02/2026 |
+      | Type/Sub-Type | Sanctions & PEP |
     And I filter the results by "Payment ID" column with "" value
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required
@@ -53,7 +54,8 @@ Feature: Verify alert workflow for entity Screening for b2bc workflow.
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
-      | Date From | 01/01/2000 |
+      | Date From | 01/02/2026 |
+      | Type/Sub-Type | Sanctions & PEP |
     And I filter the results by "Payment ID" column with "" value
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required
@@ -90,7 +92,8 @@ Feature: Verify alert workflow for entity Screening for b2bc workflow.
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
-      | Date From | 01/01/2000 |
+      | Date From | 01/02/2026 |
+      | Type/Sub-Type | Sanctions & PEP |
     And I filter the results by "Payment ID" column with "" value
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required
@@ -123,7 +126,8 @@ Feature: Verify alert workflow for entity Screening for b2bc workflow.
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
-      | Date From | 01/01/2000 |
+      | Date From | 01/02/2026 |
+      | Type/Sub-Type | Sanctions & PEP |
     And I filter the results by "Payment ID" column with "" value
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required
@@ -159,7 +163,8 @@ Feature: Verify alert workflow for entity Screening for b2bc workflow.
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
-      | Date From | 01/01/2000 |
+      | Date From | 01/02/2026 |
+      | Type/Sub-Type | Sanctions & PEP |
     And I filter the results by "Payment ID" column with "" value
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required
@@ -192,7 +197,8 @@ Feature: Verify alert workflow for entity Screening for b2bc workflow.
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
-      | Date From | 01/01/2000 |
+      | Date From | 01/02/2026 |
+      | Type/Sub-Type | Sanctions & PEP |
     And I filter the results by "Payment ID" column with "" value
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required
@@ -225,7 +231,8 @@ Feature: Verify alert workflow for entity Screening for b2bc workflow.
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
-      | Date From | 01/01/2000 |
+      | Date From | 01/02/2026 |
+      | Type/Sub-Type | Sanctions & PEP |
     And I filter the results by "Payment ID" column with "" value
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required
