@@ -9,10 +9,10 @@ import com.netreveal.support.caas.ScreeningResultItem;
 import com.netreveal.support.caas.ScreeningStatus;
 import com.netreveal.support.caas.ScreeningType;
 import com.netreveal.support.caas.WarningItem;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.util.List;
 

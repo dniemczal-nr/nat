@@ -10,7 +10,6 @@ import io.cucumber.java.en.*;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import com.netreveal.support.*;
 import org.testng.Assert;
 import org.testng.asserts.SoftAssert;
 

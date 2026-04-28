@@ -6,10 +6,10 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.xml.sax.SAXException;
 
-import javax.jms.JMSException;
-import javax.xml.parsers.ParserConfigurationException;
 import java.io.IOException;
 import java.util.Objects;
+import javax.jms.JMSException;
+import javax.xml.parsers.ParserConfigurationException;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

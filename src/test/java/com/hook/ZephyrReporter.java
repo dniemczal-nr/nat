@@ -2,8 +2,7 @@ package com.hook;
 
 import io.cucumber.java.After;
 import io.cucumber.java.Scenario;
-import javax.crypto.Mac;
-import javax.crypto.spec.SecretKeySpec;
+
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
@@ -11,6 +10,8 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.time.Instant;
 import java.util.Base64;
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
 
 public class ZephyrReporter {
     static {

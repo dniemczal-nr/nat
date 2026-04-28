@@ -8,9 +8,9 @@ import com.netreveal.support.api.RestApiClient;
 import com.util.Config;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
+import io.restassured.specification.RequestSpecification;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import io.restassured.specification.RequestSpecification;
 
 
 import java.io.*;

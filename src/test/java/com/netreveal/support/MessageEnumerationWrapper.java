@@ -1,7 +1,7 @@
 package com.netreveal.support;
 
-import javax.jms.*;
 import java.util.*;
+import javax.jms.*;
 
 public class MessageEnumerationWrapper implements AutoCloseable {
     private final Enumeration<?> enumeration;

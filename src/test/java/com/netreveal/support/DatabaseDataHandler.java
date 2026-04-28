@@ -1,13 +1,13 @@
 package com.netreveal.support;
 
+import com.netreveal.support.helperRecords.*;
 import com.netreveal.support.pages.AlertCheckEntry;
 import com.netreveal.support.pages.User;
-import com.netreveal.support.helperRecords.*;
+import com.util.Config;
 import jline.internal.Log;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.junit.Assert;
-import com.util.Config;
 
 import java.io.File;
 import java.io.IOException;
