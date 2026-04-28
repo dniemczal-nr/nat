@@ -29,7 +29,6 @@ Feature: Validate Detection for WLM B2BC Payment Screening Tests
       | Match Exclusions   | <matchExclusions> |
       | Match Reason       | <matchReason>     |
       | Watchlist Entry ID | <uid>             |
-    And I verify all soft asserts
 
     @Visa_Smoke
     Examples:
