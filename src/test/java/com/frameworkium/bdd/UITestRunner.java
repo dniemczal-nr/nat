@@ -47,27 +47,43 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
             System.getProperty("allure.results.directory", "target/allure-results");
 
     /**
-     * Per-thread guard: Frameworkium's {@code UITestLifecycle} is a {@link ThreadLocal},
-     * so {@code beforeSuite()} must be called once <em>per worker thread</em>. With
-     * Surefire {@code parallel=instances}, TestNG can run {@code @BeforeClass} and
-     * {@code @BeforeMethod} on different worker threads for the same instance — when
-     * that happens the {@code driverPool} ThreadLocal on the new thread is {@code null}
-     * and Frameworkium NPEs (see "this.driverPool is null"). We therefore lazily
-     * initialise the lifecycle the first time we see each thread.
+     * Per-thread guard. {@code UITestLifecycle.beforeSuite()} is NOT safe to call twice on
+     * the same worker thread — calling {@code afterTestSuite()} between calls nulls
+     * {@code driverPool} and the second {@code beforeSuite()} doesn't recreate it cleanly.
+     * So we initialise once per worker thread and leave the lifecycle alive until the JVM
+     * shuts down (see the static shutdown hook below).
      */
     private static final ThreadLocal<Boolean> THREAD_LIFECYCLE_READY =
             ThreadLocal.withInitial(() -> Boolean.FALSE);
 
-    /** Threads that have an open lifecycle, so we can close each one in @AfterClass. */
+    /** Threads that have an open lifecycle, closed at JVM shutdown. */
     private static final java.util.Set<Thread> THREADS_WITH_LIFECYCLE =
             java.util.Collections.synchronizedSet(new java.util.HashSet<>());
+
+    /** Serialises the Allure environment.properties write done inside afterTestSuite(). */
+    private static final Object ALLURE_WRITE_LOCK = new Object();
+
+    static {
+        // Close every per-thread lifecycle exactly once at JVM shutdown. This replaces the
+        // previous per-@AfterClass call to afterTestSuite(), which destroyed the
+        // driverPool ThreadLocal of the worker thread and broke any subsequent feature
+        // instance scheduled on the same thread.
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            ensureAllureResultsDir();
+            synchronized (ALLURE_WRITE_LOCK) {
+                try {
+                    get().afterTestSuite();
+                } catch (Exception ignored) { /* shutdown best-effort */ }
+            }
+        }, "UITestRunner-shutdown-cleanup"));
+    }
 
     private TestNGCucumberRunner testNGCucumberRunner;
     private final ThreadLocal<String> scenarioName = new ThreadLocal<>();
 
-    /** Tracks consecutive non-PASS scenarios in this feature so we can bail out. */
+    /** Tracks consecutive non-PASS scenarios in this feature so we can bail out fast. */
     private int consecutiveFailures = 0;
-    /** After this many consecutive driver/skip failures, abort the whole feature instance. */
+    /** After this many consecutive failures, abort the rest of THIS feature instance. */
     private static final int MAX_CONSECUTIVE_FAILURES = 3;
 
     /** Absolute URI of the single feature this instance owns; {@code null} = run them all. */
@@ -128,12 +144,16 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
     public void setUpClass() {
         ensureAllureResultsDir();
         testNGCucumberRunner = new TestNGCucumberRunner(this.getClass());
+        // Lifecycle init is per-WORKER-THREAD, not per-instance. Multiple feature
+        // instances sharing the same Surefire worker thread share one browser session
+        // (matches -DreuseBrowser=true).
         ensureLifecycleForCurrentThread();
     }
 
     /**
-     * Idempotently initialises Frameworkium's {@link com.frameworkium.core.ui.UITestLifecycle}
-     * for the calling thread. Safe to call from any callback.
+     * Idempotently initialises Frameworkium's {@code UITestLifecycle} for the current
+     * thread. After the first call on a thread, this is a no-op for the lifetime of the
+     * JVM. Closure happens once at JVM shutdown.
      */
     private static void ensureLifecycleForCurrentThread() {
         if (Boolean.TRUE.equals(THREAD_LIFECYCLE_READY.get())) {
@@ -259,28 +279,19 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
         }
     }
 
-    /** Serialises the Allure environment.properties write done inside afterTestSuite(). */
-    private static final Object ALLURE_WRITE_LOCK = new Object();
-
     @AfterClass(alwaysRun = true)
     public void tearDownClass() {
+        // ONLY finish this instance's TestNGCucumberRunner. Do NOT call afterTestSuite()
+        // here: with parallel=instances, the next feature instance on the same worker
+        // thread would inherit a broken lifecycle (driverPool=null) and burn through
+        // every pickle in milliseconds with status=-1. afterTestSuite() runs once per
+        // thread at JVM shutdown via the static shutdown hook above.
         if (testNGCucumberRunner != null) {
-            testNGCucumberRunner.finish();
-        }
-        // Close the lifecycle on EVERY thread we ever initialised one for. Without this,
-        // any thread that ran tests but isn't the one running @AfterClass would leak its
-        // browser session. afterTestSuite() also writes target/allure-results/
-        // environment.properties; serialise so the FileOutputStream can't race.
-        synchronized (ALLURE_WRITE_LOCK) {
-            ensureAllureResultsDir();
             try {
-                get().afterTestSuite();
+                testNGCucumberRunner.finish();
             } catch (Exception ex) {
-                logger.warn("afterTestSuite() on '{}' failed: {}",
-                        Thread.currentThread().getName(), ex.toString());
+                logger.warn("TestNGCucumberRunner.finish() failed: {}", ex.toString());
             }
-            THREAD_LIFECYCLE_READY.set(Boolean.FALSE);
-            THREADS_WITH_LIFECYCLE.remove(Thread.currentThread());
         }
     }
 
