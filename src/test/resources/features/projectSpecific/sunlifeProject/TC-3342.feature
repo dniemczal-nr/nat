@@ -22,7 +22,7 @@ Feature: Validation of Test Cases for Rule 130180 - Field: str.actionTaken.descr
     And I select value: "" from dropdown list with name: "MINISTERIAL_DIRECTIVE"
     And I click button with label: "Validate and Save"
     And I click on link with text: "Action Taken"
-    And I clear input text area with name: "ACTION_TAKEN"
+    And I clear input text area with name: "AC`TION_TAKEN"
     And I click button with label: "Validate and Save"
     Then I see warning containing message: "DSTRWRN1007 - This field cannot be empty if Ministerial Directive is also empty and all Transactions are completed"
     When I am logging out
