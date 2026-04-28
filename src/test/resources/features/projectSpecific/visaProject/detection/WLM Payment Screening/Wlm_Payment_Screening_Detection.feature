@@ -3,6 +3,7 @@
 @visaWlmPaymentScreeningDetection @Visa_Regression @Visa_Detections @122
 Feature: Validate Detection for WLM B2BC Payment Screening Tests
 
+
   Scenario Outline: Validate wlm payment screening detection for field "<fieldName>" with value "<valueName>" is working as expected for "<jiraId>"
     Given I prepare request for wlm payment screening detection for field "<fieldName>" with value "<valueName>"
     When I send post request to caas API endpoint
@@ -15,6 +16,7 @@ Feature: Validate Detection for WLM B2BC Payment Screening Tests
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
       | Date From | 01/02/2026 |
+      | Type/Sub-Type | Transaction Filtering |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value for WLM
     And I select the first available alert on My Alerts Page

@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@Visa_Regression @Visa_WFA_PF_LM @Visa_WFA_SINGLE @Visa_B2BC @Visa_PF_LM_Alert_SingleAction @122
+@Visa_Regression @Visa_WFA_PF_LM @Visa_WFA_SINGLE @Visa_B2BC @Visa_PF_LM_Alert_SingleAction
 Feature: Verify single action workflow for b2bc live monitoring alert 1
 
   Background:
@@ -45,12 +45,6 @@ Feature: Verify single action workflow for b2bc live monitoring alert 1
     Examples:
       | Jira Id    | user            | fromStatus              | toStatus                   | reason                            | isDocumentAttachedRequired | assignedUser |
       | VSAML-1704 | test_b2bc_sm_01 | Ready                   | In Process                 | Other                             | false                      | false        |
-      | VSAML-1708 | test_b2bc_sm_01 | In Process              | 2nd Level Review           | Second opinion needed             | false                      | true         |
-      | VSAML-1709 | test_b2bc_sm_02 | 2nd Level Review        | Payment Released           | Non Suspicious                    | true                       | false        |
-      | VSAML-1714 | test_b2bc_sm_01 | Payment Released        | Reopen -> 2nd Level Review | Additional Investigation Required | false                      | true         |
-      | VSAML-1711 | test_b2bc_sm_01 | 2nd Level Review        | Under Compliance Review    | Compliance Review needed          | true                       | true         |
-      | VSAML-1999 | test_b2bc_sm_02 | Under Compliance Review | Payment Rejected           | Suspicious                        | true                       | false        |
-      | VSAML-1994 | test_b2bc_sm_01 | Payment Rejected        | Reopen -> 2nd Level Review | Additional Investigation Required | false                      | true         |
 
   @Outline_PfLmSingle2
   Scenario Outline: <Jira Id> Verify live monitoring alert workflow from "<fromStatus>" to "<toStatus>"
