@@ -46,6 +46,21 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
     private static final String ALLURE_RESULTS_DIR =
             System.getProperty("allure.results.directory", "target/allure-results");
 
+    /**
+     * Per-thread guard: Frameworkium's {@code UITestLifecycle} is a {@link ThreadLocal},
+     * so {@code beforeSuite()} must be called once <em>per worker thread</em>. With
+     * Surefire {@code parallel=instances}, TestNG can run {@code @BeforeClass} and
+     * {@code @BeforeMethod} on different worker threads for the same instance — when
+     * that happens the {@code driverPool} ThreadLocal on the new thread is {@code null}
+     * and Frameworkium NPEs (see "this.driverPool is null"). We therefore lazily
+     * initialise the lifecycle the first time we see each thread.
+     */
+    private static final ThreadLocal<Boolean> THREAD_LIFECYCLE_READY =
+            ThreadLocal.withInitial(() -> Boolean.FALSE);
+
+    /** Threads that have an open lifecycle, so we can close each one in @AfterClass. */
+    private static final java.util.Set<Thread> THREADS_WITH_LIFECYCLE =
+            java.util.Collections.synchronizedSet(new java.util.HashSet<>());
 
     private TestNGCucumberRunner testNGCucumberRunner;
     private final ThreadLocal<String> scenarioName = new ThreadLocal<>();
@@ -111,17 +126,30 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
 
     @BeforeClass(alwaysRun = true)
     public void setUpClass() {
-        // Pre-create the Allure results dir on every instance — cheap, idempotent, and
-        // protects Frameworkium's AllureProperties.save() against missing parent dir
-        // (FileNotFoundException on Jenkins after `mvn clean`).
         ensureAllureResultsDir();
-
         testNGCucumberRunner = new TestNGCucumberRunner(this.getClass());
+        ensureLifecycleForCurrentThread();
+    }
 
-        // UITestLifecycle is THREAD-LOCAL: every TestNG worker thread must initialise its
-        // own driver/session here, otherwise scenarios on the other threads will hang
-        // waiting for state that was only created on the first instance's thread.
-        get().beforeSuite();
+    /**
+     * Idempotently initialises Frameworkium's {@link com.frameworkium.core.ui.UITestLifecycle}
+     * for the calling thread. Safe to call from any callback.
+     */
+    private static void ensureLifecycleForCurrentThread() {
+        if (Boolean.TRUE.equals(THREAD_LIFECYCLE_READY.get())) {
+            return;
+        }
+        try {
+            get().beforeSuite();
+            THREAD_LIFECYCLE_READY.set(Boolean.TRUE);
+            THREADS_WITH_LIFECYCLE.add(Thread.currentThread());
+            logger.info("UITestLifecycle initialised on thread '{}'.",
+                    Thread.currentThread().getName());
+        } catch (Exception ex) {
+            logger.error("Failed to initialise UITestLifecycle on thread '{}': {}",
+                    Thread.currentThread().getName(), ex.toString(), ex);
+            throw ex instanceof RuntimeException ? (RuntimeException) ex : new RuntimeException(ex);
+        }
     }
 
     private static void ensureAllureResultsDir() {
@@ -137,47 +165,22 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
         String name = pickleEvent.getName();
         this.scenarioName.set(name);
 
-        // Stop the cascade: once recovery has failed enough times in a row on this thread
-        // we skip the rest of the feature rather than ripping through every pickle.
+        // Stop the cascade: once we've seen too many consecutive non-PASS scenarios, skip
+        // the rest of THIS feature so the thread frees up instead of ripping through every
+        // pickle in milliseconds.
         if (consecutiveFailures >= MAX_CONSECUTIVE_FAILURES) {
             throw new org.testng.SkipException(
                     "Aborting remaining scenarios in this feature - "
-                            + consecutiveFailures + " consecutive driver/recovery failures.");
+                            + consecutiveFailures + " consecutive non-PASS scenarios.");
         }
+
+        // CRITICAL: Surefire+TestNG with parallel=instances can run @BeforeClass and the
+        // @Test methods on different worker threads. Make sure the current thread has a
+        // valid Frameworkium lifecycle (driverPool != null) before continuing.
+        ensureLifecycleForCurrentThread();
 
         logger.info("START {}", name);
-        try {
-            get().beforeTestMethod(name);
-        } catch (Exception ex) {
-            // Driver / Grid session is unhealthy. Try ONE recovery cycle: tear down this
-            // thread's lifecycle and start a fresh one. If that also fails, surface the
-            // scenario as SKIP rather than letting TestNG mark it CREATED (-1) and spin
-            // through the rest of the pickles silently in milliseconds.
-            logger.warn("beforeTestMethod failed for '{}': {}. Attempting driver recovery.",
-                    name, ex.toString());
-            try {
-                safelyAfterTestSuite();
-                get().beforeSuite();
-                get().beforeTestMethod(name);
-                logger.info("Driver recovered for '{}'", name);
-            } catch (Exception recoveryEx) {
-                logger.error("Driver recovery failed for '{}': {}", name, recoveryEx.toString());
-                consecutiveFailures++;
-                throw new org.testng.SkipException(
-                        "Skipping scenario '" + name + "' - WebDriver/Grid lifecycle is unhealthy: "
-                                + recoveryEx.getMessage());
-            }
-        }
-    }
-
-    private static void safelyAfterTestSuite() {
-        try {
-            synchronized (ALLURE_WRITE_LOCK) {
-                get().afterTestSuite();
-            }
-        } catch (Exception ignored) {
-            // best-effort cleanup of a broken lifecycle before re-init
-        }
+        get().beforeTestMethod(name);
     }
 
     @Test(dataProvider = "scenarios", retryAnalyzer = RetryAnalyzer.class)
@@ -207,29 +210,25 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
         try {
             get().afterTestMethod();
         } catch (Exception ex) {
-            try {
-                get().getWebDriver().close();
-            } catch (Exception ignored) { /* driver already gone */ }
-            try {
-                get().getWebDriver().quit();
-            } catch (Exception ignored) { /* driver already gone */ }
+            // Driver died inside the scenario — close it best-effort, but DO NOT call
+            // afterTestSuite()/beforeSuite() here: that nulls the per-thread driverPool
+            // and Frameworkium will NPE on the next scenario.
+            try { get().getWebDriver().close(); } catch (Exception ignored) { }
+            try { get().getWebDriver().quit();  } catch (Exception ignored) { }
+            logger.warn("afterTestMethod() failed for '{}': {}", scenarioName.get(), ex.toString());
         }
         logResult(result);
 
         int status = result.getStatus();
         if (status == ITestResult.SUCCESS) {
-            // Real progress — reset the streak.
             consecutiveFailures = 0;
         } else if (status == ITestResult.CREATED || status == ITestResult.STARTED) {
-            // IMPORTANT: with RetryAnalyzer in play, TestNG marks the *first* attempt of a
-            // retried scenario as CREATED (-1) and schedules a fresh invocation. The driver
-            // is fine — we MUST NOT tear it down here, or the retry attempt will run on a
-            // dead session and hang. Just log and leave the lifecycle untouched.
+            // RetryAnalyzer downgrades the original ITestResult to CREATED when a retry
+            // is scheduled — driver is fine, do nothing, let TestNG re-invoke.
             logger.info("Scenario '{}' will be retried by RetryAnalyzer (status={}).",
                     scenarioName.get(), status);
-        } else if (status == ITestResult.FAILURE || status == ITestResult.SKIP) {
-            // Genuine FAIL/SKIP — count it, but don't recycle the driver yet; let the
-            // retry analyzer take its course.
+        } else {
+            // FAILURE / SKIP / unknown — count it.
             consecutiveFailures++;
         }
     }
@@ -268,16 +267,20 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
         if (testNGCucumberRunner != null) {
             testNGCucumberRunner.finish();
         }
-        // afterTestSuite() closes this thread's driver AND writes target/allure-results/
-        // environment.properties. The FileOutputStream there is not thread-safe across
-        // parallel instances, so serialise the call. The directory is pre-created above.
-        try {
-            synchronized (ALLURE_WRITE_LOCK) {
-                ensureAllureResultsDir();
+        // Close the lifecycle on EVERY thread we ever initialised one for. Without this,
+        // any thread that ran tests but isn't the one running @AfterClass would leak its
+        // browser session. afterTestSuite() also writes target/allure-results/
+        // environment.properties; serialise so the FileOutputStream can't race.
+        synchronized (ALLURE_WRITE_LOCK) {
+            ensureAllureResultsDir();
+            try {
                 get().afterTestSuite();
+            } catch (Exception ex) {
+                logger.warn("afterTestSuite() on '{}' failed: {}",
+                        Thread.currentThread().getName(), ex.toString());
             }
-        } catch (Exception ex) {
-            logger.warn("afterTestSuite() failed: {}", ex.getMessage(), ex);
+            THREAD_LIFECYCLE_READY.set(Boolean.FALSE);
+            THREADS_WITH_LIFECYCLE.remove(Thread.currentThread());
         }
     }
 
@@ -291,3 +294,4 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
         return "UITestRunner[" + s.substring(s.lastIndexOf('/') + 1) + "]";
     }
 }
+
