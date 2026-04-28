@@ -139,7 +139,7 @@ Feature: SSSMP1VUIO-2270 Test final actions Release + Release for PS message (PR
 #Check second response after alert is Released
         And I save all WLM TF responses on queue "PS.OUT.1"
         And I save all responses to file "testFiles/MxMessages/2270secondResponse.xml.out"
-        Then I read the checks from the response file and confirm APPROVED for second <value> tags for unique message Id in file "testFiles/MxMessages/2270secondResponse.xml.out"
+        Then I read the checks from the response file and confirm DISAPPROVED for second <value> tags for unique message Id in file "testFiles/MxMessages/2270secondResponse.xml.out"
 
 
         Examples:
