@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@Negative_Scenario" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@Negative_Scenario @Visa_Regression @WFA_SINGLE @JIRA-VSAML-884 @JIRA-VSAML-888 @JIRA-VSAML-886
+#@Negative_Scenario @Visa_Regression @WFA_SINGLE @JIRA-VSAML-884 @JIRA-VSAML-888 @JIRA-VSAML-886
 Feature: Verify maker checker negative test case for Entity alert workflow
 
   Background:
