@@ -6,7 +6,7 @@
 @SSSMP1VUIO-1348
 @snb_apps_93
 @snb_apps_93_1.9.0
-@snb_apps_93_005
+#@snb_apps_93_005 - disabled as it will be covered by NewToRejected.feature
 
   #SNB 1: Workflow for AML/SSU/Compliance SWIFT MT & SARIE MT (New > Under Investigation > Release Requested > Rejected)
   #SNB 2: Workflow for AML/SSU/Compliance SWIFT MT & SARIE MT (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Rejected)

@@ -1,19 +1,19 @@
-#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-263 -Dheadless=false
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-1649Menu -Dheadless=false
 
 
 
 @snb_apps_93
-@SSSMP1VUIO-1648Menu
-@snb_apps_93_2.4.0
+@SSSMP1VUIO-1649Menu
+@snb_apps_93_2.04.0
 @snb_apps_93_006
-@smoketesting
+#@SanityMenuItems
 
-Feature: SSSMP1VUIO-1648 - Fraud Investigator Menu permissions
-
+Feature: SSSMP1VUIO-1649-Fraud Supervisor Menu permissions
+  
   Background:
     Given I open NetReveal Environment
-
-  Scenario Outline: Verify if Fraud Investigator can navigate to all required menu items
+  
+  Scenario Outline: Verify if Fraud Supervisor can navigate to all required menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
 #Access Group Work All Alerts
@@ -65,19 +65,35 @@ Feature: SSSMP1VUIO-1648 - Fraud Investigator Menu permissions
     And I am on Main Menu
     And I open menu item: "My Work->My Notifications->Deleted Items"
     And I see page with title: "Notifications - Deleted Items"
+#Access Dashboards
+    And I am on Main Menu
+    And I open menu item: "Dashboards->Alerts Dashboard"
+    And I see page with title: "Alerts Dashboard"
+    And I am on Main Menu
+    And I open menu item: "Dashboards->Transaction Filtering MIS"
+    And I see page with title: "MIS Report: Transaction Filtering"
+    And I am on Main Menu
+    And I open menu item: "Dashboards->Transaction Filtering MIS Alerts"
+    And I see page with title: "MIS Alerts Report: Transaction Filtering"
+#Access Watchlist Manager
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Lists->Standard Lists"
+    And I see page with title: "Standard List Manager"
+    Then I see the following values in field-value pairs in Lists section
+      | Expected Key | Expected Value |
+      | Fraud List   | Generic List   |
+#Check HomePage and Get Next TF Alert
     And I am on Main Menu
     And I assert that menu item: "My Work->Home" "is" available
     And I open menu item: "My Work->Home"
     And I am on Main Menu
     And I assert that menu item: "My Work->Get Next TF Alert" "is" available
-
-
-
+    
     Examples:
-      | users              |
-      | fraud_investigator |
-
-  Scenario Outline: Verify if Fraud Investigator does not see unpermitted menu items
+      | users            |
+      | fraud_supervisor |
+  
+  Scenario Outline: Verify if Fraud Supervisor does not see unpermitted menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I assert that menu item: "My Work->Get Next Alert" "is not" available
@@ -115,15 +131,11 @@ Feature: SSSMP1VUIO-1648 - Fraud Investigator Menu permissions
     And I am on Main Menu
     And I assert that menu item: "Back Office" "is not" available
     And I am on Main Menu
-    And I assert that menu item: "Dashboards" "is not" available
-    And I am on Main Menu
     And I assert that menu item: "Administration" "is not" available
     And I am on Main Menu
     And I assert that menu item: "Application Builder" "is not" available
     And I am on Main Menu
     And I assert that menu item: "Workflow Configurator" "is not" available
-    And I am on Main Menu
-    And I assert that menu item: "Watchlist Manager" "is not" available
     And I am on Main Menu
     And I assert that menu item: "Scenario Manager - IETWLMTF" "is not" available
     And I am on Main Menu
@@ -134,7 +146,7 @@ Feature: SSSMP1VUIO-1648 - Fraud Investigator Menu permissions
     And I assert that menu item: "Command And Control" "is not" available
     And I am on Main Menu
     And I assert that menu item: "Compliance Simulation" "is not" available
-
+    
     Examples:
-      | users              |
-      | fraud_investigator |
+      | users            |
+      | fraud_supervisor |

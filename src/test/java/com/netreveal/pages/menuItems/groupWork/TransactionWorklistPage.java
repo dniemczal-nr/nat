@@ -14,7 +14,8 @@ import java.util.Map;
 public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWorklistPage> {
 
     private static final String XPATH_SECTION_TO_EXPAND = "//span[contains(@class,'minMaxButton ab-collapse')]";
-    private static final String XPATH_MESSAGE_ID_FILTER = "//input[@id='SNB_WLM_TransactionWorklist_SelectedActiveTransactions_interactiveListTable_WLM_SelectedTransactions_MessageID_filterCell_0']";
+    private static final String XPATH_MESSAGE_ID_FILTER = "//input[contains(@id,'_interactiveListTable_WLM_SelectedTransactions_MessageID_filterCell_0')]";
+    private static final String XPATH_MESSAGE_ID_FILTER_ANY = "//input[contains(@id,'_MessageID_filterCell_0')]";
     private static final String XPATH_COLUMN_CHECKBOX_TEMPLATE = "//span[text()='%s']/preceding-sibling::input";
     private static final String XPATH_COLUMN_LABEL_TEMPLATE = "//div[text()=\"%s\"]";
     private static final String XPATH_NO_OF_ALERTS_FIRST = "(//td[@class='NO_OF_ALERTS sorting_1']/a)[1]";
@@ -151,26 +152,9 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
             if (value != null) {
                 switch (field) {
                     case "Message Id":
-                        WebDriverWait wait = new WebDriverWait(driver, 20);
-                        try {
-                            WebElement messageIdInput = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(XPATH_MESSAGE_ID_FILTER)));
-                            wait.until(ExpectedConditions.elementToBeClickable(messageIdInput));
-
-                            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", messageIdInput);
-
-                            if (value.equals("remembered")) {
-                                ((JavascriptExecutor) driver).executeScript("arguments[0].value=arguments[1];",
-                                        messageIdInput, scenarioDataContainer.getValue("messageId"));
-                            } else {
-                                ((JavascriptExecutor) driver).executeScript("arguments[0].value=arguments[1];", messageIdInput, value);
-                            }
-
-                            messageIdInput.sendKeys(Keys.ENTER);
-                        } catch (ElementNotInteractableException e) {
-                            System.out.println("Element not interactable: " + e.getMessage());
-                        } catch (StaleElementReferenceException e) {
-                            System.out.println("Encountered StaleElementReferenceException, retrying...");
-                        }
+                        String idToInsert = value.equals("remembered") ? resolveNumericMessageId() : value;
+                        System.out.println("DEBUG [applyFiltersToTransactionWorklist]: using Message Id = [" + idToInsert + "]");
+                        insertValueIntoVisibleMessageIdField(idToInsert);
                         break;
                     default:
                         utils.filterResultsByColumnAndValue(field, value);
@@ -180,13 +164,101 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         }
     }
 
+    /**
+     * Resolves the numeric message ID to use in the Transaction Worklist filter.
+     * Priority: "messageId" (if numeric) → "currentTransactionId" (if numeric) → AssertionError.
+     * Only purely numeric values (e.g. 3341951047986841089) are accepted by the filter.
+     */
+    private String resolveNumericMessageId() {
+        String messageId = scenarioDataContainer.getValue("messageId");
+        String currentTransactionId = scenarioDataContainer.getValue("currentTransactionId");
+        System.out.println("DEBUG [resolveNumericMessageId]: messageId=[" + messageId + "], currentTransactionId=[" + currentTransactionId + "]");
+
+        if (messageId != null && !messageId.trim().isEmpty() && messageId.trim().matches("\\d+")) {
+            System.out.println("DEBUG [resolveNumericMessageId]: using 'messageId' (from UI)");
+            return messageId.trim();
+        }
+        if (currentTransactionId != null && !currentTransactionId.trim().isEmpty() && currentTransactionId.trim().matches("\\d+")) {
+            System.out.println("DEBUG [resolveNumericMessageId]: using 'currentTransactionId' (from SOAP/MQ)");
+            return currentTransactionId.trim();
+        }
+        throw new AssertionError(
+                "No numeric Message ID available. messageId=[" + messageId + "], currentTransactionId=[" + currentTransactionId + "]"
+        );
+    }
+
+    /**
+     * Finds the visible Message Id filter input (across both tabs), sets the given value
+     * and triggers the filter events. Retries up to 3 times on StaleElementReferenceException.
+     */
+    private void insertValueIntoVisibleMessageIdField(String idToInsert) {
+        waits.waitForProcessingToFinish(processingTable);
+        int maxAttempts = 3;
+        for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+            try {
+                WebElement field = findVisibleMessageIdField();
+                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", field);
+
+                // Try Selenium sendKeys first
+                boolean set = false;
+                try {
+                    field.clear();
+                    Thread.sleep(200);
+                    field.sendKeys(idToInsert);
+                    Thread.sleep(200);
+                    if (idToInsert.equals(field.getAttribute("value"))) {
+                        set = true;
+                    }
+                } catch (Exception ignored) {
+                    // sendKeys failed – will fall back to JS
+                }
+
+                // Fallback to JS
+                if (!set) {
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].value='';", field);
+                    Thread.sleep(100);
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].value=arguments[1];", field, idToInsert);
+                }
+
+                // Trigger filter events
+                ((JavascriptExecutor) driver).executeScript(
+                        "arguments[0].focus();"
+                                + "arguments[0].dispatchEvent(new Event('input',{bubbles:true}));"
+                                + "arguments[0].dispatchEvent(new Event('change',{bubbles:true}));"
+                                + "arguments[0].dispatchEvent(new KeyboardEvent('keyup',{bubbles:true,key:'Enter',keyCode:13}));"
+                                + "arguments[0].blur();",
+                        field
+                );
+
+                Thread.sleep(1500);
+                waits.waitForProcessingToFinish(processingTable);
+                System.out.println("DEBUG [insertValueIntoVisibleMessageIdField]: value [" + idToInsert + "] inserted on attempt " + attempt);
+                return;
+
+            } catch (StaleElementReferenceException e) {
+                System.out.println("WARN [insertValueIntoVisibleMessageIdField]: StaleElement on attempt " + attempt);
+                if (attempt == maxAttempts) {
+                    throw new AssertionError("Failed to insert Message Id after " + maxAttempts + " attempts due to stale element", e);
+                }
+                try {
+                    Thread.sleep(500);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                }
+            } catch (InterruptedException ie) {
+                Thread.currentThread().interrupt();
+                throw new AssertionError("Interrupted while inserting Message Id", ie);
+            }
+        }
+    }
+
     public void clickColumnIfNotSelectedOnPlusMinusDropdown(String column) {
         waits.waitForElementToBeClickableAndClick(plusMinusColumns);
-        try {
-            Thread.sleep(2000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+        // Wait for the column selector dropdown to appear instead of fixed sleep
+        String checkboxPath = String.format(XPATH_COLUMN_CHECKBOX_TEMPLATE, column);
+        new WebDriverWait(driver, 10).until(
+                ExpectedConditions.presenceOfElementLocated(By.xpath(checkboxPath))
+        );
     }
 
     public void clickColumnOnPlusMinusDropdown(String column) {
@@ -194,13 +266,9 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         String checkboxPath = String.format(XPATH_COLUMN_CHECKBOX_TEMPLATE, column);
         WebElement columnCheckbox = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(checkboxPath)));
         JavascriptExecutor js = (JavascriptExecutor) driver;
-        try {
-            js.executeScript("arguments[0].scrollIntoView();", columnCheckbox);
-            Thread.sleep(500); // small pause
-            js.executeScript("arguments[0].click();", columnCheckbox);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+        js.executeScript("arguments[0].scrollIntoView();", columnCheckbox);
+        wait.until(ExpectedConditions.elementToBeClickable(columnCheckbox));
+        js.executeScript("arguments[0].click();", columnCheckbox);
     }
 
     public boolean isColumnVisible(String column) {
@@ -300,44 +368,9 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         int maxAttempts = 3;
         for (int attempt = 1; attempt <= maxAttempts; attempt++) {
             try {
-                System.out.println("DEBUG: Attempt " + attempt + " - Finding message ID field...");
+                System.out.println("DEBUG: Attempt " + attempt + " - Finding visible message ID field...");
 
-                WebElement messageIdField = null;
-                String usedXPath = "UNKNOWN";
-
-                // Try filter in All Transactions table first
-                try {
-                    System.out.println("DEBUG: Attempting to find Message ID filter in All Transactions table");
-                    messageIdField = driver.findElement(By.xpath("//input[@id='SNB_WLM_TransactionWorklist_SelectedTransactions_interactiveListTable_WLM_SelectedTransactions_MessageID_filterCell_0']"));
-                    usedXPath = "XPATH_MESSAGE_ID_FILTER_ALL_TRANSACTIONS (table filter)";
-                    System.out.println("DEBUG: Successfully found Message ID filter in All Transactions table");
-                } catch (NoSuchElementException e) {
-                    System.out.println("DEBUG: All Transactions table filter not found, trying Active Transactions filter");
-
-                    // Try filter in Active Transactions table
-                    try {
-                        messageIdField = driver.findElement(By.xpath(XPATH_MESSAGE_ID_FILTER));
-                        usedXPath = "XPATH_MESSAGE_ID_FILTER (table filter)";
-                        System.out.println("DEBUG: Successfully found Message ID filter in Active Transactions table");
-                    } catch (NoSuchElementException ex2) {
-                        System.out.println("DEBUG: Active Transactions filter not found, trying parameter field");
-
-                        // Try parameter field (primary)
-                        try {
-                            messageIdField = driver.findElement(By.xpath("//input[contains(@title,'Message Id') or contains(@title,'Message ID')]"));
-                            usedXPath = "XPATH_MESSAGE_ID_INPUT (parameter field)";
-                            System.out.println("DEBUG: Successfully found message ID parameter field using primary XPath");
-                        } catch (NoSuchElementException ex3) {
-                            // Try parameter field (alternative)
-                            System.out.println("DEBUG: Primary parameter field not found, trying alternative XPath");
-                            messageIdField = driver.findElement(By.xpath("//input[@id='SNB_WLM_AlertsSearch__WLM_AlertsSearch_MessageID']"));
-                            usedXPath = "XPATH_MESSAGE_ID_ALERT_SEARCH (alternative parameter field)";
-                            System.out.println("DEBUG: Successfully found message ID field using alternative XPath");
-                        }
-                    }
-                }
-
-                System.out.println("DEBUG: Using XPath: " + usedXPath);
+                WebElement messageIdField = findVisibleMessageIdField();
 
                 System.out.println("DEBUG: Waiting for element visibility...");
                 waits.waitForElementVisibility(messageIdField);
@@ -454,44 +487,9 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         int maxAttempts = 3;
         for (int attempt = 1; attempt <= maxAttempts; attempt++) {
             try {
-                System.out.println("DEBUG: Attempt " + attempt + " - Finding message ID field...");
+                System.out.println("DEBUG: Attempt " + attempt + " - Finding visible message ID field...");
 
-                WebElement messageIdField = null;
-                String usedXPath = "UNKNOWN";
-
-                // Try filter in All Transactions table first
-                try {
-                    System.out.println("DEBUG: Attempting to find Message ID filter in All Transactions table");
-                    messageIdField = driver.findElement(By.xpath("//input[@id='SNB_WLM_TransactionWorklist_SelectedTransactions_interactiveListTable_WLM_SelectedTransactions_MessageID_filterCell_0']"));
-                    usedXPath = "XPATH_MESSAGE_ID_FILTER_ALL_TRANSACTIONS (table filter)";
-                    System.out.println("DEBUG: Successfully found Message ID filter in All Transactions table");
-                } catch (NoSuchElementException e) {
-                    System.out.println("DEBUG: All Transactions table filter not found, trying Active Transactions filter");
-
-                    // Try filter in Active Transactions table
-                    try {
-                        messageIdField = driver.findElement(By.xpath(XPATH_MESSAGE_ID_FILTER));
-                        usedXPath = "XPATH_MESSAGE_ID_FILTER (table filter)";
-                        System.out.println("DEBUG: Successfully found Message ID filter in Active Transactions table");
-                    } catch (NoSuchElementException ex2) {
-                        System.out.println("DEBUG: Active Transactions filter not found, trying parameter field");
-
-                        // Try parameter field (primary)
-                        try {
-                            messageIdField = driver.findElement(By.xpath("//input[contains(@title,'Message Id') or contains(@title,'Message ID')]"));
-                            usedXPath = "XPATH_MESSAGE_ID_INPUT (parameter field)";
-                            System.out.println("DEBUG: Successfully found message ID parameter field using primary XPath");
-                        } catch (NoSuchElementException ex3) {
-                            // Try parameter field (alternative)
-                            System.out.println("DEBUG: Primary parameter field not found, trying alternative XPath");
-                            messageIdField = driver.findElement(By.xpath("//input[@id='SNB_WLM_AlertsSearch__WLM_AlertsSearch_MessageID']"));
-                            usedXPath = "XPATH_MESSAGE_ID_ALERT_SEARCH (alternative parameter field)";
-                            System.out.println("DEBUG: Successfully found message ID field using alternative XPath");
-                        }
-                    }
-                }
-
-                System.out.println("DEBUG: Using XPath: " + usedXPath);
+                WebElement messageIdField = findVisibleMessageIdField();
 
                 System.out.println("DEBUG: Waiting for element visibility...");
                 waits.waitForElementVisibility(messageIdField);
@@ -593,6 +591,86 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         }
     }
 
+
+    /**
+     * Finds the visible Message ID filter input across both "All Transactions" and
+     * "Active Transactions" tabs. Using findElements + isDisplayed avoids
+     * StaleElementReferenceException caused by trying to interact with an input
+     * that belongs to a hidden/inactive tab.
+     */
+    private WebElement findVisibleMessageIdField() {
+        List<WebElement> candidates = driver.findElements(By.xpath(XPATH_MESSAGE_ID_FILTER_ANY));
+        System.out.println("DEBUG: Found " + candidates.size() + " Message ID filter candidate(s)");
+        for (WebElement el : candidates) {
+            try {
+                if (el.isDisplayed()) {
+                    System.out.println("DEBUG: Using visible Message ID field with id=" + el.getAttribute("id"));
+                    return el;
+                }
+            } catch (StaleElementReferenceException ignored) {
+                // element became stale between findElements and isDisplayed – skip it
+            }
+        }
+        throw new NoSuchElementException("No visible Message ID filter field found on the page");
+    }
+
+    /**
+     * Verifies a cell value in the Transaction Worklist table by column header name and row index.
+     * Works correctly for tab-based sections like "All Transactions" and "Active Transactions".
+     *
+     * @param expectedValue expected cell text
+     * @param columnName    column header label (e.g. "I/O", "Response")
+     * @param rowNumber     1-based row number
+     * @param sectionName   "All Transactions" or "Active Transactions"
+     */
+    public void verifyValueInColumnAndRow(String expectedValue, String columnName, int rowNumber, String sectionName) {
+        String sectionId;
+        if ("All Transactions".equalsIgnoreCase(sectionName)) {
+            sectionId = "SNB_WLM_TransactionWorklist_SelectedTransactions";
+        } else if ("Active Transactions".equalsIgnoreCase(sectionName)) {
+            sectionId = "SNB_WLM_TransactionWorklist_SelectedActiveTransactions";
+        } else {
+            throw new IllegalArgumentException("Unknown Transaction Worklist section: " + sectionName);
+        }
+
+        String tableId = sectionId + "_interactiveListTable";
+        waits.waitForProcessingToFinish(processingTable);
+
+        // Find column index by header text
+        List<WebElement> headers = driver.findElements(
+                By.xpath("//table[@id='" + tableId + "']//thead/tr[last()]/th")
+        );
+        int columnIndex = -1;
+        for (int i = 0; i < headers.size(); i++) {
+            if (headers.get(i).getText().trim().equalsIgnoreCase(columnName)) {
+                columnIndex = i + 1;
+                break;
+            }
+        }
+        if (columnIndex == -1) {
+            throw new AssertionError("Column '" + columnName + "' not found in section '" + sectionName + "'");
+        }
+
+        // Get cell value at row/column
+        List<WebElement> rows = driver.findElements(
+                By.xpath("//table[@id='" + tableId + "']//tbody/tr")
+        );
+        if (rowNumber < 1 || rowNumber > rows.size()) {
+            throw new AssertionError("Row " + rowNumber + " not found in section '" + sectionName + "' (total rows: " + rows.size() + ")");
+        }
+
+        WebElement cell = rows.get(rowNumber - 1).findElement(By.xpath("./td[" + columnIndex + "]"));
+        String actualValue = cell.getText().trim();
+
+        System.out.println("DEBUG [verifyValueInColumnAndRow]: section='" + sectionName
+                + "', column='" + columnName + "', row=" + rowNumber
+                + ", expected='" + expectedValue + "', actual='" + actualValue + "'");
+
+        if (!expectedValue.equals(actualValue)) {
+            throw new AssertionError("Expected value '" + expectedValue + "' but found '" + actualValue
+                    + "' in column '" + columnName + "', row " + rowNumber + ", section '" + sectionName + "'");
+        }
+    }
 
     public void openTransactionNew() {
         By linkBy = By.xpath(XPATH_TRANSACTION_LINK);

@@ -1,14 +1,15 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-1413 -Dheadless=false
 
 
-
 @snb_apps_93
 @SSSMP1VUIO-1413
+@SSSMP1VUIO-2366
 @snb_apps_93_1.9.0
+@snb_apps_93_2.04.0
 @snb_apps_93_003
 @myalertsanity
 
-Feature: SSSMP1VUIO-1413-Ensure Pain013 details alert in mathcing result section is mapped correctly
+Feature: SSSMP1VUIO-1413-Ensure Pain013 details alert in mathcing result section is mapped correctly / SSSMP1VUIO-2366 Add three MX fields to Alerts Search screen
 
   Background:
     Given I open NetReveal Environment
@@ -45,7 +46,9 @@ Feature: SSSMP1VUIO-1413-Ensure Pain013 details alert in mathcing result section
     And I see value: "Debtor Name" in column: "Remitter Name" in row: "1" in section name: "Matching Alerts"
     And I see value: "DE21500105170123456789" in column: "Remitter Account Number" in row: "1" in section name: "Matching Alerts"
     And I see value: "AMLSrCustNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN" in column: "Beneficiary Name" in row: "1" in section name: "Matching Alerts"
-    And I see value: "CR89370400440532013000" in column: "Beneficiary Account Number" in row: "1" in section name: "Matching Alerts"
+    And I see value: "MSGID123456788" in column: "Transaction Message ID" in row: "1" in section name: "Matching Alerts"
+    And I see value: "SSSMP1VUIO-2366-E2E" in column: "Transaction End to End ID" in row: "1" in section name: "Matching Alerts"
+    And I see value: "PAIN01311" in column: "Transaction Instruction ID" in row: "1" in section name: "Matching Alerts"
     And I see value: "Open" in column: "Transaction Status" in row: "1" in section name: "Matching Alerts"
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
@@ -89,3 +92,4 @@ Feature: SSSMP1VUIO-1413-Ensure Pain013 details alert in mathcing result section
     Examples:
       | users |
       | admin |
+

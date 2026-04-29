@@ -3,7 +3,7 @@
 @SSSMP1VUIO-2107
 @snb_apps_93
 @snb_apps_93_2.02.0
-@snb_apps_93_005
+#@snb_apps_93_005 - disabled as it will be covered by NewToRejected.feature
 
    #SNB 1: Workflow for AML BankTrade(New > Under Investigation > Reject Requested > Rejected)
   #SNB 2: Workflow for SSU BankTrade (New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected)

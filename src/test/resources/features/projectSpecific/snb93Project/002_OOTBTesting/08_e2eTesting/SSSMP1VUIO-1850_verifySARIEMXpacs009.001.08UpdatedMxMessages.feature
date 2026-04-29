@@ -3,11 +3,13 @@
 
 @snb_apps_93
 @snb_apps_93_1.8.0
+@snb_apps_93_2.04.0
 @SSSMP1VUIO-1850
+@SSSMP1VUIO-2366
 @snb_apps_93_002
 @snb_apps_93_mqe2e
 
-Feature: SSSMP1VUIO-1850 SARIEMX pacs.009.001.08 MxMessages Duplicates Removed
+Feature: SSSMP1VUIO-1850 SARIEMX pacs.009.001.08 MxMessages Duplicates Removed / SSSMP1VUIO-2366 Add three MX fields to Alerts Search screen
 
   Background:
     Given I open NetReveal Environment
@@ -18,7 +20,7 @@ Feature: SSSMP1VUIO-1850 SARIEMX pacs.009.001.08 MxMessages Duplicates Removed
     And I save WLM TF responses for previously sent messages from queue "SNB.FROM.NETREVEAL.1" in memory
     Then I confirm HIT for unique messages Id from stored responses in memory
 
-  Scenario Outline: Test Parsed Fields and Ensure No Duplicates Mapped
+  Scenario Outline: 1-Test Parsed Fields and Ensure No Duplicates Mapped
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
@@ -56,7 +58,29 @@ Feature: SSSMP1VUIO-1850 SARIEMX pacs.009.001.08 MxMessages Duplicates Removed
       | other_field_values            | 123                                                                                                  |
       | other_field_values            | SSUBCustUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU |
 
+    Examples:
+      | users |
+      | admin |
 
+  Scenario Outline: 2-SNB Attributes in Matching Alerts test on Group Work All Alerts
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field                      | value               |
+      | Alert ID                   | W%                  |
+      | Active/Inactive            | Active              |
+      | Status                     | New                 |
+      | Transaction Reference 20   | INSTRID123          |
+      | Transaction Message ID     | MSGID20230101ABC123 |
+      | Transaction End to End ID  | E2EID123            |
+      | Transaction Instruction ID | INSTRID123          |
+
+    #SNB Attributes in Matching Alerts section CHECK
+    And I see value: "MSGID20230101ABC123" in column: "Transaction Message ID" in row: "1" in section name: "Matching Alerts"
+    And I see value: "E2EID123" in column: "Transaction End to End ID" in row: "1" in section name: "Matching Alerts"
+    And I see value: "INSTRID123" in column: "Transaction Instruction ID" in row: "1" in section name: "Matching Alerts"
+    And I wait for end of the processing
 
     Examples:
       | users |

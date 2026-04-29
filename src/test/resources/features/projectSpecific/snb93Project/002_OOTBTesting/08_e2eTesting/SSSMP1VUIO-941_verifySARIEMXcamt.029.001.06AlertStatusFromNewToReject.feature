@@ -3,11 +3,13 @@
 
 @snb_apps_93
 @snb_apps_93_1.8.0
+@snb_apps_93_2.04.0
 @SSSMP1VUIO-941
+@SSSMP1VUIO-2366
 @snb_apps_93_002
 @snb_apps_93_mqe2e
 
-Feature: SSSMP1VUIO-941 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject)
+Feature: SSSMP1VUIO-941 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject) / SSSMP1VUIO-2366 Add three MX fields to Alerts Search screen
 
   Background:
     Given I open NetReveal Environment
@@ -16,7 +18,7 @@ Feature: SSSMP1VUIO-941 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
     When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | SSSMP1VUIO-941_camt.029_testMessage_SOAP.xml |
 
-  Scenario Outline: Test Alert from Hit New to Rejected
+  Scenario Outline: 1-Test Alert from Hit New to Rejected
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -30,10 +32,12 @@ Feature: SSSMP1VUIO-941 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
       | Detection Check | other_field_values against Worldcheck Sanctions SARIE List (Name) |
     And I filter results by "Realtime Message ID" column with "SSSMP1VUIO-941%" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
+
     #Check the Parsed Field section
     And I click element by id: "WLM_SwiftMessageInfo_EimInt_GTtab"
     Then I see the following values in field-value pairs in table with id "WLM_SwiftMessageInfo_EimInt_GT"
       | Expected Key                                 | Expected Value                   |
+      | header_msg_id                                | SSSMP1VUIO-941-UNIQUE            |
       | instructing_reimbursement_agent_address_ctry | DE                               |
       | instructing_reimbursement_agent_bic11        | INSTGREIMB3                      |
       | instructing_reimbursement_agent_bic6         | INSTGR                           |
@@ -48,6 +52,8 @@ Feature: SSSMP1VUIO-941 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
       | instructed_reimbursement_agent_iso2          | DR                               |
       | instructed_reimbursement_agent_name          | InstReimb FININST                |
       | instructed_reimbursement_agent_name          | InstReimb Branch                 |
+      | transaction_reference                        | SSSMP1VUIO-941-INSTRID           |
+      | endtoendid                                   | SSSMP1VUIO-941-E2E               |
       | ultimate_debtor_address_ctry                 | OM                               |
       | ultimate_debtor_bic11                        | ULTMDEBTAGT                      |
       | ultimate_debtor_bic6                         | ULTMDE                           |
@@ -124,17 +130,15 @@ Feature: SSSMP1VUIO-941 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
       | other_field_values                           | 1000.00                          |
       | other_field_values                           | 2025-06-15                       |
       | other_field_values                           | Settle Account Name              |
-    #Execute Assign action
 
+    #Execute Assign action
     And I select key action type: "Assign"
     And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
 
-     # Request Escalation action
-
-
+    #Request Escalation action
     And I select key action type: "Request Escalation"
     And I select value: "Require Compliance Investigation" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -143,9 +147,7 @@ Feature: SSSMP1VUIO-941 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Escalation Requested"
 
-    # Compliance Confirmation action
-
-
+    #Compliance Confirmation action
     And I wait here for: "2" seconds
     And I select key action type: "Escalate to Compliance"
     And I select value: "More Investigation Required" from dropdown list with name: "REASON_CODE"
@@ -155,9 +157,7 @@ Feature: SSSMP1VUIO-941 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "Compliance Confirmation"
 
-    # Compliance Request Reject action
-
-
+    #Compliance Request Reject action
     And I wait here for: "2" seconds
     And I select key action type: "Compliance Request Reject"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
@@ -167,9 +167,7 @@ Feature: SSSMP1VUIO-941 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
     And I search and select for "%System%" user in "Compliance Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Reject Requested"
 
-    # Reject action
-
-
+    #Reject action
     And I wait here for: "2" seconds
     And I select key action type: "Reject"
     And I see following values in dropdown field
@@ -195,7 +193,8 @@ Feature: SSSMP1VUIO-941 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
     And I wait for end of the processing
     And I click button with label: "Confirm"
     And I assert that Alert status is "Rejected"
-       #Audit log verification
+
+    #Audit log verification
     And I navigate to "Audit Log" tab on TF Alert Details Page
     Then I assert that following action: "<Action>" is present on Alert Audit Log page
     Then I assert that following comment: "<Comment>" is present on Alert Audit Log page
@@ -203,7 +202,8 @@ Feature: SSSMP1VUIO-941 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
     Then I assert that following to status: "<AuditToStatus>" is present on Alert Audit Log page
     Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
     Then I assert that following domain: "<Domain>" is present on Alert Audit Log page
-     #Check second response after alert is Rejected
+
+    #Check second response after alert is Rejected
     And I wait for end of the processing
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I save the response to file "testFiles/MxMessages/941secondResponse.xml.out"
@@ -212,3 +212,24 @@ Feature: SSSMP1VUIO-941 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
     Examples:
       | users | Action | Comment          | AuditFromStatus  | AuditToStatus | Reason | Domain     |
       | admin | Reject | Autotest Comment | Reject Requested | Rejected      | Others | Compliance |
+
+  Scenario Outline: 2-SNB Attributes in Matching Alerts test on Group Work All Alerts
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field                      | value                  |
+      | Alert ID                   | W%                     |
+      | Transaction Message ID     | SSSMP1VUIO-941-UNIQUE  |
+      | Transaction End to End ID  | SSSMP1VUIO-941-E2E     |
+      | Transaction Instruction ID | SSSMP1VUIO-941-INSTRID |
+
+    #SNB Attributes in Matching Alerts section CHECK
+    And I see value: "SSSMP1VUIO-941-UNIQUE" in column: "Transaction Message ID" in row: "1" in section name: "Matching Alerts"
+    And I see value: "SSSMP1VUIO-941-E2E" in column: "Transaction End to End ID" in row: "1" in section name: "Matching Alerts"
+    And I see value: "SSSMP1VUIO-941-INSTRID" in column: "Transaction Instruction ID" in row: "1" in section name: "Matching Alerts"
+    And I wait for end of the processing
+
+    Examples:
+      | users |
+      | admin |

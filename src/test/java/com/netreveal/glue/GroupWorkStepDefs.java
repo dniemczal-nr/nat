@@ -217,13 +217,12 @@ public class GroupWorkStepDefs {
     }
 
     @Then("^I add the \"(.*)\" column to the result section on Transaction Worklist if not visible$")
-    public void iAddTheColumnToTheResultSectionOnTransactionWorklistIfNotVisible(String column) throws InterruptedException {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        if (!allAlertsPage.isColumnVisible(column)) {
-            allAlertsPage.selectColumnToBeVisible(column);
+    public void iAddTheColumnToTheResultSectionOnTransactionWorklistIfNotVisible(String column) {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        if (!transactionWorklistPage.isColumnVisible(column)) {
+            transactionWorklistPage.selectColumnToBeVisible(column);
         }
-        assertThat(allAlertsPage.isColumnVisible(column)).isTrue();
-        Thread.sleep(1000 * Integer.parseInt(String.valueOf(5)));
+        assertThat(transactionWorklistPage.isColumnVisible(column)).isTrue();
     }
 
     @Then("^I add the \"(.*)\" column to the result section on all alerts if not visible$")
@@ -2705,5 +2704,11 @@ public class GroupWorkStepDefs {
         Utils utils = new Utils();
         boolean isPresent = utils.isColumnValuePresent(columnName, expectedValue);
         Assert.assertTrue(isPresent, "Expected to find value '" + expectedValue + "' in column '" + columnName + "', but did not.");
+    }
+
+    @Then("^I see value: \"([^\"]*)\" in column: \"([^\"]*)\" in row: \"([^\"]*)\" in section name: \"(All Transactions|Active Transactions)\" on Transaction Worklist Page$")
+    public void iSeeValueInColumnInRowInTransactionWorklistSection(String expectedValue, String columnName, String rowNumber, String sectionName) {
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        transactionWorklistPage.verifyValueInColumnAndRow(expectedValue, columnName, Integer.parseInt(rowNumber), sectionName);
     }
 }

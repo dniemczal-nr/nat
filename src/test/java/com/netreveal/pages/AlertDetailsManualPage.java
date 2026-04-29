@@ -832,7 +832,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@title, 'Cdd Supervisor')]")
     private WebElement cddSupervisorFromList;
 
-    @FindBy(xpath = "//textarea[contains(@id, 'EIM_Comment')]")
+    @FindBy(xpath = "//textarea[contains(@id, 'EIM_Comment') or contains(@id, 'WLM_WFComment')]")
     private WebElement eimCommentField;
 
     @FindBy(xpath = "//input[contains(@id, 'AlertDueDate')]")
@@ -940,7 +940,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForProcessingToFinish(processingTable);
         scenarioDataContainer.removeValue("messageId");
         String messageId = messageIdentifier.getAttribute("value");
+        System.out.println("DEBUG [getMessageIdFromMainContent]: raw attribute value = [" + messageId + "]");
+        if (messageId == null || messageId.trim().isEmpty()) {
+            System.err.println("DEBUG [getMessageIdFromMainContent]: WARNING - messageId is null or empty!");
+        }
         scenarioDataContainer.putValue("messageId", messageId);
+        System.out.println("DEBUG [getMessageIdFromMainContent]: stored messageId = [" + scenarioDataContainer.getValue("messageId") + "]");
     }
 
     public void comeBackToAllAlertsPage() {

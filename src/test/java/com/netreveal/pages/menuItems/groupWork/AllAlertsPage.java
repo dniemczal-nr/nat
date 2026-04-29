@@ -415,6 +415,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstAlert;
 
+    @FindBy(xpath = "//input[@id='SNB_WLM_AlertsSearch__SNB_WLM_TransactionMessageID_Edit']")
+    private WebElement transactionMessageIdInput;
+
+    @FindBy(xpath = "//input[@id='SNB_WLM_AlertsSearch__SNB_WLM_TransactionEndtoEndID_Edit']")
+    private WebElement transactionEndToEndIdInput;
+
+    @FindBy(xpath = "//input[@id='SNB_WLM_AlertsSearch__SNB_WLM_TransactionInstructionID_Edit']")
+    private WebElement transactionInstructionIdInput;
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
@@ -638,6 +647,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         fieldActions.put("Follow-up", v -> utils.chooseValueFromSelectDropdown(followUp, v));
         fieldActions.put("Value Date", v -> setTextField(valueDate, v));
         fieldActions.put("Priority?", v -> utils.chooseValueFromSelectDropdown(priorityField, v));
+        fieldActions.put("Transaction Message ID", v -> setTextField(transactionMessageIdInput, v));
+        fieldActions.put("Transaction End to End ID", v -> setTextField(transactionEndToEndIdInput, v));
+        fieldActions.put("Transaction Instruction ID", v -> setTextField(transactionInstructionIdInput, v));
 
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
@@ -803,6 +815,21 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(priorityField);
                         utils.chooseValueFromSelectDropdown(priorityField, value);
                         break;
+                    case "Transaction Message ID":
+                        waits.waitForElementVisibility(transactionMessageIdInput);
+                        transactionMessageIdInput.clear();
+                        transactionMessageIdInput.sendKeys(value);
+                        break;
+                    case "Transaction End to End ID":
+                        waits.waitForElementVisibility(transactionEndToEndIdInput);
+                        transactionEndToEndIdInput.clear();
+                        transactionEndToEndIdInput.sendKeys(value);
+                        break;
+                    case "Transaction Instruction ID":
+                        waits.waitForElementVisibility(transactionInstructionIdInput);
+                        transactionInstructionIdInput.clear();
+                        transactionInstructionIdInput.sendKeys(value);
+                        break;
                     default:
                         System.out.println("DEBUG: Unsupported field encountered: " + field);
                         throw new IllegalArgumentException("Unsupported field: " + field);
@@ -851,6 +878,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         fieldActions.put("Follow-up", v -> utils.chooseValueFromSelectDropdown(followUp, v));
         fieldActions.put("Value Date", v -> setTextField(valueDate, v));
         fieldActions.put("Priority?", v -> utils.chooseValueFromSelectDropdown(priorityField, v));
+        fieldActions.put("Transaction Message ID", v -> setTextField(transactionMessageIdInput, v));
+        fieldActions.put("Transaction End to End ID", v -> setTextField(transactionEndToEndIdInput, v));
+        fieldActions.put("Transaction Instruction ID", v -> setTextField(transactionInstructionIdInput, v));
 
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
@@ -2097,3 +2127,5 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 .collect(Collectors.joining(","));
     }
 }
+
+
