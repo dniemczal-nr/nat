@@ -684,7 +684,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click on Edit Transaction linked to Disclosure")
     public void iClickOnEditTransactionLinkedToDisclosure() throws Throwable {
         By elementXpath =
-                By.xpath("//tr [contains(@id,'OPE_POL_INDIA04_TD25')]/td[contains(@class,' EDIT_IMG_SRC')]/a");
+                By.xpath("//tr[contains(@id,'OPE_POL_INDIA04_TD25')]/td[contains(@class,' EDIT_IMG_SRC')]/a");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I click on Edit Transaction 3 linked to Disclosure")
+    public void iClickOnEditTransaction3LinkedToDisclosure() throws Throwable {
+        By elementXpath =
+                By.xpath("//tr[contains(@id,'OPE_SLCSI04_SLF0200054')]/td[contains(@class,' EDIT_IMG_SRC')]/a");
         waits.waitForElementToBeClickableAndClick(elementXpath);
         iWaitForProcessingEnd();
     }
@@ -732,7 +740,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click on Edit Transaction 2 linked to Disclosure")
     public void iClickOnEditTransaction2LinkedToDisclosure() throws Throwable {
         By elementXpath =
-                By.xpath("//tr [contains(@id,'OPE_SLCSI04_SLF0200022')]/td[contains(@class,' EDIT_IMG_SRC')]/a");
+                By.xpath("//tr[contains(@id,'OPE_SLCSI04_SLF0200022')]/td[contains(@class,' EDIT_IMG_SRC')]/a");
         waits.waitForElementToBeClickableAndClick(elementXpath);
         iWaitForProcessingEnd();
     }
@@ -740,7 +748,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click on Edit for Completing Action")
     public void iClickOnEditForCompletingAction() throws Throwable {
         By elementXpath =
-                By.xpath("//tr [contains(@id,'DSTR_Txn_CompletActionrow0')]/td[contains(@class,'cell_DSTR_Edit_Txn_CompleteAction')]/a");
+                By.xpath("//tr[contains(@id,'DSTR_Txn_CompletActionrow0')]/td[contains(@class,'cell_DSTR_Edit_Txn_CompleteAction')]/a");
         waits.waitForElementToBeClickableAndClick(elementXpath);
         iWaitForProcessingEnd();
     }
@@ -748,7 +756,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click on Edit for Starting Action")
     public void iClickOnEditForStartingAction() throws Throwable {
         By elementXpath =
-                By.xpath("//tr [contains(@id,'DSTR_TxnStartActionListrow0')]/td[contains(@class,'cell_DSTR_Edit_Txn_StartAction')]/a");
+                By.xpath("//tr[contains(@id,'DSTR_TxnStartActionListrow0')]/td[contains(@class,'cell_DSTR_Edit_Txn_StartAction')]/a");
         waits.waitForElementToBeClickableAndClick(elementXpath);
         iWaitForProcessingEnd();
     }
@@ -761,10 +769,51 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I click on Behalf Info")
+    public void iClickOnBehalfInfo() throws Throwable {
+        By elementXpath =
+                By.xpath("//a[@id='DSTR_Subject_onBehalftab']");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I click on Authorized Person")
+    public void iClickOnAuthorizedPerson() throws Throwable {
+        By elementXpath =
+                By.xpath("//a[@id='DSTR_SA_Cond_Subject_AuthPersontab']");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I click on Add Authorized Person")
+    public void iClickOnAddAuthorizedPerson() throws Throwable {
+        By elementXpath =
+                By.xpath("//a[@id='DSTR_Add_AuthPerson_PopupDSTR_Insert_AuthPerson0']");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+        iWaitForProcessingEnd();
+    }
+
+
+    @When("^I click on Edit for Behalf Info")
+    public void iClickOnEditForBehalfInfo() throws Throwable {
+        By elementXpath =
+                By.xpath("//tr[contains(@id,'DSTR_Subject_onBehalfrow0')]/td[contains(@class,'cell_DSTR_OnBehalf_Edit')]/a");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I click on Edit Behalf Addresses")
+    public void iClickOnEditBehalfAddresses() throws Throwable {
+        By elementXpath =
+                By.xpath("//tr[contains(@id,'DSTR_Subject_Addressrow0')]/td[contains(@class,'cell_DSTR_Edit_Linked_Address')]/a");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+        iWaitForProcessingEnd();
+    }
+
     @When("^I click on Edit for Beneficiary Info")
     public void iClickOnEditForBeneficiaryInfo() throws Throwable {
         By elementXpath =
-                By.xpath("//tr [contains(@id,'DSTR_SA_Add_Beneficiaryrow0')]/td[contains(@class,'cell_DSTR_Edit_Conductor_1')]/a");
+                By.xpath("//tr[contains(@id,'DSTR_SA_Add_Beneficiaryrow0')]/td[contains(@class,'cell_DSTR_Edit_Conductor_1')]/a");
         waits.waitForElementToBeClickableAndClick(elementXpath);
         iWaitForProcessingEnd();
     }
@@ -772,7 +821,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click on Edit for Conductor Info")
     public void iClickOnEditForConductorInfo() throws Throwable {
         By elementXpath =
-                By.xpath("//tr [contains(@id,'DSTR_SA_Add_Conductor_Inforow0')]/td[contains(@class,'cell_DSTR_Edit_Conductor')]/a");
+                By.xpath("//tr[contains(@id,'DSTR_SA_Add_Conductor_Inforow1')]/td[contains(@class,'cell_DSTR_Edit_Conductor')]/a");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I click on Edit for Conductor Info Entity")
+    public void iClickOnEditForConductorInfoEntity() throws Throwable {
+        By elementXpath =
+                By.xpath("//tr[contains(@id,'DSTR_SA_Add_Conductor_Inforow1')]/td[contains(@class,'cell_DSTR_Edit_Conductor')]/a");
         waits.waitForElementToBeClickableAndClick(elementXpath);
         iWaitForProcessingEnd();
     }
@@ -780,7 +837,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click on Edit for Involvement")
     public void iClickOnEditForInvolvement() throws Throwable {
         By elementXpath =
-                By.xpath("//tr [contains(@id,'DSTR_Edit_Txn_CompletedActionrow0')]/td[contains(@class,'cell_DSTR_Edit_AccountInfo')]/a");
+                By.xpath("//tr[contains(@id,'DSTR_Edit_Txn_CompletedActionrow0')]/td[contains(@class,'cell_DSTR_Edit_AccountInfo')]/a");
         waits.waitForElementToBeClickableAndClick(elementXpath);
         iWaitForProcessingEnd();
     }

@@ -1,5 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@NetRevealLogin" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@WIP
 @NetReveal
 @NetRevealSanity
 @NetRevealLogin
@@ -20,7 +21,7 @@ Feature: Validation for Rule 135940 - Field: str.transaction.completingActions.b
     When I click on next page button
     And I click on edit disclosure action button related to case id: "C260101136" on Fintrac STR Home Page
     And I click on link with text: "Transaction Information"
-    And I click on Edit Transaction linked to Disclosure
+    And I click on Edit Transaction 3 linked to Disclosure
     And I click on Completing Action
     And I click on Edit for Completing Action
     And I click on Edit for Beneficiary Info
