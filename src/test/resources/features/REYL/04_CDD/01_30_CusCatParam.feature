@@ -8,20 +8,20 @@ Feature: 01 Customer and mandate scoping for cdd scoring
   Background:
     Given I open NetReveal Environment
 
-
+  Scenario: I verify customer inserted without category is assigned retail
+    When I verify that the customer "2R26LMQOWUB1RWGIV2B78GJ6KB" has category "RETAIL"
+    
   Scenario Outline: Scoring respects customer category and status - positive "<category>", "<status>" case
     When I verify that customers with category "<category>", status "<status>" are scored
 
-    Examples:
+    Examples: # if empty then defaults to RETAIL on acquisition
       | category        | status   |
       | PROSPECT        | ACTIVE   |
       | RETAIL          | ACTIVE   |
       | CONNECTED_PARTY | ACTIVE   |
-      |                 | ACTIVE   |
       | PROSPECT        | INACTIVE |
       | RETAIL          | INACTIVE |
       | CONNECTED_PARTY | INACTIVE |
-      |                 | INACTIVE |
 
   Scenario Outline: Scoring respects customer category and status - negative "<category>", "<status>" case
     When I verify that customers with category "<category>", status "<status>" are not scored
@@ -37,11 +37,9 @@ Feature: 01 Customer and mandate scoping for cdd scoring
       | PROSPECT        | REJECTED |
       | RETAIL          | REJECTED |
       | CONNECTED_PARTY | REJECTED |
-      |                 | REJECTED |
       | PROSPECT        | CLOSED   |
       | RETAIL          | CLOSED   |
       | CONNECTED_PARTY | CLOSED   |
-      |                 | CLOSED   |
       | RESPONDENT      | REJECTED |
       | SUBCUSTOMER     | REJECTED |
       | CONDUCTOR       | REJECTED |

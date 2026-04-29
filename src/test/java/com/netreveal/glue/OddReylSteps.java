@@ -103,4 +103,21 @@ public class OddReylSteps {
             }
         });
     }
+
+    @When("I verify that the customer {string} has category {string}")
+    public void iVerifyThatTheCustomerHasCategory(String customer_id, String category) {
+        String customerCategoryQuery = """
+                SELECT CUSTOMER_CATEGORY_CODE
+                FROM customers
+                WHERE customer_id = '%s'
+                """.formatted(customer_id);
+        String actualCategory =
+                DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(customerCategoryQuery, "CUSTOMER_CATEGORY_CODE");
+        if (!category.equals(actualCategory)) {
+            throw new AssertionError("Customer %s is expected to have category %s but has category %s".formatted(customer_id,
+                    category, actualCategory));
+        } else {
+            logger.info("Customer %s has the expected category %s".formatted(customer_id, category));
+        }
+    }
 }
