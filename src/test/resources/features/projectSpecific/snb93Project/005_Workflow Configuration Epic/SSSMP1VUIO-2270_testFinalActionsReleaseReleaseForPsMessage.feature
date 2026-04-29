@@ -5,7 +5,6 @@
 @snb_apps_93_2.02.0
 @SSSMP1VUIO-2270
 @snb_apps_93_005
-@afterfixtest
 
 Feature: SSSMP1VUIO-2270 Test final actions Release + Release for PS message (PRE_SCREENING_SEQ-SNB sequence)
 
