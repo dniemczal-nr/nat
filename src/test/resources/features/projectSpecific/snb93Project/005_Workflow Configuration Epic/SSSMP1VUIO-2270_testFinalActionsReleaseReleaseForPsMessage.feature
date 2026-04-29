@@ -2,7 +2,7 @@
 
 
 @snb_apps_93
-@snb_apps_93_2.02.0
+@snb_apps_93_2.04.0
 @SSSMP1VUIO-2270
 #@snb_apps_93_005 <-- Disabled until the full JIRA ticket activities will be done
 
