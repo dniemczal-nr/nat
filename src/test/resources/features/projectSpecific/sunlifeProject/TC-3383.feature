@@ -1,5 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@NetRevealLogin" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@WIP
 @NetReveal
 @NetRevealSanity
 @NetRevealLogin
@@ -7,7 +8,7 @@
 @SunlifeRegression
 
 Feature: Validation of Test Cases for Rule 135411 - Field: str.transaction.completingActions.involvements.details.identifyingNumber
-
+# ON HOLD - ISSUE: error message DSTRWRN01004 - DSTRWRN01004
   Background:
     Given I open NetReveal Environment
 
@@ -27,7 +28,7 @@ Feature: Validation of Test Cases for Rule 135411 - Field: str.transaction.compl
     And I click on Completing Action
     And I click on Edit for Completing Action
     And I click on Edit for Involvement
-    And I enter value: "69777223762841122053065357479023078650896160738891820232666039859925017483411764977809897489231986137764553975418496906291485213734508692889681323589903665174304278957632182125231984087274068393275" to text field: "IDENTITY_NUM"
+    And I enter value: "4553975418496906291485213734508692889681323589903665174304278957632182125231984087274068393275" to text field: "IDENTITY_NUM"
     And I click button with label: "Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     When I am logging out

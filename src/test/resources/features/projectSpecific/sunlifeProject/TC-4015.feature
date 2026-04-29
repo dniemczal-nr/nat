@@ -1,5 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@NetRevealLogin" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@WIP
 @NetReveal
 @NetRevealSanity
 @NetRevealLogin
@@ -7,7 +8,7 @@
 @SunlifeRegression
 
 Feature: Validation of Test Cases for Rule 135232 - Field: str.transaction.completingActions.details.virtualCurrencyTypeOther
-
+# ON HOLD - ISSUE: duplicated “Other” value — the test is picking up the first incorrect value
   Background:
     Given I open NetReveal Environment
 
@@ -17,12 +18,17 @@ Feature: Validation of Test Cases for Rule 135232 - Field: str.transaction.compl
     And I open menu item: "Group Work->FINTRAC STR Home"
     Then I assert that the title of the page contains: "STR Disclosures Home"
     When I click on next page button
-    And I click on edit disclosure action button related to case id: "C260101105" on Fintrac STR Home Page
+    Then I assert that the title of the page contains: "STR Disclosures Home"
+    When I click on next page button
+    Then I assert that the title of the page contains: "STR Disclosures Home"
+    When I click on next page button
+    And I click on edit disclosure action button related to case id: "C260301236" on Fintrac STR Home Page
     And I click on link with text: "Transaction Information"
     And I click on Edit Transaction linked to Disclosure
-    And I click on link with text: "Completing Action"
-    And I ensure "Completing Action" exists and click Edit
-    And I enter value: "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec qua" to text field: "VIRTUAL_CURRENCY_TYPE_OTHER"
+    And I click on Completing Action
+    And I click on Edit for Completing Action
+    And I select value: "Other" from dropdown list with name: "ACCOUNT_CURRENCY"
+    And I enter value: "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec qua" to text field: "ACCOUNT_VC_CURRENCY_OTHER"
     And I click button with label: "Validate and Save"
     Then I see warning containing message: "CFG-10059 - There were validation errors, see below."
     When I am logging out

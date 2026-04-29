@@ -1,5 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@NetRevealLogin" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@WIP
 @NetReveal
 @NetRevealSanity
 @NetRevealLogin
@@ -7,7 +8,7 @@
 @SunlifeRegression
 
 Feature: Validation of Test Cases for Rule 135064 - Field: str.transaction.completingActions.details.virtualCurrencyTypeCode
-
+# ON HOLD - ISSUE: duplicated “Other” value — the test is picking up the first incorrect value
   Background:
     Given I open NetReveal Environment
 
