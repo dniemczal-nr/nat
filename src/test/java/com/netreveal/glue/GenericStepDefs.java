@@ -689,6 +689,46 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I click on Edit for Conductor Entity Info")
+    public void iClickOnEditForConductorEntityInfo() throws Throwable {
+        By elementXpath =
+                By.xpath("//table[@id='DSTR_SA_Add_Conductor_Info_listTable']//tr[.//td[normalize-space()='Entity']]//td[contains(@class,'cell_DSTR_Edit_Conductor')]//a");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I click on Edit for Authorized Person")
+    public void iClickOnEditForAuthorizedPerson() throws Throwable {
+        By elementXpath =
+                By.xpath("//tr[contains(@id,'DSTR_SA_Cond_Subject_AuthPersonrow0')]/td[contains(@class,'cell_DSTR_Edit_AuthPers_1')]/a");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I click on Edit for Account Holder")
+    public void iClickOnEditForAccountHolder() throws Throwable {
+        By elementXpath =
+                By.xpath("//table[@id='DSTR_Edit_Txn_CompletedAction_listTable']//tr[.//td[normalize-space()='Account Holder']]/td[contains(@class,'cell_DSTR_Edit_AccountInfo')]/a");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I click on Edit for Other Completing Action")
+    public void iClickOnEditForOtherCompletingAction() throws Throwable {
+        By elementXpath =
+                By.xpath("//table[@id='DSTR_Txn_CompletAction_listTable']//tr[.//td[normalize-space()='Other']]/td[contains(@class,'cell_DSTR_Edit_Txn_CompleteAction')]/a");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I click on Edit Conductor Addresses")
+    public void iClickOnEditForConductorAddresses() throws Throwable {
+        By elementXpath =
+                By.xpath("//tr[contains(@id,'DSTR_Subject_Addressrow')]/td[contains(@class,'cell_DSTR_Edit_Linked_Address')]/a ");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+        iWaitForProcessingEnd();
+    }
+
     @When("^I click on Edit Transaction 2 linked to Disclosure")
     public void iClickOnEditTransaction2LinkedToDisclosure() throws Throwable {
         By elementXpath =
@@ -696,7 +736,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementToBeClickableAndClick(elementXpath);
         iWaitForProcessingEnd();
     }
-
 
     @When("^I click on Edit for Completing Action")
     public void iClickOnEditForCompletingAction() throws Throwable {
@@ -2692,6 +2731,23 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             WebElement element = driver.findElement(By.xpath(xpath));
             waits.waitForElementToBeClickableAndClick(element);
             iWaitForProcessingEnd();
+        } catch (NoSuchElementException e) {
+            System.out.println("Element not found for XPath: " + xpath);
+        } catch (Exception e) {
+            System.out.println("An error occurred while clicking on the element with XPath: " + xpath);
+        }
+    }
+
+
+    @Then("^I enter value \"([^\"]*)\" to element with XPath: \"([^\"]*)\"$")
+    public void iEnterValueToElementWithXPath(String value, String xpath) throws Throwable {
+        try {
+            WebElement element = driver.findElement(By.xpath(xpath));
+            JavascriptExecutor executor = (JavascriptExecutor) driver;
+            executor.executeScript("arguments[0].value='" + utils.getOrConvertValue(value)
+                    .replace("\n", "\\n")
+                    .replace("\r", "\\r")
+                    + "';", element);
         } catch (NoSuchElementException e) {
             System.out.println("Element not found for XPath: " + xpath);
         } catch (Exception e) {

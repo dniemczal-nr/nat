@@ -65,7 +65,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("I click on edit disclosure action button related to case id: {string} on Fintrac STR Home Page")
-    public void iClickOnEditDisclosureActionButtonRelatedToCaseIdOnFintracStrHomePage(String caseId) {
+    public void  iClickOnEditDisclosureActionButtonRelatedToCaseIdOnFintracStrHomePage(String caseId) {
         fintracStrHomePage = FintracStrHomePage.initFintracStrHomePage();
         fintracStrHomePage.clickEditDisclosureButtonRelatedToCaseId(caseId);
     }
