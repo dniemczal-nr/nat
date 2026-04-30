@@ -16,6 +16,7 @@ Feature: SNBV8-923 - Generating Adhoc lookup alert for SNB Users
     And I click button with label: "Change"
     And I enter value: "Y" to text field with Id: "sys_singlelookup_section_DSFields__delta_record_flag_mvf_0"
     And I enter value: "<values>" to text field with Id: "sys_singlelookup_section_DSFields__subject_name_mvf_0"
+    ## subject_role was introduced across all WLM detection checks for Payment Template CR.
     And I enter value: "<role>" to text field with Id: "sys_singlelookup_section_DSFields__subject_role_mvf_0"
     And I click button with label: "Perform"
     And I wait here for: "2" seconds
