@@ -93,8 +93,37 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         waits.waitForElementToBeClickableAndClick(resetResultViewButton);
     }
 
+    private boolean isResultViewDirty() {
+        try {
+            driver.manage().timeouts().implicitlyWait(0, java.util.concurrent.TimeUnit.MILLISECONDS);
+            List<WebElement> filterInputs = driver.findElements(
+                    By.xpath("//input[contains(@id,'filterCell') and string-length(@value) > 0]"));
+            boolean dirty = filterInputs.stream().anyMatch(el -> {
+                try {
+                    String val = el.getAttribute("value");
+                    return val != null && !val.trim().isEmpty();
+                } catch (Exception e) {
+                    return false;
+                }
+            });
+            logger.debug("[isResultViewDirty] dirty={}, filter cells with values: {}", dirty, filterInputs.size());
+            return dirty;
+        } catch (Exception e) {
+            logger.warn("[isResultViewDirty] Could not check filter state, assuming dirty: {}", e.getMessage());
+            return true;
+        } finally {
+            driver.manage().timeouts().implicitlyWait(5, java.util.concurrent.TimeUnit.SECONDS);
+        }
+    }
+
     public void applyCriteriaToTransactionWorklist(TransactionWorklist allTransactions, List<Map<String, String>> mapList) {
+        final long startTime = System.currentTimeMillis();
+        logger.info("[applyCriteriaToTransactionWorklist] Starting, {} criteria to apply", mapList.size());
+
         resetResultView();
+        logger.info("[applyCriteriaToTransactionWorklist] resetResultView() done in {} ms",
+                System.currentTimeMillis() - startTime);
+
         WebElement sectionToExpand = driver.findElement(By.xpath(XPATH_SECTION_TO_EXPAND));
         boolean isCollapsed = sectionToExpand.getAttribute("class").contains("collapsed");
         if (isCollapsed) {
@@ -105,7 +134,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
             String value = aList.get("value");
 
             if (value != null) {
-                System.out.println("Field: " + field + ", Value: " + value);
+                long fieldStart = System.currentTimeMillis();
                 switch (field) {
                     case "Assigned":
                         waits.waitForElementVisibility(assignedToField);
@@ -116,32 +145,51 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
                         utils.chooseValueFromSelectDropdown(activeFlag, allTransactions.getActiveInactive());
                         break;
                     case "Date From":
-                        waits.waitForElementVisibility(dateFrom);
-                        if (dateFrom != null && allTransactions.getDateFrom() != null) {
-                            dateFrom.clear();
-                            dateFrom.sendKeys(allTransactions.getDateFrom());
-                        } else {
-                            logger.error("'Date From' WebElement or Value is null.");
-                        }
+                        // Expand the search section first if collapsed, then wait for the field to be interactable.
+                        // Without this wait the field may still be hidden right after resetResultView().
+                        waits.waitForElementToBeClickable(dateFrom);
+                        dateFrom.clear();
+                        dateFrom.sendKeys(value);
                         break;
                     default:
-                        logger.info("\"" + field + "\"" + " - SUCH CRITERIA IS NOT IMPLEMENTED");
+                        logger.info("\"{}\" - SUCH CRITERIA IS NOT IMPLEMENTED", field);
                         break;
                 }
+                logger.info("[applyCriteriaToTransactionWorklist] field '{}' set in {} ms",
+                        field, System.currentTimeMillis() - fieldStart);
             } else {
-                logger.error("Value is null.");
+                logger.error("Value is null for field: {}", field);
                 return;
             }
         }
+        logger.info("[applyCriteriaToTransactionWorklist] All criteria applied in {} ms total",
+                System.currentTimeMillis() - startTime);
     }
 
     public void applyFiltersToTransactionWorklist(List<Map<String, String>> mapList) {
-        resetResultView();
+        final long startTime = System.currentTimeMillis();
+        logger.info("[applyFiltersToTransactionWorklist] Starting, {} filter(s) to apply", mapList.size());
+
+        // Reset the result view only when filters are already active (dirty state).
+        // This avoids the 3-step UI reset cost on a clean page while still guaranteeing
+        // a reset at least once whenever stale filter values are present.
+        long resetStart = System.currentTimeMillis();
+        if (isResultViewDirty()) {
+            logger.info("[applyFiltersToTransactionWorklist] Dirty filter state detected – resetting result view");
+            resetResultView();
+            logger.info("[applyFiltersToTransactionWorklist] resetResultView() took {} ms",
+                    System.currentTimeMillis() - resetStart);
+        } else {
+            logger.info("[applyFiltersToTransactionWorklist] Result view is clean – skipping reset (saved {} ms)",
+                    System.currentTimeMillis() - resetStart);
+        }
+
         Utils utils = new Utils();
         WebElement sectionToExpand = driver.findElement(By.xpath(XPATH_SECTION_TO_EXPAND));
         boolean isCollapsed = sectionToExpand.getAttribute("class").contains("collapsed");
 
         if (isCollapsed) {
+            logger.info("[applyFiltersToTransactionWorklist] Filter section is collapsed – expanding");
             sectionToExpand.click();
         }
 
@@ -150,18 +198,24 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
             String value = aList.get("value");
 
             if (value != null) {
+                long filterStart = System.currentTimeMillis();
                 switch (field) {
                     case "Message Id":
                         String idToInsert = value.equals("remembered") ? resolveNumericMessageId() : value;
-                        System.out.println("DEBUG [applyFiltersToTransactionWorklist]: using Message Id = [" + idToInsert + "]");
+                        logger.info("[applyFiltersToTransactionWorklist] using Message Id = [{}]", idToInsert);
                         insertValueIntoVisibleMessageIdField(idToInsert);
                         break;
                     default:
                         utils.filterResultsByColumnAndValue(field, value);
                         break;
                 }
+                logger.info("[applyFiltersToTransactionWorklist] Filter '{}' = '{}' applied in {} ms",
+                        field, value, System.currentTimeMillis() - filterStart);
             }
         }
+
+        logger.info("[applyFiltersToTransactionWorklist] All filters applied in {} ms total",
+                System.currentTimeMillis() - startTime);
     }
 
     /**
@@ -192,7 +246,8 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
      * and triggers the filter events. Retries up to 3 times on StaleElementReferenceException.
      */
     private void insertValueIntoVisibleMessageIdField(String idToInsert) {
-        waits.waitForProcessingToFinish(processingTable);
+        // No need to waitForProcessingToFinish here – called after resetResultView() or section expand
+        // which already ensures the table is stable.
         int maxAttempts = 3;
         for (int attempt = 1; attempt <= maxAttempts; attempt++) {
             try {
@@ -203,9 +258,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
                 boolean set = false;
                 try {
                     field.clear();
-                    Thread.sleep(200);
                     field.sendKeys(idToInsert);
-                    Thread.sleep(200);
                     if (idToInsert.equals(field.getAttribute("value"))) {
                         set = true;
                     }
@@ -215,12 +268,11 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
                 // Fallback to JS
                 if (!set) {
-                    ((JavascriptExecutor) driver).executeScript("arguments[0].value='';", field);
-                    Thread.sleep(100);
-                    ((JavascriptExecutor) driver).executeScript("arguments[0].value=arguments[1];", field, idToInsert);
+                    ((JavascriptExecutor) driver).executeScript(
+                            "arguments[0].value=''; arguments[0].value=arguments[1];", field, idToInsert);
                 }
 
-                // Trigger filter events
+                // Trigger filter events and wait for table to react
                 ((JavascriptExecutor) driver).executeScript(
                         "arguments[0].focus();"
                                 + "arguments[0].dispatchEvent(new Event('input',{bubbles:true}));"
@@ -230,7 +282,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
                         field
                 );
 
-                Thread.sleep(1500);
+                // Wait for the table to finish processing instead of a fixed sleep
                 waits.waitForProcessingToFinish(processingTable);
                 System.out.println("DEBUG [insertValueIntoVisibleMessageIdField]: value [" + idToInsert + "] inserted on attempt " + attempt);
                 return;
@@ -241,13 +293,10 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
                     throw new AssertionError("Failed to insert Message Id after " + maxAttempts + " attempts due to stale element", e);
                 }
                 try {
-                    Thread.sleep(500);
+                    Thread.sleep(300);
                 } catch (InterruptedException ie) {
                     Thread.currentThread().interrupt();
                 }
-            } catch (InterruptedException ie) {
-                Thread.currentThread().interrupt();
-                throw new AssertionError("Interrupted while inserting Message Id", ie);
             }
         }
     }
