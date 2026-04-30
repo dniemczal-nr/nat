@@ -199,6 +199,7 @@ Feature: New To Reject Workflow Action TC
             | Message ID      | remembered     |
             | Data Source     | <dataSource>   |
             | Type/Sub-Type   | <Alert Domain> |
+        And I filter results by "Type/Sub-Type" column with "<Alert Domain>" value
         Then I select the first not locked Wlm Alert on the All Alerts Page
   #Assigning the alert New -> Under Investigation
         And I select key action type: "Assign"
