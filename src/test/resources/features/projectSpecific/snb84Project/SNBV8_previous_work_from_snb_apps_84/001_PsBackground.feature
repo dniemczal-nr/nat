@@ -16,6 +16,7 @@ Feature: SNBV8-QA Data - Generate Single Lookup Alerts
     And I click button with label: "Change"
     And I enter value: "Y" to text field with Id: "sys_singlelookup_section_DSFields__delta_record_flag_mvf_0"
     And I enter value: "<values>" to text field with Id: "sys_singlelookup_section_DSFields__subject_name_mvf_0"
+    And I enter value: "<role>" to text field with Id: "sys_singlelookup_section_DSFields__subject_role_mvf_0"
     And I click button with label: "Perform"
     And I wait here for: "3" seconds
     And I click popup field by id: "popup_WLM_SingleLookupResults_EimInt"
@@ -23,14 +24,14 @@ Feature: SNBV8-QA Data - Generate Single Lookup Alerts
     Then I see value: "Assemble and View Alert Information" in text field: "EIM_AssembleViewAlertInformationtab"
 
     Examples:
-      | users | values          |
-      | admin | Alexey Vasilyevich GORDEYEV |
-      | admin | Vladimir Vladimirovich PUTIN |
-      | admin | Sanctqa Persalert |
-      | admin | Custcpqa Validlinktype |
-      | admin | Grace MUGABE |
-      | admin | Samaqa Trail |
-      | admin | Miłosz Elias |
-      | admin | Eric Kambs-Tröst |
-      | admin | pani Nela Pachla |
-      | admin | Ioan MURESAN |
+      | users | values                       | role     |
+      | admin | Alexey Vasilyevich GORDEYEV  | Customer |
+      | admin | Vladimir Vladimirovich PUTIN | Customer |
+      | admin | Sanctqa Persalert            | Customer |
+      | admin | Custcpqa Validlinktype       | Customer |
+      | admin | Grace MUGABE                 | Customer |
+      | admin | Samaqa Trail                 | Customer |
+      | admin | Miłosz Elias                 | Customer |
+      | admin | Eric Kambs-Tröst             | Customer |
+      | admin | pani Nela Pachla             | Customer |
+      | admin | Ioan MURESAN                 | Customer |
