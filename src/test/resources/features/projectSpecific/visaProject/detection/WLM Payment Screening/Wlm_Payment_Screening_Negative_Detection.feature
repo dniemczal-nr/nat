@@ -1,9 +1,9 @@
 #mvn clean verify -Dcucumber.filter.tags=@visaWlmPaymentScreeningDetection -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true "-Dmaven.surefire.debug=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.xcompiler=NONE" -Dapplication.environment=visa_azureqa3
 
 @visaWlmPaymentScreeningDetection @Visa_Regression @Visa_Detections @Negative_Scenario
-Feature: Validate alert is not creating for WLM B2BC Payment Screening Tests for negative scenarios
+Feature: Validate Detection for WLM B2BC Payment Screening - Negative (alert not created)
 
-  Scenario Outline: Validate wlm payment screening detection for field "<fieldName>" with value "<valueName>" is working as expected for "<jiraId>"
+  Scenario Outline: Validate wlm payment screening detection for field "<fieldName>" for negative scenarios with value "<valueName>" is working as expected for "<jiraId>"
     Given I prepare request for wlm payment screening detection for field "<fieldName>" with value "<valueName>"
     When I send post request to caas API endpoint
     Then I validate status code is "200"
