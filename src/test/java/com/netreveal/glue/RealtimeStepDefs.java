@@ -203,10 +203,16 @@ public class RealtimeStepDefs {
         message = messageEnvelope.replace("QWERTY", FileReaderSupport.read(arg0));
     }
 
+    @When("^I set test.case property to \"(.*)\"$")
+    public void iSetTestCasePropertyTo(String arg0) {
+        Config.setProperty("test.case", arg0);
+    }
+
     @When("^I send the prepared WLM TF message for IMI CIB on queue \"(.*)\"$")
     public void iSendThePreparedWlmTFMessageForImicibOnQueue(String arg0) {
+        String prefix = System.getProperty("test.case", "id");
         mqHandler = new MqHandler(hostname, port, channel, queueManager, arg0, userId, userPwd);
-        message = message.replace("idplaceholder", "id" + System.currentTimeMillis());
+        message = message.replace("idplaceholder", prefix + System.currentTimeMillis());
         try {
             mqHandler.send(message);
         } catch (JMSException e) {
@@ -349,7 +355,7 @@ public class RealtimeStepDefs {
                     // Iterate through batch information and set transaction ids to mxMessages
                     for (Map.Entry<String, String> entry : idsAndTrxIds.entrySet()) {
                         logger.info("Processing response uniqueId: {}, trxId: {}", entry.getKey(), entry.getValue());
-                        
+
                         String respUniqueId = entry.getKey();
                         String respTrxId = entry.getValue();
                         // Find the mxMessage with the same unique id
@@ -428,12 +434,15 @@ public class RealtimeStepDefs {
                 for (MxMessage msg : mxMessages) {
                     matchFound = dbHandler.isMatchFoundNoRsrcReallocationId(msg.getUniqueId(), msg.getExpectedMatch());
                     if (!matchFound) {
-                        String errorMessage = "No match found for message file: %s, uniqueId: %s, transactionId: %s, expectedMatch: %s"
-                                .formatted(msg.getFilePath(), msg.getUniqueId(), msg.getTransactionId(), msg.getExpectedMatch());
+                        String errorMessage = ("No match found for message file: %s, uniqueId: %s, transactionId: %s, " +
+                                               "expectedMatch: %s")
+                                .formatted(msg.getFilePath(), msg.getUniqueId(), msg.getTransactionId(),
+                                        msg.getExpectedMatch());
                         logger.error(errorMessage);
                         anyFails = true;
                     } else {
-                        logger.info("Match found for message file: {}, uniqueId: {}, transactionId: {}, expectedMatch: {}",
+                        logger.info("Match found for message file: {}, uniqueId: {}, transactionId: {}, " +
+                                    "expectedMatch: {}",
                                 msg.getFilePath(), msg.getUniqueId(), msg.getTransactionId(), msg.getExpectedMatch());
                     }
                     line = String.join(",",
@@ -589,12 +598,15 @@ public class RealtimeStepDefs {
                 for (MxMessage msg : mxMessages) {
                     matchFound = dbHandler.isMatchFoundNoRsrcReallocationId(msg.getUniqueId(), msg.getExpectedMatch());
                     if (!matchFound) {
-                        String errorMessage = "No match found for message file: %s, uniqueId: %s, transactionId: %s, expectedMatch: %s"
-                                .formatted(msg.getFilePath(), msg.getUniqueId(), msg.getTransactionId(), msg.getExpectedMatch());
+                        String errorMessage = ("No match found for message file: %s, uniqueId: %s, transactionId: %s, " +
+                                               "expectedMatch: %s")
+                                .formatted(msg.getFilePath(), msg.getUniqueId(), msg.getTransactionId(),
+                                        msg.getExpectedMatch());
                         logger.error(errorMessage);
                         anyFails = true;
                     } else {
-                        logger.info("Match found for message file: {}, uniqueId: {}, transactionId: {}, expectedMatch: {}",
+                        logger.info("Match found for message file: {}, uniqueId: {}, transactionId: {}, " +
+                                    "expectedMatch: {}",
                                 msg.getFilePath(), msg.getUniqueId(), msg.getTransactionId(), msg.getExpectedMatch());
                     }
                     line = String.join(",",

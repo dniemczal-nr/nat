@@ -329,4 +329,8 @@ public class Config {
     public static String getWlmHoOutputOneIsoQueueName() {
         return getProperty(sWlmHOOutputOneIsoQueueName);
     }
+
+    public static void setProperty(String s, String arg0) {
+        System.setProperty(s, arg0);
+    }
 }

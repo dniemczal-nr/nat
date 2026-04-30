@@ -9,6 +9,7 @@ Feature: 00 Sanity - 10 - Verification of MX message processing in real-time
     Given I open NetReveal Environment
 
   Scenario: Sending an MX message using MQ, and checking the WLM response
+    Given I set test.case property to "SAN_MX_"
     When I prepare a WLM TF message from path "testFiles/ispt3/sanity/messages/mxMessage.xml"
     And I send the prepared WLM TF message for IMI CIB on queue "DATAGRAM.TNE.ISOINPUT"
     And I save the WLM TF response on queue "QLMBHO0.DATAGRAM.GWO.ISOBOUI1"
