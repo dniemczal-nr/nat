@@ -1567,7 +1567,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void verifyAvailableOrgUnit(String type) {
         waits.waitForElementVisibility(By.xpath("//table[@id='EIM_AlertsSearchResults_interactiveListTable']//td[contains(@class,' ORGUNIT')]"));
         List<WebElement> orgUnitCells = driver.findElements(
-                By.xpath("//table[@id='EIM_AlertsSearchResults_interactiveListTable']//td[contains(@class,'DOMAIN_CODE')]")
+                By.xpath("//table[@id='EIM_AlertsSearchResults_interactiveListTable']//td[contains(@class,' ORGUNIT')]")
         );
         for (WebElement cell : orgUnitCells) {
             String value = cell.getText().trim();
