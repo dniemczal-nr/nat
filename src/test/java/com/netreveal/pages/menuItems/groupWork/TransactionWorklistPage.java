@@ -640,38 +640,40 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         }
     }
 
-
-    /**
-     * Finds the visible Message ID filter input across both "All Transactions" and
-     * "Active Transactions" tabs. Using findElements + isDisplayed avoids
-     * StaleElementReferenceException caused by trying to interact with an input
-     * that belongs to a hidden/inactive tab.
-     */
     private WebElement findVisibleMessageIdField() {
-        List<WebElement> candidates = driver.findElements(By.xpath(XPATH_MESSAGE_ID_FILTER_ANY));
-        System.out.println("DEBUG: Found " + candidates.size() + " Message ID filter candidate(s)");
-        for (WebElement el : candidates) {
-            try {
-                if (el.isDisplayed()) {
-                    System.out.println("DEBUG: Using visible Message ID field with id=" + el.getAttribute("id"));
-                    return el;
+        // First ensure the table has finished any processing
+        waits.waitForProcessingToFinish(processingTable);
+
+        // Use WebDriverWait to poll until the visible filter input appears (up to 10 s)
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        try {
+            WebElement field = wait.until(driver -> {
+                List<WebElement> candidates = driver.findElements(By.xpath(XPATH_MESSAGE_ID_FILTER_ANY));
+                for (WebElement el : candidates) {
+                    try {
+                        if (el.isDisplayed()) {
+                            return el;
+                        }
+                    } catch (StaleElementReferenceException ignored) {
+                        // element became stale – next poll will re-query
+                    }
                 }
-            } catch (StaleElementReferenceException ignored) {
-                // element became stale between findElements and isDisplayed – skip it
-            }
+                return null; // not found yet – WebDriverWait will retry
+            });
+            System.out.println("DEBUG: Using visible Message ID field with id=" + field.getAttribute("id"));
+            return field;
+        } catch (org.openqa.selenium.TimeoutException e) {
+            // Log all candidate IDs for diagnostics
+            List<WebElement> all = driver.findElements(By.xpath(XPATH_MESSAGE_ID_FILTER_ANY));
+            System.err.println("WARN [findVisibleMessageIdField]: " + all.size()
+                    + " candidate(s) found but none visible. IDs: "
+                    + all.stream().map(el -> { try { return el.getAttribute("id"); } catch (Exception ex) { return "STALE"; } })
+                            .collect(java.util.stream.Collectors.joining(", ")));
+            throw new NoSuchElementException(
+                    "No visible Message ID filter field found after 10s (xpath: " + XPATH_MESSAGE_ID_FILTER_ANY + ")", e);
         }
-        throw new NoSuchElementException("No visible Message ID filter field found on the page");
     }
 
-    /**
-     * Verifies a cell value in the Transaction Worklist table by column header name and row index.
-     * Works correctly for tab-based sections like "All Transactions" and "Active Transactions".
-     *
-     * @param expectedValue expected cell text
-     * @param columnName    column header label (e.g. "I/O", "Response")
-     * @param rowNumber     1-based row number
-     * @param sectionName   "All Transactions" or "Active Transactions"
-     */
     public void verifyValueInColumnAndRow(String expectedValue, String columnName, int rowNumber, String sectionName) {
         String sectionId;
         if ("All Transactions".equalsIgnoreCase(sectionName)) {
