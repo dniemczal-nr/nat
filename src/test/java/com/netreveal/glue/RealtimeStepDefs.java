@@ -1151,6 +1151,27 @@ public class RealtimeStepDefs {
         System.out.println("Validation passed: No unexpected second response (APPROVED/DISAPPROVED) for Id " + expectedId);
     }
 
+    @When("^I confirm there is no second response for remembered unique message id on queue \"(.*)\"$")
+    public void iConfirmNoSecondResponseOnQueue(String queueName) {
+        // Try to browse the queue — an empty queue is a valid "no second response" outcome
+        try {
+            iSaveTheWlmTfResponsesOnQueue(queueName);
+        } catch (AssertionError emptyQueueError) {
+            if (emptyQueueError.getMessage() != null
+                    && emptyQueueError.getMessage().startsWith("No messages found on queue")) {
+                System.out.println("Validation passed: queue [" + queueName
+                        + "] is empty — no second response was sent.");
+                return;
+            }
+            throw emptyQueueError; // re-throw unexpected errors (e.g. JMS connection failure)
+        }
+
+        // Messages were found — write to temp file and assert no second response among them
+        String tempFile = "testFiles/MxMessages/noSecondResponse_" + System.currentTimeMillis() + ".xml.out";
+        iSaveAllResponsesToFile(tempFile);
+        iConfirmNoApprovedOrDisapprovedSecondResponseForUniqueId(tempFile);
+    }
+
     @When("^I remember the transaction ID from the response file \"([^\"]*)\"$")
     public void rememberTransactionId(String responseFile) {
         TestDataHandler.getInstance().rememberTrxIdFromResponseFile(responseFile);
