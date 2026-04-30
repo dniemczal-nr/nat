@@ -449,4 +449,98 @@ public class DatabaseStepDefs {
         HashSet<Orgunit> orgunitHashSet = databaseDataHandler.getOrgunits();
         CommonDataHolder.getInstance().setOrgunits(orgunitHashSet);
     }
+
+
+    @When("^I update workflow statuses to \"([^\"]*)\" for datasource \"([^\"]*)\"$")
+    public void iUpdateWorkflowStatusesForDatasource(String status, String datasource) {
+        String statusActive = StatusInformationHelper.getStatusActiveFlag(status);
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query1 = """
+    UPDATE alert_header
+    SET
+        ww_status_id = (
+            SELECT id
+            FROM workflow_statuses
+            WHERE code = '%1$s'
+              AND deleted = 'N'
+        ),
+        ww_status_code = '%1$s',
+        ww_latest_action_reason_id = (
+            SELECT id
+            FROM workflow_action_reasons
+            WHERE code = 'SRV001'
+        ),
+        ww_status_active_flag = '%2$s'
+    WHERE alert_key IN (
+        SELECT alert_key
+        FROM (
+            SELECT ah.alert_key
+            FROM alert_header ah
+            JOIN transaction_worklist tw
+              ON tw.alert_key = ah.alert_key
+            WHERE tw.at_datasource_name = '%3$s'
+              AND ah.ww_status_code = 'S_EIM_AL_004'
+            ORDER BY ah.alert_key
+        )
+        WHERE ROWNUM <= 20
+    )
+""".formatted(status, statusActive, datasource);
+        databaseDataHandler.executeUpdateStatementAndCommit(query1);
+
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query2 = """
+    UPDATE WORKFLOW_WORKITEM
+    SET
+        status_id = (
+            SELECT id
+            FROM workflow_statuses
+            WHERE code = '%1$s'
+              AND deleted = 'N'
+        ),
+        status_code = '%1$s',
+        latest_action_reason_id = (
+            SELECT id
+            FROM workflow_action_reasons
+            WHERE code = 'SRV001'
+        )
+    WHERE entity_name = 'WL Alert'
+      AND entity_key_num IN (
+          SELECT alert_key
+          FROM (
+              SELECT ah.alert_key
+              FROM alert_header ah
+              JOIN transaction_worklist tw
+                ON tw.alert_key = ah.alert_key
+              WHERE tw.at_datasource_name = '%2$s'
+                AND ah.ww_status_code = 'S_EIM_AL_004'
+              ORDER BY ah.alert_key
+          )
+          WHERE ROWNUM <= 20
+      )
+""".formatted(status, datasource);
+        databaseDataHandler.executeUpdateStatementAndCommit(query2);
+
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query3 = """
+    UPDATE alert_reasons
+    SET
+        reason_outcome_id = 'R_WLM_WL_200'
+    WHERE alert_key IN (
+        SELECT alert_key
+        FROM (
+            SELECT ar.alert_key
+            FROM alert_reasons ar
+            JOIN alert_header ah
+              ON ar.alert_key = ah.alert_key
+            JOIN transaction_worklist tw
+              ON tw.alert_key = ah.alert_key
+            WHERE tw.at_datasource_name = '%1$s'
+              AND ah.ww_status_code = 'S_EIM_AL_004'
+            ORDER BY ar.alert_key
+        )
+        WHERE ROWNUM <= 20
+    )
+""".formatted(datasource);
+        databaseDataHandler.executeUpdateStatementAndCommit(query3);
+    }
 }
