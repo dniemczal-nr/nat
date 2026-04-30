@@ -22,26 +22,26 @@ Feature: Check if Ad Hoc Lookup works properly
     Examples:
       | data source | fields:values                                            |
       # Operations WLM
-      | Subject     | delta_record_flag:Y,subject_name:Silvana Mühle MBA.      |
-      | Subject     | delta_record_flag:Y,subject_name:Lynda Pickering       Y |
-      | Subject     | delta_record_flag:Y,subject_name:Nikola GRUEVSKI         |
-      | Subject     | delta_record_flag:Y,company_registration:02921353655920  |
+      | Subject     | delta_record_flag:Y,subject_name:Silvana Mühle MBA.,subject_role:Customer      |
+      | Subject     | delta_record_flag:Y,subject_name:Lynda Pickering       Y,subject_role:Customer |
+      | Subject     | delta_record_flag:Y,subject_name:Nikola GRUEVSKI,subject_role:Customer         |
+      | Subject     | delta_record_flag:Y,company_registration:02921353655920,subject_role:Customer  |
       # SAMA
-      | Subject     | delta_record_flag:Y,subject_name:Iwo Pituła              |
-      | Subject     | delta_record_flag:Y,company_registration:37543976973166  |
-      | Subject     | delta_record_flag:Y,subject_name:John White              |
-      | Subject     | delta_record_flag:Y,subject_name:Grace MUGABE            |
-      | Subject     | delta_record_flag:Y,subject_name:السيدة جيلان آل رفيع     |
+      | Subject     | delta_record_flag:Y,subject_name:Iwo Pituła,subject_role:Customer              |
+      | Subject     | delta_record_flag:Y,company_registration:37543976973166,subject_role:Customer  |
+      | Subject     | delta_record_flag:Y,subject_name:John White,subject_role:Customer              |
+      | Subject     | delta_record_flag:Y,subject_name:Grace MUGABE,subject_role:Customer            |
+      | Subject     | delta_record_flag:Y,subject_name:السيدة جيلان آل رفيع,subject_role:Customer     |
       # SSU
-      | Subject     | delta_record_flag:Y,subject_name:Dr. Derek West          |
-      | Subject     | delta_record_flag:Y,company_registration:43115083304749  |
-      | Subject     | delta_record_flag:Y,company_registration:58830815660320  |
-      | Subject     | delta_record_flag:Y,subject_name:Brooke Holland          |
-      | Subject     | delta_record_flag:Y,subject_name:David Alexson         Y |
+      | Subject     | delta_record_flag:Y,subject_name:Dr. Derek West,subject_role:Customer          |
+      | Subject     | delta_record_flag:Y,company_registration:43115083304749,subject_role:Customer  |
+      | Subject     | delta_record_flag:Y,company_registration:58830815660320,subject_role:Customer  |
+      | Subject     | delta_record_flag:Y,subject_name:Brooke Holland,subject_role:Customer          |
+      | Subject     | delta_record_flag:Y,subject_name:David Alexson         Y,subject_role:Customer |
       # Sanctions - first Operations WLM, but replaced as Escalated to Sanctions
-      | Subject     | delta_record_flag:Y,subject_name:Aurelia Karpiak          |
-      | Subject     | delta_record_flag:Y,subject_name:Clémence Gomes           |
-      | Subject     | delta_record_flag:Y,company_registration:79365917093126   |
-      | Subject     | delta_record_flag:Y,subject_name:Custcpqa Invalidlinktype |
-      | Subject     | delta_record_flag:Y,subject_name:Jack Davidson            |
-      | Subject     | delta_record_flag:Y,subject_name:Ioan MURESAN        Y    |
+      | Subject     | delta_record_flag:Y,subject_name:Aurelia Karpiak,subject_role:Customer          |
+      | Subject     | delta_record_flag:Y,subject_name:Clémence Gomes,subject_role:Customer           |
+      | Subject     | delta_record_flag:Y,company_registration:79365917093126,subject_role:Customer   |
+      | Subject     | delta_record_flag:Y,subject_name:Custcpqa Invalidlinktype,subject_role:Customer |
+      | Subject     | delta_record_flag:Y,subject_name:Jack Davidson,subject_role:Customer            |
+      | Subject     | delta_record_flag:Y,subject_name:Ioan MURESAN        Y,subject_role:Customer    |
