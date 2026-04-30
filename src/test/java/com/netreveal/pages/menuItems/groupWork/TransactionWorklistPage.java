@@ -665,10 +665,17 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         } catch (org.openqa.selenium.TimeoutException e) {
             // Log all candidate IDs for diagnostics
             List<WebElement> all = driver.findElements(By.xpath(XPATH_MESSAGE_ID_FILTER_ANY));
+            List<String> ids = new java.util.ArrayList<>();
+            for (WebElement el : all) {
+                try {
+                    ids.add(el.getAttribute("id"));
+                } catch (Exception ex) {
+                    ids.add("STALE");
+                }
+            }
             System.err.println("WARN [findVisibleMessageIdField]: " + all.size()
                     + " candidate(s) found but none visible. IDs: "
-                    + all.stream().map(el -> { try { return el.getAttribute("id"); } catch (Exception ex) { return "STALE"; } })
-                            .collect(java.util.stream.Collectors.joining(", ")));
+                    + String.join(", ", ids));
             throw new NoSuchElementException(
                     "No visible Message ID filter field found after 10s (xpath: " + XPATH_MESSAGE_ID_FILTER_ANY + ")", e);
         }
