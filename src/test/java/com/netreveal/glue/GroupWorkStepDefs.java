@@ -135,21 +135,31 @@ public class GroupWorkStepDefs {
 
     @When("^I apply the following search criteria on Transaction Worklist Page:$")
     public void iApplyTheFollowingCriteriaTransactionWorklist(DataTable dataTable) {
-        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        final long startTime = System.currentTimeMillis();
+        logger.info("Step Definition: Starting applyCriteriaToTransactionWorklist");
+
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllTransactions(list);
-        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         transactionWorklistPage.applyCriteriaToTransactionWorklist(simpleSupport.getAllTransactions(), list);
         transactionWorklistPage.clickSearch();
+
+        long totalDuration = System.currentTimeMillis() - startTime;
+        logger.info("Step Definition: applyCriteriaToTransactionWorklist completed in {} ms", totalDuration);
     }
 
     @When("^I apply the following filters on Transaction Worklist Page:$")
     public void iApplyTheFollowingFiltersTransactionWorklist(DataTable dataTable) {
+        final long startTime = System.currentTimeMillis();
+        logger.info("Step Definition: Starting applyFiltersToTransactionWorklist");
+
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         transactionWorklistPage.applyFiltersToTransactionWorklist(list);
+
+        long totalDuration = System.currentTimeMillis() - startTime;
+        logger.info("Step Definition: applyFiltersToTransactionWorklist completed in {} ms", totalDuration);
     }
 
     @When("I apply the following filters in Related Cases view on Case Details Page:")
