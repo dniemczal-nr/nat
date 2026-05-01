@@ -25,10 +25,14 @@ Feature: SSSMP1VUIO-1644-Outward LG Investigator Menu permissions
       | EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1689_button10_spanicon |
       | EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1685_button70_spanicon |
       | EIM_buttonSection_14_context_alertEIM_Toolbar_Item_1690_button80_spanicon |
-#Access Group Work All Alerts
+#Access Group Work Transaction Worklist
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
     And I see page with title: "Transaction Worklist"
+#Access Group Work Transaction Secondary Status
+    And I am on Main Menu
+    And I open menu item: "Group Work->Transaction Secondary Status"
+    And I see page with title: "Transaction Secondary Status"
 #Access My Work > My Active Alerts
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
