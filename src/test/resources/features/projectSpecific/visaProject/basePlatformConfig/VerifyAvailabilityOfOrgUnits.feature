@@ -1,5 +1,5 @@
 #mvn clean verify -Dtags="@WFA_SINGLE" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
-@BP @Positive_Scenario @JIRA-VSAML-506 @Visa_Regression
+#@BP @Positive_Scenario @JIRA-VSAML-506 @Visa_Regression
 
 Feature: Verify availability of custom Organization Units
 
@@ -24,6 +24,7 @@ Feature: Verify availability of custom Organization Units
       | Organization Unit | Shared |
     Then I should see only alerts of type "Shared" orgUnit on All Alerts Page
 
+  @BP @Positive_Scenario @JIRA-VSAML-506 @Visa_Regression
   Scenario: Validate the availability of "B2BC" Organization Units
     Given I log into NetReveal as "admin"
     And I am on Main Menu

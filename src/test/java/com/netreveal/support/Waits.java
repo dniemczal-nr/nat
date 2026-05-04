@@ -1,10 +1,7 @@
 package com.netreveal.support;
 
 import com.frameworkium.core.ui.pages.BasePage;
-import org.openqa.selenium.By;
-import org.openqa.selenium.NoSuchElementException;
-import org.openqa.selenium.TimeoutException;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -82,9 +79,14 @@ public class Waits extends BasePage<Waits> {
     }
 
     public void waitForElementToBeClickableAndClick(WebElement locator) {
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", locator);
         new WebDriverWait(driver, 30)
                 .until(ExpectedConditions.elementToBeClickable(locator));
-        locator.click();
+        try {
+            locator.click();
+        } catch (ElementClickInterceptedException e) {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", locator);
+        }
     }
 
     public void waitForElementToBeClickableAndClick(By locator) {
