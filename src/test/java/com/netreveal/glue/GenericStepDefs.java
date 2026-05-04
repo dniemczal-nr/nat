@@ -7,7 +7,6 @@ import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.assertj.core.api.Assertions;
 import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.interactions.Actions;
@@ -29,8 +28,14 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.net.HttpURLConnection;
+import java.net.URI;
+import java.net.URL;
 import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
@@ -1463,59 +1468,37 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @Then("^I see value: \"([^\"]*)\" in column: \"([^\"]*)\" in row: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
-    public void iSeeValueInColumnInRowInSectionName(String expectedValue, String columnName, String rowNumber, String sectionName) {
+    public void iSeeValueInColumnInRowInSectionName(String expectedValue, String columnName,
+            String rowNumber, String sectionName) {
         int attempts = 0;
         while (attempts < 3) {
             try {
                 WebElement section = utils.getSectionByName(sectionName);
-                List<WebElement> headers = section.findElements(By.xpath(".//th"));
-                int columnIndex = -1;
-                for (int i = 0; i < headers.size(); i++) {
-                    if (headers.get(i).getText().trim().equalsIgnoreCase(columnName)) {
-                        columnIndex = i + 1;
-                        break;
-                    }
-                }
-                if (columnIndex == -1) {
-                    throw new NoSuchElementException("Column '" + columnName + "' not found in section '" + sectionName + "'");
-                }
-                List<WebElement> rows = section.findElements(By.xpath(".//tbody/tr[not(contains(@id,'HeaderRow'))]"));
-                int rowIdx = Integer.parseInt(rowNumber) - 1;
-                if (rowIdx < 0 || rowIdx >= rows.size()) {
-                    throw new NoSuchElementException("Row '" + rowNumber + "' not found in section '" + sectionName + "'");
-                }
-                WebElement cell = rows.get(rowIdx).findElement(By.xpath("./td[" + columnIndex + "]"));
-                String actualValue = cell.getText().trim();
-                logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: section='{}', column='{}', row='{}', actualValue='{}'",
+                int columnIndex = utils.findColumnIndex(section, columnName, sectionName);
+                String actualValue = utils.getCellText(section, columnIndex, rowNumber, sectionName);
+
+                logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: "
+                        + "section='{}', column='{}', row='{}', actualValue='{}'",
                         sectionName, columnName, rowNumber, actualValue);
+
+                String envServerDate = getEnvServerDate();
+                if (expectedValue.contains("TODAYS_DATE")) {
+                    String envTimestamp = getEnvServerTimestamp();
+                    logger.debug("DEBUG TODAYS_DATE: environment time (HTTP Date header): {}, "
+                            + "resolved date: '{}'", envTimestamp, envServerDate);
+                    System.out.println("DEBUG TODAYS_DATE:"
+                            + " environment time (HTTP Date header): " + envTimestamp
+                            + " | resolved date: '" + envServerDate + "'"
+                            + " | raw expected: '" + expectedValue + "'");
+                }
+
                 try {
-                    String resolvedExpectedValue = utils.getOrConvertValue(expectedValue);
-                    if (resolvedExpectedValue.contains("TODAYS_DATE")) {
-                        // Get today's date from the browser JS engine to match the application server's timezone
-                        String today = getBrowserTodayDate();
-                        String browserTimestamp = getBrowserCurrentTimestamp();
-                        resolvedExpectedValue = resolvedExpectedValue.replace("TODAYS_DATE", today);
-                        logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: TODAYS_DATE resolved to '{}' "
-                                + "(browser timestamp: {}, test server LocalDate.now(): '{}')",
-                                today, browserTimestamp,
-                                LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
-                        System.out.println("DEBUG TODAYS_DATE resolved to: '" + today + "' "
-                                + "(browser current timestamp: " + browserTimestamp + ", "
-                                + "test server date: '"
-                                + LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
-                                + "'). Final expected pattern: '" + resolvedExpectedValue + "'");
-                    }
-                    logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: expectedRaw='{}', expectedResolved='{}'",
-                            expectedValue, resolvedExpectedValue);
-                    if (resolvedExpectedValue.contains(".*") || resolvedExpectedValue.contains(".+") || resolvedExpectedValue.contains("\\d") || resolvedExpectedValue.contains("[") || resolvedExpectedValue.contains("(")) {
-                        Assertions.assertThat(actualValue).matches(resolvedExpectedValue);
-                    } else {
-                        Assertions.assertThat(actualValue).isEqualTo(resolvedExpectedValue);
-                    }
-                    logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: PASSED - actual='{}' matched expected='{}'",
-                            actualValue, expectedValue);
+                    utils.assertCellValueMatchesExpected(actualValue, expectedValue, envServerDate);
+                    logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: "
+                            + "PASSED - actual='{}' matched expected='{}'", actualValue, expectedValue);
                 } catch (NoSuchFieldException e) {
-                    throw new RuntimeException("Variable not found for expected value: " + expectedValue, e);
+                    throw new RuntimeException(
+                            "Variable not found for expected value: " + expectedValue, e);
                 }
                 return;
             } catch (StaleElementReferenceException e) {
@@ -3196,48 +3179,78 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     /**
-     * Returns today's date in dd/MM/yyyy format as seen by the browser's JavaScript engine.
-     * This matches the application server's local time and avoids failures caused by timezone
-     * differences between the test runner and the application server.
+     * Returns today's date (dd/MM/yyyy) as reported by the application server via the HTTP Date header.
+     * This is the authoritative source of "today" for TODAYS_DATE assertions – it reflects the
+     * environment's actual date regardless of the timezone of the test runner or the browser machine.
+     * Falls back to LocalDate.now() only if the HTTP call fails.
      */
-    private String getBrowserTodayDate() {
-        try {
-            JavascriptExecutor js = (JavascriptExecutor) driver;
-            String browserDate = (String) js.executeScript(
-                    "var d = new Date();"
-                    + "var day = String(d.getDate()).padStart(2,'0');"
-                    + "var month = String(d.getMonth()+1).padStart(2,'0');"
-                    + "var year = d.getFullYear();"
-                    + "return day + '/' + month + '/' + year;"
-            );
-            logger.debug("DEBUG getBrowserTodayDate: browserDate='{}'", browserDate);
-            return browserDate;
-        } catch (Exception e) {
-            logger.warn("getBrowserTodayDate: failed to get date from browser, falling back to LocalDate.now(). Reason: {}",
-                    e.getMessage());
-            return LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-        }
+    private String getEnvServerDate() {
+        return getEnvServerDateTime("dd/MM/yyyy");
     }
 
     /**
-     * Returns the current browser timestamp in dd/MM/yyyy HH:mm format (for debug/logging only).
+     * Returns the environment server timestamp in dd/MM/yyyy HH:mm format (for debug/logging only).
+     * Source: HTTP Date response header from the application under test.
      */
-    private String getBrowserCurrentTimestamp() {
+    private String getEnvServerTimestamp() {
+        return getEnvServerDateTime("dd/MM/yyyy HH:mm");
+    }
+
+    /**
+     * Environment timezone: Europe/London = GMT in winter (UTC+0), BST in summer (UTC+1).
+     * Java's ZoneId handles the DST transition automatically based on the exact instant.
+     */
+    private static final ZoneId ENV_TIMEZONE = ZoneId.of("Europe/London");
+
+    /**
+     * Core helper:
+     * 1. Reads UTC time from the HTTP Date response header (always UTC per RFC 7231).
+     * 2. Converts to Europe/London – automatically applying GMT (UTC+0) in winter
+     *    or BST (UTC+1) in summer, depending on the actual date.
+     * 3. Formats the result using the requested pattern.
+     * Falls back to LocalDate.now(ENV_TIMEZONE) if the HTTP call fails.
+     */
+    private String getEnvServerDateTime(String pattern) {
         try {
-            JavascriptExecutor js = (JavascriptExecutor) driver;
-            return (String) js.executeScript(
-                    "var d = new Date();"
-                    + "var day   = String(d.getDate()).padStart(2,'0');"
-                    + "var month = String(d.getMonth()+1).padStart(2,'0');"
-                    + "var year  = d.getFullYear();"
-                    + "var hh    = String(d.getHours()).padStart(2,'0');"
-                    + "var mm    = String(d.getMinutes()).padStart(2,'0');"
-                    + "return day + '/' + month + '/' + year + ' ' + hh + ':' + mm;"
-            );
+            String currentUrl = driver.getCurrentUrl();
+            URL url = new URI(currentUrl).toURL();
+            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+            conn.setRequestMethod("HEAD");
+            conn.setConnectTimeout(3000);
+            conn.setReadTimeout(3000);
+            conn.connect();
+            String serverDateHeader = conn.getHeaderField("Date");
+            conn.disconnect();
+
+            if (serverDateHeader == null || serverDateHeader.isEmpty()) {
+                logger.warn("getEnvServerDateTime: HTTP Date header is empty, "
+                        + "falling back to LocalDate.now(Europe/London)");
+                return LocalDate.now(ENV_TIMEZONE)
+                        .format(DateTimeFormatter.ofPattern(pattern, Locale.ENGLISH));
+            }
+
+            // HTTP Date header is always UTC; convert to Europe/London (GMT or BST automatically)
+            ZonedDateTime utcTime = ZonedDateTime.parse(serverDateHeader,
+                    DateTimeFormatter.RFC_1123_DATE_TIME);
+            ZonedDateTime envTime = utcTime.withZoneSameInstant(ENV_TIMEZONE);
+            String result = envTime.format(DateTimeFormatter.ofPattern(pattern, Locale.ENGLISH));
+
+            logger.debug("getEnvServerDateTime: HTTP Date (UTC)='{}', "
+                    + "Europe/London='{}' ({}), formatted='{}'",
+                    serverDateHeader, envTime, envTime.getZone(), result);
+            System.out.println("DEBUG getEnvServerDateTime:"
+                    + " HTTP Date (UTC): " + serverDateHeader
+                    + " | Europe/London offset: " + envTime.getOffset()
+                    + " | local time: " + envTime.toLocalDateTime()
+                    + " | formatted: '" + result + "'");
+            return result;
+
         } catch (Exception e) {
-            logger.warn("getBrowserCurrentTimestamp: failed. Reason: {}", e.getMessage());
-            return "N/A";
+            logger.warn("getEnvServerDateTime: failed ({}), "
+                    + "falling back to LocalDate.now(Europe/London)", e.getMessage());
         }
+        return LocalDate.now(ENV_TIMEZONE)
+                .format(DateTimeFormatter.ofPattern(pattern, Locale.ENGLISH));
     }
 }
 

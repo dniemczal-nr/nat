@@ -48,14 +48,6 @@ import javax.xml.transform.stream.StreamResult;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
-import java.io.*;
-import java.nio.file.Path;
-import java.sql.Timestamp;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.time.LocalDate;
-import java.util.*;
-import java.util.stream.Collectors;
 
 import static java.lang.Thread.sleep;
 
@@ -2235,6 +2227,46 @@ public class Utils extends BasePage<Utils> {
                     + "XPath used: " + xpath + ". "
                     + "See logs for diagnostic details."
             );
+        }
+    }
+
+    public int findColumnIndex(WebElement section, String columnName, String sectionName) {
+        List<WebElement> headers = section.findElements(By.xpath(".//th"));
+        for (int i = 0; i < headers.size(); i++) {
+            if (headers.get(i).getText().trim().equalsIgnoreCase(columnName)) {
+                return i + 1;
+            }
+        }
+        throw new NoSuchElementException(
+                "Column '" + columnName + "' not found in section '" + sectionName + "'");
+    }
+
+    public String getCellText(WebElement section, int columnIndex, String rowNumber,
+            String sectionName) {
+        List<WebElement> rows = section.findElements(
+                By.xpath(".//tbody/tr[not(contains(@id,'HeaderRow'))]"));
+        int rowIdx = Integer.parseInt(rowNumber) - 1;
+        if (rowIdx < 0 || rowIdx >= rows.size()) {
+            throw new NoSuchElementException(
+                    "Row '" + rowNumber + "' not found in section '" + sectionName + "'");
+        }
+        return rows.get(rowIdx)
+                .findElement(By.xpath("./td[" + columnIndex + "]"))
+                .getText().trim();
+    }
+
+    public void assertCellValueMatchesExpected(String actualValue, String rawExpected,
+            String envServerDate) throws NoSuchFieldException {
+        String resolved = getOrConvertValue(rawExpected);
+        if (resolved.contains("TODAYS_DATE")) {
+            resolved = resolved.replace("TODAYS_DATE", envServerDate);
+        }
+        if (resolved.contains(".*") || resolved.contains(".+")
+                || resolved.contains("\\d") || resolved.contains("[")
+                || resolved.contains("(")) {
+            org.assertj.core.api.Assertions.assertThat(actualValue).matches(resolved);
+        } else {
+            org.assertj.core.api.Assertions.assertThat(actualValue).isEqualTo(resolved);
         }
     }
 }
