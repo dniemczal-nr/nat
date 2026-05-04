@@ -1495,13 +1495,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                         String today = getBrowserTodayDate();
                         String browserTimestamp = getBrowserCurrentTimestamp();
                         resolvedExpectedValue = resolvedExpectedValue.replace("TODAYS_DATE", today);
-                        logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: TODAYS_DATE resolved to '{}' " +
-                                "(browser timestamp: {}, test server LocalDate.now(): '{}')",
-                                today, browserTimestamp, LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
-                        System.out.println("DEBUG TODAYS_DATE resolved to: '" + today + "' " +
-                                "(browser current timestamp: " + browserTimestamp + ", " +
-                                "test server date: '" + LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + "'). " +
-                                "Final expected pattern: '" + resolvedExpectedValue + "'");
+                        logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: TODAYS_DATE resolved to '{}' "
+                                + "(browser timestamp: {}, test server LocalDate.now(): '{}')",
+                                today, browserTimestamp,
+                                LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+                        System.out.println("DEBUG TODAYS_DATE resolved to: '" + today + "' "
+                                + "(browser current timestamp: " + browserTimestamp + ", "
+                                + "test server date: '"
+                                + LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
+                                + "'). Final expected pattern: '" + resolvedExpectedValue + "'");
                     }
                     logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: expectedRaw='{}', expectedResolved='{}'",
                             expectedValue, resolvedExpectedValue);
@@ -3202,16 +3204,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         try {
             JavascriptExecutor js = (JavascriptExecutor) driver;
             String browserDate = (String) js.executeScript(
-                "var d = new Date();" +
-                "var day = String(d.getDate()).padStart(2,'0');" +
-                "var month = String(d.getMonth()+1).padStart(2,'0');" +
-                "var year = d.getFullYear();" +
-                "return day + '/' + month + '/' + year;"
+                    "var d = new Date();"
+                    + "var day = String(d.getDate()).padStart(2,'0');"
+                    + "var month = String(d.getMonth()+1).padStart(2,'0');"
+                    + "var year = d.getFullYear();"
+                    + "return day + '/' + month + '/' + year;"
             );
             logger.debug("DEBUG getBrowserTodayDate: browserDate='{}'", browserDate);
             return browserDate;
         } catch (Exception e) {
-            logger.warn("getBrowserTodayDate: failed to get date from browser, falling back to LocalDate.now(). Reason: {}", e.getMessage());
+            logger.warn("getBrowserTodayDate: failed to get date from browser, falling back to LocalDate.now(). Reason: {}",
+                    e.getMessage());
             return LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
         }
     }
@@ -3223,13 +3226,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         try {
             JavascriptExecutor js = (JavascriptExecutor) driver;
             return (String) js.executeScript(
-                "var d = new Date();" +
-                "var day   = String(d.getDate()).padStart(2,'0');" +
-                "var month = String(d.getMonth()+1).padStart(2,'0');" +
-                "var year  = d.getFullYear();" +
-                "var hh    = String(d.getHours()).padStart(2,'0');" +
-                "var mm    = String(d.getMinutes()).padStart(2,'0');" +
-                "return day + '/' + month + '/' + year + ' ' + hh + ':' + mm;"
+                    "var d = new Date();"
+                    + "var day   = String(d.getDate()).padStart(2,'0');"
+                    + "var month = String(d.getMonth()+1).padStart(2,'0');"
+                    + "var year  = d.getFullYear();"
+                    + "var hh    = String(d.getHours()).padStart(2,'0');"
+                    + "var mm    = String(d.getMinutes()).padStart(2,'0');"
+                    + "return day + '/' + month + '/' + year + ' ' + hh + ':' + mm;"
             );
         } catch (Exception e) {
             logger.warn("getBrowserCurrentTimestamp: failed. Reason: {}", e.getMessage());
