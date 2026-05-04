@@ -1,5 +1,5 @@
 #mvn clean verify -Dtags="@WFA_SINGLE" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
-@BP @Positive_Scenario @JIRA-VSAML-506 @Visa_Regression
+#@BP @Positive_Scenario @JIRA-VSAML-506 @Visa_Regression
   
 Feature: Verify availability of custom Domains
 
@@ -24,6 +24,7 @@ Feature: Verify availability of custom Domains
       | Type/Sub-Type | CDD   |
     Then I should see only alerts of type "CDD" domain on All Alerts Page
 
+  @BP @Positive_Scenario @JIRA-VSAML-506 @Visa_Regression
   Scenario: Validate the availability of "WLM" Domains
     Given I log into NetReveal as "admin"
     And I am on Main Menu
@@ -33,6 +34,7 @@ Feature: Verify availability of custom Domains
       | Type/Sub-Type | WLM   |
     Then I should see only alerts of type "WLM" domain on All Alerts Page
 
+  @BP @Positive_Scenario @JIRA-VSAML-506 @Visa_Regression
   Scenario: Validate the availability of "Fraud" Domains
     Given I log into NetReveal as "admin"
     And I am on Main Menu

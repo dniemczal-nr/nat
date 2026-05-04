@@ -1637,4 +1637,10 @@ public class BackOfficeStepDefs {
         associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
         associatedPartiesPage.fillTheAssociatedPartyPopUp(type);
     }
+
+    @When("I am searching with customer name {string} and customer with type {string}")
+    public void iAmSearchingWithCustomerNameAndCustomerWithType(String name,String customerType) {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.findCustomerByNameAndType(name, customerType);
+    }
 }
