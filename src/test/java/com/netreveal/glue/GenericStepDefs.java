@@ -1491,9 +1491,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 try {
                     String resolvedExpectedValue = utils.getOrConvertValue(expectedValue);
                     if (resolvedExpectedValue.contains("TODAYS_DATE")) {
-                        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-                        String today = LocalDate.now().format(formatter);
+                        // Get today's date from the browser JS engine to match the application server's timezone
+                        String today = getBrowserTodayDate();
+                        String browserTimestamp = getBrowserCurrentTimestamp();
                         resolvedExpectedValue = resolvedExpectedValue.replace("TODAYS_DATE", today);
+                        logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: TODAYS_DATE resolved to '{}' " +
+                                "(browser timestamp: {}, test server LocalDate.now(): '{}')",
+                                today, browserTimestamp, LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+                        System.out.println("DEBUG TODAYS_DATE resolved to: '" + today + "' " +
+                                "(browser current timestamp: " + browserTimestamp + ", " +
+                                "test server date: '" + LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + "'). " +
+                                "Final expected pattern: '" + resolvedExpectedValue + "'");
                     }
                     logger.debug("DEBUG iSeeValueInColumnInRowInSectionName: expectedRaw='{}', expectedResolved='{}'",
                             expectedValue, resolvedExpectedValue);
@@ -3183,6 +3191,50 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             String cssClass, String fieldName, String containerId, String presentOrNot) {
         boolean shouldHave = "is present".equals(presentOrNot);
         utils.assertCssClassOnField(fieldName, containerId, shouldHave, cssClass);
+    }
+
+    /**
+     * Returns today's date in dd/MM/yyyy format as seen by the browser's JavaScript engine.
+     * This matches the application server's local time and avoids failures caused by timezone
+     * differences between the test runner and the application server.
+     */
+    private String getBrowserTodayDate() {
+        try {
+            JavascriptExecutor js = (JavascriptExecutor) driver;
+            String browserDate = (String) js.executeScript(
+                "var d = new Date();" +
+                "var day = String(d.getDate()).padStart(2,'0');" +
+                "var month = String(d.getMonth()+1).padStart(2,'0');" +
+                "var year = d.getFullYear();" +
+                "return day + '/' + month + '/' + year;"
+            );
+            logger.debug("DEBUG getBrowserTodayDate: browserDate='{}'", browserDate);
+            return browserDate;
+        } catch (Exception e) {
+            logger.warn("getBrowserTodayDate: failed to get date from browser, falling back to LocalDate.now(). Reason: {}", e.getMessage());
+            return LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+        }
+    }
+
+    /**
+     * Returns the current browser timestamp in dd/MM/yyyy HH:mm format (for debug/logging only).
+     */
+    private String getBrowserCurrentTimestamp() {
+        try {
+            JavascriptExecutor js = (JavascriptExecutor) driver;
+            return (String) js.executeScript(
+                "var d = new Date();" +
+                "var day   = String(d.getDate()).padStart(2,'0');" +
+                "var month = String(d.getMonth()+1).padStart(2,'0');" +
+                "var year  = d.getFullYear();" +
+                "var hh    = String(d.getHours()).padStart(2,'0');" +
+                "var mm    = String(d.getMinutes()).padStart(2,'0');" +
+                "return day + '/' + month + '/' + year + ' ' + hh + ':' + mm;"
+            );
+        } catch (Exception e) {
+            logger.warn("getBrowserCurrentTimestamp: failed. Reason: {}", e.getMessage());
+            return "N/A";
+        }
     }
 }
 
