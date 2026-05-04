@@ -1,16 +1,16 @@
 #mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_017 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
-@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows
-@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_017
+@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan
+@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_017
 Feature: 05 TF Alert HO Workflows - 017 - Link to Existing Case on Under Investigation L2 TF Alert
 
   Background:
     Given I open NetReveal Environment
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_smoke
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_02
   Scenario: Prepare the case to be linked (transaction filtering)
     When I log into NetReveal as "admin"
     And I click on menu button
@@ -25,8 +25,8 @@ Feature: 05 TF Alert HO Workflows - 017 - Link to Existing Case on Under Investi
     And I assert that Case status is "Under Investigation L2" on Case Details Page
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_smoke
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_02
   Scenario: Testing Link to Existing Case on Under Investigation alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I click on menu button
@@ -59,8 +59,8 @@ Feature: 05 TF Alert HO Workflows - 017 - Link to Existing Case on Under Investi
       | Regrouping of Alerts   |
 #        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
 
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_02
   Scenario Outline: Testing Link to Existing Case action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I click on menu button
@@ -86,8 +86,8 @@ Feature: 05 TF Alert HO Workflows - 017 - Link to Existing Case on Under Investi
       | user                         |
       | 0101800_tf_l2_fiuac_ho_maker |
 
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_02
   Scenario Outline: Checking if user without enough permissions cannot perform alert Link to Existing case on an Under Investigation L2 Alert (permission test, negative)
     When I log into NetReveal as "<user>"
     And I click on menu button

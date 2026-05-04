@@ -9,8 +9,8 @@ Feature: 01 Background - 07 - Change Transaction Filtering Alert Statuses
   Background:
     Given I open NetReveal Environment
 
-  @ISPT3_branch_FR_HO_01_background_TF
-  @ISPT3_branch_FR_HO_01_background_TF_01_07
+  @ISPT3_branch_FR_HO_02_background_TF_by_datasource
+  @ISPT3_branch_FR_HO_02_background_TF_by_datasource_02_07
   Scenario Outline: I update the alerts statuses for workflow tests by datasource
     When I update workflow statuses to "<status>" for datasource "<datasource>"
 
@@ -75,3 +75,23 @@ Feature: 01 Background - 07 - Change Transaction Filtering Alert Statuses
       | Western Union | S_WLM_WL_108  |
   # Closed - Massive closure
       | Western Union | S_WLM_WL_089  |
+
+    @ds_transaction_filtering
+    Examples: Transaction Filtering statuses
+      | datasource            | status           |
+  # Match Excluded
+      | Transaction Filtering | S_WLM_WL_109  |
+  # Released (ME)
+      | Transaction Filtering | S_WLM_WL_110  |
+  # Assigned
+      | Transaction Filtering | S_WLM_WL_005  |
+  # Pending RFI
+    #   | Western Union | S_WLM_WL_030  |
+        # Blocked L1
+      | Transaction Filtering | S_WLM_WL_106  |
+  # Released L1
+      | Transaction Filtering | S_WLM_WL_033  |
+  # QA Review
+      | Transaction Filtering | S_WLM_WL_108  |
+  # Closed - Massive closure
+      | Transaction Filtering | S_WLM_WL_089  |

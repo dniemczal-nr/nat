@@ -23,26 +23,24 @@ Feature: 05 TF Alert HO Workflows - 10 - Assign (no status change) on any active
       | Investigation Needed |
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "<toStatus>"
-    And I assert TF alert is last updated by "0101800TF L1 Analyst Maker"
+    And I assert TF alert is last updated by "<updatedBy>"
     And I assert TF alert is assigned to "0101800TF L2 FIUAC HO Checker"
     And I assert audit log contains the following entries
       | Test comment                |
       | Assign                      |
-      | 0101800TF L1 Analyst Maker  |
+      | <updatedBy>                 |
       | <fromStatus>                |
       | <toStatus>                  |
       | Investigation Needed        |
 
     Examples:
-      | user                            | fromStatus                | toStatus   |
-      | 0101800_tf_l1_analyst_maker     | New                       | Assigned   |
-      | 0101800_tf_l1_analyst_maker     | Assigned                  | Assigned   |
-      | 0101800_tf_l1_analyst_maker     | QA Review                 | QA Review  |
-      | 0101800_tf_l1_analyst_maker     | Pending RFI               | Pending RFI|
-      | 0101800_tf_qa_team              | New                       | Assigned   |
-      | 0101800_tf_qa_team              | Assigned                  | Assigned   |
-      | 0101800_tf_qa_team              | QA Review                 | QA Review  |
-      | 0101800_tf_qa_team              | Pending RFI               | Pending RFI|
+      | user                            | fromStatus                | toStatus   | updatedBy                  |
+      | 0101800_tf_l1_analyst_maker     | Assigned                  | Assigned   | 0101800TF L1 Analyst Maker |
+      | 0101800_tf_l1_analyst_maker     | QA Review                 | QA Review  | 0101800TF L1 Analyst Maker |
+      | 0101800_tf_l1_analyst_maker     | Pending RFI               | Pending RFI| 0101800TF L1 Analyst Maker |
+      | 0101800_tf_qa_team              | Assigned                  | Assigned   | 0101800TF QA Team          |
+      | 0101800_tf_qa_team              | QA Review                 | QA Review  | 0101800TF QA Team          |
+      | 0101800_tf_qa_team              | Pending RFI               | Pending RFI| 0101800TF QA Team          |
 
   Scenario Outline: Checking if user with enough permissions cannot perform Assign on an inactive IP2P TF Alert (initial status test, negative)
     When I log into NetReveal as "<user>"
@@ -80,7 +78,7 @@ Feature: 05 TF Alert HO Workflows - 10 - Assign (no status change) on any active
     Examples:
       | user                                               | status      |
       | 0101800_tf_l1_analyst_checker_1                    | Assigned    |
-     # | 0101800_tf_l1_supervisor_1                         | QA Review   |
+      | 0101800_tf_l1_supervisor_1                         | QA Review   |
       | tf_second_level_control                            | New         |
       | tf_third_level_control                             | QA Review   |
       | tf_governance_2                                    | Pending RFI |

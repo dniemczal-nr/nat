@@ -1,16 +1,16 @@
 #mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_02_imiCib_23 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
-@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows
-@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_021
+@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan
+@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_021
 Feature: 05 TF Alert HO Workflows - 021 - Link to New Case Mass Action on Under Investigation L2 TF Alert
 
   Background:
     Given I open NetReveal Environment
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_smoke
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_02
 
   Scenario Outline: Checking if user with permissions can link alerts to new case (mass action)
     When I log in as "<user>" and navigate to All alerts page

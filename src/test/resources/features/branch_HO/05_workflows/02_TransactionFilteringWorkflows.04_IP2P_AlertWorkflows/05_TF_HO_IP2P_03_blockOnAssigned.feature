@@ -6,7 +6,7 @@
     # DEL-07 Chapter: 3.8.3.5
   # Can be done by TF L1 Analyst Maker
 
-Feature: 05 TF Alert HO Workflows - 03 - Stop on assigned TF MoneyTransfer alert
+Feature: 05 TF Alert HO Workflows - 03 - Block on assigned TF IP2P alert
 
   Background:
     Given I open NetReveal Environment

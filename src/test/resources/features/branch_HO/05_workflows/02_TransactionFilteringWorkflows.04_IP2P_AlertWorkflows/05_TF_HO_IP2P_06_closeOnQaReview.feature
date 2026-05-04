@@ -3,7 +3,7 @@
 @ISPT3_branch_HO_05_workflows_02_TransactionFilteringWorkflows_04_IP2P_AlertWorkflows_06
     # DEL-07 Chapter: 3.8.3.9
   # Can be done by TF QA Team
-Feature: 05 TF IP2P Alert Workflows - 06 - Close on QA Review TF IP2P alert
+Feature: 05 TF Alert HO Workflows - 06 - Close on QA Review TF IP2P alert
 
   Background:
     Given I open NetReveal Environment

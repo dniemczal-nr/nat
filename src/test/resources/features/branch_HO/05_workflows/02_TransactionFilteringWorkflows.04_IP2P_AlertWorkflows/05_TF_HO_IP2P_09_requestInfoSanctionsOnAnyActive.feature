@@ -68,8 +68,7 @@ Feature: 05 TF Alert HO Workflows - 09 - Request Info Sanctions on any active TF
       | 0101800_tf_l1_analyst_maker          | Assigned               |
       | 0101800_tf_l1_analyst_maker          | QA Review              |
 
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_05
+
   Scenario Outline: Checking if user with enough permissions cannot perform Request Information on an inactive TF Alert (initial status test, negative)
     When I log in as "0101800_tf_l1_analyst_maker" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page

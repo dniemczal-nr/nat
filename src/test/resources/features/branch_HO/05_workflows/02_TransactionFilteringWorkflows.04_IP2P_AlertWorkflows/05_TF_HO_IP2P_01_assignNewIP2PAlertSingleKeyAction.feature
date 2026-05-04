@@ -6,7 +6,7 @@
 @ip2p
   # DEL-07 Chapter: 3.8.3.4
   # Can be done by TF L1 Analyst Maker
-Feature: 05 TF IP2P Alert HO Workflows - 01 - Assign a new TF IP2P alert (key action)
+Feature: 05 TF Alert HO Workflows - 01 - Assign a new TF IP2P alert (key action)
 
   Background:
     Given I open NetReveal Environment

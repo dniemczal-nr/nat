@@ -330,7 +330,7 @@ public class GroupWorkStepDefs {
         allCasesPage.selectFirstAvailableCase();
     }
 
-    @When("^I select the first available case on search for cases worfkflow screen$")
+    @When("^I select the first available case on search for cases workflow screen$")
     public void iSelectTheFirstAvailableCaseOnSearchForCasesWorkflowScreen() {
         SearchForCaseWorkflow.initCaseDetailsPage().selectFirstCase();
     }

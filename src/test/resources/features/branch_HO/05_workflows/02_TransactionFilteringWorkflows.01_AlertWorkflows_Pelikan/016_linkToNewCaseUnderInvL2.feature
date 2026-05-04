@@ -1,16 +1,16 @@
 #mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_016 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
-@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows
-@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_021
+@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan
+@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_016
 Feature: 05 TF Alert HO Workflows - 016 - Link to New Case on Under Investigation L2 TF Alert
 
   Background:
     Given I open NetReveal Environment
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_smoke
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_02
   Scenario: Testing Link to New Case on Under Investigation L2 alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I click on menu button
@@ -48,8 +48,8 @@ Feature: 05 TF Alert HO Workflows - 016 - Link to New Case on Under Investigatio
       | Alert Must be Reported |
 #        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
 
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_02
   Scenario Outline: Testing Link to new Case action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I click on menu button
@@ -79,8 +79,8 @@ Feature: 05 TF Alert HO Workflows - 016 - Link to New Case on Under Investigatio
       | user                         |
       | 0101800_tf_l2_fiuac_ho_maker |
 
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_02
   Scenario Outline: Checking if user without enough permissions cannot perform alert Link to New Case on an Under Investigation L2 Alert (permission test, negative)
     When I log into NetReveal as "<user>"
     And I click on menu button

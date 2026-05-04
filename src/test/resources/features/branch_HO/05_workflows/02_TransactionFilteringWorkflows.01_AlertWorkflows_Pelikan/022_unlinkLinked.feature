@@ -46,8 +46,8 @@ Feature: 05 TF Alert HO Workflows - 022 - Unlink on Linked TF alert
       | Creation of a Specific Case |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_022
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelian_full
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_02
   Scenario Outline: Testing Propose true hit action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I click on menu button
@@ -75,8 +75,8 @@ Feature: 05 TF Alert HO Workflows - 022 - Unlink on Linked TF alert
       | user                         |
       | 0101800_tf_l2_fiuac_ho_maker |
 
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelian_full
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_02
   Scenario Outline: Checking if user without enough permissions cannot perform alert Unlink on a Linked Alert (permission test, negative)
     When I log into NetReveal as "<user>"
     And I click on menu button

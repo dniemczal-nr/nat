@@ -4,7 +4,7 @@
 @ISPT3_branch_HO_05_workflows_02_TransactionFilteringWorkflows_04_IP2P_AlertWorkflows
 @ISPT3_branch_HO_05_workflows_02_TransactionFilteringWorkflows_04_IP2P_AlertWorkflows_02
     # Can be done by TF L1 Analyst Maker
-Feature: 05 TF IP2P Alert HO Workflows - 02 - Assign a new TF IP2P alert (mass action)
+Feature: 05 TF Alert HO Workflows - 02 - Assign a new TF IP2P alert (mass action)
 
   Background:
     Given I open NetReveal Environment
