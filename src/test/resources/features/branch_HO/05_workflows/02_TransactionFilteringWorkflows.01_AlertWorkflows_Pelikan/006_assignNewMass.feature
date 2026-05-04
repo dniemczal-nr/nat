@@ -1,16 +1,16 @@
 #mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_006 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
-@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows
-@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_006
+@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan
+@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_006
 Feature: 05 TF Alert HO Workflows - 006 - Assign a new TF alert (mass action)
 
   Background:
     Given I open NetReveal Environment
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_smoke
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_01
   Scenario: Checking if user with permissions can assign an Alert (key action)
     When I log in as "admin" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page

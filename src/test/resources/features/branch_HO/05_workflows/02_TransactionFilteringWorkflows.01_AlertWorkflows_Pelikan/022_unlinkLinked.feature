@@ -1,16 +1,16 @@
 #mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_022 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
-@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows
-@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_022
+@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan
+@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_022
 Feature: 05 TF Alert HO Workflows - 022 - Unlink on Linked TF alert
 
   Background:
     Given I open NetReveal Environment
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_smoke
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelian_full
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_02
   Scenario: Testing Unlink on Linked alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I click on menu button
@@ -46,8 +46,8 @@ Feature: 05 TF Alert HO Workflows - 022 - Unlink on Linked TF alert
       | Creation of a Specific Case |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_022
   Scenario Outline: Testing Propose true hit action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I click on menu button

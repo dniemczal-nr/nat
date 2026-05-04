@@ -2,7 +2,7 @@
 @ISPT3_branch_HO_05_workflows_02_TransactionFilteringWorkflows_02_WU_AlertWorkflows
 @ISPT3_branch_HO_05_workflows_02_TransactionFilteringWorkflows_02_WU_AlertWorkflows_08
     # DEL-07 Chapter: 3.8.3.14
-  # Can be done by NM L1 Analyst Maker
+   # Can be done by NM L1 Analyst Maker and TF QA Team
 Feature: 05 TF Alert HO Workflows - 09 - Assign (no status change) on any active TF WU alert (key action)
 
   Background:
@@ -22,7 +22,7 @@ Feature: 05 TF Alert HO Workflows - 09 - Assign (no status change) on any active
     And I verify the reasons available
       | Investigation Needed |
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
-    Then I assert that Alert status is "Assigned"
+    Then I assert that Alert status is "<toStatus>"
     And I assert TF alert is last updated by "0101800TF L1 Analyst Maker"
     And I assert TF alert is assigned to "0101800TF L2 FIUAC HO Checker"
     And I assert audit log contains the following entries
@@ -39,6 +39,26 @@ Feature: 05 TF Alert HO Workflows - 09 - Assign (no status change) on any active
       | 0101800_tf_l1_analyst_maker     | Assigned                  | Assigned   |
       | 0101800_tf_l1_analyst_maker     | QA Review                 | QA Review  |
       | 0101800_tf_l1_analyst_maker     | Pending RFI               | Pending RFI|
+
+  Scenario Outline: Checking if user with enough permissions cannot perform Assign on an inactive Western Union TF Alert (initial status test, negative)
+    When I log into NetReveal as "<user>"
+    And I click on menu button
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Generic" on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field           | value           |
+      | Alert ID        | WIR%            |
+      | Active/Inactive | Inactive        |
+      | Status          | <status>        |
+    And I select the non armament first not locked alert on All Alerts Page
+    And I assert that "Assign" action is absent or not clickable
+
+
+    Examples:
+      | user                            | status                |
+      | 0101800_tf_l1_analyst_maker     | Released (ME)         |
+      | 0101800_tf_l1_analyst_maker     | Blocked L1            |
+      | 0101800_tf_l1_analyst_maker     | Released L1           |
 
 
 

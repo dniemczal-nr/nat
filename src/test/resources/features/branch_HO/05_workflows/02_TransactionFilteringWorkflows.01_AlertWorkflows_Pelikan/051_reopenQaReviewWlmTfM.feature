@@ -1,16 +1,16 @@
 #mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_051 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
-@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows
-@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_051
+@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan
+@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_051
 Feature: 05 TF Alert HO Workflows - 051 - Reopen on QA Review (WLM TF) (M) TF alert
 
   Background:
     Given I open NetReveal Environment
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_smoke
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_05
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_05
   Scenario: Testing Reopen on QA Review (WLM TF) (M) alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I click on menu button
@@ -19,7 +19,7 @@ Feature: 05 TF Alert HO Workflows - 051 - Reopen on QA Review (WLM TF) (M) TF al
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                  |
       | Type/Sub-Type     | Transaction Filtering  |
-      | Alert ID          | W%                    |
+      | Alert ID          | W%                     |
       | Active/Inactive   | Active                 |
       | Status            | QA Review (WLM TF) (M) |
       | Organization Unit | Intesa Sanpaolo        |
@@ -46,8 +46,8 @@ Feature: 05 TF Alert HO Workflows - 051 - Reopen on QA Review (WLM TF) (M) TF al
       | Suspected Match        |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_05
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_05
   Scenario Outline: Testing Reopen action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I click on menu button
@@ -56,7 +56,7 @@ Feature: 05 TF Alert HO Workflows - 051 - Reopen on QA Review (WLM TF) (M) TF al
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                  |
       | Type/Sub-Type     | Transaction Filtering  |
-      | Alert ID          | W%                    |
+      | Alert ID          | W%                     |
       | Active/Inactive   | Active                 |
       | Status            | QA Review (WLM TF) (M) |
       | Organization Unit | Intesa Sanpaolo        |
@@ -77,8 +77,8 @@ Feature: 05 TF Alert HO Workflows - 051 - Reopen on QA Review (WLM TF) (M) TF al
       | user                                 |
       | 0101800_tf_qa_team                   |
 
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_05
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_05
   Scenario Outline: Checking if user without enough permissions cannot perform alert Reopen on a QA Review (WLM TF) (M) Alert (permission test, negative)
     When I log into NetReveal as "<user>"
     And I click on menu button

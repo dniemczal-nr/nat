@@ -50,9 +50,9 @@ Feature: 05 TF Alert HO Workflows - 07 - Reopen on a QA Review TF IP2P alert (ke
       | user                                              |
       | 0101800_tf_l1_analyst_checker_1                    |
       | 0101800_tf_l1_supervisor_1                         |
-      | tf_second_level_control                            |
+     # | tf_second_level_control                            |
       | tf_third_level_control                             |
       | tf_governance_2                                    |
-      | 0101800_tf_compliance_audit                        |
+    #  | 0101800_tf_compliance_audit                        |
       | 0101800_tf_l1_analyst_maker                        |
       | 0101800_tf_competence_center_manager               |

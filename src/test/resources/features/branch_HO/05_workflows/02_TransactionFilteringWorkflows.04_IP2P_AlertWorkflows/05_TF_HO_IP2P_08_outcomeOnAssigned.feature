@@ -1,10 +1,10 @@
 @T3Workflows
-@ISPT3_branch_HO_05_workflows_02_TransactionFilteringWorkflows_03_IP2P_AlertWorkflows
-@ISPT3_branch_HO_05_workflows_02_TransactionFilteringWorkflows_03_IP2P_AlertWorkflows_08
+@ISPT3_branch_HO_05_workflows_02_TransactionFilteringWorkflows_04_IP2P_AlertWorkflows
+@ISPT3_branch_HO_05_workflows_02_TransactionFilteringWorkflows_04_IP2P_AlertWorkflows_08
       # DEL-07 Chapter: 3.8.3.13
   # Can be done by TF L1 Analyst Maker
 
-Feature: 05 TF Alert HO Workflows - 09 - Outcome on Assigned TF IP2P alert (key action)
+Feature: 05 TF Alert HO Workflows - 08 - Outcome on Assigned TF IP2P alert (key action)
 
   Background:
     Given I open NetReveal Environment

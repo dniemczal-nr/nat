@@ -30,7 +30,7 @@ Feature: 05 TF Alert HO Workflows - 03 - Release on assigned TF WU alert
     And I fill the comment, reason and hit save on "<reason>" and Comment screen, staying on the alert
     Then I assert that Workflow completion success message is visible on Confirmation page
     And I assert that Alert status is "Released L1"
-    And I assert that the alert is assigned by a "0101800_nm_l1_analyst_maker_1" if it was unassigned
+    And I assert TF alert is assigned by "0101800TF L1 Analyst Maker" if was unassigned
     And I assert TF alert assigned to not changed if was assigned
     And I assert TF alert assigned by not changed if was assigned
     And I navigate to "Audit Log" tab on TF Alert Details Page

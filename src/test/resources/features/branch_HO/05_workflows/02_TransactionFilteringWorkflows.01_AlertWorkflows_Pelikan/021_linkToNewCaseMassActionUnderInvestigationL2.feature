@@ -1,24 +1,27 @@
 #mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_02_imiCib_23 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
-@ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_02_imiCib
-@ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_02_imiCib_23
-  #  DEL-07 Chapter: 2.5.3.24
-  # Can be done by NM L2 FIUAC HO
-Feature: 05 SP Alert IC Workflows - 23 - Link to new case an Under Insestigation L2 S&P alert functionality
+@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows
+@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_021
+Feature: 05 TF Alert HO Workflows - 021 - Link to New Case Mass Action on Under Investigation L2 TF Alert
 
   Background:
     Given I open NetReveal Environment
+
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_smoke
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
 
   Scenario Outline: Checking if user with permissions can link alerts to new case (mass action)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value                  |
-      | Alert ID        | WS%                    |
-      | Active/Inactive | Active                 |
-      | Status          | Under Investigation L2 |
-      | Type/Sub-Type   | Sanctions & PEP        |
+      | field             | value                  |
+      | Type/Sub-Type     | Transaction Filtering  |
+      | Alert ID          | W%                    |
+      | Active/Inactive   | Active                 |
+      | Status            | Under Investigation L2 |
+      | Organization Unit | Intesa Sanpaolo        |
     And I select and remember multiple available checkbox on All Alerts Page
     And I select Link to New Case mass action icon on All Alerts Page
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
@@ -27,23 +30,29 @@ Feature: 05 SP Alert IC Workflows - 23 - Link to new case an Under Insestigation
     And I change search view to "Generic" on All Alerts Page
     And I search for the first remembered alert on All alerts screen and open it
     And I assert that Alert status is "Linked"
-    And I go to audit log on WLM alert
-    And I assert that following comment: "Test comment" is present on Alert Audit Log page
-    And I assert that following reason: "<reason>" is present on Alert Audit Log page
-    And I assert that following action: "Link to New Case" is present on Alert Audit Log page
+    And I assert audit log contains the following entries
+      | Test comment                 |
+      | Link to New Case             |
+      | 0101800TF L2 FIUAC HO Maker  |
+      | Under Investigation L2       |
+      | Linked                       |
+      | <reason>                     |
     And I assert that the last updated by field is filled with "<lastBy>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I search for the second remembered alert on All alerts screen and open it
     Then I assert that Alert status is "Linked"
-    And I go to audit log on WLM alert
-    And I assert that following comment: "Test comment" is present on Alert Audit Log page
-    And I assert that following reason: "<reason>" is present on Alert Audit Log page
-    And I assert that following action: "Link to New Case" is present on Alert Audit Log page
+    And I assert audit log contains the following entries
+      | Test comment                 |
+      | Link to New Case             |
+      | 0101800TF L2 FIUAC HO Maker  |
+      | Under Investigation L2       |
+      | Linked                       |
+      | <reason>                     |
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user                     | lastBy                   | reason                 |
-      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Doubt Present          |
-      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Alert must be Reported |
+      | user                         | lastBy                       | reason                 |
+      | 0101800_tf_l2_fiuac_ho_maker | 0101800_tf_l2_fiuac_ho_maker | Doubt Present          |
+      | 0101800_tf_l2_fiuac_ho_maker | 0101800_tf_l2_fiuac_ho_maker | Alert Must be Reported |
