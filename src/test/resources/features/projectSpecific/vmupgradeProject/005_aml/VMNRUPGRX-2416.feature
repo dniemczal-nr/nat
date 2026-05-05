@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-2416
 @aml_regression
+@aml_regression_set_01
 @full_regression
 
 Feature: [VMNRUPGRX-2416] Alert Type changes from an automated scenario manager alert to a manual alert after performing the Refer action
