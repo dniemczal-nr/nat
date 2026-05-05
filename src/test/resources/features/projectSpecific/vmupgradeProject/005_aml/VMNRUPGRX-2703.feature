@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-2703
 @aml_regression
+@aml_regression_set_02
 @full_regression
 
 Feature: [VMNRUPGRX-2703] - The Alert Description in the 'Active Alert' pop-up displayed description differs to the actual alert in the 'BO Relationships' tab from within the Summary details section of the customer record
