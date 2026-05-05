@@ -449,4 +449,8 @@ public class DatabaseStepDefs {
         HashSet<Orgunit> orgunitHashSet = databaseDataHandler.getOrgunits();
         CommonDataHolder.getInstance().setOrgunits(orgunitHashSet);
     }
+
+    @When("I check that customer with id \"([^\"]*)\" exists in CUSTOMERS table"){
+
+    }
 }
