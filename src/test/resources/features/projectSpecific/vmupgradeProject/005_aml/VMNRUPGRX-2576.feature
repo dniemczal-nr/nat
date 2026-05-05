@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-2576
 @aml_regression
+@aml_regression_set_02
 @full_regression
 
 Feature: [VMNRUPGRX-2576] User is unable to search AML Alerts with Product type field
