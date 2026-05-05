@@ -1,8 +1,8 @@
 @T3Background
 @ISPT3_branch_HO_02_background_by_datasource
-@ISPT3_branch_HO_02_background_by_datasource_01_06
+@ISPT3_branch_HO_02_background_by_datasource_02_06
 
-Feature: 01 Background - 05 - Update transaction filtering cases
+Feature: 02 Background - 06 - Update transaction filtering cases
 
   Background:
     Given I open NetReveal Environment

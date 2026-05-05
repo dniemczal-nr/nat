@@ -2,7 +2,7 @@
 
 @T3Background
 @ISPT3_branch_HO_02_background_by_datasource
-@ISPT3_branch_HO_02_background_by_datasource_01_04
+@ISPT3_branch_HO_02_background_by_datasource_02_04
 
 Feature: 02 Background - 04 - Create Transaction Filtering Cases
 

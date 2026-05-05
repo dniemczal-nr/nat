@@ -1,10 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_HO_01_background_01_06 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Background
-@ISPT3_branch_HO_01_background
-@ISPT3_branch_HO_01_background_01_07
+@ISPT3_branch_HO_02_background_by_datasource
+@ISPT3_branch_HO_02_background_by_datasource_02_07
 
-Feature: 01 Background - 07 - Change Transaction Filtering Alert Statuses
+Feature: 02 Background - 07 - Change Transaction Filtering Alert Statuses
 
   Background:
     Given I open NetReveal Environment
@@ -58,7 +58,7 @@ Feature: 01 Background - 07 - Change Transaction Filtering Alert Statuses
 
     @ds_western_union
     Examples: Western Union statuses
-      | datasource    | status           |
+      | datasource    | status        |
   # Match Excluded
       | Western Union | S_WLM_WL_109  |
   # Released (ME)
@@ -76,22 +76,56 @@ Feature: 01 Background - 07 - Change Transaction Filtering Alert Statuses
   # Closed - Massive closure
       | Western Union | S_WLM_WL_089  |
 
-    @ds_transaction_filtering
-    Examples: Transaction Filtering statuses
-      | datasource            | status           |
-  # Match Excluded
-      | Transaction Filtering | S_WLM_WL_109  |
-  # Released (ME)
-      | Transaction Filtering | S_WLM_WL_110  |
-  # Assigned
-      | Transaction Filtering | S_WLM_WL_005  |
-  # Pending RFI
-    #   | Western Union | S_WLM_WL_030  |
-        # Blocked L1
-      | Transaction Filtering | S_WLM_WL_106  |
-  # Released L1
-      | Transaction Filtering | S_WLM_WL_033  |
-  # QA Review
-      | Transaction Filtering | S_WLM_WL_108  |
-  # Closed - Massive closure
-      | Transaction Filtering | S_WLM_WL_089  |
+
+    @ds_transaction_filtering_pelikan
+    Examples: Transaction Filtering Pelikan statuses
+      | datasource            | status       |
+      #Match Excluded
+      | Transaction Filtering | S_WLM_WL_109 |
+      #Released (ME)
+      | Transaction Filtering | S_WLM_WL_110 |
+      #Assigned
+      | Transaction Filtering | S_WLM_WL_005 |
+      #Released L1
+      | Transaction Filtering | S_WLM_WL_033 |
+      #Released L1 (M)
+      | Transaction Filtering | S_WLM_WL_061 |
+      #QA Review (WLM TF)
+      | Transaction Filtering | S_WLM_WL_081 |
+      #QA Review (WLM TF) (M)
+      | Transaction Filtering | S_WLM_WL_073 |
+      #QA Review (WLM TF) (L2)
+      | Transaction Filtering | S_WLM_WL_099 |
+      #Blocked L1 (M)
+      | Transaction Filtering | S_WLM_WL_063 |
+      #To Be Escalated To L2
+      | Transaction Filtering | S_WLM_WL_041 |
+      #Under Investigation L2
+      | Transaction Filtering | S_WLM_WL_043 |
+      #Block Proposed L2 (M)
+      | Transaction Filtering | S_WLM_WL_091 |
+      #Block Investigation L2
+      | Transaction Filtering | S_WLM_WL_120 |
+      #Blocked L2
+      | Transaction Filtering | S_WLM_WL_055 |
+      #Released L2
+      | Transaction Filtering | S_WLM_WL_044 |
+      #Release Proposed L2 (M)
+      | Transaction Filtering | S_WLM_WL_079 |
+      #Closed - Massive closure
+      | Transaction Filtering | S_WLM_WL_089 |
+      #Blocked and Rejected L1 (M)
+      | Transaction Filtering | S_WLM_WL_072 |
+      #Blocked and Rejected L2
+      | Transaction Filtering | S_WLM_WL_121 |
+      #Blocked and Freezed L2
+      | Transaction Filtering | S_WLM_WL_122 |
+      #Linked
+   #   | Transaction Filtering | S_WLM_WL_016 |
+      #Linked - Released L2
+      #| Transaction Filtering | S_WLM_WL_036 |
+      #Linked - Blocked L2
+     #  | Transaction Filtering | S_WLM_WL_037 |
+    #  | Transaction Filtering | S_WLM_WL_002 | #New
+#      | Transaction Filtering | S_WLM_WL_030 | #Pending RFI
+

@@ -2,7 +2,7 @@
 
 @T3Background
 @ISPT3_branch_HO_02_background_by_datasource
-@ISPT3_branch_HO_02_background_by_datasource_01_02
+@ISPT3_branch_HO_02_background_by_datasource_02_02
 
 Feature: 02 Background - 02 - Change alerts statuses for testing purposes
 

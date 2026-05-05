@@ -17,7 +17,7 @@ Feature: 05 TF Alert HO Workflows - 007 - Assign to me a new TF alert (mass acti
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                   |
+      | Alert ID          | W%                    |
       | Active/Inactive   | Active                |
       | Status            | New                   |
       | Organization Unit | Intesa Sanpaolo       |

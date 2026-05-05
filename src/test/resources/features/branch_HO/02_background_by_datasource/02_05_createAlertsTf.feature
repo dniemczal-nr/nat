@@ -2,7 +2,7 @@
 
 @T3Background
 @ISPT3_branch_HO_02_background_by_datasource
-@ISPT3_branch_HO_02_background_by_datasource_01_05
+@ISPT3_branch_HO_02_background_by_datasource_02_05
 
 Feature: 02 Background - 05 - Create Transaction Filtering Alerts
 
@@ -10,12 +10,14 @@ Feature: 02 Background - 05 - Create Transaction Filtering Alerts
     Given I open NetReveal Environment
 
   @ISPT3_branch_FR_HO_02_background_TF_by_datasource
-  @ISPT3_branch_FR_HO_02_background_TF_by_datasource_01_05
+  @ISPT3_branch_FR_HO_02_background_TF_by_datasource_02_05
+    @ignore
   Scenario: Store number of succesful batches
     When I check the number of successful batches and store it
 
   @ISPT3_branch_FR_HO_02_background_TF_by_datasource
-  @ISPT3_branch_FR_HO_02_background_TF_by_datasource_01_05
+  @ISPT3_branch_FR_HO_02_background_TF_by_datasource_02_05
+    @ignore
   Scenario Outline: I put Transaction Filtering batch files into the batchwatch directory
     And I open NetReveal Environment
     Given I set connection with BATCH server

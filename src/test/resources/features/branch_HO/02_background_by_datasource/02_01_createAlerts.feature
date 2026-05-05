@@ -2,7 +2,7 @@
 
 @T3Background
 @ISPT3_branch_HO_02_background_by_datasource
-@ISPT3_branch_HO_02_background_by_datasource_01_01
+@ISPT3_branch_HO_02_background_by_datasource_02_01
 
 Feature: 02 Background - 01 - Create Alerts
 
@@ -34,7 +34,7 @@ Feature: 02 Background - 01 - Create Alerts
     Then I wait to have number of deleted delta signals increased by "1" than stored for "1800" seconds
 
 
-  @T3_01_01_Adhoc
+  @T3_02_01_Adhoc
   @ignore
   Scenario: Generate Single Lookup San & PEP Alerts for QA environment
     When I log into NetReveal as "admin"
