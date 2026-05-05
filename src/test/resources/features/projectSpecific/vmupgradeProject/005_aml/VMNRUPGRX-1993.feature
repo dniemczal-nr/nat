@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-1993
 @aml_regression
+@aml_regression_set_01
 @full_regression
 
 Feature: [VMNRUPGRX-1993] User is able to link same customer more than once to the AML alert while unlinking it removed the automatically linked customer and customer details in 'All subject section' and 'Subject' details section
