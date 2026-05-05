@@ -32,6 +32,9 @@ Feature: SSSMP1VUIO-673 SWIFTMX pacs.004.001.11 Alert (status from New-to-Releas
 #      | Type/Sub-Type   | Payment Operations                                                                 |
       | Detection Check | 3rd_reimbursement_agent_acc_currency against Internal Currency List (Currency ISO) |
     And I filter results by "Realtime Message ID" column with "SSSMP1VUIO-673%" value
+    And I filter results by "Transaction Message ID" column with "SSSMP1VUIO-673-UNIQUE" value
+    And I filter results by "Transaction End to End ID" column with "SSSMP1VUIO-673-E2E" value
+    And I filter results by "Transaction Instruction ID" column with "SSSMP1VUIO-673-TXINSTID" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I click element by id: "WLM_SwiftMessageInfo_EimInt_GTtab"
     Then I see the following values in field-value pairs in table with id "WLM_SwiftMessageInfo_EimInt_GT"
@@ -75,6 +78,7 @@ Feature: SSSMP1VUIO-673 SWIFTMX pacs.004.001.11 Alert (status from New-to-Releas
       | instructed_reimbursement_agent_name          | Instd Rmb Account                        |
       | instructed_reimbursement_agent_name          | InstdRmbrsmntAgt FinInst                 |
       | instructed_reimbursement_agent_name          | InstdRmbrsmntAgt Account                 |
+      | transaction_reference                        | SSSMP1VUIO-673-TXINSTID                  |
       | endtoendid                                   | SSSMP1VUIO-673-E2E                       |
       | instructing_agent_address_ctry               | SA                                       |
       | instructing_agent_bic11                      | SARBAINSTGX                              |
