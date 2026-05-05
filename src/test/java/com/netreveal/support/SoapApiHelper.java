@@ -315,6 +315,53 @@ public class SoapApiHelper {
     }
 
     /**
+     * Sends each file exclusively to RT2 {@code times} times, collects trxIds and messageIds,
+     * stores results in {@link ScenarioDataContainer} / {@link CommonDataHolder}.
+     */
+    public static void doSendAndRememberRt2OnlyNTimes(String HitNoHit, List<String> files, int times,
+                                                      SvnClient svnClient) throws Exception {
+        ScenarioDataContainer.clearTransactionIds();
+        ScenarioDataContainer.getInstance().putValue("transactionIds", "");
+
+        List<String> allTrxIds = new ArrayList<>();
+        List<String> allMessageIds = new ArrayList<>();
+        Map<String, String> failures = new LinkedHashMap<>();
+
+        for (String messagesFileName : files) {
+            String soapMessageContent = svnClient.getFileContentFromSvnRepository(
+                    Config.getSvnRealTimeTestMessagesDirectory(), messagesFileName.trim());
+
+            System.out.println("DEBUG: [RT2] SOAP message content length: " + soapMessageContent.length() + " characters");
+            System.out.println("DEBUG: [RT2] First 500 chars: "
+                    + soapMessageContent.substring(0, Math.min(500, soapMessageContent.length())));
+
+            for (String id : extractMessageIds(soapMessageContent)) {
+                if (!allMessageIds.contains(id)) {
+                    allMessageIds.add(id);
+                }
+            }
+            System.out.println("DEBUG: [RT2] Total unique message IDs found: " + allMessageIds.size());
+
+            for (int i = 1; i <= times; i++) {
+                String runLabel = buildRunLabel(messagesFileName, i, times);
+                String messageRt2 = sendToUrl(soapMessageContent, Config.getSoapServerHostRt2(),
+                        runLabel, "RT2", failures);
+                if (messageRt2 != null) {
+                    allTrxIds.addAll(extractTrxIds(messageRt2, runLabel));
+                    validateHitNoHit(messageRt2, HitNoHit, runLabel + " [RT2]", failures);
+                }
+            }
+        }
+
+        persistResults(allTrxIds, allMessageIds);
+        System.out.println("DEBUG: [RT2] All remembered transaction IDs so far: " + allTrxIds);
+
+        if (!failures.isEmpty()) {
+            throwIfFailures(failures, files.size() * times, "expected " + HitNoHit);
+        }
+    }
+
+    /**
      * Sends each file exclusively to RT2, collects trxIds and messageIds,
      * stores results in {@link ScenarioDataContainer} / {@link CommonDataHolder}.
      */
