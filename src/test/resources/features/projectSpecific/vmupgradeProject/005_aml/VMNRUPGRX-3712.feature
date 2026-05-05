@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3712
 @aml_regression
+@aml_regression_set_02
 @full_regression
 
 Feature: [VMNRUPGRX-3712] - Alerting Subjects - problems with Open Alerts statuses
