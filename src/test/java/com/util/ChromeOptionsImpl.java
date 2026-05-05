@@ -19,6 +19,8 @@ public class ChromeOptionsImpl extends ChromeImpl {
         chromeOptions.addArguments("--window-size=2880,1200");
         chromeOptions.addArguments("--remote-debugging-port=9222");
         chromeOptions.addArguments("--disable-search-engine-choice-screen");
+        chromeOptions.setAcceptInsecureCerts(true);
+        chromeOptions.addArguments("--ignore-certificate-errors");
         return chromeOptions;
     }
 
