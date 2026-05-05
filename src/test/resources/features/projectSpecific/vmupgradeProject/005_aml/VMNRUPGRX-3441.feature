@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3441
 @aml_regression
+@aml_regression_set_02
 @full_regression
 
 Feature: [VMNRUPGRX-3441] - Able to see duplicate alerts, when added more than 1 account of different customers under Entities, Account section
