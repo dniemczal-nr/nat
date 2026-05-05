@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-2725
 @aml_regression
+@aml_regression_set_02
 @full_regression
 
 Feature: [VMNRUPGRX-2725] - Group Work-> All Alerts(Generic view)-> Alerted Account ID field is not working in Supplementary Attributes section
