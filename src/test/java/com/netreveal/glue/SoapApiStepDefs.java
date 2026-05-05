@@ -70,6 +70,12 @@ public class SoapApiStepDefs {
         SoapApiHelper.doSendAndRememberRt2Only(HitNoHit, dataTable.asList(), new SvnClient());
     }
 
+    @When("I send messages via SOAP API from files {int} times to RT2 and return with {string} and remember transaction IDs")
+    public void iSendMessagesViaSOAPApiFromFilesNTimesToRt2AndRememberTrxIds(int times, String HitNoHit,
+            io.cucumber.datatable.DataTable dataTable) throws Exception {
+        SoapApiHelper.doSendAndRememberRt2OnlyNTimes(HitNoHit, dataTable.asList(), times, new SvnClient());
+    }
+
     // =========================================================================
     // DataTable — unique messages
     // =========================================================================

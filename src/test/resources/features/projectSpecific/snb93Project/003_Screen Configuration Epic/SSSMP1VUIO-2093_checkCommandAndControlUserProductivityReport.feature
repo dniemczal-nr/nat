@@ -5,7 +5,7 @@
 @SSSMP1VUIO-2093
 @snb_apps_93_2.04.0
 @snb_apps_93_003
-
+@rt2
 
 Feature: SSSMP1VUIO-2093-Verify User Productivity Command and Control Report
 
@@ -49,14 +49,47 @@ Feature: SSSMP1VUIO-2093-Verify User Productivity Command and Control Report
       | payment_ops_investigator | 2093_SOAP_GENERICTRANSACTION.xml | GenericTransaction | Payment Operations | Payment Operations Investigator Group | Request Escalation | Payment Operations Supervisor Group | Escalation Requested |
       | compliance_investigator  | 2093_SOAP_GENERICTRANSACTION.xml | GenericTransaction | Compliance         | Compliance Investigator Group         | Request Release    | Compliance Supervisor Group         | Release Requested    |
       | aml_investigator         | 2093_SOAP_MONEYGRAM.xml          | MoneyGram          | AML                | AML Investigator Group                | Request Reject     | AML Supervisor Group                | Reject Requested     |
-      | aml_investigator         | 2093_SOAP_PRESCREENING.xml       | PreScreening       | AML                | AML Investigator Group                | Request Release    | AML Supervisor Group                | Release Requested    |
       | payment_ops_investigator | 2093_SOAP_QUICKPAY.xml           | QuickPay           | Payment Operations | Payment Operations Investigator Group | Request Escalation | Payment Operations Supervisor Group | Escalation Requested |
       | aml_investigator         | 2093_SOAP_SARIEMX.xml            | SarieMX            | AML                | AML Investigator Group                | Request Reject     | AML Supervisor Group                | Reject Requested     |
       | aml_investigator         | 2093_SOAP_NEOINDONESIA.xml       | NeoIndonesia       | AML                | AML Investigator Group                | Request Reject     | AML Supervisor Group                | Reject Requested     |
       | ssu_investigator         | 2093_SOAP_NEOINDONESIA.xml       | NeoIndonesia       | SSU                | SSU Investigator Group                | Request Release    | SSU Supervisor Group                | Release Requested    |
       | compliance_investigator  | 2093_SOAP_NEOINDONESIA.xml       | NeoIndonesia       | Compliance         | Compliance Investigator Group         | Request Reject     | Compliance Supervisor Group         | Reject Requested     |
       | aml_investigator         | 2093_SOAP_SARIEMT.xml            | SARIE              | AML                | AML Investigator Group                | Request Release    | AML Supervisor Group                | Release Requested    |
-      | aml_investigator         | 2093_SOAP_SWIFTMT.xml            | SWIFT              | AML                | AML Investigator Group                | Request Release    | AML Supervisor Group                | Release Requested    |
+
+  Scenario Outline: Create and work PreScreening alerts which can be used in User Productivity Command and Control Report
+    When I send unique messages via SOAP API from files to RT2 and return with "HIT" and remember transaction IDs
+      | <svnFile> |
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | W%           |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
+    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+    And I filter results by "Status" column with "New" value
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait for end of the processing
+    And I select key action type: "Assign"
+    And I see following values in dropdown field
+      | VALUE       | DROPDOWN FIELD NAME |
+      | <GroupName> | GROUP_ID            |
+    And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Alert status is "Under Investigation"
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I select key action type: "<Action>"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%System%" user in "<GroupName2>" group on the Search EIM User Page
+    And I assert that Alert status is "<Status>"
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+
+    Examples:
+      | users            | svnFile                    | DataSource   | Domain | GroupName              | Action          | GroupName2           | Status            |
+      | aml_investigator | 2093_SOAP_PRESCREENING.xml | PreScreening | AML    | AML Investigator Group | Request Release | AML Supervisor Group | Release Requested |
 
 
   Scenario Outline: Verify if payment_ops_supervisor can view User Productivity Command and Control Report

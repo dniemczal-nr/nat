@@ -33,7 +33,7 @@ Feature: 002 Verification of SOAP message processing in real-time
       | MONEYGRAM_AML_TESTDATA_SOAP.xml           |
       | MONEYGRAM_PAYOPS_TESTDATA_SOAP.xml        |
 
-    When I send messages via SOAP API from files to RT2 and return with "HIT" and remember transaction IDs
+    When I send messages via SOAP API from files 15 times to RT2 and return with "HIT" and remember transaction IDs
       | PRESCREENING_AML_TESTDATA_SOAP.xml        |
       | PRESCREENING_FRAUD_TESTDATA_SOAP.xml      |
       | PRESCREENING_LEGAL_TESTDATA_SOAP.xml      |
