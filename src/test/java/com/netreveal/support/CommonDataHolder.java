@@ -32,6 +32,7 @@ public class CommonDataHolder {
     private int setNumberOfSuccessfulBatches;
     private boolean skipOutcome;
     private HashMap<String, HashSet<String>> parsedFieldsAlert;
+    private String currentTimestmap;
 
     private CommonDataHolder() {
         customerId = "";
@@ -252,5 +253,13 @@ public class CommonDataHolder {
 
     public HashMap<String, HashSet<String>> getParsedFieldsAlert() {
         return parsedFieldsAlert;
+    }
+
+    public void setCurrentTimestmap(String currentTimestmap) {
+        this.currentTimestmap = currentTimestmap;
+    }
+
+    public String getCurrentTimestmap() {
+        return currentTimestmap;
     }
 }

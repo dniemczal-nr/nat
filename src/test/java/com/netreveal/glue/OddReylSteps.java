@@ -166,8 +166,8 @@ public class OddReylSteps {
 
         if (!expected.equals(actual)) {
             throw new AssertionError("LOOKUP_RANGE 1:1 check failed for range_type='BO_ROLE_TYPE_PERCENT_OWNERSHIP'"
-                    + " | expected=" + expected
-                    + " | actual=" + actual);
+                                     + " | expected=" + expected
+                                     + " | actual=" + actual);
         }
 
         logger.info("LOOKUP_RANGE 1:1 verification passed for BO_ROLE_TYPE_PERCENT_OWNERSHIP. Checked {} rows.",
@@ -211,7 +211,8 @@ public class OddReylSteps {
                     .formatted(customer2, customer2ExpectedInScope, customer2ActualInScope));
         }
 
-        logger.info("inScope verification passed for customer1={} (expected={}, actual={}), customer2={} (expected={}, actual={})",
+        logger.info("inScope verification passed for customer1={} (expected={}, actual={}), customer2={} " +
+                    "(expected={}, actual={})",
                 customer1, customer1ExpectedInScope, customer1ActualInScope,
                 customer2, customer2ExpectedInScope, customer2ActualInScope);
     }
@@ -243,7 +244,8 @@ public class OddReylSteps {
                     """.formatted(customer1, customer2, linkType, normalizedToTimestamp, percentageOwnership);
 
             DatabaseDataHandler.initDatabaseDataHandler().executeUpdateStatementAndCommit(insertQuery);
-            logger.info("Inserted CUSTOMER_CUSTOMER_LINK for customer1={}, customer2={}, link_type={}, percentage_ownership={}, to_timestamp={}",
+            logger.info("Inserted CUSTOMER_CUSTOMER_LINK for customer1={}, customer2={}, link_type={}, " +
+                        "percentage_ownership={}, to_timestamp={}",
                     customer1, customer2, linkType, percentageOwnership, normalizedToTimestamp);
         });
 
@@ -257,5 +259,137 @@ public class OddReylSteps {
     @Then("I start odd processing")
     public void iStartOddProcessing() {
         oddProcessingSupport.updateCustomerProcessingIsRunningParam("true");
+    }
+
+    @When("I verify the customers have expected risk level and score")
+    public void iVerifyTheCustomersHaveExpectedRiskLevelAndScore(DataTable dataTable) {
+        //      | customerId          | expectedRiskLevel | expectedRiskScore |
+        //      | CUSTOMERPLACEHOLDER | Low               | 0                 |
+        String queryTemplate = """
+                SELECT cd.CALCULATED_RISK_LEVEL, cd.CALCULATED_SCORE
+                FROM customer_dynamic cd
+                WHERE cd.CUSTOMER_ID = '%s'
+                """;
+        dataTable.asMaps().forEach(row -> {
+            String customerId = row.get("customerId");
+            String expectedRiskLevel = row.get("expectedRiskLevel");
+            String expectedRiskScore = row.get("expectedRiskScore");
+
+            try (ResultSet resultSet =
+                         DatabaseDataHandler.initDatabaseDataHandler().executeQueryAndGetResultSet(queryTemplate.formatted(customerId));) {
+
+                if (resultSet == null || !resultSet.next()) {
+                    throw new AssertionError("No data found for customer_id=%s".formatted(customerId));
+                }
+                String actualRiskLevel = resultSet.getString("CALCULATED_RISK_LEVEL");
+                String actualRiskScore = resultSet.getString("CALCULATED_SCORE");
+
+                if (!expectedRiskLevel.equals(actualRiskLevel) || !expectedRiskScore.equals(actualRiskScore)) {
+                    throw new AssertionError(("For customer_id=%s, expected (risk_level=%s, risk_score=%s) but got " +
+                                              "(risk_level=%s, risk_score=%s)")
+                            .formatted(customerId, expectedRiskLevel, expectedRiskScore, actualRiskLevel,
+                                    actualRiskScore));
+                } else {
+                    logger.info("Customer {} has expected risk level {} and risk score {}",
+                            customerId, expectedRiskLevel, expectedRiskScore);
+                }
+            } catch (Exception e) {
+                throw new AssertionError("Failed while verifying risk level and score for customer_id=%s".formatted(customerId), e);
+            }
+        });
+    }
+
+    @When("I wait for the scoring to finish")
+    public void iWaitForTheScoringToFinish() {
+        String query = """
+                SELECT COUNT(1) AS PENDING_CUSTOMERS
+                FROM V_CDD_CUSTOMER_INSCOPE
+                """;
+        int result = Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
+                .executeSelectStatementAndGetSpecificColumn(query, "PENDING_CUSTOMERS"));
+        for (int i = 0; i < 100; i++) { // wait up to 10 minutes, checking every 6 seconds
+            if (result == 0) {
+                logger.info("No pending customers in V_CDD_CUSTOMER_INSCOPE. Assuming scoring is finished.");
+                break;
+            }
+            logger.info("{} pending customers in V_CDD_CUSTOMER_INSCOPE. Waiting for scoring to finish... ({} / 60)",
+                    result, i + 1);
+            try {
+                Thread.sleep(6000); // wait for 6 seconds before checking again
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                throw new AssertionError("Thread was interrupted while waiting for scoring to finish", e);
+            }
+            result = Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
+                    .executeSelectStatementAndGetSpecificColumn(query, "PENDING_CUSTOMERS"));
+        }
+    }
+
+    @Then("I verify the customers have expected risk levels")
+    public void iVerifyTheCustomersHaveExpectedRiskLevels(DataTable dataTable) {
+        //      | customerId          | expectedRiskLevel |
+        //      | CUSTOMERPLACEHOLDER | Low               |
+        String queryTemplate = """
+                SELECT cd.CALCULATED_RISK_LEVEL
+                FROM customer_dynamic cd
+                WHERE cd.CUSTOMER_ID = '%s'
+                """;
+        dataTable.asMaps().forEach(row -> {
+            String customerId = row.get("customerId");
+            String expectedRiskLevel = row.get("expectedRiskLevel");
+            try (ResultSet resultSet =
+                         DatabaseDataHandler.initDatabaseDataHandler().executeQueryAndGetResultSet(queryTemplate.formatted(customerId))) {
+                if (resultSet == null || !resultSet.next()) {
+                    throw new AssertionError("No data found for customer_id=%s".formatted(customerId));
+                }
+                String actualRiskLevel = resultSet.getString("CALCULATED_RISK_LEVEL");
+
+                if (!expectedRiskLevel.equals(actualRiskLevel)) {
+                    throw new AssertionError(("For customer_id=%s, expected risk_level=%s but got risk_level=%s")
+                            .formatted(customerId, expectedRiskLevel, actualRiskLevel));
+                } else {
+                    logger.info("Customer {} has expected risk level {}",
+                            customerId, expectedRiskLevel);
+                }
+            } catch (Exception e) {
+                throw new AssertionError("Failed while verifying risk level for customer_id=%s".formatted(customerId)
+                        , e);
+            }
+        });
+    }
+
+    @When("I verify the customers have new or updated CDD alerts as expected")
+    public void iVerifyTheCustomersHaveNewOrUpdatedCDDAlertsAsExpected(DataTable dataTable) {
+        //      | customerId          | expectedAlertCount |
+        //      | CUSTOMERPLACEHOLDER | 2                  |
+        String queryTemplate = """
+                SELECT COUNT(1) AS ALERT_COUNT
+                FROM ALERT_HEADER
+                WHERE CUSTOMER_ID = '%s'
+                AND ((
+                WW_STATUS_ACTIVE_FLAG = 'Y'
+                AND WW_CREATION_TIMESTAMP > '%s'
+                ) OR ( RISK_LEVEL_TO_CONSIDER <> CUSTOMER_CDD_RISK)
+                )
+                """;
+        dataTable.asMaps().forEach(row -> {
+            String customerId = row.get("customerId");
+            int expectedAlertCount = Integer.parseInt(row.get("expectedAlertCount"));
+            try {
+                int actualAlertCount = Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
+                        .executeSelectStatementAndGetSpecificColumn(queryTemplate.formatted(customerId), "ALERT_COUNT"
+                        ));
+
+                if (expectedAlertCount != actualAlertCount) {
+                    throw new AssertionError(("For customer_id=%s, expected alert count=%d but got alert count=%d")
+                            .formatted(customerId, expectedAlertCount, actualAlertCount));
+                } else {
+                    logger.info("Customer {} has expected alert count of {}",
+                            customerId, expectedAlertCount);
+                }
+            } catch (Exception e) {
+                throw new AssertionError("Failed while verifying CDD alert count for customer_id=%s".formatted(customerId), e);
+            }
+        });
     }
 }

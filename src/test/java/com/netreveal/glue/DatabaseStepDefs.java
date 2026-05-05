@@ -449,4 +449,9 @@ public class DatabaseStepDefs {
         HashSet<Orgunit> orgunitHashSet = databaseDataHandler.getOrgunits();
         CommonDataHolder.getInstance().setOrgunits(orgunitHashSet);
     }
+
+    @When("I save the current timestamp from the database")
+    public void iSaveTheCurrentTimestampFromTheDatabase() {
+        CommonDataHolder.getInstance().setCurrentTimestmap(databaseDataHandler.getCurrentDatabaseTimestamp());
+    }
 }

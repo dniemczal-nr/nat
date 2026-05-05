@@ -203,4 +203,17 @@ public class SshStepDefs {
         String command = TestDataHandler.getInstance().readLocalFile(commandPath);
         this.response = remoteServerConnection.sendSshCommand(username, fullHostname, port, privateKeyPath, command);
     }
+
+    @When("I wait for the acquisition to finish")
+    public void iWaitForTheAcquisitionToFinish() {
+        String acquisitionPath = Config.getAcquisitionWaitingFolderOnBatchServerPath();
+        String command = """
+                while [ -d "%s" ] && [ "$(ls -A %s)" ]; do
+                  echo "Waiting for acquisition to finish..."
+                  sleep 5
+                done
+                echo "Acquisition finished."
+                """.formatted(acquisitionPath, acquisitionPath);
+        remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
+    }
 }
