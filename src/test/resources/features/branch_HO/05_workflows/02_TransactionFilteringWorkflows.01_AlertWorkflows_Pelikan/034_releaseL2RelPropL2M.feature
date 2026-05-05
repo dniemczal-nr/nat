@@ -19,7 +19,7 @@ Feature: 05 TF Alert HO Workflows - 034 - Release L2 on Release Proposed L2 (M) 
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                   |
       | Type/Sub-Type     | Transaction Filtering   |
-      | Alert ID          | W%                     |
+      | Alert ID          | WS%                     |
       | Active/Inactive   | Active                  |
       | Status            | Release Proposed L2 (M) |
       | Organization Unit | Intesa Sanpaolo         |
@@ -69,7 +69,7 @@ Feature: 05 TF Alert HO Workflows - 034 - Release L2 on Release Proposed L2 (M) 
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                   |
       | Type/Sub-Type     | Transaction Filtering   |
-      | Alert ID          | W%                     |
+      | Alert ID          | WS%                     |
       | Active/Inactive   | Active                  |
       | Status            | Release Proposed L2 (M) |
       | Organization Unit | Intesa Sanpaolo         |
@@ -98,7 +98,7 @@ Feature: 05 TF Alert HO Workflows - 034 - Release L2 on Release Proposed L2 (M) 
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                   |
       | Type/Sub-Type     | Transaction Filtering   |
-      | Alert ID          | W%                      |
+      | Alert ID          | WS%                      |
       | Active/Inactive   | Active                  |
       | Status            | Release Proposed L2 (M) |
       | Organization Unit | Intesa Sanpaolo         |

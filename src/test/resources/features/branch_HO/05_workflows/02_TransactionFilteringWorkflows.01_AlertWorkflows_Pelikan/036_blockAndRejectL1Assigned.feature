@@ -19,7 +19,7 @@ Feature: 05 TF Alert HO Workflows - 036 - Block and Reject L1 on Assigned TF ale
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                   |
+      | Alert ID          | WS%                   |
       | Active/Inactive   | Active                |
       | Status            | Assigned              |
       | Organization Unit | Intesa Sanpaolo       |
@@ -55,7 +55,7 @@ Feature: 05 TF Alert HO Workflows - 036 - Block and Reject L1 on Assigned TF ale
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                    |
+      | Alert ID          | WS%                    |
       | Active/Inactive   | Active                |
       | Status            | Assigned              |
       | Organization Unit | Intesa Sanpaolo       |
@@ -84,7 +84,7 @@ Feature: 05 TF Alert HO Workflows - 036 - Block and Reject L1 on Assigned TF ale
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                    |
+      | Alert ID          | WS%                    |
       | Active/Inactive   | Active                |
       | Status            | Assigned              |
       | Organization Unit | Intesa Sanpaolo       |

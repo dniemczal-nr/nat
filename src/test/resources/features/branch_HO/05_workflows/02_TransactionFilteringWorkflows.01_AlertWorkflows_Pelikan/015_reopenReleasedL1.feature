@@ -19,7 +19,7 @@ Feature: 05 TF Alert HO Workflows - 015 - Reopen on QA Review (WLM TF) TF alert
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                   |
+      | Alert ID          | WS%                   |
       | Active/Inactive   | Active                |
       | Status            | QA Review (WLM TF)    |
       | Organization Unit | Intesa Sanpaolo       |
@@ -33,7 +33,7 @@ Feature: 05 TF Alert HO Workflows - 015 - Reopen on QA Review (WLM TF) TF alert
     And I select key action "Reopen" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | Suspected Match |
-    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
+    And I fill the comment, reason and hit save on "Suspected Match" and Comment screen
     Then I assert that Alert status is "Assigned"
     And I assert TF alert is last updated by "System User"
     And I assert TF alert assigned to not changed if was assigned
@@ -58,7 +58,7 @@ Feature: 05 TF Alert HO Workflows - 015 - Reopen on QA Review (WLM TF) TF alert
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                   |
+      | Alert ID          | WS%                   |
       | Active/Inactive   | Active                |
       | Status            | QA Review (WLM TF)    |
       | Organization Unit | Intesa Sanpaolo       |
@@ -87,7 +87,7 @@ Feature: 05 TF Alert HO Workflows - 015 - Reopen on QA Review (WLM TF) TF alert
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                   |
+      | Alert ID          | WS%                   |
       | Active/Inactive   | Active                |
       | Status            | QA Review (WLM TF)    |
       | Organization Unit | Intesa Sanpaolo       |

@@ -35,7 +35,7 @@ Feature: 05 TF Alert HO Workflows - 017 - Link to Existing Case on Under Investi
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                  |
       | Type/Sub-Type     | Transaction Filtering  |
-      | Alert ID          | W%                    |
+      | Alert ID          | WS%                    |
       | Active/Inactive   | Active                 |
       | Status            | Under Investigation L2 |
       | Organization Unit | Intesa Sanpaolo        |
@@ -69,7 +69,7 @@ Feature: 05 TF Alert HO Workflows - 017 - Link to Existing Case on Under Investi
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                  |
       | Type/Sub-Type     | Transaction Filtering  |
-      | Alert ID          | W%                    |
+      | Alert ID          | WS%                    |
       | Active/Inactive   | Active                 |
       | Status            | Under Investigation L2 |
       | Organization Unit | Intesa Sanpaolo        |
@@ -96,7 +96,7 @@ Feature: 05 TF Alert HO Workflows - 017 - Link to Existing Case on Under Investi
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                  |
       | Type/Sub-Type     | Transaction Filtering  |
-      | Alert ID          | W%                    |
+      | Alert ID          | WS%                    |
       | Active/Inactive   | Active                 |
       | Status            | Under Investigation L2 |
       | Organization Unit | Intesa Sanpaolo        |

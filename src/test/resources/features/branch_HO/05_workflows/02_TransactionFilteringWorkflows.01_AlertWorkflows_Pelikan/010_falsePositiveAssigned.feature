@@ -19,7 +19,7 @@ Feature: 05 TF Alert HO Workflows - 010 - False positive on assigned TF alert
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                   |
+      | Alert ID          | WS%                   |
       | Active/Inactive   | Active                |
       | Status            | Assigned              |
       | Organization Unit | Intesa Sanpaolo       |
@@ -59,7 +59,7 @@ Feature: 05 TF Alert HO Workflows - 010 - False positive on assigned TF alert
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                   |
+      | Alert ID          | WS%                   |
       | Active/Inactive   | Active                |
       | Status            | Assigned              |
       | Organization Unit | Intesa Sanpaolo       |
@@ -73,6 +73,7 @@ Feature: 05 TF Alert HO Workflows - 010 - False positive on assigned TF alert
     And I fill the comment, reason and hit save on "<reason>" and Comment screen, staying on the alert
     Then I assert that Alert status is "Released L1"
     And I assert that Workflow completion success message is visible on Alert Details Page
+    And I navigate to "Audit Log" tab on TF Alert Details Page
     And I assert that following action: "False positive" is present on Alert Audit Log page
     And I assert that following reason: "<reason>" is present on Alert Audit Log page
 
@@ -92,7 +93,7 @@ Feature: 05 TF Alert HO Workflows - 010 - False positive on assigned TF alert
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                   |
+      | Alert ID          | WS%                   |
       | Active/Inactive   | Active                |
       | Status            | Assigned              |
       | Organization Unit | Intesa Sanpaolo       |

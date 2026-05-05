@@ -19,7 +19,7 @@ Feature: 05 TF Alert HO Workflows - 046 - Reopen on QA Review (WLM TF) (L2) TF a
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                   |
       | Type/Sub-Type     | Transaction Filtering   |
-      | Alert ID          | W%                      |
+      | Alert ID          | WS%                      |
       | Active/Inactive   | Active                  |
       | Status            | QA Review (WLM TF) (L2) |
       | Organization Unit | Intesa Sanpaolo         |
@@ -56,7 +56,7 @@ Feature: 05 TF Alert HO Workflows - 046 - Reopen on QA Review (WLM TF) (L2) TF a
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                   |
       | Type/Sub-Type     | Transaction Filtering   |
-      | Alert ID          | W%                      |
+      | Alert ID          | WS%                      |
       | Active/Inactive   | Active                  |
       | Status            | QA Review (WLM TF) (L2) |
       | Organization Unit | Intesa Sanpaolo         |
@@ -87,7 +87,7 @@ Feature: 05 TF Alert HO Workflows - 046 - Reopen on QA Review (WLM TF) (L2) TF a
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                   |
       | Type/Sub-Type     | Transaction Filtering   |
-      | Alert ID          | W%                      |
+      | Alert ID          | WS%                      |
       | Active/Inactive   | Active                  |
       | Status            | QA Review (WLM TF) (L2) |
       | Organization Unit | Intesa Sanpaolo         |

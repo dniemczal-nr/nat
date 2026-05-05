@@ -19,7 +19,7 @@ Feature: 05 TF Alert HO Workflows - 009 - Outcome on any active TF alert
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                   |
+      | Alert ID          | WS%                   |
       | Active/Inactive   | Active                |
       | Status            | New                   |
       | Organization Unit | Intesa Sanpaolo       |
@@ -31,7 +31,7 @@ Feature: 05 TF Alert HO Workflows - 009 - Outcome on any active TF alert
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
     Then I assert that Alert status is "New"
-    And I assert TF alert is last updated by "admin lastname"
+    And I assert TF alert is last updated by "System User"
     And I assert TF alert assigned by not changed
     And I assert TF alert assigned to not changed
     And I assert audit log contains the following entries
@@ -54,7 +54,7 @@ Feature: 05 TF Alert HO Workflows - 009 - Outcome on any active TF alert
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                   |
+      | Alert ID          | WS%                   |
       | Active/Inactive   | Active                |
       | Status            | <status>              |
       | Organization Unit | Intesa Sanpaolo       |

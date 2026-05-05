@@ -19,7 +19,7 @@ Feature: 05 TF Alert HO Workflows - 028 - Send back to L1 on Under Investigation
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                  |
       | Type/Sub-Type     | Transaction Filtering  |
-      | Alert ID          | W%                     |
+      | Alert ID          | WS%                     |
       | Active/Inactive   | Active                 |
       | Status            | Under Investigation L2 |
       | Organization Unit | Intesa Sanpaolo        |
@@ -59,7 +59,7 @@ Feature: 05 TF Alert HO Workflows - 028 - Send back to L1 on Under Investigation
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                  |
       | Type/Sub-Type     | Transaction Filtering  |
-      | Alert ID          | W%                     |
+      | Alert ID          | WS%                     |
       | Active/Inactive   | Active                 |
       | Status            | Under Investigation L2 |
       | Organization Unit | Intesa Sanpaolo        |
@@ -89,7 +89,7 @@ Feature: 05 TF Alert HO Workflows - 028 - Send back to L1 on Under Investigation
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                  |
       | Type/Sub-Type     | Transaction Filtering  |
-      | Alert ID          | W%                     |
+      | Alert ID          | WS%                     |
       | Active/Inactive   | Active                 |
       | Status            | Under Investigation L2 |
       | Organization Unit | Intesa Sanpaolo        |

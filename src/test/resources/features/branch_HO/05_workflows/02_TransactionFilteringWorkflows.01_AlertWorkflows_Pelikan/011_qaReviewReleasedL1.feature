@@ -19,7 +19,7 @@ Feature: 05 TF Alert HO Workflows - 011 - QA Review on Released L1 TF alert
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                    |
+      | Alert ID          | WS%                   |
       | Active/Inactive   | Inactive              |
       | Status            | Released L1           |
       | Organization Unit | Intesa Sanpaolo       |
@@ -28,7 +28,7 @@ Feature: 05 TF Alert HO Workflows - 011 - QA Review on Released L1 TF alert
     And I select key action "QA Review" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | All |
-    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
+    And I fill the comment, reason and hit save on "All" and Comment screen
     Then I assert that Alert status is "QA Review (WLM TF)"
     And I assert TF alert assigned to not changed if was assigned
     And I assert TF alert assigned by not changed if was assigned
@@ -52,7 +52,7 @@ Feature: 05 TF Alert HO Workflows - 011 - QA Review on Released L1 TF alert
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                    |
+      | Alert ID          | WS%                   |
       | Active/Inactive   | Inactive              |
       | Status            | Released L1           |
       | Organization Unit | Intesa Sanpaolo       |
@@ -76,7 +76,7 @@ Feature: 05 TF Alert HO Workflows - 011 - QA Review on Released L1 TF alert
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                    |
+      | Alert ID          | WS%                   |
       | Active/Inactive   | Inactive              |
       | Status            | Released L1           |
       | Organization Unit | Intesa Sanpaolo       |

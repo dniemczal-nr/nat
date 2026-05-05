@@ -17,7 +17,7 @@ Feature: 05 TF Alert HO Workflows - 049 - QA Review (mass) on Released L1 (M) TF
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                    |
+      | Alert ID          | WS%                    |
       | Active/Inactive   | Inactive              |
       | Status            | Released L1 (M)       |
       | Organization Unit | Intesa Sanpaolo       |

@@ -19,7 +19,7 @@ Feature: 05 TF Alert HO Workflows - 027 - Assign to L2 a To Be Escalated To L2 T
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                   |
+      | Alert ID          | WS%                   |
       | Active/Inactive   | Active                |
       | Status            | To Be Escalated To L2 |
       | Organization Unit | Intesa Sanpaolo       |
@@ -52,7 +52,7 @@ Feature: 05 TF Alert HO Workflows - 027 - Assign to L2 a To Be Escalated To L2 T
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                   |
+      | Alert ID          | WS%                   |
       | Active/Inactive   | Active                |
       | Status            | To Be Escalated To L2 |
       | Organization Unit | Intesa Sanpaolo       |
@@ -77,7 +77,7 @@ Feature: 05 TF Alert HO Workflows - 027 - Assign to L2 a To Be Escalated To L2 T
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                   |
+      | Alert ID          | WS%                   |
       | Active/Inactive   | Active                |
       | Status            | To Be Escalated To L2 |
       | Organization Unit | Intesa Sanpaolo       |

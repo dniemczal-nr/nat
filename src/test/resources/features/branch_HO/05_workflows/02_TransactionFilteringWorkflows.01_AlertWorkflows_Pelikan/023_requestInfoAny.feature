@@ -19,7 +19,7 @@ Feature: 05 TF Alert HO Workflows - 023 - Request information and info received 
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                    |
+      | Alert ID          | WS%                    |
       | Active/Inactive   | Active                |
       | Status            | Pending               |
       | Organization Unit | Intesa Sanpaolo       |
@@ -63,7 +63,7 @@ Feature: 05 TF Alert HO Workflows - 023 - Request information and info received 
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                    |
+      | Alert ID          | WS%                    |
       | Active/Inactive   | Active                |
       | Status            | <status>              |
       | Organization Unit | Intesa Sanpaolo       |
@@ -98,7 +98,7 @@ Feature: 05 TF Alert HO Workflows - 023 - Request information and info received 
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                    |
+      | Alert ID          | WS%                    |
       | Active/Inactive   | <active>              |
       | Status            | <status>              |
       | Organization Unit | Intesa Sanpaolo       |
@@ -129,7 +129,7 @@ Feature: 05 TF Alert HO Workflows - 023 - Request information and info received 
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                    |
+      | Alert ID          | WS%                    |
       | Active/Inactive   | Active                |
       | Status            | Pending               |
       | Organization Unit | Intesa Sanpaolo       |
