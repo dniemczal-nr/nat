@@ -1,5 +1,5 @@
-#mvn clean verify -Dcucumber.filter.tags=@ISPREYLGEP-12 -Dbrowser=chrome -Dapplication.environment=QA3 -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-# [Base Platform] Create org units, https://netreveal.atlassian.net/browse/ISPREYLGEP-12
+#mvn clean verify -Dcucumber.filter.tags=@ISPREYLGEP-20 -Dbrowser=chrome -Dapplication.environment=QA3 -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+# [Base Platform] Create org units, https://netreveal.atlassian.net/browse/ISPREYLGEP-20
 @ISPREYLGEP-20
 @REYL_IFS
 
@@ -7,10 +7,9 @@
 Feature: Customers meeting details validation
 
   Scenario Outline: Verify meeting details for customer
-    Given Customer with CUSTOMER_SOURCE_UNIQUE_ID "<customer_id>" exists in CUSTOMERS table
-    Then "<column>" in CUSTOMERS table contains value "<value>"
+    Given The "<customer_id>" is present in Customers table
+    Then I assert that "<customer_id>" has value "<value>" in column "<column>"
 
     Examples:
-      | customer_id     | column         | value    |
-      | TC287_CUSTOMER  | MET_ON         | 20240501 |
-      | TC287_CUSTOMER  | MEETING_PLACE | Geneva   |
+      | customer_id                      | column       | value |
+      | 12798E0169E549AEB42B120A6035AB54 | ORGUNIT_CODE | 11    |

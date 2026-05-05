@@ -450,7 +450,12 @@ public class DatabaseStepDefs {
         CommonDataHolder.getInstance().setOrgunits(orgunitHashSet);
     }
 
-    @When("I check that customer with id \"([^\"]*)\" exists in CUSTOMERS table"){
-
+    @Then("^I assert that \"(.*)\" has value \"(.*)\" in column \"(.*)\"$")
+    public void iAssertThatColumnContainValue(String customer, String value, String column) {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = String.format("SELECT %s FROM CUSTOMERS WHERE CUSTOMER_ID like '%s%%'", column, customer);
+        System.out.println(query);
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, column);
+        assertThat(result).contains(value);
     }
 }
