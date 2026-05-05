@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-1745
 @aml_regression
+@aml_regression_set_01
 @full_regression
 
 Feature: [VMNRUPGRX-1745] Alert with Closed Suspicious / Non-suspicious status >> Reopen >> In Reason drop-down LOV’s are missing
