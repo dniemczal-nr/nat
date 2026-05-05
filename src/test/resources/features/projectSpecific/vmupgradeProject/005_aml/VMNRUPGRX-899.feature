@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-899
 @aml_regression
+@aml_regression_set_01
 @full_regression
 
 Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Column = reasons)' and 'Close as Suspicious (Column = reasons)' to OOTB
