@@ -6,7 +6,7 @@
 @SSSMP1VUIO-1422
 @snb_apps_93_1.7.0
 @snb_apps_93_003
-@myalertsanity
+@rt2
 
 Feature: SSSMP1VUIO-1422-Ensure PreScreening fields are mapped correctly in matching alert section
 
@@ -14,7 +14,7 @@ Feature: SSSMP1VUIO-1422-Ensure PreScreening fields are mapped correctly in matc
     Given I open NetReveal Environment
 
   Scenario Outline: 1-SNB Attributes test on Group Work All Alerts
-    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+    When I send unique messages via SOAP API from files to RT2 and return with "HIT" and remember transaction IDs
       | <XML SOAP File> |
     And I log into NetReveal as "<users>"
     And I am on Main Menu
