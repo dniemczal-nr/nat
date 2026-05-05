@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-1308
 @aml_regression
+@aml_regression_set_01
 @full_regression
 
 Feature: [VMNRUPGRX-1308] - Changes required to Customer Segment mapping - Scenario Manager
