@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3162
 @aml_regression
+@aml_regression_set_02
 @full_regression
 
 Feature: [VMNRUPGRX-3162] - Group Work-> Alerting subjects Primary Activity is not populated under Primary Activity/Occupation section for corporate customers.
