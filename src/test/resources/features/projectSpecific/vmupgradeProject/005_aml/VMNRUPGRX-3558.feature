@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3558
 @aml_regression
+@aml_regression_set_02
 @full_regression
 
 Feature: [VMNRUPGRX-3558] - When unlinked a transaction from an alert, transaction I’d with more characters was displayed in successful message and in Alert audit log
