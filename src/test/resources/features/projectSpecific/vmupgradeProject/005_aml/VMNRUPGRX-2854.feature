@@ -16,6 +16,7 @@ Feature: [VMNRUPGRX-2854] AML Alerts displays QA Flag value as blank inside the 
     And I hover over element using xpath: "//*[@id='EIM_buttonSection_14EIM_Toolbar_Item_1686_button30']" and click element using xpath: "//*[@id='EIM_buttonSection_14AML_SA_CreateAlert_AMLEIM_Toolbar_Item_1686_button20']"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value                     |
       | Date From       | 01/01/2000                |
@@ -24,7 +25,7 @@ Feature: [VMNRUPGRX-2854] AML Alerts displays QA Flag value as blank inside the 
       | Status          | New                       |
       | QA Flag         | No                        |
     #And I wait for end of the processing
-    And I wait here for: "10" seconds
+    And I wait here for: "15" seconds
     And I scroll to element with id: "outerSectionVMEIM_AlertsSearchResults"
     And I select the first available alert on All Alerts Page
     And I click element by id: "VMAML__SMAlertManagement_v32tab"
