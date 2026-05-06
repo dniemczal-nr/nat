@@ -26,7 +26,7 @@ Feature: [VMNRUPGRX-2854] AML Alerts displays QA Flag value as blank inside the 
       | QA Flag         | No                        |
     #And I wait for end of the processing
     And I wait here for: "15" seconds
-    And I scroll to element with id: "outerSectionVMEIM_AlertsSearchResults"
+    And I scroll to element with id: "VMEIM_AlertsSearchResults"
     And I select the first available alert on All Alerts Page
     And I click element by id: "VMAML__SMAlertManagement_v32tab"
     Then I see text: "N" in : "QA_FLAG"
