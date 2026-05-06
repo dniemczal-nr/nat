@@ -1,3 +1,2 @@
 customer_id,expiry_date,creation_timestamp,comments,organisational_unit
-1052,01/26/2027,03/28/2026,notes,B2BC
-1011,02/03/2027,03/28/2026,notes,B2BC
+1008,02/03/2027,03/28/2026,notes,B2BC

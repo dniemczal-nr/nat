@@ -1608,7 +1608,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public String getAlertDescriptionPopUpMessage() {
         waits.waitForElementVisibility(alertDescriptionPopUpMessageButton);
         utils.hoverActionForElement(alertDescriptionPopUpMessageButton);
-        waits.waitForElementToBeClickableAndClick(alertDescriptionPopUpMessage);
         return alertDescriptionPopUpMessage.getText();
     }
 
