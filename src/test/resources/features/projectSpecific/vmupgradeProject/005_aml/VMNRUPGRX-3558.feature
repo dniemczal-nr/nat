@@ -26,7 +26,7 @@ Feature: [VMNRUPGRX-3558] - When unlinked a transaction from an alert, transacti
     And I wait here for: "2" seconds
 	Then I click on element with XPath: "//a[@title='Contrib Trx: View']"
 	When I execute the following query and get a Transaction ID
-	  | SELECT t.SOURCE_TXN_NUM FROM TRANSACTIONS t JOIN TRANSACTION_TYPE ttype ON t.TXN_SOURCE_TYPE_CODE = ttype.TXN_TYPE_CODE JOIN TRANSACTION_CHANNEL tc ON t.TXN_CHANNEL_CODE = tc.TXN_CHANNEL_CODE WHERE t.TXN_ID NOT IN (SELECT dtx.TXN_ID FROM ALERT_HEADER ah JOIN ALERT_REASONS ar ON ah.ALERT_KEY = ar.ALERT_KEY JOIN DET_TXN_LINK dtx ON ar.REASON_SRC_UNIQUE_ID = dtx.DETECTION_ID WHERE ah.ALERT_IDENTIFIER = '[alertId]') FETCH FIRST 1 ROW ONLY |
+	  | SELECT t.SOURCE_TXN_NUM FROM ALERT_HEADER ah JOIN ALERT_REASONS ar ON ah.ALERT_KEY = ar.ALERT_KEY JOIN DET_TXN_LINK dtx ON ar.REASON_SRC_UNIQUE_ID = dtx.DETECTION_ID JOIN TRANSACTIONS t ON dtx.TXN_ID = t.TXN_ID WHERE ah.ALERT_IDENTIFIER = '[alertId]' FETCH FIRST 1 ROW ONLY |
 	And I wait here for: "2" seconds
 	And I select and link this transaction in the UI by Transaction ID
 	And I wait here for: "3" seconds
