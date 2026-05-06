@@ -3,6 +3,7 @@
 @VMNRUPGRX-3150
 @aml_regression
 @aml_regression_set_02
+@jc_testing
 @full_regression
 
 Feature: [VMNRUPGRX-3150] - SAR count and CTR count is blank in customers screen but it is coming as zero in Alerting subjects screen
@@ -39,7 +40,7 @@ Feature: [VMNRUPGRX-3150] - SAR count and CTR count is blank in customers screen
     And I select the first available Customer on Customers Page
     And I expand section with id: "EIM_BioSummary_GeneralRiskFactorsDivider_6"
     Then I see text: "0" in element with XPath: "//span[contains(@class,'fieldspan_EIM_BioSummary_SARCount_6')]//span[@class='ab-value ab-read-only ab-number-field']"
-    And I see text: "0" in element with XPath: "//span[contains(@class,'fieldspan_EIM_BioSummary_CTRCount_6')]//span[contains(@class,'ab-value')]"
+    Then I see text: "0" in element with XPath: "//span[contains(@class,'fieldspan_EIM_BioSummary_CTRCount_6')]//span[@class='ab-value ab-read-only ab-number-field']"
     And I logout
 
     Examples:
