@@ -26,7 +26,31 @@ Feature: [VMNRUPGRX-3558] - When unlinked a transaction from an alert, transacti
     And I wait here for: "2" seconds
 	Then I click on element with XPath: "//a[@title='Contrib Trx: View']"
 	When I execute the following query and get a Transaction ID
-	  | SELECT txn.SOURCE_TXN_NUM FROM ALERT_HEADER ah JOIN ALERT_REASONS ar ON ah.ALERT_KEY = ar.ALERT_KEY JOIN DET_TXN_LINK dtx ON dtx.DETECTION_ID = ar.REASON_SRC_UNIQUE_ID JOIN TRANSACTIONS txn ON txn.TXN_ID = dtx.TXN_ID JOIN TRANSACTION_TYPE ttype ON txn.TXN_SOURCE_TYPE_CODE = ttype.TXN_TYPE_CODE JOIN TRANSACTION_CHANNEL tc ON txn.TXN_CHANNEL_CODE = tc.TXN_CHANNEL_CODE WHERE ah.ALERT_IDENTIFIER = '[alertId]' AND ar.REASON_SRC_UNIQUE_ID IS NOT NULL AND NOT EXISTS (SELECT 1 FROM ALERT_REASONS ar_auto WHERE ar_auto.ALERT_KEY = ah.ALERT_KEY AND ar_auto.DATASOURCE_RECORD_ID = txn.TXN_ID) AND NOT EXISTS (SELECT 1 FROM WORKFLOW_WORKITEM_LINK wwl WHERE wwl.ENTITY_KEY_NUM = ah.ALERT_KEY AND wwl.LINKED_ENTITY_KEY = txn.TXN_ID AND wwl.LINKED_ENTITY_NAME = 'Transaction' AND wwl.TO_TIMESTAMP = TO_TIMESTAMP('31/12/9999 00:00:00', 'DD/MM/YYYY HH24:MI:SS')) FETCH FIRST 1 ROW ONLY |
+	  | SELECT txn.SOURCE_TXN_NUM
+    FROM ALERT_HEADER ah
+    JOIN ALERT_REASONS ar ON ah.ALERT_KEY = ar.ALERT_KEY
+    JOIN DET_TXN_LINK dtx ON dtx.DETECTION_ID = ar.REASON_SRC_UNIQUE_ID
+    JOIN TRANSACTIONS txn ON txn.TXN_ID = dtx.TXN_ID
+    WHERE ah.ALERT_IDENTIFIER = '[alertId]'
+      AND ar.REASON_SRC_UNIQUE_ID = (
+        SELECT ar2.REASON_SRC_UNIQUE_ID
+        FROM ALERT_REASONS ar2
+        WHERE ar2.ALERT_KEY = ah.ALERT_KEY
+        FETCH FIRST 1 ROW ONLY
+      )
+      AND NOT EXISTS (
+        SELECT 1 FROM ALERT_REASONS ar_auto
+        WHERE ar_auto.ALERT_KEY = ah.ALERT_KEY
+        AND ar_auto.DATASOURCE_RECORD_ID = txn.TXN_ID
+      )
+      AND NOT EXISTS (
+        SELECT 1 FROM WORKFLOW_WORKITEM_LINK wwl
+        WHERE wwl.ENTITY_KEY_NUM = ah.ALERT_KEY
+        AND wwl.LINKED_ENTITY_KEY = txn.TXN_ID
+        AND wwl.LINKED_ENTITY_NAME = 'Transaction'
+        AND wwl.TO_TIMESTAMP = TO_TIMESTAMP('31/12/9999 00:00:00','DD/MM/YYYY HH24:MI:SS')
+      )
+    FETCH FIRST 1 ROW ONLY |
 	And I wait here for: "2" seconds
 	And I select and link this transaction in the UI by Transaction ID
 	And I wait here for: "3" seconds
