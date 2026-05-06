@@ -3,6 +3,7 @@
 @VMNRUPGRX-2854
 @aml_regression
 @aml_regression_set_02
+@jc_testing
 @full_regression
 
 Feature: [VMNRUPGRX-2854] AML Alerts displays QA Flag value as blank inside the alert details screen
