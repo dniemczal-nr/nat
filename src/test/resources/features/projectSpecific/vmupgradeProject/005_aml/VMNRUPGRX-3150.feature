@@ -3,7 +3,6 @@
 @VMNRUPGRX-3150
 @aml_regression
 @aml_regression_set_02
-@jc_testing
 @full_regression
 
 Feature: [VMNRUPGRX-3150] - SAR count and CTR count is blank in customers screen but it is coming as zero in Alerting subjects screen
