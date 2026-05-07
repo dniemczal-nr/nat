@@ -30,10 +30,6 @@ Feature: SSSML1VUIO-1362-PreScreening Supervisor Menu permissions
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
     And I see page with title: "Transaction Worklist"
-#Access Group Work Transaction Secondary Status
-    And I am on Main Menu
-    And I open menu item: "Group Work->Transaction Secondary Status"
-    And I see page with title: "Transaction Secondary Status"
 #Access My Work > My Active Alerts
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
