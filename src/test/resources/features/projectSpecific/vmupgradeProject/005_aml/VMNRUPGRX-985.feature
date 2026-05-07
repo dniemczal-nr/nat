@@ -221,6 +221,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Created Between/From | 01/01/2015 |
       | Active/Inactive      | Active     |
       | Status               | New        |
+      |	Source				 | Batch	  |
     And I wait for end of the processing
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
@@ -342,6 +343,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Created Between/From | 01/01/2015 |
       | Active/Inactive      | Active     |
       | Status               | New        |
+      | Source               | Batch      |
     And I wait for end of the processing
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
@@ -380,6 +382,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Created Between/From | 01/01/2015               |
       | Active/Inactive      | Inactive                 |
       | Status               | True - Inside PEP Policy |
+      | Source               | Batch      				|
     And I wait for end of the processing
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
@@ -412,6 +415,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Created Between/From | 01/01/2015                |
       | Active/Inactive      | Inactive                  |
       | Status               | True - Outside PEP Policy |
+      | Source               | Batch      				 |
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
     And I select the first available alert on All Alerts Page
@@ -443,6 +447,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Created Between/From | 01/01/2015      |
       | Active/Inactive      | Inactive        |
       | Status               | True - Sanction |
+      | Source               | Batch      	   |
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
     And I select the first available alert on All Alerts Page
@@ -474,6 +479,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Created Between/From | 01/01/2015 |
       | Active/Inactive      | Inactive   |
       | Status               | True - OWL |
+      | Source               | Batch      |
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
     And I select the first available alert on All Alerts Page
