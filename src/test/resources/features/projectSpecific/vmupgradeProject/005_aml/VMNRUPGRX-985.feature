@@ -222,7 +222,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Status               | New        |
     And I wait for end of the processing
     And I see section with name: "Matching Alerts"
-    And I scroll to element with id: "WLM_AlertsSearchResults_interactiveListTable_filterRow"
+    And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VMWLM_uAssign_NewAssigned"
@@ -270,7 +270,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Status               | Disproved  |
     And I wait for end of the processing
     And I see section with name: "Matching Alerts"
-    And I scroll to element with id: "WLM_AlertsSearchResults_interactiveListTable_filterRow"
+    And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VMWLM__uQAReview"
@@ -302,7 +302,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Status               | New        |
     And I wait for end of the processing
     And I see section with name: "Matching Alerts"
-    And I scroll to element with id: "WLM_AlertsSearchResults_interactiveListTable_filterRow"
+    And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VMWLM_uAssign_NewAssigned"
@@ -343,7 +343,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Status               | New        |
     And I wait for end of the processing
     And I see section with name: "Matching Alerts"
-    And I scroll to element with id: "WLM_AlertsSearchResults_interactiveListTable_filterRow"
+    And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VMWLM_uAssign_NewAssigned"
@@ -381,7 +381,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Status               | True - Inside PEP Policy |
     And I wait for end of the processing
     And I see section with name: "Matching Alerts"
-    And I scroll to element with id: "WLM_AlertsSearchResults_interactiveListTable_filterRow"
+    And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VMWLM__uQAReview"
@@ -412,7 +412,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Active/Inactive      | Inactive                  |
       | Status               | True - Outside PEP Policy |
     And I see section with name: "Matching Alerts"
-    And I scroll to element with id: "WLM_AlertsSearchResults_interactiveListTable_filterRow"
+    And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VMWLM__uQAReview"
@@ -443,7 +443,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Active/Inactive      | Inactive        |
       | Status               | True - Sanction |
     And I see section with name: "Matching Alerts"
-    And I scroll to element with id: "WLM_AlertsSearchResults_interactiveListTable_filterRow"
+    And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VMWLM__uQAReview"
@@ -474,7 +474,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Active/Inactive      | Inactive   |
       | Status               | True - OWL |
     And I see section with name: "Matching Alerts"
-    And I scroll to element with id: "WLM_AlertsSearchResults_interactiveListTable_filterRow"
+    And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VMWLM__uQAReview"
