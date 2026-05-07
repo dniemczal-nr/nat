@@ -18,7 +18,18 @@ public class MenuItemHelper {
     }
 
     public boolean checkForMenuItemsPresence(CommonNetRevealPage commonNetRevealPage, Set<NrMenuItem> expectedMenuItems) {
-        boolean areAllPresent = true;
+        return findMissingItems(commonNetRevealPage, expectedMenuItems).isEmpty();
+    }
+
+    public boolean checkForMenuItemsAbsence(CommonNetRevealPage commonNetRevealPage, Set<NrMenuItem> notExpectedMenuItems) {
+        return findUnexpectedItems(commonNetRevealPage, notExpectedMenuItems).isEmpty();
+    }
+
+    /**
+     * Returns list of items that were EXPECTED to be present but are MISSING.
+     */
+    public List<String> findMissingItems(CommonNetRevealPage commonNetRevealPage, Set<NrMenuItem> expectedMenuItems) {
+        List<String> missing = new ArrayList<>();
         for (var expectedMenuItem : expectedMenuItems) {
             boolean isCurrentPresent;
             if (expectedMenuItem.isSubmenu()) {
@@ -27,17 +38,20 @@ public class MenuItemHelper {
                 isCurrentPresent = commonNetRevealPage.isItemPresent(expectedMenuItem.name());
             }
             if (!isCurrentPresent) {
-                logger.error("The expected element absent: " + expectedMenuItem.name());
-                areAllPresent = false;
+                logger.error("[MISSING - expected present] {}", expectedMenuItem.name());
+                missing.add(expectedMenuItem.name());
             } else {
-                logger.info("The item: " + expectedMenuItem.name() + " is present and is submenu: " + expectedMenuItem.isSubmenu());
+                logger.debug("[OK - present] {}", expectedMenuItem.name());
             }
         }
-        return areAllPresent;
+        return missing;
     }
 
-    public boolean checkForMenuItemsAbsence(CommonNetRevealPage commonNetRevealPage, Set<NrMenuItem> notExpectedMenuItems) {
-        boolean areAllAbsent = true;
+    /**
+     * Returns list of items that were EXPECTED to be absent but are PRESENT.
+     */
+    public List<String> findUnexpectedItems(CommonNetRevealPage commonNetRevealPage, Set<NrMenuItem> notExpectedMenuItems) {
+        List<String> unexpected = new ArrayList<>();
         for (var expectedMenuItem : notExpectedMenuItems) {
             boolean isCurrentAbsent;
             if (expectedMenuItem.isSubmenu()) {
@@ -46,12 +60,12 @@ public class MenuItemHelper {
                 isCurrentAbsent = !commonNetRevealPage.isItemPresent(expectedMenuItem.name());
             }
             if (!isCurrentAbsent) {
-                logger.error("The non-expected element present: " + expectedMenuItem.name());
-                areAllAbsent = false;
+                logger.error("[UNEXPECTED - should be absent] {}", expectedMenuItem.name());
+                unexpected.add(expectedMenuItem.name());
             } else {
-                logger.info("The item: " + expectedMenuItem.name() + " is absent and is submenu: " + expectedMenuItem.isSubmenu());
+                logger.debug("[OK - absent] {}", expectedMenuItem.name());
             }
         }
-        return areAllAbsent;
+        return unexpected;
     }
 }

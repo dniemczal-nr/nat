@@ -2,7 +2,7 @@
 
 @snb_apps_93
 @SNB_AdminMenuAllOptions
-#@snb_apps_93_006
+@snb_apps_93_006
 @smoketesting
 
 Feature: SNB Admin - Consolidated Menu Options Smoke Test
