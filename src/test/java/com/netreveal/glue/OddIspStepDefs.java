@@ -24,6 +24,15 @@ public class OddIspStepDefs {
             throw (new Exception("Customer not in db, or id not unique"));
         }
     }
+    @Given("^The \"(.*)\" is not present in Customers table")
+    public void theCustomerIsNotPresentInCustomersTable(String customer) throws Exception {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = String.format("select count(1) as customerCount from customers where customer_id = '%s'", customer);
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customerCount");
+        if (!result.equalsIgnoreCase("0")) {
+            throw (new Exception("Customer exist in db!"));
+        }
+    }
 
     @Then("^The remembered customer is present in Customers table")
     public void theRememberedCustomerIsPresentInCustomersTable() {
