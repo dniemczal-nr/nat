@@ -17,7 +17,7 @@ Feature: [VMNRUPGRX-3558] - When unlinked a transaction from an alert, transacti
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I execute the following query and get an alert id
-      | SELECT ah.ALERT_IDENTIFIER FROM ALERT_HEADER ah JOIN ALERT_REASONS ar ON ah.ALERT_KEY = ar.ALERT_KEY JOIN DET_TXN_LINK dtx ON dtx.DETECTION_ID = ar.REASON_SRC_UNIQUE_ID JOIN TRANSACTIONS txn ON txn.TXN_ID = dtx.TXN_ID WHERE ar.REASON_SRC_UNIQUE_ID IS NOT NULL AND NOT EXISTS (SELECT 1 FROM ALERT_REASONS ar_auto WHERE ar_auto.ALERT_KEY = ah.ALERT_KEY AND ar_auto.DATASOURCE_RECORD_ID = txn.TXN_ID) AND NOT EXISTS (SELECT 1 FROM WORKFLOW_WORKITEM_LINK wwl WHERE wwl.ENTITY_KEY_NUM = ah.ALERT_KEY AND wwl.LINKED_ENTITY_KEY = txn.TXN_ID AND wwl.LINKED_ENTITY_NAME = 'Transaction' AND wwl.TO_TIMESTAMP = TO_TIMESTAMP('31/12/9999 00:00:00', 'DD/MM/YYYY HH24:MI:SS')) FETCH FIRST 1 ROW ONLY |
+      | SELECT DISTINCT ah.ALERT_IDENTIFIER FROM ALERT_HEADER ah JOIN ALERT_REASONS ar ON ah.ALERT_KEY = ar.ALERT_KEY WHERE ar.DATASOURCE_RECORD_ID IN (SELECT TXN_ID FROM DET_TXN_LINK WHERE DETECTION_ID IN (SELECT DETECTION_ID FROM DET_TXN_LINK GROUP BY DETECTION_ID HAVING COUNT(*) > 5)) FETCH FIRST 1 ROW ONLY |
     And I enter the remembered alertId into the field with xpath "//*[@id='VMEIM_AlertsSearch__VMEIM_SearchAlertId']"
     And I am providing and submitting a search criteria on All Alerts:
       | field                | value      |
