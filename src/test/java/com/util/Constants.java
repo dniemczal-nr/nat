@@ -30,6 +30,11 @@ public class Constants {
     public static final String sRestApiUrlToGetToken = "restApiUrlToGetToken";
     public static final String sRestApiUrlToProcessRtMessage = "restApiUrlToProcessRtMessage";
 
+    public static final String sRestCaasApiLoginName = "restCaasApiLoginName";
+    public static final String sRestCaasApiPassword = "restCaasApiPassword";
+    public static final String sRestCaasApiUrlToGetToken = "restCaasApiUrlToGetToken";
+    public static final String sRestCaasApiUrlToProcessRtMessage = "restCaasApiUrlToProcessRtMessage";
+
     public static final String sSvnTestDataDirectory = "svnRepositoryTestData";
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";
@@ -118,6 +123,7 @@ public class Constants {
     public static final String sUsersTestFilesFolderPath = sTestDataFolderPath + "/users";
     public static final String sAttachmentsTestFilesFolderPath = sTestDataFolderPath + "/attachments";
     public static final String sRealTimeMessagesFolderPath = sTestDataFolderPath + "/realTimeMessages";
+    public static final String sCaasMessagesFolderPath = sTestDataFolderPath + "/caasMessages";
     public static final String sSqlQueriesFolderPath = sTestDataFolderPath + "/sqlQueries";
     public static final String sBatchwatchTestFilesFolderPath = sTestDataFolderPath + "/batchwatch";
 

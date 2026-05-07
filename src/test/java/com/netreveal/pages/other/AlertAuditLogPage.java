@@ -24,7 +24,7 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
     private WebElement dateFrom;
     @FindBy(xpath = "(//td[contains(@class, 'AuditReason')])[1]/span")
     private WebElement lastReason;
-    @FindBy(xpath = "(//td[contains(@class, 'AuditReason')])[2]/span")
+    @FindBy(xpath = "(//td[contains(@class, 'AuditReason')])[1]/span")
     private WebElement secondLastReason;
     @FindBy(xpath = "(//td[contains(@class, 'AuditReason')])[3]/span")
     private WebElement thirdLastReason;
@@ -42,9 +42,10 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
     private WebElement domainValue;
     @FindBy(xpath = "//button[contains(text(), 'Done')]")
     private WebElement doneButton;
-
     @FindBy(xpath = "//button[contains(text(), 'Now')]")
     private WebElement nowButton;
+    @FindBy(xpath = "//th[contains(@class,'ACTION_DATE')]")
+    private WebElement dateSortFilterButton;
 
     public String getLastComment() {
         return lastComment.getText();
@@ -112,6 +113,21 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
             doneButton.click();
         } catch (Exception ex) {
             nowButton.click();
+        }
+    }
+
+    public String getAuditDetailFieldText(String fieldName) {
+        String columnName = String.format("(//table[@id='EIM_AuditLog_Results_interactiveListTable']//tbody//tr/td[count(preceding-sibling::td)=count(//table[@id='EIM_AuditLog_Results_interactiveListTable']//th[normalize-space()='%s']/preceding-sibling::th)])[1]", fieldName);
+        waits.waitForElementVisibility(By.xpath(columnName));
+        WebElement field = driver.findElement(By.xpath(columnName));
+        return field.getText();
+    }
+
+    public void sortAuditLogByLatest() {
+        utils.waitForTableProcessingToFinish();
+        waits.waitForElementVisibility(dateSortFilterButton);
+        if (dateSortFilterButton.getAttribute("aria-sort").equals("ascending")) {
+            dateSortFilterButton.click();
         }
     }
 }

@@ -16,6 +16,9 @@ public class InboxPage extends CommonNetRevealPage<InboxPage> {
     @FindBy(xpath = "//a[contains(@title, 'Go To Next Page')]")
     private WebElement goToNextPage;
 
+    @FindBy(xpath = "//span[@class= 'pairLeft captionspan_EIM_HomePageSummary_NewNotifications']//following-sibling::span//a//b//span")
+    private WebElement newNotificationText;
+
     @FindBy(xpath = "//a[@type='button' and @title='Delete']")
     private WebElement deleteButtonWithoutTrashIcon;
 
@@ -69,5 +72,18 @@ public class InboxPage extends CommonNetRevealPage<InboxPage> {
         String path = "//tr[contains(@id,'NotificationsInboxrow0')]/td[contains(@class,'Status')]"
                 + "/span[contains(text(),'" + status + "')]";
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void newNotificationReceived() {
+        waits.waitForElementToBeClickableAndClick(newNotificationText);
+    }
+
+    public void clickOnNewNotificationInbox() {
+        waits.waitForElementToBeClickableAndClick(By.xpath("//a[contains(text(),'testNotification')]"));
+        driver.findElement(By.xpath("//a[contains(text(),'testNotification')]")).click();
+    }
+
+    public String getNotificationText() {
+        return driver.findElement(By.xpath(String.format("//tbody/tr/td/a[text()='%s']//parent::td//following-sibling::td[3]", "testNotification"))).getText();
     }
 }

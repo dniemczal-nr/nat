@@ -39,6 +39,18 @@ public class BackOfficeStepDefs {
         customersPage.findCustomerByIdAndType("%C%", customerType, customerCategory);
     }
 
+    @When("^I am searching for all customers with type \"(.*)\"$")
+    public void iAmSearchingForAllCustomersWithType(String customerType) {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.findCustomerByIdAndType("%C%", customerType);
+    }
+
+    @When("^I am searching for all customer with type \"(.*)\"$")
+    public void iAmSearchingForAllCustomerWithType(String customerType) {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.findCustomerByNameAndType("%S%", customerType);
+    }
+
     @When("^I am searching for all customers with ctype \"(.*)\" and ptype \"(.*)\" and category \"(.*)\"$")
     public void iAmSearchingForAllCustomersWithCTypeAndPTypeAndCategory(String customerType, String partnerType,
                                                                         String customerCategory) {
@@ -1660,5 +1672,11 @@ public class BackOfficeStepDefs {
     public void iFillTheNewAssociatedPartyPopUpWindowSFields(String type) {
         associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
         associatedPartiesPage.fillTheAssociatedPartyPopUp(type);
+    }
+
+    @When("I am searching with customer name {string} and customer with type {string}")
+    public void iAmSearchingWithCustomerNameAndCustomerWithType(String name,String customerType) {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.findCustomerByNameAndType(name, customerType);
     }
 }

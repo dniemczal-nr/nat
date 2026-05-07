@@ -16,6 +16,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
+import org.testng.asserts.SoftAssert;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -2297,6 +2298,33 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @Then("I see and expand {string} section")
+    public void iSeeAndExpandSection(String sectionName) {
+        utils.scrollTillLast();
+        String path = "//form//table//span[contains(text(),'" + sectionName + "')]";
+        waits.waitForElementVisibility(driver.findElement(By.xpath(path)));
+        if (driver.findElement(By.xpath(path)).isDisplayed()) {
+            String attributePath = "//form//table//a[contains(@id,'OtherDivider')]";
+            String attributeValue = driver.findElement(By.xpath(attributePath)).getAttribute("title");
+            if (attributeValue.contains("Expand")) {
+                driver.findElement(By.xpath(attributePath)).click();
+            }
+        }
+    }
+
+    @Then("^I assert that \"(.*)\" is displayed$")
+    public void iAssertThatFieldsIsDisplayed(String fields) {
+        SoftAssert  softAssert = new SoftAssert();
+        String[] fieldList = fields.split(",");
+        for (String fieldName : fieldList) {
+            fieldName = fieldName.trim();
+            String path = "//form//div[contains(@id,'OtherDivider')]//table//td//label[contains(text(),'" + fieldName + "')]";
+            waits.waitForElementVisibility(driver.findElement(By.xpath(path)));
+            softAssert.assertEquals(fieldName, driver.findElement(By.xpath(path)).getText().trim());
+        }
+        softAssert.assertAll();
+    }
+
     @When("I see toggle header with status: \"([^\"]*)\"$")
     public void iSeeToggleHeaderWithStatus(String statusHeaderClass) {
         By elementXpath = By.xpath("//table//label//input[@aria-checked='" + statusHeaderClass + "']");
@@ -2597,5 +2625,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         for (String expectedData : expectedDataList) {
             Assert.assertTrue(actualDataList.contains(expectedData));
         }
+    }
+
+    @When("^I double click element by id: \"([^\"]*)\"$")
+    public void iDoubleClickElementById(String elementId) throws Throwable {
+        waits.waitForElementVisibility(By.id(elementId));
+        Actions action = new Actions(driver);
+        action.doubleClick(driver.findElement(By.id(elementId))).perform();
+        iWaitForProcessingEnd();
     }
 }

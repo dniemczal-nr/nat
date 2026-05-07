@@ -65,21 +65,21 @@ public class DatabaseDataHandler {
 
     public void storeExampleWlmAlertsData() {
         netRevealDatabase.loadQueryResultSet("with mrcte as(\n"
-                                             + "select * from (\n"
-                                             + "select count(distinct ar.REASON_RAISED_ON_REF_ID) as wl_counts\n"
-                                             + ",ar.ALERT_KEY\n"
-                                             + "from alert_reasons ar\n"
-                                             + "group by ar.alert_key)arcte\n"
-                                             + "where arcte.wl_counts > 0\n"
-                                             + ")\n"
-                                             + "select "
-                                             + "mrcte.*\n"
-                                             + ",ah.alert_identifier\n"
-                                             + ",ws.name as alert_status\n"
-                                             + "from mrcte\n"
-                                             + "join alert_header ah on mrcte.alert_key = ah.alerT_key\n"
-                                             + "join workflow_statuses ws on ws.id = ah.ww_status_id\n"
-                                             + "where ww_domain_code = 'WLM_PEP' limit 5000");
+                + "select * from (\n"
+                + "select count(distinct ar.REASON_RAISED_ON_REF_ID) as wl_counts\n"
+                + ",ar.ALERT_KEY\n"
+                + "from alert_reasons ar\n"
+                + "group by ar.alert_key)arcte\n"
+                + "where arcte.wl_counts > 0\n"
+                + ")\n"
+                + "select "
+                + "mrcte.*\n"
+                + ",ah.alert_identifier\n"
+                + ",ws.name as alert_status\n"
+                + "from mrcte\n"
+                + "join alert_header ah on mrcte.alert_key = ah.alerT_key\n"
+                + "join workflow_statuses ws on ws.id = ah.ww_status_id\n"
+                + "where ww_domain_code = 'WLM_PEP' limit 5000");
 
         ArrayList<String> numberOfMatchesList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "wl_counts");
@@ -1542,6 +1542,26 @@ public class DatabaseDataHandler {
         logger.info("is imported with errors: " + isImportedWithErrors);
         logger.info("is imported with errors: " + isImportedWithErrors);
         return isImportedWithErrors;
+    }
+
+    public void getPaymentsResults(String query) throws SQLException {
+        netRevealDatabase.loadQueryResultSet(query);
+        ResultSet resultSet = netRevealDatabase.getQueryResultSet();
+        resultSet.beforeFirst();
+        while (resultSet.next()) {
+            System.out.println(resultSet.getString(1));
+        }
+    }
+
+    public void validatePaymentsResults(String tableName, String columnName, String filterColumnName, String filterColumnValue,String expectedResult) throws SQLException {
+        netRevealDatabase.loadQueryResultSet("select " + columnName + " from " + tableName + " where " + filterColumnName + " = '" + filterColumnValue + "'");
+        ResultSet resultSet = netRevealDatabase.getQueryResultSet();
+        resultSet.beforeFirst();
+        while (resultSet.next()) {
+            if (!Objects.equals(resultSet.getString(1), expectedResult)) {
+                Assert.fail("Expected result is " + expectedResult + " but actual is " + resultSet.getString(1));
+            }
+        }
     }
 
     public void connectionResourcesAllocation() {

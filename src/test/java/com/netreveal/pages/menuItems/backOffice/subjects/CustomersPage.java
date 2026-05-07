@@ -26,6 +26,9 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(xpath = "//input[contains(@id,'SearchCustomerSourceRefId')]")
     private WebElement customerIdField;
 
+    @FindBy(xpath = "//input[contains(@id,'SearchCustomerName')]")
+    private WebElement customerNameField;
+
     @FindBy(xpath = "//span[contains(@id,'CreateNewAlertLinkCustomer')]/img")
     private WebElement addAlertIconInOpenAmlAlertsTab;
 
@@ -130,6 +133,24 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         customerIdField.sendKeys(customerId);
         utils.chooseValueFromSelectDropdown(customerTypeSelect, customerType);
         utils.chooseValueFromSelectDropdown(customerCategorySelect, customerCategoryType);
+        searchButton.click();
+    }
+
+    public void findCustomerByIdAndType(String customerId, String customerType) {
+        waits.waitForElementVisibility(customerIdField);
+        expandSupplementaryAttributesLabel();
+        customerIdField.clear();
+        customerIdField.sendKeys(customerId);
+        utils.chooseValueFromSelectDropdown(customerTypeSelect, customerType);
+        searchButton.click();
+    }
+
+    public void findCustomerByNameAndType(String customerName, String customerType) {
+        waits.waitForElementVisibility(customerNameField);
+        expandSupplementaryAttributesLabel();
+        customerNameField.clear();
+        customerNameField.sendKeys(customerName);
+        utils.chooseValueFromSelectDropdown(customerTypeSelect, customerType);
         searchButton.click();
     }
 

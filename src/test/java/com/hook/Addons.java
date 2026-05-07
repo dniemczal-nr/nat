@@ -2,9 +2,11 @@ package com.hook;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.LoginPage;
+import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.TestDataHandler;
 import com.netreveal.support.Utils;
 import io.cucumber.java.After;
+import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
 import io.qameta.allure.Attachment;
 import org.openqa.selenium.OutputType;
@@ -23,6 +25,23 @@ public class Addons {
     private CommonNetRevealPage commonNetRevealPage;
     private TestDataHandler testDataHandler = new TestDataHandler();
     private Utils utils = new Utils();
+    private Scenario scenario;
+
+    private static String lastOutlineTag = "";
+
+    @Before
+    public void beforeScenario(Scenario scenario) {
+        // Use a unique tag for each Scenario Outline, e.g., @Outline1, @Outline2, etc.
+        // Find a unique tag for the outline
+        String currentOutlineTag = scenario.getSourceTagNames().stream()
+                .filter(tag -> tag.startsWith("@Outline"))
+                .findFirst()
+                .orElse("");
+        if (!currentOutlineTag.equals(lastOutlineTag)) {
+            ScenarioDataContainer.getInstance().clear();
+            lastOutlineTag = currentOutlineTag;
+        }
+    }
 
     @After
     public void afterProcess(Scenario scenario) {
@@ -87,5 +106,19 @@ public class Addons {
     private byte[] getFile(String fileName) throws IOException {
         File file = new File(fileName);
         return Files.readAllBytes(Paths.get(file.getAbsolutePath()));
+    }
+
+    @After
+    public void attachLogs(Scenario scenario) {
+        String logs = ScenarioDataContainer.getInstance().getValue("logs");
+        if (logs != null) {
+            attachApiLogs(logs); // Attach logs to Allure report
+            scenario.attach(logs, "text/plain", "RestAssured Logs"); // Attach logs to Cucumber report
+        }
+    }
+
+    @Attachment(value = "Api.txt", fileExtension = "txt", type = "text/plain")
+    private String attachApiLogs(String logs) {
+        return logs;
     }
 }

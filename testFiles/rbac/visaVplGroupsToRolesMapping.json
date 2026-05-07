@@ -1,0 +1,67 @@
+{
+  "VPL Compliance Business Administrator Group": [
+    {"Role": "User Administration", "Domain": "Top Level", "Organization Unit": "Group"},
+    {"Role": "Case Management Administrator", "Domain": "Top Level", "Organization Unit": "Group"},
+    {"Role": "Enterprise Investigation Administrator", "Domain": "Top Level", "Organization Unit": "Group"},
+    {"Role": "Queuing and Routing Administrator", "Domain": "Top Level", "Organization Unit": "Group"},
+    {"Role": "Queue Supervisor", "Domain": "Top Level", "Organization Unit": "Group"},
+    {"Role": "Queue Subscriber", "Domain": "Top Level", "Organization Unit": "Group"},
+    {"Role": "SNA_search_search", "Domain": "Top Level", "Organization Unit": "Group"},
+    {"Role": "VISA VPL Compliance Business Administrator Role", "Domain": "Top Level", "Organization Unit": "Group"},
+    {"Role": "VISA Case Management Administrator Role", "Domain": "Top Level", "Organization Unit": "Group"}
+  ],
+  "VPL Sanctions Analyst Group": [
+    {"Role": "VISA EIM Alert Investigator Role", "Domain": "WLM", "Organization Unit": "VPL"},
+    {"Role": "Queue Subscriber", "Domain": "WLM", "Organization Unit": "VPL"},
+    {"Role": "SNA_search_search", "Domain": "WLM", "Organization Unit": "VPL"},
+    {"Role": "EIM Associated Party Read Only", "Domain": "WLM", "Organization Unit": "VPL"},
+    {"Role": "EIM Associated Party Write", "Domain": "WLM", "Organization Unit": "VPL"},
+    {"Role": "VISA VPL Sanctions Analyst Role", "Domain": "WLM", "Organization Unit": "VPL"},
+    {"Role": "VISA EIM Alert Investigator Role", "Domain": "Fraud - Payment VPL", "Organization Unit": "VPL"},
+    {"Role": "Queue Subscriber", "Domain": "Fraud - Payment VPL", "Organization Unit": "VPL"},
+    {"Role": "SNA_search_search", "Domain": "Fraud - Payment VPL", "Organization Unit": "VPL"},
+    {"Role": "EIM Associated Party Read Only", "Domain": "Fraud - Payment VPL", "Organization Unit": "VPL"},
+    {"Role": "EIM Associated Party Write", "Domain": "Fraud - Payment VPL", "Organization Unit": "VPL"},
+    {"Role": "VISA VPL Sanctions Analyst Role", "Domain": "Fraud - Payment VPL", "Organization Unit": "VPL"}
+  ],
+  "VPL Sanctions Manager Group": [
+    {"Role": "VISA WLM Supervisor Role", "Domain": "WLM", "Organization Unit": "VPL"},
+    {"Role": "EIM Supervisor", "Domain": "WLM", "Organization Unit": "VPL"},
+    {"Role": "SNA_search_search", "Domain": "WLM", "Organization Unit": "VPL"},
+    {"Role": "Queue Supervisor", "Domain": "WLM", "Organization Unit": "VPL"},
+    {"Role": "Queue Subscriber", "Domain": "WLM", "Organization Unit": "VPL"},
+    {"Role": "Workflow Rules Supervisor", "Domain": "WLM", "Organization Unit": "VPL"},
+    {"Role": "VISA VPL Sanctions Manager Role", "Domain": "WLM", "Organization Unit": "VPL"},
+    {"Role": "VISA WLM Supervisor Role", "Domain": "Fraud - Payment VPL", "Organization Unit": "VPL"},
+    {"Role": "EIM Supervisor", "Domain": "Fraud - Payment VPL", "Organization Unit": "VPL"},
+    {"Role": "SNA_search_search", "Domain": "Fraud - Payment VPL", "Organization Unit": "VPL"},
+    {"Role": "Queue Supervisor", "Domain": "Fraud - Payment VPL", "Organization Unit": "VPL"},
+    {"Role": "Queue Subscriber", "Domain": "Fraud - Payment VPL", "Organization Unit": "VPL"},
+    {"Role": "Workflow Rules Supervisor", "Domain": "Fraud - Payment VPL", "Organization Unit": "VPL"},
+    {"Role": "VISA VPL Sanctions Manager Role", "Domain": "Fraud - Payment VPL", "Organization Unit": "VPL"}
+  ],
+  "VPL QA/QC Group": [
+    {"Role": "VISA EIM Case QA Role", "Domain": "WLM", "Organization Unit": "VPL"},
+    {"Role": "VISA VPL Sanctions QA Role", "Domain": "WLM", "Organization Unit": "VPL"},
+    {"Role": "SNA_search_search", "Domain": "WLM", "Organization Unit": "VPL"},
+    {"Role": "Queue Subscriber", "Domain": "WLM", "Organization Unit": "VPL"},
+    {"Role": "VISA VPL Sanctions Read Only Role", "Domain": "WLM", "Organization Unit": "VPL"},
+    {"Role": "VISA EIM Case QA Role", "Domain": "Fraud - Payment VPL", "Organization Unit": "VPL"},
+    {"Role": "VISA VPL Sanctions QA Role", "Domain": "Fraud - Payment VPL", "Organization Unit": "VPL"},
+    {"Role": "SNA_search_search", "Domain": "Fraud - Payment VPL", "Organization Unit": "VPL"},
+    {"Role": "Queue Subscriber", "Domain": "Fraud - Payment VPL", "Organization Unit": "VPL"},
+    {"Role": "VISA VPL Sanctions Read Only Role", "Domain": "Fraud - Payment VPL", "Organization Unit": "VPL"}
+  ],
+  "VPL Read Only Group": [
+    {"Role": "EIM Associated Party Read Only", "Domain": "WLM", "Organization Unit": "VPL"},
+    {"Role": "SNA_search_search", "Domain": "WLM", "Organization Unit": "VPL"},
+    {"Role": "VISA VPL Sanctions Read Only Role", "Domain": "WLM", "Organization Unit": "VPL"},
+    {"Role": "EIM Associated Party Read Only", "Domain": "Fraud - Payment VPL", "Organization Unit": "VPL"},
+    {"Role": "SNA_search_search", "Domain": "Fraud - Payment VPL", "Organization Unit": "VPL"},
+    {"Role": "VISA VPL Sanctions Read Only Role", "Domain": "Fraud - Payment VPL", "Organization Unit": "VPL"}
+  ],
+  "VPL Business Administrator Group": [
+    {"Role": "Command and Control Report Builder", "Domain": "Top Level", "Organization Unit": "Group"},
+    {"Role": "VISA VPL Business Administrator Role", "Domain": "Top Level", "Organization Unit": "Group"}
+  ]
+}

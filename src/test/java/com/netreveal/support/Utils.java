@@ -1,5 +1,7 @@
 package com.netreveal.support;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.frameworkium.core.ui.pages.BasePage;
 import com.ibm.msg.client.jms.JmsConnectionFactory;
 import com.ibm.msg.client.jms.JmsFactoryFactory;
@@ -22,8 +24,10 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.sql.Timestamp;
 import java.text.ParseException;
@@ -282,6 +286,22 @@ public class Utils extends BasePage<Utils> {
         waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor));
     }
 
+    public void moveToAndClickActionForElement(WebElement element) {
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
+        Actions action = new Actions(driver);
+        try {
+            Thread.sleep(500);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        action.moveToElement(element).perform();
+        action.click().perform();
+    }
+
+    public void scrollTillLast() {
+        ((JavascriptExecutor) driver).executeScript("window.scrollTo(0, document.body.scrollHeight);");
+    }
+
     public void callScreen(String menuOption) {
         List<String> menuPath = new ArrayList<String>(Arrays.asList(menuOption.split("->")));
         String lastElementXpath = "//nav//li[contains(.,\'" + menuPath.get(0) + "\')]";
@@ -327,6 +347,11 @@ public class Utils extends BasePage<Utils> {
         Actions action = new Actions(driver);
         action.moveToElement(element).perform();
         waits.waitForElementToBeClickable(menuElementToWaitFor);
+    }
+
+    public void hoverActionForElement(WebElement element) {
+        Actions action = new Actions(driver);
+        action.moveToElement(element).perform();
     }
 
     public String findMessage(String fileName, String messageToFind, String searchType) throws Throwable {
@@ -566,8 +591,12 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void filterResultsByColumnAndValue(String columnName, String filterValue) {
+        String alertSearchResultsTable = "//table[contains(@id,'AlertsSearchResults')]";
+        waits.waitForElementVisibility(By.xpath(alertSearchResultsTable));
         waitForTableProcessingToFinish();
         WebElement filter = driver.findElement(By.xpath("//input[@title='" + columnName + "']"));
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].scrollIntoView(true);", filter);
         filter.clear();
         filter.sendKeys(filterValue + Keys.ENTER);
         waitForTableProcessingToFinish();
@@ -936,5 +965,36 @@ public class Utils extends BasePage<Utils> {
     public void clickUsingJavascript(WebElement element) {
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].click();", element);
+    }
+
+    public String getTextFromElement(By locator) {
+        try {
+            waits.waitForElementVisibility(locator);
+            WebElement element = driver.findElement(locator);
+            return element.getText();
+        } catch (NoSuchElementException e) {
+            Assert.fail(String.format("Element with locator %s was not found", locator.toString()));
+            return null;
+        }
+    }
+
+    public static JsonNode getJsonFromFile(String filePath) throws IOException {
+        ObjectMapper mapper = new ObjectMapper();
+        return mapper.readTree(new File(filePath));
+    }
+
+    public String getLastNonEmptyLineFromFile(String relativePath) throws IOException {
+        Path p = Paths.get(System.getProperty("user.dir"), relativePath);
+        if (!Files.exists(p)) {
+            throw new IOException("File does not exist: " + p.toAbsolutePath());
+        }
+        List<String> lines = Files.readAllLines(p, StandardCharsets.UTF_8);
+        for (int i = 1; i <= lines.size(); i++) {
+            String line = lines.get(i).trim();
+            if (!line.isEmpty()) {
+                return line;
+            }
+        }
+        throw new IOException("No non-empty lines found in file: " + p.toAbsolutePath());
     }
 }

@@ -29,6 +29,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
     private WebElement typeSubTypeSelect;
 
+    @FindBy(xpath = "//input[@title='Type/Sub-Type']//following-sibling::button")
+    private WebElement subTypeSelect;
+
     @FindBy(xpath = "(//td[contains(@class,'STATUS')])[1]")
     private WebElement firstCaseStatus;
 
@@ -50,6 +53,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')][not(preceding-sibling::"
             + "td[contains(@class,'ROW_LOCK')]/img)]/a)[1]")
     private WebElement firstAvailableCaseName;
+
+    @FindBy(xpath = "(//tr[td[contains(@class,'cell_sys_sm_field_configuration_valid') and normalize-space()='Yes']]/td[contains(@class,'cell_sys_sm_field_configuration_id')]/a)[1]")
+    private WebElement firstActiveConfiguration;
 
     @FindBy(xpath = "//input[contains(@id,'CreatedDate__FROM')]")
     private WebElement dateFrom;
@@ -167,6 +173,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
             + "//td[contains(concat(' ',normalize-space(@class),' '),'CASE_NAME')]/a)[1]")
     private WebElement firstNotLockedCase;
 
+    @FindBy(xpath = "//div//tbody//td[@class=' SOURCE_PAYM_NUM']")
+    private List<WebElement> paymentIds;
+
     public void openSupplementaryAttributesSection() {
         supplementaryAttributesLabel.click();
     }
@@ -181,6 +190,56 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         String path = "//select[contains(@id,'DOMAIN_ID')]/option[contains(text(),\"" + typeSubtype + "\")]";
         waits.waitForElementToBeClickable(By.xpath(path));
         utils.chooseValueFromSelectDropdown(typeSubTypeSelect, typeSubtype);
+    }
+
+    public void selectSubtype(String typeSubtype) {
+        waits.waitForElementToBeClickable(subTypeSelect);
+        utils.moveToAndClickActionForElement(subTypeSelect);
+        String path = "//input[@title='Type/Sub-Type']//following-sibling::ul//li//a[text()=\"" + typeSubtype + "\"]";
+        waits.waitForElementToBeClickable(driver.findElement(By.xpath(path)));
+        utils.moveToAndClickActionForElement(driver.findElement(By.xpath(path)));
+    }
+
+    public void selectSubtypeType() {
+        String actualPaymentId = scenarioDataContainer.getValue("paymentId");
+
+        for (WebElement paymentId : paymentIds) {
+            String idValue = paymentId.getText();
+            if (idValue != null && !idValue.trim().isEmpty() && idValue.contains(actualPaymentId)) {
+                try {
+                    WebElement alertIdElement = paymentId.findElement(By.xpath("//preceding-sibling::td[@class=' ALERT_IDENTIFIER']//a"));
+                    String alertId = alertIdElement.getText();
+                    if (alertId != null && !alertId.trim().isEmpty() && alertId.startsWith("PF_")) {
+                        alertIdElement = paymentId.findElement(By.xpath("//preceding-sibling::td[@class=' ALERT_IDENTIFIER']//a"));
+                        alertIdElement.click();
+                    }
+                } catch (Exception e) {
+                    continue;
+                }
+            }
+        }
+    }
+
+    public boolean isRelatedAlertWithSamePaymentIdPresent() {
+        String actualPaymentId = scenarioDataContainer.getValue("paymentId");
+        if (paymentIds.isEmpty()) {
+            return false;
+        }
+        for (WebElement paymentId : paymentIds) {
+            String idValue = paymentId.getText();
+            if (idValue != null && !idValue.trim().isEmpty() && idValue.contains(actualPaymentId)) {
+                try {
+                    WebElement alertIdElement = paymentId.findElement(By.xpath("//ancestor::tr//td[contains(@class, 'ALERT_IDENTIFIER sorting_1')]"));
+                    String alertId = alertIdElement.getText();
+                    if (alertId != null && !alertId.trim().isEmpty() && (alertId.contains("WER") || alertId.contains("PF_"))) {
+                        return true;
+                    }
+                } catch (Exception e) {
+                    continue;
+                }
+            }
+        }
+        return false;
     }
 
     public void fillCaseName(String caseNameValue) {
@@ -255,6 +314,10 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void clickOnFirstCaseName() {
         waits.waitForElementToBeClickableAndClick(firstAvailableCaseName);
+    }
+
+    public void clickOnFirstConfiguration() {
+        waits.waitForElementToBeClickableAndClick(firstActiveConfiguration);
     }
 
     public void selectAssignment(String assignment) {

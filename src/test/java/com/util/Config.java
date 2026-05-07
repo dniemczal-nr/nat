@@ -65,7 +65,7 @@ public class Config {
         }
         return value;
     }
-    
+
     public static String getProperty(String s) {
         return getProperty(s, false);
     }
@@ -168,6 +168,10 @@ public class Config {
         return getEnvironmentFolderPath() + sRealTimeMessagesFolderPath;
     }
 
+    public static String getCaasMessagesFolderPath() {
+        return sCaasMessagesFolderPath;
+    }
+
     public static String getStandardListsFolderPath() {
         return getEnvironmentFolderPath() + sStandardListsFolderPath;
     }
@@ -264,6 +268,14 @@ public class Config {
         return getProperty(sRestApiPassword, false);
     }
 
+    public static String getRestCaasApiLoginName() {
+        return getProperty(sRestCaasApiLoginName, false);
+    }
+
+    public static String getRestCaasApiPassword() {
+        return getProperty(sRestCaasApiPassword, false);
+    }
+
     public static String getRestApiEnvironment() {
         return getProperty(sRestApiPassword, false);
     }
@@ -275,6 +287,15 @@ public class Config {
 
     public static String getRestApiUrlToProcessRtMessage() {
         return getProperty(sRestApiUrlToProcessRtMessage, false);
+    }
+
+    public static String getRestCaasApiUrlToGetToken() {
+        return getProperty(sRestCaasApiUrlToGetToken, false);
+
+    }
+
+    public static String getRestCaasApiUrlToProcessRtMessage() {
+        return getProperty(sRestCaasApiUrlToProcessRtMessage, false);
     }
 
     public static String getAppHostName() {

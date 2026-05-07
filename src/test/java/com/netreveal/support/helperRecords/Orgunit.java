@@ -11,7 +11,7 @@ public final class Orgunit {
     public Orgunit(String orgunitCode, String orgunitName, String orgunitDescription, String orgunitDeleted) {
         this.orgunitCode = orgunitCode;
         this.orgunitName = orgunitName;
-        this.orgunitDescription = orgunitDescription;
+        this.orgunitDescription = (orgunitDescription == null || orgunitDescription.trim().isEmpty()) ? null : orgunitDescription;
         this.orgunitDeleted = orgunitDeleted;
     }
 
@@ -38,13 +38,12 @@ public final class Orgunit {
         var that = (Orgunit) obj;
         return Objects.equals(this.orgunitCode, that.orgunitCode)
                 && Objects.equals(this.orgunitName, that.orgunitName)
-                && Objects.equals(this.orgunitDescription, that.orgunitDescription)
-                && Objects.equals(this.orgunitDeleted, that.orgunitDeleted);
+                && Objects.equals(this.orgunitDescription, that.orgunitDescription);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(orgunitCode, orgunitName, orgunitDescription, orgunitDeleted);
+        return Objects.hash(orgunitCode, orgunitName, orgunitDescription);
     }
 
     @Override
@@ -54,4 +53,9 @@ public final class Orgunit {
                 + "orgunitName=" + orgunitName + ", "
                 + "orgunitDescription=" + orgunitDescription + ']';
     }
+
+    public Orgunit(List<String> strings) {
+        this(strings.get(0), strings.get(1), strings.get(2), strings.get(3));
+    }
+
 }

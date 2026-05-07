@@ -1,0 +1,36 @@
+#mvn clean verify -Dcucumber.filter.tags=@LiveMonitoringDetectionNegative -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true "-Dmaven.surefire.debug=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.xcompiler=NONE" -Dapplication.environment=visa_azureqa3
+
+@Visa_Regression @Visa_WlmEntityScreeningDetection
+Feature: Validate alert is not creating for B2BC Entity Screening Tests detection test scenario
+
+  Scenario Outline: Validate wlm Entity screening detection for fields "<inputName>", "<inputNationality>", "<inputCountry>" and "<inputIdNumber>" is working as expected for valid "<matchData>" for "<jiraId>"
+    Given I prepare request for entity screening detection:
+      | fieldName        | expectedValue      |
+      | inputName        | <inputName>        |
+      | inputCountry     | <inputCountry>     |
+      | inputNationality | <inputNationality> |
+      | inputIdNumber    | <inputIdNumber>    |
+    When I send post request to caas API endpoint
+    Then I validate status code is "200"
+    Given I open NetReveal Environment
+    When I log into NetReveal as "test_b2bc_sm_01"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field     | value      |
+      | Date From | 01/02/2026 |
+    And I filter the results by "Payment ID" column with "" value for WLM
+    Then I assert no alert should be displayed on the alert search page
+    Examples:
+      | jiraId     | inputName                 | inputCountry | inputNationality | inputIdNumber |
+      | VSAML-2466 | JAV                       | USK          | ZZ               | 212646        |
+      | VSAML-2467 | John A. Doe J.D.          | USK          | ZZ               | 212646        |
+      | VSAML-2469 | JAVEDA                    | U            | R                | 101           |
+      | VSAML-2475 | Cesar K                   | USA          | ZZ               | 10000000000   |
+      | VSAML-2476 | XXX                       | XXXX         | ZZ               | 1345121       |
+      | VSAML-2477 | 13451                     | USA          | ZZ               | 13451         |
+      | VSAML-2477 | Anthony CENCY             | USA          | ZZ               | 10000000000   |
+      | VSAML-2484 | Deneez SooRGUT            | TR           | TR               | 548-91-5411   |
+      | VSAML-2485 | XXX                       | USK          | ZZ               | 212646        |
+      | VSAML-2486 | XXX                       | UU           | ZZ               | 121212        |
+      | VSAML-2487 | VEEktor Aych EMELIANENKO  | GB           | GB               | 100000000000  |

@@ -1,0 +1,32 @@
+#mvn clean verify -Dtags="@Negative_Scenario" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
+
+#@Negative_Scenario @Visa_Regression @WFA_SINGLE @JIRA-VSAML-877
+Feature: Verify maker checker negative test case for Entity alert workflow
+
+  Background:
+    Given  I created a entity alert using caas api with following details:
+      | fieldName        | expectedValue      |
+      | inputName        | Michael DANILOVICH |
+      | inputCountry     | ZZ                 |
+      | inputNationality | ZZ                 |
+      | inputIdNumber    | 10000000000        |
+    Given I open NetReveal Environment
+    When I log into NetReveal as "test_b2bc_sm_01"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field     | value      |
+      | Date From | 01/01/2000 |
+    And I filter results by "Payment ID" column with "" value
+    And I select the first available alert on My Alerts Page
+    And I select key action "False Positive" on Alert Details Page
+    And I search and select for "" user in "B2BC Sanctions Manager Group" group on the Search EIM User Page
+    And I fill the comment, reason and hit save on "Sanction List Name Match - Alert Escalated" and Comment screen
+
+  Scenario: Verify maker checker Notification error msg come when same user mover alert from  2nd level Review to closed,closed with issue and entity rejected
+    When I select all matches tab on alert detail page
+    And I perform an outcome action with outcome value "Close name match and country mismatch" if required
+    And   I navigate and attach document on Alert Details Page if document attach is required "true"
+    And  I select key action "Close" on Alert Details Page
+    Then  I assert that maker checker notification is coming on Alert Details Page
+    And I verify all soft asserts

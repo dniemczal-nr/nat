@@ -50,6 +50,9 @@ public class AdHocLookupPage extends CommonNetRevealPage<AdHocLookupPage> {
     @FindBy(xpath = "//input[@name='storeAlert'][@value='TRUE']//following-sibling::label[text()='Yes']")
     private WebElement storeAlertYes;
 
+    @FindBy(xpath = "//span[@class='cs-icon cs-icon-delete']")
+    private WebElement closeButtonOnAlertIdPopup;
+
     public static AdHocLookupPage initAdHocLookupPage() {
         return new AdHocLookupPage().get();
     }
@@ -63,12 +66,19 @@ public class AdHocLookupPage extends CommonNetRevealPage<AdHocLookupPage> {
     public void enterValuesToDataSourceFields(Map<String, String> map) {
         By xpath;
         for (Map.Entry<String, String> entry : map.entrySet()) {
-            if (!entry.getKey().equals("field")) {
-                xpath = By.xpath("//input[@name = '" + entry.getKey() + "']");
+            String key = entry.getKey();
+            if (!key.equals("field")) {
+                if (key.equals("Processing Group"))
+                {
+                    key = "PG_ID";
+                } else if (key.equals("Data Source")) {
+                    key = "DS_ID";
+                }
+                xpath = By.xpath("//input[@name = '" + key + "']");
                 try {
                     utils.fillTextField(driver.findElement(xpath), entry.getValue());
                 } catch (NoSuchElementException e) {
-                    selectValueFromDataSourceField(entry.getKey(), entry.getValue());
+                    selectValueFromDataSourceField(key, entry.getValue());
                 }
             }
         }
@@ -89,6 +99,7 @@ public class AdHocLookupPage extends CommonNetRevealPage<AdHocLookupPage> {
         waits.waitForElementToBeClickable(dataSourceDropdown);
         utils.chooseValueFromSelectDropdown(dataSourceDropdown, dataSourceName);
         waits.waitForElementToBeClickableAndClick(changeDataSourceButton);
+        waits.waitForElementToBeClickable(changeDataSourceButton);
     }
 
     public void changeProcessingGroupTo(String processingGroupName) {
@@ -188,5 +199,9 @@ public class AdHocLookupPage extends CommonNetRevealPage<AdHocLookupPage> {
 
     public boolean isAlertLinkVisibleOnListOfAlertsPopup() {
         return utils.isElementPresent(linkToAlertFromPopup);
+    }
+
+    public void closeAlertIdPopUp() {
+        waits.waitForElementToBeClickableAndClick(closeButtonOnAlertIdPopup);
     }
 }

@@ -2,6 +2,7 @@ package com.netreveal.support;
 
 import com.netreveal.support.pages.AlertCheckEntry;
 import com.netreveal.support.pages.User;
+import io.restassured.response.Response;
 
 import java.util.*;
 
@@ -27,6 +28,7 @@ public class ScenarioDataContainer {
     private Map<String, Map<String, String>> mapOfMaps = new HashMap<>();
     private Map<String, String> map = new LinkedHashMap<>();
     private StringBuilder testFinalMessage = new StringBuilder();
+    private Map<String, Response> responseContainer = new HashMap<>();
 
     public void putValue(String key, String value) {
         Thread currentThread = Thread.currentThread();
@@ -96,5 +98,26 @@ public class ScenarioDataContainer {
 
     public List<String> getList(String listName) {
         return listContainer.get(listName);
+    }
+
+    public void putRestAssuredResponse(String key, Response response) {
+        responseContainer.put(key, response);
+    }
+
+    public Response getRestAssuredResponse(String key) {
+        return responseContainer.get(key);
+    }
+
+    public void clear() {
+        valueContainer.clear();
+        mapsContainer.clear();
+        listContainer.clear();
+        userList.clear();
+        alertCheckEntryList.clear();
+        listOfMaps.clear();
+        mapOfMaps.clear();
+        map.clear();
+        testFinalMessage.setLength(0);
+        responseContainer.clear();
     }
 }

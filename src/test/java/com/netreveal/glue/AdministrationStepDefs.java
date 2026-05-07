@@ -9,9 +9,12 @@ import com.netreveal.support.*;
 import com.netreveal.support.helperRecords.*;
 import com.netreveal.support.pages.*;
 import com.util.*;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.*;
 
 import java.util.*;
+import java.util.stream.Collectors;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import static com.google.common.truth.Truth.*;
 
@@ -24,6 +27,7 @@ public class AdministrationStepDefs {
     private UsersPage usersPage;
     private ImportConfigurationPage importConfigurationPage;
     private JobSchedulesPage jobSchedulesPage;
+    private RolesPage rolesPage;
 
     @When("I search group {string} on Groups Page")
     public void iSearchGroupOnGroupPage(String expectedGroupName) {
@@ -148,5 +152,91 @@ public class AdministrationStepDefs {
         } else {
             assertThat(actualDomain).isEqualTo(expectedDomain);
         }
+    }
+
+    @Then("I check for presence of the following Parent OrgUnits on edit orgUnit screen")
+    public void verifyParentOrgUnits(DataTable dataTable) {
+        OrganisationalUnitsPage.initOrganisationalUnitsPage().verifyParentOrgUnitsTable(dataTable.asLists(String.class));
+    }
+
+    @Then("I check for presence of the following Child OrgUnits on edit orgUnit screen")
+    public void verifyChildOrgUnits(DataTable dataTable) {
+        OrganisationalUnitsPage.initOrganisationalUnitsPage().verifyChildOrgUnitsTable(dataTable.asLists(String.class));
+    }
+
+    @Then("I verify that the Edit Organization Unit has the following properties")
+    public void verifyOrgUnitProperties(List<List<String>> orgUnitDefinition) {
+        Orgunit expectedOrgUnit = new Orgunit(orgUnitDefinition.get(0));
+        var editOrgUnitpage = EditOrgUnitPage.initEditOrgUnitPage();
+        Orgunit actualorgunit = editOrgUnitpage.getOrgUnitInformation();
+        assertThat(actualorgunit).isEqualTo(expectedOrgUnit);
+    }
+
+    @When("^I search for role \"(.*)\" on Roles Page$")
+    public void iSearchRoleOnRolesPage(String roleName) {
+        rolesPage = RolesPage.initRolesPage();
+        rolesPage.searchRoleWithName(roleName);
+    }
+
+    @When("^I select a role with name: \"(.*)\" on Roles Page$")
+    public void iSelectRoleWithNameOnRolesPage(String roleName) {
+        rolesPage = RolesPage.initRolesPage();
+        rolesPage.selectRoleWithName(roleName);
+    }
+
+    @Then("^Validate Assigned permissions exactly match with expected permissions for role: \"(.*)\"$")
+    public void validateAssignedPermissions(String role) {
+        rolesPage = RolesPage.initRolesPage();
+
+        String filePath;
+        if (role.contains("B2BC")) {
+            filePath = "./testFiles/rbac/visaB2bcRoleToPermissionMapping.json";
+        } else if (role.contains("VPL")) {
+            filePath = "./testFiles/rbac/visaVplRoleToPermissionMapping.json";
+        } else {
+            throw new IllegalArgumentException("Following role does not belong to either VPL or B2BC: " + role);
+        }
+
+        List<String> expectedPermissions = RolesPermissionReader.getPermissionsForRole(role,filePath);
+        List<String> actualPermissions = rolesPage.getAssignedPermissions();
+
+        List<String> normalizedExpectedPermissions = expectedPermissions.stream()
+                .map(p -> p.trim().toLowerCase().replaceFirst("^/",""))
+                .collect(Collectors.toList());
+
+        List<String> normalizedActualPermissions = actualPermissions.stream()
+                .map(p -> p.trim().toLowerCase().replaceFirst("^/",""))
+                .collect(Collectors.toList());
+
+        assertThat(normalizedActualPermissions)
+                .as("Assigned permissions do not match expected permissions for role: " + role)
+                .containsExactlyInAnyOrderElementsOf(normalizedExpectedPermissions);
+    }
+
+    @When("^I navigate to \"(.*)\" tab in Group Details Page$")
+    public void iNavigateToTabInGroupDetails(String tabName) {
+        groupsPage = GroupsPage.initGroupsPage();
+        groupsPage.selectTabInGroupDetails(tabName);
+    }
+
+    @Then("^Validate Assigned Role, Domain and Organization Unit combination exactly matches with expected for group: \"(.*)\"$")
+    public void validateAssignedGroupRoles(String groupName) {
+        groupsPage = GroupsPage.initGroupsPage();
+
+        String filePath;
+        if (groupName.contains("B2BC")) {
+            filePath = "./testFiles/rbac/visaB2bcGroupsToRolesMapping.json";
+        } else if (groupName.contains("VPL")) {
+            filePath = "./testFiles/rbac/visaVplGroupsToRolesMapping.json";
+        } else {
+            throw new IllegalArgumentException("Following group does not belong to either VPL or B2BC: " + groupName);
+        }
+
+        List<GroupToRoleMapping> expectedMappings = GroupRolesReader.getRolesForGroup(groupName, filePath);
+        List<GroupToRoleMapping> actualMappings = groupsPage.getActualGroupToRoleMappings();
+
+        assertThat(actualMappings)
+                .as("Assigned Role, Domain and Organization Unit combinations do not match expected for group: " + groupName)
+                .containsExactlyInAnyOrderElementsOf(expectedMappings);
     }
 }

@@ -1,24 +1,39 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.*;
+import com.netreveal.pages.menuItems.watchlistManager.AdHocLookupPage;
 import com.netreveal.support.*;
 import com.netreveal.support.helperRecords.*;
 import com.netreveal.support.pages.*;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.*;
 import io.qameta.allure.Step;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import com.netreveal.support.*;
+import org.testng.Assert;
+import org.testng.asserts.SoftAssert;
 
 import java.util.*;
 import java.util.stream.*;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.netreveal.support.helperRecords.EntityB2BCListCheckDetails.LIST_CHECKS;
+import static com.netreveal.support.helperRecords.PaymentB2BCListCheckDetails.PAYMENT_B2BC_DATA_SOURCE_CONDITIONS;
+import static com.netreveal.support.helperRecords.PaymentB2BCListCheckDetails.PAYMENT_B2BC_LIST_CHECKS;
 import static com.util.Config.getLoginURL;
 
 public class StepDefs {
-    private CommonNetRevealPage commonNetRevealPage;
+    private CommonNetRevealPage<?> commonNetRevealPage;
     private HomePage homePage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
     private SimpleSupport simpleSupport;
+    private AdHocLookupPage adHocLookupPage;
+    private Utils utils = new Utils();
+    private Waits waits = new Waits();
+    protected WebDriver driver;
+    private ScenarioDataContainer scenarioDataContainer;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -106,7 +121,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that menu item: \"(.*)\" \"(.*)\" available$")
-    public void iAssertThatMenuItemAvailable(String menuItem, String isOrIsNotAvailable) {
+    public void iAssertThatMenuItemAvailable(String menuItem, String isOrIsNotAvailable) throws InterruptedException {
         if (isOrIsNotAvailable.startsWith("is not")) {
             assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isFalse();
         } else {
@@ -131,6 +146,60 @@ public class StepDefs {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
     }
 
+    @When("I click on import button on Detection List Page")
+    public void iClickOnImportButtonOnDetectionListPage() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.clickImportButton();
+    }
+
+    @When("I click on export button on Detection List Page")
+    public void iClickOnExportButtonOnDetectionListPage() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.clickExportButton();
+    }
+
+    @When("I click on add a new row button on Detection List Page")
+    public void iClickOnAddNewRowButtonOnDetectionListPage() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.clickAddRowButton();
+    }
+
+    @When("I click on edit row button of first row on Detection List Page")
+    public void iClickOnEditFirstRowButtonOnDetectionListPage() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.clickEditButtonFirstRow();
+    }
+
+    @When("I clck on first cell on Detection List Page")
+    public void iClickFirstCellOnDetectionListPage() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.clickEditFirstCell();
+    }
+
+    @When("I clck on second cell on Detection List Page")
+    public void iClickSecondCellOnDetectionListPage() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.clickEditSecondCell();
+    }
+
+    @When("I clck on third cell on Detection List Page")
+    public void iClickThirdCellOnDetectionListPage() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.clickEditThirdCell();
+    }
+
+    @When("I clck on fourth cell on Detection List Page")
+    public void iClickFourthCellOnDetectionListPage() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.clickEditFourthCell();
+    }
+
+    @When("I clck on Yes button on confirmation Page")
+    public void iClickYesOnConfirmationPage() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.clickYesButton();
+    }
+
     @Then("I compare the actual menu items with expected")
     public void iCompareTheActualMenuItemsWithExpected(List<List<String>> givenMenuItems) {
 
@@ -148,4 +217,123 @@ public class StepDefs {
         boolean areUnexpectedAbsent = menuHelper.checkForMenuItemsAbsence(unexpectedMenuItemsSet);
         assertThat(areExpectedPresent && areUnexpectedAbsent).isTrue();
     }
+
+    @When("^I perform the complete NetReveal alert creation process using adhoc lookup with the following fields:$")
+    public void iPerformCompleteNetRevealProcess(DataTable dataTable) throws Throwable {
+        simpleSupport = new SimpleSupport();
+        homePage = HomePage.initHomePage();
+        mainMenuPage = MainMenuPage.initMainMenuPage();
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        if (scenarioDataContainer.getValue("adhocAlertId") == null) {
+            mainMenuPage.goToMainMenuSection();
+            commonNetRevealPage = mainMenuPage.goToPage("Watchlist Manager->Ad hoc Lookup");
+            Map<String, String> fieldsValue = dataTable.asMap(String.class, String.class);
+            adHocLookupPage.changeProcessingGroupTo(fieldsValue.get("Processing Group"));
+            adHocLookupPage.changeDataSourceTo(fieldsValue.get("Data Source"));
+            adHocLookupPage.enterValuesToDataSourceFields(fieldsValue);
+            adHocLookupPage.selectStoreAlertOptionAndPerform("Yes");
+            adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
+            assertThat(adHocLookupPage.getNumberOfCreatedAlerts()).isGreaterThan(0);
+            adHocLookupPage.openFirstGeneratedAlertPopUp();
+            By locator = By.xpath("//td[contains(@class, 'AlertsListPopUp_AlertIdentifier')]/a");
+            String text = utils.getTextFromElement(locator);
+            scenarioDataContainer.putValue("adhocAlertId", text);
+            adHocLookupPage.closeAlertIdPopUp();
+
+        }
+    }
+
+    @When("^I perform the complete alert creation for \"(.*)\" alerts using adhoc lookup with the following fields:$")
+    public void iPerformCompleteNetRevealAlertGenerationProcessMultipleAlerts(String numberofalerts, DataTable dataTable) throws Throwable {
+        simpleSupport = new SimpleSupport();
+        homePage = HomePage.initHomePage();
+        mainMenuPage = MainMenuPage.initMainMenuPage();
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> adhocAlertIds = scenarioDataContainer.getList("adhocAlertIds");
+        if (adhocAlertIds == null) {
+            adhocAlertIds = new ArrayList<>();
+            for (int i = 0; i < Integer.parseInt(numberofalerts); i++) {
+                mainMenuPage.goToMainMenuSection();
+                commonNetRevealPage = mainMenuPage.goToPage("Watchlist Manager->Ad hoc Lookup");
+                Map<String, String> fieldsValue = dataTable.asMap(String.class, String.class);
+                adHocLookupPage.changeProcessingGroupTo(fieldsValue.get("Processing Group"));
+                adHocLookupPage.changeDataSourceTo(fieldsValue.get("Data Source"));
+                adHocLookupPage.enterValuesToDataSourceFields(fieldsValue);
+                adHocLookupPage.selectStoreAlertOptionAndPerform("Yes");
+                adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
+                assertThat(adHocLookupPage.getNumberOfCreatedAlerts()).isGreaterThan(0);
+                adHocLookupPage.openFirstGeneratedAlertPopUp();
+                By locator = By.xpath("//td[contains(@class, 'AlertsListPopUp_AlertIdentifier')]/a");
+                String text = utils.getTextFromElement(locator);
+                adhocAlertIds.add(text);
+            }
+            scenarioDataContainer.putList("adhocAlertIds", adhocAlertIds);
+            System.out.println("adhocAlertIds: " + adhocAlertIds);
+            scenarioDataContainer.putValue("alertStatus", "Ready");
+            // Added code for closing the alert id popup, so that we can logout
+            By popupContainerCloseButton = By.xpath("//button[@title='Close']");
+            waits.waitForElementToBeClickableAndClick(popupContainerCloseButton);
+        }
+    }
+
+    @Then("I assert that the detection check name contains {string}")
+    public void iAssertThatTheDetectionCHeckNameContain(String title) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.getDetectionCheckName()).contains(title);
+    }
+
+    @Then("I assert that data source have following detection rules")
+    public void iAssertThatDataSourceHaveFollowingDetectionRules(DataTable dataTable) {
+        List<String> expectedRules = dataTable.asList(String.class);
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        List<String> actualRules = commonNetRevealPage.getAllDetectionCheckRuleName();
+        Assert.assertEquals(actualRules,expectedRules);
+
+    }
+
+    @Then("I assert that for each detection rule check Detail,data source conditions is expected")
+    public void iAssertThatDetectionMangerPageIsAsExpectedForEntityB2bc() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        SoftAssert softAssert = new SoftAssert();
+        String keywords = "None|Test|Reason 2|Reason 3|Sanction|PEP|Adverse Media|ASOP|Other";
+        String regex = "Check Reason:(?:\\s*(?:" + keywords + "))*";
+        List<String> actualRules = commonNetRevealPage.getAllDetectionCheckRuleName();
+        for (String actualRule : actualRules) {
+            commonNetRevealPage.clickOnDetectionCheckRuleName(actualRule);
+            String expectedCheckName = commonNetRevealPage.getWlmDetectionCheckName();
+            String actualDataSourceCondition = commonNetRevealPage.getDataSourceConditions();
+            String actualListCheck = commonNetRevealPage.getListCheckConditions().replaceAll(regex, "").trim();
+            String expectedListCheck = LIST_CHECKS.get(actualRule);
+            softAssert.assertEquals(expectedCheckName, actualRule);
+            softAssert.assertEquals(actualListCheck, expectedListCheck, actualRule);
+            softAssert.assertEquals(actualDataSourceCondition, EntityB2BCListCheckDetails.RULE_TO_CONDITION.get(actualRule), actualRule);
+            commonNetRevealPage.clickBackButton();
+        }
+        softAssert.assertAll();
+    }
+
+    @Then("I assert that for each detection rule check Detail,data source conditions for payment b2bc is expected")
+    public void iAssertThatDetectionMangerPageIsAsExpectedForPaymentB2bc() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        SoftAssert softAssert = new SoftAssert();
+        String keywords = "None|Test|Reason 2|Reason 3|Sanction|PEP|Adverse Media|ASOP|Other";
+        String regex = "Check Reason:(?:\\s*(?:" + keywords + "))*";
+        List<String> actualRules = commonNetRevealPage.getAllDetectionCheckRuleName();
+        for (String actualRule : actualRules) {
+            commonNetRevealPage.clickOnDetectionCheckRuleName(actualRule);
+            String expectedCheckName = commonNetRevealPage.getWlmDetectionCheckName();
+            String actualDataSourceCondition = commonNetRevealPage.getDataSourceConditions();
+            String actualListCheck = commonNetRevealPage.getListCheckConditions().replaceAll(regex, "").trim();
+            String expectedListCheck = PAYMENT_B2BC_LIST_CHECKS.get(actualRule);
+            String expectedDataSourceCondition = PAYMENT_B2BC_DATA_SOURCE_CONDITIONS.get(actualRule);
+            softAssert.assertEquals(expectedCheckName, actualRule);
+            softAssert.assertEquals(actualListCheck, expectedListCheck, actualRule);
+            softAssert.assertEquals(actualDataSourceCondition, expectedDataSourceCondition, actualRule);
+            commonNetRevealPage.clickBackButton();
+        }
+        softAssert.assertAll();
+    }
+
 }

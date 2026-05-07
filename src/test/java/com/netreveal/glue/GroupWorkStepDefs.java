@@ -1,18 +1,19 @@
 package com.netreveal.glue;
 
+import com.netreveal.ErrorMessages;
 import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.menuItems.groupWork.*;
+import com.netreveal.pages.menuItems.myWork.myNotifications.InboxPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.DisclosureDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
-import com.netreveal.support.ScenarioDataContainer;
-import com.netreveal.support.SimpleSupport;
-import com.netreveal.support.Utils;
+import com.netreveal.support.*;
 import io.cucumber.datatable.DataTable;
-import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
+import io.cucumber.java.en.*;
+import org.openqa.selenium.*;
 import org.testng.Assert;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -30,8 +31,10 @@ public class GroupWorkStepDefs {
     private SimpleSupport simpleSupport;
     private Utils utils;
     private AllScreeningBatchesPage allScreeningBatchesPage;
+    public Waits waits;
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private DisclosureDetailsPage disclosureDetailsPage;
+    private StepDefs stepDefs;
 
     private FintracStrHomePage fintracStrHomePage;
 
@@ -50,6 +53,13 @@ public class GroupWorkStepDefs {
     @When("I am searching default alerts")
     public void iAmSearchingDefaultAlerts() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickSearch();
+    }
+
+    @When("I am searching for all alerts created today")
+    public void iAmSearchingAllTodayAlerts() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectCreatedBetweenFromToday();
         allAlertsPage.clickSearch();
     }
 
@@ -164,6 +174,42 @@ public class GroupWorkStepDefs {
         simpleSupport.setAllAlerts(list);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillWlmViewSearchCriteria(simpleSupport.getAllAlerts(), list);
+        allAlertsPage.clickSearch();
+    }
+
+    @When("^I am providing and submitting a search criteria in Generic view on All Alerts:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaInGenericViewOnAllAlerts(DataTable dataTable) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.changeSearchView("Generic");
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAllAlerts(list);
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillWlmViewSearchCriteria(simpleSupport.getAllAlerts(), list);
+        allAlertsPage.collapseSupplementaryAttributesLabel();
+        allAlertsPage.clickSearch();
+    }
+
+    @When("I am providing and submitting a search criteria in on All Alerts with view type {string}")
+    public void iAmProvidingAndSubmittingASearchCriteriaInViewTypeOnAllAlerts(String viewType,DataTable dataTable) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.changeSearchView(viewType);
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAllAlerts(list);
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillFraudPaymentViewSearchCriteria(simpleSupport.getAllAlerts(), list);
+        allAlertsPage.clickSearch();
+    }
+
+
+    @When("I am providing and submitting a search criteria in Fraud-Payment view on All Alerts:")
+    public void iAmProvidingAndSubmittingASearchCriteriaInFraudPaymentViewOnAllAlerts(DataTable dataTable) {
+        final String viewType = "Fraud - Payment";
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.changeSearchView(viewType);
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        // Fraud - Payment is non-WLM: use generic All Alerts field filling allAlertsPage.fillAllAlertsFields(list);
         allAlertsPage.clickSearch();
     }
 
@@ -302,6 +348,24 @@ public class GroupWorkStepDefs {
         allCasesPage.clickSearch();
     }
 
+    @When("^I filter results by \"(.*)\" in typeSubType dropdown$")
+    public void iFilterResultsByInTypeSubTypeDropDown(String typeSubtype) {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.selectSubtype(typeSubtype);
+    }
+
+    @When("^I filter the results by \"(.*)\" in typeSubType dropdown$")
+    public void iFilterTheResultsByInTypeSubTypeDropDown() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.selectSubtypeType();
+    }
+
+    @Then("^I assert the presence of related alert with same payment Id$")
+    public void iAssertThePresenceOfRelatedAlertWithSamePaymentId() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        Assert.assertTrue(allCasesPage.isRelatedAlertWithSamePaymentIdPresent());
+    }
+
     @When("^I am clicking on Assign To Me text to assign Case on All Cases Page")
     public void iAmClickingOnAssignToMeTextToAssignCaseOnAllCasesPage() {
         allCasesPage.assignToMeCase();
@@ -317,6 +381,12 @@ public class GroupWorkStepDefs {
     public void iClickOnFirstCaseNameToSeeCaseDetailsOnAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.clickOnFirstCaseName();
+    }
+
+    @When("^I click on first production configuration to see shared list on Configuration Detail Page$")
+    public void iClickOnFirstProductionConfigurationToSeeSharedList() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.clickOnFirstConfiguration();
     }
 
     @When("^I select the first not locked Case on All Cases Page$")
@@ -359,8 +429,14 @@ public class GroupWorkStepDefs {
         allAlertsPage.selectFirstAvailableAlert();
     }
 
+    @When("^I click on the first available alert on All Alerts Page$")
+    public void iClickTheFirstAvailableAlertOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickOnFirstAvailableAlert();
+    }
+
     @When("^I will remember First Available Alert Id on All Alerts Page$")
-    public void iwillRememberFirstAvailableAlertIdOnAllAlertsPage() {
+    public void iWillRememberFirstAvailableAlertIdOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.getFirstAvailableAlertId();
     }
@@ -386,7 +462,224 @@ public class GroupWorkStepDefs {
     @When("^I filter results by \"(.*)\" column with \"(.*)\" value$")
     public void iFilterResultsByColumnWithValue(String columnName, String filterValue) {
         Utils utils = new Utils();
-        utils.filterResultsByColumnAndValue(columnName, filterValue);
+        if (columnName.equals("Alert Identifier") && filterValue.isEmpty()) {
+            utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("adhocAlertId"));
+        } else if (columnName.equals("Payment ID") && filterValue.isEmpty()) {
+            utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("paymentId"));
+        } else {
+            utils.filterResultsByColumnAndValue(columnName, filterValue);
+        }
+    }
+
+    @When("^I filter the results by \"(.*)\" column with \"(.*)\" value$")
+    public void iFilterTheResultsByColumnWithValue(String columnName, String filterValue) {
+        Utils utils = new Utils();
+        int retryCount = 0;
+        int maxRetries = 4;
+
+        while (retryCount < maxRetries) {
+            try {
+                if (columnName.equals("Alert Identifier") && filterValue.isEmpty()) {
+                    utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("adhocAlertId"));
+                } else if (columnName.equals("Payment ID") && filterValue.isEmpty()) {
+                    utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("paymentId"));
+                    if (allAlertsPage.isTableEmpty()) {
+                        throw new NoSuchElementException("Try again to filter result");
+                    } else {
+                        break;
+                    }
+                } else {
+                    utils.filterResultsByColumnAndValue(columnName, filterValue);
+                }
+            } catch (Exception e) {
+                retryCount++;
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+        }
+    }
+
+
+    @When("^I filter the results by \"(.*)\" column with \"(.*)\" value for WLM$")
+    public void iFilterTheResultsByColumnWithValueForWlm(String columnName, String filterValue) {
+        Utils utils = new Utils();
+        int retryCount = 0;
+        int maxRetries = 4;
+
+        while (retryCount < maxRetries) {
+            try {
+                if (columnName.equals("Alert Identifier") && filterValue.isEmpty()) {
+                    utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("adhocAlertId"));
+                } else if (columnName.equals("Payment ID") && filterValue.isEmpty()) {
+                    utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("paymentId"));
+                    if (allAlertsPage.isTableEmpty()) {
+                        throw new NoSuchElementException("Try again to filter result");
+                    } else {
+                        break;
+                    }
+                } else {
+                    utils.filterResultsByColumnAndValue(columnName, filterValue);
+                }
+            } catch (Exception e) {
+                retryCount++;
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+        }
+    }
+
+    @When("^I filter the results by \"(.*)\" column with \"(.*)\" value from file for WLM$")
+    public void iFilterTheResultsByColumnWithValueFromFileForWlm(String columnName, String filterValue) {
+        Utils utils = new Utils();
+        int retryCount = 0;
+        int maxRetries = 4;
+
+        while (retryCount < maxRetries) {
+            try {
+                if (columnName.equals("Payment ID") && filterValue.isEmpty()) {
+                    String paymentIdFromFile = utils.getLastNonEmptyLineFromFile("testFiles/detactionRequest/entity_payment_ids.txt");
+                    utils.filterResultsByColumnAndValue(columnName, paymentIdFromFile);
+                    if (allAlertsPage.isTableEmpty()) {
+                        throw new NoSuchElementException("Try again to filter result");
+                    } else {
+                        break;
+                    }
+                }
+            } catch (Exception e) {
+                retryCount++;
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+        }
+    }
+
+    @When("^I select multiple Alerts raised by Mass Action on All Alerts$")
+    public void iSelectMultipleAlertsRaisedByMassActionOnAllAlerts() {
+        selectMultipleAlertsGeneric("adhocAlertIds");
+    }
+
+    private void selectMultipleAlertsGeneric(String listName) {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> alertIds = scenarioDataContainer.getList(listName);
+        allAlertsPage.sortAlertIdentifierColumnDescending();
+        for (String alertId : alertIds) {
+            allAlertsPage.selectSpecificAlertIdCheckboxes("//td[contains(@class,\"ALERT_IDENTIFIER\")]/a[contains(@title,\"" + alertId + "\")]/parent::*/parent::*/td[1]/label");
+        }
+    }
+
+    @When("^I select multiple alerts for mass action on All Alerts Page$")
+    public void iSelectMultipleAlertsForMassActionOnAllAlertsPage() {
+        selectMultipleAlertsGeneric("alertIds");
+    }
+
+    @When("^I click on Attach new Notes to Selected Alerts$")
+    public void iClickOnAttachNewNotesToSelectedAlerts() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickAddNoteButton();
+        allAlertsPage.fillRequiredToAddNoteFields();
+        allAlertsPage.clickSaveNote();
+    }
+
+    @Then("^I assert for warning when saving Attach new Notes option without providing any Notes$")
+    public void iAssertWarningMessageForNotes() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickAddNoteButton();
+        allAlertsPage.clickSaveNote();
+        assertThat(allAlertsPage.getTextFromWarningForNotes()).matches(ErrorMessages.EMPTY_NOTES_WARNING);
+    }
+
+    @When("^I click on send notification for selected alerts$")
+    public void iClickOnSendNotificationForSelectedAlerts() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.sendNotification();
+    }
+
+    @Then("^I assert for warning when clicking on send button without providing any Notification message$")
+    public void iAssertWarningWhenClickOnSendButtonWithoutProvidingAnyNotificationMessage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickOnSendButton();
+        assertThat(allAlertsPage.getTextFromWarningForNotification()).matches(ErrorMessages.NOTIFICATION_MANDATORY);
+    }
+
+    @When("^I enter text on Send Notification screen$")
+    public void iEnterTextOnSendNotificationScreen() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.enterNotificationText("testNotification");
+        allAlertsPage.clickOnSendButton();
+    }
+
+    @And("^I click on new notification received$")
+    public void iClickOnNewNotificationReceived() {
+        InboxPage inboxPage = InboxPage.initInboxPage();
+        inboxPage.newNotificationReceived();
+    }
+
+    @Then("I assert that new notification is received status is changed to {string}")
+    public void iAssertNewNotificationStatusIsChanged(String status) {
+        InboxPage inboxPage = InboxPage.initInboxPage();
+        inboxPage.clickOnNewNotificationInbox();
+        assertThat(inboxPage.getNotificationText().equalsIgnoreCase(status)).isTrue();
+    }
+
+    @When("^I click on create new task for selected alerts$")
+    public void iClickOnCreateNewTaskForSelectedAlerts() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.createNewTask();
+    }
+
+    @Then("^I assert for warning when saving Task without providing description and due date$")
+    public void iAssertForWarningWhenSavingTaskWithoutProvidingDescriptionAndDueDate() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.saveTask();
+        assertThat(allAlertsPage.getTextFromWarningForTask()).matches(ErrorMessages.EMPTY_TASK_WARNING);
+    }
+
+    @When("^I provide Description, Due Date, Reminder as \"(.*)\" and Priority as \"(.*)\" then hit on Save$")
+    public void iProvideDescriptionAndDueDateAlsoReminderAndPriorityThenHitOnSave(String reminder, String priority) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.taskDescField();
+        allAlertsPage.taskDueDateField();
+        allAlertsPage.selectDatePickerDoneButton();
+        allAlertsPage.selectReminder(reminder);
+        allAlertsPage.selectPriority(priority);
+        allAlertsPage.saveTask();
+    }
+
+    @Then("I assert that Alert statuses are \"(.*)\" on All Alerts Page after Mass Action$")
+    public void iAssertAlertStatusOnAllAlertsPageAfterMassAction(String status) {
+        assertAlertStatusAfterMassActionGeneric(status, "adhocAlertIds");
+    }
+
+    private void assertAlertStatusAfterMassActionGeneric(String status, String listName) {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> alertIds = scenarioDataContainer.getList(listName);
+        for (String alertId : alertIds) {
+            allAlertsPage.validateSpecificAlertIdStatus("//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(@title,'" + alertId + "')]/parent::*/parent::*/td[contains(text(),'" + status + "')]");
+        }
+    }
+
+    @Then("I assert that Alert statuses are \"(.*)\" on All Alerts Page after Mass Action for Payment Fraud$")
+    public void iAssertAlertStatusOnAllAlertsPageAfterMassActionForPaymentFraud(String status) {
+        assertAlertStatusAfterMassActionGeneric(status, "alertIds");
+    }
+
+    @When("^I click appropriate Mass Action for \"(.*)\" and \"(.*)\" on All Alerts$")
+    public void iClickAppropriateMassActionOnAllAlerts(String Organization, String AlertType) {
+        allAlertsPage.clickMenuToSelectAppropriateMassAction(Organization, AlertType);
+    }
+
+    @When("^I enter Mass Action details \"(.*)\" \"(.*)\" and \"(.*)\" on All Alerts$")
+    public void iEnterMassActionDetailsOnAllAlerts(String Action, String Reason, String Comments) {
+        allAlertsPage.enterMassActionDetails(Action, Reason, Comments);
     }
 
     @When("^I am searching for alerts in status \"(.*)\", and type \"(.*)\" on All Alerts Page$")
@@ -1330,6 +1623,15 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectRememberedCustomer();
     }
 
+    @When("^I link Customer To current Alert in Customers tab on Alert Details Page$")
+    public void iLinkCustomerToCurrentAlertInCustomersTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickLinkCustomerToAlertArrow();
+        alertDetailsManualPage.findCustomerById("%C%");
+        alertDetailsManualPage.getFirstAvailableCustomerName();
+        alertDetailsManualPage.selectFirstAvailableCustomer();
+    }
+
     @When("^I navigate to \"(.*)\" Tab in Entities Tab on Alert Details Page$")
     public void iNavigateToTabInEntitiesTabOnAlertDetailsPage(String tabName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1627,6 +1929,64 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSave();
     }
 
+    @When("I navigate and attach document on Alert Details Page if document attach is required {string}")
+    public void iAttachDocumentOnAlertDetailsPage(String isDocumentAttach) {
+        if (isDocumentAttach.equalsIgnoreCase("true")) {
+            iNavigateToTabOnTfAlertDetailsPage("Documents");
+            iAttachDocumentOnAlertDetailsPage();
+        }
+    }
+
+    @When("I navigate and attach document on Alert Details Page for payment screening if document attach is required {string}")
+    public void iAttachDocumentOnpaymentScreenAlertDetailsPage(String isDocumentAttach) {
+        if (isDocumentAttach.equalsIgnoreCase("true")) {
+            iNavigateToTabOnTfAlertDetailsPage("Attached Files");
+            iAttachDocumentOnAlertDetailsPage();
+        }
+    }
+
+    @When("I navigate and attach document to alerts for mass action if document attach is required {string}")
+    public void iAttachDocumentForMassAction(String isDocumentAttach) {
+        if (isDocumentAttach.equalsIgnoreCase("true")) {
+            attachDocumentForMassGeneric("adhocAlertIds", "Documents", "WLM");
+        }
+    }
+
+    private void attachDocumentForMassGeneric(String listName, String tabName, String alertType) {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> adhocAlertIds = scenarioDataContainer.getList(listName);
+        Utils utils = new Utils();
+        for (String alertId : adhocAlertIds) {
+            utils.filterResultsByColumnAndValue("Alert Identifier", alertId);
+            iSelectTheFirstAvailableAlertOnAllAlertsPage();
+            if (alertType.equalsIgnoreCase("Payment Fraud")) {
+                alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+                alertDetailsManualPage.navigateToSpecifiedTabInContentTab(tabName);
+                iAttachDocumentOnAlertDetailsPage();
+                comeBackToAllAlertsPage();
+            } else {
+                iNavigateToTabOnTfAlertDetailsPage(tabName);
+                iAttachDocumentOnAlertDetailsPage();
+            }
+            comeBackToAllAlertsPage();
+        }
+        allAlertsPage.clearFiltersFromMatchingAlertsTable();
+    }
+
+    @When("I navigate and attach document to alerts for mass action on payment fraud if document attach is required {string}")
+    public void iAttachDocumentForMassActionOnLiveMonitoring(String isDocumentAttach) {
+        if (isDocumentAttach.equalsIgnoreCase("true")) {
+            attachDocumentForMassGeneric("alertIds", "Attached Files", "Payment Fraud");
+        }
+    }
+
+    @When("I navigate and attach document to alerts for mass action on WLM Payment Screening if document attach is required {string}")
+    public void iAttachDocumentForMassActionOnPaymentScreening(String isDocumentAttach) {
+        if (isDocumentAttach.equalsIgnoreCase("true")) {
+            attachDocumentForMassGeneric("adhocAlertIds", "Attached Files", "WLM");
+        }
+    }
+
     @When("^I attach document with name \"(.*)\" on Alert Details Page$")
     public void iAttachDocumentWithNameOnAlertDetailsPage(String fileName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1644,6 +2004,13 @@ public class GroupWorkStepDefs {
     public void iAssertThatRememberedDocumentIsPresentOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isRememberedDocumentPresentOnAlertPage()).isTrue();
+    }
+
+    @Then("I assert that remembered document is present on Alert Details Page if {string} is true")
+    public void iAssertThatRememberedDocumentIsPresentOnAlertDetailsPage(String isDocumentAttach) {
+        if (isDocumentAttach.equalsIgnoreCase("true")) {
+            iAssertThatRememberedDocumentIsPresentOnAlertDetailsPage();
+        }
     }
 
     @When("^I assign case to user \"(.*)\" \\(mass action\\) with reason \"(.*)\" on All Cases Page$")
@@ -1993,7 +2360,23 @@ public class GroupWorkStepDefs {
     @When("I select key action {string} on Alert Details Page")
     public void iSelectKeyActionOnAlertDetailsPage(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.selectWlmAlertKeyAction(keyAction);
+        if (keyAction.contains("->")) {
+            String[] keyActions = keyAction.split("->");
+            alertDetailsManualPage.selectWlmAlertKeyAction(keyActions[0].trim());
+        } else {
+            alertDetailsManualPage.selectWlmAlertKeyAction(keyAction);
+        }
+    }
+
+    @When("I select key action {string} on Fraud Payment Alert Details Page")
+    public void iSelectKeyActionOnFraudPaymentAlertDetailsPage(String keyAction) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        if (keyAction.contains("->")) {
+            String[] keyActions = keyAction.split("->");
+            alertDetailsManualPage.selectFraudPaymentAlertKeyAction(keyActions[0].trim());
+        } else {
+            alertDetailsManualPage.selectFraudPaymentAlertKeyAction(keyAction);
+        }
     }
 
     @When("I select key action {string} on AML Alert Details Page")
@@ -2499,6 +2882,20 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.searchForUserAndGroupToAssignTo(user, group);
     }
 
+    @When("I search and select for {string} user in {string} group on the Search EIM User Page if user assigned is required {string}")
+    public void iSearchAndSelectForUserInGroupOnTheSearchEimUserPage(String user, String group, String isUserAssignRequired) {
+        if (isUserAssignRequired.equalsIgnoreCase("true")) {
+            iSearchAndSelectForUserInGroupOnTheSearchEimUserPage(user, group);
+        }
+    }
+
+    @When("^I search and select for \"([^\"]*)\" user in \"([^\"]*)\" group on the Search EIM User Page if \"([^\"]*)\" is not null$")
+    public void searchAndSelectUserIfAssignedToNotNull(String user, String group, String assignedTo) {
+        if (assignedTo != null && !assignedTo.trim().isEmpty()) {
+            iSearchAndSelectForUserInGroupOnTheSearchEimUserPage(user, group);
+        }
+    }
+
     @When("I add and save comment on the Reason and Comment page")
     public void iAddAndSaveCommentOnTheReasonAndCommentPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -2558,5 +2955,334 @@ public class GroupWorkStepDefs {
         assertThat(
                 alertDetailsManualPage.isKeyActionAbsentOrNotClickable(keyAction)
         ).isTrue();
+    }
+
+    @When("I perform an outcome action with outcome value {string} if required")
+    public void iNavigateOutComeTabAndPerformOutComeAction(String outcome) {
+        if (!outcome.isEmpty()) {
+            alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+            int nextRow = 1;
+            while (alertDetailsManualPage.isRowDisplayedInAllMatchesTab(Integer.toString(nextRow))) {
+                alertDetailsManualPage.selectSpecifiedCheckboxInAllMatchesTab(Integer.toString(nextRow));
+                nextRow++;
+            }
+            alertDetailsManualPage.clickOutcomeInAllMatchesTab();
+            alertDetailsManualPage.selectOutcomeInOutcomeWindow(outcome);
+            alertDetailsManualPage.clickSaveOutcome();
+        }
+    }
+
+    @And("I perform an outcome action with outcome value {string} if required for the payment screening alerts")
+    public void iNavigateOutComeTabAndPerformOutComeActionForPaymentScreenings(String outcome) {
+        if (!outcome.isEmpty()) {
+            alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+            int nextRow = 1;
+            alertDetailsManualPage.isRowDisplayedInPSAllMatchesTab(Integer.toString(nextRow));
+            alertDetailsManualPage.selectSpecifiedCheckboxInPSAllMatchesTab(Integer.toString(nextRow));
+            alertDetailsManualPage.clickPaymentScreeningOutcomeInAllMatchesTab();
+            alertDetailsManualPage.selectOutcomeInpaymentScreenOutcomeWindow(outcome);
+            alertDetailsManualPage.clickSaveOutcomeBtnPaymentScreen();
+        }
+    }
+
+    @Then("I assert that maker checker notification is coming on Alert Details Page")
+    public void iAssertMakerCheckerNotification() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        SoftAssertManager.getInstance().assertEqual(alertDetailsManualPage.getMakerCheckerNotificationText(), "WRN_001 - Maker-Checker principle: you cannot execute this action.");
+    }
+
+    @When("I select all matches tab on alert detail page")
+    public void iSelectAllMatchesTabOnAlertDetailPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOnAllMatchesTabOnAlertDetailPage();
+    }
+
+    @When("I select all matches tab on payment screen alert detail page")
+    public void iSelectAllMatchesTabOnPaymentScreenAlertDetailPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOnAllMatchesTabOnPaymentScreenAlertDetailPage();
+    }
+
+    @Then("I verify all soft asserts")
+    public void softAssertVerification() {
+        SoftAssertManager.getInstance().assertAll();
+    }
+
+    private void changeAlertStatusGeneric(String listName, String alertType, String fromStatus, String toStatus, DataTable dataTable) {
+        if (alertType.equalsIgnoreCase("Payment Fraud")) {
+            iAssertAlertStatusOnAllAlertsPageAfterMassActionForPaymentFraud(fromStatus);
+        } else {
+            iAssertAlertStatusOnAllAlertsPageAfterMassAction(fromStatus);
+        }
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> alertIds = scenarioDataContainer.getList(listName);
+        Map<String, String> data = dataTable.asMap(String.class, String.class);
+        String IsMakerFor2ndLevel = data.get("Is Maker For 2nd Level");
+        if (IsMakerFor2ndLevel.equalsIgnoreCase("true")) {
+            stepDefs = new StepDefs();
+            stepDefs.iLogOut();
+            String secondUser = data.get("Second User");
+            stepDefs.iLogIntoNetRevealAs(secondUser);
+            stepDefs.iAmOnMainMenu();
+            stepDefs.iOpenMenuItem("Group Work->All Alerts");
+            iChangeSearchViewToOnAllAlertsPage("Generic");
+            iAmSearchingDefaultAlerts();
+        }
+        for (String alertId : alertIds) {
+            Utils utils = new Utils();
+            utils.filterResultsByColumnAndValue("Alert Identifier", alertId);
+            iSelectTheFirstAvailableAlertOnAllAlertsPage();
+            String outcome = data.get("Outcome");
+            if (outcome != null && !outcome.isBlank()) {
+                if (alertType.equals("Payment Screening")) {
+                    iNavigateOutComeTabAndPerformOutComeActionForPaymentScreenings(outcome);
+                } else {
+                    iNavigateOutComeTabAndPerformOutComeAction(outcome);
+                }
+            }
+            String isDocumentRequired = data.get("Is Document Required");
+            if (isDocumentRequired.equalsIgnoreCase("true")) {
+                if (alertType.equals("Payment Screening")) {
+                    iNavigateToTabOnTfAlertDetailsPage("Attached Files");
+                    iAttachDocumentOnAlertDetailsPage();
+                } else if (alertType.equals("Payment Fraud")) {
+                    alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+                    alertDetailsManualPage.navigateToSpecifiedTabInContentTab("Attached Files");
+                    iAttachDocumentOnAlertDetailsPage();
+                    comeBackToAllAlertsPage();
+                } else {
+                    iNavigateToTabOnTfAlertDetailsPage("Documents");
+                    iAttachDocumentOnAlertDetailsPage();
+                }
+            }
+            if (alertType.equalsIgnoreCase("Payment Fraud")) {
+                iSelectKeyActionOnFraudPaymentAlertDetailsPage(toStatus);
+            } else {
+                iSelectKeyActionOnAlertDetailsPage(toStatus);
+            }
+            allAlertsPage = AllAlertsPage.initAllAlertsPage();
+            allAlertsPage.provideActionComment();
+            comeBackToAllAlertsPage();
+        }
+        allAlertsPage.clearFiltersFromMatchingAlertsTable();
+    }
+
+    @When("^I change alert status from \"2nd Level Review\" to \"([^\"]*)\" on Alert Details page$")
+    public void changeAlertStatus(String toStatus, DataTable dataTable) {
+        changeAlertStatusGeneric("adhocAlertIds", "", "2nd Level Review", toStatus, dataTable);
+    }
+
+    @When("^I change alert status from \"2nd Level Review\" to \"([^\"]*)\" on Alert Details page for PF LM Alerts$")
+    public void changeAlertStatusPfAlert(String toStatus, DataTable dataTable) {
+        changeAlertStatusGeneric("alertIds", "Payment Fraud", "2nd Level Review", toStatus, dataTable);
+    }
+
+    @When("^I change alert status from \"Ready\" to \"Source Rejected/Recalled\" on Alert Details page for PF LM Alerts$")
+    public void changeAlertStatusPfAlertReadyToSourceRejected(DataTable dataTable) {
+        changeAlertStatusGeneric("alertIds", "Payment Fraud", "Ready", "Source Rejected/Recalled", dataTable);
+    }
+
+    @When("^I change alert status from \"2nd Level Review\" to \"([^\"]*)\" on Payment Screening Alert Details page$")
+    public void changeAlertStatusPaymentScreening(String toStatus, DataTable dataTable) {
+        changeAlertStatusGeneric("adhocAlertIds", "Payment Screening", "2nd Level Review", toStatus, dataTable);
+    }
+
+    @When("^I change alert status from \"RFI Raised\" to \"([^\"]*)\" on Payment Screening Alert Details page$")
+    public void changeAlertStatusFromRFIRaised(String toStatus, DataTable dataTable) {
+        changeAlertStatusGeneric("adhocAlertIds", "Payment Screening", "RFI Raised", toStatus, dataTable);
+    }
+
+    private void iPerformMassAlertTransitionGeneric(String type, String fromStatus, String toStatus, DataTable dataTable) {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        String alertStatus = scenarioDataContainer.getValue("alertStatus");
+        if (alertStatus.equalsIgnoreCase(fromStatus)) {
+            Map<String, String> data = dataTable.asMap(String.class, String.class);
+            String Organization = data.get("Organization");
+            String AlertType = data.get("Alert Type");
+            allAlertsPage = AllAlertsPage.initAllAlertsPage();
+            allAlertsPage.clickMenuToSelectAppropriateMassAction(Organization, AlertType);
+            String action = toStatus + " Mass";
+            String reason = data.get("Reason");
+            String comment = "Automated Test - " + fromStatus + " to " + toStatus + " Mass";
+            iEnterMassActionDetailsOnAllAlerts(action, reason, comment);
+            if (type.equalsIgnoreCase("Payment Fraud")) {
+                iAssertAlertStatusOnAllAlertsPageAfterMassActionForPaymentFraud(toStatus);
+            } else {
+                iAssertAlertStatusOnAllAlertsPageAfterMassAction(toStatus);
+            }
+            scenarioDataContainer.putValue("alertStatus", toStatus);
+        }
+    }
+
+    @When("I perform \"Ready\" to \"2nd Level Review\" mass action on selected alerts")
+    public void iPerformReadyTo2ndLevelReviewMassActionOnSelectedAlerts(DataTable dataTable) {
+        iPerformMassAlertTransitionGeneric("WLM", "Ready", "2nd Level Review", dataTable);
+    }
+
+    @When("I perform \"Ready\" to \"In Process\" mass action on selected payment fraud alerts")
+    public void iPerformReadyToInProcessMassActionOnSelectedAlerts(DataTable dataTable) {
+        iPerformMassAlertTransitionGeneric("Payment Fraud", "Ready", "In Process", dataTable);
+    }
+
+    @When("I perform \"In Process\" to \"2nd Level Review\" mass action on selected payment fraud alerts")
+    public void iPerformInProcessTo2ndLevelMassActionOnSelectedAlerts(DataTable dataTable) {
+        iPerformMassAlertTransitionGeneric("Payment Fraud", "In Process", "2nd Level Review", dataTable);
+    }
+
+    @When("I perform \"Ready\" to \"RFI Raised\" mass action on selected alerts")
+    public void iPerformReadyToRFIRaisedMassActionOnSelectedAlerts(DataTable dataTable) {
+        iPerformMassAlertTransitionGeneric("WLM", "Ready", "RFI Raised", dataTable);
+    }
+
+    @Then("I should see only alerts of type {string} domain on All Alerts Page")
+    public void iShouldSeeOnlyAlertsOfDomainType(String type) {
+        allAlertsPage.verifyAvailableDomain(type);
+    }
+
+    @Then("I should see only alerts of type {string} orgUnit on All Alerts Page")
+    public void iShouldSeeOnlyAlertsOforgUnitType(String type) {
+        allAlertsPage.verifyAvailableOrgUnit(type);
+    }
+
+    @When("I navigate and attach document on Alert Details Page if document attach is required {string} for live monitoring")
+    public void iAttachDocumentOnAlertDetailsPageForLiveMonitoring(String isDocumentAttach) {
+        if (isDocumentAttach.equalsIgnoreCase("true")) {
+            alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+            alertDetailsManualPage.clickOnSelectDropdownAllMatchesTabOnAlertDetailPage();
+            iAttachDocumentOnAlertDetailsPage();
+        }
+    }
+
+    @Then("I assert that description for a alert is coming as expected {string}")
+    public void iAssertAlertDescriptionPopupMessage(String alertDescriptionMessage) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        alertDescriptionMessage = alertDescriptionMessage + " " + ScenarioDataContainer.getInstance().getValue("paymentId");
+        Assert.assertEquals(allAlertsPage.getAlertDescriptionPopUpMessage(), alertDescriptionMessage);
+    }
+
+    @Then("I assert alert id display on Alert Management tab")
+    public void iAssertAlertIdDisplayOnAlertManagementTab() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.getAlertIdFromMainContent();
+        String actualAlertId = ScenarioDataContainer.getInstance().getValue("alertId");
+        String expectedAlertId = ScenarioDataContainer.getInstance().getValue("adhocAlertId");
+        assertThat(actualAlertId.equalsIgnoreCase(expectedAlertId)).isTrue();
+    }
+
+    @Then("I assert payment Id display in Alert Management tab")
+    public void iAssertPaymentIdDisplayInAlertManagementTab() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        String actualPaymentId = ScenarioDataContainer.getInstance().getValue("paymentId");
+        String expectedPaymentId = alertDetailsManualPage.getPaymentIdValue();
+        Assert.assertTrue(alertDetailsManualPage.isPaymentIdHeaderPresent());
+        Assert.assertEquals(actualPaymentId, expectedPaymentId);
+    }
+
+    @Then("I assert that description for a alert message is coming as expected {string}")
+    public void iAssertAlertDescriptionPopup(String alertDescriptionMessage) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        System.out.println("Expected alert description message: " + alertDescriptionMessage);
+        System.out.println("Actual alert description message: " + allAlertsPage.getAlertDescriptionPopUp());
+        assertThat(allAlertsPage.getAlertDescriptionPopUp().equalsIgnoreCase(alertDescriptionMessage)).isTrue();
+    }
+
+    @Then("I click on Alert Detail header to navigate to Alert Details page")
+    public void iClickOnAlertDetailHeader() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOnAlertDetailHeader();
+    }
+
+    @Then("I click Alert Detail header to navigate to Alert Details page")
+    public void iClickAlertDetailHeader() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickAlertDetailHeader();
+    }
+
+    @Then("I click Alert Management tab to navigate to Alert Details page")
+    public void iClickAlertManagementTab() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickAlertMgmtTab();
+    }
+
+    @Then("I click on Related Alerts tab on Alert Details page")
+    public void iClickOnRelatedAlertsTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOnRelatedAlertTab();
+    }
+
+    @Then("I click on payment Id to navigate to Payment Details page")
+    public void iClickOnPaymentIdToNavigateToPaymentDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOnPaymentId();
+    }
+
+    @Then("I assert payment Id on Payment Details page")
+    public void iAssertPaymentIdToNavigateToPaymentDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        String actualPaymentId = ScenarioDataContainer.getInstance().getValue("paymentId");
+        String expectedPaymentId = alertDetailsManualPage.getPaymentIdValue();
+        Assert.assertEquals(actualPaymentId, expectedPaymentId);
+    }
+
+    @Then("^I assert mass action is not performed and error message is displayed for domain orgunit mismatch for \"(.*)\"$")
+    public void iAssertWarningMessageForOrgunitDomainMassActionMismatch(String domain) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        if (domain.equalsIgnoreCase("SANCTIONS AND PEP")) {
+            assertThat(allAlertsPage.getTextFromWarningForAlerts()).matches(ErrorMessages.domainMismatchWarningEntityScreening);
+        } else if (domain.equalsIgnoreCase("FILTERING TRANSACTIONS")) {
+            assertThat(allAlertsPage.getTextFromWarningForAlerts()).matches(ErrorMessages.domainMismatchWarningPaymentScreening);
+        } else {
+            throw new IllegalArgumentException("Unexpected domain: " + domain);
+        }
+    }
+
+    @Then("^I assert Ready to In Process mass action is not performed and error message is displayed for orgunit mismatch$")
+    public void iAssertWarningMessageForOrgUnitMassActionMismatch() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.getTextFromWarningForAlerts()).matches(ErrorMessages.orgUnitMismatchWarningLmScreening);
+    }
+
+    @When("^I get alert id's for alerts created by caas api for payment fraud$")
+    public void iGetAlertIdsForAlertsCreatedByCaasApiForPaymentFraud() {
+        iAmSearchingAllTodayAlerts();
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> paymentIds = scenarioDataContainer.getList("paymentIds");
+        Utils utils = new Utils();
+        List<String> alertIds = scenarioDataContainer.getList("alertIds");
+        System.out.println(alertIds);
+        if (alertIds == null || alertIds.isEmpty()) {
+            alertIds = new ArrayList<>();
+            for (String paymentId : paymentIds) {
+                int retryCount = 0;
+                int maxRetries = 4;
+                while (retryCount < maxRetries) {
+                    try {
+                        utils.filterResultsByColumnAndValue("Payment ID", paymentId);
+                        if (allAlertsPage.isTableEmpty()) {
+                            throw new NoSuchElementException("Try again to filter result");
+                        } else {
+                            break;
+                        }
+                    } catch (Exception e) {
+                        retryCount++;
+                        try {
+                            Thread.sleep(1000);
+                        } catch (InterruptedException ie) {
+                            Thread.currentThread().interrupt();
+                        }
+                    }
+                }
+                String alertId = allAlertsPage.returnFirstAlertId();
+                alertIds.add(alertId);
+                allAlertsPage.clearFiltersFromMatchingAlertsTable();
+            }
+            scenarioDataContainer.putList("alertIds", alertIds);
+            System.out.println(alertIds);
+        }
+    }
+
+    @When("^I clear filters from Matching Alerts table on All Alerts Page$")
+    public void clearFiltersFromMatchingAlertsTable() {
+        allAlertsPage.clearFiltersFromMatchingAlertsTable();
     }
 }
