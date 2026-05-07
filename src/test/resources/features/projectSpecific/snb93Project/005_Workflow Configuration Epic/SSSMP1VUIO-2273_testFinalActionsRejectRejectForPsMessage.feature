@@ -3,7 +3,7 @@
 @snb_apps_93
 @snb_apps_93_2.04.0
 @SSSMP1VUIO-2273
-#@snb_apps_93_005 <-- Disabled until the full JIRA ticket activities will be done
+@snb_apps_93_005
 
 Feature: SSSMP1VUIO-2273 Test final actions Reject + Reject for PS message (PRE_SCREENING_SEQ-SNB sequence)
 

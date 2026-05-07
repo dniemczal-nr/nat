@@ -76,7 +76,6 @@ Feature: e2e NAT TC (Reject + Release) Second Response on two alerts from the sa
     And I search for the remembered transaction ID in the Message Id field
     And I should see "Open" in the "Response" column
 
-
   #RELEASE SECOND ALERT
     When I clear the message queue "<2nd Response Queue>"
     And I am on Main Menu
@@ -133,6 +132,7 @@ Feature: e2e NAT TC (Reject + Release) Second Response on two alerts from the sa
     And I save the WLM TF response on queue "<2nd Response Queue>"
     And I save the response to file "<Output Path>"
     And I read the checks from the response file and confirm APPROVED for second <value> tags "<Output Path>"
+    Then I am logging out
 
     Examples:
       | XML File                                 | Incoming Queue     | 1st Response Queue | 2nd Response Queue | Output Path                                       | 1st Alert Domain   | 1st Alert Domain Investigator Group   | 1st Alert Domain Supervisor Group   | 2nd Alert Domain | 2nd Alert Domain Investigator Group | 2nd Alert Domain Supervisor Group | Output Path No Response                           |
@@ -256,6 +256,7 @@ Feature: e2e NAT TC (Reject + Release) Second Response on two alerts from the sa
     And I save the WLM TF response on queue "<2nd Response Queue>"
     And I save the response to file "<Output Path>"
     And I read the checks from the response file and confirm APPROVED for second <value> tags "<Output Path>"
+    Then I am logging out
 
     Examples:
       | XML SOAP File                       | 2nd Response Queue | Output Path                                      | 1st Alert Domain | 1st Alert Domain Investigator Group | 1st Alert Domain Supervisor Group | 2nd Alert Domain | 2nd Alert Domain Investigator Group | 2nd Alert Domain Supervisor Group | Output Path No Response                          |

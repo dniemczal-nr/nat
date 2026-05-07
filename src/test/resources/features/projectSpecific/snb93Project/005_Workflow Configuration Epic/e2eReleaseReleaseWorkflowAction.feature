@@ -122,6 +122,7 @@ Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the s
     And I save all WLM TF responses on queue "<2nd Response Queue>"
     And I save all responses to file "<Output Path>"
     And I read the checks from the response file and confirm DISAPPROVED for second <value> tags for unique message Id in file "<Output Path>"
+    Then I am logging out
 
     Examples:
       | XML SOAP File                                 | 2nd Response Queue | Output Path                                       | Output Path No Response                           | 1st Alert Domain   | 1st Alert Domain Investigator Group   | 1st Alert Domain Supervisor Group   | 2nd Alert Domain | 2nd Alert Domain Investigator Group | 2nd Alert Domain Supervisor Group |
@@ -244,6 +245,7 @@ Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the s
     And I save the WLM TF response on queue "<2nd Response Queue>"
     And I save the response to file "<Output Path>"
     And I read the checks from the response file and confirm DISAPPROVED for second <value> tags "<Output Path>"
+    Then I am logging out
 
     Examples:
       | XML File                             | Incoming Queue     | 1st Response Queue | 2nd Response Queue | Output Path                                       | 1st Alert Domain   | 1st Alert Domain Investigator Group   | 1st Alert Domain Supervisor Group   | 2nd Alert Domain | 2nd Alert Domain Investigator Group | 2nd Alert Domain Supervisor Group | Output Path No Response                           |

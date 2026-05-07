@@ -188,8 +188,26 @@ public class StepDefs {
 
         MenuItemHelper menuHelper = MenuItemHelper.initMenuItemHelper();
         CommonNetRevealPage commonPage = CommonNetRevealPage.initCommonNetRevealPage();
-        boolean allPresent = menuHelper.checkForMenuItemsPresence(commonPage, expectedMenuItems);
-        boolean allAbsent = menuHelper.checkForMenuItemsAbsence(commonPage, unexpectedMenuItems);
-        assertThat(allPresent && allAbsent).isTrue();
+
+        // Run BOTH checks fully before asserting - collect all failures
+        List<String> missingItems     = menuHelper.findMissingItems(commonPage, expectedMenuItems);
+        List<String> unexpectedItems  = menuHelper.findUnexpectedItems(commonPage, unexpectedMenuItems);
+
+        boolean passed = missingItems.isEmpty() && unexpectedItems.isEmpty();
+
+        if (!passed) {
+            StringBuilder failureMessage = new StringBuilder("\n=== MENU ITEMS CHECK FAILED ===\n");
+            if (!missingItems.isEmpty()) {
+                failureMessage.append("\n[MISSING - expected to be present (").append(missingItems.size()).append(")]:\n");
+                missingItems.forEach(item -> failureMessage.append("  - ").append(item).append("\n"));
+            }
+            if (!unexpectedItems.isEmpty()) {
+                failureMessage.append("\n[UNEXPECTED - expected to be absent (").append(unexpectedItems.size()).append(")]:\n");
+                unexpectedItems.forEach(item -> failureMessage.append("  + ").append(item).append("\n"));
+            }
+            failureMessage.append("\nTotal failures: ").append(missingItems.size() + unexpectedItems.size());
+            failureMessage.append("\n================================");
+            throw new AssertionError(failureMessage.toString());
+        }
     }
 }
