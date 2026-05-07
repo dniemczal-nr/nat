@@ -6,7 +6,7 @@
 @SSSMP1VUIO-1361
 @snb_apps_93_2.03.0
 @snb_apps_93_006
-
+@rt2
 
 Feature: SSSMP1VUIO-1361-PreScreening Investigator Alert Workflow permissions
 
@@ -14,7 +14,7 @@ Feature: SSSMP1VUIO-1361-PreScreening Investigator Alert Workflow permissions
     Given I open NetReveal Environment
 
   Scenario Outline: Verify if PreScreening Investigator can perform Request Release and Request Reject from Under Investigation and No Response.
-    When I send messages via SOAP API from files and return with "HIT"
+    When I send unique messages via SOAP API from files to RT2 and return with "HIT" and remember transaction IDs
       | PRESCREENING_PRESCRE_TESTDATA_SOAP.xml |
 
     When I log into NetReveal as "<users>"
@@ -178,7 +178,7 @@ Feature: SSSMP1VUIO-1361-PreScreening Investigator Alert Workflow permissions
       | W%     | prescreening_investigator | PreScreening Investigator Group | PreScreening | PreScreening |
 
   Scenario Outline: Verify if PreScreening Investigator can perform Request Information from Under Investigation and No Response, and No response from Information Received.
-    When I send messages via SOAP API from files and return with "HIT"
+    When I send unique messages via SOAP API from files to RT2 and return with "HIT" and remember transaction IDs
       | PRESCREENING_PRESCRE_TESTDATA_SOAP.xml |
 
     When I log into NetReveal as "<users>"
@@ -280,7 +280,7 @@ Feature: SSSMP1VUIO-1361-PreScreening Investigator Alert Workflow permissions
       | W%     | prescreening_investigator | PreScreening | PreScreening Investigator Group | PreScreening |
 
   Scenario Outline: Verify if PreScreening Investigator can perform Request Escalation from Under Investigation and No Response.
-    When I send messages via SOAP API from files and return with "HIT"
+    When I send unique messages via SOAP API from files to RT2 and return with "HIT" and remember transaction IDs
       | PRESCREENING_PRESCRE_TESTDATA_SOAP.xml |
 
     When I log into NetReveal as "<users>"

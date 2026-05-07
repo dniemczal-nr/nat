@@ -5,6 +5,7 @@
 @snb_apps_93_2.3.0
 @SSSMP1VUIO-2446
 @snb_apps_93_002 #moved for daytime issue solution
+@rt2
 
 Feature: SSSMP1VUIO-2446 - Exclusion WF testing for PreScreening
 
@@ -13,7 +14,7 @@ Feature: SSSMP1VUIO-2446 - Exclusion WF testing for PreScreening
 
   Scenario Outline: Create an alert, find the alert and perform Exclude workflow action to the match
 
-    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+    When I send unique messages via SOAP API from files to RT2 and return with "HIT" and remember transaction IDs
       | <XML SOAP Message> |
 #
     #Log into supervisors and continue with remembered Alert ID

@@ -4,7 +4,7 @@
 @snb_apps_93
 @snb_apps_93_1.2.0
 @SSSMP1VUIO-2043
-@snb_apps_93_005
+@snb_apps_93_002 #moved for daytime issue solution
 
 Feature: SSSMP1VUIO-2043-Exclusion WF testing for SWIFT-MT
 
