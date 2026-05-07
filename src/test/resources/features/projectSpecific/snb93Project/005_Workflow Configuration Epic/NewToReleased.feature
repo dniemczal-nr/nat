@@ -6,7 +6,7 @@
 @snb_apps_93
 @snb_apps_93_2.03.0
 @snb_apps_93_005
-@SSSMP1VUIO-e2e1
+@SSSMP1VUIO-e2e
 
   #SNB 1: Workflow for AML/SSU/Compliance SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia,Prescreening (New > Under Investigation > Release Requested > Released)
   #SNB 2: Workflow for AML/SSU/Compliance SWIFT MT, SARIE MT, MoneyGram & QuickPay,NeoIndonesia,Prescreening (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
@@ -80,6 +80,8 @@ Feature: New To Release Workflow Action TC
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
+    Then I am logging out
+
     Examples:
       | XML SOAP File                                  | Queue                | Alert Domain | Alert Domain Investigator Group | Alert Domain Supervisor Group | dataSource   |
       | QUICKPAY_AML_TESTDATA_SOAP_1357_1358.xml       | QPMG.OUT.1           | AML          | AML Investigator Group          | AML Supervisor Group          | QuickPay     |
@@ -169,6 +171,8 @@ Feature: New To Release Workflow Action TC
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
+    Then I am logging out
+
     Examples:
       | XML SOAP File                                  | Queue                | Alert Domain | Alert Domain Investigator Group | Alert Domain Supervisor Group | dataSource   |
       | QUICKPAY_SSU_TESTDATA_SOAP_1357_1358.xml       | QPMG.OUT.1           | SSU          | SSU Investigator Group          | SSU Supervisor Group          | QuickPay     |
@@ -259,6 +263,8 @@ Feature: New To Release Workflow Action TC
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
+    Then I am logging out
+
     Examples:
       | XML SOAP File                                    | Queue                | Alert Domain | Alert Domain Investigator Group | Alert Domain Supervisor Group | dataSource   |
       | QUICKPAY_COMPLIANCE_TESTDATA_SOAP_1357_1358.xml  | QPMG.OUT.1           | Compliance   | Compliance Investigator Group   | Compliance Supervisor Group   | QuickPay     |
@@ -323,6 +329,8 @@ Feature: New To Release Workflow Action TC
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
+    Then I am logging out
+
     Examples:
       | XML SOAP File                                                | Queue                | Alert Domain       | Alert Domain Investigator Group       | Alert Domain Supervisor Group       | dataSource   | user  |
       | QUICKPAY_PAYOPS_TESTDATA_SOAP_1357_1358.xml                  | QPMG.OUT.1           | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | QuickPay     | admin |
@@ -412,6 +420,8 @@ Feature: New To Release Workflow Action TC
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
+    Then I am logging out
+
     Examples:
       | XML SOAP File                                                | Queue                | Alert Domain       | Alert Domain Investigator Group       | Alert Domain Supervisor Group       | dataSource   |
       | QUICKPAY_PAYOPS_TESTDATA_SOAP_1357_1358.xml                  | QPMG.OUT.1           | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | QuickPay     |
@@ -501,6 +511,8 @@ Feature: New To Release Workflow Action TC
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
+    Then I am logging out
+
     Examples:
       | XML SOAP File                                                | Queue                | Alert Domain       | Alert Domain Investigator Group       | Alert Domain Supervisor Group       | dataSource   |
       | QUICKPAY_PAYOPS_TESTDATA_SOAP_1357_1358.xml                  | QPMG.OUT.1           | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | QuickPay     |
@@ -589,6 +601,8 @@ Feature: New To Release Workflow Action TC
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
+    Then I am logging out
+
     Examples:
       | XML SOAP File                                                | Queue                | Alert Domain       | Alert Domain Investigator Group       | Alert Domain Supervisor Group       | dataSource   |
       | QUICKPAY_PAYOPS_TESTDATA_SOAP_1357_1358.xml                  | QPMG.OUT.1           | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | QuickPay     |
@@ -702,6 +716,8 @@ Feature: New To Release Workflow Action TC
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
+    Then I am logging out
+
     Examples:
       | XML SOAP File                                                | Queue                | Alert Domain       | Alert Domain Investigator Group       | Alert Domain Supervisor Group       | dataSource   |
       | QUICKPAY_PAYOPS_TESTDATA_SOAP_1357_1358.xml                  | QPMG.OUT.1           | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | QuickPay     |
@@ -815,6 +831,8 @@ Feature: New To Release Workflow Action TC
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
+    Then I am logging out
+
     Examples:
       | XML SOAP File                                                | Queue                | Alert Domain       | Alert Domain Investigator Group       | Alert Domain Supervisor Group       | dataSource   |
       | QUICKPAY_PAYOPS_TESTDATA_SOAP_1357_1358.xml                  | QPMG.OUT.1           | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | QuickPay     |
@@ -882,6 +900,8 @@ Feature: New To Release Workflow Action TC
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
+    Then I am logging out
+
     Examples:
       | XML SOAP File                      | Queue    | Alert Domain | Alert Domain Investigator Group | Alert Domain Supervisor Group | dataSource   |
       | PRESCREENING_AML_TESTDATA_SOAP.xml | PS.OUT.1 | AML          | AML Investigator Group          | AML Supervisor Group          | PreScreening |
@@ -967,6 +987,8 @@ Feature: New To Release Workflow Action TC
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
+    Then I am logging out
+
     Examples:
       | XML SOAP File                      | Queue    | Alert Domain | Alert Domain Investigator Group | Alert Domain Supervisor Group | dataSource   |
       | PRESCREENING_AML_TESTDATA_SOAP.xml | PS.OUT.1 | AML          | AML Investigator Group          | AML Supervisor Group          | PreScreening |
@@ -1053,6 +1075,8 @@ Feature: New To Release Workflow Action TC
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
+    Then I am logging out
+
     Examples:
       | XML SOAP File                      | Queue    | Alert Domain | Alert Domain Investigator Group | Alert Domain Supervisor Group | dataSource   |
       | PRESCREENING_AML_TESTDATA_SOAP.xml | PS.OUT.1 | AML          | AML Investigator Group          | AML Supervisor Group          | PreScreening |
@@ -1113,6 +1137,8 @@ Feature: New To Release Workflow Action TC
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
+    Then I am logging out
+
     Examples:
       | XML SOAP File                          | Queue    | Alert Domain | Alert Domain Investigator Group | Alert Domain Supervisor Group | dataSource   |
       | PRESCREENING_PRESCRE_TESTDATA_SOAP.xml | PS.OUT.1 | PreScreening | PreScreening Investigator Group | PreScreening Supervisor Group | PreScreening |
@@ -1198,6 +1224,8 @@ Feature: New To Release Workflow Action TC
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
+    Then I am logging out
+
     Examples:
       | XML SOAP File                          | Queue    | Alert Domain | Alert Domain Investigator Group | Alert Domain Supervisor Group | dataSource   |
       | PRESCREENING_PRESCRE_TESTDATA_SOAP.xml | PS.OUT.1 | PreScreening | PreScreening Investigator Group | PreScreening Supervisor Group | PreScreening |
@@ -1283,6 +1311,8 @@ Feature: New To Release Workflow Action TC
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
+    Then I am logging out
+
     Examples:
       | XML SOAP File                          | Queue    | Alert Domain | Alert Domain Investigator Group | Alert Domain Supervisor Group | dataSource   |
       | PRESCREENING_PRESCRE_TESTDATA_SOAP.xml | PS.OUT.1 | PreScreening | PreScreening Investigator Group | PreScreening Supervisor Group | PreScreening |
@@ -1367,6 +1397,8 @@ Feature: New To Release Workflow Action TC
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
+    Then I am logging out
+
     Examples:
       | XML SOAP File                          | Queue    | Alert Domain | Alert Domain Investigator Group | Alert Domain Supervisor Group | dataSource   |
       | PRESCREENING_PRESCRE_TESTDATA_SOAP.xml | PS.OUT.1 | PreScreening | PreScreening Investigator Group | PreScreening Supervisor Group | PreScreening |
@@ -1476,6 +1508,8 @@ Feature: New To Release Workflow Action TC
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
+    Then I am logging out
+
     Examples:
       | XML SOAP File                          | Queue    | Alert Domain | Alert Domain Investigator Group | Alert Domain Supervisor Group | dataSource   |
       | PRESCREENING_PRESCRE_TESTDATA_SOAP.xml | PS.OUT.1 | PreScreening | PreScreening Investigator Group | PreScreening Supervisor Group | PreScreening |
@@ -1585,6 +1619,8 @@ Feature: New To Release Workflow Action TC
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
+    Then I am logging out
+
     Examples:
       | XML SOAP File                          | Queue    | Alert Domain | Alert Domain Investigator Group | Alert Domain Supervisor Group | dataSource   |
       | PRESCREENING_PRESCRE_TESTDATA_SOAP.xml | PS.OUT.1 | PreScreening | PreScreening Investigator Group | PreScreening Supervisor Group | PreScreening |
@@ -1644,6 +1680,8 @@ Feature: New To Release Workflow Action TC
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
+    Then I am logging out
+
     Examples:
       | SVN File                                   | MQ Send Queue      | MQ Response Queue  | Unique Message Reference | dataSource | Alert Domain | Alert Domain Investigator Group | Alert Domain Supervisor Group |
       | SSSMP1VUIO-1359-BankTradeNewToReleased.xml | BTS.TO.SSS.REQUEST | SSS.TO.BTS.INITIAL | BT#1359#1359%            | BankTrade  | AML          | AML Investigator Group          | AML Supervisor Group          |
@@ -1726,6 +1764,8 @@ Feature: New To Release Workflow Action TC
     Then I assert that following from status: "Release Requested" is present on Alert Audit Log page
     Then I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
+    Then I am logging out
+
     Examples:
       | SVN File                                   | MQ Send Queue      | MQ Response Queue  | Unique Message Reference | dataSource | Alert Domain | Alert Domain Investigator Group | Alert Domain Supervisor Group |
       | SSSMP1VUIO-1359-BankTradeNewToReleased.xml | BTS.TO.SSS.REQUEST | SSS.TO.BTS.INITIAL | BT#1359#1359%            | BankTrade  | SSU          | SSU Investigator Group          | SSU Supervisor Group          |
@@ -1809,6 +1849,8 @@ Feature: New To Release Workflow Action TC
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "<Alert Domain>" is present on Alert Audit Log page
+    Then I am logging out
+
     Examples:
       | SVN File                                   | MQ Send Queue      | MQ Response Queue  | Unique Message Reference | dataSource | Alert Domain | Alert Domain Investigator Group | Alert Domain Supervisor Group |
       | SSSMP1VUIO-1359-BankTradeNewToReleased.xml | BTS.TO.SSS.REQUEST | SSS.TO.BTS.INITIAL | BT#1359#1359%            | BankTrade  | Compliance   | Compliance Investigator Group   | Compliance Supervisor Group   |
