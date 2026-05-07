@@ -93,7 +93,7 @@ Feature: 05 TF Alert HO Workflows - 052 - Request information and info received 
       | 0101800_tf_competence_center_manager | Under Investigation L2    |
       | 0101800_tf_l1_analyst_checker        | Block Proposed L2 (M)     |
       | 0101800_tf_l1_analyst_maker          | Block Investigation L2    |
-      | 0101800_tf_l1_supervisor             | Released Proposed L2 (M)  |
+      | 0101800_tf_l1_supervisor             | Release Proposed L2 (M)   |
       | 0101800_tf_l1_analyst_maker          | Assigned                  |
       | 0101800_tf_l1_analyst_checker        | Assigned                  |
       | 0101800_tf_l1_supervisor             | Assigned                  |

@@ -11,7 +11,7 @@ Feature: 05 TF Alert HO Workflows - 023 - Request information and info received 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_smoke
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_02
-  Scenario: Testing Request Information and Info Received on Pending TF alert as admin (permissionless)
+  Scenario: Testing Request Information and Info Received on Assigned TF alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I click on menu button
     And I open menu item: "Group Work->All Alerts"
@@ -19,9 +19,9 @@ Feature: 05 TF Alert HO Workflows - 023 - Request information and info received 
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WS%                    |
+      | Alert ID          | WS%                   |
       | Active/Inactive   | Active                |
-      | Status            | Pending               |
+      | Status            | Assigned              |
       | Organization Unit | Intesa Sanpaolo       |
     And I select the non armament first not locked alert on All Alerts Page
     And I select key action "Request Info Sanctions" on Alert Details Page TF without remembering the alert ID
@@ -40,7 +40,7 @@ Feature: 05 TF Alert HO Workflows - 023 - Request information and info received 
       | Test comment                 |
       | Request Info Sanctions       |
       | System User                  |
-      | Pending                      |
+      | Assigned                     |
       | Pending RFI                  |
       | Further Information Required |
 #        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
@@ -49,7 +49,7 @@ Feature: 05 TF Alert HO Workflows - 023 - Request information and info received 
       | Info Received        |
       | System User          |
       | Pending RFI          |
-      | Pending              |
+      | Assigned             |
       | Information Received |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
@@ -87,7 +87,7 @@ Feature: 05 TF Alert HO Workflows - 023 - Request information and info received 
       | 0101800_tf_competence_center_manager | Under Investigation L2    |
       | 0101800_tf_l1_analyst_checker        | Block Proposed L2 (M)     |
       | 0101800_tf_l1_analyst_maker          | Block Investigation L2    |
-      | 0101800_tf_l1_supervisor             | Released Proposed L2 (M)  |
+      | 0101800_tf_l1_supervisor             | Release Proposed L2 (M)   |
 
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full

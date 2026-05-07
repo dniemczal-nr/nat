@@ -42,7 +42,7 @@ Feature: 05 TF Alert HO Workflows - 017 - Link to Existing Case on Under Investi
     And I select the non armament first not locked alert on All Alerts Page
     And I select key action "Link to Existing Case" on Alert Details Page TF
     And I am searching for all Cases in status "Under Investigation L2" and type "Transaction Filtering" on All Cases Page
-    And I select the first available case on search for cases worfkflow screen
+    And I select the first available case on search for cases workflow screen
     And I verify the reasons available
       | Regrouping of Alerts |
     And I fill the comment, reason and hit save on "Regrouping of Alerts" and Comment screen
@@ -76,7 +76,7 @@ Feature: 05 TF Alert HO Workflows - 017 - Link to Existing Case on Under Investi
     And I select the non armament first not locked alert on All Alerts Page
     And I select key action "Link to Existing Case" on Alert Details Page TF
     And I am searching for all Cases in status "Under Investigation L2" and type "Transaction Filtering" on All Cases Page
-    And I select the first available case on search for cases worfkflow screen
+    And I select the first available case on search for cases workflow screen
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Workflow completion success message is visible on Confirmation page
     And I am going back to current Alert

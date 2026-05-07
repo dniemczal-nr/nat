@@ -3,7 +3,7 @@
 @T3Workflows
 @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan
 @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_041
-Feature: 05 TF Alert IC Workflows - 041 - Assign on any active TF alert
+Feature: 05 TF Alert Workflows - 041 - Assign on any active TF alert
 
   Background:
     Given I open NetReveal Environment
@@ -11,7 +11,7 @@ Feature: 05 TF Alert IC Workflows - 041 - Assign on any active TF alert
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_smoke
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_04
-  Scenario: Testing Assign on Pending TF alert as admin (permissionless)
+  Scenario: Testing Assign on Under Investigation L2 TF alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I click on menu button
     And I open menu item: "Group Work->All Alerts"
@@ -19,9 +19,9 @@ Feature: 05 TF Alert IC Workflows - 041 - Assign on any active TF alert
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WS%                    |
+      | Alert ID          | WS%                   |
       | Active/Inactive   | Active                |
-      | Status            | Pending               |
+      | Status            | Under Investigation L2|
       | Organization Unit | Intesa Sanpaolo       |
     And I select the non armament first not locked alert on All Alerts Page
     And I remember the TF assigned to and assigned by users
@@ -40,12 +40,12 @@ Feature: 05 TF Alert IC Workflows - 041 - Assign on any active TF alert
     And I assert TF alert is assigned to "0101800TF L1 Analyst Maker"
     And I assert TF alert is last updated by "System User"
     And I assert audit log contains the following entries
-      | Test comment         |
-      | Assign               |
-      | System User          |
-      | Pending              |
-      | Pending              |
-      | Investigation Needed |
+      | Test comment              |
+      | Assign                    |
+      | System User               |
+      | Under Investigation L2    |
+      | Under Investigation L2    |
+      | Investigation Needed      |
 #        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
@@ -72,7 +72,6 @@ Feature: 05 TF Alert IC Workflows - 041 - Assign on any active TF alert
 
     Examples:
       | user                                 | status                    |
-      | 0101800_tf_competence_center_manager | New                       |
       | 0101800_tf_l1_supervisor             | Assigned                  |
       | 0101800_tf_qa_team                   | Linked                    |
       | 0101800_tf_qa_team                   | QA Review (WLM TF)        |
@@ -82,8 +81,8 @@ Feature: 05 TF Alert IC Workflows - 041 - Assign on any active TF alert
       | 0101800_tf_l2_fiuac_ho_checker       | Under Investigation L2    |
       | 0101800_tf_l1_analyst_checker        | Block Proposed L2 (M)     |
       | 0101800_tf_l1_analyst_maker          | Block Investigation L2    |
-      | 0101800_tf_l1_supervisor             | Released Proposed L2 (M)  |
-      | 0101800_tf_l2_fiuac_ho_maker         | Pending RFI               |
+      | 0101800_tf_l1_supervisor             | Release Proposed L2 (M)   |
+      | 0101800_tf_competence_center_manager | Pending RFI               |
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_04

@@ -24,6 +24,8 @@ Feature: 05 TF Alert HO Workflows - 020 - Link to Existing Case Mass Action on U
     Then I see successfully created Case on case Details Page
     And I assert that WLM Case Reason value is: "Further Investigation on Case"
 
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_02
   Scenario Outline: Checking if user with permissions can link to existing case an Alert (mass action)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page

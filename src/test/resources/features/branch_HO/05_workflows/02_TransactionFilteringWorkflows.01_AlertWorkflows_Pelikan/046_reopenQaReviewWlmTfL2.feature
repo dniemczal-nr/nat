@@ -42,7 +42,7 @@ Feature: 05 TF Alert HO Workflows - 046 - Reopen on QA Review (WLM TF) (L2) TF a
       | Reopen                    |
       | System User               |
       | QA Review (WLM TF) (L2)   |
-      | To Be Escalated To L2 (S) |
+      | To Be Escalated To L2     |
       |                           |
     And I assert that Workflow completion success message is visible on Alert Details Page
 

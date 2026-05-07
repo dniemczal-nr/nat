@@ -10,7 +10,7 @@ Feature: 05 TF Alert HO Workflows - 033 - Propose Release L2 on Under Investigat
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_smoke
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_03
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_01
   Scenario: Testing Propose Release L2 on Under Investigation L2 alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I click on menu button
@@ -45,7 +45,7 @@ Feature: 05 TF Alert HO Workflows - 033 - Propose Release L2 on Under Investigat
       | Economic Justification              |
       | Schema Identified                   |
       | Other                               |
-    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
+    And I fill the comment, reason and hit save on "Recipient Not identified" and Comment screen
     Then I assert that Alert status is "Release Proposed L2 (M)"
     And I assert TF alert is last updated by "System User"
     And I assert audit log contains the following entries

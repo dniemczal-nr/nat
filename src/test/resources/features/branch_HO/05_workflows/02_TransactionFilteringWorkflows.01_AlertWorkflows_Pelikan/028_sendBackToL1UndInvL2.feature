@@ -37,14 +37,14 @@ Feature: 05 TF Alert HO Workflows - 028 - Send back to L1 on Under Investigation
       | Additional Alert                                  |
       | Other                                             |
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
-    Then I assert that Alert status is "Under Investigation L1"
+    Then I assert that Alert status is "Assigned"
     And I assert TF alert is last updated by "System User"
     And I assert audit log contains the following entries
       | Test comment           |
       | Send back to L1        |
       | System User            |
       | Under Investigation L2 |
-      | Under Investigation L1 |
+      | Assigned               |
       |                        |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
@@ -71,7 +71,7 @@ Feature: 05 TF Alert HO Workflows - 028 - Send back to L1 on Under Investigation
     And I click save in Outcome Window on Alert Details Page TF
     And I select key action "Send back to L1" on Alert Details Page TF without remembering the alert ID
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
-    Then I assert that Alert status is "Under Investigation L1"
+    Then I assert that Alert status is "Assigned"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
