@@ -30,6 +30,10 @@ Feature: [VMNRUPGRX-3558] - When unlinked a transaction from an alert, transacti
 	And I wait here for: "2" seconds
 	And I select and link this transaction in the UI by Transaction ID
 	And I wait here for: "3" seconds
+    Then I click on element with XPath: "//a[@title='Contrib Trx: View']"
+    And I wait here for: "2" seconds
+    Then I click on element with XPath: "//a[@title='Contrib Trx: View']"
+    And I wait here for: "3" seconds
 	And I scroll to element with id: "VMAML_Alert_ContributingTransactions_interactiveListTable"
 	And I wait here for: "2" seconds
 	And I select and unlink this transaction in the UI by Transaction ID
