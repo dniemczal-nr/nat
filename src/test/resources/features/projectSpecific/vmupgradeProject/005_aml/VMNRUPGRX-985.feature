@@ -230,6 +230,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I click button with label: "VMWLM_uAssign_NewAssigned"
     Then I assert that Alert status is "Assigned"
     When I hove over Key Actions button
+    And I wait here for: "2" seconds
     And I click button with label: "VMWLM__uBatchAlertDisprove(Assigned)_v46_EimInt"
     And I select a random value from the dropdown with id "VMWLM_ExcludeReasonCommentKey__EXCLUSION_LIST_ID"
     And I select a random value from the dropdown with id "VMWLM_ExcludeReasonCommentKey__REASON_CODE"
@@ -270,6 +271,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Created Between/From | 01/01/2015 |
       | Active/Inactive      | Inactive   |
       | Status               | Disproved  |
+      |	Source				 | Batch	  |
     And I wait for end of the processing
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
@@ -302,6 +304,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Created Between/From | 01/01/2015 |
       | Active/Inactive      | Active     |
       | Status               | New        |
+      |	Source				 | Batch	  |
     And I wait for end of the processing
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
@@ -355,6 +358,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I click button with label: "VMWLM__uMatchSingleAlert(Assigned)_EimInt"
     Then I assert that Alert status is "Suspected"
     When I hove over Key Actions button
+    And I wait here for: "2" seconds
     And I click button with label: "VMWLM__uQAReview"
     And I click button with label: "Save"
     Then I should see message: "CFG-10059 - There were validation errors, see below."
@@ -452,6 +456,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
+    And I wait here for: "2" seconds
     And I click button with label: "VMWLM__uQAReview"
     And I click button with label: "Save"
     Then I should see message: "CFG-10059 - There were validation errors, see below."
