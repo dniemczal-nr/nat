@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@Visa_Regression @Visa_WFA_S&P&AM @Visa_WFA_MASS @Visa_B2BC @Visa_WLM_ES_Alert_MassAction
+#  @Visa_Regression @Visa_WFA_S&P&AM @Visa_WFA_MASS @Visa_B2BC @Visa_WLM_ES_Alert_MassAction
 Feature: Verify WLM Entity Screening Reopen Alert workflow with Mass Actions
 
   Background:
@@ -17,7 +17,7 @@ Feature: Verify WLM Entity Screening Reopen Alert workflow with Mass Actions
       | subject_name          | Shahabuddin DELAWAR  |
     And I am logging out
 
-  @Outline_WlmEsMass3
+# @Outline_WlmEsMass3
   Scenario Outline: <Jira Id> Verify Alert workflow mass action from "<From Status>" to "<To Status>"
     When I log into NetReveal as "<User>"
     And I am on Main Menu
