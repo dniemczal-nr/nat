@@ -1,0 +1,261 @@
+package com.netreveal.glue;
+
+import com.netreveal.support.DatabaseDataHandler;
+import com.netreveal.support.OddProcessingSupport;
+import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.function.Function;
+
+public class OddReylSteps {
+    private final Logger logger = LogManager.getLogger(this);
+    private final OddProcessingSupport oddProcessingSupport = new OddProcessingSupport();
+    private String customer1;
+    private String customer2;
+
+    @When("I verify that customers with category {string}, status {string} are scored")
+    public void iVerifyThatCustomersWithCategoryStatusAreScored(String category, String status) {
+        String customerScoredQuery = """
+                SELECT count(1)
+                FROM customers c
+                JOIN customer_dynamic cd
+                ON c.customer_id = cd.CUSTOMER_ID
+                WHERE c.CUSTOMER_STATUS_CODE = '%s'
+                AND c.CUSTOMER_CATEGORY_CODE = '%s'
+                AND cd.CALCULATED_SCORE IS NOT NULL
+                """.formatted(status, category);
+        String customerNotScoredQuery = """
+                SELECT count(1)
+                FROM customers c
+                JOIN customer_dynamic cd
+                ON c.customer_id = cd.CUSTOMER_ID
+                WHERE c.CUSTOMER_STATUS_CODE = '%s'
+                AND c.CUSTOMER_CATEGORY_CODE = '%s'
+                AND cd.CALCULATED_SCORE IS NULL
+                """.formatted(status, category);
+        int customerScoredCount =
+                Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(customerScoredQuery, "count(1)"));
+        int customerNotScoredCount =
+                Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(customerNotScoredQuery, "count(1)"));
+        int totalCustomerCount = customerScoredCount + customerNotScoredCount;
+        if (totalCustomerCount == 0) {
+            throw new AssertionError("No customers found with category %s and status %s".formatted(category, status));
+        }
+        if (customerNotScoredCount > 0) {
+            throw new AssertionError("%d customers with category %s and status %s are not scored".formatted(customerNotScoredCount, category, status));
+        } else {
+            logger.info("%d customers with category %s and status %s are scored".formatted(customerScoredCount,
+                    category, status));
+        }
+    }
+
+    @When("I verify that customers with category {string}, status {string} are not scored")
+    public void iVerifyThatCustomersWithCategoryStatusAreNotScored(String category, String status) {
+        String customerScoredQuery = """
+                SELECT count(1)
+                FROM customers c
+                JOIN customer_dynamic cd
+                ON c.customer_id = cd.CUSTOMER_ID
+                WHERE c.CUSTOMER_STATUS_CODE = '%s'
+                AND c.CUSTOMER_CATEGORY_CODE = '%s'
+                AND cd.CALCULATED_SCORE IS NOT NULL
+                """.formatted(status, category);
+        String customerNotScoredQuery = """
+                SELECT count(1)
+                FROM customers c
+                JOIN customer_dynamic cd
+                ON c.customer_id = cd.CUSTOMER_ID
+                WHERE c.CUSTOMER_STATUS_CODE = '%s'
+                AND c.CUSTOMER_CATEGORY_CODE = '%s'
+                AND cd.CALCULATED_SCORE IS NULL
+                """.formatted(status, category);
+        int customerScoredCount =
+                Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(customerScoredQuery, "count(1)"));
+        int customerNotScoredCount =
+                Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(customerNotScoredQuery, "count(1)"));
+        int totalCustomerCount = customerScoredCount + customerNotScoredCount;
+        if (totalCustomerCount == 0) {
+            throw new AssertionError("No customers found with category %s and status %s".formatted(category, status));
+        }
+        if (customerScoredCount > 0) {
+            throw new AssertionError("%d customers with category %s and status %s are scored".formatted(customerNotScoredCount, category, status));
+        } else {
+            logger.info("%d customers with category %s and status %s are not scored as they shouldn't".formatted(customerScoredCount,
+                    category, status));
+        }
+    }
+
+    @When("I verify that application that the following parameter is set as expected")
+    public void iVerifyThatApplicationThatTheFollowingParameterIsSetAsExpected(DataTable dataTable) {
+        dataTable.asMaps().forEach(row -> {
+            String parameterName = row.get("name");
+            String expectedValue = row.get("value_string");
+            String deleted = row.get("deleted");
+            String parameterValueQuery = """
+                    SELECT value_string
+                    FROM CONFIGURATION_PARAMETER_VALUES
+                    WHERE name = '%s'
+                    AND deleted = '%s'
+                    """.formatted(parameterName, deleted);
+            String actualValue =
+                    DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(parameterValueQuery, "value_string");
+            if (!expectedValue.equals(actualValue)) {
+                throw new AssertionError("Parameter %s is expected to be %s but was %s".formatted(parameterName,
+                        expectedValue, actualValue));
+            } else {
+                logger.info("Parameter %s is set as expected with value %s".formatted(parameterName, expectedValue));
+            }
+        });
+    }
+
+    @When("I verify that the customer {string} has category {string}")
+    public void iVerifyThatTheCustomerHasCategory(String customer_id, String category) {
+        String customerCategoryQuery = """
+                SELECT CUSTOMER_CATEGORY_CODE
+                FROM customers
+                WHERE customer_id = '%s'
+                """.formatted(customer_id);
+        String actualCategory =
+                DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(customerCategoryQuery, "CUSTOMER_CATEGORY_CODE");
+        if (!category.equals(actualCategory)) {
+            throw new AssertionError("Customer %s is expected to have category %s but has category %s".formatted(customer_id,
+                    category, actualCategory));
+        } else {
+            logger.info("Customer %s has the expected category %s".formatted(customer_id, category));
+        }
+    }
+
+    @When("I verify that the following customer link types are present in lookup table")
+    public void iVerifyThatTheFollowingCustomerLinkTypesArePresentInLookupTable(DataTable dataTable) {
+        DatabaseDataHandler db = DatabaseDataHandler.initDatabaseDataHandler();
+        List<String> expected = new ArrayList<>();
+        dataTable.asMaps().forEach(row -> expected.add(
+                "%s|%s|%s".formatted(row.get("name"), row.get("range_min"), row.get("range_max"))));
+
+        List<String> actual = new ArrayList<>();
+        ResultSet resultSet = db.executeQueryAndGetResultSet("""
+                SELECT range_name || '|' || TO_CHAR(range_min) || '|' || TO_CHAR(range_max) AS RANGE_KEY
+                FROM LOOKUP_RANGE
+                WHERE range_type = 'BO_ROLE_TYPE_PERCENT_OWNERSHIP'
+                """);
+
+        try {
+            if (resultSet == null) {
+                throw new AssertionError("Unable to fetch LOOKUP_RANGE rows for BO_ROLE_TYPE_PERCENT_OWNERSHIP");
+            }
+
+            while (resultSet.next()) {
+                actual.add(resultSet.getString("RANGE_KEY"));
+            }
+        } catch (Exception e) {
+            throw new AssertionError("Failed while reading LOOKUP_RANGE rows", e);
+        } finally {
+            db.closeConnectionResources();
+        }
+
+        Collections.sort(expected);
+        Collections.sort(actual);
+
+        if (!expected.equals(actual)) {
+            throw new AssertionError("LOOKUP_RANGE 1:1 check failed for range_type='BO_ROLE_TYPE_PERCENT_OWNERSHIP'"
+                    + " | expected=" + expected
+                    + " | actual=" + actual);
+        }
+
+        logger.info("LOOKUP_RANGE 1:1 verification passed for BO_ROLE_TYPE_PERCENT_OWNERSHIP. Checked {} rows.",
+                expected.size());
+    }
+
+    @Then("I verify that the customers are visible in the inScope view")
+    public void iVerifyThatTheCustomersAreVisibleInTheInScopeView(DataTable customers) {
+        if (customer1 == null || customer2 == null) {
+            throw new AssertionError("customer1/customer2 are not set. Run the insert customer link step first.");
+        }
+
+        if (customers.height() < 2) {
+            throw new AssertionError("Expected two rows with in-scope flags for customer1 and customer2.");
+        }
+
+        Function<String, Boolean> isCustomerPresentInInScopeView = customerId -> {
+            String query = """
+                    SELECT count(1) as customerCount
+                    FROM V_CDD_CUSTOMER_INSCOPE
+                    WHERE customer_id = '%s'
+                    """.formatted(customerId);
+            String result = DatabaseDataHandler.initDatabaseDataHandler()
+                    .executeSelectStatementAndGetSpecificColumn(query, "customerCount");
+            return Integer.parseInt(result) > 0;
+        };
+
+        boolean customer1ExpectedInScope = Boolean.parseBoolean(customers.cell(0, 0));
+        boolean customer2ExpectedInScope = Boolean.parseBoolean(customers.cell(1, 0));
+
+        boolean customer1ActualInScope = isCustomerPresentInInScopeView.apply(customer1);
+        boolean customer2ActualInScope = isCustomerPresentInInScopeView.apply(customer2);
+
+        if (customer1ExpectedInScope != customer1ActualInScope) {
+            throw new AssertionError("Unexpected inScope visibility for customer1 %s. expected=%s, actual=%s"
+                    .formatted(customer1, customer1ExpectedInScope, customer1ActualInScope));
+        }
+
+        if (customer2ExpectedInScope != customer2ActualInScope) {
+            throw new AssertionError("Unexpected inScope visibility for customer2 %s. expected=%s, actual=%s"
+                    .formatted(customer2, customer2ExpectedInScope, customer2ActualInScope));
+        }
+
+        logger.info("inScope verification passed for customer1={} (expected={}, actual={}), customer2={} (expected={}, actual={})",
+                customer1, customer1ExpectedInScope, customer1ActualInScope,
+                customer2, customer2ExpectedInScope, customer2ActualInScope);
+    }
+
+    @When("I insert a customer customer link with given type and percentage ownership")
+    public void iInsertACustomerCustomerLinkWithGivenTypeAndPercentageOwnership(DataTable dataTable) {
+        dataTable.asMaps().forEach(row -> {
+//      | customer1   | customer2   | linkType   | percentageOwnership   | toTimestamp   |
+            customer1 = row.get("customer1");
+            customer2 = row.get("customer2");
+            String linkType = row.get("linkType");
+            String percentageOwnership = row.get("percentageOwnership");
+            String toTimestamp = row.get("toTimestamp");
+
+            String normalizedToTimestamp = toTimestamp;
+            if (toTimestamp != null && toTimestamp.matches("\\d{14}")) {
+                normalizedToTimestamp = "%s-%s-%s %s:%s:%s".formatted(
+                        toTimestamp.substring(0, 4),
+                        toTimestamp.substring(4, 6),
+                        toTimestamp.substring(6, 8),
+                        toTimestamp.substring(8, 10),
+                        toTimestamp.substring(10, 12),
+                        toTimestamp.substring(12, 14));
+            }
+
+            String insertQuery = """
+                    INSERT INTO CUSTOMER_CUSTOMER_LINK (CUSTOMER1_ID, CUSTOMER2_ID, LINK_TYPE, TO_TIMESTAMP, PERCENTAGE_OWNERSHIP)
+                    VALUES ('%s', '%s', '%s', TO_TIMESTAMP('%s', 'YYYY-MM-DD HH24:MI:SS'), %s)
+                    """.formatted(customer1, customer2, linkType, normalizedToTimestamp, percentageOwnership);
+
+            DatabaseDataHandler.initDatabaseDataHandler().executeUpdateStatementAndCommit(insertQuery);
+            logger.info("Inserted CUSTOMER_CUSTOMER_LINK for customer1={}, customer2={}, link_type={}, percentage_ownership={}, to_timestamp={}",
+                    customer1, customer2, linkType, percentageOwnership, normalizedToTimestamp);
+        });
+
+    }
+
+    @Given("I stop odd processing")
+    public void iStopOddProcessing() {
+        oddProcessingSupport.updateCustomerProcessingIsRunningParam("false");
+    }
+
+    @Then("I start odd processing")
+    public void iStartOddProcessing() {
+        oddProcessingSupport.updateCustomerProcessingIsRunningParam("true");
+    }
+}
