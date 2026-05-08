@@ -3,7 +3,6 @@
 @VMNRUPGRX-914
 @aml_regression
 @aml_regression_set_01
-@jc_testing
 @full_regression
 
 Feature: [VMNRUPGRX-914] - Test Cases Summary For New Fields to be added on Search All Cases screens(Request1).
