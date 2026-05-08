@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3880
 @aml_regression
+@aml_regression_set_03
 @full_regression
 
 Feature: [VMNRUPGRX-3880] Current Monitors" Displaying Incorrect Information

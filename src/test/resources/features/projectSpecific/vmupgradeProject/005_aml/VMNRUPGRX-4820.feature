@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-4820
 @aml_regression
+@aml_regression_set_03
 @full_regression
 
 Feature: [VMNRUPGRX-4820] - Restrictions in Progress incorrect status name

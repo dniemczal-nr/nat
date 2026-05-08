@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-2502
 @aml_regression
+@aml_regression_set_01
 @full_regression
 
 Feature: [VMNRUPGRX-2502] - In Contributing transaction section Transaction id and Account id is in ‘Read only’ Format , it should be Hyperlink

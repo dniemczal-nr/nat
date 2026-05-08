@@ -1,7 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags="@VMNRUPGRX-948" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @VMNRUPGRX-948
-@aml_regression
+@wlm_regression
+@wlm_regression_set_01
 @full_regression
 
 Feature: [VMNRUPGRX-948] - Test Cases Summary For New Fields to be added on Search All Alerts WLM View(WLM View 2b)..

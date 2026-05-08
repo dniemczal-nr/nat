@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3798
 @aml_regression
+@aml_regression_set_03
 @full_regression
 
 Feature: [VMNRUPGRX-3798] -Command and Control AML Detection Series

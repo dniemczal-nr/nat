@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-4028
 @aml_regression
+@aml_regression_set_03
 @full_regression
 
 Feature: [NU-2623] AML rules validated but failed on Alerting.

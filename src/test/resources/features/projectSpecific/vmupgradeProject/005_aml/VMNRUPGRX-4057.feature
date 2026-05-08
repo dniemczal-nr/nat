@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-4057
 @aml_regression
+@aml_regression_set_03
 @full_regression
 
 Feature: [VMNRUPGRX-4057] - Not able to see Pop up Icon in Description column in Contributing transaction section of automated aml alert.

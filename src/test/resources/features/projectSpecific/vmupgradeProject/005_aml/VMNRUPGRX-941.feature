@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-941
 @aml_regression
+@aml_regression_set_01
 @full_regression
 
 Feature: [VMNRUPGRX-941] - Test Cases Summary For New Fields to be added on Search All Alerts Generic View(Request 2a).

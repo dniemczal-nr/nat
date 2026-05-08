@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3879
 @aml_regression
+@aml_regression_set_03
 @full_regression
 
 Feature: [VMNRUPGRX-3879] [NU-2590] "Current Exemptions" Displaying Incorrect Information

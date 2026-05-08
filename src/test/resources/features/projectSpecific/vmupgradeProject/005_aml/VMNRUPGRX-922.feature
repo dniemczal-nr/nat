@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-922
 @aml_regression
+@aml_regression_set_01
 @full_regression
 
 Feature: [VMNRUPGRX-922] - WFA AML SA - Alert :  Verify "Assign" is available for selected Active Status
