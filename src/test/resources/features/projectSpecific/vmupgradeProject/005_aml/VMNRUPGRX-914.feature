@@ -3,6 +3,7 @@
 @VMNRUPGRX-914
 @aml_regression
 @aml_regression_set_01
+@jc_testing
 @full_regression
 
 Feature: [VMNRUPGRX-914] - Test Cases Summary For New Fields to be added on Search All Cases screens(Request1).
@@ -143,6 +144,7 @@ Feature: [VMNRUPGRX-914] - Test Cases Summary For New Fields to be added on Sear
     And I see only following values in dropdown field
       | DROPDOWN FIELD NAME      | VALUE                                     |
       | VM_AML_REPORTING_SEGMENT | CORP                                      |
+      | VM_AML_REPORTING_SEGMENT | Corporate                                 |
       | VM_AML_REPORTING_SEGMENT | Excluded (Legacy Q6 codes)                |
       | VM_AML_REPORTING_SEGMENT | NAB                                       |
       | VM_AML_REPORTING_SEGMENT | National Sectors                          |
