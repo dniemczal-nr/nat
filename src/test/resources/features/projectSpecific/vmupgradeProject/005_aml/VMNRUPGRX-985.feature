@@ -231,7 +231,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     Then I assert that Alert status is "Assigned"
     When I hove over Key Actions button
     And I wait here for: "2" seconds
-    And I click button with label: "VMWLM__uBatchAlertDisprove(Assigned)_v46_EimInt"
+    And I click button with label: "Disprove"
     And I select a random value from the dropdown with id "VMWLM_ExcludeReasonCommentKey__EXCLUSION_LIST_ID"
     And I select a random value from the dropdown with id "VMWLM_ExcludeReasonCommentKey__REASON_CODE"
     And I enter value: "test" to text field with Id: "VMWLM_ExcludeReasonCommentKey__WLM_CommentKey"
@@ -457,7 +457,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
     And I wait here for: "2" seconds
-    And I click button with label: "VMWLM__uQAReview"
+    And I click button with label: "QA Review"
     And I click button with label: "Save"
     Then I should see message: "CFG-10059 - There were validation errors, see below."
     And I should see message: "CFG-10021 - Comment is mandatory."
