@@ -30,10 +30,11 @@ Feature: Verify negative test cases for Payment Fraud Live Monitoring Alert work
     And I select multiple alerts for mass action on All Alerts Page
 
   @Outline_PfLmNegativeMass1
-  Scenario: VSAML-1993 Verify Alert Action from Ready To In Process for different organization unit is not allowed (Mass Action)
-    When I click appropriate Mass Action for "VPL" and "FRAUD - PAYMENT" on All Alerts
-    And I enter Mass Action details "In Process Mass" "Other" and "Test Comment Ready To In Process Mass Negative" on All Alerts
-    Then I assert Ready to In Process mass action is not performed and error message is displayed for orgunit mismatch
+  # This test case is redundant as VPL Key action is not visible for B2BC org user
+#  Scenario: VSAML-1993 Verify Alert Action from Ready To In Process for different organization unit is not allowed (Mass Action)
+#    When I click appropriate Mass Action for "VPL" and "FRAUD - PAYMENT" on All Alerts
+#    And I enter Mass Action details "In Process Mass" "Other" and "Test Comment Ready To In Process Mass Negative" on All Alerts
+#    Then I assert Ready to In Process mass action is not performed and error message is displayed for orgunit mismatch
 
   Scenario: VSAML-1694 Verify Alert Action from RFI Raised to 2nd Level Review for same Organization Unit & different Alert Type is not Allowed (Mass Action)
     When I click appropriate Mass Action for "B2BC" and "FRAUD - PAYMENT" on All Alerts
