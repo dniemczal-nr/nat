@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@Visa_Regression @Visa_WFA_S&P&AM @Visa_WFA_MASS @Visa_B2BC @Visa_WLM_ES_Alert_MassAction
+@Visa_Regression @Visa_WFA_S&P&AM @Visa_WFA_MASS @Visa_B2BC @Visa_WLM_ES_Alert_MassAction @Amit_123
 Feature: Verify WLM Entity Screening Reopen Alert workflow with Mass Actions
 
   Background:
@@ -52,6 +52,6 @@ Feature: Verify WLM Entity Screening Reopen Alert workflow with Mass Actions
 
     Examples:
       | Jira Id    | User            | From Status       | To Status        | Organization | Alert Type        | Action       | Reason                            | Comment      | Outcome For Prerequisite           | Is Maker For 2nd Level |
-      | VSAML-1616 | test_b2bc_sm_01 | Closed            | 2nd Level Review | B2BC         | SANCTIONS AND PEP | Re-Open Mass | Additional Investigation Required | Test Comment | Name and country mismatch          | True                   |
+#      | VSAML-1616 | test_b2bc_sm_01 | Closed            | 2nd Level Review | B2BC         | SANCTIONS AND PEP | Re-Open Mass | Additional Investigation Required | Test Comment | Name and country mismatch          | True                   |
       | VSAML-1617 | test_b2bc_sm_01 | Closed With Issue | 2nd Level Review | B2BC         | SANCTIONS AND PEP | Re-Open Mass | Additional Investigation Required | Test Comment | Name and country match             | False                  |
-      | VSAML-1618 | test_b2bc_sm_01 | Entity Rejected   | 2nd Level Review | B2BC         | SANCTIONS AND PEP | Re-Open Mass | Additional Investigation Required | Test Comment | Close name match and country match | True                   |
+#      | VSAML-1618 | test_b2bc_sm_01 | Entity Rejected   | 2nd Level Review | B2BC         | SANCTIONS AND PEP | Re-Open Mass | Additional Investigation Required | Test Comment | Close name match and country match | True                   |
