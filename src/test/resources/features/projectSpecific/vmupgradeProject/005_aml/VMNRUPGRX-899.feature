@@ -25,8 +25,10 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
       | Active/Inactive      | Active                    |
     And I enter remembered value into field with id "VMEIM_AlertsSearch__VMEIM_SearchAlertId"
     And I click button with label: "Search"
-    And I wait here for: "3" seconds
-    And I select the first available alert on All Alerts Page
+    And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
+	And I wait here for: "2" seconds
+	And I click on element with XPath: "//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//a[contains(@title,'Alert Identifier')][1]"
+    #And I select the first available alert on All Alerts Page
     And I select key action type: "Close as Non Suspicious"
     And I see only the following value-label pairs in dropdown field
       | DROPDOWN FIELD NAME | VALUE        | LABEL                |
@@ -65,8 +67,10 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
       | Active/Inactive      | Active                    |
     And I enter remembered value into field with id "VMEIM_AlertsSearch__VMEIM_SearchAlertId"
     And I click button with label: "Search"
-    And I wait here for: "3" seconds
-    And I select the first available alert on All Alerts Page
+    And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
+	And I wait here for: "2" seconds
+	And I click on element with XPath: "//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//a[contains(@title,'Alert Identifier')][1]"
+    #And I select the first available alert on All Alerts Page
     And I select key action type: "Close as Suspicious"
     And I see only the following value-label pairs in dropdown field
       | DROPDOWN FIELD NAME | VALUE        | LABEL                |
@@ -103,8 +107,10 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
       | Active/Inactive      | Active                    |
     And I enter remembered value into field with id "VMEIM_AlertsSearch__VMEIM_SearchAlertId"
     And I click button with label: "Search"
-    And I wait here for: "3" seconds
-    And I select the first available alert on All Alerts Page
+    And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
+	And I wait here for: "2" seconds
+	And I click on element with XPath: "//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//a[contains(@title,'Alert Identifier')][1]"
+    #And I select the first available alert on All Alerts Page
     And I select key action type: "Close as Non Suspicious"
     And I see only the following value-label pairs in dropdown field
       | DROPDOWN FIELD NAME | VALUE        | LABEL                |
@@ -143,8 +149,10 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
       | Active/Inactive      | Active                    |
     And I enter remembered value into field with id "VMEIM_AlertsSearch__VMEIM_SearchAlertId"
     And I click button with label: "Search"
-    And I wait here for: "3" seconds
-    And I select the first available alert on All Alerts Page
+    And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
+	And I wait here for: "2" seconds
+	And I click on element with XPath: "//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//a[contains(@title,'Alert Identifier')][1]"
+    #And I select the first available alert on All Alerts Page
     And I select key action type: "Close as Suspicious"
     And I see only the following value-label pairs in dropdown field
       | DROPDOWN FIELD NAME | VALUE        | LABEL                |
