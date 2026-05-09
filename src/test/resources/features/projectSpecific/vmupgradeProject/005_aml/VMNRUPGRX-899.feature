@@ -25,7 +25,7 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
       | Active/Inactive      | Active                    |
     And I enter remembered value into field with id "VMEIM_AlertsSearch__VMEIM_SearchAlertId"
     And I click button with label: "Search"
-    And I wait here for: "3" second
+    And I wait here for: "3" seconds
     And I select the first available alert on All Alerts Page
     And I select key action type: "Close as Non Suspicious"
     And I see only the following value-label pairs in dropdown field
@@ -103,7 +103,7 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
       | Active/Inactive      | Active                    |
     And I enter remembered value into field with id "VMEIM_AlertsSearch__VMEIM_SearchAlertId"
     And I click button with label: "Search"
-    And I wait here for: "3" second
+    And I wait here for: "3" seconds
     And I select the first available alert on All Alerts Page
     And I select key action type: "Close as Non Suspicious"
     And I see only the following value-label pairs in dropdown field
