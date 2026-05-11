@@ -3,6 +3,7 @@
 @VMNRUPGRX-1274
 @wlm_regression
 @full_regression
+@tz_testing
 
 Feature: [VMNRUPGRX-1274] - IETWLMSP Workflow Changes - Reopen Hibernated Alerts
 
@@ -24,9 +25,9 @@ Feature: [VMNRUPGRX-1274] - IETWLMSP Workflow Changes - Reopen Hibernated Alerts
     And I click button with label: "Search"
     Then I see at least: "1" rows in All Alerts section
     And I will remember First Available Alert Id on All Alerts Page
-    When I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_8"
-    And I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_12"
-    And I extract data from table "WLM_AlertsSearchResults_interactiveListTable" for row XPath "/html/body/table/tbody/tr[2]/td/div/div[2]/div/div/div[2]/div/form/div/div[4]/table/tbody/tr[1]" and column class "BATCH_NAME" and store it
+    When I click element by id: "ToolTables_VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_8"
+    And I click element by id: "ToolTables_VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_13"
+    And I extract data from table "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable" for row XPath "/html/body/table/tbody/tr[2]/td/div/div[2]/div/div/div[2]/div/form/div/div[4]/table/tbody/tr[1]" and column class "BATCH_NAME" and store it
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I click element by id: "VMWLM__uSPReOpen(WLMIETDisproved)"
     Then I assert that I can see any element with the following texts
@@ -76,15 +77,18 @@ Feature: [VMNRUPGRX-1274] - IETWLMSP Workflow Changes - Reopen Hibernated Alerts
     And I enter remembered value into field with id "VMWLM_AlertsSearch__VMWLM_AlertsSearch_AlertID_1"
     And I enter value: "01/01/2015" to text field with Id: "VMWLM_AlertsSearch__VMWLM_AlertsSearch_CreatedBetween_1__FROM"
     And I click button with label: "Search"
-    And I enter remembered value into field with id "WLM_AlertsSearchResults_interactiveListTable_EIM_AlertId_2_filterCell_0"
-    Then I assert table with name "WLM_AlertsSearchResults_interactiveListTable" has at least one row
-    When I click on select checkbox in row: "1" in table id: "WLM_AlertsSearchResults_interactiveListTable"
+    And I enter remembered value into field with id "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_VMWLM_EIM_AlertId_2_3_filterCell_0"
+    Then I assert table with name "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable" has at least one row
+    When I click on select checkbox in row: "1" in table id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable"
     And I assign alert to "VM LPE Supervisor Test" using Mass Action Assign on All Alerts Page
     And I logout
+    And I wait here for: "3" seconds
     And I log into NetReveal as "<user2>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I click on element with XPath: "//*[@id='outerSectionVMWLM_MyAlertsSearch']/div[1]/span"
+    Then I assert that I am on the "Watch List Manager" screen on All Alerts Page
+    When I click on element with XPath: "//*[@id='outerSectionVMWLM_MyAlertsSearch']//span[contains(@class,'minMaxButton')]"
+    And I enter value: "01/01/2015" to text field with Id: "VMWLM_MyAlertsSearch__VMWLM_AlertsSearch_LastUpdatedBetween__FROM"
     And I enter value: "01/01/2015" to text field with Id: "VMWLM_MyAlertsSearch__VMWLM_AlertsSearch_CreatedBetween__FROM"
     And I enter remembered value into field with id "VMWLM_MyAlertsSearch__VMWLM_AlertsSearch_AlertID"
     And I click button with label: "Search"
