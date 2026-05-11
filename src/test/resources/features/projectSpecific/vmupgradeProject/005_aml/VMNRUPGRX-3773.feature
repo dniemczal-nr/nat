@@ -51,7 +51,8 @@ Feature: [VMNRUPGRX-3773]  [NU-2570] For Linked - Reported and Closed status Ale
     #And I click on element with XPath: "//a[contains(normalize-space(.),'Report Details')]"
     #And I wait here for: "2" seconds
     #And I select value: "PoCA" from dropdown list with name: "NCA_REPORT_TYPE"
-    And I click on element with XPath: "//span[normalize-space()='Step 4 : Reporting Details & Reason']/ancestor::*[contains(@class,'collapsible') or contains(@class,'section')][1]"
+    #And I click on element with XPath: "//span[normalize-space()='Step 4 : Reporting Details & Reason']/ancestor::*[contains(@class,'collapsible') or contains(@class,'section')][1]"
+    And I click on element with XPath: "//a[contains(normalize-space(.),'Step 4 : Reporting Details & Reason')] | //div[contains(normalize-space(.),'Step 4 : Reporting Details & Reason')]"
 	And I wait here for: "2" seconds
 	And I select value: "PoCA" from dropdown list with name: "NCA_REPORT_TYPE"
     And I click button with label: "Validate and Save"
