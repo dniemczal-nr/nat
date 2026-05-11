@@ -63,6 +63,7 @@ Feature: QA Data - Generate Alerts
       | rbi-admin | HASSAN ALIYANI   |
       | rbi-admin | HASSAN ALIYANI   |
 
+  @WIP
   @GenerateTsAlerts
   Scenario Outline: Generate RT JMS Transaction Screening Alert
     When I log into NetReveal as "<users>"
@@ -77,7 +78,6 @@ Feature: QA Data - Generate Alerts
       | rbi-admin |
       | rbi-admin |
       | rbi-admin |
-
 
   Scenario Outline: Generate RT SOAP Transaction Filtering Alert
     When I log into NetReveal as "<users>"

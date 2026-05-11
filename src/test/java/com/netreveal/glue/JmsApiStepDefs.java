@@ -25,6 +25,13 @@ public class JmsApiStepDefs {
         JMSContext context = null;
         String messages = readMessagesFromFile(messagesFileName);
         try {
+            System.setProperty("com.ibm.mq.cfg.useIBMCipherMappings", "false");
+            System.setProperty("javax.net.ssl.trustStore", "./testFiles/jsse/mq_truststore.jks");
+            System.setProperty("javax.net.ssl.trustStorePassword", "P@ssword");
+            System.setProperty("javax.net.ssl.trustStoreType", "JKS");
+            System.setProperty("jdk.tls.client.protocols", "TLSv1.2");
+            System.setProperty("com.ibm.mq.sslCipherSuite", "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384");
+
             // Factory setup
             JmsFactoryFactory factoryFactory = JmsFactoryFactory.getInstance(WMQConstants.WMQ_PROVIDER);
             JmsConnectionFactory connectionFactory = factoryFactory.createConnectionFactory();
@@ -35,7 +42,7 @@ public class JmsApiStepDefs {
             connectionFactory.setStringProperty(WMQConstants.WMQ_CHANNEL, Config.getMqChannel());
             connectionFactory.setIntProperty(WMQConstants.WMQ_CONNECTION_MODE, WMQConstants.WMQ_CM_CLIENT);
             connectionFactory.setStringProperty(WMQConstants.WMQ_QUEUE_MANAGER, Config.getQManager());
-
+            connectionFactory.setStringProperty( WMQConstants.WMQ_SSL_CIPHER_SUITE, "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384" );
 
             // Create a JMS context
             context = connectionFactory.createContext(JMSContext.AUTO_ACKNOWLEDGE);
