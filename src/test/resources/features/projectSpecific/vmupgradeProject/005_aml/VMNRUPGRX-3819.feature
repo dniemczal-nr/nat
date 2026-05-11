@@ -3,7 +3,6 @@
 @VMNRUPGRX-3819
 @aml_regression
 @aml_regression_set_03
-@jc_testing
 @full_regression
 
 Feature: [VMNRUPGRX-3819] - Typos in Column Names for "Export to CSV" Functionality
