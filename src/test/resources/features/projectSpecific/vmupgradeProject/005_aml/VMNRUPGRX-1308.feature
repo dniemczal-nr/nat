@@ -40,7 +40,7 @@ Feature: [VMNRUPGRX-1308] - Changes required to Customer Segment mapping - Scena
       | Status    | Monitoring in Progress |
     Then I see section with name: "Matching Cases"
     When I scroll to element with id: "VM_EIM_ListCaseSearchResults_2_interactiveListTable"
-    And I select the first non closed available case on All Cases Page
+    And I select the first available case on All Cases Page
     And I select key action type: "Close"
     Then I see following values in dropdown field
       | VALUE                | DROPDOWN FIELD NAME |
