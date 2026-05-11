@@ -29,16 +29,23 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
 	And I wait here for: "2" seconds
 	And I click on element with XPath: "//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//a[contains(@title,'Alert Identifier')][1]"
     And I wait here for: "2" seconds
-    And I click button with label: "Close as Non Suspicious"
-    #And I click element by id: "AML__uCloseAlertNonSusp(New)_v32"
-    #And I select key action type: "Close as Non Suspicious"
+    And I click on element with XPath: "//a[span[normalize-space()='Close as Non Suspicious']]"
+    And I wait here for: "2" seconds
     And I see only the following value-label pairs in dropdown field
-      | DROPDOWN FIELD NAME | VALUE        | LABEL                |
-      | REASON_CODE         | R_EIM_AL_007 | Already Investigated |
-      | REASON_CODE         | R_EIM_AL_008 | Already Reported     |
-      | REASON_CODE         | R_EIM_AL_005 | Irrelevant Alert     |
-      | REASON_CODE         | R_EIM_AL_006 | No Match             |
-      | REASON_CODE         | R_EIM_AL_009 | Nothing To Report    |
+      | DROPDOWN FIELD NAME                                | VALUE        | LABEL                |
+      | EIM_ReasonAndCommentEdit_GetNextAlert__REASON_CODE | R_EIM_AL_007 | Already Investigated |
+      | EIM_ReasonAndCommentEdit_GetNextAlert__REASON_CODE | R_EIM_AL_008 | Already Reported     |
+      | EIM_ReasonAndCommentEdit_GetNextAlert__REASON_CODE | R_EIM_AL_005 | Irrelevant Alert     |
+      | EIM_ReasonAndCommentEdit_GetNextAlert__REASON_CODE | R_EIM_AL_006 | No Match             |
+      | EIM_ReasonAndCommentEdit_GetNextAlert__REASON_CODE | R_EIM_AL_009 | Nothing To Report    |
+    #And I select key action type: "Close as Non Suspicious"
+    #And I see only the following value-label pairs in dropdown field
+     # | DROPDOWN FIELD NAME | VALUE        | LABEL                |
+     # | REASON_CODE         | R_EIM_AL_007 | Already Investigated |
+     # | REASON_CODE         | R_EIM_AL_008 | Already Reported     |
+     # | REASON_CODE         | R_EIM_AL_005 | Irrelevant Alert     |
+     # | REASON_CODE         | R_EIM_AL_006 | No Match             |
+     # | REASON_CODE         | R_EIM_AL_009 | Nothing To Report    |
     And I click button with label: "Save"
     And I assert that Error message "CFG-10059 - There were validation errors, see below." is visible on Alert Details Page
     And I click radio button with label: "Stay on this alert"
@@ -72,16 +79,15 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
 	And I wait here for: "2" seconds
 	And I click on element with XPath: "//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//a[contains(@title,'Alert Identifier')][1]"
-    #And I click button with label: "Close as Non Suspicious"
     And I wait here for: "2" seconds
     And I click on element with XPath: "//a[span[normalize-space()='Close as Non Suspicious']]"
-    #And I click element by id: "AML__uCloseAlertNonSusp(New)_v32"
     #And I select key action type: "Close as Non Suspicious"
+    And I wait here for: "2" seconds
     And I see only the following value-label pairs in dropdown field
-      | DROPDOWN FIELD NAME | VALUE        | LABEL                |
-      | REASON_CODE         | R_EIM_AL_007 | Already Investigated |
-      | REASON_CODE         | R_EIM_AL_008 | Already Reported     |
-      | REASON_CODE         | R_AML_AL_001 | External System Used |
+      | DROPDOWN FIELD NAME 									   | VALUE        | LABEL                |
+      | EIM_ReasonAndCommentEdit_GetNextAlert__REASON_CODE         | R_EIM_AL_007 | Already Investigated |
+      | EIM_ReasonAndCommentEdit_GetNextAlert__REASON_CODE         | R_EIM_AL_008 | Already Reported     |
+      | EIM_ReasonAndCommentEdit_GetNextAlert__REASON_CODE         | R_AML_AL_001 | External System Used |
     And I click button with label: "Save"
     And I assert that Error message "CFG-10059 - There were validation errors, see below." is visible on Alert Details Page
     And I click radio button with label: "Stay on this alert"
@@ -117,16 +123,15 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
 	And I click on element with XPath: "//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//a[contains(@title,'Alert Identifier')][1]"
     And I wait here for: "2" seconds
     And I click on element with XPath: "//a[span[normalize-space()='Close as Non Suspicious']]"
-    #And I click button with label: "Close as Non Suspicious"
-    #And I click element by id: "AML__uCloseAlertNonSusp(New)_v32"
     #And I select key action type: "Close as Non Suspicious"
+    And I wait here for: "2" seconds
     And I see only the following value-label pairs in dropdown field
-      | DROPDOWN FIELD NAME | VALUE        | LABEL                |
-      | REASON_CODE         | R_EIM_AL_007 | Already Investigated |
-      | REASON_CODE         | R_EIM_AL_008 | Already Reported     |
-      | REASON_CODE         | R_EIM_AL_005 | Irrelevant Alert     |
-      | REASON_CODE         | R_EIM_AL_006 | No Match             |
-      | REASON_CODE         | R_EIM_AL_009 | Nothing To Report    |
+      | DROPDOWN FIELD NAME 									   | VALUE        | LABEL                |
+      | EIM_ReasonAndCommentEdit_GetNextAlert__REASON_CODE         | R_EIM_AL_007 | Already Investigated |
+      | EIM_ReasonAndCommentEdit_GetNextAlert__REASON_CODE         | R_EIM_AL_008 | Already Reported     |
+      | EIM_ReasonAndCommentEdit_GetNextAlert__REASON_CODE         | R_EIM_AL_005 | Irrelevant Alert     |
+      | EIM_ReasonAndCommentEdit_GetNextAlert__REASON_CODE         | R_EIM_AL_006 | No Match             |
+      | EIM_ReasonAndCommentEdit_GetNextAlert__REASON_CODE         | R_EIM_AL_009 | Nothing To Report    |
     And I click button with label: "Save"
     And I assert that Error message "CFG-10059 - There were validation errors, see below." is visible on Alert Details Page
     And I click radio button with label: "Stay on this alert"
@@ -162,14 +167,13 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
 	And I click on element with XPath: "//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//a[contains(@title,'Alert Identifier')][1]"
     And I wait here for: "2" seconds
     And I click on element with XPath: "//a[span[normalize-space()='Close as Non Suspicious']]"
-    #And I click button with label: "Close as Non Suspicious"
-    #And I click element by id: "AML__uCloseAlertNonSusp(New)_v32"
     #And I select key action type: "Close as Non Suspicious"
+    And I wait here for: "2" seconds
     And I see only the following value-label pairs in dropdown field
-      | DROPDOWN FIELD NAME | VALUE        | LABEL                |
-      | REASON_CODE         | R_EIM_AL_007 | Already Investigated |
-      | REASON_CODE         | R_EIM_AL_008 | Already Reported     |
-      | REASON_CODE         | R_AML_AL_001 | External System Used |
+      | DROPDOWN FIELD NAME 									   | VALUE        | LABEL                |
+      | EIM_ReasonAndCommentEdit_GetNextAlert__REASON_CODE         | R_EIM_AL_007 | Already Investigated |
+      | EIM_ReasonAndCommentEdit_GetNextAlert__REASON_CODE         | R_EIM_AL_008 | Already Reported     |
+      | EIM_ReasonAndCommentEdit_GetNextAlert__REASON_CODE         | R_AML_AL_001 | External System Used |
     And I click button with label: "Save"
     And I assert that Error message "CFG-10059 - There were validation errors, see below." is visible on Alert Details Page
     And I click radio button with label: "Stay on this alert"
