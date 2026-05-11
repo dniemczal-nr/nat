@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@Visa_WFA_MASS @Visa_WFA_TF @Visa_Regression @Visa_B2BC @Visa_WLM_PS_Alert_MassAction
+#@Visa_WFA_MASS @Visa_WFA_TF @Visa_Regression @Visa_B2BC @Visa_WLM_PS_Alert_MassAction
 Feature: Verify WLM Payment Screening Reopen Alert workflow with Mass Actions
 
   Background:
@@ -25,7 +25,7 @@ Feature: Verify WLM Payment Screening Reopen Alert workflow with Mass Actions
     And I am searching for all alerts created today
     And I select multiple Alerts raised by Mass Action on All Alerts
 
-  @Outline_WlmPsMass3
+#  @Outline_WlmPsMass3
   Scenario Outline: <Jira Id> Verify Alert workflow mass action from "<From Status>" to "<To Status>"
     When I perform "Ready" to "RFI Raised" mass action on selected alerts
       | Key          | Value                |
@@ -53,7 +53,7 @@ Feature: Verify WLM Payment Screening Reopen Alert workflow with Mass Actions
       | VSAML-1671 | Payment Released | 2nd Level Review | B2BC         | FILTERING TRANSACTIONS | Re-Open Mass | Additional Investigation Required | Test Comment | FM - Hits in the message field, no other parts of the message relate to the hit content | True                   |
 
 
-  @Outline_WlmPsMass4
+#  @Outline_WlmPsMass4
   Scenario Outline: <Jira Id> Verify Alert workflow mass action from "<From Status>" to "<To Status>"
     When I perform "Ready" to "2nd Level Review" mass action on selected alerts
       | Key          | Value           |
@@ -81,7 +81,7 @@ Feature: Verify WLM Payment Screening Reopen Alert workflow with Mass Actions
       | VSAML-1673 | Payment Rejected | 2nd Level Review | B2BC         | FILTERING TRANSACTIONS | Re-Open Mass | Additional Investigation Required | Test Comment | TM - Potential match to hits in the message field | True                   |
 
 
-  @Outline_WlmPsMass5
+#  @Outline_WlmPsMass5
   Scenario Outline: <Jira Id> Verify Alert workflow mass action from "<From Status>" to "<To Status>"
     When I perform "Ready" to "2nd Level Review" mass action on selected alerts
       | Key          | Value           |

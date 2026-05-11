@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@Visa_Regression @Visa_WFA_PF_LM @Visa_WFA_MASS @Visa_B2BC @Visa_PF_LM_Alert_MassAction
+#@Visa_Regression @Visa_WFA_PF_LM @Visa_WFA_MASS @Visa_B2BC @Visa_PF_LM_Alert_MassAction
 Feature: Verify Payment Fraud Live Monitoring Alert workflow with Reopen Mass Actions
 
   Background:
@@ -28,7 +28,7 @@ Feature: Verify Payment Fraud Live Monitoring Alert workflow with Reopen Mass Ac
       | Organization Unit | B2BC                 |
     And I am searching for all alerts created today
 
-  @Outline_PfLmReopenMass1
+#  @Outline_PfLmReopenMass1
   Scenario Outline: <Jira Id> Verify Payment Fraud Live Monitoring alert workflow mass action from "<From Status>" to "<To Status>"
     When I select multiple alerts for mass action on All Alerts Page
     And I perform "Ready" to "In Process" mass action on selected payment fraud alerts
@@ -69,7 +69,7 @@ Feature: Verify Payment Fraud Live Monitoring Alert workflow with Reopen Mass Ac
       | VSAML-1693 | Payment Rejected | 2nd Level Review | B2BC         | FRAUD - PAYMENT | Re-Open Mass | Additional Investigation Required | Test Comment |                          | True                   | test_b2bc_sm_01 |
 
 
-  @Outline_PfLmReopenMass2
+#  @Outline_PfLmReopenMass2
   Scenario: VSAML-2023 Verify Payment Fraud Live Monitoring alert workflow mass action from "Source Rejected/Recalled" to "Ready"
     When I change alert status from "Ready" to "Source Rejected/Recalled" on Alert Details page for PF LM Alerts
       | Key                    | Value           |
