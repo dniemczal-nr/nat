@@ -31,13 +31,12 @@ Feature: Verify alert creation for b2bc workflow using adhoc lookup in WLM
   Scenario: Verify payment screening alert creation for b2bc workflow using adhoc lookup
     Given I log into NetReveal as "test_b2bc_cba_01"
     When I perform the complete NetReveal alert creation process using adhoc lookup with the following fields:
-    | Processing Group      | WLM Processing Group |
-    | Data Source           | EntityB2BC           |
-    | delta_record_flag     | Y                    |
-    | sanctionscheckenabled | Y                    |
-    | screeningchannel      | RT                   |
-    | screeningtype         | U                    |
-    | subject_name          | Shahabuddin DELAWAR  |
+      | field                 | value                |
+      | Processing Group      | WLM Processing Group |
+      | Data Source           | PaymentB2BC          |
+      | sanctionscheckenabled | Y                    |
+      | screeningchannel      | RT                   |
+      | messageinstructions   | Anthony George CENCI |
     And I logout
     And I log into NetReveal as "test_b2bc_sm_01"
     And I am on Main Menu

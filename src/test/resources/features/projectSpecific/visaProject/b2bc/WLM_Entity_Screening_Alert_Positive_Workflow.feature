@@ -73,9 +73,9 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
     And I assert that following to status: "<toStatus>" is present on Alert Audit Log page
 
     Examples:
-      | jiraId     | user            | fromStatus              | toStatus                | reason                                                                                         | outcome                            | documentAttached | assignedUser |
-      | VSAML-1571 | test_b2bc_sm_01 | Ready                   | 2nd Level Review        | Party name is a suspected potential match to a sanctions list (specify the list name if known) |                                    | false            | true         |
-      | VSAML-1583 | test_b2bc_sm_01 | 2nd Level Review        | Entity Rejected         | Sanction Match                                                                                 | Name and country match             | true             | false        |
+      | jiraId     | user            | fromStatus       | toStatus         | reason                                                                                         | outcome                | documentAttached | assignedUser |
+      | VSAML-1571 | test_b2bc_sm_01 | Ready            | 2nd Level Review | Party name is a suspected potential match to a sanctions list (specify the list name if known) |                        | false            | true         |
+      | VSAML-1583 | test_b2bc_sm_01 | 2nd Level Review | Entity Rejected  | Sanction Match                                                                                 | Name and country match | true             | false        |
      # | VSAML-1595 | test_b2bc_sm_01 | Entity Rejected         | Reopen -> 2nd Level Review | Additional Investigation Required                                                              |                                    | false            | false        |
      # | VSAML-1594 | test_b2bc_sm_01 | Closed with Issue       | Reopen -> 2nd Level Review | Other                                                                                          |                                    | false            | true         |
 
@@ -111,7 +111,7 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
     Examples:
       | jiraId     | user            | fromStatus              | toStatus                | reason                                                                                         | outcome                            | documentAttached | assignedUser |
       | VSAML-1571 | test_b2bc_sm_01 | Ready                   | 2nd Level Review        | Party name is a suspected potential match to a sanctions list (specify the list name if known) |                                    | false            | true         |
-      | VSAML-1582 | test_b2bc_sm_01 | 2nd Level Review        | Under Compliance Review | Compliance Review needed                                                                       |                                    | false            | true         |
+      | VSAML-1582 | test_b2bc_sm_01 | 2nd Level Review        | Under Compliance Review | Compliance Review needed                                                                       |                                    | true             | true         |
       | VSAML-1586 | test_b2bc_sm_01 | Under Compliance Review | Closed with Issue       | Sanction Match                                                                                 | Close name match and country match | true             | false        |
 
   @Outline_WlmEs1_D
@@ -146,7 +146,7 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
     Examples:
       | jiraId     | user            | fromStatus              | toStatus                | reason                                                                                         | outcome                         | documentAttached | assignedUser |
       | VSAML-1571 | test_b2bc_sm_01 | Ready                   | 2nd Level Review        | Party name is a suspected potential match to a sanctions list (specify the list name if known) |                                 | false            | true         |
-      | VSAML-1582 | test_b2bc_sm_01 | 2nd Level Review        | Under Compliance Review | Compliance Review needed                                                                       |                                 | false            | true         |
+      | VSAML-1582 | test_b2bc_sm_01 | 2nd Level Review        | Under Compliance Review | Compliance Review needed                                                                       |                                 | true             | true         |
       | VSAML-1587 | test_b2bc_sm_01 | Under Compliance Review | False Positive          | False Positive                                                                                 | Name mismatch and country match | true             | false        |
 
 
@@ -180,9 +180,9 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
     And I assert that following to status: "<toStatus>" is present on Alert Audit Log page
 
     Examples:
-      | jiraId     | user            | fromStatus       | toStatus       | reason         | outcome                                 | documentAttached | assignedUser |
-      | VSAML-1569 | test_b2bc_sm_01 | Ready            | False Positive | False Positive | Name mismatch and country match         | false            | false        |
-      | VSAML-1574 | test_b2bc_sm_01 | False Positive   | Closed         | False Positive | Partial name match and country mismatch | false            | false        |
+      | jiraId     | user            | fromStatus     | toStatus       | reason         | outcome                                 | documentAttached | assignedUser |
+      | VSAML-1569 | test_b2bc_sm_01 | Ready          | False Positive | False Positive | Name mismatch and country match         | false            | false        |
+      | VSAML-1574 | test_b2bc_sm_01 | False Positive | Closed         | False Positive | Partial name match and country mismatch | false            | false        |
     #  | VSAML-1593 | test_b2bc_sm_01 | Closed           | Reopen -> 2nd Level Review | Additional Investigation Required |                                         | false            | true         |
 
   @Outline_WlmEs1_F
@@ -215,9 +215,9 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
     And I assert that following to status: "<toStatus>" is present on Alert Audit Log page
 
     Examples:
-      | jiraId     | user            | fromStatus       | toStatus         | reason                                                                                         | outcome | documentAttached | assignedUser |
-      | VSAML-1571 | test_b2bc_sm_01 | Ready            | 2nd Level Review | Party name is a suspected potential match to a sanctions list (specify the list name if known) |         | false            | true         |
-      | VSAML-1579 | test_b2bc_sm_01 | 2nd Level Review | False Positive   | False Positive                                                                                 |         | true             | false        |
+      | jiraId     | user            | fromStatus       | toStatus         | reason                                                                                         | outcome                         | documentAttached | assignedUser |
+      | VSAML-1571 | test_b2bc_sm_01 | Ready            | 2nd Level Review | Party name is a suspected potential match to a sanctions list (specify the list name if known) |                                 | false            | true         |
+      | VSAML-1579 | test_b2bc_sm_01 | 2nd Level Review | False Positive   | False Positive                                                                                 | Name mismatch and country match | true             | false        |
 
   @Outline_WlmEs1_G
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
@@ -249,10 +249,10 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
     And I assert that following to status: "<toStatus>" is present on Alert Audit Log page
 
     Examples:
-      | jiraId     | user            | fromStatus       | toStatus        | reason               | outcome                                 | documentAttached | assignedUser |
-      | VSAML-1570 | test_b2bc_sm_01 | Ready            | RFI Raised      | Information Required |                                         | false            | true         |
-      | VSAML-1572 | test_b2bc_sm_01 | RFI Raised       | False Positive  | False Positive       | Name mismatch and country match         | true             | false        |
-      | VSAML-1574 | test_b2bc_sm_01 | False Positive   | Closed          | False Positive       | Partial name match and country mismatch | false            | false        |
+      | jiraId     | user            | fromStatus     | toStatus       | reason               | outcome                                 | documentAttached | assignedUser |
+      | VSAML-1570 | test_b2bc_sm_01 | Ready          | RFI Raised     | Information Required |                                         | false            | true         |
+      | VSAML-1572 | test_b2bc_sm_01 | RFI Raised     | False Positive | False Positive       | Name mismatch and country match         | true             | false        |
+      | VSAML-1574 | test_b2bc_sm_01 | False Positive | Closed         | False Positive       | Partial name match and country mismatch | false            | false        |
      # | VSAML-1593 | test_b2bc_sm_01 | Close            | Reopen -> 2nd Level Review | Additional Investigation Required |                                         | false            | true         |
 
   @Outline_WlmEs1_H
@@ -287,7 +287,7 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
     Examples:
       | jiraId     | user            | fromStatus       | toStatus         | reason                                                                                         | outcome                | documentAttached | assignedUser |
       | VSAML-1571 | test_b2bc_sm_01 | Ready            | 2nd Level Review | Party name is a suspected potential match to a sanctions list (specify the list name if known) |                        | false            | true         |
-      | VSAML-1580 | test_b2bc_sm_01 | 2nd Level Review | RFI Raised       | Information Required                                                                           |                        | false            | true         |
+      | VSAML-1580 | test_b2bc_sm_01 | 2nd Level Review | RFI Raised       | Information Required                                                                           |                        | true             | true         |
       | VSAML-1577 | test_b2bc_sm_01 | RFI Raised       | Entity Rejected  | Sanction Match                                                                                 | Name and country match | true             | false        |
 
   @Outline_WlmEs1_I
@@ -392,4 +392,4 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
     Examples:
       | jiraId     | user            | fromStatus | toStatus        | reason               | outcome                            | documentAttached | assignedUser |
       | VSAML-1501 | test_b2bc_sm_01 | Ready      | RFI Raised      | Information Required |                                    | false            | true         |
-      | VSAML-1595 | test_b2bc_sm_01 | RFI Raised | Entity Rejected | Information Required | Close name match and country match | true             | true         |
+      | VSAML-1595 | test_b2bc_sm_01 | RFI Raised | Entity Rejected | Sanction Match       | Close name match and country match | true             | false        |
