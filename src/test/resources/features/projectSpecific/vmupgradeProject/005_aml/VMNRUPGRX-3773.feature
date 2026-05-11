@@ -3,6 +3,7 @@
 @VMNRUPGRX-3773
 @aml_regression
 @aml_regression_set_03
+@jc_testing
 @full_regression
 
 Feature: [VMNRUPGRX-3773]  [NU-2570] For Linked - Reported and Closed status Alert, 'Assigned By' is updated to system user
@@ -48,6 +49,7 @@ Feature: [VMNRUPGRX-3773]  [NU-2570] For Linked - Reported and Closed status Ale
     And I click button with label: "Confirm"
     And I click on element with XPath: "//div[@id='outerSectionDISC_RepDetailsAndReason']//span[contains(@class,'minMaxButton')]"
     And I click on element with XPath: "//a[contains(normalize-space(.),'Report Details')]"
+    And I wait here for: "2" seconds
     And I select value: "PoCA" from dropdown list with name: "NCA_REPORT_TYPE"
     And I click button with label: "Validate and Save"
     And I click on element with XPath: "//div[@id='outerSectionDISC_RepDetailsAndReason']//span[contains(@class,'minMaxButton')]"
