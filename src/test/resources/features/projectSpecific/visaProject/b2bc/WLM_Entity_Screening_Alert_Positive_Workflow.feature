@@ -83,7 +83,7 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
       | VSAML-1582 | test_b2bc_sm_01 | 2nd Level Review        | Under Compliance Review | Compliance Review needed                                                                       |                                    | false            | true         |
       | VSAML-1587 | test_b2bc_sm_01 | Under Compliance Review | False Positive          | False Positive                                                                                 | Name mismatch and country match    | true             | false        |
 
-  @Outline_WlmEs1_B
+  @Outline_WlmEs1_C
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
     Given  I created a entity alert using caas api with following details:
       | fieldName        | expectedValue   |
@@ -118,7 +118,7 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
       | VSAML-1582 | test_b2bc_sm_01 | 2nd Level Review        | Under Compliance Review | Compliance Review needed                                                                       |                                    | false            | true         |
       | VSAML-1586 | test_b2bc_sm_01 | Under Compliance Review | Closed with Issue       | Sanction Match                                                                                 | Close name match and country match | true             | false        |
 
-  @Outline_WlmEs1_B
+  @Outline_WlmEs1_D
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
     Given  I created a entity alert using caas api with following details:
       | fieldName        | expectedValue   |
@@ -154,7 +154,7 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
       | VSAML-1587 | test_b2bc_sm_01 | Under Compliance Review | False Positive          | False Positive                                                                                 | Name mismatch and country match | true             | false        |
 
 
-  @Outline_WlmEs1_C
+  @Outline_WlmEs1_E
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
     Given  I created a entity alert using caas api with following details:
       | fieldName        | expectedValue   |
@@ -190,7 +190,7 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
     #  | VSAML-1593 | test_b2bc_sm_01 | Closed           | Reopen -> 2nd Level Review | Additional Investigation Required |                                         | false            | true         |
       | VSAML-1579 | test_b2bc_sm_01 | 2nd Level Review | False Positive | False Positive |                                         | true             | false        |
 
-  @Outline_WlmEs1_C
+  @Outline_WlmEs1_F
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
     Given  I created a entity alert using caas api with following details:
       | fieldName        | expectedValue   |
@@ -224,7 +224,7 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
       | VSAML-1571 | test_b2bc_sm_01 | Ready            | 2nd Level Review | Party name is a suspected potential match to a sanctions list (specify the list name if known) |         | false            | true         |
       | VSAML-1579 | test_b2bc_sm_01 | 2nd Level Review | False Positive   | False Positive                                                                                 |         | true             | false        |
 
-  @Outline_WlmEs1_D
+  @Outline_WlmEs1_G
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
     Given  I created a entity alert using caas api with following details:
       | fieldName        | expectedValue   |
@@ -262,6 +262,7 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
       | VSAML-1580 | test_b2bc_sm_01 | 2nd Level Review | RFI Raised      | Information Required |                                         | false            | true         |
       | VSAML-1577 | test_b2bc_sm_01 | RFI Raised       | Entity Rejected | Sanction Match       | Name and country match                  | true             | false        |
 
+  @Outline_WlmEs1_H
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
     Given  I created a entity alert using caas api with following details:
       | fieldName        | expectedValue   |
@@ -296,7 +297,7 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
       | VSAML-1580 | test_b2bc_sm_01 | 2nd Level Review | RFI Raised       | Information Required                                                                           |                        | false            | true         |
       | VSAML-1577 | test_b2bc_sm_01 | RFI Raised       | Entity Rejected  | Sanction Match                                                                                 | Name and country match | true             | false        |
 
-  @Outline_WlmEs1_E
+  @Outline_WlmEs1_I
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
     Given  I created a entity alert using caas api with following details:
       | fieldName        | expectedValue   |
@@ -331,7 +332,7 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
       | VSAML-1578 | test_b2bc_sm_01 | 2nd Level Review       | Enhanced Due Diligence | Match, Enhanced Due Diligence needed                                                           |                                    | true             | false        |
       | VSAML-1590 | test_b2bc_sm_01 | Enhanced Due Diligence | Closed with Issue      | Sanction Match                                                                                 | Close name match and country match | true             | false        |
 
-  @Outline_WlmEs1_F
+  @Outline_WlmEs1_J
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
     Given  I created a entity alert using caas api with following details:
       | fieldName        | expectedValue   |
@@ -366,7 +367,7 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
       | VSAML-1578 | test_b2bc_sm_01 | 2nd Level Review       | Enhanced Due Diligence | Match, Enhanced Due Diligence needed                                                           |                           | true             | false        |
       | VSAML-1591 | test_b2bc_sm_01 | Enhanced Due Diligence | Closed                 | Client request                                                                                 | Name and country mismatch | false            | false        |
 
-  @Outline_WlmEs1_G
+  @Outline_WlmEs1_K
   Scenario Outline: Verify alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
     Given  I created a entity alert using caas api with following details:
       | fieldName        | expectedValue   |
