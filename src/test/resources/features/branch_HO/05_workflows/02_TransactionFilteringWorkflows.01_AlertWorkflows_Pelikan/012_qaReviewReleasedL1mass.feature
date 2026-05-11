@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_012 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_012 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa3.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
 @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan
@@ -34,12 +34,12 @@ Feature: 05 TF Alert HO Workflows - 012 - QA Review (mass) on Released L1 TF ale
     And I assert that Alert status is "QA Review (WLM TF)"
     And I assert TF alert is last updated by "0101800TF QA Team"
     And I assert audit log contains the following entries
-      | Test comment       |
-      | QA Review          |
-      | 0101800TF QA Team  |
-      | Released L1        |
-      | QA Review (WLM TF) |
-      | All                |
+      | Test comment            |
+      | QA Review (Mass action) |
+      | 0101800TF QA Team       |
+      | Released L1             |
+      | QA Review (WLM TF)      |
+      | All                     |
     And I click on menu button
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
@@ -48,9 +48,9 @@ Feature: 05 TF Alert HO Workflows - 012 - QA Review (mass) on Released L1 TF ale
     Then I assert that Alert status is "QA Review (WLM TF)"
     And I assert TF alert is last updated by "0101800TF QA Team"
     And I assert audit log contains the following entries
-      | Test comment       |
-      | QA Review          |
-      | 0101800TF QA Team  |
-      | Released L1        |
-      | QA Review (WLM TF) |
-      | All                |
+      | Test comment            |
+      | QA Review (Mass action) |
+      | 0101800TF QA Team       |
+      | Released L1             |
+      | QA Review (WLM TF)      |
+      | All                     |

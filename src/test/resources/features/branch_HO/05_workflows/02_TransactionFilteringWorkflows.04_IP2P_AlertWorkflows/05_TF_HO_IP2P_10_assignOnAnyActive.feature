@@ -22,6 +22,7 @@ Feature: 05 TF Alert HO Workflows - 10 - Assign (no status change) on any active
     And I verify the reasons available
       | Investigation Needed |
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
+    And I search for "0101800TF L2 FIUAC HO Checker" user and select it in group on the Search EIM User Page
     Then I assert that Alert status is "<toStatus>"
     And I assert TF alert is last updated by "<updatedBy>"
     And I assert TF alert is assigned to "0101800TF L2 FIUAC HO Checker"

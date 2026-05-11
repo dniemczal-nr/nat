@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_028 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_023 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa3.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
 @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan
@@ -11,7 +11,7 @@ Feature: 05 TF Alert HO Workflows - 023 - Request information and info received 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_smoke
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_02
-  Scenario: Testing Request Information and Info Received on Assigned TF alert as admin (permissionless)
+  Scenario: Testing Request Info Sanctions and Info Received on Assigned TF alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I click on menu button
     And I open menu item: "Group Work->All Alerts"
@@ -29,13 +29,6 @@ Feature: 05 TF Alert HO Workflows - 023 - Request information and info received 
       | Further Information Required |
     And I fill the comment, reason and hit save on "Further Information Required" and Comment screen
     Then I assert that Alert status is "Pending RFI"
-    And I assert that Workflow completion success message is visible on Alert Details Page
-    And I select key action "Info Received" on Alert Details Page TF without remembering the alert ID
-    And I verify the reasons available
-      | Information Received |
-    And I fill the comment, reason and hit save on "Information Received" and Comment screen
-    And I assert that Alert status is "Pending"
-    And I assert TF alert is last updated by "System User"
     And I assert audit log contains the following entries
       | Test comment                 |
       | Request Info Sanctions       |
@@ -44,6 +37,13 @@ Feature: 05 TF Alert HO Workflows - 023 - Request information and info received 
       | Pending RFI                  |
       | Further Information Required |
 #        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
+    And I assert that Workflow completion success message is visible on Alert Details Page
+    And I select key action "Info Received" on Alert Details Page TF without remembering the alert ID
+    And I verify the reasons available
+      | Information Received |
+    And I fill the comment, reason and hit save on "Information Received" and Comment screen
+    And I assert that Alert status is "Assigned"
+    And I assert TF alert is last updated by "System User"
     And I assert audit log contains the following entries
       | Test comment         |
       | Info Received        |
@@ -55,7 +55,7 @@ Feature: 05 TF Alert HO Workflows - 023 - Request information and info received 
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_02
-  Scenario Outline: Testing Request Info and Info Received on active alerts with a user with sufficient permissions (initial status and permission pairwise test)
+  Scenario Outline: Testing Request Info Sanctions and Info Received on active alerts with a user with sufficient permissions (initial status and permission pairwise test)
     When I log into NetReveal as "<user>"
     And I click on menu button
     And I open menu item: "Group Work->All Alerts"
@@ -92,7 +92,7 @@ Feature: 05 TF Alert HO Workflows - 023 - Request information and info received 
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_02
-  Scenario Outline: Checking if user with enough permissions cannot perform Request Information on an inactive TF Alert (initial status test, negative)
+  Scenario Outline: Checking if user with enough permissions cannot perform Request Info Sanctions on an inactive TF Alert (initial status test, negative)
     When I log in as "0101800_tf_l1_analyst_maker" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
@@ -121,7 +121,7 @@ Feature: 05 TF Alert HO Workflows - 023 - Request information and info received 
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_02
-  Scenario Outline: Checking if user without enough permissions cannot perform Request Info on a Pending TF Alert (permission test, negative)
+  Scenario Outline: Checking if user without enough permissions cannot perform Request Info on a Assigned TF Alert (permission test, negative)
     When I log into NetReveal as "<user>"
     And I click on menu button
     And I open menu item: "Group Work->All Alerts"
@@ -129,9 +129,9 @@ Feature: 05 TF Alert HO Workflows - 023 - Request information and info received 
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WS%                    |
+      | Alert ID          | WS%                   |
       | Active/Inactive   | Active                |
-      | Status            | Pending               |
+      | Status            | Assigned              |
       | Organization Unit | Intesa Sanpaolo       |
     And I select the non armament first not locked alert on All Alerts Page
     And I assert that "Request Info Sanctions" action is absent or not clickable
