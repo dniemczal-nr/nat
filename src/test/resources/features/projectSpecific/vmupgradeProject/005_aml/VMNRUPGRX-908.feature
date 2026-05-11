@@ -3,7 +3,6 @@
 @VMNRUPGRX-908
 @aml_regression
 @aml_regression_set_01
-@jc_testing
 @full_regression
 
 Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is available for any Active Status
