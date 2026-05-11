@@ -237,7 +237,7 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I wait here for: "2" seconds
     #And I enter value: "123456" to text field with ValueName: "SAR_ID"
-    And I enter value: "123456" to text field with Id: "DISC_VM_UpdateSARID_DAML__DISC_Acknowledge_SARID"
+    And I enter value: "123456" to text field: "SAR_ID"
     #And I enter value: "123456" to text field with XPath: "//input[contains(@id,'DISC_Acknowledge_SARID')]"
 	#And I enter "123456" into field with XPath: "//input[@id='DISC_VM_UpdateSARID_DAML__DISC_Acknowledge_SARID']"
     #And I enter a valid unique SAR ID into the field with id "DISC_VM_UpdateSARID_DAML__DISC_Acknowledge_SARID"
