@@ -27,10 +27,12 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
     And I click button with label: "Search"
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
 	And I wait here for: "2" seconds
-	And I click on element with XPath: "//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//a[contains(@title,'Alert Identifier')][1]"
+	#And I click on element with XPath: "//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//a[contains(@title,'Alert Identifier')][1]"
+    And I select the first available alert on All Alerts Page
     And I wait here for: "2" seconds
+    And I hove over Key Actions button
     And I click on element with XPath: "//a[span[normalize-space()='Close as Non Suspicious']]"
-    And I wait here for: "2" seconds
+    And I wait here for: "3" seconds
     And I see only the following value-label pairs in dropdown field
       | DROPDOWN FIELD NAME	| VALUE        | LABEL                |
       | REASON_CODE 		| R_EIM_AL_007 | Already Investigated |
@@ -39,13 +41,6 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
       | REASON_CODE 		| R_EIM_AL_006 | No Match             |
       | REASON_CODE 		| R_EIM_AL_009 | Nothing To Report    |
     #And I select key action type: "Close as Non Suspicious"
-    #And I see only the following value-label pairs in dropdown field
-     # | DROPDOWN FIELD NAME | VALUE        | LABEL                |
-     # | REASON_CODE         | R_EIM_AL_007 | Already Investigated |
-     # | REASON_CODE         | R_EIM_AL_008 | Already Reported     |
-     # | REASON_CODE         | R_EIM_AL_005 | Irrelevant Alert     |
-     # | REASON_CODE         | R_EIM_AL_006 | No Match             |
-     # | REASON_CODE         | R_EIM_AL_009 | Nothing To Report    |
     And I click button with label: "Save"
     And I assert that Error message "CFG-10059 - There were validation errors, see below." is visible on Alert Details Page
     And I click radio button with label: "Stay on this alert"
@@ -78,11 +73,14 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
     And I click button with label: "Search"
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
 	And I wait here for: "2" seconds
-	And I click on element with XPath: "//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//a[contains(@title,'Alert Identifier')][1]"
+	#And I click on element with XPath: "//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//a[contains(@title,'Alert Identifier')][1]"
+    And I select the first available alert on All Alerts Page
+    And I wait here for: "2" seconds
+    And I hove over Key Actions button
     And I wait here for: "2" seconds
     And I click on element with XPath: "//a[span[normalize-space()='Close as Non Suspicious']]"
     #And I select key action type: "Close as Non Suspicious"
-    And I wait here for: "2" seconds
+    And I wait here for: "3" seconds
     And I see only the following value-label pairs in dropdown field
       | DROPDOWN FIELD NAME | VALUE        | LABEL                |
       | REASON_CODE         | R_EIM_AL_007 | Already Investigated |
@@ -120,11 +118,14 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
     And I click button with label: "Search"
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
 	And I wait here for: "2" seconds
-	And I click on element with XPath: "//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//a[contains(@title,'Alert Identifier')][1]"
+	#And I click on element with XPath: "//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//a[contains(@title,'Alert Identifier')][1]"
+    And I select the first available alert on All Alerts Page
+    And I wait here for: "2" seconds
+    And I hove over Key Actions button
     And I wait here for: "2" seconds
     And I click on element with XPath: "//a[span[normalize-space()='Close as Non Suspicious']]"
     #And I select key action type: "Close as Non Suspicious"
-    And I wait here for: "2" seconds
+    And I wait here for: "3" seconds
     And I see only the following value-label pairs in dropdown field
       | DROPDOWN FIELD NAME | VALUE        | LABEL                |
       | REASON_CODE         | R_EIM_AL_007 | Already Investigated |
@@ -164,11 +165,14 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
     And I click button with label: "Search"
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
 	And I wait here for: "2" seconds
-	And I click on element with XPath: "//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//a[contains(@title,'Alert Identifier')][1]"
+	#And I click on element with XPath: "//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//a[contains(@title,'Alert Identifier')][1]"
+    And I select the first available alert on All Alerts Page
+    And I wait here for: "2" seconds
+    And I hove over Key Actions button
     And I wait here for: "2" seconds
     And I click on element with XPath: "//a[span[normalize-space()='Close as Non Suspicious']]"
     #And I select key action type: "Close as Non Suspicious"
-    And I wait here for: "2" seconds
+    And I wait here for: "3" seconds
     And I see only the following value-label pairs in dropdown field
       | DROPDOWN FIELD NAME | VALUE        | LABEL                |
       | REASON_CODE         | R_EIM_AL_007 | Already Investigated |
