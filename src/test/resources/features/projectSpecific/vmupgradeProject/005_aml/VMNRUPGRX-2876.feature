@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-2876
 @aml_regression
+@aml_regression_set_02
 @full_regression
 
 Feature: [VMNRUPGRX-2876] On Change case type step 2 screen, field 'Linked To' is displaying which is not expected for this screen.

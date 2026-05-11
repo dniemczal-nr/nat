@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@VMNRUPGRX-3269" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @VMNRUPGRX-3269
-@wlm_regression
+#@wlm_regression
 @full_regression
 
 Feature: [VMNRUPGRX-3269] - WLM Full Customer List vs. Delta Watchlist Screening

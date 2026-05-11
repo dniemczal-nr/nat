@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-2703
 @aml_regression
+@aml_regression_set_02
 @full_regression
 
 Feature: [VMNRUPGRX-2703] - The Alert Description in the 'Active Alert' pop-up displayed description differs to the actual alert in the 'BO Relationships' tab from within the Summary details section of the customer record
@@ -22,7 +23,8 @@ Feature: [VMNRUPGRX-2703] - The Alert Description in the 'Active Alert' pop-up d
     And I click on element with XPath: "//*[@id='EIM_BO_Relationships_EimInt_v48tab']"
     And I click on element with XPath: "//table[@id='EIM_BO_Relationships_EimInt_v48_listTable']//tbody/tr[not(contains(@style,'display: none'))][1]//a[1]"
     And I click on element with XPath: "//*[@id='VMEIM_CustomerAlertsListtab']"
-    And I hover over element using xpath: "//*[@id='topButtons-VMEIM_CustomerAlertsList']/div[2]/span/ul/li/a" and click element using xpath: "//*[@id='VMEIM_CustomerAlertsListAML_SA_CreateNewAlertLinkCustomerEIM_CreateNewAlertLinkCustomer20']"
+    And I scroll to element with id: "VMEIM_CustomerAlertsList_interactiveListTable"
+    And I hover over element using xpath: "//*[@id='VMEIM_CustomerAlertsListEIM_CreateNewAlertLinkCustomer20_spanicon']" and click element using xpath: "//*[@id='VMEIM_CustomerAlertsListAML_SA_CreateNewAlertLinkCustomerEIM_CreateNewAlertLinkCustomer20']"
     Then I should see message: "CFG-20009 - Workflow action completed."
     When I enter value: "AP test" to text field with Id: "VMAML__ManualAlertDetails_v32__AML__AlertDescription_Edit_v32"
     And I click button with label: "VMAML__ManualAlertDetails_v32AML__AlertUpdateSave_v321"

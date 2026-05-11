@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3453
 @aml_regression
+@aml_regression_set_02
 @full_regression
 
 Feature: [VMNRUPGRX-3453] - In Open AML Alert section, able to see the active alert itself which is in linked status

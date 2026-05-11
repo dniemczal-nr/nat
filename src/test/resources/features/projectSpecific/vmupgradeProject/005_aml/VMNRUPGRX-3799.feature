@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3799
 @aml_regression
+@aml_regression_set_03
 @full_regression
 
 Feature: [VMNRUPGRX-3799] - Command and Control AML Alert Report Elements

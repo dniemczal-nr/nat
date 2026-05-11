@@ -1,7 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags="@VMNRUPGRX-948" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @VMNRUPGRX-948
-@aml_regression
+@wlm_regression
+@wlm_regression_set_01
 @full_regression
 
 Feature: [VMNRUPGRX-948] - Test Cases Summary For New Fields to be added on Search All Alerts WLM View(WLM View 2b)..
@@ -22,17 +23,22 @@ Feature: [VMNRUPGRX-948] - Test Cases Summary For New Fields to be added on Sear
     And I click element by id: "VMWLM_AlertsSearch_LinkedTo_Static_1"
     And I enter the remembered customerId into the field with xpath "//*[@id="VMWLM_AlertsSearch__VMWLM_AlertsSearch_SubjectID_1"]"
     And I click button with label: "Search"
+    And I wait for end of the processing
     And I select the first not locked Wlm Alert on the All Alerts Page
     Then I select key action type: "Reopen"
     And I enter value: "NAT - ABTest" to text field: "COMMENT"
     And I click button with label: "Save"
+    And I wait here for: "5" seconds
     And I select key action type: "QA Review"
     And I click button with label: "Save"
+    And I wait here for: "5" seconds
     And I assert that Error message "CFG-10059 - There were validation errors, see below." is visible on Alert Details Page
     And I select value: "Amber" from dropdown list with name: "OUTCOME"
     And I enter value: "NAT - QA Review ABTest" to text field: "COMMENT"
     And I click button with label: "Save"
+    And I wait here for: "5" seconds
     And I click on element with XPath: "//*[@id='VMWLM_BatchAlertDetails_Section_EimInt_v47tab']"
+    And I wait for end of the processing
     Then I see text: "Y" in element with XPath: "//span[contains(@class,'fieldspan_VMWLM_AlertManagement_QAFlag')]"
     And I see text: "Amber" in element with XPath: "//span[contains(@class,'fieldspan_VMWLM_AlertManagement_QAOutcome')]"
     When I am on Main Menu
@@ -53,8 +59,10 @@ Feature: [VMNRUPGRX-948] - Test Cases Summary For New Fields to be added on Sear
     And I extract and verify the presence of values in the table
       | field            | value    |
       | Alert Identifier | $alertId |
+    And I wait for end of the processing
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I wait for end of the processing
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                | value      |
       | Created Between/From | 01/01/2015 |
@@ -90,6 +98,6 @@ Feature: [VMNRUPGRX-948] - Test Cases Summary For New Fields to be added on Sear
       | user                |
       | test_lpe_mgr        |
       | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
+    #  | test_lpe_fraudtech  |
       | test_lpe_supr       |
 

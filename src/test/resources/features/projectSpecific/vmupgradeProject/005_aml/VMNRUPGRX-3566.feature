@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3566
 @aml_regression
+@aml_regression_set_02
 @full_regression
 
 Feature: [VMNRUPGRX-3566] - When clicked on unlink key action for Linked status alert, the audit log is not updating properly

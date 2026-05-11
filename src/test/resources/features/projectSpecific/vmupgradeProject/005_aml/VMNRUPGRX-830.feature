@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-830
 @aml_regression
+@aml_regression_set_01
 @full_regression
 
 Feature: [VMNRUPGRX-830] NU-1184 For Manual AML Alert, Unable to change main customer

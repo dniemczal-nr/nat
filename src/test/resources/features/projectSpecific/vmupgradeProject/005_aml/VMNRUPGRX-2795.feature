@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-2795
 @aml_regression
+@aml_regression_set_02
 @full_regression
 
 Feature: [VMNRUPGRX-2795] - When changing Case Type, The Field should change according to case type selected, the fields Should not mirror in the Create Case wizard screen for the selected Type/Sub-Type ,but Risk field is not cleared out and is retained on Wizard screen.

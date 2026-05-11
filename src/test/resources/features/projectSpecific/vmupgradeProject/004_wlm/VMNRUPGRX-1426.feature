@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@VMNRUPGRX-1426" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @VMNRUPGRX-1426
-@wlm_regression
+#@wlm_regression
 @full_regression
 
 Feature: [VMNRUPGRX-1426] - WLM Alert in New Status, does update the flags in Alert or Subject Audit log
