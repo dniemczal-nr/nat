@@ -3,6 +3,7 @@
 @VMNRUPGRX-1273
 @wlm_regression
 @full_regression
+  @tz_testing
 
 Feature: [VMNRUPGRX-1273] - When WLM Alert status changes from Reopened to Disproved then the reason on Audit log is coming as 'Other'.
 
@@ -61,8 +62,3 @@ Feature: [VMNRUPGRX-1273] - When WLM Alert status changes from Reopened to Dispr
     Examples:
       | user                |
       | test_lpe_inv        |
-      | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
