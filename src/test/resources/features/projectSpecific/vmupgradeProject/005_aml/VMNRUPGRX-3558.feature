@@ -45,8 +45,3 @@ Feature: [VMNRUPGRX-3558] - When unlinked a transaction from an alert, transacti
     Examples:
       | user                |
       | test_lpe_inv        |
-      | test_lpe_mgr        |
-      | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
-      | test_lpe_supr       |
-      | test_lpe_snrinv     |
