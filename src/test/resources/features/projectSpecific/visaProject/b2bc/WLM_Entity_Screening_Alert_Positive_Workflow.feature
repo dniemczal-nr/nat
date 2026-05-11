@@ -56,6 +56,7 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
       | field     | value      |
       | Date From | 01/02/2026 |
       | Type/Sub-Type | Sanctions & PEP |
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required
@@ -94,6 +95,7 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
       | field     | value      |
       | Date From | 01/02/2026 |
       | Type/Sub-Type | Sanctions & PEP |
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required
@@ -128,6 +130,7 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
       | field     | value      |
       | Date From | 01/02/2026 |
       | Type/Sub-Type | Sanctions & PEP |
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required
@@ -165,6 +168,7 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
       | field     | value      |
       | Date From | 01/02/2026 |
       | Type/Sub-Type | Sanctions & PEP |
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required
@@ -199,6 +203,7 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
       | field     | value      |
       | Date From | 01/02/2026 |
       | Type/Sub-Type | Sanctions & PEP |
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required
@@ -233,6 +238,7 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
       | field     | value      |
       | Date From | 01/02/2026 |
       | Type/Sub-Type | Sanctions & PEP |
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
     And I select the first available alert on My Alerts Page
     And I perform an outcome action with outcome value "<outcome>" if required

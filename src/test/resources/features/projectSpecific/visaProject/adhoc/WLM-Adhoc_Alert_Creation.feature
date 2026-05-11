@@ -1,7 +1,7 @@
 #mvn clean verify -Dtags="@WFA_SINGLE" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
 @Positive_Scenario @Visa_Regression @WFA_SINGLE @Visa_Smoke @Adhoc_Lookup
-Feature: Verify alert workflow for Entity Screening for B2BC workflow
+Feature: Verify alert creation for b2bc workflow using adhoc lookup in WLM
 
   Background:
     Given I open NetReveal Environment
@@ -27,7 +27,8 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
     And I filter results by "Alert Identifier" column with "" value
     And I select the first available alert on My Alerts Page
     Then I assert alert id display on Alert Management tab
-    
+
+
   Scenario: Verify payment screening alert creation for b2bc workflow using adhoc lookup
     Given I log into NetReveal as "test_b2bc_cba_01"
     When I perform the complete NetReveal alert creation process using adhoc lookup with the following fields:

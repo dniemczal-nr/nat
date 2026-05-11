@@ -17,6 +17,7 @@ Feature: Verify WLM Payment Screening Alert workflows
       | field     | value      |
       | Date From | 01/02/2026 |
       | Type/Sub-Type | Transaction Filtering |
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
     And I filter results by "Transaction Filtering" in typeSubType dropdown
     And I select the first available alert on My Alerts Page
@@ -52,6 +53,7 @@ Feature: Verify WLM Payment Screening Alert workflows
       | field     | value      |
       | Date From | 01/02/2026 |
       | Type/Sub-Type | Transaction Filtering |
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
     And I filter results by "Transaction Filtering" in typeSubType dropdown
     And I select the first available alert on My Alerts Page
@@ -87,6 +89,7 @@ Feature: Verify WLM Payment Screening Alert workflows
         | field     | value      |
         | Date From | 01/02/2026 |
         | Type/Sub-Type | Transaction Filtering |
+      And I clear filters from Matching Alerts table on All Alerts Page
       And I filter the results by "Payment ID" column with "" value
       And I filter results by "Transaction Filtering" in typeSubType dropdown
       And I select the first available alert on My Alerts Page
@@ -125,6 +128,7 @@ Feature: Verify WLM Payment Screening Alert workflows
       | field     | value      |
       | Date From | 01/02/2026 |
       | Type/Sub-Type | Transaction Filtering |
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
     And I filter results by "Transaction Filtering" in typeSubType dropdown
     And I select the first available alert on My Alerts Page
@@ -154,6 +158,7 @@ Feature: Verify WLM Payment Screening Alert workflows
       | field     | value      |
       | Date From | 01/02/2026 |
       | Type/Sub-Type | Transaction Filtering |
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
     And I filter results by "Transaction Filtering" in typeSubType dropdown
     And I select the first available alert on My Alerts Page
