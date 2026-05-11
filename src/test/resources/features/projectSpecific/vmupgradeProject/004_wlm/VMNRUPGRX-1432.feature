@@ -3,7 +3,6 @@
 @VMNRUPGRX-1432
 @wlm_regression
 @full_regression
-@tz_testing
 
 Feature: [VMNRUPGRX-1432] - Able to perform mass action on WLM Alerts of different active status from My Alerts (WLM) and All Alerts(WLM) screen.
 
