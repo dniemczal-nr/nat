@@ -22,6 +22,7 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
       | field                | value                     |
       | Created Between/From | 01/01/2015                |
       | Type/Sub-Type        | AML - Suspicious Activity |
+      | Alert Source	     | SM	                     |
       | Active/Inactive      | Active                    |
     And I enter remembered value into field with id "VMEIM_AlertsSearch__VMEIM_SearchAlertId"
     And I click button with label: "Search"
@@ -68,6 +69,7 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
       | field                | value                     |
       | Created Between/From | 01/01/2015                |
       | Type/Sub-Type        | AML - Suspicious Activity |
+      | Alert Source	     | SM	                     |
       | Active/Inactive      | Active                    |
     And I enter remembered value into field with id "VMEIM_AlertsSearch__VMEIM_SearchAlertId"
     And I click button with label: "Search"
@@ -113,6 +115,7 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
       | field                | value                     |
       | Created Between/From | 01/01/2015                |
       | Type/Sub-Type        | AML - Suspicious Activity |
+      | Alert Source	     | SM	                     |
       | Active/Inactive      | Active                    |
     And I enter remembered value into field with id "VMEIM_AlertsSearch__VMEIM_SearchAlertId"
     And I click button with label: "Search"
@@ -160,6 +163,7 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
       | field                | value                     |
       | Created Between/From | 01/01/2015                |
       | Type/Sub-Type        | AML - Suspicious Activity |
+      | Alert Source	     | SM	                     |
       | Active/Inactive      | Active                    |
     And I enter remembered value into field with id "VMEIM_AlertsSearch__VMEIM_SearchAlertId"
     And I click button with label: "Search"
