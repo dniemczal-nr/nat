@@ -17,6 +17,7 @@ Feature: Verify WLM Payment Screening Alert workflows
       | field     | value      |
       | Date From | 01/02/2026 |
       | Type/Sub-Type | Transaction Filtering |
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
     And I filter results by "Transaction Filtering" in typeSubType dropdown
     And I select the first available alert on My Alerts Page
@@ -36,8 +37,8 @@ Feature: Verify WLM Payment Screening Alert workflows
       | test_b2bc_sm_01 | Ready            | 2nd Level Review           | Potential match to hits on “XXXX” and “XXXX” in the message field. Escalated for further review and disposition. |                                                                                         | false            | true         |
       | test_b2bc_sm_01 | 2nd Level Review | RFI Raised                 | Information Required                                                                                             |                                                                                         | false            | true         |
       | test_b2bc_sm_01 | RFI Raised       | 2nd Level Review           | Potential match to hits on “XXXX” and “XXXX” in the message field. Escalated for further review and disposition. |                                                                                         | true             | true         |
-      | test_b2bc_sm_02 | 2nd Level Review | Payment Blocked            | Other                                                                                                            | TM - Potential match to hits in the message field                                       | false            | false        |
-      | test_b2bc_sm_02 | Payment Blocked  | Reopen -> 2nd Level Review | Additional Investigation Required                                                                                |                                                                                         | false            | true         |
+      | test_b2bc_sm_01 | 2nd Level Review | Payment Blocked            | Other                                                                                                            | TM - Potential match to hits in the message field                                       | false            | false        |
+      | test_b2bc_sm_01 | Payment Blocked  | Reopen -> 2nd Level Review | Additional Investigation Required                                                                                |                                                                                         | false            | true         |
       | test_b2bc_sm_01 | 2nd Level Review | Payment Rejected           | Match, Payment Rejected – Insufficient Data                                                                      |                                                                                         | false            | false        |
       | test_b2bc_sm_01 | Payment Rejected | Reopen -> 2nd Level Review | Additional Investigation Required                                                                                |                                                                                         | false            | true         |
       | test_b2bc_sm_01 | 2nd Level Review | False Positive             | False Positive                                                                                                   | FM - Hits in the message field, no other parts of the message relate to the hit content | false            | false        |
@@ -52,6 +53,7 @@ Feature: Verify WLM Payment Screening Alert workflows
       | field     | value      |
       | Date From | 01/02/2026 |
       | Type/Sub-Type | Transaction Filtering |
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
     And I filter results by "Transaction Filtering" in typeSubType dropdown
     And I select the first available alert on My Alerts Page
@@ -70,12 +72,12 @@ Feature: Verify WLM Payment Screening Alert workflows
       | user            | fromStatus              | toStatus                   | reason                                                                                                           | outcome                                                                                 | documentAttached | assignedUser |
       | test_b2bc_sm_01 | Ready                   | 2nd Level Review           | Potential match to hits on “XXXX” and “XXXX” in the message field. Escalated for further review and disposition. |                                                                                         | false            | true         |
       | test_b2bc_sm_01 | 2nd Level Review        | Under Compliance Review    | Compliance Review needed                                                                                         |                                                                                         | false            | true         |
-      | test_b2bc_sm_02 | Under Compliance Review | Payment Blocked            | Other                                                                                                            | TM - Potential match to hits in the message field                                       | true             | false        |
+      | test_b2bc_sm_01 | Under Compliance Review | Payment Blocked            | Other                                                                                                            | TM - Potential match to hits in the message field                                       | true             | false        |
       | test_b2bc_sm_01 | Payment Blocked         | Reopen -> 2nd Level Review | Additional Investigation Required                                                                                |                                                                                         | false            | true         |
-      | test_b2bc_sm_02 | 2nd Level Review        | Payment Rejected           | Match, Payment Rejected – Insufficient Data                                                                      |                                                                                         | false            | false        |
+      | test_b2bc_sm_01 | 2nd Level Review        | Payment Rejected           | Match, Payment Rejected – Insufficient Data                                                                      |                                                                                         | false            | false        |
       | test_b2bc_sm_01 | Payment Rejected        | Reopen -> 2nd Level Review | Additional Investigation Required                                                                                |                                                                                         | false            | true         |
-      | test_b2bc_sm_02 | 2nd Level Review        | Under Compliance Review    | Compliance Review needed                                                                                         |                                                                                         | false            | true         |
-      | test_b2bc_sm_02 | Under Compliance Review | False Positive             | False Positive                                                                                                   | FM - Hits in the message field, no other parts of the message relate to the hit content | false            | false        |
+      | test_b2bc_sm_01 | 2nd Level Review        | Under Compliance Review    | Compliance Review needed                                                                                         |                                                                                         | false            | true         |
+      | test_b2bc_sm_01 | Under Compliance Review | False Positive             | False Positive                                                                                                   | FM - Hits in the message field, no other parts of the message relate to the hit content | false            | false        |
 
   @Outline_WlmPs1_C
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
@@ -87,6 +89,7 @@ Feature: Verify WLM Payment Screening Alert workflows
         | field     | value      |
         | Date From | 01/02/2026 |
         | Type/Sub-Type | Transaction Filtering |
+      And I clear filters from Matching Alerts table on All Alerts Page
       And I filter the results by "Payment ID" column with "" value
       And I filter results by "Transaction Filtering" in typeSubType dropdown
       And I select the first available alert on My Alerts Page
@@ -104,15 +107,15 @@ Feature: Verify WLM Payment Screening Alert workflows
     Examples:
       | user            | fromStatus       | toStatus                   | reason                                      | outcome                                                                                 | documentAttached | assignedUser |
       | test_b2bc_sm_01 | Ready            | RFI Raised                 | Information Required                        |                                                                                         | false            | true         |
-      | test_b2bc_sm_02 | RFI Raised       | Payment Blocked            | Other                                       | TM - Potential match to hits in the message field                                       | true             | false        |
+      | test_b2bc_sm_01 | RFI Raised       | Payment Blocked            | Other                                       | TM - Potential match to hits in the message field                                       | true             | false        |
       | test_b2bc_sm_01 | Payment Blocked  | Reopen -> 2nd Level Review | Additional Investigation Required           |                                                                                         | false            | true         |
-      | test_b2bc_sm_02 | 2nd Level Review | RFI Raised                 | Information Required                        |                                                                                         | false            | true         |
+      | test_b2bc_sm_01 | 2nd Level Review | RFI Raised                 | Information Required                        |                                                                                         | false            | true         |
       | test_b2bc_sm_01 | RFI Raised       | Payment Rejected           | Match, Payment Rejected – Insufficient Data |                                                                                         | false            | false        |
       | test_b2bc_sm_01 | Payment Rejected | Reopen -> 2nd Level Review | Additional Investigation Required           |                                                                                         | false            | true         |
-      | test_b2bc_sm_02 | 2nd Level Review | RFI Raised                 | Information Required                        |                                                                                         | false            | true         |
+      | test_b2bc_sm_01 | 2nd Level Review | RFI Raised                 | Information Required                        |                                                                                         | false            | true         |
       | test_b2bc_sm_01 | RFI Raised       | Payment Released           | False Positive                              | FM - Hits in the message field, no other parts of the message relate to the hit content | false            | false        |
       | test_b2bc_sm_01 | Payment Released | Reopen -> 2nd Level Review | Additional Investigation Required           |                                                                                         | false            | true         |
-      | test_b2bc_sm_02 | 2nd Level Review | RFI Raised                 | Information Required                        |                                                                                         | false            | true         |
+      | test_b2bc_sm_01 | 2nd Level Review | RFI Raised                 | Information Required                        |                                                                                         | false            | true         |
       | test_b2bc_sm_01 | RFI Raised       | Under Compliance Review    | Compliance Review needed                    | FM - Hits in the message field, no other parts of the message relate to the hit content | false            | true         |
 
   @Outline_WlmPs1_D
@@ -125,6 +128,7 @@ Feature: Verify WLM Payment Screening Alert workflows
       | field     | value      |
       | Date From | 01/02/2026 |
       | Type/Sub-Type | Transaction Filtering |
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
     And I filter results by "Transaction Filtering" in typeSubType dropdown
     And I select the first available alert on My Alerts Page
@@ -142,7 +146,7 @@ Feature: Verify WLM Payment Screening Alert workflows
     Examples:
       | user            | fromStatus     | toStatus         | reason           | outcome                                                                                 | documentAttached | assignedUser |
       | test_b2bc_sm_01 | Ready          | False Positive   | False Positive   | FM - Hits in the message field, no other parts of the message relate to the hit content | false            | false        |
-      | test_b2bc_sm_02 | False Positive | Payment Released | False Positive   |                                                                                         | false            | false        |
+      | test_b2bc_sm_01 | False Positive | Payment Released | False Positive   |                                                                                         | false            | false        |
 
   @Outline_WlmPs1_E
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
@@ -154,6 +158,7 @@ Feature: Verify WLM Payment Screening Alert workflows
       | field     | value      |
       | Date From | 01/02/2026 |
       | Type/Sub-Type | Transaction Filtering |
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
     And I filter results by "Transaction Filtering" in typeSubType dropdown
     And I select the first available alert on My Alerts Page
@@ -171,4 +176,4 @@ Feature: Verify WLM Payment Screening Alert workflows
     Examples:
       | user            | fromStatus | toStatus         | reason                                                                                                           | outcome                                                                                 | documentAttached | assignedUser |
       | test_b2bc_sm_01 | Ready      | RFI Raised       | Information Required                                                                                             | FM - Hits in the message field, no other parts of the message relate to the hit content | true             | true         |
-      | test_b2bc_sm_02 | RFI Raised | 2nd Level Review | Potential match to hits on “XXXX” and “XXXX” in the message field. Escalated for further review and disposition. |                                                                                         | true             | true         |
+      | test_b2bc_sm_01 | RFI Raised | 2nd Level Review | Potential match to hits on “XXXX” and “XXXX” in the message field. Escalated for further review and disposition. |                                                                                         | true             | true         |
