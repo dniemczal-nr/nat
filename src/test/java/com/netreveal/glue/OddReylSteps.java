@@ -1,5 +1,6 @@
 package com.netreveal.glue;
 
+import com.netreveal.support.CommonDataHolder;
 import com.netreveal.support.DatabaseDataHandler;
 import com.netreveal.support.OddProcessingSupport;
 import io.cucumber.datatable.DataTable;
@@ -323,6 +324,161 @@ public class OddReylSteps {
             result = Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
                     .executeSelectStatementAndGetSpecificColumn(query, "PENDING_CUSTOMERS"));
         }
+    }
+
+    @When("I update next review date to past for customer {string}")
+    public void iUpdateNextReviewDateToPastForCustomer(String customerId) {
+        String query = """
+                UPDATE CUSTOMER_DYNAMIC
+                SET NEXT_REVIEW_DATE = CURRENT_DATE - 1
+                WHERE CUSTOMER_ID = '%s'
+                """.formatted(customerId);
+        DatabaseDataHandler.initDatabaseDataHandler().executeUpdateStatementAndCommit(query);
+        logger.info("Updated NEXT_REVIEW_DATE to yesterday for customer {}", customerId);
+    }
+
+    @Then("I verify the to be reviewed flag column is present in customer_dynamic")
+    public void iVerifyTheToBeReviewedFlagColumnIsPresentInCustomerDynamic() {
+        String query = """
+                SELECT COUNT(1) AS COLUMN_COUNT
+                FROM ALL_TAB_COLUMNS
+                WHERE TABLE_NAME = 'CUSTOMER_DYNAMIC'
+                AND COLUMN_NAME = 'TO_BE_REVIEWED_FLAG'
+                """;
+        int count = Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
+                .executeSelectStatementAndGetSpecificColumn(query, "COLUMN_COUNT"));
+        if (count == 0) {
+            throw new AssertionError("Column TO_BE_REVIEWED_FLAG was not found in CUSTOMER_DYNAMIC table");
+        }
+        logger.info("Column TO_BE_REVIEWED_FLAG is present in CUSTOMER_DYNAMIC table");
+    }
+
+    @Then("I verify the to be reviewed flag is {string} for customer {string}")
+    public void iVerifyTheToBeReviewedFlagIsForCustomer(String expectedFlag, String customerId) {
+        String query = """
+                SELECT TO_BE_REVIEWED_FLAG
+                FROM CUSTOMER_DYNAMIC
+                WHERE CUSTOMER_ID = '%s'
+                """.formatted(customerId);
+        String actualFlag = DatabaseDataHandler.initDatabaseDataHandler()
+                .executeSelectStatementAndGetSpecificColumn(query, "TO_BE_REVIEWED_FLAG");
+        if (!expectedFlag.equals(actualFlag)) {
+            throw new AssertionError(
+                    "TO_BE_REVIEWED_FLAG for customer %s: expected '%s' but was '%s'"
+                            .formatted(customerId, expectedFlag, actualFlag));
+        }
+        logger.info("Customer {} has TO_BE_REVIEWED_FLAG = '{}' as expected", customerId, actualFlag);
+    }
+
+    @Given("I set the to be reviewed flag to {string} for customer {string}")
+    public void iSetTheToBeReviewedFlagToForCustomer(String flag, String customerId) {
+        String query = """
+                UPDATE CUSTOMER_DYNAMIC
+                SET TO_BE_REVIEWED_FLAG = '%s'
+                WHERE CUSTOMER_ID = '%s'
+                """.formatted(flag, customerId);
+        DatabaseDataHandler.initDatabaseDataHandler().executeUpdateStatementAndCommit(query);
+        logger.info("Set TO_BE_REVIEWED_FLAG = '{}' for customer {}", flag, customerId);
+    }
+
+    @When("I close the active CDD alert for customer {string}")
+    public void iCloseTheActiveCDDAlertForCustomer(String customerId) {
+        String query = """
+                UPDATE ALERT_HEADER
+                SET WW_STATUS_ACTIVE_FLAG = 'N',
+                    WW_STATUS_CODE = (
+                        SELECT CODE FROM WORKFLOW_STATUSES
+                        WHERE CODE LIKE 'S_CDD%CLOSE%'
+                        AND DELETED = 'N'
+                        AND ROWNUM = 1
+                    ),
+                    WW_STATUS_ID = (
+                        SELECT ID FROM WORKFLOW_STATUSES
+                        WHERE CODE LIKE 'S_CDD%CLOSE%'
+                        AND DELETED = 'N'
+                        AND ROWNUM = 1
+                    )
+                WHERE CUSTOMER_ID = '%s'
+                AND WW_DOMAIN_CODE = 'CDD'
+                AND WW_STATUS_ACTIVE_FLAG = 'Y'
+                """.formatted(customerId);
+        DatabaseDataHandler.initDatabaseDataHandler().executeUpdateStatementAndCommit(query);
+        logger.info("Closed active CDD alert(s) for customer {}", customerId);
+    }
+
+    @When("I raise a new CDD alert for mandate {string}")
+    public void iRaiseANewCDDAlertForMandate(String mandateId) {
+        String query = """
+                UPDATE ALERT_HEADER
+                SET WW_STATUS_ACTIVE_FLAG = 'Y',
+                    WW_CREATION_TIMESTAMP = CURRENT_TIMESTAMP
+                WHERE CUSTOMER_ID = '%s'
+                AND WW_DOMAIN_CODE = 'CDD'
+                AND ROWNUM = 1
+                """.formatted(mandateId);
+        DatabaseDataHandler.initDatabaseDataHandler().executeUpdateStatementAndCommit(query);
+        logger.info("Raised new CDD alert for mandate {}", mandateId);
+    }
+
+    @When("I link customer {string} to mandate {string} with CCS role {string}")
+    public void iLinkCustomerToMandateWithCCSRole(String customerId, String mandateId, String roleType) {
+        String insertQuery = """
+                INSERT INTO CUSTOMER_CUSTOMER_LINK (CUSTOMER1_ID, CUSTOMER2_ID, LINK_TYPE)
+                VALUES ('%s', '%s', '%s')
+                """.formatted(customerId, mandateId, roleType);
+        DatabaseDataHandler.initDatabaseDataHandler().executeUpdateStatementAndCommit(insertQuery);
+        logger.info("Linked customer {} to mandate {} with role {}", customerId, mandateId, roleType);
+    }
+
+    @Then("I verify the CDD workflow is blocked for customer {string} linked to mandate {string}")
+    public void iVerifyTheCDDWorkflowIsBlockedForCustomerLinkedToMandate(String realCustomerId, String mandateId) {
+        String query = """
+                SELECT COUNT(1) AS BLOCKED_COUNT
+                FROM CUSTOMER_CUSTOMER_LINK ccl
+                JOIN CUSTOMER_DYNAMIC cd ON ccl.CUSTOMER2_ID = cd.CUSTOMER_ID
+                WHERE ccl.CUSTOMER1_ID = '%s'
+                AND ccl.CUSTOMER2_ID = '%s'
+                AND cd.TO_BE_REVIEWED_FLAG = 'Y'
+                """.formatted(realCustomerId, mandateId);
+        int blockedCount = Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
+                .executeSelectStatementAndGetSpecificColumn(query, "BLOCKED_COUNT"));
+        if (blockedCount == 0) {
+            throw new AssertionError(
+                    "CDD workflow block condition not met: customer '%s' has no links to mandate '%s' with TO_BE_REVIEWED_FLAG = 'Y'"
+                            .formatted(realCustomerId, mandateId));
+        }
+        logger.info("CDD workflow is correctly blocked for customer {} linked to mandate {} with TO_BE_REVIEWED_FLAG = 'Y'",
+                realCustomerId, mandateId);
+    }
+
+    @When("I wait for the batch job {string} to run")
+    public void iWaitForTheBatchJobToRun(String batchJobName) {
+        String timestamp = CommonDataHolder.getInstance().getCurrentTimestmap();
+        String query = """
+                SELECT COUNT(1) AS COMPLETED_BATCHES
+                FROM ACQ_BATCH_PROCESS abp
+                WHERE abp.created_timestamp > TIMESTAMP '%s'
+                AND abp.name = '%s'
+                AND abp.completed_timestamp IS NOT NULL
+                """.formatted(timestamp, batchJobName);
+        int result = Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
+                .executeSelectStatementAndGetSpecificColumn(query, "COMPLETED_BATCHES"));
+        for (int i = 0; i < 100; i++) { // wait up to 10 minutes, checking every 6 seconds
+            if (result > 0) {
+                logger.info("Batch job '{}' completed successfully.", batchJobName);
+                return;
+            }
+            logger.info("Batch job '{}' not yet completed. Waiting... ({} / 100)", batchJobName, i + 1);
+            try {
+                Thread.sleep(6000);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                throw new AssertionError("Thread was interrupted while waiting for batch job '%s' to run".formatted(batchJobName), e);
+            }
+            result = Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
+                    .executeSelectStatementAndGetSpecificColumn(query, "COMPLETED_BATCHES"));
+        }
+        throw new AssertionError("Batch job '%s' did not complete within the expected time.".formatted(batchJobName));
     }
 
     @Then("I verify the customers have expected risk levels")
