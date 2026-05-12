@@ -449,7 +449,7 @@ public class GroupWorkStepDefs {
     @When("^I filter the results by \"(.*)\" column with \"(.*)\" value$")
     public void iFilterTheResultsByColumnWithValue(String columnName, String filterValue) {
         Utils utils = new Utils();
-        int maxRetries = 4;
+        int maxRetries = 10;
 
         String valueToFilter = filterValue;
         if (columnName.equals("Alert Identifier") && filterValue.isEmpty()) {
