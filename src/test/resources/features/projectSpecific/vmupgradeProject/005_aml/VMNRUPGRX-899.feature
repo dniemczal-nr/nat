@@ -3,7 +3,6 @@
 @VMNRUPGRX-899
 @aml_regression
 @aml_regression_set_01
-@jc_testing
 @full_regression
 
 Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Column = reasons)' and 'Close as Suspicious (Column = reasons)' to OOTB
@@ -80,10 +79,7 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
 	And I wait here for: "5" seconds
 	And I select the first available alert on All Alerts Page
-    #And I click on element with XPath: "(//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//tbody/tr/td//a)[1]"
     And I wait here for: "3" seconds
-    #And I click on element with XPath: "//a[.//span[normalize-space()='Close as Non Suspicious']]"
-    #And I click on element with XPath: "//a[contains(@id,'uCloseAlertNonSusp') and .//span[normalize-space()='Close as Non Suspicious']]"
     And I select key action type: "Close as Suspicious"
     And I wait here for: "3" seconds
     And I see only the following value-label pairs in dropdown field
@@ -125,12 +121,8 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
     And I click button with label: "Search"
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
 	And I wait here for: "5" seconds
-	#And I click on element with XPath: "//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//a[contains(@title,'Alert Identifier')][1]"
     And I select the first available alert on All Alerts Page
     And I wait here for: "3" seconds
-    #And I click on element with XPath: "//a[.//span[normalize-space()='Close as Non Suspicious']]"
-    #And I click on element with XPath: "//a[contains(@id,'uCloseAlertNonSusp') and .//span[normalize-space()='Close as Non Suspicious']]"
-    #And I select key action type: "Close as Non Suspicious"
     And I select key action type: "Close as Non Suspicious"
     And I wait here for: "3" seconds
     And I see only the following value-label pairs in dropdown field
@@ -174,11 +166,8 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
     And I click button with label: "Search"
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
 	And I wait here for: "5" seconds
-	#And I click on element with XPath: "//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//a[contains(@title,'Alert Identifier')][1]"
-    And I select the first available alert on All Alerts Page
-    And I wait here for: "3" seconds
-    #And I click on element with XPath: "//a[contains(@id,'uCloseAlertNonSusp') and .//span[normalize-space()='Close as Non Suspicious']]"
-    #And I click on element with XPath: "//a[.//span[normalize-space()='Close as Non Suspicious']]"
+	And I select the first available alert on All Alerts Page
+    And I wait here for: "3" seconds"
     And I select key action type: "Close as Suspicious"
     And I wait here for: "3" seconds
     And I see only the following value-label pairs in dropdown field
