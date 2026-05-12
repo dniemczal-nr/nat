@@ -14,8 +14,8 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
   Scenario Outline: Verify Close As "Close As Non Suspicious" reasons and form validation from All Alerts
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I execute the following query and get an alert id
-      | SELECT ah.ALERT_IDENTIFIER FROM ALERT_HEADER ah JOIN WORKFLOW_WORKITEM ww ON ah.ALERT_KEY=ww.ENTITY_KEY_NUM WHERE ah.IS_OPEN='Y' AND ah.WW_DOMAIN_CODE IN('SUSPICIOUS_ACTIVITY','AML') |
+    #And I execute the following query and get an alert id
+    #  | SELECT ah.ALERT_IDENTIFIER FROM ALERT_HEADER ah JOIN WORKFLOW_WORKITEM ww ON ah.ALERT_KEY=ww.ENTITY_KEY_NUM WHERE ah.IS_OPEN='Y' AND ah.WW_DOMAIN_CODE IN('SUSPICIOUS_ACTIVITY','AML') |
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
@@ -62,8 +62,8 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
   Scenario Outline: Verify Close As "Close As Suspicious" reasons and form validation from All Alerts
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I execute the following query and get an alert id
-      | SELECT ah.ALERT_IDENTIFIER FROM ALERT_HEADER ah JOIN WORKFLOW_WORKITEM ww ON ah.ALERT_KEY=ww.ENTITY_KEY_NUM WHERE ah.IS_OPEN='Y' AND ah.WW_DOMAIN_CODE IN('SUSPICIOUS_ACTIVITY','AML') |
+    #And I execute the following query and get an alert id
+    #  | SELECT ah.ALERT_IDENTIFIER FROM ALERT_HEADER ah JOIN WORKFLOW_WORKITEM ww ON ah.ALERT_KEY=ww.ENTITY_KEY_NUM WHERE ah.IS_OPEN='Y' AND ah.WW_DOMAIN_CODE IN('SUSPICIOUS_ACTIVITY','AML') |
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
@@ -106,8 +106,8 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
   Scenario Outline: Verify Close As "Close As Non Suspicious" reasons and form validation from Open AML Alerts
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I execute the following query and get an alert id
-      | SELECT ALERT_IDENTIFIER FROM (SELECT ah.CUSTOMER_SOURCE_REF_ID, ah.ALERT_IDENTIFIER, ROW_NUMBER() OVER (PARTITION BY ah.CUSTOMER_SOURCE_REF_ID ORDER BY ah.ALERT_IDENTIFIER) AS rn, COUNT(*) OVER (PARTITION BY ah.CUSTOMER_SOURCE_REF_ID) AS customer_alert_count FROM ALERT_HEADER ah JOIN WORKFLOW_WORKITEM ww ON ah.ALERT_KEY = ww.ENTITY_KEY_NUM WHERE ah.IS_OPEN = 'Y' AND ah.CUSTOMER_SOURCE_REF_ID IS NOT NULL AND ah.WW_DOMAIN_CODE IN ('SUSPICIOUS_ACTIVITY', 'AML')) t WHERE rn = 1 ORDER BY customer_alert_count DESC |
+    #And I execute the following query and get an alert id
+    #  | SELECT ALERT_IDENTIFIER FROM (SELECT ah.CUSTOMER_SOURCE_REF_ID, ah.ALERT_IDENTIFIER, ROW_NUMBER() OVER (PARTITION BY ah.CUSTOMER_SOURCE_REF_ID ORDER BY ah.ALERT_IDENTIFIER) AS rn, COUNT(*) OVER (PARTITION BY ah.CUSTOMER_SOURCE_REF_ID) AS customer_alert_count FROM ALERT_HEADER ah JOIN WORKFLOW_WORKITEM ww ON ah.ALERT_KEY = ww.ENTITY_KEY_NUM WHERE ah.IS_OPEN = 'Y' AND ah.CUSTOMER_SOURCE_REF_ID IS NOT NULL AND ah.WW_DOMAIN_CODE IN ('SUSPICIOUS_ACTIVITY', 'AML')) t WHERE rn = 1 ORDER BY customer_alert_count DESC |
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
@@ -154,8 +154,8 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
   Scenario Outline: Verify Close As "Close As Suspicious" reasons and form validation from Open AML Alerts
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I execute the following query and get an alert id
-      | SELECT ALERT_IDENTIFIER FROM (SELECT ah.CUSTOMER_SOURCE_REF_ID, ah.ALERT_IDENTIFIER, ROW_NUMBER() OVER (PARTITION BY ah.CUSTOMER_SOURCE_REF_ID ORDER BY ah.ALERT_IDENTIFIER) AS rn, COUNT(*) OVER (PARTITION BY ah.CUSTOMER_SOURCE_REF_ID) AS customer_alert_count FROM ALERT_HEADER ah JOIN WORKFLOW_WORKITEM ww ON ah.ALERT_KEY = ww.ENTITY_KEY_NUM WHERE ah.IS_OPEN = 'Y' AND ah.CUSTOMER_SOURCE_REF_ID IS NOT NULL AND ah.WW_DOMAIN_CODE IN ('SUSPICIOUS_ACTIVITY', 'AML')) t WHERE rn = 1 ORDER BY customer_alert_count DESC |
+    #And I execute the following query and get an alert id
+    #  | SELECT ALERT_IDENTIFIER FROM (SELECT ah.CUSTOMER_SOURCE_REF_ID, ah.ALERT_IDENTIFIER, ROW_NUMBER() OVER (PARTITION BY ah.CUSTOMER_SOURCE_REF_ID ORDER BY ah.ALERT_IDENTIFIER) AS rn, COUNT(*) OVER (PARTITION BY ah.CUSTOMER_SOURCE_REF_ID) AS customer_alert_count FROM ALERT_HEADER ah JOIN WORKFLOW_WORKITEM ww ON ah.ALERT_KEY = ww.ENTITY_KEY_NUM WHERE ah.IS_OPEN = 'Y' AND ah.CUSTOMER_SOURCE_REF_ID IS NOT NULL AND ah.WW_DOMAIN_CODE IN ('SUSPICIOUS_ACTIVITY', 'AML')) t WHERE rn = 1 ORDER BY customer_alert_count DESC |
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
