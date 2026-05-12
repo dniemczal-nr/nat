@@ -5,6 +5,7 @@
 @snb_apps_93
 @Permission-OOTB
 @snb_apps_93_2.04.0
+@snb_apps_93_003
 #moving to 003 for time saving
 
 Feature:  OOTB - Tasks - Create Task
