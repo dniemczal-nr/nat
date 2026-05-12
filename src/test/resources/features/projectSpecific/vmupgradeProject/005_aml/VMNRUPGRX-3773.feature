@@ -47,11 +47,9 @@ Feature: [VMNRUPGRX-3773]  [NU-2570] For Linked - Reported and Closed status Ale
     And I click button with label: "DISC__uCreateDisclosure"
     And I select first value from dropdown list with name: "MAIN_CUSTOMER_ID"
     And I click button with label: "Confirm"
-    And I wait here for: "5" seconds
+    And I wait here for: "2" seconds
     And I click on element with XPath: "//div[@id='outerSectionDISC_RepDetailsAndReason']//span[contains(@class,'minMaxButton')]"
     And I click on element with XPath: "//a[normalize-space(text())='Reasons']"
-	#And I select value: "PoCA" from dropdown list with name: "NCA_REPORT_TYPE"
-    And I click button with label: "Validate and Save"
     And I enter value: "202" to text field with Id: "DISC_VM_ReportingDetails_EditReason__DISC_VM_EditReason_Narrative"
     And I enter value: "400" to text field with Id: "DISC_VM_ReportingDetails_EditReason__DISC_VM_EditReasons_SummaryReasonForSuspicion"
     And I enter value: "test" to text field with Id: "DISC_VM_ReportingDetails_EditReason__DISC_VM_EditReasons_TransactionSummary"
