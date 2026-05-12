@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@WFA_SINGLE" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@Positive_Scenario @Visa_Regression @Visa_Smoke @Adhoc_Lookup
+@Positive_Scenario @Visa_Regression @Visa_Smoke @Adhoc_Lookup @WFA_SINGLE
 Feature: Verify alert creation for b2bc workflow using adhoc lookup in WLM
 
   Background:
