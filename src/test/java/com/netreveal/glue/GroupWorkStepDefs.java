@@ -1623,15 +1623,6 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectRememberedCustomer();
     }
 
-    @When("^I link Customer To current Alert in Customers tab on Alert Details Page$")
-    public void iLinkCustomerToCurrentAlertInCustomersTabOnAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.clickLinkCustomerToAlertArrow();
-        alertDetailsManualPage.findCustomerById("%C%");
-        alertDetailsManualPage.getFirstAvailableCustomerName();
-        alertDetailsManualPage.selectFirstAvailableCustomer();
-    }
-
     @When("^I navigate to \"(.*)\" Tab in Entities Tab on Alert Details Page$")
     public void iNavigateToTabInEntitiesTabOnAlertDetailsPage(String tabName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
