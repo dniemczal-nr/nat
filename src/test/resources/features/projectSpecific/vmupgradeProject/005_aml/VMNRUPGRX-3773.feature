@@ -47,18 +47,19 @@ Feature: [VMNRUPGRX-3773]  [NU-2570] For Linked - Reported and Closed status Ale
     And I click button with label: "DISC__uCreateDisclosure"
     And I select first value from dropdown list with name: "MAIN_CUSTOMER_ID"
     And I click button with label: "Confirm"
-    And I wait here for: "5" seconds
-    And I click on element with XPath: "//div[@id='outerSectionDISC_RepDetailsAndReason']//span[contains(@class,'minMaxButton')]"
-    And I click on element with XPath: "//a[contains(normalize-space(.),'Report Details')]"
+    And I wait here for: "10" seconds
+    Then I see text: "DISC: Disclosure Report"
+    #And I click on element with XPath: "//div[@id='outerSectionDISC_RepDetailsAndReason']//span[contains(@class,'minMaxButton')]"
+    #And I click on element with XPath: "//a[contains(normalize-space(.),'Report Details')]"
     #And I click on element with XPath: "//span[normalize-space()='Step 4 : Reporting Details & Reason']/ancestor::*[contains(@class,'collapsible') or contains(@class,'section')][1]"
     #And I click on element with XPath: "//a[contains(normalize-space(.),'Step 4 : Reporting Details & Reason')] | //div[contains(normalize-space(.),'Step 4 : Reporting Details & Reason')]"
 	#And I click on element with XPath: "//*[@id='outerSectionDISC_RepDetailsAndReason']"
-    #And I wait here for: "2" seconds
-    And I wait here for: "10" seconds
-    And I click on element with XPath: "//select[@name='NCA_REPORT_TYPE']"
-	And I select value: "PoCA" from dropdown list with name: "NCA_REPORT_TYPE"
+    And I click on element with XPath: "//*[@id='DISC_RepDetailsAndReason']//a[contains(.,'Report Details')]"
+	And I wait here for: "3" seconds
 	#And I select value: "PoCA" from dropdown list with Id: "DISC_Disc_ReportDetails_DAML__NCA_REPORT_TYPE"
-	#And I select value: "PoCA" from dropdown list with name: "NCA_REPORT_TYPE"
+    #And I click on element with XPath: "//select[@name='NCA_REPORT_TYPE']"
+	#And I select value: "PoCA" from dropdown list with Id: "DISC_Disc_ReportDetails_DAML__NCA_REPORT_TYPE"
+	And I select value: "PoCA" from dropdown list with name: "NCA_REPORT_TYPE"
     And I click button with label: "Validate and Save"
     And I click on element with XPath: "//div[@id='outerSectionDISC_RepDetailsAndReason']//span[contains(@class,'minMaxButton')]"
     And I click on element with XPath: "//a[normalize-space(text())='Reasons']"
