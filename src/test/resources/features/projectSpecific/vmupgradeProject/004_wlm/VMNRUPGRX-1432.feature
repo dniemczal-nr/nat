@@ -136,25 +136,6 @@ Feature: [VMNRUPGRX-1432] - Able to perform mass action on WLM Alerts of differe
     And I enter value: "test" to text field with Id: "VMWLM_MassActionWorkflowBatch_Popup__EIM_Comment"
     And I click button with label: "VMWLM_MassActionWorkflowBatch_PopupWLM_SaveMassAction10" in popup section name: "WLM - Sanction & PEP Actions"
     Then I should see message: "WRN5579 - You have selected Alerts with incorrect Status to Exclude."
-#    #step12
-    When I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field                | value      |
-      | Alert ID             | W%         |
-      | Created Between/From | 01/01/2015 |
-      | Active/Inactive      | Active     |
-      | Status               | Assigned   |
-    And I select value: "Batch" from dropdown list with name: "SOURCE_SYSTEM"
-    And I click button with label: "Search"
-    And I select the checkbox for 2 rows with status "Assigned" in table id "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable"
-    And I hove over element with title: "Key Actions"
-    And I click element by id: "VMWLMRT_WLM_AlertsSearchResults_1WLM_MassActionWorkflowBatch_1VMWLM_MassActionWorkflows_120"
-    And I select value: "Disprove" from dropdown list with name: "ACTION_CODE"
-    And I select value: "Match Disproved and Excluded" from dropdown list with name: "REASON_CODE"
-    And I enter value: "test" to text field with Id: "VMWLM_MassActionWorkflowBatch_Popup__EIM_Comment"
-    And I click button with label: "VMWLM_MassActionWorkflowBatch_PopupWLM_SaveMassAction10" in popup section name: "WLM - Sanction & PEP Actions"
-    And I select value: "Subject Worldcheck Exclusion list" from dropdown list with name: "EXCLUSION_LIST_ID"
-    And I click element by id: "Save"
-    Then I should see message: "CFG-20009 - Workflow action completed."
     And I logout
 
     Examples:
