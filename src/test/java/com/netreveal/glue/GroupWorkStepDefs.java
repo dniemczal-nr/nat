@@ -449,25 +449,27 @@ public class GroupWorkStepDefs {
     @When("^I filter the results by \"(.*)\" column with \"(.*)\" value$")
     public void iFilterTheResultsByColumnWithValue(String columnName, String filterValue) {
         Utils utils = new Utils();
-        int retryCount = 0;
         int maxRetries = 4;
 
-        while (retryCount < maxRetries) {
+        String valueToFilter = filterValue;
+        if (columnName.equals("Alert Identifier") && filterValue.isEmpty()) {
+            valueToFilter = scenarioDataContainer.getValue("adhocAlertId");
+        } else if (columnName.equals("Payment ID") && filterValue.isEmpty()) {
+            valueToFilter = scenarioDataContainer.getValue("paymentId");
+        }
+
+        for (int retryCount = 0; retryCount < maxRetries; retryCount++) {
             try {
-                if (columnName.equals("Alert Identifier") && filterValue.isEmpty()) {
-                    utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("adhocAlertId"));
-                } else if (columnName.equals("Payment ID") && filterValue.isEmpty()) {
-                    utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("paymentId"));
-                    if (allAlertsPage.isTableEmpty()) {
-                        throw new NoSuchElementException("Try again to filter result");
-                    } else {
-                        break;
-                    }
-                } else {
-                    utils.filterResultsByColumnAndValue(columnName, filterValue);
+                utils.filterResultsByColumnAndValue(columnName, valueToFilter);
+                if ((columnName.equals("Alert Identifier") || columnName.equals("Payment ID")) && allAlertsPage.isTableEmpty()) {
+                    throw new java.util.NoSuchElementException("Try again to filter result");
                 }
+                break; // Success
             } catch (Exception e) {
-                retryCount++;
+                if (retryCount == maxRetries - 1) {
+                    throw e;
+                }
+                ; // Rethrow on last attempt
                 try {
                     Thread.sleep(1000);
                 } catch (InterruptedException ie) {
@@ -476,7 +478,6 @@ public class GroupWorkStepDefs {
             }
         }
     }
-
 
     @When("^I filter the results by \"(.*)\" column with \"(.*)\" value for WLM$")
     public void iFilterTheResultsByColumnWithValueForWlm(String columnName, String filterValue) {
