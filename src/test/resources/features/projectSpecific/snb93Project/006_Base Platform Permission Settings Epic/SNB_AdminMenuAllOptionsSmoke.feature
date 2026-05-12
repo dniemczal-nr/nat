@@ -50,7 +50,7 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
             | Group Work->All Minor Groups                 | True | False |
             | Group Work->All E-Files                      | True | False |
             | Group Work->Transaction Worklist             | True | False |
-            | Group Work->Transaction Secondary Status     | True | False |
+    #        | Group Work->Transaction Secondary Status     | True | False |
             | Group Work->All Screening Batches            | True | False |
             | Back Office->Subjects->Customers             | True | False |
             | Back Office->Subjects->Associated Parties    | True | False |

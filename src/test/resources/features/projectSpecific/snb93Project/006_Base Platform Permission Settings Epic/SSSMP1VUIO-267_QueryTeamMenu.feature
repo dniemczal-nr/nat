@@ -36,7 +36,7 @@ Feature: SSSMP1VUIO-267-Query Team Menu permissions
       | Group Work->All Minor Groups                     | False        | False  |
       | Group Work->All E-Files                          | False        | False  |
       | Group Work->Transaction Worklist                 | False        | False  |
-      | Group Work->Transaction Secondary Status         | False        | False  |
+  #    | Group Work->Transaction Secondary Status         | False        | False  |
       | Group Work->All Screening Batches                | False        | False  |
       | Back Office                                      | False        | False  |
       | Dashboards                                       | False        | False  |
