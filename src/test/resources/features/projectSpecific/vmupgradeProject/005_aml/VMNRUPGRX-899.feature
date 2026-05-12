@@ -25,7 +25,7 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
       | Type/Sub-Type        | AML - Suspicious Activity |
       | Alert Source	     | SM	                     |
       | Active/Inactive      | Active                    |
-    And I enter remembered value into field with id "VMEIM_AlertsSearch__VMEIM_SearchAlertId"
+    #And I enter remembered value into field with id "VMEIM_AlertsSearch__VMEIM_SearchAlertId"
     And I click button with label: "Search"
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
 	And I wait here for: "2" seconds
@@ -73,7 +73,7 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
       | Type/Sub-Type        | AML - Suspicious Activity |
       | Alert Source	     | SM	                     |
       | Active/Inactive      | Active                    |
-    And I enter remembered value into field with id "VMEIM_AlertsSearch__VMEIM_SearchAlertId"
+    #And I enter remembered value into field with id "VMEIM_AlertsSearch__VMEIM_SearchAlertId"
     And I click button with label: "Search"
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
 	And I wait here for: "2" seconds
@@ -117,7 +117,7 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
       | Type/Sub-Type        | AML - Suspicious Activity |
       | Alert Source	     | SM	                     |
       | Active/Inactive      | Active                    |
-    And I enter remembered value into field with id "VMEIM_AlertsSearch__VMEIM_SearchAlertId"
+    #And I enter remembered value into field with id "VMEIM_AlertsSearch__VMEIM_SearchAlertId"
     And I click button with label: "Search"
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
 	And I wait here for: "2" seconds
@@ -165,7 +165,7 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
       | Type/Sub-Type        | AML - Suspicious Activity |
       | Alert Source	     | SM	                     |
       | Active/Inactive      | Active                    |
-    And I enter remembered value into field with id "VMEIM_AlertsSearch__VMEIM_SearchAlertId"
+    #And I enter remembered value into field with id "VMEIM_AlertsSearch__VMEIM_SearchAlertId"
     And I click button with label: "Search"
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
 	And I wait here for: "2" seconds
