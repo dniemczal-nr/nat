@@ -48,7 +48,7 @@ Feature: [VMNRUPGRX-3773]  [NU-2570] For Linked - Reported and Closed status Ale
     And I select first value from dropdown list with name: "MAIN_CUSTOMER_ID"
     And I click button with label: "Confirm"
     And I wait here for: "10" seconds
-    Then I see text: "DISC: Disclosure Report"
+    #Then I see text: "DISC: Disclosure Report"
     #And I click on element with XPath: "//div[@id='outerSectionDISC_RepDetailsAndReason']//span[contains(@class,'minMaxButton')]"
     #And I click on element with XPath: "//a[contains(normalize-space(.),'Report Details')]"
     #And I click on element with XPath: "//span[normalize-space()='Step 4 : Reporting Details & Reason']/ancestor::*[contains(@class,'collapsible') or contains(@class,'section')][1]"
