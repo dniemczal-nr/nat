@@ -20,6 +20,7 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field                | value                     |
+      | Alert ID			 | A20%						 |
       | Created Between/From | 01/01/2015                |
       | Type/Sub-Type        | AML - Suspicious Activity |
       | Alert Source	     | SM	                     |
@@ -67,6 +68,7 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field                | value                     |
+      | Alert ID			 | A20%						 |
       | Created Between/From | 01/01/2015                |
       | Type/Sub-Type        | AML - Suspicious Activity |
       | Alert Source	     | SM	                     |
@@ -110,6 +112,7 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field                | value                     |
+      | Alert ID			 | A20%						 |
       | Created Between/From | 01/01/2015                |
       | Type/Sub-Type        | AML - Suspicious Activity |
       | Alert Source	     | SM	                     |
@@ -157,6 +160,7 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field                | value                     |
+      | Alert ID			 | A20%						 |
       | Created Between/From | 01/01/2015                |
       | Type/Sub-Type        | AML - Suspicious Activity |
       | Alert Source	     | SM	                     |
