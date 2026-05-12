@@ -248,6 +248,33 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         driver.findElement(By.id(fieldId)).sendKeys(convertedValue);
     }
 
+    @When("^I remember value from text field with Id: \"([^\"]*)\"$")
+    public void iRememberValueFromTextFieldWithId(String fieldId) {
+        WebElement field = driver.findElement(By.id(fieldId));
+        String value = field.getAttribute("value");
+        if (value == null || value.isEmpty()) {
+            value = field.getText().trim();
+        }
+        if (value == null || value.isEmpty()) {
+            throw new IllegalStateException("Could not read a value from element with Id '" + fieldId + "'. Neither attribute 'value' nor text content returned a non-empty result.");
+        }
+        CommonDataHolder.getInstance().setRememberedFieldValue(value);
+        utils.putVariable("REMEMBERED_FIELD_VALUE", value);
+        logger.info("Remembered value '" + value + "' from element with Id '" + fieldId + "'");
+    }
+
+    @When("^I enter remembered value to text field with Id: \"([^\"]*)\"$")
+    public void iEnterRememberedValueToTextFieldWithId(String fieldId) {
+        String value = CommonDataHolder.getInstance().getRememberedFieldValue();
+        if (value == null) {
+            throw new IllegalStateException("No remembered field value found. Use 'I remember value from text field with Id' step first.");
+        }
+        WebElement field = driver.findElement(By.id(fieldId));
+        field.clear();
+        field.sendKeys(value);
+        logger.info("Entered remembered value '" + value + "' into text field with Id '" + fieldId + "'");
+    }
+
     @When("^I enter random value to text field with Id: \"([^\"]*)\" and store it$")
     public void iEnterRandomValueToTextFieldWithIdAndStoreIt(String fieldId) {
         String random = Utils.generateRandomAlphanumeric(12);
@@ -3021,6 +3048,35 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iLinkClickWithTitle(String title) {
         By elementXpath = By.xpath("//a[contains(@title,'" + title + "')]");
         waits.waitForElementToBeClickableAndClick(elementXpath);
+    }
+
+    @When("^I click link with title containing remembered value$")
+    public void iClickLinkWithTitleContainingRememberedValue() {
+        String rememberedValue = CommonDataHolder.getInstance().getRememberedFieldValue();
+        if (rememberedValue == null || rememberedValue.isEmpty()) {
+            throw new IllegalStateException("No remembered field value found. Use 'I remember value from text field with Id' step first.");
+        }
+        By locator = By.xpath("//a[contains(@title,'" + rememberedValue + "')]");
+        logger.info("Clicking link with title containing remembered value: '" + rememberedValue + "'");
+        int maxRetries = 3;
+        for (int attempt = 1; attempt <= maxRetries; attempt++) {
+            try {
+                WebElement element = new org.openqa.selenium.support.ui.WebDriverWait(driver, 10)
+                        .until(org.openqa.selenium.support.ui.ExpectedConditions.elementToBeClickable(locator));
+                element.click();
+                return;
+            } catch (org.openqa.selenium.StaleElementReferenceException e) {
+                logger.warn("StaleElementReferenceException on attempt " + attempt + "/" + maxRetries + " for link with title containing '" + rememberedValue + "'. Retrying...");
+                if (attempt == maxRetries) {
+                    throw e;
+                }
+                try {
+                    Thread.sleep(500);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+        }
     }
 
     @When("^I open section with text: \"([^\"]*)\" if it is not opened$")
