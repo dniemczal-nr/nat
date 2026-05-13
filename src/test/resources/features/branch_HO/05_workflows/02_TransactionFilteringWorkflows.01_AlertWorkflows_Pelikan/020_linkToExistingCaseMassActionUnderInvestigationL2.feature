@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_02_imiCib_22 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_020 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa3.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
 @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan
@@ -46,29 +46,29 @@ Feature: 05 TF Alert HO Workflows - 020 - Link to Existing Case Mass Action on U
     And I change search view to "Generic" on All Alerts Page
     And I search for the first remembered alert on All alerts screen and open it
     And I assert that Alert status is "Linked"
+    And I assert TF alert is last updated by "<lastBy>"
     And I assert audit log contains the following entries
       | Test comment                 |
-      | Link to Exisiting Case       |
+      | Link to Existing Case       |
       | 0101800TF L2 FIUAC HO Maker  |
       | Under Investigation L2       |
       | Linked                       |
       | <reason>                     |
-    And I assert that the last updated by field is filled with "<lastBy>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I search for the second remembered alert on All alerts screen and open it
     Then I assert that Alert status is "Linked"
+    And I assert TF alert is last updated by "<lastBy>"
     And I assert audit log contains the following entries
       | Test comment                 |
-      | Link to Exisiting Case       |
+      | Link to Existing Case        |
       | 0101800TF L2 FIUAC HO Maker  |
       | Under Investigation L2       |
       | Linked                       |
       | <reason>                     |
-    And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
       | user                         | lastBy                       | reason               |
-      | 0101800_tf_l2_fiuac_ho_maker | 0101800_tf_l2_fiuac_ho_maker | Doubt Present        |
-      | 0101800_tf_l2_fiuac_ho_maker | 0101800_tf_l2_fiuac_ho_maker | Regrouping of Alerts |
+      | 0101800_tf_l2_fiuac_ho_maker | 0101800TF L2 FIUAC HO Maker  | Doubt Present        |
+      | 0101800_tf_l2_fiuac_ho_maker | 0101800TF L2 FIUAC HO Maker  | Regrouping of Alerts |

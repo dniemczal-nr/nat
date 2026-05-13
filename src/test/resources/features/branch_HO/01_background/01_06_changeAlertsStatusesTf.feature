@@ -18,57 +18,57 @@ Feature: 01 Background - 06 - Change Transaction Filtering Alert Statuses
     Examples:
       | status       |
       #Match Excluded
-      | S_WLM_WL_109 | 
+      | S_WLM_WL_109 |
       #Released (ME)
-      | S_WLM_WL_110 | 
+      | S_WLM_WL_110 |
       #Assigned
-      | S_WLM_WL_005 | 
+      | S_WLM_WL_005 |
       #Possible True Hit
-      | S_WLM_WL_031 | 
+      | S_WLM_WL_031 |
       #False Positive
-      | S_WLM_WL_032 | 
+      | S_WLM_WL_032 |
       #Pending
-      | S_WLM_WL_004 | 
+      | S_WLM_WL_004 |
       #Released L1
-      | S_WLM_WL_033 | 
+      | S_WLM_WL_033 |
       #Released L1 (M)
-      | S_WLM_WL_061 | 
+      | S_WLM_WL_061 |
       #Under Investigation L1
-      | S_WLM_WL_034 | 
+      | S_WLM_WL_034 |
       #Released L1 (S)
-      | S_WLM_WL_035 | 
+      | S_WLM_WL_035 |
       #QA Review (WLM TF)
-      | S_WLM_WL_081 | 
+      | S_WLM_WL_081 |
       #QA Review (WLM TF) (M)
-      | S_WLM_WL_073 | 
+      | S_WLM_WL_073 |
       #QA Review (WLM TF) (L2)
-      | S_WLM_WL_099 | 
+      | S_WLM_WL_099 |
       #Blocked L1 (M)
-      | S_WLM_WL_063 | 
+      | S_WLM_WL_063 |
       #To Be Escalated To L2
-      | S_WLM_WL_041 | 
+      | S_WLM_WL_041 |
       #To Be Escalated To L2 (S)
-      | S_WLM_WL_042 | 
+      | S_WLM_WL_042 |
       #Under Investigation L2
       | S_WLM_WL_043 | 
       #Block Proposed L2 (M)
-      | S_WLM_WL_091 | 
+      | S_WLM_WL_091 |
       #Block Investigation L2
-      | S_WLM_WL_120 | 
+      | S_WLM_WL_120 |
       #Blocked L2
-      | S_WLM_WL_055 | 
+      | S_WLM_WL_055 |
       #Released L2
-      | S_WLM_WL_044 | 
+      | S_WLM_WL_044 |
       #Release Proposed L2 (M)
-      | S_WLM_WL_079 | 
+      | S_WLM_WL_079 |
       #Closed - Massive closure
-      | S_WLM_WL_089 | 
+      | S_WLM_WL_089 |
       #Blocked and Rejected L1 (M)
-      | S_WLM_WL_072 | 
+      | S_WLM_WL_072 |
       #Blocked and Rejected L2
-      | S_WLM_WL_121 | 
+      | S_WLM_WL_121 |
       #Blocked and Freezed L2
-      | S_WLM_WL_122 | 
+      | S_WLM_WL_122 |
 #      | S_WLM_WL_002 | #New
 #      | S_WLM_WL_030 | #Pending RFI
 #      | S_WLM_WL_016 | #Linked

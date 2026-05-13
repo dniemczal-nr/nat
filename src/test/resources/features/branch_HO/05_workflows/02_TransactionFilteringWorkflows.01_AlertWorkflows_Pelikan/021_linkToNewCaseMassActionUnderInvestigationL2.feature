@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_02_imiCib_23 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_021 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa3.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
 @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan
@@ -54,5 +54,5 @@ Feature: 05 TF Alert HO Workflows - 021 - Link to New Case Mass Action on Under 
 
     Examples:
       | user                         | lastBy                       | reason                 |
-      | 0101800_tf_l2_fiuac_ho_maker | 0101800_tf_l2_fiuac_ho_maker | Doubt Present          |
-      | 0101800_tf_l2_fiuac_ho_maker | 0101800_tf_l2_fiuac_ho_maker | Alert Must be Reported |
+      | 0101800_tf_l2_fiuac_ho_maker | 0101800TF L2 FIUAC HO Maker  | Doubt Present          |
+      | 0101800_tf_l2_fiuac_ho_maker | 0101800TF L2 FIUAC HO Maker  | Alert Must be Reported |
