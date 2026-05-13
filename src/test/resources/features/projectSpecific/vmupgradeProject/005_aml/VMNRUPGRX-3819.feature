@@ -27,7 +27,8 @@ Feature: [VMNRUPGRX-3819] - Typos in Column Names for "Export to CSV" Functional
     And I click on element with XPath: "//a[@id='ToolTables_VMAML_Alert_ContributingTransactions_interactiveListTable_5']"
     And I wait here for: "2" seconds
     Then I ensure the checkbox labeled "Branch ID" is selected via label
-    And I ensure the checkbox labeled "Unlink" is selected via label
+    And I click on element with XPath: "//a[contains(@class,'colSelectionButton') and .//span[normalize-space()='Unlink']]//input[@type='checkbox']"
+    #And I ensure the checkbox labeled "Unlink" is selected via label
     Given I verify the locked entities directory exists
     When I click on element with XPath: "//div[contains(@class,'DTTT_collection_background')]"
     And I hover over element using xpath: "//a[@id='VMAML_Alert_ContributingTransactionsVMAML_ContributingTrans_ExportToCSV5']" and click element using xpath: "//a[@id='VMAML_Alert_ContributingTransactionsVMAML_ContributingTrans_ExportToCSV_AllBtnVMAML_ContributingTrans_ExportToCSV10']"

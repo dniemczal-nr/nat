@@ -26,12 +26,14 @@ Feature: [VMNRUPGRX-922] - WFA AML SA - Alert :  Verify "Assign" is available fo
     And I select first not locked Alert checkbox on All Alerts Page
     And I assign alert to user "VM LPE Senior Investigator Test" from user group "eu-aml-lpe-fc-ops-senior-investigator" using Mass Action Assign on All Alerts Page
     And I search remembered Alert on All Alerts Page
-    And I wait for end of the processing
-    And I select first not locked Alert checkbox on All Alerts Page
-    And I wait for end of the processing
-    And I select the first not locked alert on All Alerts Page
+    #And I wait for end of the processing
+    #And I select first not locked Alert checkbox on All Alerts Page
+    #And I wait for end of the processing
     And I wait here for: "2" seconds
-    And I click element by id: "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_AuditLog60"
+    And I select the first not locked alert on All Alerts Page
+    And I wait here for: "3" seconds
+    And I click on element with XPath: "//span[normalize-space()='Audit']"
+    #And I click element by id: "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_AuditLog60"
     And I get table with name "EIM_AuditLog_Results_interactiveListTable" and store in TABLE_CONTENT
     Then I extract and verify the presence of values in the table
       | field  | value                |
@@ -61,10 +63,12 @@ Feature: [VMNRUPGRX-922] - WFA AML SA - Alert :  Verify "Assign" is available fo
     And I select first not locked Alert checkbox on All Alerts Page
     And I assign alert to user "VM LPE Senior Investigator Test" from user group "eu-aml-lpe-fc-ops-senior-investigator" using Mass Action Assign on All Alerts Page
     And I search remembered Alert on All Alerts Page
-    And I select first not locked Alert checkbox on All Alerts Page
-    And I select the first not locked alert on All Alerts Page
+    #And I select first not locked Alert checkbox on All Alerts Page
     And I wait here for: "2" seconds
-    And I click element by id: "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_AuditLog60"
+    And I select the first not locked alert on All Alerts Page
+    And I wait here for: "3" seconds
+    And I click on element with XPath: "//span[normalize-space()='Audit']"
+    #And I click element by id: "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_AuditLog60"
     And I get table with name "EIM_AuditLog_Results_interactiveListTable" and store in TABLE_CONTENT
     Then I extract and verify the presence of values in the table
       | field  | value                |
