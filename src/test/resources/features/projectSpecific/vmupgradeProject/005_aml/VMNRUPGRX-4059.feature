@@ -16,12 +16,14 @@ Feature: [VMNRUPGRX-4059] - In Contributing transaction section Transaction id a
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
-    And I execute the following query and get an alert id
-      | SELECT DISTINCT ah.ALERT_IDENTIFIER FROM ALERT_HEADER ah JOIN ALERT_REASONS ar ON ah.ALERT_KEY = ar.ALERT_KEY WHERE ar.DATASOURCE_RECORD_ID IN (SELECT TXN_ID FROM DET_TXN_LINK WHERE DETECTION_ID IN (SELECT DETECTION_ID FROM DET_TXN_LINK GROUP BY DETECTION_ID HAVING COUNT(*) > 5)) |
-    And I enter the remembered alertId into the field with xpath "//*[@id='VMEIM_AlertsSearch__VMEIM_SearchAlertId']"
-    #And I am providing and submitting a search criteria on All Alerts:
-    #  | field                | value      |
-    #  | Created Between/From | 01/01/2015 |
+    #And I execute the following query and get an alert id
+    #  | SELECT DISTINCT ah.ALERT_IDENTIFIER FROM ALERT_HEADER ah JOIN ALERT_REASONS ar ON ah.ALERT_KEY = ar.ALERT_KEY WHERE ar.DATASOURCE_RECORD_ID IN (SELECT TXN_ID FROM DET_TXN_LINK WHERE DETECTION_ID IN (SELECT DETECTION_ID FROM DET_TXN_LINK GROUP BY DETECTION_ID HAVING COUNT(*) > 5)) |
+    #And I enter the remembered alertId into the field with xpath "//*[@id='VMEIM_AlertsSearch__VMEIM_SearchAlertId']"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field                | value      				 |
+      | Created Between/From | 01/01/2015 				 |
+      | Type/Sub-Type        | AML - Suspicious Activity |
+      | Active/Inactive      | Active                    |
     And I click button with label: "Search"
     And I wait here for: "2" seconds
     And I select the first available alert on All Alerts Page
