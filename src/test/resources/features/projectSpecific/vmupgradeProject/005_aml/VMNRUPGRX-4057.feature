@@ -3,6 +3,7 @@
 @VMNRUPGRX-4057
 @aml_regression
 @aml_regression_set_03
+@jc_testing
 @full_regression
 
 Feature: [VMNRUPGRX-4057] - Not able to see Pop up Icon in Description column in Contributing transaction section of automated aml alert.
@@ -29,7 +30,8 @@ Feature: [VMNRUPGRX-4057] - Not able to see Pop up Icon in Description column in
     And I click on element with XPath: "//a[@id='ToolTables_VMAML_Alert_ContributingTransactions_interactiveListTable_5']"
     Then I ensure the checkbox in pop-up with id "ToolTables_VMAML_Alert_ContributingTransactions_interactiveListTable_15" is selected
     When I click on element with XPath: "//div[contains(@class,'DTTT_collection_background')]"
-    And I click on element with XPath: "//a[contains(@id,'EIM_TransactionListDecriptionPopup')]"
+    #And I click on element with XPath: "//a[contains(@id,'EIM_TransactionListDecriptionPopup')]"
+    And I click on element with XPath: "//table[@id='VMAML_Alert_ContributingTransactions_interactiveListTable']//tbody/tr[1]/td[count(//table[@id='VMAML_Alert_ContributingTransactions_interactiveListTable']//th[contains(@class,'MENTION')]/preceding-sibling::th) + 1]"
     And I wait here for: "2" seconds
     And I remember value at Description field
     And I execute the following query and get a Transaction Description
