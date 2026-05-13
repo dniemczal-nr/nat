@@ -3,6 +3,7 @@
 @VMNRUPGRX-3773
 @aml_regression
 @aml_regression_set_03
+@jc_testing
 @full_regression
 
 Feature: [VMNRUPGRX-3773]  [NU-2570] For Linked - Reported and Closed status Alert, 'Assigned By' is updated to system user
@@ -47,12 +48,10 @@ Feature: [VMNRUPGRX-3773]  [NU-2570] For Linked - Reported and Closed status Ale
     And I select first value from dropdown list with name: "MAIN_CUSTOMER_ID"
     And I click button with label: "Confirm"
     And I wait here for: "2" seconds
-    #And I click on element with XPath: "//div[@id='outerSectionDISC_RepDetailsAndReason']//span[contains(@class,'minMaxButton')]"
-    #And I click on element with XPath: "//a[normalize-space(text())='Reasons']"
-    And I click on element with XPath: "//a[contains(@id,'DISC_RepDetailsAndReasontab')]"
-	And I wait here for: "2" seconds
-	And I click on element with XPath: "//a[contains(normalize-space(.),'Reasons')]"
-	And I wait here for: "2" seconds
+    And I click on element with XPath: "//div[@id='outerSectionDISC_RepDetailsAndReason']//span[contains(@class,'minMaxButton')]"
+    And I wait here for: "2" seconds
+    And I click on element with XPath: "//div[@id='outerSectionDISC_RepDetailsAndReason']//a[normalize-space()='Reasons']"
+    And I wait here for: "2" seconds
     And I enter value: "202" to text field with Id: "DISC_VM_ReportingDetails_EditReason__DISC_VM_EditReason_Narrative"
     And I enter value: "400" to text field with Id: "DISC_VM_ReportingDetails_EditReason__DISC_VM_EditReasons_SummaryReasonForSuspicion"
     And I enter value: "test" to text field with Id: "DISC_VM_ReportingDetails_EditReason__DISC_VM_EditReasons_TransactionSummary"
