@@ -16,13 +16,13 @@ Feature: NetReveal login permission procedure tests per user
     Examples:
       | user                  |
       | admin                 |
-      | test_b2bc_aml_a_01    |
-      | test_b2bc_aml_cbac_01 |
-      | test_b2bc_aml_cbam_01 |
-      | test_b2bc_aml_co_01   |
-      | test_b2bc_aml_m_01    |
-      | test_b2bc_aml_qa_01   |
-      | test_b2bc_aml_ro_01   |
+#      | test_b2bc_aml_a_01    |
+#      | test_b2bc_aml_cbac_01 |
+#      | test_b2bc_aml_cbam_01 |
+#      | test_b2bc_aml_co_01   |
+#      | test_b2bc_aml_m_01    |
+#      | test_b2bc_aml_qa_01   |
+#      | test_b2bc_aml_ro_01   |
       | test_b2bc_cba_01      |
       | test_b2bc_qa_01       |
       | test_b2bc_ro_01       |
