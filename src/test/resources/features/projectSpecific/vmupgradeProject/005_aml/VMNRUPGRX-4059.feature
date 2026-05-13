@@ -3,7 +3,6 @@
 @VMNRUPGRX-4059
 @aml_regression
 @aml_regression_set_03
-@jc_testing
 @full_regression
 
 Feature: [VMNRUPGRX-4059] - In Contributing transaction section Transaction id and Account id is in ‘Read only’ Format , it should be Hyperlink
