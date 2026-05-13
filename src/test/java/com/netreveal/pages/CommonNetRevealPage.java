@@ -49,9 +49,9 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     private WebElement addRow;
     @FindBy(xpath = "//table[contains(@class,'shared-list-data-table-wrapper')]//tbody/tr[1]//span[@title='Click to edit']")
     private WebElement editFirstRowListPage;
-    @FindBy(xpath = "//a[contains(@id,'Yes')]")
+    @FindBy(xpath = "//a[contains(@id,'Yes')]/span")
     private WebElement yesButtonOnConfirmationDialog;
-    @FindBy(xpath = "//a[contains(@id,'No')]")
+    @FindBy(xpath = "//a[contains(@id,'No')]/span")
     private WebElement noButtonOnConfirmationDialog;
     @FindBy(xpath = "//table[contains(@class,'data medium shared-list-data-table')]//tbody/tr[1]/td[1]")
     private WebElement editFirstCellListPage;
