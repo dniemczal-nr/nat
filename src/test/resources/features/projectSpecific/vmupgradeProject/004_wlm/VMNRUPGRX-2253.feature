@@ -19,20 +19,23 @@ Feature: [VMNRUPGRX-2253] - The field 'Status' have invalid LOV's 'Awaiting info
     Then I click on element with XPath: "//*[@id='WLM_ActiveWLMBatches_EimInt_interactiveListTable']/tbody/tr[1]/td[2]/a"
     Then I click on element with XPath: "//*[@id='WLM_CustomerBatch_MatchResult_ListAlert_EimInt_interactiveListTable_WLM_status_EimInt_filterCell']/span/button"
     Then I see only following values in dropdown field "ui-id-2" without duplicates:
-      | VALUE                     |
-      | Assigned                  |
-      | Closed                    |
-      | Disproved                 |
-      | New                       |
-      | Referred                  |
-      | Reopened                  |
-      | Ringfenced                |
-      | Suspected                 |
-      | True - Inside PEP Policy  |
-      | True - OWL                |
-      | True - Outside PEP Policy |
-      | True - Sanction           |
-      | WLM IET Disproved         |
+      | VALUE                                         |
+      | Assigned                                      |
+      | Closed                                        |
+      | Disproved                                     |
+      | New                                           |
+      | Referred                                      |
+      | Reopened                                      |
+      | Ringfenced                                    |
+      | Suspected                                     |
+      | True - Inside AMS Policy                      |
+      | True - Inside AMS Policy (Basic Account Only) |
+      | True - Inside PEP Policy                      |
+      | True - OWL                                    |
+      | True - Outside AMS Policy                     |
+      | True - Outside PEP Policy                     |
+      | True - Sanction                               |
+      | WLM IET Disproved                             |
     And I logout
 
     Examples:
