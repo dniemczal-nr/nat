@@ -1,0 +1,2 @@
+grep ERROR $RT_HOME/logs/acquisition/applicationACQ.log
+

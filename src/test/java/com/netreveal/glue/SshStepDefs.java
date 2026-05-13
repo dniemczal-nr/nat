@@ -48,8 +48,9 @@ public class SshStepDefs {
      */
     @Given("^I check MQ queue: \"([^\"]*)\" and store messages amount as queue name")
     public void iCheckMqQueueWithNameAndStoreMessagesAmountAsQueue(String queueName) {
-        String command = "/opt/mqm/samp/bin/amqsget  DNB_QA_UI." + queueName + " DNB_QA_QMGR|grep '^message "
-                         + "<'|wc -l";
+        String command = """
+                /opt/mqm/samp/bin/amqsget DNB_QA_UI.%s DNB_QA_QMGR | grep '^message <' | wc -l
+                """.formatted(queueName);
         String response = remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
         utils.putVariable(queueName, response);
     }
@@ -62,8 +63,9 @@ public class SshStepDefs {
      */
     @Given("^I check MQ queue: \"([^\"]*)\" and check if messages amount equal: \"([^\"]*)\"")
     public void iCheckMqQueueAndCheckIfMessagesAmountEqual(String queueName, String messagesAmount) {
-        String command = "/opt/mqm/samp/bin/amqsget  DNB_QA_UI." + queueName + " DNB_QA_QMGR|grep '^message "
-                         + "<'|wc -l";
+        String command = """
+                /opt/mqm/samp/bin/amqsget DNB_QA_UI.%s DNB_QA_QMGR | grep '^message <' | wc -l
+                """.formatted(queueName);
         String response = remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
         Assert.assertEquals(response.trim(), messagesAmount.trim());
     }
@@ -76,8 +78,9 @@ public class SshStepDefs {
      */
     @Given("^I clear MQ queue: \"([^\"]*)\"")
     public void iClearMqQueue(String queueName) {
-        String command = "/opt/mqm/samp/bin/amqsget  DNB_QA_UI." + queueName + " DNB_QA_QMGR|grep '^message "
-                         + "<'|wc -l";
+        String command = """
+                /opt/mqm/samp/bin/amqsget DNB_QA_UI.%s DNB_QA_QMGR | grep '^message <' | wc -l
+                """.formatted(queueName);
         remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
     }
 
@@ -97,37 +100,39 @@ public class SshStepDefs {
 
     @When("^I increment endofday by one for orgUnit code: \"([^\"]*)\"")
     public void iIncrementEndofdayByOne(String orgunit) {
-        String command = "cd ../../opt/netreveal_batch/data/acquisition" + orgunit + "\n"
-                         + "filename=\"endofday" + orgunit + ".txt\"\ncurrent_date=$(cat \"$filename\")\n"
-                         + "current_timestamp=$(date -d \"$current_date\" +%s)\nnext_timestamp="
-                         + "$((current_timestamp + 86400)) # Adding 24 hours (in seconds)\nnext_date"
-                         + "=$(date -d \"@$next_timestamp\" +%Y%m%d)\necho \"$next_date\" > \"$filename\"";
+        String command = """
+                cd /opt/netreveal_batch/data/acquisition/%s && \\
+                filename="endofday_%s.txt" && \\
+                current_date=$(cat "$filename") && \\
+                current_timestamp=$(date -d "$current_date" +%%s) && \\
+                next_timestamp=$((current_timestamp + 86400)) && \\
+                next_date=$(date -d "@$next_timestamp" +%%Y%%m%%d) && \\
+                echo "$next_date" > "$filename"
+                """.formatted(orgunit, orgunit);
         remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
     }
 
     @When("^I trigger BFD extraction for orgunit: \"([^\"]*)\"$")
     public void iTriggerBfdExtractionForOrgunit(String orgunit) {
-        String command = "cd ../../opt/netreveal_batch/data/sa_tagging/waiting\n"
-                         + "current_timestamp=$(date +'%Y%m%d%H%M%S')\n"
-                         + "filename=\"tagging_eod_" + orgunit + ".txt\"\n"
-                         + "echo \"$current_timestamp\" > \"$filename\"\n"
-                         + "echo \"Timestamp written\"\n";
+        String command = """
+                cd /opt/netreveal_batch/data/sa_tagging/waiting && \\
+                current_timestamp=$(date +'%%Y%%m%%d%%H%%M%%S') && \\
+                filename="tagging_eod_%s.txt" && \\
+                echo "$current_timestamp" > "$filename" && \\
+                echo "Timestamp written"
+                """.formatted(orgunit);
         remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
     }
 
     @When("^I send commands for profiling, detections and tagging for \"([^\"]*)\" SM model and \"([^\"]*)\" orgunit$")
     public void iSendCommandsForProfilingDetectionsAndTaggingForSmModelAndOrgunit(String model, String orgunit) {
-        String command = "cd /usr/tmp\necho 'cd /opt/netreveal_smbd/amldet/bin_local/\n"
-                         + "./run_profiling.sh -processing_date 20210131 -output_mode parquet -profile_period all -"
-                         + "domain \"SUSPICIOUS_ACTIVITY\" -keepSetterProfilesValues -data_source Transaction -modelID "
-                         + model.trim() + " -orgUnit " + orgunit.trim() + "\n"
-                         + "./run_profiling.sh -processing_date 20210207 -output_mode parquet -profile_period all -"
-                         + "domain \"SUSPICIOUS_ACTIVITY\" -keepSetterProfilesValues -data_source Transaction -modelID "
-                         + model.trim() + " -orgUnit " + orgunit.trim() + "\n"
-                         + "./run_detection.sh -beginDate 2021-02-07 -endDate 2021-02-07 -modelID " + model.trim()
-                         + " -domain \"SUSPICIOUS_ACTIVITY\" -orgUnit " + orgunit.trim() + "\n"
-                         + "./run_transaction_tagging.sh -orgUnit " + orgunit.trim() + "\n' > myScript.sh\n"
-                         + "chmod +x myScript.sh\nnohup ./myScript.sh &\n";
+        String command = """
+                cd /opt/netreveal_smbd/amldet/bin_local/ && \\
+                ./run_profiling.sh -processing_date 20210131 -output_mode parquet -profile_period all -domain "SUSPICIOUS_ACTIVITY" -keepSetterProfilesValues -data_source Transaction -modelID %s -orgUnit %s && \\
+                ./run_profiling.sh -processing_date 20210207 -output_mode parquet -profile_period all -domain "SUSPICIOUS_ACTIVITY" -keepSetterProfilesValues -data_source Transaction -modelID %s -orgUnit %s && \\
+                ./run_detection.sh -beginDate 2021-02-07 -endDate 2021-02-07 -modelID %s -domain "SUSPICIOUS_ACTIVITY" -orgUnit %s && \\
+                ./run_transaction_tagging.sh -orgUnit %s
+                """.formatted(model.trim(), orgunit.trim(), model.trim(), orgunit.trim(), model.trim(), orgunit.trim(), orgunit.trim());
         System.out.println(command);
         remoteServerConnection.sendSshCommand(Config.getSmbdServerUserName(), Config.getSmbdServerHost(),
                 Integer.parseInt(Config.getSmbdServerPort()), Config.getSmbdServerPrivateKeyLocalPath(), command);
@@ -135,37 +140,41 @@ public class SshStepDefs {
 
     @When("^I run transaction tagging for \"([^\"]*)\" orgunit and \"([^\"]*)\" day$")
     public void iRunTransactionTaggingForOrgunit(String orgunit, String day) {
-        String command = "cd /opt/netreveal_smbd/amldet/bin_local/\n"
-                         + "./run_transaction_tagging.sh -orgUnit " + orgunit + " -processing_date " + day + "\n";
+        String command = """
+                cd /opt/netreveal_smbd/amldet/bin_local/ && \\
+                ./run_transaction_tagging.sh -orgUnit %s -processing_date %s
+                """.formatted(orgunit, day);
         remoteServerConnection.sendSshCommand(Config.getSmbdServerUserName(), Config.getSmbdServerHost(),
                 Integer.parseInt(Config.getSmbdServerPort()), Config.getSmbdServerPrivateKeyLocalPath(), command);
     }
 
     @When("^I run detection for \"([^\"]*)\" SM model, \"([^\"]*)\" orgunit and \"([^\"]*)\" day$")
     public void iRunDetectionForSmModelOrgunitAndDay(String smModel, String orgunit, String day) {
-        String command = "cd /opt/netreveal_smbd/amldet/bin_local/\n"
-                         + "./run_detection.sh -beginDate " + day + " -endDate " + day + " -modelID " + smModel
-                         + " -domain \"SUSPICIOUS_ACTIVITY\" -orgUnit " + orgunit + "\n";
+        String command = """
+                cd /opt/netreveal_smbd/amldet/bin_local/ && \\
+                ./run_detection.sh -beginDate %s -endDate %s -modelID %s -domain "SUSPICIOUS_ACTIVITY" -orgUnit %s
+                """.formatted(day, day, smModel, orgunit);
         remoteServerConnection.sendSshCommand(Config.getSmbdServerUserName(), Config.getSmbdServerHost(),
                 Integer.parseInt(Config.getSmbdServerPort()), Config.getSmbdServerPrivateKeyLocalPath(), command);
     }
 
     @When("^I run profiling for \"([^\"]*)\" SM model, \"([^\"]*)\" orgunit and \"([^\"]*)\" day$")
     public void iRunProfilingForSmModelOrgunitAndDay(String smModel, String orgunit, String day) {
-        String command = "cd /opt/netreveal_smbd/amldet/bin_local/\n"
-                         + "./run_profiling.sh -processing_date " + day + " -output_mode parquet -profile_period all -"
-                         + "domain \"SUSPICIOUS_ACTIVITY\" -keepSetterProfilesValues -data_source Transaction -modelID "
-                         + smModel + " -orgUnit " + orgunit + "\n";
+        String command = """
+                cd /opt/netreveal_smbd/amldet/bin_local/ && \\
+                ./run_profiling.sh -processing_date %s -output_mode parquet -profile_period all -domain "SUSPICIOUS_ACTIVITY" -keepSetterProfilesValues -data_source Transaction -modelID %s -orgUnit %s
+                """.formatted(day, smModel, orgunit);
         remoteServerConnection.sendSshCommand(Config.getSmbdServerUserName(), Config.getSmbdServerHost(),
                 Integer.parseInt(Config.getSmbdServerPort()), Config.getSmbdServerPrivateKeyLocalPath(), command);
     }
 
     @Then("^I assert that that there are no failed exports for tested \"([^\"]*)\"$")
     public void iAssertThatThatThereAreNoFailedExportsForTested(String orgunit) {
-        String command = "search_dir=\"/opt/netreveal_batch/data/bd_extract/" + orgunit + "\"\n"
-                         + "count=$(find \"$search_dir\" -type f -name \"*.status\" -exec grep -q \"FAILED\" {"
-                         + "} \\; -print | wc -l)\n"
-                         + "echo $count\n";
+        String command = """
+                search_dir="/opt/netreveal_batch/data/bd_extract/%s"
+                count=$(find "$search_dir" -type f -name "*.status" -exec grep -l "FAILED" {} \\; | wc -l)
+                echo "$count"
+                """.formatted(orgunit);
         String response = remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
         Assert.assertTrue(response.trim().equalsIgnoreCase("0"));
     }
@@ -202,5 +211,18 @@ public class SshStepDefs {
         String fullHostname = Config.getFullHostname(hostname);
         String command = TestDataHandler.getInstance().readLocalFile(commandPath);
         this.response = remoteServerConnection.sendSshCommand(username, fullHostname, port, privateKeyPath, command);
+    }
+
+    @When("I wait for the acquisition to finish")
+    public void iWaitForTheAcquisitionToFinish() {
+        String acquisitionPath = Config.getAcquisitionWaitingFolderOnBatchServerPath();
+        String command = """
+                while [ -d "%s" ] && [ "$(ls -A %s)" ]; do
+                  echo "Waiting for acquisition to finish..."
+                  sleep 5
+                done
+                echo "Acquisition finished."
+                """.formatted(acquisitionPath, acquisitionPath);
+        remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
     }
 }
