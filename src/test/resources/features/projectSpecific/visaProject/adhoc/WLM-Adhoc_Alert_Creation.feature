@@ -6,6 +6,7 @@ Feature: Verify alert creation for b2bc workflow using adhoc lookup in WLM
   Background:
     Given I open NetReveal Environment
 
+  @Outline_Adhoc_Lookup_Entity_Screening
   Scenario: Verify entity screening alert creation for b2bc workflow using adhoc lookup
     Given I log into NetReveal as "test_b2bc_cba_01"
     When I perform the complete NetReveal alert creation process using adhoc lookup with the following fields:
@@ -24,10 +25,12 @@ Feature: Verify alert creation for b2bc workflow using adhoc lookup in WLM
       | field         | value           |
       | Date From     | 03/03/2026      |
       | Type/Sub-Type | Sanctions & PEP |
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Alert Identifier" column with "" value
     And I select the first available alert on My Alerts Page
     Then I assert alert id display on Alert Management tab
 
+  @Outline_Adhoc_Lookup_Payment_Screening
   Scenario: Verify payment screening alert creation for b2bc workflow using adhoc lookup
     Given I log into NetReveal as "test_b2bc_cba_01"
     When I perform the complete NetReveal alert creation process using adhoc lookup with the following fields:
@@ -45,6 +48,7 @@ Feature: Verify alert creation for b2bc workflow using adhoc lookup in WLM
       | field         | value                 |
       | Date From     | 01/01/2000            |
       | Type/Sub-Type | Transaction Filtering |
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Alert Identifier" column with "" value
     And I select the first available alert on My Alerts Page
     And I click on Alert Detail header to navigate to Alert Details page

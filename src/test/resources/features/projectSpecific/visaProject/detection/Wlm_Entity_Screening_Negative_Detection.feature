@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags=@LiveMonitoringDetectionNegative -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true "-Dmaven.surefire.debug=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.xcompiler=NONE" -Dapplication.environment=visa_azureqa3
 
-@Visa_Regression @Visa_WlmEntityScreeningDetection
+@Visa_Regression @Visa_WlmEntityScreeningDetection @Negative_Scenario
 Feature: Validate alert is not creating for B2BC Entity Screening Tests detection test scenario
 
   Scenario Outline: Validate wlm Entity screening detection for fields "<inputName>", "<inputNationality>", "<inputCountry>" and "<inputIdNumber>" is working as expected for valid "<matchData>" for "<jiraId>"
@@ -19,7 +19,7 @@ Feature: Validate alert is not creating for B2BC Entity Screening Tests detectio
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
       | Date From | 01/02/2026 |
-    And I filter the results by "Payment ID" column with "" value for WLM
+    And I filter results by "Payment ID" column with "" value
     Then I assert no alert should be displayed on the alert search page
     Examples:
       | jiraId     | inputName                 | inputCountry | inputNationality | inputIdNumber |

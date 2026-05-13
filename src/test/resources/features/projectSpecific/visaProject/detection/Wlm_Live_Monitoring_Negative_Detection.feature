@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags=@LiveMonitoringDetectionNegative -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true "-Dmaven.surefire.debug=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.xcompiler=NONE" -Dapplication.environment=visa_azureqa3
 
-@LiveMonitoringDetection @Visa_Regression @Negative
+@LiveMonitoringDetection @Visa_Regression @Negative_Scenario
 Feature: Validate alert is not creating for B2BC Payment Fraud / Live Monitoring Detection Test Scenario
 
   Scenario Outline: Validate Live monitoring detection is working as Expected for Jira id "<jiraId>".
@@ -27,7 +27,7 @@ Feature: Validate alert is not creating for B2BC Payment Fraud / Live Monitoring
     And I am providing and submitting a search criteria in Fraud-Payment view on All Alerts:
       | field     | value      |
       | Date From | 01/02/2026 |
-    And I filter the results by "Payment ID" column with "" value
+    And I filter results by "Payment ID" column with "" value
     Then I assert no alert should be displayed on the alert search page
 
     Examples:
@@ -76,7 +76,7 @@ Feature: Validate alert is not creating for B2BC Payment Fraud / Live Monitoring
     And I am providing and submitting a search criteria in Fraud-Payment view on All Alerts:
       | field     | value      |
       | Date From | 01/02/2026 |
-    And I filter the results by "Payment ID" column with "" value
+    And I filter results by "Payment ID" column with "" value
     Then I assert no alert should be displayed on the alert search page
 
     Examples:
@@ -108,7 +108,7 @@ Feature: Validate alert is not creating for B2BC Payment Fraud / Live Monitoring
     And I am providing and submitting a search criteria in Fraud-Payment view on All Alerts:
       | field     | value      |
       | Date From | 01/02/2026 |
-    And I filter the results by "Payment ID" column with "" value
+    And I filter results by "Payment ID" column with "" value
     Then I assert no alert should be displayed on the alert search page
 
     Examples:
@@ -139,7 +139,7 @@ Feature: Validate alert is not creating for B2BC Payment Fraud / Live Monitoring
     And I am providing and submitting a search criteria in Fraud-Payment view on All Alerts:
       | field     | value      |
       | Date From | 01/02/2026 |
-    And I filter the results by "Payment ID" column with "" value
+    And I filter results by "Payment ID" column with "" value
     Then I assert no alert should be displayed on the alert search page
 
     Examples:
