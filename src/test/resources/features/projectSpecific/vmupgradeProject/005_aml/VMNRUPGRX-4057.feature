@@ -33,9 +33,10 @@ Feature: [VMNRUPGRX-4057] - Not able to see Pop up Icon in Description column in
     #And I click on element with XPath: "//a[contains(@id,'EIM_TransactionListDecriptionPopup')]"
     And I click on element with XPath: "//table[@id='VMAML_Alert_ContributingTransactions_interactiveListTable']//tbody/tr[1]/td[count(//table[@id='VMAML_Alert_ContributingTransactions_interactiveListTable']//th[contains(@class,'MENTION')]/preceding-sibling::th) + 1]"
     And I wait here for: "2" seconds
-    And I remember value at Description field
+    #And I remember value at Description field
     And I execute the following query and get a Transaction Description
       | SELECT t.TRANS_REF_DESC FROM TRANSACTIONS t where t.SOURCE_TXN_NUM ='[transactionId]' |
+    And I remember text from element with XPath: "//*[@id='[transactionId]']/td[14]"
     Then I compare values from UI and from database
 
     Examples:
