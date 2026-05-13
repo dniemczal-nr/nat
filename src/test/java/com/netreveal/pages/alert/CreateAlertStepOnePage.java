@@ -21,6 +21,18 @@ public class CreateAlertStepOnePage extends CommonNetRevealPage<CreateAlertStepO
     @FindBy(id = "EIM_ChangeAlertType__ORGUNIT_ID")
     private WebElement orgunitDropdown;
 
+    @FindBy(xpath = "//input[contains(@id, 'CustomerSearch') or contains(@name, 'MANDATE_CUSTOMER')]")
+    private WebElement mandateCustomerSearchField;
+
+    @FindBy(xpath = "//button[contains(text(), 'Search')] | //span[contains(@id, 'Search') and contains(text(), 'Search')]")
+    private WebElement searchButton;
+
+    @FindBy(xpath = "(//td[contains(@class, 'CUSTOMER_ID')] | //td[contains(@class, 'customer')])[1]/a")
+    private WebElement firstSearchResultCustomer;
+
+    @FindBy(xpath = "//input[contains(@id, 'SubjectSearch') or contains(@name, 'SUBJECT_CUSTOMER')]")
+    private WebElement subjectCustomerSearchField;
+
     public void fillAlertDescription(String description) {
         waits.waitForElementVisibility(alertDescription);
         alertDescription.sendKeys(description);
@@ -37,4 +49,21 @@ public class CreateAlertStepOnePage extends CommonNetRevealPage<CreateAlertStepO
     public void selectOrgUnit(String orgunit) {
         utils.chooseValueFromSelectDropdown(orgunitDropdown, orgunit);
     }
+
+    public void searchAndSelectMandateCustomer(String mandateCustomerId) {
+        waits.waitForElementVisibility(mandateCustomerSearchField);
+        mandateCustomerSearchField.clear();
+        mandateCustomerSearchField.sendKeys(mandateCustomerId);
+        waits.waitForElementToBeClickableAndClick(searchButton);
+        waits.waitForElementToBeClickableAndClick(firstSearchResultCustomer);
+    }
+
+    public void searchAndSelectSubjectCustomer(String subjectCustomerId) {
+        waits.waitForElementVisibility(subjectCustomerSearchField);
+        subjectCustomerSearchField.clear();
+        subjectCustomerSearchField.sendKeys(subjectCustomerId);
+        waits.waitForElementToBeClickableAndClick(searchButton);
+        waits.waitForElementToBeClickableAndClick(firstSearchResultCustomer);
+    }
+
 }
