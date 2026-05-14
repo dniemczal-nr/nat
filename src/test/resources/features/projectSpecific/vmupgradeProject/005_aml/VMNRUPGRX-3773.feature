@@ -49,8 +49,8 @@ Feature: [VMNRUPGRX-3773]  [NU-2570] For Linked - Reported and Closed status Ale
     And I click button with label: "Confirm"
     And I wait here for: "10" seconds
     Then I should see message: "CFG-20009 - Workflow action completed."
-    And I click on element with XPath: "//a[@id='DISC_RepDetailsAndReasontab' and contains(normalize-space(.),'Step 4')]"
-    And I wait here for: "2" seconds
+    #And I click on element with XPath: "//a[@id='DISC_RepDetailsAndReasontab' and contains(normalize-space(.),'Step 4')]"
+    #And I wait here for: "2" seconds
     And I click on element with XPath: "//span[contains(@class,'fieldspan_DISC_Step2RepFinInstEditReason')]/a[normalize-space()='Reasons']"
     And I wait here for: "3" seconds
     And I enter value: "202" to text field with Id: "DISC_VM_ReportingDetails_EditReason__DISC_VM_EditReason_Narrative"
