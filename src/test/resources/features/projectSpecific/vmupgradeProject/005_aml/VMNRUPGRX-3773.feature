@@ -47,7 +47,7 @@ Feature: [VMNRUPGRX-3773]  [NU-2570] For Linked - Reported and Closed status Ale
     And I click button with label: "DISC__uCreateDisclosure"
     And I select first value from dropdown list with name: "MAIN_CUSTOMER_ID"
     And I click button with label: "Confirm"
-    And I wait here for: "2" seconds
+    And I wait here for: "10" seconds
     And I click on element with XPath: "//div[@id='outerSectionDISC_RepDetailsAndReason']//span[contains(@class,'minMaxButton')]"
     And I wait here for: "2" seconds
     #And I click on element with XPath: "//a[contains(normalize-space(.),'Reasons')]"
