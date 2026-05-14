@@ -49,7 +49,7 @@ Feature: [VMNRUPGRX-3773]  [NU-2570] For Linked - Reported and Closed status Ale
     And I click button with label: "Confirm"
     And I wait here for: "2" seconds
     #And I click on element with XPath: "//div[@id='outerSectionDISC_RepDetailsAndReason']//span[contains(@class,'minMaxButton')]"
-    And I click on element with XPath:"/html/body/table/tbody/tr[5]/td/div/div[1]/span"
+    And I click on element with XPath: "/html/body/table/tbody/tr[5]/td/div/div[1]/span"
     And I wait here for: "2" seconds
     #And I click on element with XPath: "//div[@id='outerSectionDISC_RepDetailsAndReason']//a[normalize-space()='Reasons']"
     And I click on element with XPath: "//*[@id='sectionContent-section3780']/table/tbody/tr[2]/td[2]/span[2]/a"
