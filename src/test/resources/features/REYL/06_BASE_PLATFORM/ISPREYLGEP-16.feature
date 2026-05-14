@@ -3,7 +3,7 @@
 @ISPREYLGEP-13
 @REYL_BASE_PLATFORM
 
-Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
+Feature: 04 Base platform - 04 - Menu item accessibility for CDD Roles
 
   Scenario: A test for asserting that the admin can access all of the screens
     When I open NetReveal Environment
@@ -12,197 +12,197 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
     And I fetch and store all of the menu items available
     Then I compare the actual menu items with expected
     #    | path to menu item | is path expected | is submenu |
-      | My Work                                                                  | TRUE | True  |
-      | My Work->Home                                                            | TRUE | False |
-      | My Work->My Alerts                                                       | TRUE | True  |
-      | My Work->My Alerts->My Active Alerts                                     | TRUE | False |
-      | My Work->My Alerts->Create Alert                                         | TRUE | False |
-      | My Work->Get Next Alert                                                  | TRUE | False |
-      | My Work->Get Next SP Alert                                               | TRUE | False |
-      | My Work->My Cases                                                        | TRUE | True  |
-      | My Work->My Cases->My Active Cases                                       | TRUE | False |
-      | My Work->My Cases->Create Case                                           | TRUE | False |
-      | My Work->My Minor Groups                                                 | TRUE | True  |
-      | My Work->My Minor Groups->My Minor Groups                                | TRUE | False |
-      | My Work->My Minor Groups->Create Minor Group                             | TRUE | False |
-      | My Work->My Delegated Tasks                                              | TRUE | True  |
-      | My Work->My Delegated Tasks->Daily View                                  | TRUE | False |
-      | My Work->My Delegated Tasks->Weekly View                                 | TRUE | False |
-      | My Work->My Delegated Tasks->Overdue                                     | TRUE | False |
-      | My Work->My Tasks                                                        | TRUE | True  |
-      | My Work->My Tasks->Daily View                                            | TRUE | False |
-      | My Work->My Tasks->Weekly View                                           | TRUE | False |
-      | My Work->My Tasks->Overdue                                               | TRUE | False |
-      | My Work->My Notifications                                                | TRUE | True  |
-      | My Work->My Notifications->Inbox                                         | TRUE | False |
-      | My Work->My Notifications->Sent Items                                    | TRUE | False |
-      | My Work->My Notifications->Deleted Items                                 | TRUE | False |
-      | Group Work                                                               | TRUE | True  |
-      | Group Work->All Alerts                                                   | TRUE | False |
-      | Group Work->Alerting Subjects                                            | TRUE | False |
-      | Group Work->All Cases                                                    | TRUE | False |
-      | Group Work->All Minor Groups                                             | TRUE | False |
-      | Group Work->Transaction Worklist                                         | TRUE | False |
-      | Group Work->All Screening Batches                                        | TRUE | False |
-      | Back Office                                                              | TRUE | True  |
-      | Back Office->Subjects                                                    | TRUE | True  |
-      | Back Office->Subjects->Customers                                         | TRUE | False |
-      | Back Office->Subjects->Associated Parties                                | TRUE | False |
-      | Back Office->Subjects->Counterparties                                    | TRUE | False |
-      | Back Office->Subjects->Portfolios                                        | TRUE | False |
-      | Back Office->Subjects->Transactions                                      | TRUE | False |
-      | Back Office->Subjects->Cards                                             | TRUE | False |
-      | Back Office->Accounts                                                    | TRUE | False |
-      | Dashboards                                                               | TRUE | True  |
-      | Dashboards->Customer Risk Dashboard                                      | TRUE | False |
-      | Dashboards->Alerts Dashboard                                             | TRUE | False |
-      | Dashboards->Cases Dashboard                                              | TRUE | False |
-      | Dashboards->Detection Dashboard                                          | TRUE | False |
-      | Dashboards->Transaction Filtering MIS                                    | TRUE | False |
-      | Dashboards->Transaction Filtering MIS Alerts                             | TRUE | False |
-      | Dashboards->Sanction & PEP MIS Alerts                                    | TRUE | False |
-      | Administration                                                           | TRUE | True  |
-      | Administration->Authentication                                           | TRUE | True  |
-      | Administration->Authentication->Users                                    | TRUE | False |
-      | Administration->Authentication->Create User                              | TRUE | False |
-      | Administration->Authentication->Groups                                   | TRUE | False |
-      | Administration->Authentication->Create Group                             | TRUE | False |
-      | Administration->Authentication->Home Page Editor                         | TRUE | False |
-      | Administration->Authentication->LDAP Server                              | TRUE | False |
-      | Administration->Quality Assurance Parameters                             | TRUE | False |
-      | Administration->User Monitoring                                          | TRUE | True  |
-      | Administration->User Monitoring->User Trace Results                      | TRUE | False |
-      | Administration->Authorisation                                            | TRUE | True  |
-      | Administration->Authorisation->Roles                                     | TRUE | False |
-      | Administration->Authorisation->Permission Editor                         | TRUE | False |
-      | Administration->Authorisation->Domains                                   | TRUE | False |
-      | Administration->Authorisation->Organizational Units                      | TRUE | False |
-      | Administration->Auditing                                                 | TRUE | True  |
-      | Administration->Auditing->Audit Log Search                               | TRUE | False |
-      | Administration->Auditing->Audit Configuration                            | TRUE | False |
-      | Administration->Auditing->User Summary                                   | TRUE | False |
-      | Administration->Auditing->Permission Analysis                            | TRUE | False |
-      | Administration->Auditing->Role Analysis                                  | TRUE | False |
-      | Administration->Security                                                 | TRUE | True  |
-      | Administration->Security->Security Classifications                       | TRUE | False |
-      | Administration->Security->Authentication Control                         | TRUE | False |
-      | Administration->Session Management                                       | TRUE | True  |
-      | Administration->Session Management->Active Sessions                      | TRUE | False |
-      | Administration->Session Management->Session Parameters                   | TRUE | False |
-      | Administration->Scheduler                                                | TRUE | True  |
-      | Administration->Scheduler->Job Schedules                                 | TRUE | False |
-      | Administration->Connectivity                                             | TRUE | True  |
-      | Administration->Connectivity->Dynamic DataSources                        | TRUE | False |
-      | Administration->Connectivity->DataSource Parameters                      | TRUE | False |
-      | Administration->Connectivity->External Connectors                        | TRUE | False |
-      | Administration->Maintenance                                              | TRUE | True  |
-      | Administration->Maintenance->Account Statuses                            | TRUE | False |
-      | Administration->Maintenance->Product Source Types                        | TRUE | False |
-      | Administration->Maintenance->Branches                                    | TRUE | False |
-      | Administration->Maintenance->Countries                                   | TRUE | False |
-      | Administration->Maintenance->Currencies                                  | TRUE | False |
-      | Administration->Maintenance->Customer Statuses                           | TRUE | False |
-      | Administration->Maintenance->Customer Types                              | TRUE | False |
-      | Administration->Maintenance->Lookup List                                 | TRUE | False |
-      | Administration->Maintenance->Lookup Range List                           | TRUE | False |
+      | My Work                                                                  | TRUE  | True  |
+      | My Work->Home                                                            | TRUE  | False |
+      | My Work->My Alerts                                                       | TRUE  | True  |
+      | My Work->My Alerts->My Active Alerts                                     | TRUE  | False |
+      | My Work->My Alerts->Create Alert                                         | TRUE  | False |
+      | My Work->Get Next Alert                                                  | TRUE  | False |
+      | My Work->Get Next SP Alert                                               | TRUE  | False |
+      | My Work->My Cases                                                        | TRUE  | True  |
+      | My Work->My Cases->My Active Cases                                       | TRUE  | False |
+      | My Work->My Cases->Create Case                                           | TRUE  | False |
+      | My Work->My Minor Groups                                                 | TRUE  | True  |
+      | My Work->My Minor Groups->My Minor Groups                                | TRUE  | False |
+      | My Work->My Minor Groups->Create Minor Group                             | TRUE  | False |
+      | My Work->My Delegated Tasks                                              | TRUE  | True  |
+      | My Work->My Delegated Tasks->Daily View                                  | TRUE  | False |
+      | My Work->My Delegated Tasks->Weekly View                                 | TRUE  | False |
+      | My Work->My Delegated Tasks->Overdue                                     | TRUE  | False |
+      | My Work->My Tasks                                                        | TRUE  | True  |
+      | My Work->My Tasks->Daily View                                            | TRUE  | False |
+      | My Work->My Tasks->Weekly View                                           | TRUE  | False |
+      | My Work->My Tasks->Overdue                                               | TRUE  | False |
+      | My Work->My Notifications                                                | TRUE  | True  |
+      | My Work->My Notifications->Inbox                                         | TRUE  | False |
+      | My Work->My Notifications->Sent Items                                    | TRUE  | False |
+      | My Work->My Notifications->Deleted Items                                 | TRUE  | False |
+      | Group Work                                                               | TRUE  | True  |
+      | Group Work->All Alerts                                                   | TRUE  | False |
+      | Group Work->Alerting Subjects                                            | TRUE  | False |
+      | Group Work->All Cases                                                    | TRUE  | False |
+      | Group Work->All Minor Groups                                             | TRUE  | False |
+      | Group Work->Transaction Worklist                                         | TRUE  | False |
+      | Group Work->All Screening Batches                                        | TRUE  | False |
+      | Back Office                                                              | TRUE  | True  |
+      | Back Office->Subjects                                                    | TRUE  | True  |
+      | Back Office->Subjects->Customers                                         | TRUE  | False |
+      | Back Office->Subjects->Associated Parties                                | TRUE  | False |
+      | Back Office->Subjects->Counterparties                                    | TRUE  | False |
+      | Back Office->Subjects->Portfolios                                        | TRUE  | False |
+      | Back Office->Subjects->Transactions                                      | TRUE  | False |
+      | Back Office->Subjects->Cards                                             | TRUE  | False |
+      | Back Office->Accounts                                                    | TRUE  | False |
+      | Dashboards                                                               | TRUE  | True  |
+      | Dashboards->Customer Risk Dashboard                                      | TRUE  | False |
+      | Dashboards->Alerts Dashboard                                             | TRUE  | False |
+      | Dashboards->Cases Dashboard                                              | TRUE  | False |
+      | Dashboards->Detection Dashboard                                          | TRUE  | False |
+      | Dashboards->Transaction Filtering MIS                                    | TRUE  | False |
+      | Dashboards->Transaction Filtering MIS Alerts                             | TRUE  | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | TRUE  | False |
+      | Administration                                                           | TRUE  | True  |
+      | Administration->Authentication                                           | TRUE  | True  |
+      | Administration->Authentication->Users                                    | TRUE  | False |
+      | Administration->Authentication->Create User                              | TRUE  | False |
+      | Administration->Authentication->Groups                                   | TRUE  | False |
+      | Administration->Authentication->Create Group                             | TRUE  | False |
+      | Administration->Authentication->Home Page Editor                         | TRUE  | False |
+      | Administration->Authentication->LDAP Server                              | TRUE  | False |
+      | Administration->Quality Assurance Parameters                             | TRUE  | False |
+      | Administration->User Monitoring                                          | TRUE  | True  |
+      | Administration->User Monitoring->User Trace Results                      | TRUE  | False |
+      | Administration->Authorisation                                            | TRUE  | True  |
+      | Administration->Authorisation->Roles                                     | TRUE  | False |
+      | Administration->Authorisation->Permission Editor                         | TRUE  | False |
+      | Administration->Authorisation->Domains                                   | TRUE  | False |
+      | Administration->Authorisation->Organizational Units                      | TRUE  | False |
+      | Administration->Auditing                                                 | TRUE  | True  |
+      | Administration->Auditing->Audit Log Search                               | TRUE  | False |
+      | Administration->Auditing->Audit Configuration                            | TRUE  | False |
+      | Administration->Auditing->User Summary                                   | TRUE  | False |
+      | Administration->Auditing->Permission Analysis                            | TRUE  | False |
+      | Administration->Auditing->Role Analysis                                  | TRUE  | False |
+      | Administration->Security                                                 | TRUE  | True  |
+      | Administration->Security->Security Classifications                       | TRUE  | False |
+      | Administration->Security->Authentication Control                         | TRUE  | False |
+      | Administration->Session Management                                       | TRUE  | True  |
+      | Administration->Session Management->Active Sessions                      | TRUE  | False |
+      | Administration->Session Management->Session Parameters                   | TRUE  | False |
+      | Administration->Scheduler                                                | TRUE  | True  |
+      | Administration->Scheduler->Job Schedules                                 | TRUE  | False |
+      | Administration->Connectivity                                             | TRUE  | True  |
+      | Administration->Connectivity->Dynamic DataSources                        | TRUE  | False |
+      | Administration->Connectivity->DataSource Parameters                      | TRUE  | False |
+      | Administration->Connectivity->External Connectors                        | TRUE  | False |
+      | Administration->Maintenance                                              | TRUE  | True  |
+      | Administration->Maintenance->Account Statuses                            | TRUE  | False |
+      | Administration->Maintenance->Product Source Types                        | TRUE  | False |
+      | Administration->Maintenance->Branches                                    | TRUE  | False |
+      | Administration->Maintenance->Countries                                   | TRUE  | False |
+      | Administration->Maintenance->Currencies                                  | TRUE  | False |
+      | Administration->Maintenance->Customer Statuses                           | TRUE  | False |
+      | Administration->Maintenance->Customer Types                              | TRUE  | False |
+      | Administration->Maintenance->Lookup List                                 | TRUE  | False |
+      | Administration->Maintenance->Lookup Range List                           | TRUE  | False |
       | Administration->Maintenance->Workflow Reason                             | TRUE  | False |
-      | Administration->Maintenance->Transaction Types                           | TRUE | False |
-      | Administration->System                                                   | TRUE | True  |
-      | Administration->System->Installed Modules                                | TRUE | False |
-      | Administration->System->System Parameters                                | TRUE | False |
-      | Administration->System->Licencing                                        | TRUE | False |
-      | Administration->Config Management                                        | TRUE | True  |
-      | Administration->Config Management->Menu Editor                           | TRUE | False |
-      | Administration->Config Management->Import Configuration                  | TRUE | False |
-      | Administration->Config Management->Export Configuration                  | TRUE | False |
-      | Administration->Operations                                               | TRUE | True  |
-      | Administration->Operations->Lock Manager                                 | TRUE | False |
-      | Administration->Operations->System Metrics                               | TRUE | False |
-      | Administration->Operations->Server States                                | TRUE | False |
-      | Administration->Operations->User Activity Traces                         | TRUE | False |
-      | Administration->Operations->Tracing Parameters                           | TRUE | False |
-      | Administration->Operations->Database Release History                     | TRUE | False |
-      | Administration->Operations->Login Notices                                | TRUE | False |
-      | Administration->Batch Process Monitor                                    | TRUE | False |
-      | Administration->Queuing and Routing                                      | TRUE | True  |
-      | Administration->Queuing and Routing->Manage Queues                       | TRUE | False |
-      | Administration->Queuing and Routing->Manage My Queues                    | TRUE | False |
-      | Administration->Queuing and Routing->Manage Subscribers                  | TRUE | False |
-      | Administration->Queuing and Routing->Manage Workflow Rules               | TRUE | False |
-      | Administration->Queuing and Routing->Manage Expressions                  | TRUE | False |
-      | Administration->Queuing and Routing->Import Configuration                | TRUE | False |
-      | Administration->Queuing and Routing->Export Configuration                | TRUE | False |
-      | Administration->Queuing and Routing->Reload Configuration                | TRUE | False |
-      | Watchlist Manager                                                        | TRUE | True  |
-      | Watchlist Manager->Lists                                                 | TRUE | True  |
-      | Watchlist Manager->Lists->Standard Lists                                 | TRUE | False |
-      | Watchlist Manager->Lists->Worldcheck                                     | TRUE | False |
-      | Watchlist Manager->Administration                                        | TRUE | True  |
-      | Watchlist Manager->Administration->Model Repository                      | TRUE | False |
-      | Watchlist Manager->Administration->Data Source Manager                   | TRUE | False |
-      | Watchlist Manager->Administration->Data Source Checks                    | TRUE | False |
-      | Watchlist Manager->Administration->Data Labels                           | TRUE | False |
-      | Watchlist Manager->Administration->Detection Algorithm Manager           | TRUE | False |
-      | Watchlist Manager->Administration->Export WLM config                     | TRUE | False |
-      | Watchlist Manager->Administration->Import WLM config                     | TRUE | False |
-      | Watchlist Manager->Administration->Check Reason Manager                  | TRUE | False |
-      | Watchlist Manager->Administration->Text Normalization Rule Sets          | TRUE | False |
-      | Watchlist Manager->Administration->Text Normalization Data Source Rules  | TRUE | False |
-      | Watchlist Manager->Administration->Text Normalization Watch List Rules   | TRUE | False |
-      | Watchlist Manager->Administration->Text Normalization Test               | TRUE | False |
-      | Watchlist Manager->Administration->Normalization Manager                 | TRUE | False |
-      | Watchlist Manager->Administration->WLM List Metrics                      | TRUE | False |
-      | Watchlist Manager->Administration->WLM Indexes Metrics                   | TRUE | False |
-      | Watchlist Manager->Administration->WLM Coverage Report                   | TRUE | False |
-      | Watchlist Manager->Administration->ReCalculate BO Screening Flag         | TRUE | False |
-      | Watchlist Manager->Business Areas                                        | TRUE | True  |
-      | Watchlist Manager->Business Areas->Business Area Listing                 | TRUE | False |
-      | Watchlist Manager->Business Areas->Create Business Area                  | TRUE | False |
-      | Watchlist Manager->Processing                                            | TRUE | True  |
-      | Watchlist Manager->Processing->Single Lookup                             | TRUE | False |
-      | Watchlist Manager->Processing->Batch Processing                          | TRUE | False |
-      | Watchlist Manager->Processing->Business Area processing                  | TRUE | False |
-      | Watchlist Manager->Processing->WLM Validation                            | TRUE | True  |
-      | Watchlist Manager->Processing->WLM Validation->WLM Validation Processing | TRUE | False |
-      | Watchlist Manager->Processing->WLM Validation->WLM Validation Results    | TRUE | False |
-      | Watchlist Manager->Match Exclusion                                       | TRUE | True  |
-      | Watchlist Manager->Match Exclusion->Match Exclusion Rules                | TRUE | False |
-      | Watchlist Manager->Match Exclusion->Recorded Match Exclusions            | TRUE | False |
-      | Watchlist Manager->Match Exclusion->Match Exclusion Groups               | TRUE | False |
-      | Watchlist Manager->Match Exclusion->Reload Match Exclusion Configuration | TRUE | False |
-      | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | TRUE | False |
-      | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | TRUE | False |
-      | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | TRUE | False |
-      | Watchlist Manager->Synonyms                                              | TRUE | False |
-      | Watchlist Manager->Ad hoc Lookup                                         | TRUE | False |
-      | Watchlist Manager->Email Admin Table                                     | TRUE | False |
-      | Watchlist Manager->Test Message                                          | TRUE | False |
-      | Services Manager                                                         | TRUE | True  |
-      | Services Manager->Services Configuration                                 | TRUE | False |
-      | Services Manager->Import Configuration                                   | TRUE | False |
-      | Services Manager->Export Configuration                                   | TRUE | False |
-      | Services Manager->Reload Configuration                                   | TRUE | False |
-      | Services Manager->Send Test Message                                      | TRUE | False |
-      | Services Manager->Error Log                                              | TRUE | False |
-      | Services Manager->Operations                                             | TRUE | True  |
-      | Services Manager->Operations->Monitoring Configuration                   | TRUE | False |
-      | Services Manager->Operations->Monitoring                                 | TRUE | False |
-      | Services Manager->Acquisition Progress                                   | TRUE | False |
-      | Services Manager->Acquisition Results                                    | TRUE | False |
-      | Command And Control                                                      | TRUE | True  |
-      | Command And Control->Configuration                                       | TRUE | False |
-      | Command And Control->Export Configuration                                | TRUE | False |
-      | Command And Control->Import Configuration                                | TRUE | False |
-      | Command And Control->Reload Configuration                                | TRUE | False |
-      | Command And Control->Report Builder                                      | TRUE | False |
-      | Scenario Manager CDD                                                     | TRUE | True  |
-      | Scenario Manager CDD->Risk Model Administration                          | TRUE | True  |
-      | Scenario Manager CDD->Scenario Manager                                   | TRUE | False |
-      | Scenario Manager CDD->Shared List Management                             | TRUE | False |
-      | Scenario Manager CDD->Refresh                                            | TRUE | False |
-      | Scenario Manager CDD->Rescore Subjects                                   | TRUE | False |
-      | Compliance Simulation                                                    | TRUE | True  |
-      | Compliance Simulation->WLM Simulation                                    | TRUE | False |
+      | Administration->Maintenance->Transaction Types                           | TRUE  | False |
+      | Administration->System                                                   | TRUE  | True  |
+      | Administration->System->Installed Modules                                | TRUE  | False |
+      | Administration->System->System Parameters                                | TRUE  | False |
+      | Administration->System->Licencing                                        | TRUE  | False |
+      | Administration->Config Management                                        | TRUE  | True  |
+      | Administration->Config Management->Menu Editor                           | TRUE  | False |
+      | Administration->Config Management->Import Configuration                  | TRUE  | False |
+      | Administration->Config Management->Export Configuration                  | TRUE  | False |
+      | Administration->Operations                                               | TRUE  | True  |
+      | Administration->Operations->Lock Manager                                 | TRUE  | False |
+      | Administration->Operations->System Metrics                               | TRUE  | False |
+      | Administration->Operations->Server States                                | TRUE  | False |
+      | Administration->Operations->User Activity Traces                         | TRUE  | False |
+      | Administration->Operations->Tracing Parameters                           | TRUE  | False |
+      | Administration->Operations->Database Release History                     | TRUE  | False |
+      | Administration->Operations->Login Notices                                | TRUE  | False |
+      | Administration->Batch Process Monitor                                    | TRUE  | False |
+      | Administration->Queuing and Routing                                      | TRUE  | True  |
+      | Administration->Queuing and Routing->Manage Queues                       | TRUE  | False |
+      | Administration->Queuing and Routing->Manage My Queues                    | TRUE  | False |
+      | Administration->Queuing and Routing->Manage Subscribers                  | TRUE  | False |
+      | Administration->Queuing and Routing->Manage Workflow Rules               | TRUE  | False |
+      | Administration->Queuing and Routing->Manage Expressions                  | TRUE  | False |
+      | Administration->Queuing and Routing->Import Configuration                | TRUE  | False |
+      | Administration->Queuing and Routing->Export Configuration                | TRUE  | False |
+      | Administration->Queuing and Routing->Reload Configuration                | TRUE  | False |
+      | Watchlist Manager                                                        | TRUE  | True  |
+      | Watchlist Manager->Lists                                                 | TRUE  | True  |
+      | Watchlist Manager->Lists->Standard Lists                                 | TRUE  | False |
+      | Watchlist Manager->Lists->Worldcheck                                     | TRUE  | False |
+      | Watchlist Manager->Administration                                        | TRUE  | True  |
+      | Watchlist Manager->Administration->Model Repository                      | TRUE  | False |
+      | Watchlist Manager->Administration->Data Source Manager                   | TRUE  | False |
+      | Watchlist Manager->Administration->Data Source Checks                    | TRUE  | False |
+      | Watchlist Manager->Administration->Data Labels                           | TRUE  | False |
+      | Watchlist Manager->Administration->Detection Algorithm Manager           | TRUE  | False |
+      | Watchlist Manager->Administration->Export WLM config                     | TRUE  | False |
+      | Watchlist Manager->Administration->Import WLM config                     | TRUE  | False |
+      | Watchlist Manager->Administration->Check Reason Manager                  | TRUE  | False |
+      | Watchlist Manager->Administration->Text Normalization Rule Sets          | TRUE  | False |
+      | Watchlist Manager->Administration->Text Normalization Data Source Rules  | TRUE  | False |
+      | Watchlist Manager->Administration->Text Normalization Watch List Rules   | TRUE  | False |
+      | Watchlist Manager->Administration->Text Normalization Test               | TRUE  | False |
+      | Watchlist Manager->Administration->Normalization Manager                 | TRUE  | False |
+      | Watchlist Manager->Administration->WLM List Metrics                      | TRUE  | False |
+      | Watchlist Manager->Administration->WLM Indexes Metrics                   | TRUE  | False |
+      | Watchlist Manager->Administration->WLM Coverage Report                   | TRUE  | False |
+      | Watchlist Manager->Administration->ReCalculate BO Screening Flag         | TRUE  | False |
+      | Watchlist Manager->Business Areas                                        | TRUE  | True  |
+      | Watchlist Manager->Business Areas->Business Area Listing                 | TRUE  | False |
+      | Watchlist Manager->Business Areas->Create Business Area                  | TRUE  | False |
+      | Watchlist Manager->Processing                                            | TRUE  | True  |
+      | Watchlist Manager->Processing->Single Lookup                             | TRUE  | False |
+      | Watchlist Manager->Processing->Batch Processing                          | TRUE  | False |
+      | Watchlist Manager->Processing->Business Area processing                  | TRUE  | False |
+      | Watchlist Manager->Processing->WLM Validation                            | TRUE  | True  |
+      | Watchlist Manager->Processing->WLM Validation->WLM Validation Processing | TRUE  | False |
+      | Watchlist Manager->Processing->WLM Validation->WLM Validation Results    | TRUE  | False |
+      | Watchlist Manager->Match Exclusion                                       | TRUE  | True  |
+      | Watchlist Manager->Match Exclusion->Match Exclusion Rules                | TRUE  | False |
+      | Watchlist Manager->Match Exclusion->Recorded Match Exclusions            | TRUE  | False |
+      | Watchlist Manager->Match Exclusion->Match Exclusion Groups               | TRUE  | False |
+      | Watchlist Manager->Match Exclusion->Reload Match Exclusion Configuration | TRUE  | False |
+      | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | TRUE  | False |
+      | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | TRUE  | False |
+      | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | TRUE  | False |
+      | Watchlist Manager->Synonyms                                              | TRUE  | False |
+      | Watchlist Manager->Ad hoc Lookup                                         | TRUE  | False |
+      | Watchlist Manager->Email Admin Table                                     | TRUE  | False |
+      | Watchlist Manager->Test Message                                          | TRUE  | False |
+      | Services Manager                                                         | TRUE  | True  |
+      | Services Manager->Services Configuration                                 | TRUE  | False |
+      | Services Manager->Import Configuration                                   | TRUE  | False |
+      | Services Manager->Export Configuration                                   | TRUE  | False |
+      | Services Manager->Reload Configuration                                   | TRUE  | False |
+      | Services Manager->Send Test Message                                      | TRUE  | False |
+      | Services Manager->Error Log                                              | TRUE  | False |
+      | Services Manager->Operations                                             | TRUE  | True  |
+      | Services Manager->Operations->Monitoring Configuration                   | TRUE  | False |
+      | Services Manager->Operations->Monitoring                                 | TRUE  | False |
+      | Services Manager->Acquisition Progress                                   | TRUE  | False |
+      | Services Manager->Acquisition Results                                    | TRUE  | False |
+      | Command And Control                                                      | TRUE  | True  |
+      | Command And Control->Configuration                                       | TRUE  | False |
+      | Command And Control->Export Configuration                                | TRUE  | False |
+      | Command And Control->Import Configuration                                | TRUE  | False |
+      | Command And Control->Reload Configuration                                | TRUE  | False |
+      | Command And Control->Report Builder                                      | TRUE  | False |
+      | Scenario Manager CDD                                                     | TRUE  | True  |
+      | Scenario Manager CDD->Risk Model Administration                          | TRUE  | True  |
+      | Scenario Manager CDD->Scenario Manager                                   | TRUE  | False |
+      | Scenario Manager CDD->Shared List Management                             | TRUE  | False |
+      | Scenario Manager CDD->Refresh                                            | TRUE  | False |
+      | Scenario Manager CDD->Rescore Subjects                                   | TRUE  | False |
+      | Compliance Simulation                                                    | TRUE  | True  |
+      | Compliance Simulation->WLM Simulation                                    | TRUE  | False |
 
 
   Scenario: A test for asserting that the CDD CC Switzerland can access all of the expected screens
