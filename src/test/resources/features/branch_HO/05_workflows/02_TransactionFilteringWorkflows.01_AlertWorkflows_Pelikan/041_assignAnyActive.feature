@@ -35,7 +35,7 @@ Feature: 05 TF Alert Workflows - 041 - Assign on any active TF alert
     And I verify the reasons available
       | Investigation Needed |
     And I fill the comment, reason and hit save on "Investigation Needed" and Comment screen
-    Then I assert that Alert status is "Pending"
+    Then I assert that Alert status is "Under Investigation L2"
     And I assert TF alert is assigned by "System User"
     And I assert TF alert is assigned to "0101800TF L1 Analyst Maker"
     And I assert TF alert is last updated by "System User"
@@ -59,7 +59,7 @@ Feature: 05 TF Alert Workflows - 041 - Assign on any active TF alert
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WS%                    |
+      | Alert ID          | WS%                   |
       | Active/Inactive   | Active                |
       | Status            | <status>              |
       | Organization Unit | Intesa Sanpaolo       |
@@ -82,7 +82,7 @@ Feature: 05 TF Alert Workflows - 041 - Assign on any active TF alert
       | 0101800_tf_l1_analyst_checker        | Block Proposed L2 (M)     |
       | 0101800_tf_l1_analyst_maker          | Block Investigation L2    |
       | 0101800_tf_l1_supervisor             | Release Proposed L2 (M)   |
-      | 0101800_tf_competence_center_manager | Pending RFI               |
+      | 0101800_tf_l1_analyst_checker        | Pending RFI               |
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_04
@@ -125,9 +125,9 @@ Feature: 05 TF Alert Workflows - 041 - Assign on any active TF alert
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WS%                    |
+      | Alert ID          | WS%                   |
       | Active/Inactive   | Active                |
-      | Status            | Pending               |
+      | Status            | Under Investigation L2|
       | Organization Unit | Intesa Sanpaolo       |
     And I select the non armament first not locked alert on All Alerts Page
     And I assert that "Assign" action is absent or not clickable
