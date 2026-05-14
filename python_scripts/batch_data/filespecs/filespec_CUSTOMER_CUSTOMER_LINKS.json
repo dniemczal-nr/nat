@@ -1,0 +1,13 @@
+{
+  "1": "CustomerSourceUniqueId1",
+  "2": "CustomerSourceUniqueId2",
+  "3": "LinkType",
+  "4": "PercentageOwnership",
+  "5": "UltimateBeneficialOwnerFlag",
+  "6": "FromTimestamp",
+  "7": "ToTimestamp",
+  "8": "ParentId",
+  "9": "ParentLinkType",
+  "10": "ParentPercentageOwnership"
+}
+

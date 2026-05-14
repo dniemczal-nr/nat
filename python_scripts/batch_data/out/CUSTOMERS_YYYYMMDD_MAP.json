@@ -1,0 +1,486 @@
+{
+  "date": "YYYYMMDD",
+  "idField": "CustomerSourceUniqueId",
+  "cases": {
+    "TC_C_T1_TO_T1_OU55": {
+      "customerId": "99173F9F627C7EC26FCC53854D",
+      "pre": {
+        "OrgUnitCode": "55",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T1",
+        "country_of_origin": "T1"
+      },
+      "post": {
+        "OrgUnitCode": "55",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T1",
+        "country_of_origin": "T1"
+      }
+    },
+    "TC_C_T1_TO_T2_OU66": {
+      "customerId": "453EDDD653F112732FAE3C8B4F",
+      "pre": {
+        "OrgUnitCode": "66",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T1",
+        "country_of_origin": "T1"
+      },
+      "post": {
+        "OrgUnitCode": "66",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T2",
+        "country_of_origin": "T2"
+      }
+    },
+    "TC_C_T1_TO_T3_OU11": {
+      "customerId": "7DF89A485595C8BF0B585FB9B4",
+      "pre": {
+        "OrgUnitCode": "11",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T1",
+        "country_of_origin": "T1"
+      },
+      "post": {
+        "OrgUnitCode": "11",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T3",
+        "country_of_origin": "T3"
+      }
+    },
+    "TC_C_T1_TO_T4_OU22": {
+      "customerId": "07EDACC0335E60E124D2441783",
+      "pre": {
+        "OrgUnitCode": "22",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T1",
+        "country_of_origin": "T1"
+      },
+      "post": {
+        "OrgUnitCode": "22",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T4",
+        "country_of_origin": "T4"
+      }
+    },
+    "TC_C_T2_TO_T1_OU33": {
+      "customerId": "275ADC2421A6CEB2647F97F886",
+      "pre": {
+        "OrgUnitCode": "33",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T2",
+        "country_of_origin": "T2"
+      },
+      "post": {
+        "OrgUnitCode": "33",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T1",
+        "country_of_origin": "T1"
+      }
+    },
+    "TC_C_T2_TO_T2_OU44": {
+      "customerId": "FEBDAC080DC5563E3666C7CAF6",
+      "pre": {
+        "OrgUnitCode": "44",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T2",
+        "country_of_origin": "T2"
+      },
+      "post": {
+        "OrgUnitCode": "44",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T2",
+        "country_of_origin": "T2"
+      }
+    },
+    "TC_C_T2_TO_T3_OU55": {
+      "customerId": "CEF2D0A489D17594C1E9F0382F",
+      "pre": {
+        "OrgUnitCode": "55",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T2",
+        "country_of_origin": "T2"
+      },
+      "post": {
+        "OrgUnitCode": "55",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T3",
+        "country_of_origin": "T3"
+      }
+    },
+    "TC_C_T2_TO_T4_OU66": {
+      "customerId": "443F139C79773C200270A3EDDE",
+      "pre": {
+        "OrgUnitCode": "66",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T2",
+        "country_of_origin": "T2"
+      },
+      "post": {
+        "OrgUnitCode": "66",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T4",
+        "country_of_origin": "T4"
+      }
+    },
+    "TC_C_T3_TO_T1_OU11": {
+      "customerId": "B3F8C38991609620F22696078D",
+      "pre": {
+        "OrgUnitCode": "11",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T3",
+        "country_of_origin": "T3"
+      },
+      "post": {
+        "OrgUnitCode": "11",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T1",
+        "country_of_origin": "T1"
+      }
+    },
+    "TC_C_T3_TO_T2_OU22": {
+      "customerId": "CAC3F3BAE3EAFF07CEE4E08606",
+      "pre": {
+        "OrgUnitCode": "22",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T3",
+        "country_of_origin": "T3"
+      },
+      "post": {
+        "OrgUnitCode": "22",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T2",
+        "country_of_origin": "T2"
+      }
+    },
+    "TC_C_T3_TO_T3_OU33": {
+      "customerId": "AC58A1D8AD1476124F673FDD9A",
+      "pre": {
+        "OrgUnitCode": "33",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T3",
+        "country_of_origin": "T3"
+      },
+      "post": {
+        "OrgUnitCode": "33",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T3",
+        "country_of_origin": "T3"
+      }
+    },
+    "TC_C_T3_TO_T4_OU44": {
+      "customerId": "17731592E6A40E850047AB93AB",
+      "pre": {
+        "OrgUnitCode": "44",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T3",
+        "country_of_origin": "T3"
+      },
+      "post": {
+        "OrgUnitCode": "44",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T4",
+        "country_of_origin": "T4"
+      }
+    },
+    "TC_C_T4_TO_T1_OU55": {
+      "customerId": "84E29ABCF0CCCE6C1E85EFCFB7",
+      "pre": {
+        "OrgUnitCode": "55",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T4",
+        "country_of_origin": "T4"
+      },
+      "post": {
+        "OrgUnitCode": "55",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T1",
+        "country_of_origin": "T1"
+      }
+    },
+    "TC_C_T4_TO_T2_OU66": {
+      "customerId": "20DFFB73A030D1097DF09601BA",
+      "pre": {
+        "OrgUnitCode": "66",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T4",
+        "country_of_origin": "T4"
+      },
+      "post": {
+        "OrgUnitCode": "66",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T2",
+        "country_of_origin": "T2"
+      }
+    },
+    "TC_C_T4_TO_T3_OU11": {
+      "customerId": "1B20F8F1E3CBFD957C6B0E9105",
+      "pre": {
+        "OrgUnitCode": "11",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T4",
+        "country_of_origin": "T4"
+      },
+      "post": {
+        "OrgUnitCode": "11",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T3",
+        "country_of_origin": "T3"
+      }
+    },
+    "TC_C_T4_TO_T4_OU22": {
+      "customerId": "71751165A377FC95E1782A8A02",
+      "pre": {
+        "OrgUnitCode": "22",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T4",
+        "country_of_origin": "T4"
+      },
+      "post": {
+        "OrgUnitCode": "22",
+        "CUSTOMER_CATEGORY_CODE": "C",
+        "incorporation_country_code": "T4",
+        "country_of_origin": "T4"
+      }
+    },
+    "TC_P_T1_TO_T1_OU11": {
+      "customerId": "70C0738E2D315AC4AD491AC580",
+      "pre": {
+        "OrgUnitCode": "11",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T1",
+        "country_of_origin": "T1"
+      },
+      "post": {
+        "OrgUnitCode": "11",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T1",
+        "country_of_origin": "T1"
+      }
+    },
+    "TC_P_T1_TO_T2_OU22": {
+      "customerId": "10C3B02517696A6527232192AC",
+      "pre": {
+        "OrgUnitCode": "22",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T1",
+        "country_of_origin": "T1"
+      },
+      "post": {
+        "OrgUnitCode": "22",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T2",
+        "country_of_origin": "T2"
+      }
+    },
+    "TC_P_T1_TO_T3_OU33": {
+      "customerId": "9C50570B8CDA66C98EDE7089D9",
+      "pre": {
+        "OrgUnitCode": "33",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T1",
+        "country_of_origin": "T1"
+      },
+      "post": {
+        "OrgUnitCode": "33",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T3",
+        "country_of_origin": "T3"
+      }
+    },
+    "TC_P_T1_TO_T4_OU44": {
+      "customerId": "6C6DB76BBE2EA744329112D5B2",
+      "pre": {
+        "OrgUnitCode": "44",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T1",
+        "country_of_origin": "T1"
+      },
+      "post": {
+        "OrgUnitCode": "44",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T4",
+        "country_of_origin": "T4"
+      }
+    },
+    "TC_P_T2_TO_T1_OU55": {
+      "customerId": "B7B83712DDDF0FB6DE5AF85AE6",
+      "pre": {
+        "OrgUnitCode": "55",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T2",
+        "country_of_origin": "T2"
+      },
+      "post": {
+        "OrgUnitCode": "55",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T1",
+        "country_of_origin": "T1"
+      }
+    },
+    "TC_P_T2_TO_T2_OU66": {
+      "customerId": "BDB423A6512161A5B313092364",
+      "pre": {
+        "OrgUnitCode": "66",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T2",
+        "country_of_origin": "T2"
+      },
+      "post": {
+        "OrgUnitCode": "66",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T2",
+        "country_of_origin": "T2"
+      }
+    },
+    "TC_P_T2_TO_T3_OU11": {
+      "customerId": "029FB839B7594A77477D1C9048",
+      "pre": {
+        "OrgUnitCode": "11",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T2",
+        "country_of_origin": "T2"
+      },
+      "post": {
+        "OrgUnitCode": "11",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T3",
+        "country_of_origin": "T3"
+      }
+    },
+    "TC_P_T2_TO_T4_OU22": {
+      "customerId": "A44A8C11528C85CAC8CEEE8079",
+      "pre": {
+        "OrgUnitCode": "22",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T2",
+        "country_of_origin": "T2"
+      },
+      "post": {
+        "OrgUnitCode": "22",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T4",
+        "country_of_origin": "T4"
+      }
+    },
+    "TC_P_T3_TO_T1_OU33": {
+      "customerId": "CC284A677CDFC242B1E2090084",
+      "pre": {
+        "OrgUnitCode": "33",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T3",
+        "country_of_origin": "T3"
+      },
+      "post": {
+        "OrgUnitCode": "33",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T1",
+        "country_of_origin": "T1"
+      }
+    },
+    "TC_P_T3_TO_T2_OU44": {
+      "customerId": "9903F409929BD2A478937E5BB6",
+      "pre": {
+        "OrgUnitCode": "44",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T3",
+        "country_of_origin": "T3"
+      },
+      "post": {
+        "OrgUnitCode": "44",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T2",
+        "country_of_origin": "T2"
+      }
+    },
+    "TC_P_T3_TO_T3_OU55": {
+      "customerId": "AE6913DEF8D7001E1E6B4F47F0",
+      "pre": {
+        "OrgUnitCode": "55",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T3",
+        "country_of_origin": "T3"
+      },
+      "post": {
+        "OrgUnitCode": "55",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T3",
+        "country_of_origin": "T3"
+      }
+    },
+    "TC_P_T3_TO_T4_OU66": {
+      "customerId": "46177E02D8E990A675396A8196",
+      "pre": {
+        "OrgUnitCode": "66",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T3",
+        "country_of_origin": "T3"
+      },
+      "post": {
+        "OrgUnitCode": "66",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T4",
+        "country_of_origin": "T4"
+      }
+    },
+    "TC_P_T4_TO_T1_OU11": {
+      "customerId": "47D87747693949AE2F10502EAC",
+      "pre": {
+        "OrgUnitCode": "11",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T4",
+        "country_of_origin": "T4"
+      },
+      "post": {
+        "OrgUnitCode": "11",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T1",
+        "country_of_origin": "T1"
+      }
+    },
+    "TC_P_T4_TO_T2_OU22": {
+      "customerId": "9FCF1EB0AE9750DE26BE748A76",
+      "pre": {
+        "OrgUnitCode": "22",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T4",
+        "country_of_origin": "T4"
+      },
+      "post": {
+        "OrgUnitCode": "22",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T2",
+        "country_of_origin": "T2"
+      }
+    },
+    "TC_P_T4_TO_T3_OU33": {
+      "customerId": "89CA1A491901A3C619FFB7D644",
+      "pre": {
+        "OrgUnitCode": "33",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T4",
+        "country_of_origin": "T4"
+      },
+      "post": {
+        "OrgUnitCode": "33",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T3",
+        "country_of_origin": "T3"
+      }
+    },
+    "TC_P_T4_TO_T4_OU44": {
+      "customerId": "05A274CE0E612ADDC16208E944",
+      "pre": {
+        "OrgUnitCode": "44",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T4",
+        "country_of_origin": "T4"
+      },
+      "post": {
+        "OrgUnitCode": "44",
+        "CUSTOMER_CATEGORY_CODE": "P",
+        "incorporation_country_code": "T4",
+        "country_of_origin": "T4"
+      }
+    }
+  }
+}

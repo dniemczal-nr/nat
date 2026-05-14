@@ -469,6 +469,10 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
             return null;
         }
     }
+
+    public String getCurrentDatabaseTimestamp() {
+        return executeSelectStatementAndGetSpecificColumn("SELECT CURRENT_TIMESTAMP AS CURRENT_TIMESTAMP FROM DUAL", "CURRENT_TIMESTAMP");
+    }
 }
 
 
