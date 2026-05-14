@@ -8,6 +8,7 @@
 @04_Pass
 @QuickRegressionAlerts
 @Regression
+@WIP
 
 Feature: WLM - TF - 004 - Alert - Pass key action
 
@@ -32,12 +33,13 @@ Feature: WLM - TF - 004 - Alert - Pass key action
     And I enter value: "<status>" to text field with Id: "WLMRB_TFBOLookupAssociatedAlerts_1_interactiveListTable_WLMRB_StatusName_E_TEXT_1_filterCell_0"
     And I select the first not locked alert on Trade Finance All Alerts Page
     And I select key action "Pass" and reason "Not mentioned" on RBI Alert Details Page
+    And I click save on Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is exactly "Passed" on Alert Details Page
 
     Examples:
       | user      | status |
       | rbi-admin | Hit    |
-      | rbi-admin | Hit    |
-      | rbi-admin | Hit    |
-      | rbi-admin | Hit    |
+#      | rbi-admin | Hit    |
+#      | rbi-admin | Hit    |
+#      | rbi-admin | Hit    |

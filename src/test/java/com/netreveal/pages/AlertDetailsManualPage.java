@@ -94,6 +94,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'Save')] | //a[@type='button']/span[contains(text(),'Save')]")
     private WebElement saveButton;
 
+    @FindBy(xpath = "//a[@type='button']/span[contains(@id,'WLM_AttachedFiles_EimInt_v46WLM_AttachFile110')]/img[contains(@alt,'Attach File')]")
+    private WebElement addDocument;
+
     @FindBy(xpath = "//span[contains(@id,'Perform')] | //a[@type='button']/span[contains(text(),'Perform')]")
     private WebElement performButton;
 
@@ -1014,6 +1017,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickSave() {
         waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void clickAddDocument() {
+        waits.waitForElementToBeClickableAndClick(addDocument);
     }
 
     public void clickPerform() {

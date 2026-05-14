@@ -1555,6 +1555,7 @@ public class GroupWorkStepDefs {
     @When("^I attach document on Alert Details Page$")
     public void iAttachDocumentOnAlertDetailsPage() throws InterruptedException {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickAddDocument();
         alertDetailsManualPage.fillRequiredToAttachFileFields();
         alertDetailsManualPage.waits.waitForElementVisibility(By.xpath("//*[contains(text(),'Test.jpg')]"));
         alertDetailsManualPage.clickSave();
