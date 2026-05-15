@@ -9,6 +9,7 @@ import io.cucumber.java.en.When;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -450,12 +451,37 @@ public class DatabaseStepDefs {
         CommonDataHolder.getInstance().setOrgunits(orgunitHashSet);
     }
 
-    @Then("^I assert that \"(.*)\" has value \"(.*)\" in column \"(.*)\"$")
-    public void iAssertThatColumnContainValue(String customer, String value, String column) {
+    @Then("^I assert that \"(.*)\" has value \"(.*)\" in column \"(.*)\" in CUSTOMERS table$")
+    public void iAssertThatColumnContainValueCustomers(String customer, String value, String column) {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String query = String.format("SELECT %s FROM CUSTOMERS WHERE CUSTOMER_ID like '%s%%'", column, customer);
         System.out.println(query);
         String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, column);
         assertThat(result).contains(value);
+    }
+
+    @Then("^I assert that \"(.*)\" has value \"(.*)\" in column \"(.*)\" in ACCOUNTS table$")
+    public void iAssertThatColumnContainValueAccounts(String account, String value, String column) {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = String.format("SELECT %s FROM ACCOUNTS WHERE ACCOUNT_ID like '%s%%'", column, account);
+        System.out.println(query);
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, column);
+        if ("SYSDATE".equalsIgnoreCase(value)) {
+            String datePart = result.substring(0, 10);
+            LocalDate dbDate = LocalDate.parse(datePart);
+            LocalDate today = LocalDate.now();
+            if (!dbDate.equals(today)) {
+                throw new AssertionError(
+                        String.format(
+                                "Expected %s to be today's date (%s) but was %s", column, today, dbDate));
+            }
+        } else if ("EMPTY".equalsIgnoreCase(value)) {
+            if (result != null && !result.trim().isEmpty()) {
+                throw new AssertionError(
+                        String.format("Expected %s to be empty but was '%s'", column, result));
+            }
+        } else {
+            assertThat(result).contains(value);
+        }
     }
 }
