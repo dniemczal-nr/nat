@@ -3,12 +3,15 @@
 @VMNRUPGRX-3267
 @wlm_regression
 @full_regression
+@tz_testing
 
 Feature: [VMNRUPGRX-3267] Create/Edit/Remove World check List Filters
 
   Background:
   Given I open NetReveal Environment
   Scenario Outline: Create/Edit/Remove World check List Filters
+
+    #Before running this scenario, ensure that there is no filter with name "VMNRUPGRX-3267" in the system. If such filter exists, please delete it.
 
     When I log into NetReveal as "<user>"
     And I am on Main Menu
