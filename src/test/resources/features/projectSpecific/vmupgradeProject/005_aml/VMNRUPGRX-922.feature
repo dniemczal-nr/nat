@@ -3,6 +3,7 @@
 @VMNRUPGRX-922
 @aml_regression
 @aml_regression_set_01
+@jc_testing
 @full_regression
 
 Feature: [VMNRUPGRX-922] - WFA AML SA - Alert :  Verify "Assign" is available for selected Active Status
@@ -26,11 +27,8 @@ Feature: [VMNRUPGRX-922] - WFA AML SA - Alert :  Verify "Assign" is available fo
     And I select first not locked Alert checkbox on All Alerts Page
     And I assign alert to user "VM LPE Senior Investigator Test" from user group "eu-aml-lpe-fc-ops-senior-investigator" using Mass Action Assign on All Alerts Page
     And I search remembered Alert on All Alerts Page
-    #And I wait for end of the processing
-    #And I select first not locked Alert checkbox on All Alerts Page
-    #And I wait for end of the processing
     And I wait here for: "2" seconds
-    And I select the first not locked alert on All Alerts Page
+    #And I select the first not locked alert on All Alerts Page
     And I wait here for: "3" seconds
     And I click on element with XPath: "//span[normalize-space()='Audit']"
     #And I click element by id: "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_AuditLog60"
@@ -59,13 +57,18 @@ Feature: [VMNRUPGRX-922] - WFA AML SA - Alert :  Verify "Assign" is available fo
       | Type/Sub-Type        | AML - Suspicious Activity |
       | Active/Inactive      | Active                    |
       | Status               | Triage                    |
+    And I wait for end of the processing
     And I will remember First Available Alert Id on All Alerts Page
-    And I select first not locked Alert checkbox on All Alerts Page
+    #And I select first not locked Alert checkbox on All Alerts Page
+    And I see section with name: "Matching Alerts"
+    And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
+    And I click on element with XPath: "(//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
     And I assign alert to user "VM LPE Senior Investigator Test" from user group "eu-aml-lpe-fc-ops-senior-investigator" using Mass Action Assign on All Alerts Page
     And I search remembered Alert on All Alerts Page
     #And I select first not locked Alert checkbox on All Alerts Page
     And I wait here for: "2" seconds
-    And I select the first not locked alert on All Alerts Page
+    #And I select the first not locked alert on All Alerts Page
+    And I click on element with XPath: "(//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
     And I wait here for: "3" seconds
     And I click on element with XPath: "//span[normalize-space()='Audit']"
     #And I click element by id: "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_AuditLog60"
