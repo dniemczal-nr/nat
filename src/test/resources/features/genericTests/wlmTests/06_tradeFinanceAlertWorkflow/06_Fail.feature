@@ -32,6 +32,7 @@ Feature: WLM - TF - 006 - Alert - Fail key action
     And I enter value: "<status>" to text field with Id: "WLMRB_TFBOLookupAssociatedAlerts_1_interactiveListTable_WLMRB_StatusName_E_TEXT_1_filterCell_0"
     And I select the first not locked alert on Trade Finance All Alerts Page
     And I select key action "Fail" and reason "Not mentioned" on RBI Alert Details Page
+    And I click save on Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is exactly "Failed" on Alert Details Page
 
