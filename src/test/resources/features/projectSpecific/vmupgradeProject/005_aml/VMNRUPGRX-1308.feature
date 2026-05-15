@@ -43,7 +43,7 @@ Feature: [VMNRUPGRX-1308] - Changes required to Customer Segment mapping - Scena
     #When I scroll to element with id: "VM_EIM_ListCaseSearchResults_2_interactiveListTable"
     And I wait here for: "3" seconds
 	And I click on element with XPath: "(//table[@id='VM_EIM_ListCaseSearchResults_2_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'STATUS_RESOURCE_KEY') and normalize-space()='Closed']) and not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'CASE_NAME')]/a)[1]"
-    And I select the first non closed available case on All Cases Page
+    #And I select the first non closed available case on All Cases Page
     And I select key action type: "Close"
     Then I see following values in dropdown field
       | VALUE                | DROPDOWN FIELD NAME |
