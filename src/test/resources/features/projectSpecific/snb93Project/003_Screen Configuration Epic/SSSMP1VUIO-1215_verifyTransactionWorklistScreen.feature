@@ -1,10 +1,10 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-1215 -Dheadless=false
 
-
-
 @snb_apps_93
 @SSSMP1VUIO-1215
+@SSSMP1VUIO-2100
 @snb_apps_93_1.1.0
+@snb_apps_93_2.5.0
 @snb_apps_93_003
 
 Feature: SSSMP1VUIO-1215-Verify Fields on Transaction worklist screen
@@ -39,6 +39,7 @@ Feature: SSSMP1VUIO-1215-Verify Fields on Transaction worklist screen
       | Message Id                       |
       | Linked Flag                      |
       | Currency Cut-Off Time            |
+      | Data Source                      |
     And I click on link with text: "All Transactions"
     And I assert that I can see any element with the following texts
       | No. of Alerts                    |
@@ -61,6 +62,7 @@ Feature: SSSMP1VUIO-1215-Verify Fields on Transaction worklist screen
       | Message Id                       |
       | Linked Flag                      |
       | Currency Cut-Off Time            |
+      | Data Source                      |
     Examples:
       | users |
       | admin |
