@@ -70,7 +70,9 @@ Feature: [VMNRUPGRX-3773]  [NU-2570] For Linked - Reported and Closed status Ale
     And I hove over element with title: "Documentary evidence associated with the case: files, notes, emails, and so on."
     And I click button with label: "EIM_ViewAssembleCaseInformationCaseDetailsDFRM_btnContent_DisclosuresEIM_btnContent0"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
-    And I click button with label: "DISC_LeftHeaderDISC_ApproveDisclosure5"
+    #And I click button with label: "DISC_LeftHeaderDISC_ApproveDisclosure5"
+	And I wait here for: "5" seconds
+	And I click on element with XPath: "//a[contains(@id,'DISC_LeftHeaderDISC_ApproveDisclosure') or contains(@title,'Approve') or .//span[contains(normalize-space(.),'Approve')]]"
     And I get table with name "DISC_VM_CaseDiscContent_listTable" and store in TABLE_CONTENT
     Then I extract and verify the presence of values in the table
       | field           | value                            |
