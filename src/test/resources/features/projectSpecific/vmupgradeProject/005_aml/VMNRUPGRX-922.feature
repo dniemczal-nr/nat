@@ -112,7 +112,7 @@ Feature: [VMNRUPGRX-922] - WFA AML SA - Alert :  Verify "Assign" is available fo
       | test_lpe_supr       |
       | test_lpe_snrinv     |
 
-  Scenario Outline: Verify actio "Assign" at Alert with "Linked-DAML Declined" status
+  Scenario Outline: Verify action "Assign" at Alert with "Linked-DAML Declined" status
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -137,7 +137,7 @@ Feature: [VMNRUPGRX-922] - WFA AML SA - Alert :  Verify "Assign" is available fo
       | test_lpe_supr       |
       | test_lpe_snrinv     |
 
-  Scenario Outline: Verify actio "Assign" at Alert with "Linked-Moratorium" status
+  Scenario Outline: Verify action "Assign" at Alert with "Linked-Moratorium" status
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
