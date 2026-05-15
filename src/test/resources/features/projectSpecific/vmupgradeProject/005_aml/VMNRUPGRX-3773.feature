@@ -3,7 +3,6 @@
 @VMNRUPGRX-3773
 @aml_regression
 @aml_regression_set_03
-@jc_testing
 @full_regression
 
 Feature: [VMNRUPGRX-3773]  [NU-2570] For Linked - Reported and Closed status Alert, 'Assigned By' is updated to system user
@@ -65,7 +64,6 @@ Feature: [VMNRUPGRX-3773]  [NU-2570] For Linked - Reported and Closed status Ale
     And I click button with label: "Validate and Save"
     And I click on element with XPath: "//div[@id='outerSectionDISC_RepDetailsAndReason']//span[contains(@class,'collapsed')]"
     And I wait here for: "5" seconds
-    #And I click on element with XPath: "//a[normalize-space(text())='Reasons']"
     And I click on element with XPath: "(//div[@id='DISC_RepDetailsAndReason']//a[contains(@href,'screen/view.do')])[2]"
     And I wait here for: "5" seconds
     And I click on element with XPath: "//textarea[@id='DISC_VM_ReportingDetails_EditReason__DISC_VM_EditReason_Narrative']"
