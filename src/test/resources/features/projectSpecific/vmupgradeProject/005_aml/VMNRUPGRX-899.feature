@@ -29,7 +29,8 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
     And I click button with label: "Search"
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
 	And I wait here for: "5" seconds
-	And I select the first available alert on All Alerts Page
+	#And I select the first available alert on All Alerts Page
+    And I click on element with XPath: "(//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
     And I wait here for: "3" seconds
     #And I click on element with XPath: "//a[@id='AML__uCloseAlertNonSusp(Triage)_v32' or .//span[normalize-space()='Close as Non Suspicious']]"
     And I hove over Key Actions button
@@ -79,7 +80,8 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
     And I click button with label: "Search"
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
 	And I wait here for: "5" seconds
-	And I select the first available alert on All Alerts Page
+	#And I select the first available alert on All Alerts Page
+    And I click on element with XPath: "(//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
     And I wait here for: "3" seconds
     #And I click on element with XPath: "//a[@id='AML__uCloseAlertSusp(Triage)_v32' or .//span[normalize-space()='Close as Suspicious']]"
     And I hove over Key Actions button
@@ -126,7 +128,8 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
     And I click button with label: "Search"
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
 	And I wait here for: "5" seconds
-    And I select the first available alert on All Alerts Page
+    #And I select the first available alert on All Alerts Page
+    And I click on element with XPath: "(//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
     And I wait here for: "3" seconds
     #And I click on element with XPath: "//a[@id='AML__uCloseAlertNonSusp(Triage)_v32' or .//span[normalize-space()='Close as Non Suspicious']]"
     And I hove over Key Actions button
@@ -175,7 +178,8 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
     And I click button with label: "Search"
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
 	And I wait here for: "5" seconds
-	And I select the first available alert on All Alerts Page
+	#And I select the first available alert on All Alerts Page
+    And I click on element with XPath: "(//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
     And I wait here for: "3" seconds"
     #And I click on element with XPath: "//a[@id='AML__uCloseAlertSusp(Triage)_v32' or .//span[normalize-space()='Close as Suspicious']]"
     And I hove over Key Actions button
