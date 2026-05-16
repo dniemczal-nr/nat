@@ -235,12 +235,13 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
     #And I click on element with XPath: "//a[text()='Review NCA Errors']"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I wait here for: "3" seconds
-    And I click button with label: "Re-Send File Manually"
-    And I wait here for: "3" seconds
+    #And I click button with label: "Re-Send File Manually"
+    #And I wait here for: "3" seconds
     Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
     #And I click on element with XPath: "//a[text()='Update SAR Id']"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I wait here for: "3" seconds
+    And I click button with label: "Re-Send File Manually"
     #And I click on element with XPath: "//a[contains(@id,'VMDISC_ReviewNCAErrorsVMDISC_ReSendDisclosureManually') or .//span[contains(normalize-space(.),'ReSend Disclosure Manually')]]"
     #And I wait here for: "3" seconds
     #And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
