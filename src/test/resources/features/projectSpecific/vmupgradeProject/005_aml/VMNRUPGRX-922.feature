@@ -64,7 +64,7 @@ Feature: [VMNRUPGRX-922] - WFA AML SA - Alert :  Verify "Assign" is available fo
     #And I select first not locked Alert checkbox on All Alerts Page
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
-    And I click on element with XPath: "(//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
+    #And I click on element with XPath: "(//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
     And I assign alert to user "VM LPE Senior Investigator Test" from user group "eu-aml-lpe-fc-ops-senior-investigator" using Mass Action Assign on All Alerts Page
     And I search remembered Alert on All Alerts Page
     #And I select first not locked Alert checkbox on All Alerts Page
