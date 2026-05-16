@@ -34,9 +34,10 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
     And I wait here for: "3" seconds
     #And I click on element with XPath: "//a[@id='AML__uCloseAlertNonSusp(Triage)_v32' or .//span[normalize-space()='Close as Non Suspicious']]"
     And I hove over Key Actions button
-    And I click element by id: "AML__uCloseAlertNonSusp(Triage)_v32"
+    #And I click element by id: "AML__uCloseAlertNonSusp(Triage)_v32"
 	#And I click button with label: "Close as Non Suspicious"
     #And I select key action type: "Close as Non Suspicious"
+	And I click on element with XPath: "//form[@name='EIM_AlertKeyActionForm']//a[starts-with(@id,'AML__uCloseAlertNonSusp') and .//span[normalize-space()='Close as Non Suspicious']]"
     And I wait here for: "3" seconds
     And I see only the following value-label pairs in dropdown field
       | DROPDOWN FIELD NAME	| VALUE        | LABEL                |
@@ -85,9 +86,10 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
     And I wait here for: "3" seconds
     #And I click on element with XPath: "//a[@id='AML__uCloseAlertSusp(Triage)_v32' or .//span[normalize-space()='Close as Suspicious']]"
     And I hove over Key Actions button
-	And I click element by id: "AML__uCloseAlertSusp(Triage)_v32"
+	#And I click element by id: "AML__uCloseAlertSusp(Triage)_v32"
     #And I click button with label: "Close as Suspicious"
     #And I select key action type: "Close as Suspicious"
+    And I click on element with XPath: "//form[@name='EIM_AlertKeyActionForm']//a[starts-with(@id,'AML__uCloseAlertSusp') and .//span[normalize-space()='Close as Suspicious']]"
     And I wait here for: "3" seconds
     And I see only the following value-label pairs in dropdown field
       | DROPDOWN FIELD NAME | VALUE        | LABEL                |
@@ -133,9 +135,10 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
     And I wait here for: "3" seconds
     #And I click on element with XPath: "//a[@id='AML__uCloseAlertNonSusp(Triage)_v32' or .//span[normalize-space()='Close as Non Suspicious']]"
     And I hove over Key Actions button
-	And I click element by id: "AML__uCloseAlertNonSusp(Triage)_v32"
+	#And I click element by id: "AML__uCloseAlertNonSusp(Triage)_v32"
     #And I click button with label: "Close as Non Suspicious"
     #And I select key action type: "Close as Non Suspicious"
+    And I click on element with XPath: "//form[@name='EIM_AlertKeyActionForm']//a[starts-with(@id,'AML__uCloseAlertNonSusp') and .//span[normalize-space()='Close as Non Suspicious']]"
     And I wait here for: "3" seconds
     And I see only the following value-label pairs in dropdown field
       | DROPDOWN FIELD NAME | VALUE        | LABEL                |
@@ -183,9 +186,10 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
     And I wait here for: "3" seconds"
     #And I click on element with XPath: "//a[@id='AML__uCloseAlertSusp(Triage)_v32' or .//span[normalize-space()='Close as Suspicious']]"
     And I hove over Key Actions button
-	And I click element by id: "AML__uCloseAlertSusp(Triage)_v32"
+	#And I click element by id: "AML__uCloseAlertSusp(Triage)_v32"
     #And I click button with label: "Close as Suspicious"
     #And I select key action type: "Close as Suspicious"
+	And I click on element with XPath: "//form[@name='EIM_AlertKeyActionForm']//a[starts-with(@id,'AML__uCloseAlertSusp') and .//span[normalize-space()='Close as Suspicious']]"
     And I wait here for: "3" seconds
     And I see only the following value-label pairs in dropdown field
       | DROPDOWN FIELD NAME | VALUE        | LABEL                |
