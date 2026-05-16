@@ -30,8 +30,9 @@ Feature: [VMNRUPGRX-922] - WFA AML SA - Alert :  Verify "Assign" is available fo
     #And I select the first not locked alert on All Alerts Page
     And I click on element with XPath: "(//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
     And I wait here for: "3" seconds
+    And I click on element with XPath: "//a[@title='Alert Audit Log']"
     #And I click on element with XPath: "//a[contains(@id,'Audit') or contains(normalize-space(.),'Audit')]"
-    When I click icon button with hint: "Alert Audit Log"
+    #When I click icon button with hint: "Alert Audit Log"
     And I wait here for: "5" seconds
     And I get table with name "EIM_AuditLog_Results_interactiveListTable" and store in TABLE_CONTENT
     Then I extract and verify the presence of values in the table
@@ -71,7 +72,8 @@ Feature: [VMNRUPGRX-922] - WFA AML SA - Alert :  Verify "Assign" is available fo
     #And I select the first not locked alert on All Alerts Page
     And I click on element with XPath: "(//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
     And I wait here for: "3" seconds
-    When I click icon button with hint: "Alert Audit Log"
+    And I click on element with XPath: "//a[@title='Alert Audit Log']"
+    #When I click icon button with hint: "Alert Audit Log"
     #And I click on element with XPath: "//a[contains(@id,'Audit') or contains(normalize-space(.),'Audit')]"
     And I wait here for: "5" seconds
     And I get table with name "EIM_AuditLog_Results_interactiveListTable" and store in TABLE_CONTENT
