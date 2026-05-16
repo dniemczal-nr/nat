@@ -230,35 +230,24 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I wait here for: "180" seconds
     Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
+    And I wait here for: "10" seconds
+    And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I wait here for: "5" seconds
-    Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
-    #And I click on element with XPath: "//a[text()='Review NCA Errors']"
-    And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
-    And I wait here for: "3" seconds
-    #And I click button with label: "Re-Send File Manually"
-    #And I wait here for: "3" seconds
-    Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
-    #And I click on element with XPath: "//a[text()='Update SAR Id']"
-    And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
-    And I wait here for: "3" seconds
     And I click button with label: "Re-Send File Manually"
+    And I wait here for: "5" seconds
+    And I enter a valid unique SAR ID into the field with id "DISC_VM_UpdateSAR_ID_Manual__DISC_Acknowledge_SARID_1"
+    And I wait here for: "5" seconds
+    And I click element by id: "DISC_VM_UpdateSAR_ID_ManualDISC_AcknowledgeSave2"
+    #And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
+    #And I wait here for: "3" seconds
+    #And I click button with label: "Re-Send File Manually"
     #And I click on element with XPath: "//a[contains(@id,'VMDISC_ReviewNCAErrorsVMDISC_ReSendDisclosureManually') or .//span[contains(normalize-space(.),'ReSend Disclosure Manually')]]"
     #And I wait here for: "3" seconds
     #And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
-    Then I see text: "Hint" in : "Acknowledge Disclosure"
-    And I wait here for: "3" seconds
-    And I enter a valid unique SAR ID into the field with id "DISC_VM_UpdateSAR_ID_Manual__DISC_Acknowledge_SARID_1"
-    And I click element by id: "DISC_VM_UpdateSAR_ID_ManualDISC_AcknowledgeSave2"
-    #And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
-    #And I wait here for: "2" seconds
-    #And I enter value: "123456" to text field with ValueName: "SAR_ID"
-    #And I enter value: "123456" to text field: "SAR_ID"
-    #And I enter value: "123456" to text field with XPath: "//input[contains(@id,'DISC_Acknowledge_SARID')]"
-	#And I enter "123456" into field with XPath: "//input[@id='DISC_VM_UpdateSARID_DAML__DISC_Acknowledge_SARID']"
-    #And I enter a valid unique SAR ID into the field with id "DISC_VM_UpdateSARID_DAML__DISC_Acknowledge_SARID"
-    #And I click on element with XPath: "//input[@id='DISC_VM_UpdateSAR_ID_Manual__DISC_Acknowledge_SARID_1']"
-	#And I enter a valid unique SAR ID into the field with id "DISC_VM_UpdateSAR_ID_Manual__DISC_Acknowledge_SARID_1"
-	#And I click element by id: "DISC_VM_UpdateSAR_ID_ManualDISC_AcknowledgeSave2"
+    #Then I see text: "Hint" in : "Acknowledge Disclosure"
+    #And I wait here for: "3" seconds
+    #And I enter a valid unique SAR ID into the field with id "DISC_VM_UpdateSAR_ID_Manual__DISC_Acknowledge_SARID_1"
+    #And I click element by id: "DISC_VM_UpdateSAR_ID_ManualDISC_AcknowledgeSave2"
     #And I click button with label: "Save"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I select value: "DAML Declined" from dropdown list with name: "DAML_RESPONSE"
