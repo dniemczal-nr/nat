@@ -228,7 +228,9 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
     When I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I click button with label: "Approve"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
-    And I wait here for: "180" seconds
+    And I wait here for: "240" seconds
+    Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
+    And I wait here for: "10" seconds
     Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
     And I wait here for: "10" seconds
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
