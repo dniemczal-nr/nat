@@ -3,7 +3,6 @@
 @VMNRUPGRX-899
 @aml_regression
 @aml_regression_set_01
-@jc_testing
 @full_regression
 
 Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Column = reasons)' and 'Close as Suspicious (Column = reasons)' to OOTB
@@ -40,7 +39,6 @@ Feature: [VMNRUPGRX-899] - Test Cases For Revert 'Close as Non Suspicious (Colum
       | REASON_CODE 		| R_EIM_AL_005 | Irrelevant Alert     |
       | REASON_CODE 		| R_EIM_AL_006 | No Match             |
       | REASON_CODE 		| R_EIM_AL_009 | Nothing To Report    |
-    #And I select key action type: "Close as Non Suspicious"
     And I click button with label: "Save"
     And I assert that Error message "CFG-10059 - There were validation errors, see below." is visible on Alert Details Page
     And I click radio button with label: "Stay on this alert"
