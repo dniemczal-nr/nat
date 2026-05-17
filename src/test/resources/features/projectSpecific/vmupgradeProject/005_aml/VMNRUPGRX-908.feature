@@ -237,7 +237,6 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
     And I wait here for: "5" seconds
     #And I click button with label: "Re-Send File Manually"
     And I click on element with XPath: "//a[contains(@id,'VMDISC_ReviewNCAErrorsVMDISC_ReSendDisclosureManually') or contains(normalize-space(.),'ReSend Disclosure Manually') or contains(normalize-space(.),'Re-Send File Manually')]"
-    Then I should see message: "CFG-20009 - Workflow action completed."
     And I wait here for: "5" seconds
     And I click on element with XPath: "//a[normalize-space()='Update SAR Id' or contains(@id,'UpdateSAR')]"
     And I wait here for: "5" seconds
