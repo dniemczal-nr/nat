@@ -236,25 +236,14 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I wait here for: "5" seconds
     #And I click button with label: "Re-Send File Manually"
-    And I click on element with XPath: "//a[contains(@id,'VMDISC_ReviewNCAErrorsVMDISC_ReSendDisclosureManually') or .//*[contains(normalize-space(.),'ReSend Disclosure Manually')]]"
+    And I click on element with XPath: "//a[contains(@id,'VMDISC_ReviewNCAErrorsVMDISC_ReSendDisclosureManually') or contains(normalize-space(.),'ReSend Disclosure Manually') or contains(normalize-space(.),'Re-Send File Manually')]"
+    Then I should see message: "CFG-20009 - Workflow action completed."
+    And I click on element with XPath: "//a[normalize-space()='Update SAR Id' or contains(@id,'UpdateSAR')]"
     And I wait here for: "5" seconds
-    And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
+    And I enter a valid unique SAR ID into the field with id "DISC_VM_UpdateSARID_DAML__DISC_Acknowledge_SARID"
+    And I click button with label: "Save"
     And I wait here for: "5" seconds
-	And I enter a valid unique SAR ID into the field with id "DISC_VM_UpdateSARID_DAML__DISC_Acknowledge_SARID"
-    And I wait here for: "5" seconds
-	And I click element by id: "DISC_VM_UpdateSARID_DAMLDISC_AcknowledgeSave1"
-    And I wait here for: "5" seconds
-    #And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
-    #And I wait here for: "3" seconds
-    #And I click button with label: "Re-Send File Manually"
-    #And I click on element with XPath: "//a[contains(@id,'VMDISC_ReviewNCAErrorsVMDISC_ReSendDisclosureManually') or .//span[contains(normalize-space(.),'ReSend Disclosure Manually')]]"
-    #And I wait here for: "3" seconds
-    #And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
-    #Then I see text: "Hint" in : "Acknowledge Disclosure"
-    #And I wait here for: "3" seconds
-    #And I enter a valid unique SAR ID into the field with id "DISC_VM_UpdateSAR_ID_Manual__DISC_Acknowledge_SARID_1"
-    #And I click element by id: "DISC_VM_UpdateSAR_ID_ManualDISC_AcknowledgeSave2"
-    #And I click button with label: "Save"
+    Then I should see message: "CFG-20009 - Workflow action completed."
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I select value: "DAML Declined" from dropdown list with name: "DAML_RESPONSE"
     And I enter value: "test_daml" to text field with Id: "DISC_UpdateDAML__DISC_DAML_Comments"
