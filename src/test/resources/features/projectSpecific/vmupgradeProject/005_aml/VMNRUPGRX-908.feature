@@ -240,26 +240,17 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
     And I click button with label: "Approve"
     And I wait here for: "5" seconds
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
+    And I wait here for: "90" seconds
+    Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
+    And I wait here for: "20" seconds
+    Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
+    And I wait here for: "20" seconds
+    Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
+    And I wait here for: "20" seconds
+    And I click on element with XPath: "//table[@id='DISC_VM_CaseDiscContent_interactiveListTable']//tbody//tr[1]//a[contains(@id,'hrefDISC_VM_CaseDiscContent__DISC_REFERENCE')]"
     And I wait here for: "5" seconds
-    And I wait here for: "60" seconds
-    Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
-    And I wait here for: "20" seconds
-    Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
-    And I wait here for: "20" seconds
-    Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
-    And I wait here for: "20" seconds
-    Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
-    And I wait here for: "20" seconds
-    And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
-    #And I wait here for: "5" seconds
-    #And I enter a valid unique SAR ID into the field with id "DISC_VM_UpdateSARID_DAML__DISC_Acknowledge_SARID"
-    #And I wait here for: "2" seconds
-    #And I click element by id: "DISC_VM_UpdateSARID_DAMLDISC_AcknowledgeSave2"
-    #And I wait here for: "5" seconds
-    #Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
-    #And I wait here for: "10" seconds
-    #And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
-    And I wait here for: "3" seconds
+    And I click on element with XPath: "//a[contains(text(),'Update DAML Response')]"
+    And I wait here for: "5" seconds
     And I select value: "DAML Declined" from dropdown list with name: "DISC_UpdateDAML__DISC_DAML_Response"
     And I enter value: "test_daml" to text field with Id: "DISC_UpdateDAML__DISC_DAML_Comments"
     And I click button with label: "Save"
