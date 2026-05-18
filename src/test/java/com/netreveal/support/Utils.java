@@ -37,7 +37,9 @@ import java.nio.file.Path;
 import java.sql.Timestamp;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -611,11 +613,14 @@ public class Utils extends BasePage<Utils> {
     }
 
     public String getSampleDate() {
-        return "30/04/2025, 00:00:00";
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy, HH:mm:ss");
+        // Keep task datetime safely in the future to avoid server-side "earlier than present moment" validation.
+        return LocalDateTime.now().plusDays(1).withHour(12).withMinute(0).withSecond(0).format(formatter);
     }
 
     public String getSampleDueDate() {
-        return "30/04/2025";
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        return LocalDate.now().plusDays(1).format(formatter);
     }
 
 
