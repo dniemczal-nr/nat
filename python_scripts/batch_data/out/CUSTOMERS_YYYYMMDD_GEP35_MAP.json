@@ -1,0 +1,904 @@
+{
+  "date": "YYYYMMDD",
+  "feature": "ISPREYLGEP-35",
+  "idField": "CustomerSourceUniqueId",
+  "cases": {
+    "CUSTOMER_ALERT_CLOSED_ID": {
+      "customerId": "ECC14F08D4615106A66FA297D3",
+      "pre": {
+        "OrgUnitCode": "44",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "70000",
+        "IncorporationCountryCode": "T4",
+        "CountryOfOrigin": "T4",
+        "CustomerName": "GEP35_ALERT_CLOSED"
+      },
+      "post": {
+        "OrgUnitCode": "44",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "70000",
+        "IncorporationCountryCode": "T4",
+        "CountryOfOrigin": "T4",
+        "CustomerName": "GEP35_ALERT_CLOSED"
+      },
+      "preReviewPeriodDays": 365,
+      "postReviewPeriodDays": 365
+    },
+    "CUSTOMER_A_ID": {
+      "customerId": "C2C5E9923720E63BB537F66B70",
+      "pre": {
+        "OrgUnitCode": "33",
+        "CustomerCategoryCode": "CONNECTED_PARTY",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "10000",
+        "IncorporationCountryCode": "T3",
+        "CountryOfOrigin": "T3",
+        "CustomerName": "GEP35_CUSTOMER_A"
+      },
+      "post": {
+        "OrgUnitCode": "33",
+        "CustomerCategoryCode": "CONNECTED_PARTY",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "10000",
+        "IncorporationCountryCode": "T3",
+        "CountryOfOrigin": "T3",
+        "CustomerName": "GEP35_CUSTOMER_A"
+      },
+      "preReviewPeriodDays": 730,
+      "postReviewPeriodDays": 730
+    },
+    "CUSTOMER_BASE_ID": {
+      "customerId": "D7BD4999AF68526780FC78B246",
+      "pre": {
+        "OrgUnitCode": "66",
+        "CustomerCategoryCode": "CONNECTED_PARTY",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "70000",
+        "IncorporationCountryCode": "T4",
+        "CountryOfOrigin": "T4",
+        "CustomerName": "GEP35_CUSTOMER_BASE"
+      },
+      "post": {
+        "OrgUnitCode": "66",
+        "CustomerCategoryCode": "CONNECTED_PARTY",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "70000",
+        "IncorporationCountryCode": "T4",
+        "CountryOfOrigin": "T4",
+        "CustomerName": "GEP35_CUSTOMER_BASE"
+      },
+      "preReviewPeriodDays": 365,
+      "postReviewPeriodDays": 365
+    },
+    "CUSTOMER_B_ID": {
+      "customerId": "FB208E900C1147E2EE4FEAD100",
+      "pre": {
+        "OrgUnitCode": "33",
+        "CustomerCategoryCode": "CONNECTED_PARTY",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "70000",
+        "IncorporationCountryCode": "T4",
+        "CountryOfOrigin": "T4",
+        "CustomerName": "GEP35_CUSTOMER_B"
+      },
+      "post": {
+        "OrgUnitCode": "33",
+        "CustomerCategoryCode": "CONNECTED_PARTY",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "70000",
+        "IncorporationCountryCode": "T4",
+        "CountryOfOrigin": "T4",
+        "CustomerName": "GEP35_CUSTOMER_B"
+      },
+      "preReviewPeriodDays": 365,
+      "postReviewPeriodDays": 365
+    },
+    "CUSTOMER_COMPLEX_STRUCT_ID": {
+      "customerId": "944F7524DFE621CA536DA9BA5A",
+      "pre": {
+        "OrgUnitCode": "55",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_COMPLEX_STRUCT"
+      },
+      "post": {
+        "OrgUnitCode": "55",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_COMPLEX_STRUCT"
+      },
+      "preReviewPeriodDays": 1460,
+      "postReviewPeriodDays": 1460
+    },
+    "CUSTOMER_CRIMINAL_ID": {
+      "customerId": "2755D90035FE4FBA5640940A26",
+      "pre": {
+        "OrgUnitCode": "55",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "70000",
+        "IncorporationCountryCode": "T4",
+        "CountryOfOrigin": "T4",
+        "CustomerName": "GEP35_CRIMINAL"
+      },
+      "post": {
+        "OrgUnitCode": "55",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "70000",
+        "IncorporationCountryCode": "T4",
+        "CountryOfOrigin": "T4",
+        "CustomerName": "GEP35_CRIMINAL"
+      },
+      "preReviewPeriodDays": 365,
+      "postReviewPeriodDays": 365
+    },
+    "CUSTOMER_C_ID": {
+      "customerId": "2C43DC72CD30B80743205C2963",
+      "pre": {
+        "OrgUnitCode": "33",
+        "CustomerCategoryCode": "CONNECTED_PARTY",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_CUSTOMER_C"
+      },
+      "post": {
+        "OrgUnitCode": "33",
+        "CustomerCategoryCode": "CONNECTED_PARTY",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_CUSTOMER_C"
+      },
+      "preReviewPeriodDays": 1460,
+      "postReviewPeriodDays": 1460
+    },
+    "CUSTOMER_EARLIER_NRD_ID": {
+      "customerId": "E935878CFE33F0489752A7EA60",
+      "pre": {
+        "OrgUnitCode": "11",
+        "CustomerCategoryCode": "CONNECTED_PARTY",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "70000",
+        "IncorporationCountryCode": "T4",
+        "CountryOfOrigin": "T4",
+        "CustomerName": "GEP35_CUSTOMER_EARLIER"
+      },
+      "post": {
+        "OrgUnitCode": "11",
+        "CustomerCategoryCode": "CONNECTED_PARTY",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "70000",
+        "IncorporationCountryCode": "T4",
+        "CountryOfOrigin": "T4",
+        "CustomerName": "GEP35_CUSTOMER_EARLIER"
+      },
+      "preReviewPeriodDays": 365,
+      "postReviewPeriodDays": 365
+    },
+    "CUSTOMER_EDR_EXISTING_ALERT_ID": {
+      "customerId": "97B9C6E721CA3FA46FFD612AB4",
+      "pre": {
+        "OrgUnitCode": "33",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "70000",
+        "IncorporationCountryCode": "T4",
+        "CountryOfOrigin": "T4",
+        "CustomerName": "GEP35_EDR_EXISTING_ALERT"
+      },
+      "post": {
+        "OrgUnitCode": "33",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "70000",
+        "IncorporationCountryCode": "T4",
+        "CountryOfOrigin": "T4",
+        "CustomerName": "GEP35_EDR_EXISTING_ALERT"
+      },
+      "preReviewPeriodDays": 365,
+      "postReviewPeriodDays": 365
+    },
+    "CUSTOMER_EDR_NO_ALERT_ID": {
+      "customerId": "508DEB14C254D3AEDF663DB326",
+      "pre": {
+        "OrgUnitCode": "33",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_EDR_NO_ALERT"
+      },
+      "post": {
+        "OrgUnitCode": "33",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_EDR_NO_ALERT"
+      },
+      "preReviewPeriodDays": 1460,
+      "postReviewPeriodDays": 1460
+    },
+    "CUSTOMER_IFS_ID": {
+      "customerId": "C05517882A73A5F1B4AB1B2459",
+      "pre": {
+        "OrgUnitCode": "22",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_IFS_PRE"
+      },
+      "post": {
+        "OrgUnitCode": "22",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "70000",
+        "IncorporationCountryCode": "T4",
+        "CountryOfOrigin": "T4",
+        "CustomerName": "GEP35_IFS_POST"
+      },
+      "preReviewPeriodDays": 1460,
+      "postReviewPeriodDays": 365
+    },
+    "CUSTOMER_LATER_NRD_ID": {
+      "customerId": "EEB0B7F9B0177DC3F0309D265D",
+      "pre": {
+        "OrgUnitCode": "22",
+        "CustomerCategoryCode": "CONNECTED_PARTY",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "1000",
+        "IncorporationCountryCode": "T1",
+        "CountryOfOrigin": "T1",
+        "CustomerName": "GEP35_CUSTOMER_LATER"
+      },
+      "post": {
+        "OrgUnitCode": "22",
+        "CustomerCategoryCode": "CONNECTED_PARTY",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "1000",
+        "IncorporationCountryCode": "T1",
+        "CountryOfOrigin": "T1",
+        "CustomerName": "GEP35_CUSTOMER_LATER"
+      },
+      "preReviewPeriodDays": 2555,
+      "postReviewPeriodDays": 2555
+    },
+    "CUSTOMER_LINKED_RESCORE_ID": {
+      "customerId": "148849291B8364CAC5B86166D0",
+      "pre": {
+        "OrgUnitCode": "11",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_LINKED_RESCORE"
+      },
+      "post": {
+        "OrgUnitCode": "11",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_LINKED_RESCORE"
+      },
+      "preReviewPeriodDays": 1460,
+      "postReviewPeriodDays": 1460
+    },
+    "CUSTOMER_MANUAL_ADJ_ID": {
+      "customerId": "F2D2800FA06DD4A4E4EA169501",
+      "pre": {
+        "OrgUnitCode": "11",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_MANUAL_ADJ_PRE"
+      },
+      "post": {
+        "OrgUnitCode": "11",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_MANUAL_ADJ_PRE"
+      },
+      "preReviewPeriodDays": 1460,
+      "postReviewPeriodDays": 1460
+    },
+    "CUSTOMER_MANUAL_RESCORE_ID": {
+      "customerId": "DBE1842DBC9BA07AC593006102",
+      "pre": {
+        "OrgUnitCode": "11",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_MANUAL_RESCORE"
+      },
+      "post": {
+        "OrgUnitCode": "11",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_MANUAL_RESCORE"
+      },
+      "preReviewPeriodDays": 1460,
+      "postReviewPeriodDays": 1460
+    },
+    "CUSTOMER_MANUAL_SCORE_ID": {
+      "customerId": "29A89979E36B2BCB3AF6A67400",
+      "pre": {
+        "OrgUnitCode": "44",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_MANUAL_SCORE"
+      },
+      "post": {
+        "OrgUnitCode": "44",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_MANUAL_SCORE"
+      },
+      "preReviewPeriodDays": 1460,
+      "postReviewPeriodDays": 1460
+    },
+    "CUSTOMER_NEED_RESCORE_ID": {
+      "customerId": "A7443E5727958EFEA32B163E5A",
+      "pre": {
+        "OrgUnitCode": "11",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_NEED_RESCORE"
+      },
+      "post": {
+        "OrgUnitCode": "11",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_NEED_RESCORE"
+      },
+      "preReviewPeriodDays": 1460,
+      "postReviewPeriodDays": 1460
+    },
+    "CUSTOMER_NEG_NEWS_ID": {
+      "customerId": "B348663C06065C44F602EADB8A",
+      "pre": {
+        "OrgUnitCode": "55",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_NEG_NEWS"
+      },
+      "post": {
+        "OrgUnitCode": "55",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_NEG_NEWS"
+      },
+      "preReviewPeriodDays": 1460,
+      "postReviewPeriodDays": 1460
+    },
+    "CUSTOMER_NON_AML_ID": {
+      "customerId": "95DFD3AF5AF59D6FEAACBFF61E",
+      "pre": {
+        "OrgUnitCode": "44",
+        "CustomerCategoryCode": "CONNECTED_PARTY",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "70000",
+        "IncorporationCountryCode": "T4",
+        "CountryOfOrigin": "T4",
+        "CustomerName": "GEP35_CUSTOMER_NON_AML"
+      },
+      "post": {
+        "OrgUnitCode": "44",
+        "CustomerCategoryCode": "CONNECTED_PARTY",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "70000",
+        "IncorporationCountryCode": "T4",
+        "CountryOfOrigin": "T4",
+        "CustomerName": "GEP35_CUSTOMER_NON_AML"
+      },
+      "preReviewPeriodDays": 365,
+      "postReviewPeriodDays": 365
+    },
+    "CUSTOMER_OPCO_ID": {
+      "customerId": "CC7010401B506388E42DABF404",
+      "pre": {
+        "OrgUnitCode": "66",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_OPCO"
+      },
+      "post": {
+        "OrgUnitCode": "66",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_OPCO"
+      },
+      "preReviewPeriodDays": 1460,
+      "postReviewPeriodDays": 1460
+    },
+    "CUSTOMER_PEP_RCA_ID": {
+      "customerId": "3E5D1FCBC80DDABA33D48178B3",
+      "pre": {
+        "OrgUnitCode": "66",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "70000",
+        "IncorporationCountryCode": "T4",
+        "CountryOfOrigin": "T4",
+        "CustomerName": "GEP35_PEP_RCA"
+      },
+      "post": {
+        "OrgUnitCode": "66",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "70000",
+        "IncorporationCountryCode": "T4",
+        "CountryOfOrigin": "T4",
+        "CustomerName": "GEP35_PEP_RCA"
+      },
+      "preReviewPeriodDays": 365,
+      "postReviewPeriodDays": 365
+    },
+    "CUSTOMER_PERIODIC_ID": {
+      "customerId": "34BA6A5E33CE1B6A0E7F90A425",
+      "pre": {
+        "OrgUnitCode": "22",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_PERIODIC"
+      },
+      "post": {
+        "OrgUnitCode": "22",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_PERIODIC"
+      },
+      "preReviewPeriodDays": 1460,
+      "postReviewPeriodDays": 1460
+    },
+    "CUSTOMER_RESCORE_ALL_ID": {
+      "customerId": "ECFB035782E0AEA1DF230A589D",
+      "pre": {
+        "OrgUnitCode": "22",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_RESCORE_ALL"
+      },
+      "post": {
+        "OrgUnitCode": "22",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_RESCORE_ALL"
+      },
+      "preReviewPeriodDays": 1460,
+      "postReviewPeriodDays": 1460
+    },
+    "CUSTOMER_RESCORE_BATCH_ID": {
+      "customerId": "55E5249CA7C5953F8FD8DD2357",
+      "pre": {
+        "OrgUnitCode": "11",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_RESCORE_BATCH"
+      },
+      "post": {
+        "OrgUnitCode": "11",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_RESCORE_BATCH"
+      },
+      "preReviewPeriodDays": 1460,
+      "postReviewPeriodDays": 1460
+    },
+    "CUSTOMER_SAR_3Y_ID": {
+      "customerId": "5C3F1C2E5BA4CD168FE1E7D08F",
+      "pre": {
+        "OrgUnitCode": "33",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_SAR_3Y"
+      },
+      "post": {
+        "OrgUnitCode": "33",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_SAR_3Y"
+      },
+      "preReviewPeriodDays": 1460,
+      "postReviewPeriodDays": 1460
+    },
+    "CUSTOMER_SAR_DATE_ID": {
+      "customerId": "869244F5CA1AFD9C1E9D660AD0",
+      "pre": {
+        "OrgUnitCode": "44",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_SAR_DATE"
+      },
+      "post": {
+        "OrgUnitCode": "44",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_SAR_DATE"
+      },
+      "preReviewPeriodDays": 1460,
+      "postReviewPeriodDays": 1460
+    },
+    "CUSTOMER_WLM_FLAG_ID": {
+      "customerId": "F62A12C710CC33E2171C44278E",
+      "pre": {
+        "OrgUnitCode": "22",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_WLM_FLAG"
+      },
+      "post": {
+        "OrgUnitCode": "22",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_WLM_FLAG"
+      },
+      "preReviewPeriodDays": 1460,
+      "postReviewPeriodDays": 1460
+    },
+    "CUSTOMER_WLM_SCREEN_ID": {
+      "customerId": "D5F2FF5A1CD566FC9D6426443C",
+      "pre": {
+        "OrgUnitCode": "22",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_WLM_SCREEN"
+      },
+      "post": {
+        "OrgUnitCode": "22",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_WLM_SCREEN"
+      },
+      "preReviewPeriodDays": 1460,
+      "postReviewPeriodDays": 1460
+    },
+    "MANDATE_ADJ_ID": {
+      "customerId": "4FDFFC39BFC319DF16309B23A1",
+      "pre": {
+        "OrgUnitCode": "11",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "1000",
+        "IncorporationCountryCode": "T1",
+        "CountryOfOrigin": "T1",
+        "CustomerName": "GEP35_MANDATE_ADJ"
+      },
+      "post": {
+        "OrgUnitCode": "11",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "1000",
+        "IncorporationCountryCode": "T1",
+        "CountryOfOrigin": "T1",
+        "CustomerName": "GEP35_MANDATE_ADJ"
+      },
+      "preReviewPeriodDays": 2555,
+      "postReviewPeriodDays": 2555
+    },
+    "MANDATE_HOP1_ID": {
+      "customerId": "23EECA9F4FDFC36B40A92FB2EC",
+      "pre": {
+        "OrgUnitCode": "66",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "1000",
+        "IncorporationCountryCode": "T1",
+        "CountryOfOrigin": "T1",
+        "CustomerName": "GEP35_MANDATE_HOP1"
+      },
+      "post": {
+        "OrgUnitCode": "66",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "1000",
+        "IncorporationCountryCode": "T1",
+        "CountryOfOrigin": "T1",
+        "CustomerName": "GEP35_MANDATE_HOP1"
+      },
+      "preReviewPeriodDays": 2555,
+      "postReviewPeriodDays": 2555
+    },
+    "MANDATE_HOP2_ID": {
+      "customerId": "F8880D3C85302CD3596D2AF928",
+      "pre": {
+        "OrgUnitCode": "66",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "1000",
+        "IncorporationCountryCode": "T1",
+        "CountryOfOrigin": "T1",
+        "CustomerName": "GEP35_MANDATE_HOP2"
+      },
+      "post": {
+        "OrgUnitCode": "66",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "1000",
+        "IncorporationCountryCode": "T1",
+        "CountryOfOrigin": "T1",
+        "CustomerName": "GEP35_MANDATE_HOP2"
+      },
+      "preReviewPeriodDays": 2555,
+      "postReviewPeriodDays": 2555
+    },
+    "MANDATE_IFS_ID": {
+      "customerId": "DE87F474061F1E7E026EDF45AF",
+      "pre": {
+        "OrgUnitCode": "22",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "1000",
+        "IncorporationCountryCode": "T1",
+        "CountryOfOrigin": "T1",
+        "CustomerName": "GEP35_MANDATE_IFS"
+      },
+      "post": {
+        "OrgUnitCode": "22",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "1000",
+        "IncorporationCountryCode": "T1",
+        "CountryOfOrigin": "T1",
+        "CustomerName": "GEP35_MANDATE_IFS"
+      },
+      "preReviewPeriodDays": 2555,
+      "postReviewPeriodDays": 2555
+    },
+    "MANDATE_MULTI_LINKS_ID": {
+      "customerId": "9A670A895A3A2FEB501847E9A4",
+      "pre": {
+        "OrgUnitCode": "33",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "1000",
+        "IncorporationCountryCode": "T1",
+        "CountryOfOrigin": "T1",
+        "CustomerName": "GEP35_MANDATE_MULTI"
+      },
+      "post": {
+        "OrgUnitCode": "33",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "1000",
+        "IncorporationCountryCode": "T1",
+        "CountryOfOrigin": "T1",
+        "CustomerName": "GEP35_MANDATE_MULTI"
+      },
+      "preReviewPeriodDays": 2555,
+      "postReviewPeriodDays": 2555
+    },
+    "MANDATE_NON_AML_ID": {
+      "customerId": "D979573EF8BDB23F4F4EA244D2",
+      "pre": {
+        "OrgUnitCode": "44",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_MANDATE_NON_AML"
+      },
+      "post": {
+        "OrgUnitCode": "44",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "3000",
+        "IncorporationCountryCode": "T2",
+        "CountryOfOrigin": "T2",
+        "CustomerName": "GEP35_MANDATE_NON_AML"
+      },
+      "preReviewPeriodDays": 1460,
+      "postReviewPeriodDays": 1460
+    },
+    "MANDATE_NO_CHANGE_ID": {
+      "customerId": "DB952FD2965D3796E286AA9E27",
+      "pre": {
+        "OrgUnitCode": "22",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "70000",
+        "IncorporationCountryCode": "T4",
+        "CountryOfOrigin": "T4",
+        "CustomerName": "GEP35_MANDATE_NO_CHANGE"
+      },
+      "post": {
+        "OrgUnitCode": "22",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "70000",
+        "IncorporationCountryCode": "T4",
+        "CountryOfOrigin": "T4",
+        "CustomerName": "GEP35_MANDATE_NO_CHANGE"
+      },
+      "preReviewPeriodDays": 365,
+      "postReviewPeriodDays": 365
+    },
+    "MANDATE_NO_LINKS_ID": {
+      "customerId": "85B8604591C0204A944B7FE34C",
+      "pre": {
+        "OrgUnitCode": "11",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "10000",
+        "IncorporationCountryCode": "T3",
+        "CountryOfOrigin": "T3",
+        "CustomerName": "GEP35_MANDATE_NO_LINKS"
+      },
+      "post": {
+        "OrgUnitCode": "11",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "10000",
+        "IncorporationCountryCode": "T3",
+        "CountryOfOrigin": "T3",
+        "CustomerName": "GEP35_MANDATE_NO_LINKS"
+      },
+      "preReviewPeriodDays": 730,
+      "postReviewPeriodDays": 730
+    },
+    "MANDATE_PROPAGATION_ID": {
+      "customerId": "6297C6EB6E1A230F2DA464E4C1",
+      "pre": {
+        "OrgUnitCode": "11",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "1000",
+        "IncorporationCountryCode": "T1",
+        "CountryOfOrigin": "T1",
+        "CustomerName": "GEP35_MANDATE_PROPAGATION"
+      },
+      "post": {
+        "OrgUnitCode": "11",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "1000",
+        "IncorporationCountryCode": "T1",
+        "CountryOfOrigin": "T1",
+        "CustomerName": "GEP35_MANDATE_PROPAGATION"
+      },
+      "preReviewPeriodDays": 2555,
+      "postReviewPeriodDays": 2555
+    },
+    "MANDATE_SOURCE_ID": {
+      "customerId": "5FDC021C6075B6730E57FF6B55",
+      "pre": {
+        "OrgUnitCode": "55",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "70000",
+        "IncorporationCountryCode": "T4",
+        "CountryOfOrigin": "T4",
+        "CustomerName": "GEP35_MANDATE_SOURCE"
+      },
+      "post": {
+        "OrgUnitCode": "55",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "70000",
+        "IncorporationCountryCode": "T4",
+        "CountryOfOrigin": "T4",
+        "CustomerName": "GEP35_MANDATE_SOURCE"
+      },
+      "preReviewPeriodDays": 365,
+      "postReviewPeriodDays": 365
+    },
+    "MANDATE_TARGET_ID": {
+      "customerId": "CDAFD44F17F227F2A578653855",
+      "pre": {
+        "OrgUnitCode": "55",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "1000",
+        "IncorporationCountryCode": "T1",
+        "CountryOfOrigin": "T1",
+        "CustomerName": "GEP35_MANDATE_TARGET"
+      },
+      "post": {
+        "OrgUnitCode": "55",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "1000",
+        "IncorporationCountryCode": "T1",
+        "CountryOfOrigin": "T1",
+        "CustomerName": "GEP35_MANDATE_TARGET"
+      },
+      "preReviewPeriodDays": 2555,
+      "postReviewPeriodDays": 2555
+    }
+  }
+}

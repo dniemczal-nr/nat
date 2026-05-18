@@ -6,6 +6,7 @@ import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.support.*;
 import com.netreveal.support.batchgen.AccountsBatchGenerator;
 import com.netreveal.support.batchgen.CustomerBatchGenerator;
+import com.netreveal.support.DatabaseDataHandler;
 import com.util.Config;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -429,5 +430,53 @@ public class TestFilesStepDefs {
         String outputPath = filepath + filename;
         testDataHandler.copyExplicitFile(filepath + filename, outputPath);
         remoteServerConnection.putFileInRemoteDirectory(outputPath, path);
+    }
+
+    /**
+     * Builds a massive alert closure feed file and saves it to each path listed in the DataTable.
+     * The file content is a pipe-delimited row per the UPDATE_ALERT batch spec:
+     *   CUSTOMER_SOURCE_UNIQUE_ID | ORGUNIT_CODE | CHANGE_CORPORATE_STRUCTURE | UPDATED_KYC
+     * The stored alert identifier (from a preceding "fetch and store active alert identifier" step)
+     * is used to resolve the customer and its org unit from the database.
+     * YYYYMMDD in the path is substituted with the currently stored endofday date.
+     * TODO: adjust field values once the exact UPDATE_ALERT closure format is confirmed.
+     */
+    @When("^I build massive closure feed and save it to$")
+    public void iBuildMassiveClosureFeedAndSaveItTo(List<String> pathnames) {
+        String alertIdentifier = CommonDataHolder.getInstance().getCurrentAlertId();
+        if (alertIdentifier == null || alertIdentifier.isBlank()) {
+            throw new AssertionError(
+                    "No stored alert identifier found. Run 'I fetch and store active alert identifier' first.");
+        }
+
+        String customerIdQuery = """
+                SELECT ah.CUSTOMER_ID
+                FROM ALERT_HEADER ah
+                WHERE ah.ALERT_IDENTIFIER = '%s'
+                FETCH FIRST 1 ROW ONLY
+                """.formatted(alertIdentifier);
+        String customerId = DatabaseDataHandler.initDatabaseDataHandler()
+                .executeSelectStatementAndGetSpecificColumn(customerIdQuery, "CUSTOMER_ID");
+
+        String orgunitQuery = """
+                SELECT ORGUNIT_CODE
+                FROM CUSTOMERS
+                WHERE CUSTOMER_ID = '%s'
+                """.formatted(customerId);
+        String orgunitCode = DatabaseDataHandler.initDatabaseDataHandler()
+                .executeSelectStatementAndGetSpecificColumn(orgunitQuery, "ORGUNIT_CODE");
+
+        String endofday = utils.getVariable("endofday");
+        // Pipe-delimited closure row: CUSTOMER_SOURCE_UNIQUE_ID|ORGUNIT_CODE|CHANGE_CORPORATE_STRUCTURE|UPDATED_KYC
+        String content = customerId + "|" + orgunitCode + "||Y\n";
+        for (String path : pathnames) {
+            String resolvedPath = path.replace("YYYYMMDD", endofday);
+            int lastSlash = resolvedPath.lastIndexOf('/');
+            String dir = lastSlash >= 0 ? resolvedPath.substring(0, lastSlash) : ".";
+            String fileName = lastSlash >= 0 ? resolvedPath.substring(lastSlash + 1) : resolvedPath;
+            testDataHandler.createNewFile(dir, fileName, content);
+            LogManager.getLogger().info("Built massive closure feed for customer={}, orgunit={} at {}",
+                    customerId, orgunitCode, resolvedPath);
+        }
     }
 }
