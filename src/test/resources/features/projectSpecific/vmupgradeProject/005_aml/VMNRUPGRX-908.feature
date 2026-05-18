@@ -50,8 +50,8 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
       | Reason      | Case Officer Absent                    |
 
     Examples:
-      | user            |
-      | test_lpe_inv    |
+      | user         |
+      | test_lpe_inv |
 
   Scenario Outline: Check if "Assign" Mass Action is available for Awaiting Information Status
     When I log into NetReveal as "<user>"
@@ -92,8 +92,8 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
       | Reason      | Case Officer Absent                    |
 
     Examples:
-      | user            |
-      | test_lpe_inv    |
+      | user         |
+      | test_lpe_inv |
 
   Scenario Outline: Check if "Assign" Mass Action is available for Referred Status
     When I log into NetReveal as "<user>"
@@ -134,8 +134,8 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
       | Reason      | Case Officer Absent                    |
 
     Examples:
-      | user            |
-      | test_lpe_inv    |
+      | user         |
+      | test_lpe_inv |
 
   Scenario Outline: Check if "Assign" Mass Action is available for Disclosure in Progress Status
     When I log into NetReveal as "<user>"
@@ -146,6 +146,7 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
       | field         | value                     |
       | Type/Sub-Type | AML - Suspicious Activity |
       | Status        | Disclosure in progress    |
+      | Assigned To   | <user>                    |
     And I click on checkbox with id: "checkedRow4041_listRow0"
     And I extract data from table "VM_EIM_ListCaseSearchResults_2_interactiveListTable" for row XPath "//table[@id='VM_EIM_ListCaseSearchResults_2_interactiveListTable']//tbody//tr[1]" and column class "CASE_IDENTIFIER" and store it
     And I click button with label: "VM_EIM_ListCaseSearchResults_2EIM_MyCases_MassAssign_28"
@@ -176,8 +177,97 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
       | Reason      | Case Officer Absent                    |
 
     Examples:
-      | user            |
-      | test_lpe_inv    |
+      | user         |
+      | test_lpe_inv |
+
+  Scenario Outline: Check if 'Closed on' field is not updated in alert details screen - DAML Declined option
+    When I wait here for: "3" seconds
+    And I log into NetReveal as "<user>"
+    And I hover over element using xpath: "//*[@id='EIM_buttonSection_14EIM_Toolbar_Item_1684_button20']" and click element using xpath: "//*[@id='EIM_buttonSection_14AML_SA_CreateCaseOneClickEIM_Toolbar_Item_1684_button20']"
+    And I hover over element using xpath: "//*[@id='EIM_buttonSection_1EIM_Toolbar_Item_1686_button30']" and click element using xpath: "//*[@id='EIM_buttonSection_1AML_SA_CreateAlert_AMLEIM_Toolbar_Item_1686_button20']"
+    And I hove over Key Actions button
+    And I select key action type: "Link to Current Case"
+    And I click radio button with label: "Go to case details"
+    And I add and save comment on the Reason and Comment page
+    And I navigate to "Customers" Tab in Subjects Tab on Case Details Page
+    And I link Customer to current Case in Customers tab on Case Details Page
+    And I hove over Key Actions button
+    And I select key action type: "Create NCA Disclosure"
+    And I select a random value from the dropdown with id "DISC_CreateDisclosure__MAIN_CUSTOMER_ID"
+    And I click button with label: "Confirm"
+    And I click on element with XPath: "//div[@id='outerSectionDISC_RepDetailsAndReason']//span[contains(@class,'minMaxButton')]"
+    And I click on element with XPath: "//a[contains(normalize-space(.),'Report Details')]"
+    And I select value: "PoCA" from dropdown list with name: "NCA_REPORT_TYPE"
+    And I click on checkbox with id: "checkbox_DISC_Disc_ReportDetails__DISC_Disc_DefenceRequested"
+    And I click button with label: "Validate and Save"
+    And I wait here for: "3" seconds
+    And I click on element with XPath: "//div[@id='outerSectionDISC_RepDetailsAndReason']//span[contains(@class,'minMaxButton')]"
+    And I click on element with XPath: "//a[normalize-space(text())='Reasons']"
+    And I enter value: "202" to text field with Id: "DISC_VM_ReportingDetails_EditReason__DISC_VM_EditReason_Narrative"
+    And I enter value: "200" to text field with Id: "DISC_VM_ReportingDetails_EditReason__DISC_VM_EditReasons_SummaryReasonForSuspicion"
+    And I enter value: "Success" to text field with Id: "DISC_VM_ReportingDetails_EditReason__DISC_VM_EditReasons_TransactionSummary"
+    And I click button with label: "Validate and Save"
+    And I wait here for: "3" seconds
+    And I click on element with XPath: "//a[@class='node' and contains(.,'Defence') and contains(.,'VALIDATE')]"
+    And I ensure checkbox id "checkbox_DISC_DefencePoCA__DISC_Conceal" is selected
+    And I click button with label: "Validate and Save"
+    And I wait here for: "3" seconds
+    And I click on element with XPath: "//a[@class='node' and contains(text(),'Future Specified Activity') and contains(text(),'VALIDATE')]"
+    And I enter value: "NAT - TZ" to text field with Id: "DISC_step5_FutureActivity__DISC_ActivityDescription"
+    And I enter value: "123" to text field with Id: "DISC_step5_FutureActivity__DISC_ActivityValue"
+    And I click button with label: "Validate and Save"
+    And I wait here for: "3" seconds
+    And I click on element with XPath: "//a[@class='node' and contains(text(),'Criminal or Terrorist Property') and contains(text(),'VALIDATE')]"
+    And I enter value: "NAT - TZ" to text field with Id: "DISC_step5_Property__DISC_PropertyDesc"
+    And I enter value: "123" to text field with Id: "DISC_step5_Property__DISC_PropertyValue"
+    And I select a random value from the dropdown with id "DISC_step5_Property__DISC_CURRENCY"
+    And I click button with label: "Validate and Save"
+    And I wait here for: "3" seconds
+    And I click on element with XPath: "//a[@class='node' and contains(text(),'Location') and contains(text(),'VALIDATE')]"
+    And I ensure checkbox id "checkbox_VMDISC_step5_Location__VMDISC_Loc_Description" is selected
+    And I click button with label: "Validate and Save"
+    And I wait here for: "3" seconds
+    And I click on element with XPath: "//a[@class='node' and contains(text(),'Description') and contains(text(),'VALIDATE')]"
+    And I enter value: "NAT - TZ" to text field with Id: "VMDISC_step5_LocationDescription__VMDISC_LocationDesc"
+    And I click button with label: "Validate and Save"
+    And I wait here for: "3" seconds
+    Then I click button with label: "Validate All"
+    And I wait here for: "5" seconds
+    And I click button with label: "Send for Approval"
+    And I wait here for: "5" seconds
+    When I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
+    And I wait here for: "2" seconds
+    And I click button with label: "Approve"
+    And I wait here for: "5" seconds
+    And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
+    And I wait here for: "5" seconds
+    And I wait here for: "60" seconds
+    Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
+    And I wait here for: "20" seconds
+    Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
+    And I wait here for: "20" seconds
+    Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
+    And I wait here for: "20" seconds
+    Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
+    And I wait here for: "20" seconds
+    And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
+    And I wait here for: "5" seconds
+    And I enter a valid unique SAR ID into the field with id "DISC_VM_UpdateSARID_DAML__DISC_Acknowledge_SARID"
+    And I wait here for: "2" seconds
+    And I click element by id: "DISC_VM_UpdateSARID_DAMLDISC_AcknowledgeSave2"
+    And I wait here for: "5" seconds
+    Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
+    And I wait here for: "10" seconds
+    And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
+    And I wait here for: "3" seconds
+    And I select value: "DAML Declined" from dropdown list with name: "DISC_UpdateDAML__DISC_DAML_Response"
+    And I enter value: "test_daml" to text field with Id: "DISC_UpdateDAML__DISC_DAML_Comments"
+    And I click button with label: "Save"
+    And I wait here for: "3" seconds
+
+    Examples:
+      | user  |
+      | admin |
 
   Scenario Outline: Check if "Assign" Mass Action is available for Disclosure in DAML Declined Status
     When I log into NetReveal as "<user>"
@@ -218,8 +308,8 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
       | Reason      | Case Officer Absent                    |
 
     Examples:
-      | user            |
-      | test_lpe_inv    |
+      | user         |
+      | test_lpe_inv |
 
   Scenario Outline: Check if "Assign" Mass Action is available for Disclosure in DAML Declined Status
     When I log into NetReveal as "<user>"
@@ -260,8 +350,8 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
       | Reason      | Case Officer Absent                    |
 
     Examples:
-      | user            |
-      | test_lpe_inv    |
+      | user         |
+      | test_lpe_inv |
 
   Scenario Outline: Check if "Assign" Mass Action is available for Under Investigation Status, AML - DAML Case
     When I log into NetReveal as "<user>"
@@ -302,8 +392,8 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
       | Reason      | Case Officer Absent                    |
 
     Examples:
-      | user            |
-      | test_lpe_inv    |
+      | user         |
+      | test_lpe_inv |
 
   Scenario Outline: Check if "Assign" Mass Action is available for Under Investigation Status, AML - Legal Order Case
     When I log into NetReveal as "<user>"
@@ -344,8 +434,8 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
       | Reason      | Case Officer Absent                    |
 
     Examples:
-      | user            |
-      | test_lpe_inv    |
+      | user         |
+      | test_lpe_inv |
 
   Scenario Outline: Check if "Assign" Mass Action is available for Under Investigation Status, AML - Manual SAR Case
     When I log into NetReveal as "<user>"
@@ -386,104 +476,5 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
       | Reason      | Case Officer Absent                    |
 
     Examples:
-      | user            |
-      | test_lpe_inv    |
-
-  Scenario Outline: Check if 'Closed on' field is not updated in alert details screen - DAML Declined option
-    When I wait here for: "3" seconds
-    And I log into NetReveal as "<user>"
-    And I hover over element using xpath: "//*[@id='EIM_buttonSection_14EIM_Toolbar_Item_1684_button20']" and click element using xpath: "//*[@id='EIM_buttonSection_14AML_SA_CreateCaseOneClickEIM_Toolbar_Item_1684_button20']"
-    And I hover over element using xpath: "//*[@id='EIM_buttonSection_1EIM_Toolbar_Item_1686_button30']" and click element using xpath: "//*[@id='EIM_buttonSection_1AML_SA_CreateAlert_AMLEIM_Toolbar_Item_1686_button20']"
-    And I hove over Key Actions button
-    And I select key action type: "Link to Current Case"
-    And I click radio button with label: "Go to case details"
-    And I add and save comment on the Reason and Comment page
-    And I navigate to "Customers" Tab in Subjects Tab on Case Details Page
-    And I link Customer to current Case in Customers tab on Case Details Page
-    And I hove over Key Actions button
-    And I select key action type: "Create NCA Disclosure"
-    And I select a random value from the dropdown with id "DISC_CreateDisclosure__MAIN_CUSTOMER_ID"
-    And I click button with label: "Confirm"
-    And I click on element with XPath: "//div[@id='outerSectionDISC_RepDetailsAndReason']//span[contains(@class,'minMaxButton')]"
-    And I click on element with XPath: "//a[contains(normalize-space(.),'Report Details')]"
-    And I select value: "PoCA" from dropdown list with name: "NCA_REPORT_TYPE"
-    And I click on checkbox with id: "checkbox_DISC_Disc_ReportDetails__DISC_Disc_DefenceRequested"
-    And I click button with label: "Validate and Save"
-    And I click on element with XPath: "//div[@id='outerSectionDISC_RepDetailsAndReason']//span[contains(@class,'minMaxButton')]"
-    And I click on element with XPath: "//a[normalize-space(text())='Reasons']"
-    And I enter value: "202" to text field with Id: "DISC_VM_ReportingDetails_EditReason__DISC_VM_EditReason_Narrative"
-    And I enter value: "200" to text field with Id: "DISC_VM_ReportingDetails_EditReason__DISC_VM_EditReasons_SummaryReasonForSuspicion"
-    And I enter value: "Success" to text field with Id: "DISC_VM_ReportingDetails_EditReason__DISC_VM_EditReasons_TransactionSummary"
-    And I click button with label: "Validate and Save"
-    And I click on element with XPath: "//a[@class='node' and contains(.,'Defence') and contains(.,'VALIDATE')]"
-    And I ensure checkbox id "checkbox_DISC_DefencePoCA__DISC_Conceal" is selected
-    And I click button with label: "Validate and Save"
-    And I click on element with XPath: "//a[@class='node' and contains(text(),'Future Specified Activity') and contains(text(),'VALIDATE')]"
-    And I enter value: "NAT - TZ" to text field with Id: "DISC_step5_FutureActivity__DISC_ActivityDescription"
-    And I enter value: "123" to text field with Id: "DISC_step5_FutureActivity__DISC_ActivityValue"
-    And I click button with label: "Validate and Save"
-    And I click on element with XPath: "//a[@class='node' and contains(text(),'Criminal or Terrorist Property') and contains(text(),'VALIDATE')]"
-    And I enter value: "NAT - TZ" to text field with Id: "DISC_step5_Property__DISC_PropertyDesc"
-    And I enter value: "123" to text field with Id: "DISC_step5_Property__DISC_PropertyValue"
-    And I select a random value from the dropdown with id "DISC_step5_Property__DISC_CURRENCY"
-    And I click button with label: "Validate and Save"
-    And I click on element with XPath: "//a[@class='node' and contains(text(),'Location') and contains(text(),'VALIDATE')]"
-    And I ensure checkbox id "checkbox_VMDISC_step5_Location__VMDISC_Loc_Description" is selected
-    And I click button with label: "Validate and Save"
-    And I click on element with XPath: "//a[@class='node' and contains(text(),'Description') and contains(text(),'VALIDATE')]"
-    And I enter value: "NAT - TZ" to text field with Id: "VMDISC_step5_LocationDescription__VMDISC_LocationDesc"
-    And I click button with label: "Validate and Save"
-    Then I click button with label: "Validate All"
-    And I click button with label: "Send for Approval"
-    When I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
-    And I click button with label: "Approve"
-    And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
-    And I wait here for: "180" seconds
-    Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
-    And I wait here for: "10" seconds
-    Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
-    And I wait here for: "10" seconds
-    And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
-    And I wait here for: "5" seconds
-    #And I click button with label: "Re-Send File Manually"
-    #And I click on element with XPath: "//a[contains(@id,'VMDISC_ReviewNCAErrorsVMDISC_ReSendDisclosureManually') or contains(normalize-space(.),'ReSend Disclosure Manually') or contains(normalize-space(.),'Re-Send File Manually')]"
-    #And I wait here for: "5" seconds
-    #And I click on element with XPath: "//a[normalize-space()='Update SAR Id' or contains(@id,'UpdateSAR')]"
-    #And I click on element with XPath: "//*[self::a or self::button][contains(normalize-space(.),'Update SAR') or contains(@id,'UpdateSAR') or contains(@onclick,'UpdateSAR')]"
-    #And I wait here for: "5" seconds
-    #And I enter a valid unique SAR ID into the field with id "DISC_VM_UpdateSARID_DAML__DISC_Acknowledge_SARID"
-    #And I click button with label: "Save"
-    #And I click element by id: "DISC_VM_UpdateSAR_ID_ManualDISC_AcknowledgeSave2"
-    #Then I should see message: "CFG-20009 - Workflow action completed."
-    #And I wait here for: "5" seconds
-    #And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
-    #And I click on element with XPath: "//*[self::a or self::button][contains(normalize-space(.),'Update DAML Response') or contains(@id,'UpdateDAML') or contains(@onclick,'UpdateDAML')]"
-    #And I wait here for: "5" seconds
-    #And I select value: "DAML Declined" from dropdown list with name: "DAML_RESPONSE"
-    #And I enter value: "test_daml" to text field with Id: "DISC_UpdateDAML__DISC_DAML_Comments"
-    #And I click button with label: "Save"
-    #And I click on element with XPath: "//a[contains(@id,'VMDISC_ReviewNCAErrorsVMDISC_ReSendDisclosureManually2') or contains(normalize-space(.),'ReSend Disclosure Manually') or contains(normalize-space(.),'Re-Send File Manually')]"
-    #And I click on element with XPath: "//*[self::a or self::button or self::input][contains(@id,'ReSendDisclosureManually') or contains(@value,'Re-Send File Manually') or contains(normalize-space(.),'Re-Send File Manually')]"
-    And I click on element with XPath: "//a[@id='VMDISC_ReviewNCAErrorsVMDISC_ReSendDisclosureManually2']"
-    #And I wait here for: "5" seconds
-    Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
-    And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
-    #And I click on element with XPath: "//*[self::a or self::button][contains(normalize-space(.),'Update SAR') or contains(@id,'UpdateSAR') or contains(@onclick,'UpdateSAR')]"
-    #And I wait here for: "5" seconds
-    #And I enter a valid unique SAR ID into the field with id "DISC_VM_UpdateSAR_ID_Manual__DISC_Acknowledge_SARID_1"
-    And I enter a valid unique SAR ID into the field with id "DISC_VM_UpdateSARID_DAML__DISC_Acknowledge_SARID"
-    And I click element by id: "DISC_VM_UpdateSARID_DAMLDISC_AcknowledgeSave2"
-    #And I click element by id: "DISC_VM_UpdateSAR_ID_ManualDISC_AcknowledgeSave2"
-    #And I wait here for: "5" seconds
-    Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
-    And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
-    #And I click on element with XPath: "//*[self::a or self::button][contains(normalize-space(.),'Update DAML Response') or contains(@id,'UpdateDAML') or contains(@onclick,'UpdateDAML')]"
-    #And I wait here for: "5" seconds
-    #And I select value: "DAML Declined" from dropdown list with name: "DAML_RESPONSE"
-    And I select value: "DAML Declined" from dropdown list with name: "DISC_UpdateDAML__DISC_DAML_Response"
-    And I enter value: "test_daml" to text field with Id: "DISC_UpdateDAML__DISC_DAML_Comments"
-    And I click button with label: "Save"
-
-    Examples:
-      | user            |
-      | admin           |
+      | user         |
+      | test_lpe_inv |
