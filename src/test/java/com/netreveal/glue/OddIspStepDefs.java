@@ -18,10 +18,43 @@ public class OddIspStepDefs {
     @Given("^The \"(.*)\" is present in Customers table")
     public void theCustomerIsPresentInCustomersTable(String customer) throws Exception {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String query = String.format("select count(1) as customerCount from customers where customer_id = '%s'", customer);
+        String query = String.format("select count(1) as customerCount from customers where customer_id like '%s%%'", customer);
         String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customerCount");
         if (!result.equalsIgnoreCase("1")) {
             throw (new Exception("Customer not in db, or id not unique"));
+        }
+    }
+
+    @Given("^The \"(.*)\" is present in Accounts table")
+    public void theAccountIsPresentInAccountsTable(String account) throws Exception {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = String.format("select count(1) as accountCount from accounts where account_id like '%s%%'", account);
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "accountCount");
+        System.out.println(query);
+        if (!result.equalsIgnoreCase("1")) {
+            throw (new Exception("Account not in db, or id not unique"));
+        }
+    }
+
+    @Given("^The \"(.*)\" is not present in Customers table")
+    public void theCustomerIsNotPresentInCustomersTable(String customer) throws Exception {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = String.format("select count(1) as customerCount from customers where customer_id like '%s%%'", customer);
+        System.out.println(query);
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customerCount");
+        if (!result.equalsIgnoreCase("0")) {
+            throw (new Exception("Customer exist in db!"));
+        }
+    }
+
+    @Given("^The \"(.*)\" is not present in Accounts table")
+    public void theAccountIsNotPresentInAccountsTable(String account) throws Exception {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = String.format("select count(1) as accountCount from accounts where account_id like '%s%%'", account);
+        System.out.println(query);
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "accountCount");
+        if (!result.equalsIgnoreCase("0")) {
+            throw (new Exception("Account exist in db!"));
         }
     }
 
