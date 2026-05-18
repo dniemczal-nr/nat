@@ -252,7 +252,8 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
     #And I select value: "DAML Declined" from dropdown list with name: "DAML_RESPONSE"
     #And I enter value: "test_daml" to text field with Id: "DISC_UpdateDAML__DISC_DAML_Comments"
     #And I click button with label: "Save"
-    And I click on element with XPath: "//a[contains(@id,'VMDISC_ReviewNCAErrorsVMDISC_ReSendDisclosureManually2') or contains(normalize-space(.),'ReSend Disclosure Manually') or contains(normalize-space(.),'Re-Send File Manually')]"
+    #And I click on element with XPath: "//a[contains(@id,'VMDISC_ReviewNCAErrorsVMDISC_ReSendDisclosureManually2') or contains(normalize-space(.),'ReSend Disclosure Manually') or contains(normalize-space(.),'Re-Send File Manually')]"
+    And I click on element with XPath: "//*[self::a or self::button or self::input][contains(@id,'ReSendDisclosureManually') or contains(@value,'Re-Send File Manually') or contains(normalize-space(.),'Re-Send File Manually')]"
     And I wait here for: "5" seconds
     Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
