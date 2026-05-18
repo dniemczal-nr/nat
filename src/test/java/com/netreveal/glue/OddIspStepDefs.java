@@ -36,20 +36,6 @@ public class OddIspStepDefs {
         }
     }
 
-    @Given("^The \"(.*)\" is present in \"(.*)\" column in  \"(.*)\" table")
-    public void theValueIsPresentInTable(String value, String column, String table) throws Exception {
-        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String query = String.format("select count(1) as valueCount from %s where %s like '%s%%'", table, column, value);
-        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "valueCount");
-        System.out.println(query);
-        if (!result.equalsIgnoreCase("1")) {
-            throw new Exception(
-                    String.format(
-                            "Expected exactly 1 record for value '%s' in column '%s' in table '%s', but got %s", value, column, table, result));
-        }
-
-    }
-
     @Given("^The \"(.*)\" is not present in Customers table")
     public void theCustomerIsNotPresentInCustomersTable(String customer) throws Exception {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
