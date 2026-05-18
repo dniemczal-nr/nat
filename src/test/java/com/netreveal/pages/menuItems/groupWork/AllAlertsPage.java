@@ -406,6 +406,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//td[@class='dataTables_empty']")
     private WebElement emptyDataTableMessage;
 
+    @FindBy(xpath = "//div[@role='dialog']")
+    private WebElement popUpDialogBox;
+
     public boolean isTableEmpty() {
         try {
             String expectedMessage = "No records found";
@@ -1334,6 +1337,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void enterMassActionDetails(String action, String reason, String comment) {
+        waits.waitForElementVisibility(popUpDialogBox);
         selectActionOnMassActionPopup(action);
         selectReasonOnMassActionPopup(reason);
         fillAndRememberCommentFieldOnMassActionPopup(comment);
