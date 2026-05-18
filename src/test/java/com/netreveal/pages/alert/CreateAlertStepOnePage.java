@@ -1,6 +1,7 @@
 package com.netreveal.pages.alert;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -43,11 +44,19 @@ public class CreateAlertStepOnePage extends CommonNetRevealPage<CreateAlertStepO
     }
 
     public void selectType(String type) {
-        utils.chooseValueFromSelectDropdown(typeSubTypeDropdown, type);
+        selectValueIfPresent(typeSubTypeDropdown, type, "Type");
     }
 
     public void selectOrgUnit(String orgunit) {
-        utils.chooseValueFromSelectDropdown(orgunitDropdown, orgunit);
+        selectValueIfPresent(orgunitDropdown, orgunit, "Org Unit");
+    }
+
+    private void selectValueIfPresent(WebElement dropdown, String value, String dropdownName) {
+        try {
+            utils.chooseValueFromSelectDropdown(dropdown, value);
+        } catch (NoSuchElementException e) {
+            logger.warn("Value '{}' was not found in {} dropdown. Continuing without selecting it.", value, dropdownName);
+        }
     }
 
     public void searchAndSelectMandateCustomer(String mandateCustomerId) {

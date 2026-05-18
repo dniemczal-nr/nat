@@ -27,5 +27,5 @@ Feature: Insert env data needed for later processing
     Given I set connection with BATCH server
     And I set SFTP Channel connection with BATCH server
     And I copy file "./testFiles/config/base-qa-users.xml" into remote directory "/opt/netreveal_batch/configuration/Base-BP"
-    And I copy file "./testFiles/config/import_REQYL_QA_users.lst" into remote directory "/opt/netreveal_batch/conf/importexport"
-    When I open connection with the "BATCH" and send the "touch /opt/netreveal_batch/conf/importexport/import_REQYL_QA_users.lst"
+    And I copy file "./testFiles/config/import_REYL_QA_users.lst" into remote directory "/opt/netreveal_batch/conf/importexport"
+    When I open connection with the "BATCH" and send the "touch /opt/netreveal_batch/conf/importexport/import_REYL_QA_users.lst"
