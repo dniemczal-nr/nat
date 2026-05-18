@@ -3,7 +3,6 @@
 @VMNRUPGRX-908
 @aml_regression
 @aml_regression_set_01
-@jc_testing
 @full_regression
 
 Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is available for any Active Status
@@ -251,11 +250,9 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
     And I wait here for: "5" seconds
     And I click on element with XPath: "//a[contains(text(),'Update DAML Response')]"
     And I wait here for: "5" seconds
-    #And I select value: "DAML Declined" from dropdown list with name: "DISC_UpdateDAML__DISC_DAML_Response"
     And I select value: "DAML Declined" from dropdown list with name: "DAML_RESPONSE"
     And I enter value: "test_daml" to text field with Id: "DISC_UpdateDAML__DISC_DAML_Comments"
     And I click button with label: "Save"
-    And I wait here for: "3" seconds
 
     Examples:
       | user  |
