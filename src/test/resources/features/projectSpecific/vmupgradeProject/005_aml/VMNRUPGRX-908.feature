@@ -228,7 +228,7 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
     When I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     And I click button with label: "Approve"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
-    And I wait here for: "240" seconds
+    And I wait here for: "180" seconds
     Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
     And I wait here for: "10" seconds
     Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
@@ -253,20 +253,24 @@ Feature: [VMNRUPGRX-908] WFA AML SA - Case : Verify "Assign" Mass Action is avai
     #And I enter value: "test_daml" to text field with Id: "DISC_UpdateDAML__DISC_DAML_Comments"
     #And I click button with label: "Save"
     #And I click on element with XPath: "//a[contains(@id,'VMDISC_ReviewNCAErrorsVMDISC_ReSendDisclosureManually2') or contains(normalize-space(.),'ReSend Disclosure Manually') or contains(normalize-space(.),'Re-Send File Manually')]"
-    And I click on element with XPath: "//*[self::a or self::button or self::input][contains(@id,'ReSendDisclosureManually') or contains(@value,'Re-Send File Manually') or contains(normalize-space(.),'Re-Send File Manually')]"
+    #And I click on element with XPath: "//*[self::a or self::button or self::input][contains(@id,'ReSendDisclosureManually') or contains(@value,'Re-Send File Manually') or contains(normalize-space(.),'Re-Send File Manually')]"
+    And I click on element with XPath: "//a[@id='VMDISC_ReviewNCAErrorsVMDISC_ReSendDisclosureManually2']"
     #And I wait here for: "5" seconds
     Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     #And I click on element with XPath: "//*[self::a or self::button][contains(normalize-space(.),'Update SAR') or contains(@id,'UpdateSAR') or contains(@onclick,'UpdateSAR')]"
     #And I wait here for: "5" seconds
-    And I enter a valid unique SAR ID into the field with id "DISC_VM_UpdateSAR_ID_Manual__DISC_Acknowledge_SARID_1"
-    And I click element by id: "DISC_VM_UpdateSAR_ID_ManualDISC_AcknowledgeSave2"
+    #And I enter a valid unique SAR ID into the field with id "DISC_VM_UpdateSAR_ID_Manual__DISC_Acknowledge_SARID_1"
+    And I enter a valid unique SAR ID into the field with id "DISC_VM_UpdateSARID_DAML__DISC_Acknowledge_SARID"
+    And I click element by id: "DISC_VM_UpdateSARID_DAMLDISC_AcknowledgeSave2"
+    #And I click element by id: "DISC_VM_UpdateSAR_ID_ManualDISC_AcknowledgeSave2"
     #And I wait here for: "5" seconds
     Then I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
     And I click element by id: "hrefDISC_VM_CaseDiscContent__DISC_Disc_Action_1__0"
     #And I click on element with XPath: "//*[self::a or self::button][contains(normalize-space(.),'Update DAML Response') or contains(@id,'UpdateDAML') or contains(@onclick,'UpdateDAML')]"
     #And I wait here for: "5" seconds
-    And I select value: "DAML Declined" from dropdown list with name: "DAML_RESPONSE"
+    #And I select value: "DAML Declined" from dropdown list with name: "DAML_RESPONSE"
+    And I select value: "DAML Declined" from dropdown list with name: "DISC_UpdateDAML__DISC_DAML_Response"
     And I enter value: "test_daml" to text field with Id: "DISC_UpdateDAML__DISC_DAML_Comments"
     And I click button with label: "Save"
 
