@@ -10,7 +10,8 @@ Feature: [VMNRUPGRX-3267] Create/Edit/Remove World check List Filters
   Given I open NetReveal Environment
   Scenario Outline: Create/Edit/Remove World check List Filters
 
-    #Before running this scenario, ensure that there is no filter with name "VMNRUPGRX-3267" in the system. If such filter exists, please delete it.
+
+          #Before running this scenario, ensure that there is no filter with name "VMNRUPGRX-3267" in the system. If such filter exists, please delete it.
 
     When I log into NetReveal as "<user>"
     And I am on Main Menu
