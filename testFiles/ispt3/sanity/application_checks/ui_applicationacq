@@ -1,0 +1,2 @@
+grep ERROR $UI_HOME/logs/acquisition/applicationACQ.log
+

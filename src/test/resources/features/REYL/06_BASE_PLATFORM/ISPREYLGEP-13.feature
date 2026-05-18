@@ -1,12 +1,12 @@
 #mvn clean verify -Dcucumber.filter.tags=@ISPREYLGEP-13 -Dbrowser=chrome -Dapplication.environment=QA3 -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 # [Base Platform] Create user roles, https://netreveal.atlassian.net/browse/ISPREYLGEP-13
-@ISPREYLGEP-13
 @REYL_BASE_PLATFORM
 Feature: Test the roles configuration
 
   Background:
     Given I open NetReveal Environment
 
+  @ISPREYLGEP-13
   Scenario: Roles verification
     Then I verify the roles configured
       | Role Name               |
@@ -29,3 +29,9 @@ Feature: Test the roles configuration
       | Procurement Switzerland |
       | Procurement Dubai       |
       | AFC Governance          |
+
+  @ISPREYLGEP-17
+  Scenario: IT Administrator role verification
+    Then I verify the roles configured
+      | Role Name        |
+      | IT Administrator |

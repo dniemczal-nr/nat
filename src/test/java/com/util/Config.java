@@ -116,6 +116,10 @@ public class Config {
         return sRestApiUrlToProcessRtMessage;
     }
 
+    public static String getKafkaRestUrl() {
+        return getProperty(sKafkaRestUrl);
+    }
+
     public static String getAppPort() {
         return getProperty(appPortKey);
     }

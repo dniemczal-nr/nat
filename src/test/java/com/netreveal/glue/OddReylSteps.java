@@ -1,0 +1,719 @@
+package com.netreveal.glue;
+
+import com.netreveal.support.CommonDataHolder;
+import com.netreveal.support.DatabaseDataHandler;
+import com.netreveal.support.OddProcessingSupport;
+import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.function.Function;
+
+public class OddReylSteps {
+    private final Logger logger = LogManager.getLogger(this);
+    private final OddProcessingSupport oddProcessingSupport = new OddProcessingSupport();
+    private String customer1;
+    private String customer2;
+    private static final Map<String, Integer> REVIEW_DAYS_BY_RISK_LEVEL = Map.of(
+            "LOW",         2555,
+            "MEDIUM-LOW",  1460,
+            "MEDIUM-HIGH",  730,
+            "HIGH",         365
+    );
+
+    private int getReviewDaysForRiskLevel(String riskLevelName) {
+        String normalizedRiskLevel = riskLevelName.trim().toUpperCase(Locale.ROOT).replace('_', '-');
+        Integer reviewDays = REVIEW_DAYS_BY_RISK_LEVEL.get(normalizedRiskLevel);
+        if (reviewDays == null) {
+            throw new AssertionError("Unsupported risk level '%s'. Supported values: %s"
+                    .formatted(riskLevelName, REVIEW_DAYS_BY_RISK_LEVEL.keySet()));
+        }
+        return reviewDays;
+    }
+
+    @When("I verify that customers with category {string}, status {string} are scored")
+    public void iVerifyThatCustomersWithCategoryStatusAreScored(String category, String status) {
+        String customerScoredQuery = """
+                SELECT count(1)
+                FROM customers c
+                JOIN customer_dynamic cd
+                ON c.customer_id = cd.CUSTOMER_ID
+                WHERE c.CUSTOMER_STATUS_CODE = '%s'
+                AND c.CUSTOMER_CATEGORY_CODE = '%s'
+                AND cd.CALCULATED_SCORE IS NOT NULL
+                """.formatted(status, category);
+        String customerNotScoredQuery = """
+                SELECT count(1)
+                FROM customers c
+                JOIN customer_dynamic cd
+                ON c.customer_id = cd.CUSTOMER_ID
+                WHERE c.CUSTOMER_STATUS_CODE = '%s'
+                AND c.CUSTOMER_CATEGORY_CODE = '%s'
+                AND cd.CALCULATED_SCORE IS NULL
+                """.formatted(status, category);
+        int customerScoredCount =
+                Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(customerScoredQuery, "count(1)"));
+        int customerNotScoredCount =
+                Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(customerNotScoredQuery, "count(1)"));
+        int totalCustomerCount = customerScoredCount + customerNotScoredCount;
+        if (totalCustomerCount == 0) {
+            throw new AssertionError("No customers found with category %s and status %s".formatted(category, status));
+        }
+        if (customerNotScoredCount > 0) {
+            throw new AssertionError("%d customers with category %s and status %s are not scored".formatted(customerNotScoredCount, category, status));
+        } else {
+            logger.info("%d customers with category %s and status %s are scored".formatted(customerScoredCount,
+                    category, status));
+        }
+    }
+
+    @When("I verify that customers with category {string}, status {string} are not scored")
+    public void iVerifyThatCustomersWithCategoryStatusAreNotScored(String category, String status) {
+        String customerScoredQuery = """
+                SELECT count(1)
+                FROM customers c
+                JOIN customer_dynamic cd
+                ON c.customer_id = cd.CUSTOMER_ID
+                WHERE c.CUSTOMER_STATUS_CODE = '%s'
+                AND c.CUSTOMER_CATEGORY_CODE = '%s'
+                AND cd.CALCULATED_SCORE IS NOT NULL
+                """.formatted(status, category);
+        String customerNotScoredQuery = """
+                SELECT count(1)
+                FROM customers c
+                JOIN customer_dynamic cd
+                ON c.customer_id = cd.CUSTOMER_ID
+                WHERE c.CUSTOMER_STATUS_CODE = '%s'
+                AND c.CUSTOMER_CATEGORY_CODE = '%s'
+                AND cd.CALCULATED_SCORE IS NULL
+                """.formatted(status, category);
+        int customerScoredCount =
+                Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(customerScoredQuery, "count(1)"));
+        int customerNotScoredCount =
+                Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(customerNotScoredQuery, "count(1)"));
+        int totalCustomerCount = customerScoredCount + customerNotScoredCount;
+        if (totalCustomerCount == 0) {
+            throw new AssertionError("No customers found with category %s and status %s".formatted(category, status));
+        }
+        if (customerScoredCount > 0) {
+            throw new AssertionError("%d customers with category %s and status %s are scored".formatted(customerNotScoredCount, category, status));
+        } else {
+            logger.info("%d customers with category %s and status %s are not scored as they shouldn't".formatted(customerScoredCount,
+                    category, status));
+        }
+    }
+
+    @When("I verify that application that the following parameter is set as expected")
+    public void iVerifyThatApplicationThatTheFollowingParameterIsSetAsExpected(DataTable dataTable) {
+        dataTable.asMaps().forEach(row -> {
+            String parameterName = row.get("name");
+            String expectedValue = row.get("value_string");
+            String deleted = row.get("deleted");
+            String parameterValueQuery = """
+                    SELECT value_string
+                    FROM CONFIGURATION_PARAMETER_VALUES
+                    WHERE name = '%s'
+                    AND deleted = '%s'
+                    """.formatted(parameterName, deleted);
+            String actualValue =
+                    DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(parameterValueQuery, "value_string");
+            if (!expectedValue.equals(actualValue)) {
+                throw new AssertionError("Parameter %s is expected to be %s but was %s".formatted(parameterName,
+                        expectedValue, actualValue));
+            } else {
+                logger.info("Parameter %s is set as expected with value %s".formatted(parameterName, expectedValue));
+            }
+        });
+    }
+
+    @When("I verify that the customer {string} has category {string}")
+    public void iVerifyThatTheCustomerHasCategory(String customer_id, String category) {
+        String customerCategoryQuery = """
+                SELECT CUSTOMER_CATEGORY_CODE
+                FROM customers
+                WHERE customer_id = '%s'
+                """.formatted(customer_id);
+        String actualCategory =
+                DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(customerCategoryQuery, "CUSTOMER_CATEGORY_CODE");
+        if (!category.equals(actualCategory)) {
+            throw new AssertionError("Customer %s is expected to have category %s but has category %s".formatted(customer_id,
+                    category, actualCategory));
+        } else {
+            logger.info("Customer %s has the expected category %s".formatted(customer_id, category));
+        }
+    }
+
+    @When("I verify that the following customer link types are present in lookup table")
+    public void iVerifyThatTheFollowingCustomerLinkTypesArePresentInLookupTable(DataTable dataTable) {
+        DatabaseDataHandler db = DatabaseDataHandler.initDatabaseDataHandler();
+        List<String> expected = new ArrayList<>();
+        dataTable.asMaps().forEach(row -> expected.add(
+                "%s|%s|%s".formatted(row.get("name"), row.get("range_min"), row.get("range_max"))));
+
+        List<String> actual = new ArrayList<>();
+        ResultSet resultSet = db.executeQueryAndGetResultSet("""
+                SELECT range_name || '|' || TO_CHAR(range_min) || '|' || TO_CHAR(range_max) AS RANGE_KEY
+                FROM LOOKUP_RANGE
+                WHERE range_type = 'BO_ROLE_TYPE_PERCENT_OWNERSHIP'
+                """);
+
+        try {
+            if (resultSet == null) {
+                throw new AssertionError("Unable to fetch LOOKUP_RANGE rows for BO_ROLE_TYPE_PERCENT_OWNERSHIP");
+            }
+
+            while (resultSet.next()) {
+                actual.add(resultSet.getString("RANGE_KEY"));
+            }
+        } catch (Exception e) {
+            throw new AssertionError("Failed while reading LOOKUP_RANGE rows", e);
+        } finally {
+            db.closeConnectionResources();
+        }
+
+        Collections.sort(expected);
+        Collections.sort(actual);
+
+        if (!expected.equals(actual)) {
+            throw new AssertionError("LOOKUP_RANGE 1:1 check failed for range_type='BO_ROLE_TYPE_PERCENT_OWNERSHIP'"
+                                     + " | expected=" + expected
+                                     + " | actual=" + actual);
+        }
+
+        logger.info("LOOKUP_RANGE 1:1 verification passed for BO_ROLE_TYPE_PERCENT_OWNERSHIP. Checked {} rows.",
+                expected.size());
+    }
+
+    @Then("I verify that the customers are visible in the inScope view")
+    public void iVerifyThatTheCustomersAreVisibleInTheInScopeView(DataTable customers) {
+        if (customer1 == null || customer2 == null) {
+            throw new AssertionError("customer1/customer2 are not set. Run the insert customer link step first.");
+        }
+
+        if (customers.height() < 2) {
+            throw new AssertionError("Expected two rows with in-scope flags for customer1 and customer2.");
+        }
+
+        Function<String, Boolean> isCustomerPresentInInScopeView = customerId -> {
+            String query = """
+                    SELECT count(1) as customerCount
+                    FROM V_CDD_CUSTOMER_INSCOPE
+                    WHERE customer_id = '%s'
+                    """.formatted(customerId);
+            String result = DatabaseDataHandler.initDatabaseDataHandler()
+                    .executeSelectStatementAndGetSpecificColumn(query, "customerCount");
+            return Integer.parseInt(result) > 0;
+        };
+
+        boolean customer1ExpectedInScope = Boolean.parseBoolean(customers.cell(0, 0));
+        boolean customer2ExpectedInScope = Boolean.parseBoolean(customers.cell(1, 0));
+
+        boolean customer1ActualInScope = isCustomerPresentInInScopeView.apply(customer1);
+        boolean customer2ActualInScope = isCustomerPresentInInScopeView.apply(customer2);
+
+        if (customer1ExpectedInScope != customer1ActualInScope) {
+            throw new AssertionError("Unexpected inScope visibility for customer1 %s. expected=%s, actual=%s"
+                    .formatted(customer1, customer1ExpectedInScope, customer1ActualInScope));
+        }
+
+        if (customer2ExpectedInScope != customer2ActualInScope) {
+            throw new AssertionError("Unexpected inScope visibility for customer2 %s. expected=%s, actual=%s"
+                    .formatted(customer2, customer2ExpectedInScope, customer2ActualInScope));
+        }
+
+        logger.info("inScope verification passed for customer1={} (expected={}, actual={}), customer2={} " +
+                    "(expected={}, actual={})",
+                customer1, customer1ExpectedInScope, customer1ActualInScope,
+                customer2, customer2ExpectedInScope, customer2ActualInScope);
+    }
+
+    @When("I insert a customer customer link with given type and percentage ownership")
+    public void iInsertACustomerCustomerLinkWithGivenTypeAndPercentageOwnership(DataTable dataTable) {
+        dataTable.asMaps().forEach(row -> {
+//      | customer1   | customer2   | linkType   | percentageOwnership   | toTimestamp   |
+            customer1 = row.get("customer1");
+            customer2 = row.get("customer2");
+            String linkType = row.get("linkType");
+            String percentageOwnership = row.get("percentageOwnership");
+            String toTimestamp = row.get("toTimestamp");
+
+            String normalizedToTimestamp = toTimestamp;
+            if (toTimestamp != null && toTimestamp.matches("\\d{14}")) {
+                normalizedToTimestamp = "%s-%s-%s %s:%s:%s".formatted(
+                        toTimestamp.substring(0, 4),
+                        toTimestamp.substring(4, 6),
+                        toTimestamp.substring(6, 8),
+                        toTimestamp.substring(8, 10),
+                        toTimestamp.substring(10, 12),
+                        toTimestamp.substring(12, 14));
+            }
+
+            String insertQuery = """
+                    INSERT INTO CUSTOMER_CUSTOMER_LINK (CUSTOMER1_ID, CUSTOMER2_ID, LINK_TYPE, TO_TIMESTAMP, PERCENTAGE_OWNERSHIP)
+                    VALUES ('%s', '%s', '%s', TO_TIMESTAMP('%s', 'YYYY-MM-DD HH24:MI:SS'), %s)
+                    """.formatted(customer1, customer2, linkType, normalizedToTimestamp, percentageOwnership);
+
+            DatabaseDataHandler.initDatabaseDataHandler().executeUpdateStatementAndCommit(insertQuery);
+            logger.info("Inserted CUSTOMER_CUSTOMER_LINK for customer1={}, customer2={}, link_type={}, " +
+                        "percentage_ownership={}, to_timestamp={}",
+                    customer1, customer2, linkType, percentageOwnership, normalizedToTimestamp);
+        });
+
+    }
+
+    @Given("I stop odd processing")
+    public void iStopOddProcessing() {
+        oddProcessingSupport.updateCustomerProcessingIsRunningParam("false");
+    }
+
+    @Then("I start odd processing")
+    public void iStartOddProcessing() {
+        oddProcessingSupport.updateCustomerProcessingIsRunningParam("true");
+    }
+
+    @When("I verify the customers have expected risk level and score")
+    public void iVerifyTheCustomersHaveExpectedRiskLevelAndScore(DataTable dataTable) {
+        //      | customerId          | expectedRiskLevel | expectedRiskScore |
+        //      | CUSTOMERPLACEHOLDER | Low               | 0                 |
+        String queryTemplate = """
+                SELECT cd.CALCULATED_RISK_LEVEL, cd.CALCULATED_SCORE
+                FROM customer_dynamic cd
+                WHERE cd.CUSTOMER_ID = '%s'
+                """;
+        dataTable.asMaps().forEach(row -> {
+            String customerId = row.get("customerId");
+            String expectedRiskLevel = row.get("expectedRiskLevel");
+            String expectedRiskScore = row.get("expectedRiskScore");
+
+            try (ResultSet resultSet =
+                         DatabaseDataHandler.initDatabaseDataHandler().executeQueryAndGetResultSet(queryTemplate.formatted(customerId))) {
+
+                if (resultSet == null || !resultSet.next()) {
+                    throw new AssertionError("No data found for customer_id=%s".formatted(customerId));
+                }
+                String actualRiskLevel = resultSet.getString("CALCULATED_RISK_LEVEL");
+                String actualRiskScore = resultSet.getString("CALCULATED_SCORE");
+
+                if (!expectedRiskLevel.equals(actualRiskLevel) || !expectedRiskScore.equals(actualRiskScore)) {
+                    throw new AssertionError(("For customer_id=%s, expected (risk_level=%s, risk_score=%s) but got " +
+                                              "(risk_level=%s, risk_score=%s)")
+                            .formatted(customerId, expectedRiskLevel, expectedRiskScore, actualRiskLevel,
+                                    actualRiskScore));
+                } else {
+                    logger.info("Customer {} has expected risk level {} and risk score {}",
+                            customerId, expectedRiskLevel, expectedRiskScore);
+                }
+            } catch (Exception e) {
+                throw new AssertionError("Failed while verifying risk level and score for customer_id=%s".formatted(customerId), e);
+            }
+        });
+    }
+
+    @When("I wait for the scoring to finish")
+    public void iWaitForTheScoringToFinish() {
+        String query = """
+                SELECT COUNT(1) AS PENDING_CUSTOMERS
+                FROM V_CDD_CUSTOMER_INSCOPE
+                """;
+        int result = Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
+                .executeSelectStatementAndGetSpecificColumn(query, "PENDING_CUSTOMERS"));
+        for (int i = 0; i < 100; i++) { // wait up to 10 minutes, checking every 6 seconds
+            if (result == 0) {
+                logger.info("No pending customers in V_CDD_CUSTOMER_INSCOPE. Assuming scoring is finished.");
+                break;
+            }
+            logger.info("{} pending customers in V_CDD_CUSTOMER_INSCOPE. Waiting for scoring to finish... ({} / 60)",
+                    result, i + 1);
+            try {
+                Thread.sleep(6000); // wait for 6 seconds before checking again
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                throw new AssertionError("Thread was interrupted while waiting for scoring to finish", e);
+            }
+            result = Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
+                    .executeSelectStatementAndGetSpecificColumn(query, "PENDING_CUSTOMERS"));
+        }
+    }
+
+    @When("I update next review date to past for customer {string}")
+    public void iUpdateNextReviewDateToPastForCustomer(String customerId) {
+        String query = """
+                UPDATE CUSTOMER_DYNAMIC
+                SET REVIEW_DUE_TIMESTAMP = CURRENT_TIMESTAMP - INTERVAL '1' DAY
+                WHERE CUSTOMER_ID = '%s'
+                """.formatted(customerId);
+        DatabaseDataHandler.initDatabaseDataHandler().executeUpdateStatementAndCommit(query);
+        logger.info("Updated REVIEW_DUE_TIMESTAMP to yesterday for customer {}", customerId);
+    }
+
+    @Then("customer {string} has NRD based on risk level {string}")
+    public void customerHasNrdBasedOnRiskLevel(String customerId, String riskLevelName) {
+        iVerifyCustomerHasNrdDaysFromNow(customerId, getReviewDaysForRiskLevel(riskLevelName));
+    }
+
+    @Then("customer {string} has NRD {int} days from now")
+    public void iVerifyCustomerHasNrdDaysFromNow(String customerId, int expectedDays) {
+        String query = """
+                SELECT TRUNC(REVIEW_DUE_TIMESTAMP) - TRUNC(CURRENT_TIMESTAMP) AS DAYS_TO_REVIEW
+                FROM CUSTOMER_DYNAMIC
+                WHERE CUSTOMER_ID = '%s'
+                """.formatted(customerId);
+
+        String rawDays = DatabaseDataHandler.initDatabaseDataHandler()
+                .executeSelectStatementAndGetSpecificColumn(query, "DAYS_TO_REVIEW");
+
+        int actualDays = (int) Math.round(Double.parseDouble(rawDays));
+        if (actualDays != expectedDays) {
+            throw new AssertionError("Unexpected NRD for customer %s: expected %d days from now, but got %d days"
+                    .formatted(customerId, expectedDays, actualDays));
+        }
+
+        logger.info("Customer {} has REVIEW_DUE_TIMESTAMP at {} days from now as expected", customerId, expectedDays);
+    }
+
+    @Then("I verify the to be reviewed flag column is present in customer_dynamic")
+    public void iVerifyTheToBeReviewedFlagColumnIsPresentInCustomerDynamic() {
+        String query = """
+                SELECT COUNT(1) AS COLUMN_COUNT
+                FROM ALL_TAB_COLUMNS
+                WHERE TABLE_NAME = 'CUSTOMER_DYNAMIC'
+                AND COLUMN_NAME = 'TO_BE_REVIEWED_FLAG'
+                """;
+        int count = Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
+                .executeSelectStatementAndGetSpecificColumn(query, "COLUMN_COUNT"));
+        if (count == 0) {
+            throw new AssertionError("Column TO_BE_REVIEWED_FLAG was not found in CUSTOMER_DYNAMIC table");
+        }
+        logger.info("Column TO_BE_REVIEWED_FLAG is present in CUSTOMER_DYNAMIC table");
+    }
+
+    @Then("I verify the column {string} exists as a timestamp in table {string}")
+    public void iVerifyTheColumnExistsAsATimestampInTable(String columnName, String tableName) {
+        String normalizedColumnName = columnName.trim().toUpperCase(Locale.ROOT);
+        String normalizedTableName = tableName.trim().toUpperCase(Locale.ROOT);
+
+        if (!normalizedColumnName.matches("[A-Z0-9_]+") || !normalizedTableName.matches("[A-Z0-9_]+")) {
+            throw new AssertionError("Only simple Oracle identifiers are supported for table/column verification. "
+                                     + "Received table='%s', column='%s'"
+                    .formatted(tableName, columnName));
+        }
+
+        String query = """
+                SELECT COUNT(1) AS COLUMN_COUNT
+                FROM ALL_TAB_COLUMNS
+                WHERE TABLE_NAME = '%s'
+                AND COLUMN_NAME = '%s'
+                AND DATA_TYPE = 'TIMESTAMP'
+                """.formatted(normalizedTableName, normalizedColumnName);
+
+        int count = Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
+                .executeSelectStatementAndGetSpecificColumn(query, "COLUMN_COUNT"));
+
+        if (count == 0) {
+            throw new AssertionError("Column %s was not found as TIMESTAMP in table %s"
+                    .formatted(normalizedColumnName, normalizedTableName));
+        }
+
+        logger.info("Column {} exists as TIMESTAMP in table {}", normalizedColumnName, normalizedTableName);
+    }
+
+    @Then("I verify the column {string} does not exist in table {string}")
+    public void iVerifyTheColumnDoesNotExistInTable(String columnName, String tableName) {
+        String normalizedColumnName = columnName.trim().toUpperCase(Locale.ROOT);
+        String normalizedTableName = tableName.trim().toUpperCase(Locale.ROOT);
+
+        if (!normalizedColumnName.matches("[A-Z0-9_]+") || !normalizedTableName.matches("[A-Z0-9_]+")) {
+            throw new AssertionError("Only simple Oracle identifiers are supported for table/column verification. "
+                                     + "Received table='%s', column='%s'"
+                    .formatted(tableName, columnName));
+        }
+
+        String query = """
+                SELECT COUNT(1) AS COLUMN_COUNT
+                FROM ALL_TAB_COLUMNS
+                WHERE TABLE_NAME = '%s'
+                AND COLUMN_NAME = '%s'
+                """.formatted(normalizedTableName, normalizedColumnName);
+
+        int count = Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
+                .executeSelectStatementAndGetSpecificColumn(query, "COLUMN_COUNT"));
+
+        if (count > 0) {
+            throw new AssertionError("Column %s unexpectedly exists in table %s"
+                    .formatted(normalizedColumnName, normalizedTableName));
+        }
+
+        logger.info("Column {} does not exist in table {} as expected", normalizedColumnName, normalizedTableName);
+    }
+
+    @Then("I verify the column {string} exists in table {string}")
+    public void iVerifyTheColumnExistsInTable(String columnName, String tableName) {
+        String normalizedColumnName = columnName.trim().toUpperCase(Locale.ROOT);
+        String normalizedTableName = tableName.trim().toUpperCase(Locale.ROOT);
+
+        if (!normalizedColumnName.matches("[A-Z0-9_]+") || !normalizedTableName.matches("[A-Z0-9_]+")) {
+            throw new AssertionError("Only simple Oracle identifiers are supported for table/column verification. "
+                                     + "Received table='%s', column='%s'"
+                    .formatted(tableName, columnName));
+        }
+
+        String query = """
+                SELECT COUNT(1) AS COLUMN_COUNT
+                FROM ALL_TAB_COLUMNS
+                WHERE TABLE_NAME = '%s'
+                AND COLUMN_NAME = '%s'
+                """.formatted(normalizedTableName, normalizedColumnName);
+
+        int count = Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
+                .executeSelectStatementAndGetSpecificColumn(query, "COLUMN_COUNT"));
+
+        if (count == 0) {
+            throw new AssertionError("Column %s was not found in table %s"
+                    .formatted(normalizedColumnName, normalizedTableName));
+        }
+
+        logger.info("Column {} exists in table {}", normalizedColumnName, normalizedTableName);
+    }
+
+    @Then("I verify the to be reviewed flag is {string} for customer {string}")
+    public void iVerifyTheToBeReviewedFlagIsForCustomer(String expectedFlag, String customerId) {
+        String query = """
+                SELECT TO_BE_REVIEWED_FLAG
+                FROM CUSTOMER_DYNAMIC
+                WHERE CUSTOMER_ID = '%s'
+                """.formatted(customerId);
+        String actualFlag = DatabaseDataHandler.initDatabaseDataHandler()
+                .executeSelectStatementAndGetSpecificColumn(query, "TO_BE_REVIEWED_FLAG");
+        if (!expectedFlag.equals(actualFlag)) {
+            throw new AssertionError(
+                    "TO_BE_REVIEWED_FLAG for customer %s: expected '%s' but was '%s'"
+                            .formatted(customerId, expectedFlag, actualFlag));
+        }
+        logger.info("Customer {} has TO_BE_REVIEWED_FLAG = '{}' as expected", customerId, actualFlag);
+    }
+
+    @Given("I set the to be reviewed flag to {string} for customer {string}")
+    public void iSetTheToBeReviewedFlagToForCustomer(String flag, String customerId) {
+        String query = """
+                UPDATE CUSTOMER_DYNAMIC
+                SET TO_BE_REVIEWED_FLAG = '%s'
+                WHERE CUSTOMER_ID = '%s'
+                """.formatted(flag, customerId);
+        DatabaseDataHandler.initDatabaseDataHandler().executeUpdateStatementAndCommit(query);
+        logger.info("Set TO_BE_REVIEWED_FLAG = '{}' for customer {}", flag, customerId);
+    }
+
+    @When("I close the active CDD alert for customer {string}")
+    public void iCloseTheActiveCDDAlertForCustomer(String customerId) {
+        String query = """
+                UPDATE ALERT_HEADER
+                SET WW_STATUS_ACTIVE_FLAG = 'N',
+                    WW_STATUS_CODE = (
+                        SELECT CODE FROM WORKFLOW_STATUSES
+                        WHERE CODE LIKE 'S_CDD%%CLOSE%%'
+                        AND DELETED = 'N'
+                        AND ROWNUM = 1
+                    ),
+                    WW_STATUS_ID = (
+                        SELECT ID FROM WORKFLOW_STATUSES
+                        WHERE CODE LIKE 'S_CDD%%CLOSE%%'
+                        AND DELETED = 'N'
+                        AND ROWNUM = 1
+                    )
+                WHERE CUSTOMER_ID = '%s'
+                AND WW_DOMAIN_CODE = 'CDD'
+                AND WW_STATUS_ACTIVE_FLAG = 'Y'
+                """.formatted(customerId);
+        DatabaseDataHandler.initDatabaseDataHandler().executeUpdateStatementAndCommit(query);
+        logger.info("Closed active CDD alert(s) for customer {}", customerId);
+    }
+
+    @When("I raise a new CDD alert for mandate {string}")
+    public void iRaiseANewCDDAlertForMandate(String mandateId) {
+        String query = """
+                UPDATE ALERT_HEADER
+                SET WW_STATUS_ACTIVE_FLAG = 'Y',
+                    WW_CREATION_TIMESTAMP = CURRENT_TIMESTAMP
+                WHERE CUSTOMER_ID = '%s'
+                AND WW_DOMAIN_CODE = 'CDD'
+                AND ROWNUM = 1
+                """.formatted(mandateId);
+        DatabaseDataHandler.initDatabaseDataHandler().executeUpdateStatementAndCommit(query);
+        logger.info("Raised new CDD alert for mandate {}", mandateId);
+    }
+
+    @When("I link customer {string} to mandate {string} with CCS role {string}")
+    public void iLinkCustomerToMandateWithCCSRole(String customerId, String mandateId, String roleType) {
+        String insertQuery = """
+                INSERT INTO CUSTOMER_CUSTOMER_LINK (CUSTOMER1_ID, CUSTOMER2_ID, LINK_TYPE)
+                VALUES ('%s', '%s', '%s')
+                """.formatted(customerId, mandateId, roleType);
+        DatabaseDataHandler.initDatabaseDataHandler().executeUpdateStatementAndCommit(insertQuery);
+        logger.info("Linked customer {} to mandate {} with role {}", customerId, mandateId, roleType);
+    }
+
+    @Then("I verify the CDD workflow is blocked for customer {string} linked to mandate {string}")
+    public void iVerifyTheCDDWorkflowIsBlockedForCustomerLinkedToMandate(String realCustomerId, String mandateId) {
+        String query = """
+                SELECT COUNT(1) AS BLOCKED_COUNT
+                FROM CUSTOMER_CUSTOMER_LINK ccl
+                JOIN CUSTOMER_DYNAMIC cd ON ccl.CUSTOMER2_ID = cd.CUSTOMER_ID
+                WHERE ccl.CUSTOMER1_ID = '%s'
+                AND ccl.CUSTOMER2_ID = '%s'
+                AND cd.TO_BE_REVIEWED_FLAG = 'Y'
+                """.formatted(realCustomerId, mandateId);
+        int blockedCount = Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
+                .executeSelectStatementAndGetSpecificColumn(query, "BLOCKED_COUNT"));
+        if (blockedCount == 0) {
+            throw new AssertionError(
+                    "CDD workflow block condition not met: customer '%s' has no links to mandate '%s' with TO_BE_REVIEWED_FLAG = 'Y'"
+                            .formatted(realCustomerId, mandateId));
+        }
+        logger.info("CDD workflow is correctly blocked for customer {} linked to mandate {} with TO_BE_REVIEWED_FLAG = 'Y'",
+                realCustomerId, mandateId);
+    }
+
+    @When("I wait for the batch job {string} to run")
+    public void iWaitForTheBatchJobToRun(String batchJobName) {
+        String timestamp = CommonDataHolder.getInstance().getCurrentTimestmap();
+        String query = """
+                SELECT COUNT(1) AS COMPLETED_BATCHES
+                FROM ACQ_BATCH_PROCESS abp
+                WHERE abp.created_timestamp > TIMESTAMP '%s'
+                AND abp.name = '%s'
+                AND abp.completed_timestamp IS NOT NULL
+                """.formatted(timestamp, batchJobName);
+        int result = Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
+                .executeSelectStatementAndGetSpecificColumn(query, "COMPLETED_BATCHES"));
+        for (int i = 0; i < 100; i++) { // wait up to 10 minutes, checking every 6 seconds
+            if (result > 0) {
+                logger.info("Batch job '{}' completed successfully.", batchJobName);
+                return;
+            }
+            logger.info("Batch job '{}' not yet completed. Waiting... ({} / 100)", batchJobName, i + 1);
+            try {
+                Thread.sleep(6000);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                throw new AssertionError("Thread was interrupted while waiting for batch job '%s' to run".formatted(batchJobName), e);
+            }
+            result = Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
+                    .executeSelectStatementAndGetSpecificColumn(query, "COMPLETED_BATCHES"));
+        }
+        throw new AssertionError("Batch job '%s' did not complete within the expected time.".formatted(batchJobName));
+    }
+
+    @Then("I verify the customers have expected risk levels")
+    public void iVerifyTheCustomersHaveExpectedRiskLevels(DataTable dataTable) {
+        //      | customerId          | expectedRiskLevel |
+        //      | CUSTOMERPLACEHOLDER | Low               |
+        String queryTemplate = """
+                SELECT cd.CALCULATED_RISK_LEVEL
+                FROM customer_dynamic cd
+                WHERE cd.CUSTOMER_ID = '%s'
+                """;
+        dataTable.asMaps().forEach(row -> {
+            String customerId = row.get("customerId");
+            String expectedRiskLevel = row.get("expectedRiskLevel");
+            try (ResultSet resultSet =
+                         DatabaseDataHandler.initDatabaseDataHandler().executeQueryAndGetResultSet(queryTemplate.formatted(customerId))) {
+                if (resultSet == null || !resultSet.next()) {
+                    throw new AssertionError("No data found for customer_id=%s".formatted(customerId));
+                }
+                String actualRiskLevel = resultSet.getString("CALCULATED_RISK_LEVEL");
+
+                if (!expectedRiskLevel.equals(actualRiskLevel)) {
+                    throw new AssertionError(("For customer_id=%s, expected risk_level=%s but got risk_level=%s")
+                            .formatted(customerId, expectedRiskLevel, actualRiskLevel));
+                } else {
+                    logger.info("Customer {} has expected risk level {}",
+                            customerId, expectedRiskLevel);
+                }
+            } catch (Exception e) {
+                throw new AssertionError("Failed while verifying risk level for customer_id=%s".formatted(customerId)
+                        , e);
+            }
+        });
+    }
+
+    @When("I verify the customers have new or updated CDD alerts as expected")
+    public void iVerifyTheCustomersHaveNewOrUpdatedCDDAlertsAsExpected(DataTable dataTable) {
+        //      | customerId          | expectedAlertCount |
+        //      | CUSTOMERPLACEHOLDER | 2                  |
+        String queryTemplate = """
+                SELECT COUNT(1) AS ALERT_COUNT
+                FROM ALERT_HEADER
+                WHERE CUSTOMER_ID = '%s'
+                AND ((
+                WW_STATUS_ACTIVE_FLAG = 'Y'
+                AND WW_CREATION_TIMESTAMP > '%s'
+                ) OR ( RISK_LEVEL_TO_CONSIDER <> CUSTOMER_CDD_RISK)
+                )
+                """;
+        dataTable.asMaps().forEach(row -> {
+            String customerId = row.get("customerId");
+            int expectedAlertCount = Integer.parseInt(row.get("expectedAlertCount"));
+            try {
+                int actualAlertCount = Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
+                        .executeSelectStatementAndGetSpecificColumn(queryTemplate.formatted(customerId), "ALERT_COUNT"
+                        ));
+
+                if (expectedAlertCount != actualAlertCount) {
+                    throw new AssertionError(("For customer_id=%s, expected alert count=%d but got alert count=%d")
+                            .formatted(customerId, expectedAlertCount, actualAlertCount));
+                } else {
+                    logger.info("Customer {} has expected alert count of {}",
+                            customerId, expectedAlertCount);
+                }
+            } catch (Exception e) {
+                throw new AssertionError("Failed while verifying CDD alert count for customer_id=%s".formatted(customerId), e);
+            }
+        });
+    }
+
+    @When("I that the customer {string} has NRD set to {string} days from today based on their risk level")
+    public void iThatTheCustomerHasNRDSetToDaysFromTodayBasedOnTheirRiskLevel(String customerId, String expectedDays) {
+        iVerifyCustomerHasNrdDaysFromNow(customerId, Integer.parseInt(expectedDays));
+    }
+
+    @Given("I update the customer with ID {string} to have NRD set to {string} days from today")
+    public void iUpdateTheCustomerWithIdToHaveNrdSetToDaysFromToday(String customerId, String daysFromToday) {
+        int days = Integer.parseInt(daysFromToday);
+        String query = """
+                UPDATE CUSTOMER_DYNAMIC
+                SET REVIEW_DUE_TIMESTAMP = CURRENT_TIMESTAMP + INTERVAL '%d' DAY
+                WHERE CUSTOMER_ID = '%s'
+                """.formatted(days, customerId);
+        DatabaseDataHandler.initDatabaseDataHandler().executeUpdateStatementAndCommit(query);
+        logger.info("Updated REVIEW_DUE_TIMESTAMP to {} days from today for customer {}", days, customerId);
+    }
+
+    @Given("I fetch and store active alert identifier for the customer {string}")
+    public void iFetchAndStoreActiveAlertIdentifierForTheCustomer(String customerId) {
+        String query = """
+                SELECT ALERT_IDENTIFIER
+                FROM ALERT_HEADER
+                WHERE CUSTOMER_ID = '%s'
+                AND WW_DOMAIN_CODE = 'CDD'
+                AND WW_STATUS_ACTIVE_FLAG = 'Y'
+                ORDER BY ALERT_ID DESC
+                FETCH FIRST 1 ROW ONLY
+                """.formatted(customerId);
+        String alertIdentifier = DatabaseDataHandler.initDatabaseDataHandler()
+                .executeSelectStatementAndGetSpecificColumn(query, "ALERT_IDENTIFIER");
+        if (alertIdentifier == null || alertIdentifier.equals("0")) {
+            throw new AssertionError("No active CDD alert found for customer '%s'".formatted(customerId));
+        }
+        CommonDataHolder.getInstance().setCurrentAlertId(alertIdentifier);
+        logger.info("Fetched and stored active CDD alert identifier '{}' for customer {}", alertIdentifier, customerId);
+    }
+}
