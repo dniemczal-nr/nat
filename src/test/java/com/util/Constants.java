@@ -65,6 +65,7 @@ public class Constants {
     public static final String sMqChannel = "mqChannel";
     public static final String sQManager = "qManager";
     public static final String sCustomerInputQueueName = "customerInputQueueName";
+    public static final String sKafkaRestUrl = "kafkaRestUrl";
     public static final String sWlmImiCibInputQueueName = "wlmImiCibInputQueueName";
     public static final String sWlmImiCibInputIsoQueueName = "wlmImiCibInputIsoQueueName";
     public static final String sWlmImiCibOutputOneIsoQueueName = "wlmImiCibOutputOneIsoQueueName";

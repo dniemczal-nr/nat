@@ -211,6 +211,7 @@ public class CddAlertStepDefs {
                 .executeSelectStatementAndGetSpecificColumn(query, "RISK_LEVEL_TO_CONSIDER");
         assertThat(currentRiskLevel).isEqualTo(expectedRiskLevel);
     }
+
     @Then("^\"ALERT_HEADER.RISK_LEVEL_TO_CONSIDER\" is updated to the new risk level$")
     public void iAssertRiskLevelIsUpdatedToNewValue() {
         String query = """
@@ -286,10 +287,5 @@ public class CddAlertStepDefs {
         String actual = DatabaseDataHandler.initDatabaseDataHandler()
                 .executeSelectStatementAndGetSpecificColumn(query, "RISK_LEVEL_TO_CONSIDER");
         assertThat(actual).isEqualTo(expectedRiskLevel);
-    }
-
-    @Then("^\"ALERT_HEADER.RISK_LEVEL_TO_CONSIDER\" is equal to the \"(.*)\" risk level$")
-    public void iAssertRiskLevelToConsiderEquals(String expectedRiskLevel) {
-        theAlertStoresRiskLevelToConsider(expectedRiskLevel);
     }
 }
