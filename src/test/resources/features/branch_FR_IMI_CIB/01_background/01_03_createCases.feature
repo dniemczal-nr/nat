@@ -25,111 +25,122 @@ Feature: 01 Background - 03 - Create Sanctions & PEP Cases
       | name                   |
       | Under Investigation L2 |
       | Pending RFI            |
-      | Block Proposed L2      |
+      | Stop Proposed L2       |
       | Released L2            |
-      | Block Investigation L3 |
+      | Stop Investigation L3  |
       | Case QA                |
+      | Case QA L3             |
       | To Be Escalated To L3  |
       | Under Investigation L3 |
       | Released L3            |
-      | Blocked L3             |
+      | Stopped L3             |
       | Under Investigation L2 |
       | Pending RFI            |
-      | Block Proposed L2      |
+      | Stop Proposed L2       |
       | Released L2            |
-      | Block Investigation L3 |
+      | Stop Investigation L3  |
       | Case QA                |
+      | Case QA L3             |
       | To Be Escalated To L3  |
       | Under Investigation L3 |
       | Released L3            |
-      | Blocked L3             |
+      | Stopped L3             |
       | Under Investigation L2 |
       | Pending RFI            |
-      | Block Proposed L2      |
+      | Stop Proposed L2       |
       | Released L2            |
-      | Block Investigation L3 |
+      | Stop Investigation L3  |
       | Case QA                |
+      | Case QA L3             |
       | To Be Escalated To L3  |
       | Under Investigation L3 |
       | Released L3            |
-      | Blocked L3             |
+      | Stopped L3             |
       | Under Investigation L2 |
       | Pending RFI            |
-      | Block Proposed L2      |
+      | Stop Proposed L2       |
       | Released L2            |
-      | Block Investigation L3 |
+      | Stop Investigation L3  |
       | Case QA                |
+      | Case QA L3             |
       | To Be Escalated To L3  |
       | Under Investigation L3 |
       | Released L3            |
-      | Blocked L3             |
+      | Stopped L3             |
       | Under Investigation L2 |
       | Pending RFI            |
-      | Block Proposed L2      |
+      | Stop Proposed L2       |
       | Released L2            |
       | Block Investigation L3 |
       | Case QA                |
+      | Case QA L3             |
       | To Be Escalated To L3  |
       | Under Investigation L3 |
       | Released L3            |
-      | Blocked L3             |
+      | Stopped L3             |
       | Under Investigation L2 |
       | Pending RFI            |
-      | Block Proposed L2      |
+      | Stop Proposed L2       |
       | Released L2            |
-      | Block Investigation L3 |
+      | Stop Investigation L3  |
       | Case QA                |
+      | Case QA L3             |
       | To Be Escalated To L3  |
       | Under Investigation L3 |
       | Released L3            |
-      | Blocked L3             |
+      | Stopped L3             |
       | Under Investigation L2 |
       | Pending RFI            |
-      | Block Proposed L2      |
+      | Stop Proposed L2       |
       | Released L2            |
-      | Block Investigation L3 |
+      | Stop Investigation L3  |
       | Case QA                |
+      | Case QA L3             |
       | To Be Escalated To L3  |
       | Under Investigation L3 |
       | Released L3            |
-      | Blocked L3             |
+      | Stopped L3             |
       | Under Investigation L2 |
       | Pending RFI            |
-      | Block Proposed L2      |
+      | Stop Proposed L2       |
       | Released L2            |
-      | Block Investigation L3 |
+      | Stop Investigation L3  |
       | Case QA                |
+      | Case QA L3             |
       | To Be Escalated To L3  |
       | Under Investigation L3 |
       | Released L3            |
-      | Blocked L3             |
+      | Stopped L3             |
       | Under Investigation L2 |
       | Pending RFI            |
-      | Block Proposed L2      |
+      | Stop Proposed L2       |
       | Released L2            |
-      | Block Investigation L3 |
+      | Stop Investigation L3  |
       | Case QA                |
+      | Case QA L3             |
       | To Be Escalated To L3  |
       | Under Investigation L3 |
       | Released L3            |
-      | Blocked L3             |
+      | Stopped L3             |
       | Under Investigation L2 |
       | Pending RFI            |
-      | Block Proposed L2      |
+      | Stop Proposed L2       |
       | Released L2            |
-      | Block Investigation L3 |
+      | Stop Investigation L3  |
       | Case QA                |
+      | Case QA L3             |
       | To Be Escalated To L3  |
       | Under Investigation L3 |
       | Released L3            |
-      | Blocked L3             |
+      | Stopped L3             |
       | Under Investigation L2 |
       | Pending RFI            |
-      | Block Proposed L2      |
+      | Stop Proposed L2       |
       | Released L2            |
-      | Block Investigation L3 |
+      | Stop Investigation L3  |
       | Case QA                |
+      | Case QA L3             |
       | To Be Escalated To L3  |
       | Under Investigation L3 |
       | Released L3            |
-      | Blocked L3             | 
+      | Stopped L3             | 

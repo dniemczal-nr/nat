@@ -3,17 +3,15 @@
 @T3Workflows
 @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows
 @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_018
-Feature: 05 TF Alert HO Workflows - 018 - Propose true hit on False Positive TF alert
+Feature: 05 TF Alert HO Workflows - 018 - Possible true hit on False Positive TF alert
 
   Background:
     Given I open NetReveal Environment
 
-    # TODO – Update after ticket ISPWLM-2907 is done
-  # TODO – Update after ISPWLMGEP-3091 is done
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_smoke
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
-  Scenario: Testing Propose true hit on False Positive alert as admin (permissionless)
+  Scenario: Testing Possible true hit on False Positive alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I click on menu button
     And I open menu item: "Group Work->All Alerts"
@@ -21,7 +19,7 @@ Feature: 05 TF Alert HO Workflows - 018 - Propose true hit on False Positive TF 
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                   |
+      | Alert ID          | W%                    |
       | Active/Inactive   | Active                |
       | Status            | False Positive        |
       | Organization Unit | Intesa Sanpaolo       |
@@ -32,7 +30,7 @@ Feature: 05 TF Alert HO Workflows - 018 - Propose true hit on False Positive TF 
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
-    And I select key action "Propose true hit" on Alert Details Page TF without remembering the alert ID
+    And I select key action "Possible true hit" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | Further investigation required |
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
@@ -40,16 +38,16 @@ Feature: 05 TF Alert HO Workflows - 018 - Propose true hit on False Positive TF 
     And I assert TF alert is last updated by "System User"
     And I assert audit log contains the following entries
       | Test comment                   |
-      | Propose true hit               |
+      | Possible true hit              |
       | System User                    |
       | False Positive                 |
       | Pending                        |
-      | Further Investigation Required |
+      | Further investigation required |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
     @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
-  Scenario Outline: Testing Propose true hit action with a user with sufficient permissions (permission test)
+  Scenario Outline: Testing Possible true hit action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I click on menu button
     And I open menu item: "Group Work->All Alerts"
@@ -57,7 +55,7 @@ Feature: 05 TF Alert HO Workflows - 018 - Propose true hit on False Positive TF 
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                   |
+      | Alert ID          | W%                    |
       | Active/Inactive   | Active                |
       | Status            | False Positive        |
       | Organization Unit | Intesa Sanpaolo       |
@@ -67,7 +65,7 @@ Feature: 05 TF Alert HO Workflows - 018 - Propose true hit on False Positive TF 
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
-    And I select key action "Propose true hit" on Alert Details Page TF without remembering the alert ID
+    And I select key action "Possible true hit" on Alert Details Page TF without remembering the alert ID
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Pending"
     And I assert that Workflow completion success message is visible on Alert Details Page
@@ -78,7 +76,7 @@ Feature: 05 TF Alert HO Workflows - 018 - Propose true hit on False Positive TF 
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
     @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02
-  Scenario Outline: Checking if user without enough permissions cannot perform alert Propose true hit on a False Positive Alert (permission test, negative)
+  Scenario Outline: Checking if user without enough permissions cannot perform alert Possible true hit on a False Positive Alert (permission test, negative)
     When I log into NetReveal as "<user>"
     And I click on menu button
     And I open menu item: "Group Work->All Alerts"
@@ -86,7 +84,7 @@ Feature: 05 TF Alert HO Workflows - 018 - Propose true hit on False Positive TF 
     When I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | W%                   |
+      | Alert ID          | W%                    |
       | Active/Inactive   | Active                |
       | Status            | False Positive        |
       | Organization Unit | Intesa Sanpaolo       |
@@ -96,7 +94,7 @@ Feature: 05 TF Alert HO Workflows - 018 - Propose true hit on False Positive TF 
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page TF
     And I click save in Outcome Window on Alert Details Page TF
-    And I assert that "Propose true hit" action is absent or not clickable
+    And I assert that "Possible true hit" action is absent or not clickable
 
     Examples:
       | user                                 |

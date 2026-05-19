@@ -71,6 +71,7 @@ Feature: 05 TF Alert HO Workflows - 028 - Request information and info received 
     And I select key action "Request Info Sanctions" on Alert Details Page TF without remembering the alert ID
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Pending RFI"
+    And I assert that "Request Info Sanctions" action is absent or not clickable
     And I select key action "Info Received" on Alert Details Page TF without remembering the alert ID
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     And I assert that Alert status is "<status>"
@@ -102,24 +103,23 @@ Feature: 05 TF Alert HO Workflows - 028 - Request information and info received 
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
       | Alert ID          | W%                    |
-      | Active/Inactive   | <active>              |
+      | Active/Inactive   | Inactive              |
       | Status            | <status>              |
       | Organization Unit | Intesa Sanpaolo       |
     And I select the non armament first not locked alert on All Alerts Page
     And I assert that "Request Info Sanctions" action is absent or not clickable
 
     Examples:
-      | active   | status                      |
-      | Active   | Pending RFI                 |
-      | Inactive | Released L1                 |
-      | Inactive | Released L1 (M)             |
-      | Inactive | Released L1 (S)             |
-      | Inactive | Blocked L1 (M)              |
-      | Inactive | Blocked L2                  |
-      | Inactive | Released L2                 |
-      | Inactive | Blocked and Rejected L1 (M) |
-      | Inactive | Blocked and Rejected L2     |
-      | Inactive | Blocked and Freezed L2      |
+      | status                      |
+      | Released L1                 |
+      | Released L1 (M)             |
+      | Released L1 (S)             |
+      | Blocked L1 (M)              |
+      | Blocked L2                  |
+      | Released L2                 |
+      | Blocked and Rejected L1 (M) |
+      | Blocked and Rejected L2     |
+      | Blocked and Freezed L2      |
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
     @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_02

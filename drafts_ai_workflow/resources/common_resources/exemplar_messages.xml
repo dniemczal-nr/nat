@@ -1,0 +1,36 @@
+<Message>
+    <Id>616890</Id>
+    <Type>XML</Type>
+    <Sequence>WLMAGS_Subject_RT_JMS</Sequence>
+    <Source>Real Time</Source>
+    <Data>
+        <txn>
+            <country_of_origin_code>IT</country_of_origin_code>
+            <country_of_origin_description>ITALY</country_of_origin_description>
+            <country_of_residence_code>CIT</country_of_residence_code>
+            <country_of_residence_description>ITALY</country_of_residence_description>
+            <delta_record_flag>Y</delta_record_flag>
+            <fp_wlm_timestamp_str>2024-06-05T12:34:56</fp_wlm_timestamp_str>
+            <lei_code>183120</lei_code>
+            <organization>0306900871</organization>
+            <residence_flag>Y</residence_flag>
+            <subject_address>SCHWARZENBERGSTRASSE 10</subject_address>
+            <subject_city>FRANKFURT</subject_city>
+            <subject_country>GERMANY</subject_country>
+            <subject_country_code>DE</subject_country_code>
+            <subject_country_of_citizenship_1>FRANCE</subject_country_of_citizenship_1>
+            <subject_country_of_citizenship_2>POLAND</subject_country_of_citizenship_2>
+            <subject_country_of_citizenship_code_1>FR</subject_country_of_citizenship_code_1>
+            <subject_country_of_citizenship_code_2>PL</subject_country_of_citizenship_code_2>
+            <subject_dob>1979/01/15</subject_dob>
+            <subject_id>SUB123</subject_id>
+            <subject_name>JOINT STOCK COMPANY ALFA-BANK</subject_name>
+            <subject_pob>ROME</subject_pob>
+            <subject_role>BO</subject_role>
+            <subject_type_code>C</subject_type_code>
+            <subject_uid>SUB123</subject_uid>
+            <tax_code>TAX-1-23234</tax_code>
+            <vat_number>123456789</vat_number>
+        </txn>
+    </Data>
+</Message>

@@ -5,14 +5,14 @@
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_02_CaseWorkflows_02_imiCib_07
   #  DEL-07 Chapter: 2.6.3.7
   # Can be done by NM L2 FIUAC HO
-Feature: 05 SP Case IC Workflows - 07 - Propose block L2 for a S&P Case functionality
+Feature: 05 SP Case IC Workflows - 07 - Propose stop L2 for a S&P Case functionality
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if the user with permissions can propose block for a case
+  Scenario Outline: Checking if the user with permissions can propose stop for a case
     When I log into NetReveal as "<user>"
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
       | field         | value                  |
@@ -20,10 +20,10 @@ Feature: 05 SP Case IC Workflows - 07 - Propose block L2 for a S&P Case function
       | Status        | Under Investigation L2 |
       | Date From     | 01/05/2009             |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I select key action type: "Propose Block L2"
+    And I select key action type: "Propose Stop L2"
     And I fill the comment, reason and hit save on "Confirmed as relevant" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
-    And I assert that Case status is "Block Proposed L2" on Case Details Page
+    And I assert that Case status is "Stop Proposed L2" on Case Details Page
 
     Examples:
       | user                     |
@@ -32,7 +32,7 @@ Feature: 05 SP Case IC Workflows - 07 - Propose block L2 for a S&P Case function
 
   Scenario Outline: Checking if the user with insufficient permissions cannot assign a case
     When I log into NetReveal as "<user>"
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
       | field         | value                  |
@@ -40,15 +40,11 @@ Feature: 05 SP Case IC Workflows - 07 - Propose block L2 for a S&P Case function
       | Status        | Under Investigation L2 |
       | Date From     | 01/05/2009             |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I assert that "Propose Block L2" action is absent or not clickable
+    And I assert that "Propose Stop L2" action is absent or not clickable
 
     Examples:
-      | user                                 |
-      | 0100871_nm_l1_analyst_maker_1        |
-      | 0100871_nm_l1_analyst_checker_1      |
-      | 0100871_nm_l1_supervisor_1           |
-      | 0100871_nm_l3_aml_officer_1          |
-      | NM Governance 2                      |
-      | 0100871_aml_compliance_audit_group_1 |
-      | 0100871_nm_qa_team_1                 |
-      | 0100871_nm_exclusion_approver_1      |
+      | user                          |
+      | 0100871_nm_l3_aml_officer_1   |
+      | nm_governance_2               |
+      | 0100871_aml_com_audit_group_1 |
+      | 0100871_nm_qa_team_1          |

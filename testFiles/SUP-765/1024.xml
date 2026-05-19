@@ -1,0 +1,52 @@
+<Body>
+  <EimHdr>
+    <CustomeValues>
+      <AssignedUnit>0306900000</AssignedUnit>
+      <CutOff>13/02/2026 12:20:13</CutOff>
+    </CustomeValues>
+    <MessageValues>
+      <Direction>O</Direction>
+    </MessageValues>
+  </EimHdr>
+  <AppHdr xmlns="urn:iso:std:iso:20022:tech:xsd:head.001.001.04">
+    <Fr>
+      <FIId>
+        <FinInstnId>
+          <BICFI>AB12CD34XYZ</BICFI>
+          <ClrSysMmbId>
+            <MmbId>Parisian Bank</MmbId>
+          </ClrSysMmbId>
+        </FinInstnId>
+      </FIId>
+    </Fr>
+    <To>
+      <FIId>
+        <FinInstnId>
+          <BICFI>AB12CD34XYZ</BICFI>
+          <ClrSysMmbId>
+            <MmbId>Behdad</MmbId>
+          </ClrSysMmbId>
+        </FinInstnId>
+      </FIId>
+    </To>
+    <BizMsgIdr>TEST_PACS009_EIMHDR_abafgsuya</BizMsgIdr>
+    <MsgDefIdr>pacs.009.001.11</MsgDefIdr>
+    <BizSvc>bsp.philpass.01</BizSvc>
+    <CreDt>2023-07-07T09:47:05.842+08:00</CreDt>
+  </AppHdr>
+  <Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.009.001.11">
+    <FICdtTrf>
+      <GrpHdr>
+        <MsgId>ISPWLMSUP-765-1024</MsgId>
+        <CreDtTm>2023-07-07T09:47:05.842+08:00</CreDtTm>
+        <NbOfTxs>123</NbOfTxs>
+        <TtlIntrBkSttlmAmt Ccy="USD">17.88</TtlIntrBkSttlmAmt>
+        <InstdAgt>
+          <BrnchId>
+            <Nm>exclusivelysingularkeynomatchintable</Nm>
+          </BrnchId>
+        </InstdAgt>
+      </GrpHdr>
+    </FICdtTrf>
+  </Document>
+</Body>

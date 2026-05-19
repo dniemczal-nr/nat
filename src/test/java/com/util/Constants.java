@@ -49,6 +49,7 @@ public class Constants {
     public static final String sRtServerHost = "rtServerHost";
     public static final String sRt2ServerHost = "rt2ServerHost";
     public static final String sMqServerHost = "mqServerHost";
+    public static final String sRtLbServerHost = "rtLbServerHost";
     public static final String sBatchServerPrivateKeyLocalPath = "batchServerPrivateKeyLocalPath";
     public static final String sSmbdServerPrivateKeyLocalPath = "smbdServerPrivateKeyLocalPath";
 

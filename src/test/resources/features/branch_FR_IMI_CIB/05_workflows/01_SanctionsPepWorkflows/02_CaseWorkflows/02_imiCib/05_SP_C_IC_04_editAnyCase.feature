@@ -12,7 +12,7 @@ Feature: 05 SP Case IC Workflows - 04 - Edit a S&P Case functionality
 
   Scenario Outline: Checking if the user with permissions can edit a case
     When I log into NetReveal as "<user>"
-    And I am on Main Menu
+    And I click on menu button
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
       | field         | value           |
@@ -26,7 +26,7 @@ Feature: 05 SP Case IC Workflows - 04 - Edit a S&P Case functionality
       | Name              | TF_TC           |
       | Description       | New description |
       | Risk              | High            |
-      | Organization Unit | South America   |
+      | Organization Unit | ISP-Madrid      |
     And I click on Audit button on Case Details Page
     Then I assert that Case status is "<status>" on Case Details Page
     And I assert that case edition record is present in the Audit Log on Case Log page
@@ -35,8 +35,8 @@ Feature: 05 SP Case IC Workflows - 04 - Edit a S&P Case functionality
       | user                     | status                 |
       | 0100871_nm_l2_fiuac_ho_1 | Under Investigation L2 |
       | 0100871_nm_l2_fiuac_ho_1 | Pending RFI            |
-      | 0100871_nm_l2_fiuac_ho_1 | Block Proposed L2      |
-      | 0100871_nm_l2_fiuac_ho_1 | Block Investigation L3 |
+      | 0100871_nm_l2_fiuac_ho_1 | Stop Proposed L2       |
+      | 0100871_nm_l2_fiuac_ho_1 | Stop Investigation L3  |
       | 0100871_nm_l2_fiuac_ho_1 | Case QA                |
       | 0100871_nm_l2_fiuac_ho_1 | To Be Escalated To L3  |
       | 0100871_nm_l2_fiuac_ho_1 | Under Investigation L3 |

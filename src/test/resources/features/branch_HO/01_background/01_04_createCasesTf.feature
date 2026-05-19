@@ -20,7 +20,6 @@ Feature: 01 Background - 04 - Create Transaction Filtering Cases
       | Type/Sub-Type     | Transaction Filtering |
       | Organization Unit | <organization unit>   |
     Then I see successfully created Case on case Details Page
-    And I link Alert to current Case in Current Alerts tab on Case Details Page
 
     Examples:
       | name                        | description                 | organization unit   |

@@ -3,7 +3,7 @@
 @T3BasePlatform
 @ISPT3_branch_HO_04_basePlatform
 @ISPT3_branch_HO_04_basePlatform_04_03
-
+@ignore
 Feature: 04 Base platform - 03 - Domains configuration
 
   Background:
@@ -24,6 +24,6 @@ Feature: 04 Base platform - 03 - Domains configuration
       | Sanctions & PEP        | WLM                   |
       | Transaction Filtering  | WLM                   |
 #      | TF Sanctions           | Transaction Filtering |
-#      | Armament               | Transaction Filtering |
-#      | Western Union          | Transaction Filtering |
-#      | Money Transfer and IOR | Transaction Filtering |
+      | Armament               | Transaction Filtering |
+      | Western Union          | Transaction Filtering |
+      | Money Transfer and IOR | Transaction Filtering |

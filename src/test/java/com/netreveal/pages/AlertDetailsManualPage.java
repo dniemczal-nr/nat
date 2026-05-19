@@ -695,7 +695,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void selectAlertAction(String action) {
         String path = "//form//span[text()='" + action + "']";
-        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+        By byLocator = By.xpath(path);
+        WebElement actionElement = driver.findElement(byLocator);
+        utils.clickElement(actionElement);
     }
 
     private void keyAction(WebElement action) {

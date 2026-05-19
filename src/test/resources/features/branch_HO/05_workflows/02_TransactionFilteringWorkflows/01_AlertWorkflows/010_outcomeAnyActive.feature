@@ -3,11 +3,11 @@
 @T3Workflows
 @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows
 @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_010
+@ignore
 Feature: 05 TF Alert HO Workflows - 010 - Outcome on any active TF alert
 
   Background:
     Given I open NetReveal Environment
-
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_smoke
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01

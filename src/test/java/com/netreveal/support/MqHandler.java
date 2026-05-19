@@ -21,7 +21,7 @@ public class MqHandler {
     private final String queueName;
     private final String userId;
     private final String userPwd;
-    
+
     private Connection connection;
     private Session session;
     private MessageProducer mProducer;
@@ -52,7 +52,7 @@ public class MqHandler {
             throw new RuntimeException(e);
         }
     }
-    
+
     public void closeConnectionResources()  {
         try {
             mProducer.close();
@@ -62,7 +62,7 @@ public class MqHandler {
             throw new RuntimeException(e);
         }
     }
-    
+
     public void sendWithoutResourceReallocation(String message) throws JMSException {
         try {
             mProducer.send(session.createTextMessage(message));
@@ -71,7 +71,7 @@ public class MqHandler {
             throw e;
         }
     }
-    
+
     public void send(String message) throws javax.jms.JMSException {
         logger.info("Attempting to send message to queue: {}", queueName);
         MQConnectionFactory connectionFactory = new MQConnectionFactory();
