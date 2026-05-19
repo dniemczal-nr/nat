@@ -30,7 +30,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I wait for end of the processing
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
-    And I select the first available alert on All Alerts Page
+    #And I select the first available alert on All Alerts Page
+    And I click on element with XPath: "(//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
+	And I wait here for: "2" seconds
     And I hove over Key Actions button
     And I click button with label: "VMCDD__uSendForInternalApproval"
     And I select a random value from the dropdown with id "EIM_ReasonAndCommentEdit__REASON_CODE"
@@ -66,7 +68,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I wait for end of the processing
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
-    And I select the first available alert on All Alerts Page
+    #And I select the first available alert on All Alerts Page
+    And I click on element with XPath: "(//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
+	And I wait here for: "2" seconds
     And I hove over Key Actions button
     And I click button with label: "VMCDD__uQAReview"
     And I click button with label: "Save"
@@ -101,7 +105,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Status               | Under Investigation |
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
-    And I select the first not locked alert on All Alerts Page
+    #And I select the first not locked alert on All Alerts Page
+    And I click on element with XPath: "(//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
+	And I wait here for: "2" seconds
     And I hove over Key Actions button
     And I click button with label: "VMCDD__uSendForInternalApproval"
     And I select a random value from the dropdown with id "EIM_ReasonAndCommentEdit__REASON_CODE"
@@ -132,7 +138,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I wait for end of the processing
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
-    And I select the first available alert on All Alerts Page
+    #And I select the first available alert on All Alerts Page
+    And I click on element with XPath: "(//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
+	And I wait here for: "2" seconds
     And I hove over Key Actions button
     And I click button with label: "VMCDD__uQAReview"
     And I click button with label: "Save"
@@ -168,7 +176,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Status               | Under Investigation |
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
-    And I select the first available alert on All Alerts Page
+    #And I select the first available alert on All Alerts Page
+    And I click on element with XPath: "(//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
+	And I wait here for: "2" seconds
     And I hove over Key Actions button
     And I click button with label: "VMCDD__uRecommendStd"
     And I select a random value from the dropdown with id "EIM_ReasonAndCommentEdit__REASON_CODE"
@@ -193,7 +203,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I wait for end of the processing
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
-    And I select the first available alert on All Alerts Page
+    #And I select the first available alert on All Alerts Page
+    And I click on element with XPath: "(//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
+	And I wait here for: "2" seconds
     And I hove over Key Actions button
     And I click button with label: "VMCDD__uQAReview"
     And I click button with label: "Save"
@@ -225,7 +237,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I wait for end of the processing
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
-    And I select the first available alert on All Alerts Page
+    #And I select the first available alert on All Alerts Page
+    And I click on element with XPath: "(//table[@id='VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
+	And I wait here for: "3" seconds
     And I hove over Key Actions button
     And I click button with label: "VMWLM_uAssign_NewAssigned"
     Then I assert that Alert status is "Assigned"
@@ -275,7 +289,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I wait for end of the processing
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
-    And I select the first available alert on All Alerts Page
+    #And I select the first available alert on All Alerts Page
+    And I click on element with XPath: "(//table[@id='VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
+	And I wait here for: "3" seconds
     And I hove over Key Actions button
     And I click button with label: "VMWLM__uQAReview"
     And I click button with label: "Save"
@@ -308,7 +324,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I wait for end of the processing
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
-    And I select the first available alert on All Alerts Page
+    #And I select the first available alert on All Alerts Page
+    And I click on element with XPath: "(//table[@id='VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
+	And I wait here for: "3" seconds
     And I hove over Key Actions button
     And I click button with label: "VMWLM_uAssign_NewAssigned"
     Then I assert that Alert status is "Assigned"
@@ -350,7 +368,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I wait for end of the processing
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
-    And I select the first available alert on All Alerts Page
+    #And I select the first available alert on All Alerts Page
+    And I click on element with XPath: "(//table[@id='VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
+	And I wait here for: "3" seconds
     And I hove over Key Actions button
     And I click button with label: "VMWLM_uAssign_NewAssigned"
     Then I assert that Alert status is "Assigned"
@@ -390,7 +410,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I wait for end of the processing
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
-    And I select the first available alert on All Alerts Page
+    #And I select the first available alert on All Alerts Page
+    And I click on element with XPath: "(//table[@id='VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
+	And I wait here for: "3" seconds
     And I hove over Key Actions button
     And I click button with label: "VMWLM__uQAReview"
     And I click button with label: "Save"
@@ -422,7 +444,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Source               | Batch      				 |
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
-    And I select the first available alert on All Alerts Page
+    #And I select the first available alert on All Alerts Page
+    And I click on element with XPath: "(//table[@id='VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
+	And I wait here for: "3" seconds
     And I hove over Key Actions button
     And I click button with label: "VMWLM__uQAReview"
     And I click button with label: "Save"
@@ -454,7 +478,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Source               | Batch      	   |
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
-    And I select the first available alert on All Alerts Page
+    #And I select the first available alert on All Alerts Page
+    And I click on element with XPath: "(//table[@id='VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
+	And I wait here for: "3" seconds
     And I hove over Key Actions button
     And I wait here for: "2" seconds
     And I click button with label: "QA Review"
@@ -487,7 +513,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Source               | Batch      |
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
-    And I select the first available alert on All Alerts Page
+    #And I select the first available alert on All Alerts Page
+    And I click on element with XPath: "(//table[@id='VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
+	And I wait here for: "3" seconds
     And I hove over Key Actions button
     And I click button with label: "VMWLM__uQAReview"
     And I click button with label: "Save"
@@ -520,7 +548,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I wait for end of the processing
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
-    And I select the first available alert on All Alerts Page
+    #And I select the first available alert on All Alerts Page
+    And I click on element with XPath: "(//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
+	And I wait here for: "2" seconds
     And I hove over Key Actions button
     And I click button with label: "VM_AML__uQAReviewCloseSuspicious"
     And I click button with label: "Save"
@@ -552,7 +582,9 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I wait for end of the processing
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
-    And I select the first not locked alert on All Alerts Page
+    #And I select the first not locked alert on All Alerts Page
+    And I click on element with XPath: "(//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
+	And I wait here for: "2" seconds
     And I hove over Key Actions button
     And I click button with label: "VM_AML__uQAReviewCloseNonSuspicious"
     And I click button with label: "Save"
