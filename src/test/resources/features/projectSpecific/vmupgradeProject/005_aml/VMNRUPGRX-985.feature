@@ -29,6 +29,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
     And I select the first available alert on All Alerts Page
+    And I wait for end of the processing
     And I hove over Key Actions button
     And I click button with label: "VMCDD__uSendForInternalApproval"
     And I select a random value from the dropdown with id "EIM_ReasonAndCommentEdit__REASON_CODE"
@@ -221,12 +222,14 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Status               | New        |
     And I wait for end of the processing
     And I see section with name: "Matching Alerts"
+    And I wait for end of the processing
     And I scroll to element with id: "WLM_AlertsSearchResults_interactiveListTable_filterRow"
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "VMWLM_uAssign_NewAssigned"
     Then I assert that Alert status is "Assigned"
     When I hove over Key Actions button
+    And I wait for end of the processing
     And I click button with label: "VMWLM__uBatchAlertDisprove(Assigned)_v46_EimInt"
     And I select a random value from the dropdown with id "VMWLM_ExcludeReasonCommentKey__EXCLUSION_LIST_ID"
     And I select a random value from the dropdown with id "VMWLM_ExcludeReasonCommentKey__REASON_CODE"
@@ -269,6 +272,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Status               | Disproved  |
     And I wait for end of the processing
     And I see section with name: "Matching Alerts"
+    And I wait for end of the processing
     And I scroll to element with id: "WLM_AlertsSearchResults_interactiveListTable_filterRow"
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
@@ -473,6 +477,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
       | Active/Inactive      | Inactive   |
       | Status               | True - OWL |
     And I see section with name: "Matching Alerts"
+    And I wait for end of the processing
     And I scroll to element with id: "WLM_AlertsSearchResults_interactiveListTable_filterRow"
     And I select the first available alert on All Alerts Page
     And I hove over Key Actions button
@@ -540,6 +545,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
     And I select the first not locked alert on All Alerts Page
+    And I wait for end of the processing
     And I hove over Key Actions button
     And I click button with label: "VM_AML__uQAReviewCloseNonSuspicious"
     And I click button with label: "Save"
