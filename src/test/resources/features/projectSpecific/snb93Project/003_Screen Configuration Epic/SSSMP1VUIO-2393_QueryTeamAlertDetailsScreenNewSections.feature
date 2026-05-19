@@ -59,5 +59,5 @@ Feature: SSSMP1VUIO-2393-Verify Message section in Query Team Alert Details scre
 
     Examples:
       | DataSource   | SectionType         | svnFile                    | HitField     | noHitField      | sectionType                    |
-      | PreScreening | Complete GT Message | 2393_SOAP_PRESCREENING.xml | receivername | transactioncode | SNB_WLM_QueryCompleteGTMessage |
+      | PreScreening | Complete GT Message | 2393_SOAP_PRESCREENING.xml | receiverName | transactionCode | SNB_WLM_QueryCompleteGTMessage |
 

@@ -44,6 +44,7 @@ Feature: SSSMP1VUIO-213-SSU Investigator Alert Workflow permissions
     Then I assert that Workflow completion success message is visible on Alert Details Page
     #Negative testing to ensure SSU Investigator does not have visibility on Investigation Required key action
     And I assert that Key Action "Investigation Required" is not present on Alert Details Page
+    Then I am logging out
     
     Examples:
       | alerts | users            | GroupName              | GroupName2           | Domain | Action1         | Status2           | DataSource |
@@ -106,6 +107,7 @@ Feature: SSSMP1VUIO-213-SSU Investigator Alert Workflow permissions
     And I search and select for "%System%" user in "<GroupName3>" group on the Search EIM User Page
     And I assert that Alert status is "<Status4>"
     Then I assert that Workflow completion success message is visible on Alert Details Page
+    Then I am logging out
     
     Examples:
       | alerts | users            | GroupName1             | Domain | ActionFromNoResponse1 | GroupName3           | Status4           | DataSource |
@@ -117,8 +119,8 @@ Feature: SSSMP1VUIO-213-SSU Investigator Alert Workflow permissions
       | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Reject        | SSU Supervisor Group | Reject Requested  | SARIE      |
       | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Release       | SSU Supervisor Group | Release Requested | MoneyGram  |
       | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Reject        | SSU Supervisor Group | Reject Requested  | MoneyGram  |
-    #  | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Release       | SSU Supervisor Group | Release Requested | QuickPay    |
-    #  | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Reject        | SSU Supervisor Group | Reject Requested  | QuickPay    |
+      | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Release       | SSU Supervisor Group | Release Requested | QuickPay    |
+      | W%     | ssu_investigator | SSU Investigator Group | SSU    | Request Reject        | SSU Supervisor Group | Reject Requested  | QuickPay    |
   
   Scenario Outline: Verify if SSU Investigator can Request Information from No Response
     When I log into NetReveal as "<users>"
@@ -173,6 +175,7 @@ Feature: SSSMP1VUIO-213-SSU Investigator Alert Workflow permissions
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
     And I assert that Alert status is "Information Requested"
+    Then I am logging out
     
     
     Examples:
@@ -181,7 +184,7 @@ Feature: SSSMP1VUIO-213-SSU Investigator Alert Workflow permissions
       | W%     | ssu_investigator | New    | SSU Investigator Group | SSU    | SWIFT      |
       | W%     | ssu_investigator | New    | SSU Investigator Group | SSU    | SARIE      |
       | W%     | ssu_investigator | New    | SSU Investigator Group | SSU    | MoneyGram  |
-      #| W%     | ssu_investigator | New    | SSU Investigator Group | SSU    | QuickPay    |
+      | W%     | ssu_investigator | New    | SSU Investigator Group | SSU    | QuickPay    |
 
 
 

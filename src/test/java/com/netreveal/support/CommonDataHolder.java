@@ -294,4 +294,16 @@ public class CommonDataHolder {
         return this.wlmTfMatchedResponses;
     }
 
+    private String rememberedFieldValue;
+
+    public void setRememberedFieldValue(String value) {
+        logger.info(String.format("Remembering field value: '%s'", value));
+        this.rememberedFieldValue = value;
+    }
+
+    public String getRememberedFieldValue() {
+        logger.info(String.format("Fetching remembered field value: '%s'", rememberedFieldValue));
+        return rememberedFieldValue;
+    }
+
 }
