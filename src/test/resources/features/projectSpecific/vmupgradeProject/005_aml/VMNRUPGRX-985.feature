@@ -97,12 +97,13 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I put value from "alertID" into field at "//*[@id='VMEIM_AlertsSearch__VMEIM_SearchAlertId']"
-    And I am providing and submitting a search criteria on All Alerts:
-      | field                | value               |
-      | Created Between/From | 01/01/2015          |
-      | Type/Sub-Type        | CDD - ODD           |
-      | Active/Inactive      | Active              |
-      | Status               | Under Investigation |
+    #And I am providing and submitting a search criteria on All Alerts:
+    #  | field                | value               |
+    #  | Created Between/From | 01/01/2015          |
+    #  | Type/Sub-Type        | CDD - ODD           |
+    #  | Active/Inactive      | Active              |
+    #  | Status               | Under Investigation |
+    And I search remembered Alert on All Alerts Page
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
     #And I select the first not locked alert on All Alerts Page
@@ -168,12 +169,13 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I change search view to "Generic" on All Alerts Page
     And I wait for end of the processing
     And I put value from "alertID" into field at "//*[@id='VMEIM_AlertsSearch__VMEIM_SearchAlertId']"
-    And I am providing and submitting a search criteria on All Alerts:
-      | field                | value               |
-      | Created Between/From | 01/01/2015          |
-      | Type/Sub-Type        | CDD - ODD           |
-      | Active/Inactive      | Active              |
-      | Status               | Under Investigation |
+    #And I am providing and submitting a search criteria on All Alerts:
+    #  | field                | value               |
+    #  | Created Between/From | 01/01/2015          |
+    #  | Type/Sub-Type        | CDD - ODD           |
+    #  | Active/Inactive      | Active              |
+    #  | Status               | Under Investigation |
+    And I search remembered Alert on All Alerts Page
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMEIM_AlertsSearchResults_interactiveListTable"
     #And I select the first available alert on All Alerts Page
