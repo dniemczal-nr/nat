@@ -55,6 +55,7 @@ Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-
     And I see only following values in dropdown field
       | VALUE            | DROPDOWN FIELD NAME |
       | Query Team Group | GROUP_ID            |
+      | Payment Operations, AML, SSU Query Team Group | GROUP_ID            |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
@@ -109,6 +110,7 @@ Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-
     And I see only following values in dropdown field
       | VALUE            | DROPDOWN FIELD NAME |
       | Query Team Group | GROUP_ID            |
+      | Payment Operations, AML, SSU Query Team Group | GROUP_ID            |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
@@ -144,6 +146,7 @@ Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-
     And I see only following values in dropdown field
       | VALUE            | DROPDOWN FIELD NAME |
       | Query Team Group | GROUP_ID            |
+      | Payment Operations, AML, SSU Query Team Group | GROUP_ID            |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
@@ -229,6 +232,7 @@ Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-
     And I see only following values in dropdown field
       | VALUE            | DROPDOWN FIELD NAME |
       | Query Team Group | GROUP_ID            |
+      | Payment Operations, AML, SSU Query Team Group | GROUP_ID            |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
