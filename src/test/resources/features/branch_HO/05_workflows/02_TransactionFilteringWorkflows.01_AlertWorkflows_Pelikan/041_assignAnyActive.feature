@@ -103,17 +103,19 @@ Feature: 05 TF Alert Workflows - 041 - Assign on any active TF alert
 
 
     Examples:
-      | status                      |
-      | Released L1                 |
-      | Released L1 (M)             |
-      | Linked - Released L2        |
-      | Linked - Blocked L2         |
-      | Blocked L1 (M)              |
-      | Blocked L2                  |
-      | Released L2                 |
-      | Blocked and Rejected L1 (M) |
-      | Blocked and Rejected L2     |
-      | Blocked and Freezed L2      |
+      | status                          |
+      | Released L1                     |
+      | Released L1 (M)                 |
+      | Linked - Released L2            |
+      | Linked - Blocked L2             |
+      | Linked - Blocked and Freezed L2 |
+      | Linked - Blocked and Rejected L2|
+      | Blocked L1 (M)                  |
+      | Blocked L2                      |
+      | Released L2                     |
+      | Blocked and Rejected L1 (M)     |
+      | Blocked and Rejected L2         |
+      | Blocked and Freezed L2          |
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_04

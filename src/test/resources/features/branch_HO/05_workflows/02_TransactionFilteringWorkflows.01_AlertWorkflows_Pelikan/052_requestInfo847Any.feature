@@ -19,7 +19,7 @@ Feature: 05 TF Alert HO Workflows - 052 - Request Info 847 on any active TF aler
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value                 |
       | Type/Sub-Type     | Transaction Filtering |
-      | Alert ID          | WS%                    |
+      | Alert ID          | WS%                   |
       | Active/Inactive   | Active                |
       | Status            | New                   |
       | Organization Unit | Intesa Sanpaolo       |
@@ -124,15 +124,17 @@ Feature: 05 TF Alert HO Workflows - 052 - Request Info 847 on any active TF aler
     And I assert that "Request Info 847" action is absent or not clickable
 
     Examples:
-      | active   | status                      |
-      | Active   | Pending RFI                 |
-      | Inactive | Released L1                 |
-      | Inactive | Released L1 (M)             |
-      | Inactive | Linked - Released L2        |
-      | Inactive | Linked - Blocked L2         |
-      | Inactive | Blocked L1 (M)              |
-      | Inactive | Blocked L2                  |
-      | Inactive | Released L2                 |
-      | Inactive | Blocked and Rejected L1 (M) |
-      | Inactive | Blocked and Rejected L2     |
-      | Inactive | Blocked and Freezed L2      |
+      | active   | status                          |
+      | Active   | Pending RFI                     |
+      | Inactive | Released L1                     |
+      | Inactive | Released L1 (M)                 |
+      | Inactive | Linked - Released L2            |
+      | Inactive | Linked - Blocked L2             |
+      | Inactive | Linked - Blocked and Freezed L2 |
+      | Inactive | Linked - Blocked and Rejected L2|
+      | Inactive | Blocked L1 (M)                  |
+      | Inactive | Blocked L2                      |
+      | Inactive | Released L2                     |
+      | Inactive | Blocked and Rejected L1 (M)     |
+      | Inactive | Blocked and Rejected L2         |
+      | Inactive | Blocked and Freezed L2          |
