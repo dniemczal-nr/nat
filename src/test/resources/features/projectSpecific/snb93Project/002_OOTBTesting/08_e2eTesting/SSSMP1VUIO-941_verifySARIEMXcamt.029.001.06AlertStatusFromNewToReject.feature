@@ -54,6 +54,8 @@ Feature: SSSMP1VUIO-941 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
       | instructed_reimbursement_agent_name          | InstReimb Branch                 |
       | transaction_reference                        | SSSMP1VUIO-941-INSTRID           |
       | endtoendid                                   | SSSMP1VUIO-941-E2E               |
+      | interbank_settlement_amount                  | 1500.00                          |
+      | interbank_settlement_date                    | 2026-05-18                       |
       | ultimate_debtor_address_ctry                 | OM                               |
       | ultimate_debtor_bic11                        | ULTMDEBTAGT                      |
       | ultimate_debtor_bic6                         | ULTMDE                           |
