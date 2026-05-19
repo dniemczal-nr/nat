@@ -42,8 +42,8 @@ Feature: 05 TF Alert HO Workflows - 004 - Assign a new TF alert
       | Investigation Needed |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_01
   Scenario Outline: Testing Assign action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I click on menu button
@@ -67,8 +67,8 @@ Feature: 05 TF Alert HO Workflows - 004 - Assign a new TF alert
       | user                        |
       | 0101800_tf_l1_analyst_maker |
 
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full
-    @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_full_01
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_01
   Scenario Outline: Checking if user without enough permissions cannot perform TF alert assignment
     When I log into NetReveal as "<user>"
     And I click on menu button

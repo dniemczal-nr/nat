@@ -28,12 +28,12 @@ Feature: 05 TF Alert HO Workflows - 10 - Request Info Sanctions on any active TF
     Then I assert that Alert status is "Pending RFI"
     And I assert that Workflow completion success message is visible on Alert Details Page
     And I assert audit log contains the following entries
-      | Test comment       |
-      | Request Info Sanctions          |
+      | Test comment                |
+      | Request Info Sanctions      |
       | 0101800TF L1 Analyst Maker  |
-      | <status>        |
-      | Pending RFI          |
-      | Further Information Required                |
+      | <status>                    |
+      | Pending RFI                 |
+      | Further Information Required|
 
     Examples:
       | user                                 | status                 |

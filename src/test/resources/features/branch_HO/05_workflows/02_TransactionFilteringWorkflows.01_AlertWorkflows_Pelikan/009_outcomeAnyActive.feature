@@ -71,34 +71,12 @@ Feature: 05 TF Alert HO Workflows - 009 - Outcome on any active TF alert
       | 0101800_tf_l1_analyst_maker    | New                               |
       | 0101800_tf_l1_analyst_checker  | Assigned                          |
       | 0101800_tf_l1_supervisor       | Pending RFI                       |
-   #   | 0101800_tf_l2_fiuac_ho_maker   | Pending Review L3 (C) (FL 2)      |
-     # | 0101800_tf_l2_fiuac_ho_checker | Stop Investigation AMLO From L1   |
-     # | 0101800_tf_l1_analyst_maker    | Stop Investigation L3             |
-     # | 0101800_tf_l1_analyst_checker  | Pending L3 From L1                |
       | 0101800_tf_l1_supervisor       | Release Proposed L2 (M)           |
-     # | 0101800_tf_l2_fiuac_ho_maker   | Under Investigation L1            |
       | 0101800_tf_l2_fiuac_ho_checker | Linked                            |
       | 0101800_tf_l1_analyst_maker    | QA Review (WLM TF)                |
       | 0101800_tf_l1_analyst_checker  | QA Review (WLM TF) (M)            |
-    #  | 0101800_tf_l1_supervisor       | QA Review (WLM TF) (AMLO)         |
       | 0101800_tf_l2_fiuac_ho_maker   | QA Review (WLM TF) (L2)           |
-   #   | 0101800_tf_l2_fiuac_ho_checker | QA Review (WLM TF) (L3)           |
-     # | 0101800_tf_l1_analyst_maker    | QA Review (WLM TF) (L3 From L1)   |
       | 0101800_tf_qa_team             | To Be Escalated To L2             |
-   #   | 0101800_tf_l1_supervisor       | To Be Escalated From L1 To L3     |
-    #   | 0101800_tf_l2_fiuac_ho_maker   | To Be Escalated To L2 (S)         |
       | 0101800_tf_l2_fiuac_ho_checker | Under Investigation L2            |
-     # | 0101800_tf_l1_supervisor       | Under Investigation L3 From L1    |
-    #  | 0101800_tf_l2_fiuac_ho_maker   | Under Investigation L3 (M) (FL 2) |
-    #  | 0101800_tf_l2_fiuac_ho_checker | Under Investigation AMLO From L1  |
-   #   | 0101800_tf_l1_analyst_maker    | Under Investigation AMLO L3       |
-    #  | 0101800_tf_l1_analyst_checker  | False Positive                    |
-     # | 0101800_tf_l1_supervisor       | False Positive L3 From L1         |
-     # | 0101800_tf_l2_fiuac_ho_maker   | False Positive L3 (M) (FL 2)      |
-      #| 0101800_tf_l2_fiuac_ho_checker | Possible True Hit                 |
-    #  | 0101800_tf_l1_analyst_maker    | Possible True Hit L3 From L1      |
-    #  | 0101800_tf_l1_analyst_checker  | Possible True Hit L3 (M)          |
       | 0101800_tf_l1_supervisor       | Block Proposed L2 (M)             |
       | 0101800_tf_qa_team             | Block Investigation L2            |
-      # | 0101800_tf_l2_fiuac_ho_maker   | Stop Proposed L2 (C)              |
-   #    | 0101800_tf_l2_fiuac_ho_checker | To Be Escalated To L3             |
