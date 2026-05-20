@@ -59,6 +59,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
+    And I put value from "alertID" into field at "//*[@id='VMEIM_AlertsSearch__VMEIM_SearchAlertId']"
     And I am providing and submitting a search criteria on All Alerts:
       | field                | value             |
       | Created Between/From | 01/01/2015        |
@@ -131,6 +132,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
+    And I put value from "alertID" into field at "//*[@id='VMEIM_AlertsSearch__VMEIM_SearchAlertId']"
     And I am providing and submitting a search criteria on All Alerts:
       | field                | value             |
       | Created Between/From | 01/01/2015        |
@@ -168,7 +170,6 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
-    And I wait for end of the processing
     And I put value from "alertID" into field at "//*[@id='VMEIM_AlertsSearch__VMEIM_SearchAlertId']"
     #And I am providing and submitting a search criteria on All Alerts:
     #  | field                | value               |
@@ -198,6 +199,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
+    And I put value from "alertID" into field at "//*[@id='VMEIM_AlertsSearch__VMEIM_SearchAlertId']"
     And I am providing and submitting a search criteria on All Alerts:
       | field                | value             |
       | Created Between/From | 01/01/2015        |
@@ -242,7 +244,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
     #And I select the first available alert on All Alerts Page
-    And I click on element with XPath: "(//table[@id='VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
+    And I click on element with XPath: "(//table[@id='VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//a[contains(@href,'screen/view.do')])[1]"
 	And I wait here for: "3" seconds
     And I hove over Key Actions button
     And I click button with label: "VMWLM_uAssign_NewAssigned"
@@ -294,7 +296,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
     #And I select the first available alert on All Alerts Page
-    And I click on element with XPath: "(//table[@id='VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
+    And I click on element with XPath: "(//table[@id='VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//a[contains(@href,'screen/view.do')])[1]"
 	And I wait here for: "3" seconds
     And I hove over Key Actions button
     And I click button with label: "VMWLM__uQAReview"
@@ -329,7 +331,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
     #And I select the first available alert on All Alerts Page
-    And I click on element with XPath: "(//table[@id='VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
+    And I click on element with XPath: "(//table[@id='VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//a[contains(@href,'screen/view.do')])[1]"
 	And I wait here for: "3" seconds
     And I hove over Key Actions button
     And I click button with label: "VMWLM_uAssign_NewAssigned"
@@ -373,7 +375,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
     #And I select the first available alert on All Alerts Page
-    And I click on element with XPath: "(//table[@id='VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
+    And I click on element with XPath: "(//table[@id='VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//a[contains(@href,'screen/view.do')])[1]"
 	And I wait here for: "3" seconds
     And I hove over Key Actions button
     And I click button with label: "VMWLM_uAssign_NewAssigned"
@@ -415,7 +417,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
     #And I select the first available alert on All Alerts Page
-    And I click on element with XPath: "(//table[@id='VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
+    And I click on element with XPath: "(//table[@id='VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//a[contains(@href,'screen/view.do')])[1]"
 	And I wait here for: "3" seconds
     And I hove over Key Actions button
     And I click button with label: "VMWLM__uQAReview"
@@ -449,7 +451,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
     #And I select the first available alert on All Alerts Page
-    And I click on element with XPath: "(//table[@id='VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
+    And I click on element with XPath: "(//table[@id='VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//a[contains(@href,'screen/view.do')])[1]"
 	And I wait here for: "3" seconds
     And I hove over Key Actions button
     And I click button with label: "VMWLM__uQAReview"
@@ -483,7 +485,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
     #And I select the first available alert on All Alerts Page
-    And I click on element with XPath: "(//table[@id='VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
+    And I click on element with XPath: "(//table[@id='VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//a[contains(@href,'screen/view.do')])[1]"
 	And I wait here for: "3" seconds
     And I hove over Key Actions button
     And I wait here for: "2" seconds
@@ -518,7 +520,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
     #And I select the first available alert on All Alerts Page
-    And I click on element with XPath: "(//table[@id='VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
+    And I click on element with XPath: "(//table[@id='VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//a[contains(@href,'screen/view.do')])[1]"
 	And I wait here for: "3" seconds
     And I hove over Key Actions button
     And I click button with label: "VMWLM__uQAReview"
