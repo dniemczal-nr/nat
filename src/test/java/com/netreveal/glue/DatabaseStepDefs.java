@@ -9,6 +9,7 @@ import io.cucumber.java.en.When;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -450,8 +451,91 @@ public class DatabaseStepDefs {
         CommonDataHolder.getInstance().setOrgunits(orgunitHashSet);
     }
 
-    @When("I save the current timestamp from the database")
-    public void iSaveTheCurrentTimestampFromTheDatabase() {
-        CommonDataHolder.getInstance().setCurrentTimestmap(databaseDataHandler.getCurrentDatabaseTimestamp());
+    @Then("^I assert that \"(.*)\" has value \"(.*)\" in column \"(.*)\" in CUSTOMERS table$")
+    public void iAssertThatColumnContainValueCustomers(String customer, String value, String column) {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = String.format("SELECT %s FROM CUSTOMERS WHERE CUSTOMER_ID like '%s%%'", column, customer);
+        System.out.println(query);
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, column);
+        assertThat(result).contains(value);
     }
+
+    @Then("^I assert that \"(.*)\" has value \"(.*)\" in column \"(.*)\" in ACCOUNTS table$")
+    public void iAssertThatColumnContainValueAccounts(String account, String value, String column) {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = String.format("SELECT %s FROM ACCOUNTS WHERE ACCOUNT_ID like '%s%%'", column, account);
+        System.out.println(query);
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, column);
+        if ("SYSDATE".equalsIgnoreCase(value)) {
+            String datePart = result.substring(0, 10);
+            LocalDate dbDate = LocalDate.parse(datePart);
+            LocalDate today = LocalDate.now();
+            if (!dbDate.equals(today)) {
+                throw new AssertionError(
+                        String.format(
+                                "Expected %s to be today's date (%s) but was %s", column, today, dbDate));
+            }
+        } else if ("EMPTY".equalsIgnoreCase(value)) {
+            if (result != null && !result.trim().isEmpty()) {
+                throw new AssertionError(
+                        String.format("Expected %s to be empty but was '%s'", column, result));
+            }
+        } else {
+            assertThat(result).contains(value);
+        }
+    }
+
+    @Then("^I assert that record with \"(.*)\" in column \"(.*)\" has value \"(.*)\" in column \"(.*)\" in \"(.*)\" table$")
+    public void iAssertThatColumnContainValueInTable(String keyValue, String keyColumn, String expectedValue, String column, String table) {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = String.format("SELECT %s FROM %s WHERE %s like '%s%%'", column, table, keyColumn, keyValue);
+        System.out.println(query);
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, column);
+        if ("SYSDATE".equalsIgnoreCase(expectedValue)) {
+            if (result == null || result.trim().isEmpty()) {
+                throw new AssertionError(String.format("Expected %s to have SYSDATE but was null/empty", column));
+            }
+            String datePart = result.substring(0, 10);
+            LocalDate dbDate = LocalDate.parse(datePart);
+            LocalDate today = LocalDate.now();
+            if (!dbDate.equals(today)) {
+                throw new AssertionError(
+                        String.format("Expected %s to be today's date (%s) but was %s", column, today, dbDate)
+                );
+            }
+        } else if ("EMPTY".equalsIgnoreCase(expectedValue)) {
+            if (result != null && !result.trim().isEmpty()) {
+                throw new AssertionError(
+                        String.format("Expected %s to be empty but was '%s'", column, result));
+            }
+        } else {
+            assertThat(result).contains(expectedValue);
+        }
+    }
+
+    @Given("^The \"(.*)\" is present in \"(.*)\" column in  \"(.*)\" table")
+    public void theValueIsPresentInTable(String value, String column, String table) throws Exception {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = String.format("select count(1) as valueCount from %s where %s like '%s%%'", table, column, value);
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "valueCount");
+        System.out.println(query);
+        if (!result.equalsIgnoreCase("1")) {
+            throw new Exception(
+                    String.format(
+                            "Expected exactly 1 record for value '%s' in column '%s' in table '%s', but got %s", value, column, table, result));
+        }
+
+    }
+
+    @Given("^The \"(.*)\" is not present in \"(.*)\" column in \"(.*)\" table$")
+    public void theRecordIsNotPresentInAnyTable(String keyValue, String keyColumn, String table) throws Exception {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = String.format("select count(1) as valueCount from %s where %s like '%s%%'", table, keyColumn, keyValue);
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "valueCount");
+        System.out.println(query);
+        if (!result.equalsIgnoreCase("0")) {
+            throw (new Exception("Value exist in db!"));
+        }
+    }
+
 }
