@@ -27,6 +27,7 @@ Feature: SSSMP1VUIO-1927-Check if all users can access Data Source fields
       | SARIE              | AT_DATASOURCE_ID    |
       | SWIFT              | AT_DATASOURCE_ID    |
       | SarieMX            | AT_DATASOURCE_ID    |
+    Then I am logging out
 
 #MY ALERTS SCREEN - Testing
     And I am on Main Menu
@@ -42,6 +43,7 @@ Feature: SSSMP1VUIO-1927-Check if all users can access Data Source fields
       | SARIE              | AT_DATASOURCE_ID    |
       | SWIFT              | AT_DATASOURCE_ID    |
       | SarieMX            | AT_DATASOURCE_ID    |
+    Then I am logging out
 
     Examples:
       | users                      |
@@ -89,3 +91,4 @@ Feature: SSSMP1VUIO-1927-Check if all users can access Data Source fields
 #Steps below are checking if Interactive Filtering works for this field and if there is a value visible
     And I filter results by "Data source" column with "GenericTransaction" value
     Then I see any value in field: "AT_DATASOURCE_ID" in row: "1" in section: "SNB_WLM_Query_AlertsSearchResults_interactiveListTable_wrapper"
+    Then I am logging out
