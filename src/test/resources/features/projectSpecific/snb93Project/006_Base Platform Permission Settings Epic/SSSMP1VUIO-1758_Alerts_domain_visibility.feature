@@ -22,6 +22,7 @@ Feature: SSSMP1VUIO-1758-Groups and their access to Domains for Alerts
     And I see only following values in dropdown field
       | VALUE    | DROPDOWN FIELD NAME |
       | <Domain> | DOMAIN_ID           |
+    Then I am logging out
 
     Examples:
       | users                    | Domain             |
@@ -31,7 +32,7 @@ Feature: SSSMP1VUIO-1758-Groups and their access to Domains for Alerts
       | payment_ops_investigator | Payment Operations |
       | ssu_supervisor           | SSU                |
       | ssu_investigator         | SSU                |
-    Then I am logging out
+
 
 
   Scenario Outline: Testing compliance groups that have access to 3 domains
