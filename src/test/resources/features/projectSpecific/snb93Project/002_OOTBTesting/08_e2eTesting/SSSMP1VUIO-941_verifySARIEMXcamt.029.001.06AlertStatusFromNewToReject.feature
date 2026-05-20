@@ -99,6 +99,8 @@ Feature: SSSMP1VUIO-941 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
             | original_debtor_name                         | Orig Debtor Contact Name         |
             | original_debtor_name                         | Orig Debtor Agent FinInst        |
             | original_debtor_name                         | Orig Debtor Agent Branch         |
+            | interbank_settlement_amount                  | 1500.00                          |
+            | interbank_settlement_date                    | 2026-05-18                       |
             | other_field_values                           | ORIGINAL-GRP-ID-123              |
             | other_field_values                           | SAR                              |
             | other_field_values                           | INSTRID123                       |
