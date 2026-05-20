@@ -27,8 +27,6 @@ Feature: SSSMP1VUIO-1927-Check if all users can access Data Source fields
       | SARIE              | AT_DATASOURCE_ID    |
       | SWIFT              | AT_DATASOURCE_ID    |
       | SarieMX            | AT_DATASOURCE_ID    |
-    Then I am logging out
-
 #MY ALERTS SCREEN - Testing
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
