@@ -71,6 +71,7 @@ Feature: SSSMP1VUIO-1927-Check if all users can access Data Source fields
       | prescreening_supervisor    |
       | fraud_investigator         |
       | fraud_supervisor           |
+      | payment_operations_aml_ssu_query_user |
 
 
   Scenario: Test for Query Team User
