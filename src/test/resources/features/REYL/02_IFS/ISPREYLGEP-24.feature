@@ -4,7 +4,7 @@
 @REYL_IFS
 
 
-Feature: Customers meeting details validation
+Feature: Account meeting details validation
 
   Background:
     Given I open NetReveal Environment
