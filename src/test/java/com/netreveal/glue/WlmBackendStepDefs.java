@@ -6,7 +6,7 @@ import com.netreveal.support.WlmBackendSupport;
 import com.util.Constants;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.junit.jupiter.api.Assertions;
+import org.testng.Assert;
 
 import java.util.List;
 
@@ -62,7 +62,7 @@ public final class WlmBackendStepDefs {
             }
             waits.waitForSeconds("1");
         }
-        Assertions.assertTrue(increased, String.format(
+        Assert.assertTrue(increased, String.format(
                 "The number of successful batches has not increased by at least %s within %d seconds.",
                 numberOfBatches, timeoutSeconds
         ));

@@ -60,6 +60,7 @@ nbactions.xml
 
 # Other things #
 ################
+*.bak
 ajcore.*.txt
 test-output/
 logs/
