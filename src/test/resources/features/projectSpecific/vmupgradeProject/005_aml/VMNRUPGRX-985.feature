@@ -236,7 +236,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field                | value      |
-      | Created Between/From | 01/01/2015 |
+      | Created Between/From | 01/01/2025 |
       | Active/Inactive      | Active     |
       | Status               | New        |
       |	Source				 | Batch	  |
@@ -288,7 +288,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field                | value      |
-      | Created Between/From | 01/01/2015 |
+      | Created Between/From | 01/01/2025 |
       | Active/Inactive      | Inactive   |
       | Status               | Disproved  |
       |	Source				 | Batch	  |
@@ -323,7 +323,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field                | value      |
-      | Created Between/From | 01/01/2015 |
+      | Created Between/From | 01/01/2025 |
       | Active/Inactive      | Active     |
       | Status               | New        |
       |	Source				 | Batch	  |
@@ -367,7 +367,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field                | value      |
-      | Created Between/From | 01/01/2015 |
+      | Created Between/From | 01/01/2025 |
       | Active/Inactive      | Active     |
       | Status               | New        |
       | Source               | Batch      |
@@ -409,7 +409,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field                | value                    |
-      | Created Between/From | 01/01/2015               |
+      | Created Between/From | 01/01/2025               |
       | Active/Inactive      | Inactive                 |
       | Status               | True - Inside PEP Policy |
       | Source               | Batch      				|
@@ -444,7 +444,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field                | value                     |
-      | Created Between/From | 01/01/2015                |
+      | Created Between/From | 01/01/2025                |
       | Active/Inactive      | Inactive                  |
       | Status               | True - Outside PEP Policy |
       | Source               | Batch      				 |
@@ -478,7 +478,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field                | value           |
-      | Created Between/From | 01/01/2015      |
+      | Created Between/From | 01/01/2025      |
       | Active/Inactive      | Inactive        |
       | Status               | True - Sanction |
       | Source               | Batch      	   |
@@ -514,7 +514,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field                | value      |
-      | Created Between/From | 01/01/2015 |
+      | Created Between/From | 01/01/2025 |
       | Active/Inactive      | Inactive   |
       | Status               | True - OWL |
       | Source               | Batch      |
