@@ -226,7 +226,7 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
             logger.info("Total messages SENT: {}", counter);
 
         } catch (Exception e) {
-            logger.error("Error while sending ISP batch messages", e);
+            logger.error("Error while sending ISP JSON messages", e);
             throw new RuntimeException(e);
         }
     }

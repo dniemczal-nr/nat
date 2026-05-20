@@ -3,7 +3,7 @@
 @ISPT3_branch_HO_01_background
 @ISPT3_branch_HO_01_background_01_07
 
-Feature: ISP JSON batch processing
+Feature: 01 Background - 07 - Send ISP JSON messages and validate processing results
 
   Background:
     Given I open NetReveal Environment
