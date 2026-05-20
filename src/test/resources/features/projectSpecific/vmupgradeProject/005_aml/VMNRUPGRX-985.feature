@@ -489,7 +489,8 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
 	And I wait here for: "3" seconds
     And I hove over Key Actions button
     And I wait here for: "2" seconds
-    And I click button with label: "QA Review"
+    #And I click button with label: "QA Review"
+    And I click button with label: "VMWLM__uQAReview"
     And I click button with label: "Save"
     Then I should see message: "CFG-10059 - There were validation errors, see below."
     And I should see message: "CFG-10021 - Comment is mandatory."
