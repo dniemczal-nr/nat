@@ -34,9 +34,10 @@ Feature: 05 TF Alert HO Workflows - 08 - Assign (no status change) on any active
       | Investigation Needed        |
 
     Examples:
-      | user                            | fromStatus                | toStatus|
-      | 0101800_tf_l1_analyst_maker     | New                       | Assigned|
-      | 0101800_tf_l1_analyst_maker     | Assigned                  | Assigned|
-      | 0101800_tf_l1_analyst_maker     | QA Review                 | QA Review|
+      | user                            | fromStatus                | toStatus   |
+      | 0101800_tf_l1_analyst_maker     | New                       | Assigned   |
+      | 0101800_tf_l1_analyst_maker     | Assigned                  | Assigned   |
+      | 0101800_tf_l1_analyst_maker     | QA Review                 | QA Review  |
+      | 0101800_tf_l1_analyst_maker     | Pending RFI               | Pending RFI|
 
 

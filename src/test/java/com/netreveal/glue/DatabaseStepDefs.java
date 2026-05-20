@@ -9,7 +9,6 @@ import io.cucumber.java.en.When;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -21,8 +20,6 @@ public class DatabaseStepDefs {
     private ScenarioDataContainer scenarioDataContainer;
     private DatabaseDataHandler databaseDataHandler;
     private TestDataHandler testDataHandler;
-    private ArrayList<String> entityKeyNumList;
-    private ArrayList<String> statusCodes;
 
     @Given("I get and store NetReveal users data from DB")
     public void iGetAndStoreNetRevealUsersDataFromDb() {
@@ -62,7 +59,7 @@ public class DatabaseStepDefs {
     }
 
     @When("I get from DB and store list of alerts that have been generated on date of last QA build"
-            + " from CUSTOMERS file {string}")
+          + " from CUSTOMERS file {string}")
     public void iGetFromDbAndStoreListOfAlertsThatHaveBeenGeneratedOnFromCustomersFile() {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         testDataHandler = new TestDataHandler();
@@ -133,8 +130,10 @@ public class DatabaseStepDefs {
         }
     }
 
-    @Then("^I wait to have number of deleted delta signals increased by \"([^\"]*)\" than stored for \"([^\"]*)\" seconds$")
-    public void iWaitToHaveIncreasedNumberOfDeletedDeltaScreeningSignalsThanStoredForSeconds(String numberOfSignals, String sSeconds) throws Exception {
+    @Then("^I wait to have number of deleted delta signals increased by \"([^\"]*)\" than stored for \"([^\"]*)\" " +
+          "seconds$")
+    public void iWaitToHaveIncreasedNumberOfDeletedDeltaScreeningSignalsThanStoredForSeconds(String numberOfSignals,
+                                                                                             String sSeconds) throws Exception {
         Waits waits = new Waits();
         int seconds = Integer.parseInt(sSeconds);
         String query = """
@@ -145,20 +144,23 @@ public class DatabaseStepDefs {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         final int previousSignals = CommonDataHolder.getInstance().getNumberOfSignals();
         final int signalsIncrement = Integer.parseInt(numberOfSignals);
-        int signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
+        int signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"
+        ));
         boolean isFinished = signals == previousSignals + signalsIncrement;
         for (int i = 0; i < seconds && !isFinished; i += 30) {
             waits.waitForSeconds("30");
             databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler(); // This part is getting re-initialized
             // Because the database connection is closed after each query
-            signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
+            signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"
+            ));
             isFinished = signals == previousSignals + signalsIncrement;
         }
         if (isFinished) {
             logger.info("The WLM delta signals have been deleted.");
             logger.info("Number of signals: " + signalsIncrement);
         } else {
-            logger.warn("The WLM delta signals have not been deleted, or something went wrong. Marking the feature as failed");
+            logger.warn("The WLM delta signals have not been deleted, or something went wrong. Marking the feature as" +
+                        " failed");
             throw new Exception("Number of deleted WLM calendar signals has not increased.");
         }
     }
@@ -448,5 +450,68 @@ public class DatabaseStepDefs {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         HashSet<Orgunit> orgunitHashSet = databaseDataHandler.getOrgunits();
         CommonDataHolder.getInstance().setOrgunits(orgunitHashSet);
+    }
+
+
+    @When("^I update workflow statuses to \"([^\"]*)\" for datasource \"([^\"]*)\"$")
+    public void iUpdateWorkflowStatusesForDatasource(String status, String datasource) {
+        String statusActive = StatusInformationHelper.getStatusActiveFlag(status);
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+
+        String oneBlock = """
+                DECLARE
+                  TYPE t_keys IS TABLE OF alert_header.alert_key%%TYPE INDEX BY PLS_INTEGER;
+                  v_keys      t_keys;
+                
+                  v_status_id workflow_statuses.id%%TYPE;
+                  v_reason_id workflow_action_reasons.id%%TYPE;
+                BEGIN
+                  SELECT id INTO v_status_id
+                    FROM workflow_statuses
+                   WHERE code = '%1$s'
+                     AND deleted = 'N';
+                
+                  SELECT id INTO v_reason_id
+                    FROM workflow_action_reasons
+                   WHERE code = 'SRV001';
+                
+                  UPDATE alert_header ah
+                     SET ah.ww_status_id = v_status_id,
+                         ah.ww_status_code = '%1$s',
+                         ah.ww_latest_action_reason_id = v_reason_id,
+                         ah.ww_status_active_flag = '%2$s'
+                   WHERE ah.alert_key IN (
+                     SELECT alert_key
+                       FROM (
+                         SELECT ah2.alert_key
+                           FROM alert_header ah2
+                           JOIN transaction_worklist tw
+                             ON tw.alert_key = ah2.alert_key
+                          WHERE tw.at_datasource_name = '%3$s'
+                            AND ah2.ww_status_code = 'S_EIM_AL_004'
+                          ORDER BY ah2.alert_key
+                       )
+                      WHERE ROWNUM <= 20
+                   )
+                  RETURNING ah.alert_key BULK COLLECT INTO v_keys;
+                
+                  IF v_keys.COUNT > 0 THEN
+                    FORALL i IN 1 .. v_keys.COUNT
+                      UPDATE workflow_workitem wwi
+                         SET wwi.status_id = v_status_id,
+                             wwi.status_code = '%1$s',
+                             wwi.latest_action_reason_id = v_reason_id
+                       WHERE wwi.entity_name = 'WL Alert'
+                         AND wwi.entity_key_num = v_keys(i);
+                
+                    FORALL i IN 1 .. v_keys.COUNT
+                      UPDATE alert_reasons ar
+                         SET ar.reason_outcome_id = 'R_WLM_WL_200'
+                       WHERE ar.alert_key = v_keys(i);
+                  END IF;
+                END;
+                """.formatted(status, statusActive, datasource);
+
+        databaseDataHandler.executeUpdateStatementAndCommit(oneBlock);
     }
 }
