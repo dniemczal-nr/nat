@@ -2,6 +2,7 @@ package com.netreveal.pages;
 
 import com.frameworkium.core.ui.pages.*;
 import com.netreveal.support.*;
+import com.netreveal.support.pages.MenuItemHelper.MenuItemsSnapshot;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.*;
 
@@ -221,5 +222,41 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
             logger.info("No element: " + submenuText);
         }
         return toReturn;
+    }
+
+    @SuppressWarnings("unchecked")
+    public MenuItemsSnapshot getMenuItemsSnapshot() {
+        // Single JS invocation traverses the whole nav tree and returns two flat lists:
+        //   result[0] – all submenu paths  (nodes with <span> children)
+        //   result[1] – all leaf-item paths (nodes with <a>  children)
+        // Each path is the full "A->B->C" string so hierarchy is preserved.
+        String script =
+                "function getPaths(el, prefix) {"
+                + "  var subs = [], items = [];"
+                + "  var lis = el.querySelectorAll(':scope > div > ul > li');"
+                + "  lis.forEach(function(li) {"
+                + "    var span = li.querySelector(':scope > span');"
+                + "    var a    = li.querySelector(':scope > a');"
+                + "    if (span) {"
+                + "      var p = (prefix ? prefix + '->' : '') + span.textContent.trim();"
+                + "      subs.push(p);"
+                + "      var r = getPaths(li, p);"
+                + "      subs  = subs.concat(r[0]);"
+                + "      items = items.concat(r[1]);"
+                + "    } else if (a) {"
+                + "      items.push((prefix ? prefix + '->' : '') + a.textContent.trim());"
+                + "    }"
+                + "  });"
+                + "  return [subs, items];"
+                + "}"
+                + "return getPaths(arguments[0], '');";
+
+        List<List<String>> result = (List<List<String>>) ((JavascriptExecutor) driver).executeScript(script, navigationMenu);
+
+        Set<String> submenusSet = new HashSet<>(result.get(0));
+        Set<String> itemsSet    = new HashSet<>(result.get(1));
+
+        logger.debug("[MenuItemsSnapshot] {} submenus, {} leaf items captured", submenusSet.size(), itemsSet.size());
+        return new MenuItemsSnapshot(submenusSet, itemsSet);
     }
 }

@@ -8,6 +8,7 @@ import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Waits;
 import com.netreveal.support.helperRecords.NrMenuItem;
 import com.netreveal.support.pages.MenuItemHelper;
+import com.netreveal.support.pages.MenuItemHelper.MenuItemsSnapshot;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -189,9 +190,13 @@ public class StepDefs {
         MenuItemHelper menuHelper = MenuItemHelper.initMenuItemHelper();
         CommonNetRevealPage commonPage = CommonNetRevealPage.initCommonNetRevealPage();
 
-        // Run BOTH checks fully before asserting - collect all failures
-        List<String> missingItems     = menuHelper.findMissingItems(commonPage, expectedMenuItems);
-        List<String> unexpectedItems  = menuHelper.findUnexpectedItems(commonPage, unexpectedMenuItems);
+        // Capture the ENTIRE menu structure in ONE JavaScript call.
+        // All subsequent checks are pure in-memory lookups – no more WebDriver
+        // round-trips per item and no implicit-wait timeouts for absent items.
+        MenuItemsSnapshot snapshot = commonPage.getMenuItemsSnapshot();
+
+        List<String> missingItems    = menuHelper.findMissingItems(snapshot, expectedMenuItems);
+        List<String> unexpectedItems = menuHelper.findUnexpectedItems(snapshot, unexpectedMenuItems);
 
         boolean passed = missingItems.isEmpty() && unexpectedItems.isEmpty();
 
