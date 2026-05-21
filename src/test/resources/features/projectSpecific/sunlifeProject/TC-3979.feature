@@ -5,6 +5,7 @@
 @NetRevealLogin
 @TC_3979
 @SunlifeRegression
+@PK_Test
 
 Feature: Validation of Test Cases for Rule 135491 - Field: str.transaction.completingActions.beneficiaries.personDetails.address.unitNumber
 
@@ -22,23 +23,20 @@ Feature: Validation of Test Cases for Rule 135491 - Field: str.transaction.compl
     Then I assert that the title of the page contains: "STR Disclosures Home"
     And I click on edit disclosure action button related to case id: "C260101115" on Fintrac STR Home Page
     And I click on link with text: "Transaction Information"
-    And I wait here for: "15" seconds
-    And I click on element with XPath: "//tr [contains (@id, 'OPE_SLCSI04_SLF0200038')] /td[contains (@class,' EDIT_IMG_SRC')]/a"
+    And I wait for end of the processing
+    And I click on Edit Transaction 4 linked to Disclosure
     And I click on link with text: "Completing Action"
     And I click on Edit for Completing Action
-    #Edit Beneficiary Details - I get the 'Element not found for XPath: //td [contains (@class, 'cell_DSTR_Edit_Txn_CompleteAction')] /a' even though the element is being pressed
-    And I click on element with XPath: "//td [contains (@class, 'cell_DSTR_Edit_Txn_CompleteAction')] /a"
-    And I click on element with XPath: "//td [contains (@class, 'cell_DSTR_Edit_Conductor_1')] /a"
+    And I click on Edit for Beneficiary Info
+    And I clear input text field with name: "UNSTRUCTURED_ADDRESS"
     And I clear input text field with name: "HOUSE_NUM"
     And I clear input text field with name: "STREET_ADDRESS"
     And I clear input text field with name: "CITY"
-    And I clear input text field with name: "DISTRICT"
     And I clear input text field with name: "POSTAL_CODE"
-    And I clear input text field with name: "PROVINCE_STATE_NAME"
-    #Unit number field is a numeric field and step with text field can not be executed, needs to be reviewed in case of future failure
     And I enter value: "Lorem ipsum" to text field: "UNIT_NUM"
     And I click button with label: "Validate and Save"
     Then I see warning containing message: "CFG-10059 - There were validation errors, see below."
+    And I see warning containing message: "CFG-10027 - Unit Number exceeds maximum length of 10."
     And I wait here for: "5" seconds
     When I am logging out
     Then I assert that I am on the NetReveal LoginPage

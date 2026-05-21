@@ -5,6 +5,7 @@
 @NetRevealLogin
 @TC_3963
 @SunlifeRegression
+@PK_Test
 
 Feature: Validation of Test Cases for Rule 135840 - Field: str.transaction.completingActions.beneficiaries.entityDetails.telephoneNumber
 
@@ -23,12 +24,11 @@ Feature: Validation of Test Cases for Rule 135840 - Field: str.transaction.compl
     When I click on next page button
     And I click on edit disclosure action button related to case id: "C260101103" on Fintrac STR Home Page
     And I click on link with text: "Transaction Information"
-    And I wait here for: "30" seconds
-    And I click on element with XPath: "//tr [contains (@id, 'OPE_SLCSI04_SLF0200038')] /td[contains (@class,' EDIT_IMG_SRC')]/a"
+    And I wait for end of the processing
+    And I click on Edit Transaction 4 linked to Disclosure
     And I click on link with text: "Completing Action"
     And I click on Edit for Completing Action
-    #Edit Beneficiary Details
-    And I click on element with XPath: "//td [contains (@class, 'cell_DSTR_Edit_Conductor_1')] /a"
+    And I click on Edit for Beneficiary Info
     And I enter value: "!@#$%^&*()" to text field: "PHONE_NUM"
     And I click button with label: "Validate and Save"
     Then I see warning containing message: "CFG-10059 - There were validation errors, see below."

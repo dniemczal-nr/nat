@@ -5,6 +5,7 @@
 @NetRevealLogin
 @TC_3957
 @SunlifeRegression
+@PK_Test
 
 Feature: Validation of Test Cases for Rule 136011 - Field: str.transaction.completingActions.beneficiaries.entityDetails.authorizedPersons.surname
 
@@ -23,15 +24,15 @@ Feature: Validation of Test Cases for Rule 136011 - Field: str.transaction.compl
     When I click on next page button
     And I click on edit disclosure action button related to case id: "C260101103" on Fintrac STR Home Page
     And I click on link with text: "Transaction Information"
-    And I wait here for: "15" seconds
-    And I click on element with XPath: "//tr [contains (@id, 'OPE_SLCSI04_SLF0200038')] /td[contains (@class,' EDIT_IMG_SRC')]/a"
+    And I wait for end of the processing
+    And I click on Edit Transaction 4 linked to Disclosure
     And I click on link with text: "Completing Action"
     And I click on Edit for Completing Action
     #Edit Beneficiary Details
-    And I click on element with XPath: "//td [contains (@class, 'cell_DSTR_Edit_Conductor_1')] /a"
+    And I click on Edit for Beneficiary Info
     And I click on link with text: "Authorized Person"
     #Click on Authorized Person Edit Button
-    And I click on element with XPath: "//a [contains (@id, 'DSTR_CA_Bene_Subject_AuthPersonDSTR_Add_AuthPerson1')]"
+    And I click on Edit for Authorized Person in Complete Action
     And I enter value: "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean ma" to text field: "AP_SURNAME"
     And I click button with label: "Save"
     Then I see warning containing message: "CFG-10059 - There were validation errors, see below."

@@ -5,6 +5,7 @@
 @NetRevealLogin
 @TC_3967
 @SunlifeRegression
+@PK_Test
 
 Feature: Validation of Test Cases for Rule 135521 - Field: str.transaction.completingActions.beneficiaries.personDetails.address.city
 
@@ -20,13 +21,12 @@ Feature: Validation of Test Cases for Rule 135521 - Field: str.transaction.compl
     Then I assert that the title of the page contains: "STR Disclosures Home"
     And I click on edit disclosure action button related to case id: "C260101115" on Fintrac STR Home Page
     And I click on link with text: "Transaction Information"
-    And I wait here for: "15" seconds
-    And I click on element with XPath: "//tr [contains (@id, 'OPE_SLCSI04_SLF0200038')] /td[contains (@class,' EDIT_IMG_SRC')]/a"
+    And I wait for end of the processing
+    And I click on Edit Transaction 4 linked to Disclosure
     And I click on link with text: "Completing Action"
     And I click on Edit for Completing Action
-    #Edit Beneficiary Details - I get the 'Element not found for XPath: //td [contains (@class, 'cell_DSTR_Edit_Txn_CompleteAction')] /a' even though the element is being pressed
-    And I click on element with XPath: "//td [contains (@class, 'cell_DSTR_Edit_Txn_CompleteAction')] /a"
-    And I click on element with XPath: "//td [contains (@class, 'cell_DSTR_Edit_Conductor_1')]"
+    And I click on Edit for Beneficiary Info
+    And I clear input text field with name: "UNSTRUCTURED_ADDRESS"
     And I enter value: "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean ma" to text field: "CITY"
     And I click button with label: "Validate and Save"
     Then I see warning containing message: "CFG-10059 - There were validation errors, see below."

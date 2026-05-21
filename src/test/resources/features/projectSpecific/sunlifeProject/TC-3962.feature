@@ -5,6 +5,7 @@
 @NetRevealLogin
 @TC_3962
 @SunlifeRegression
+@PK_Test
 
 Feature: Validation of Test Cases for Rule 135992 - Field: str.transaction.completingActions.beneficiaries.entityDetails.registrationsIncorporations.jurisdictionOfIssueProvinceStateName
 
@@ -23,16 +24,16 @@ Feature: Validation of Test Cases for Rule 135992 - Field: str.transaction.compl
     When I click on next page button
     And I click on edit disclosure action button related to case id: "C260101103" on Fintrac STR Home Page
     And I click on link with text: "Transaction Information"
-    And I wait here for: "15" seconds
-    And I click on element with XPath: "//tr [contains (@id, 'OPE_SLCSI04_SLF0200038')] /td[contains (@class,' EDIT_IMG_SRC')]/a"
+    And I wait for end of the processing
+    And I click on Edit Transaction 4 linked to Disclosure
     And I click on link with text: "Completing Action"
     And I click on Edit for Completing Action
-    And I click on element with XPath: "//td [contains (@class, 'cell_DSTR_Edit_Conductor_1')] /a"
-    And I click on element with XPath: "//span [contains (@id, 'DSTR_Subject_Identifier_BeneDSTR_Add_New_Identifier_11_spanicon')]"
+    #Edit Beneficiary Details
+    And I click on Edit for Beneficiary Info
+    And I click on Add New Beneficiary Identifier
     And I select value: "Annual report" from dropdown list with name: "IDENTIFIER_TYPE"
     And I enter value: "Lorem ipsum dolor sit ametAenean commodo ligula eget dolor. Aenean ma" to text field: "ISSUE_STATE_NAME"
-    #Clicking on Add new identifier button - couldn't be done with button label
-    And I click on element with XPath: "//span [contains (@id, 'DSTR_Subject_Identifier_Pop_BeneDSTR_AddSubject_Identifier_10_spanicon')]"
+    And I click on Save edited identifier info
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     And I wait here for: "5" seconds
     When I am logging out

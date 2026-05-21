@@ -5,6 +5,7 @@
 @NetRevealLogin
 @TC_3952
 @SunlifeRegression
+@PK_Test
 
 Feature: Validation of Test Cases for Rule 135831 - Field: str.transaction.completingActions.beneficiaries.entityDetails.address.unstructured
 
@@ -23,16 +24,16 @@ Feature: Validation of Test Cases for Rule 135831 - Field: str.transaction.compl
     When I click on next page button
     And I click on edit disclosure action button related to case id: "C260101103" on Fintrac STR Home Page
     And I click on link with text: "Transaction Information"
-    And I wait here for: "30" seconds
-    And I click on element with XPath: "//tr [contains (@id, 'OPE_SLCSI04_SLF0200038')] /td[contains (@class,' EDIT_IMG_SRC')]/a"
+    And I wait for end of the processing
+    And I click on Edit Transaction 4 linked to Disclosure
     And I click on link with text: "Completing Action"
     And I click on Edit for Completing Action
-    #Edit Beneficiary Details
-    And I click on element with XPath: "//td [contains (@class, 'cell_DSTR_Edit_Conductor_1')] /a"
+    And I click on Edit for Beneficiary Info
     And I clear input text field with name: "HOUSE_NUM"
     And I clear input text field with name: "STREET_ADDRESS"
     And I clear input text field with name: "CITY"
     And I clear input text field with name: "POSTAL_CODE"
+    And I clear input text field with name: "SUB_PROVINCE"
     And I select value: "No" from dropdown list with name: "ENTITY_REG_CORP"
     And I click button with label: "Validate and Save"
     And I see success containing message: "CFG-20009 - Workflow action completed."
