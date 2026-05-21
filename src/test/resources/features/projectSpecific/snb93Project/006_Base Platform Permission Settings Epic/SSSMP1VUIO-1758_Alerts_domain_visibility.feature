@@ -22,6 +22,7 @@ Feature: SSSMP1VUIO-1758-Groups and their access to Domains for Alerts
     And I see only following values in dropdown field
       | VALUE    | DROPDOWN FIELD NAME |
       | <Domain> | DOMAIN_ID           |
+    Then I am logging out
 
     Examples:
       | users                    | Domain             |
@@ -31,7 +32,6 @@ Feature: SSSMP1VUIO-1758-Groups and their access to Domains for Alerts
       | payment_ops_investigator | Payment Operations |
       | ssu_supervisor           | SSU                |
       | ssu_investigator         | SSU                |
-
 
   Scenario Outline: Testing compliance groups that have access to 3 domains
     When I log into NetReveal as "<users>"
@@ -50,6 +50,7 @@ Feature: SSSMP1VUIO-1758-Groups and their access to Domains for Alerts
       | <Domain8>  | DOMAIN_ID           |
       | <Domain9>  | DOMAIN_ID           |
       | <Domain10> | DOMAIN_ID           |
+    Then I am logging out
 
     Examples:
       | users                   | Domain1 | Domain2    | Domain3            | Domain4   | Domain5       | Domain6   | Domain7   | Domain8       | Domain9    | Domain10     |
@@ -79,11 +80,24 @@ Feature: SSSMP1VUIO-1758-Groups and their access to Domains for Alerts
       | PreScreening       | DOMAIN_ID           |
       | Fraud              | DOMAIN_ID           |
       | Legal              | DOMAIN_ID           |
+    Then I am logging out
 
+      #Testing that the user can access all domains that it needs
+  Scenario Outline: Testing PayOpsAMLSSU that have access to 3 domains
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I maximise SEARCH FOR ALERTS section
+    And I see only following values in dropdown field
+      | VALUE      | DROPDOWN FIELD NAME |
+      | <Domain1>  | DOMAIN_ID           |
+      | <Domain2>  | DOMAIN_ID           |
+      | <Domain3>  | DOMAIN_ID           |
+    Then I am logging out
 
-
-
-
+    Examples:
+      | users                                   | Domain1 | Domain2            | Domain3 |
+      | payment_operations_aml_ssu_query_user   | AML     | Payment Operations | SSU     |
 
 
 
