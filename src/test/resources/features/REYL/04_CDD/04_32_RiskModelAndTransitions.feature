@@ -14,6 +14,7 @@ Feature: REYL Risk Model Configuration and Risk Level Transitions (DEL05 5.1 - 5
   # SCENARIO 1 - ASSIGNMENT
   ###########################################################################
 
+  @TC-013
   Scenario: Individual risk level is assigned properly
     When I verify the customers have expected risk level and score
       | customerId                    | expectedRiskLevel | expectedRiskScore |
@@ -30,6 +31,7 @@ Feature: REYL Risk Model Configuration and Risk Level Transitions (DEL05 5.1 - 5
   # SCENARIO 2 - FULL TRANSITION MATRIX
   ###########################################################################
 
+  @TC-014
   Scenario: I verify that risk levels are reassigned after customer update and rescore (full matrix)
     Given I increment endofday by one for default orgunit
     Given I set connection with BATCH server

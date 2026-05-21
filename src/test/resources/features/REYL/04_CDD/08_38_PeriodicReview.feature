@@ -9,6 +9,7 @@ Feature: 08 CDD - 38 - Periodic Review
   Background:
     Given I open NetReveal Environment
 
+  @TC-034
   Scenario Outline: NRD expiry triggers periodic review and recalculates NRD from risk level
     When I update next review date to past for customer "<customerId>"
     Given I save the current timestamp from the database
@@ -22,6 +23,7 @@ Feature: 08 CDD - 38 - Periodic Review
       | GEP38_CUST_MEDHGH_01 | Medium-High |
       | GEP38_CUST_HIGH_0001 | High        |
 
+  @TC-035
   Scenario Outline: Triggered customer gets To_be_reviewed set to Y when linked via AML-relevant role
     Given I link customer "<customerId>" to mandate "<mandateId>" with CCS role "AML_ROLE"
     When I update next review date to past for customer "<customerId>"
@@ -33,6 +35,7 @@ Feature: 08 CDD - 38 - Periodic Review
       | customerId           | mandateId                  |
       | GEP38_CUST_HIGH_0001 | MANDATE_PERIODIC_REVIEW_01 |
 
+  @TC-036
   Scenario Outline: Customers linked to the same mandate are linked to generated alert
     When I update next review date to past for customer "<triggerCustomerId>"
     Given I save the current timestamp from the database
@@ -43,6 +46,7 @@ Feature: 08 CDD - 38 - Periodic Review
       | triggerCustomerId    | mandateId                  |
       | GEP38_CUST_HIGH_0001 | MANDATE_PERIODIC_REVIEW_01 |
 
+  @TC-037
   Scenario Outline: Co-linked customers expiring within 12 months are marked for review
     Given I update the customer with ID "<linkedCustomerId>" to have NRD set to "<linkedNrdDays>" days from today
     When I update next review date to past for customer "<triggerCustomerId>"

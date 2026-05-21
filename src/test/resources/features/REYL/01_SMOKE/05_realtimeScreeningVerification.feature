@@ -2,6 +2,7 @@
 
 @REYL_SMOKE
 @REYL_SMOKE_05
+@TC-005
 
 Feature: 01 Smoke - 05 - Realtime screening
 

@@ -10,7 +10,6 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -22,8 +21,11 @@ public class DatabaseStepDefs {
     private ScenarioDataContainer scenarioDataContainer;
     private DatabaseDataHandler databaseDataHandler;
     private TestDataHandler testDataHandler;
-    private ArrayList<String> entityKeyNumList;
-    private ArrayList<String> statusCodes;
+
+    @When("I save the current timestamp from the database")
+    public void iSaveTheCurrentTimestampFromTheDatabase() {
+        CommonDataHolder.getInstance().setCurrentTimestmap(databaseDataHandler.getCurrentDatabaseTimestamp());
+    }
 
     @Given("I get and store NetReveal users data from DB")
     public void iGetAndStoreNetRevealUsersDataFromDb() {
@@ -63,7 +65,7 @@ public class DatabaseStepDefs {
     }
 
     @When("I get from DB and store list of alerts that have been generated on date of last QA build"
-            + " from CUSTOMERS file {string}")
+          + " from CUSTOMERS file {string}")
     public void iGetFromDbAndStoreListOfAlertsThatHaveBeenGeneratedOnFromCustomersFile() {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         testDataHandler = new TestDataHandler();
@@ -134,8 +136,10 @@ public class DatabaseStepDefs {
         }
     }
 
-    @Then("^I wait to have number of deleted delta signals increased by \"([^\"]*)\" than stored for \"([^\"]*)\" seconds$")
-    public void iWaitToHaveIncreasedNumberOfDeletedDeltaScreeningSignalsThanStoredForSeconds(String numberOfSignals, String sSeconds) throws Exception {
+    @Then("^I wait to have number of deleted delta signals increased by \"([^\"]*)\" than stored for \"([^\"]*)\" " +
+          "seconds$")
+    public void iWaitToHaveIncreasedNumberOfDeletedDeltaScreeningSignalsThanStoredForSeconds(String numberOfSignals,
+                                                                                             String sSeconds) throws Exception {
         Waits waits = new Waits();
         int seconds = Integer.parseInt(sSeconds);
         String query = """
@@ -146,20 +150,23 @@ public class DatabaseStepDefs {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         final int previousSignals = CommonDataHolder.getInstance().getNumberOfSignals();
         final int signalsIncrement = Integer.parseInt(numberOfSignals);
-        int signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
+        int signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"
+        ));
         boolean isFinished = signals == previousSignals + signalsIncrement;
         for (int i = 0; i < seconds && !isFinished; i += 30) {
             waits.waitForSeconds("30");
             databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler(); // This part is getting re-initialized
             // Because the database connection is closed after each query
-            signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
+            signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"
+            ));
             isFinished = signals == previousSignals + signalsIncrement;
         }
         if (isFinished) {
             logger.info("The WLM delta signals have been deleted.");
             logger.info("Number of signals: " + signalsIncrement);
         } else {
-            logger.warn("The WLM delta signals have not been deleted, or something went wrong. Marking the feature as failed");
+            logger.warn("The WLM delta signals have not been deleted, or something went wrong. Marking the feature as" +
+                        " failed");
             throw new Exception("Number of deleted WLM calendar signals has not increased.");
         }
     }
@@ -485,8 +492,10 @@ public class DatabaseStepDefs {
         }
     }
 
-    @Then("^I assert that record with \"(.*)\" in column \"(.*)\" has value \"(.*)\" in column \"(.*)\" in \"(.*)\" table$")
-    public void iAssertThatColumnContainValueInTable(String keyValue, String keyColumn, String expectedValue, String column, String table) {
+    @Then("^I assert that record with \"(.*)\" in column \"(.*)\" has value \"(.*)\" in column \"(.*)\" in \"(.*)\" " +
+          "table$")
+    public void iAssertThatColumnContainValueInTable(String keyValue, String keyColumn, String expectedValue,
+                                                     String column, String table) {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String query = String.format("SELECT %s FROM %s WHERE %s like '%s%%'", column, table, keyColumn, keyValue);
         System.out.println(query);
@@ -516,13 +525,15 @@ public class DatabaseStepDefs {
     @Given("^The \"(.*)\" is present in \"(.*)\" column in  \"(.*)\" table")
     public void theValueIsPresentInTable(String value, String column, String table) throws Exception {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String query = String.format("select count(1) as valueCount from %s where %s like '%s%%'", table, column, value);
+        String query = String.format("select count(1) as valueCount from %s where %s like '%s%%'", table, column,
+                value);
         String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "valueCount");
         System.out.println(query);
         if (!result.equalsIgnoreCase("1")) {
             throw new Exception(
                     String.format(
-                            "Expected exactly 1 record for value '%s' in column '%s' in table '%s', but got %s", value, column, table, result));
+                            "Expected exactly 1 record for value '%s' in column '%s' in table '%s', but got %s",
+                            value, column, table, result));
         }
 
     }
@@ -530,7 +541,8 @@ public class DatabaseStepDefs {
     @Given("^The \"(.*)\" is not present in \"(.*)\" column in \"(.*)\" table$")
     public void theRecordIsNotPresentInAnyTable(String keyValue, String keyColumn, String table) throws Exception {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String query = String.format("select count(1) as valueCount from %s where %s like '%s%%'", table, keyColumn, keyValue);
+        String query = String.format("select count(1) as valueCount from %s where %s like '%s%%'", table, keyColumn,
+                keyValue);
         String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "valueCount");
         System.out.println(query);
         if (!result.equalsIgnoreCase("0")) {

@@ -7,6 +7,7 @@ Feature: Test the organisation units configuration
   Background:
     Given I open NetReveal Environment
 
+  @TC-051
   Scenario: Orgunit verification
     Then I verify the org units contain
       | OrgUnit Code | Org Unit name     |
@@ -17,6 +18,7 @@ Feature: Test the organisation units configuration
       | 33           | Procurement Swiss |
       | 66           | Procurement Dubai |
 
+  @TC-052
   Scenario: I verify the org unit hierarchy
     When I read the org unit hierarchy
     Then I verify the org unit hierarchy contains

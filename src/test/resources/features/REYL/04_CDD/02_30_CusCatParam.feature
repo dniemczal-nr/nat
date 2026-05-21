@@ -8,9 +8,11 @@ Feature: 01 Customer and mandate scoping for cdd scoring
   Background:
     Given I open NetReveal Environment
 
+  @TC-009
   Scenario: I verify customer inserted without category is assigned retail
     When I verify that the customer "2R26LMQOWUB1RWGIV2B78GJ6KB" has category "RETAIL"
-    
+
+  @TC-010
   Scenario Outline: Scoring respects customer category and status - positive "<category>", "<status>" case
     When I verify that customers with category "<category>", status "<status>" are scored
 
@@ -23,6 +25,7 @@ Feature: 01 Customer and mandate scoping for cdd scoring
       | RETAIL          | INACTIVE |
       | CONNECTED_PARTY | INACTIVE |
 
+  @TC-011
   Scenario Outline: Scoring respects customer category and status - negative "<category>", "<status>" case
     When I verify that customers with category "<category>", status "<status>" are not scored
 
@@ -47,6 +50,7 @@ Feature: 01 Customer and mandate scoping for cdd scoring
       | SUBCUSTOMER     | CLOSED   |
       | CONDUCTOR       | CLOSED   |
 
+  @TC-012
   Scenario: Application parameters unit test
     When I verify that application that the following parameter is set as expected
       | name                                           | value_string    | deleted |

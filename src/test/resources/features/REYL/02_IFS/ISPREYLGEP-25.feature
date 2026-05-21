@@ -9,6 +9,7 @@ Feature: CUSTOMER_TYPE table verification
   Background:
     Given I open NetReveal Environment
 
+  @TC-048
   Scenario Outline: Verify CUSTOMER_TYPE_CODE values are correctly populated in CUSTOMER_TYPE table
     Given I assert that record with "<customer_type_code>" in column "CUSTOMER_TYPE_CODE" has value "<value>" in column "CUSTOMER_TYPE_CODE" in "CUSTOMER_TYPE" table
     Examples:
@@ -19,6 +20,7 @@ Feature: CUSTOMER_TYPE table verification
       | TC04_                | TC04_M               |
       | TTTTTTTTTTTTTTTTTTTT | TTTTTTTTTTTTTTTTTTTT |
 
+  @TC-049
   Scenario Outline: Verify CUSTOMER_TYPE_DESC values are correctly populated in CUSTOMER_TYPE table
     Given I assert that record with "<customer_type_code>" in column "CUSTOMER_TYPE_CODE" has value "<value>" in column "CUSTOMER_TYPE_DESC" in "CUSTOMER_TYPE" table
     Examples:
@@ -29,6 +31,7 @@ Feature: CUSTOMER_TYPE table verification
       | TC12_              | DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD |
 
 
+  @TC-050
   Scenario Outline: Verify that the CUSTOMER_TYPE table does not contain any unwanted records
     Given The "<value>" is not present in "CUSTOMER_TYPE_CODE" column in "CUSTOMER_TYPE" table
     Examples:

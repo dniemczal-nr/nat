@@ -2,6 +2,7 @@
 
 @REYL_SMOKE
 @REYL_SMOKE_06
+@TC-006
 
 Feature: 01 Smoke - 06 - Manual alert creation via UI
 
