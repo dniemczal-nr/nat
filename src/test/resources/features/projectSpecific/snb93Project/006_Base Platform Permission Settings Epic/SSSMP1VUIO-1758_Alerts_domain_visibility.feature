@@ -18,6 +18,7 @@ Feature: SSSMP1VUIO-1758-Groups and their access to Domains for Alerts
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Watchlist Manager" on All Alerts Page
     And I maximise SEARCH FOR ALERTS section
     And I see only following values in dropdown field
       | VALUE    | DROPDOWN FIELD NAME |
@@ -37,6 +38,7 @@ Feature: SSSMP1VUIO-1758-Groups and their access to Domains for Alerts
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Watchlist Manager" on All Alerts Page
     And I maximise SEARCH FOR ALERTS section
     And I see only following values in dropdown field
       | VALUE      | DROPDOWN FIELD NAME |
@@ -87,7 +89,8 @@ Feature: SSSMP1VUIO-1758-Groups and their access to Domains for Alerts
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I maximise SEARCH FOR ALERTS section
+    And I change search view to "Watchlist Manager" on All Alerts Page
+        And I maximise SEARCH FOR ALERTS section
     And I see only following values in dropdown field
       | VALUE      | DROPDOWN FIELD NAME |
       | <Domain1>  | DOMAIN_ID           |
