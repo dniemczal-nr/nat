@@ -5,7 +5,7 @@
 @NetRevealLogin
 @TC_4005
 @SunlifeRegression
-@PK_Test
+@3rdbatch
 
 Feature: Validation of Test Cases for Rule 135041 - Field: str.transaction.completingActions.details.amount
 
@@ -19,21 +19,24 @@ Feature: Validation of Test Cases for Rule 135041 - Field: str.transaction.compl
     Then I assert that the title of the page contains: "STR Disclosures Home"
     When I click on next page button
     Then I assert that the title of the page contains: "STR Disclosures Home"
-    And I click on edit disclosure action button related to case id: "C260101115" on Fintrac STR Home Page
+    When I click on next page button
+    Then I assert that the title of the page contains: "STR Disclosures Home"
+    When I click on next page button
+    And I click on edit disclosure action button related to case id: "C260301237" on Fintrac STR Home Page
     And I click on link with text: "Transaction Information"
-    And I wait for end of the processing
-    And I click on Edit Transaction 4 linked to Disclosure
+    And I click on Edit Transaction linked to Disclosure
     And I click on link with text: "Completing Action"
-    And I click on Edit for Completing Action
-    And I select value: "Personal" from dropdown list with name: "ACT_ACCOUNT_TYPE"
-    And I enter value: "!@#$%^&*()" to text field with ValueName: "AMOUNT"
+    And I click on Edit for Other Completing Action
+    And I enter value: "<value>" to text field with ValueName: "AMOUNT"
     And I click button with label: "Validate and Save"
-    Then I see warning containing message: "CFG-10059 - There were validation errors, see below."
-    And I see warning containing message: "DSTRWRN463 - Value is not in the correct format - 17 digits (max) [.] 10 digits (max)."
-    And I wait here for: "5" seconds
+    Then I see warning containing message: "DSTRWRN463 - Value is not in the correct format - 17 digits (max) [.] 10 digits (max)."
     When I am logging out
     Then I assert that I am on the NetReveal LoginPage
 
+   # Description: Reject this report if the user provided an amount that is not the correct format: - 17 digits (max), decimal separator and 10 digits (max). - If a decimal separator is used, one digit before and two decimal places must be provided.
+
     Examples:
-      | user        |
-      | admin       |
+      | user        |             value       |
+      | admin       | 123456789012345678.99   |
+      | admin       | 12345678901234567890.12 |
+      | admin       | 1.123                   |

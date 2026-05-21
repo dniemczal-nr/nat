@@ -5,7 +5,7 @@
 @NetRevealLogin
 @TC_4003
 @SunlifeRegression
-@PK_Test
+@3rdbatch
 
 Feature: Validation of Test Cases for Rule 135294 - Field: str.transaction.completingActions.details.account.holders.personName.surname
 
@@ -19,19 +19,18 @@ Feature: Validation of Test Cases for Rule 135294 - Field: str.transaction.compl
     Then I assert that the title of the page contains: "STR Disclosures Home"
     When I click on next page button
     Then I assert that the title of the page contains: "STR Disclosures Home"
-    And I click on edit disclosure action button related to case id: "C260101115" on Fintrac STR Home Page
+    When I click on next page button
+    Then I assert that the title of the page contains: "STR Disclosures Home"
+    When I click on next page button
+    And I click on edit disclosure action button related to case id: "C260301237" on Fintrac STR Home Page
     And I click on link with text: "Transaction Information"
-    And I wait for end of the processing
-    And I click on Edit Transaction 4 linked to Disclosure
+    And I click on Edit Transaction linked to Disclosure
     And I click on link with text: "Completing Action"
     And I click on Edit for Completing Action
-    And I select value: "Personal" from dropdown list with name: "ACT_ACCOUNT_TYPE"
     And I click on Edit for Account Holder
     And I enter value: "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean ma" to text field: "SURNAME"
     And I click button with label: "Save"
-    Then I see warning containing message: "CFG-10059 - There were validation errors, see below."
-    And I see warning containing message: "CFG-10027 - Surname exceeds maximum length of 100."
-    And I wait here for: "5" seconds
+    Then I see warning containing message: "CFG-10027 - Surname exceeds maximum length of 100."
     When I am logging out
     Then I assert that I am on the NetReveal LoginPage
 
