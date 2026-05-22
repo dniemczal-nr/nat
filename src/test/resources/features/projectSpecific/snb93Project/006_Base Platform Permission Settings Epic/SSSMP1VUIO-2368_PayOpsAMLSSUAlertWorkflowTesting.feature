@@ -154,19 +154,19 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
   Scenario Outline: Verify if PayOpsAMLSSU can perform Mass Assign action to Payment Operations Alerts
     When I log into NetReveal as "admin"
     And I am on Main Menu
-    And I open menu item: "Group Work->Query Team Alert Search"
-    And I am providing and submitting a search criteria on Query Team Alerts:
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value        |
-      | Date From       | 01/05/2009   |
+      | Alert ID        | <alerts>     |
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
-    And I select the first Wlm Alert on the Query Alerts Search Page
+    And I filter results by "Type/Sub-Type" column with "<DataSource>" value
+    And I select the first not locked alert on All Alerts Page
     And I wait for end of the processing
    #Assign
     And I select key action type: "Assign"
-    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I search and select for "Payment Operations, AML, SSU Query Team Group" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     Then I logout
