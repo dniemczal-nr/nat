@@ -161,7 +161,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<DataSource>" value
+    And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked alert on All Alerts Page
     And I wait for end of the processing
    #Assign
