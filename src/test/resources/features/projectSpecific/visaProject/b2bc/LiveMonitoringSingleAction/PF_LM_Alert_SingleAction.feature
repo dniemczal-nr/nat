@@ -6,7 +6,7 @@ Feature: Verify single action workflow for B2BC Live Monitoring alert
   Background:
     Given I open NetReveal Environment
 
-  @Outline_PfLmSingle1 @1223 @fixed
+  @Outline_PfLmSingle1 @1223
   Scenario Outline: <Jira Id> Verify live monitoring alert workflow from "<fromStatus>" to "<toStatus>"
     Given I create alert for live monitor screening alert using caas api
       | fieldName               | expectedValue |
@@ -43,12 +43,12 @@ Feature: Verify single action workflow for B2BC Live Monitoring alert
 
     Examples:
       | Jira Id    | user            | fromStatus              | toStatus                   | reason                            | isDocumentAttachedRequired | assignedUser |
-      | VSAML-1704 | test_b2bc_sm_01 | Ready                   | Ready                      | Fraud Suspected                             | false                      | false        |
+      | VSAML-1704 | test_b2bc_sm_01 | Ready                   | In Process                 | Other                             | false                      | false        |
       | VSAML-1708 | test_b2bc_sm_01 | In Process              | 2nd Level Review           | Second opinion needed             | false                      | true         |
-      | VSAML-1709 | test_b2bc_sm_02 | Ready                   | Ready                      | Fraud Suspected                    | true                       | false        |
+      | VSAML-1709 | test_b2bc_sm_02 | 2nd Level Review        | Payment Released           | Non Suspicious                    | true                       | false        |
       | VSAML-1714 | test_b2bc_sm_01 | Payment Released        | Reopen -> 2nd Level Review | Additional Investigation Required | false                      | true         |
       | VSAML-1711 | test_b2bc_sm_01 | 2nd Level Review        | Under Compliance Review    | Compliance Review needed          | true                       | true         |
-     | VSAML-1999 | test_b2bc_sm_02 | Under Compliance Review | Payment Rejected           | Suspicious                        | true                       | false        |
+      | VSAML-1999 | test_b2bc_sm_02 | Under Compliance Review | Payment Rejected           | Suspicious                        | true                       | false        |
       | VSAML-1994 | test_b2bc_sm_01 | Payment Rejected        | Reopen -> 2nd Level Review | Additional Investigation Required | false                      | true         |
 
   @Outline_PfLmSingle2
