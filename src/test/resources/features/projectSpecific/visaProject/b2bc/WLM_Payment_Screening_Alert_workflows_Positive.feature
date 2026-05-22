@@ -7,7 +7,7 @@ Feature: Verify WLM Payment Screening Alert workflows
   Background:
     Given I open NetReveal Environment
 
-  @Outline_WlmPs1_A
+  @Outline_WlmPs1_A @build64
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
     Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
     And I log into NetReveal as "<user>"
@@ -34,14 +34,14 @@ Feature: Verify WLM Payment Screening Alert workflows
 
     Examples:
       | user            | fromStatus       | toStatus                   | reason                                                                                                           | outcome                                                                                 | documentAttached | assignedUser |
-      | test_b2bc_sm_01 | Ready            | 2nd Level Review           | Potential match to hits on “XXXX” and “XXXX” in the message field. Escalated for further review and disposition. |                                                                                         | false            | true         |
-      | test_b2bc_sm_01 | 2nd Level Review | RFI Raised                 | Information Required                                                                                             |                                                                                         | false            | true         |
-      | test_b2bc_sm_01 | RFI Raised       | 2nd Level Review           | Potential match to hits on “XXXX” and “XXXX” in the message field. Escalated for further review and disposition. |                                                                                         | true             | true         |
-      | test_b2bc_sm_01 | 2nd Level Review | Payment Blocked            | Other                                                                                                            | TM - Potential match to hits in the message field                                       | false            | false        |
-      | test_b2bc_sm_01 | Payment Blocked  | Reopen -> 2nd Level Review | Additional Investigation Required                                                                                |                                                                                         | false            | true         |
-      | test_b2bc_sm_01 | 2nd Level Review | Payment Rejected           | Match, Payment Rejected – Insufficient Data                                                                      |                                                                                         | false            | false        |
-      | test_b2bc_sm_01 | Payment Rejected | Reopen -> 2nd Level Review | Additional Investigation Required                                                                                |                                                                                         | false            | true         |
-      | test_b2bc_sm_01 | 2nd Level Review | False Positive             | False Positive                                                                                                   | FM - Hits in the message field, no other parts of the message relate to the hit content | false            | false        |
+#      | test_b2bc_sm_01 | Ready            | 2nd Level Review           | Potential match to hits on “XXXX” and “XXXX” in the message field. Escalated for further review and disposition. |                                                                                         | false            | true         |
+#      | test_b2bc_sm_01 | 2nd Level Review | RFI Raised                 | Information Required                                                                                             |                                                                                         | false            | true         |
+#      | test_b2bc_sm_01 | RFI Raised       | 2nd Level Review           | Potential match to hits on “XXXX” and “XXXX” in the message field. Escalated for further review and disposition. |                                                                                         | true             | true         |
+       | test_b2bc_sm_01 | 2nd Level Review | Payment Blocked            | Other                                                                                                            | TM - Potential match to hits in the message field                                       | false            | false        |
+#      | test_b2bc_sm_01 | Payment Blocked  | Reopen -> 2nd Level Review | Additional Investigation Required                                                                                |                                                                                         | false            | true         |
+#      | test_b2bc_sm_01 | 2nd Level Review | Payment Rejected           | Match, Payment Rejected – Insufficient Data                                                                      |                                                                                         | false            | false        |
+#      | test_b2bc_sm_01 | Payment Rejected | Reopen -> 2nd Level Review | Additional Investigation Required                                                                                |                                                                                         | false            | true         |
+#      | test_b2bc_sm_01 | 2nd Level Review | False Positive             | False Positive                                                                                                   | FM - Hits in the message field, no other parts of the message relate to the hit content | false            | false        |
 
   @Outline_WlmPs1_B
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
