@@ -55,6 +55,7 @@ Feature: SSSMP1VUIO-941 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
       | transaction_reference                        | SSSMP1VUIO-941-INSTRID           |
       | endtoendid                                   | SSSMP1VUIO-941-E2E               |
       | interbank_settlement_amount                  | 1500.00                          |
+      | interbank_settlement_currency                | SAR                              |
       | interbank_settlement_date                    | 2026-05-18                       |
       | ultimate_debtor_address_ctry                 | OM                               |
       | ultimate_debtor_bic11                        | ULTMDEBTAGT                      |
@@ -132,7 +133,6 @@ Feature: SSSMP1VUIO-941 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
       | other_field_values                           | 1000.00                          |
       | other_field_values                           | 2025-06-15                       |
       | other_field_values                           | Settle Account Name              |
-      | other_field_values                           | SAR                              |
 
     #Execute Assign action
     And I select key action type: "Assign"
