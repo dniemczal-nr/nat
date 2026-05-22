@@ -1,0 +1,230 @@
+<?xml version="1.0"?>
+<Message>
+<Id>SSSMP1VUIO#MONEYGRAM#SSU#2299_1880</Id>
+<Result><![CDATA[<results>
+	<result recordNumber="0">
+		<function name="WLM-PROCESS" order="10">
+			<resultItem type="result">
+				<id><![CDATA[1]]></id>
+				<property>
+					<key><![CDATA[code]]></key>
+					<value><![CDATA[HIT]]></value>
+				</property>
+				<property>
+					<key><![CDATA[trxId]]></key>
+					<value><![CDATA[3234906751622972416]]></value>
+				</property>
+			</resultItem>
+		</function>
+	</result>
+</results>]]></Result>
+</Message>
+
+-----
+<?xml version="1.0"?>
+<Message>
+<Id>SSSMP1VUIO#MONEYGRAM#SSU#2299_99f7</Id>
+<Result><![CDATA[<results>
+	<result recordNumber="0">
+		<function name="WLM-PROCESS" order="10">
+			<resultItem type="result">
+				<id><![CDATA[1]]></id>
+				<property>
+					<key><![CDATA[code]]></key>
+					<value><![CDATA[HIT]]></value>
+				</property>
+				<property>
+					<key><![CDATA[trxId]]></key>
+					<value><![CDATA[3234906767091565568]]></value>
+				</property>
+			</resultItem>
+		</function>
+	</result>
+</results>]]></Result>
+</Message>
+
+-----
+<?xml version="1.0"?>
+<Message>
+<Id>SSSMP1VUIO#MONEYGRAM#SSU#2299_e610</Id>
+<Result><![CDATA[<results>
+	<result recordNumber="0">
+		<function name="WLM-PROCESS" order="10">
+			<resultItem type="result">
+				<id><![CDATA[1]]></id>
+				<property>
+					<key><![CDATA[code]]></key>
+					<value><![CDATA[HIT]]></value>
+				</property>
+				<property>
+					<key><![CDATA[trxId]]></key>
+					<value><![CDATA[3234906768769287168]]></value>
+				</property>
+			</resultItem>
+		</function>
+	</result>
+</results>]]></Result>
+</Message>
+
+-----
+<?xml version="1.0"?>
+<Message>
+<Id>SSSMP1VUIO#MONEYGRAM#SSU#2299_d0c9</Id>
+<Result><![CDATA[<results>
+	<result recordNumber="0">
+		<function name="WLM-PROCESS" order="10">
+			<resultItem type="result">
+				<id><![CDATA[1]]></id>
+				<property>
+					<key><![CDATA[code]]></key>
+					<value><![CDATA[HIT]]></value>
+				</property>
+				<property>
+					<key><![CDATA[trxId]]></key>
+					<value><![CDATA[3234906772225393664]]></value>
+				</property>
+			</resultItem>
+		</function>
+	</result>
+</results>]]></Result>
+</Message>
+
+-----
+<?xml version="1.0"?>
+<Message>
+<Id>SSSMP1VUIO#MONEYGRAM#SSU#2299_d057</Id>
+<Result><![CDATA[<results>
+	<result recordNumber="0">
+		<function name="WLM-PROCESS" order="10">
+			<resultItem type="result">
+				<id><![CDATA[1]]></id>
+				<property>
+					<key><![CDATA[code]]></key>
+					<value><![CDATA[HIT]]></value>
+				</property>
+				<property>
+					<key><![CDATA[trxId]]></key>
+					<value><![CDATA[3234906780563670016]]></value>
+				</property>
+			</resultItem>
+		</function>
+	</result>
+</results>]]></Result>
+</Message>
+
+-----
+<?xml version="1.0"?>
+<Message>
+<Id>SSSMP1VUIO#MONEYGRAM#SSU#2299_b2b9</Id>
+<Result><![CDATA[<results>
+	<result recordNumber="0">
+		<function name="WLM-PROCESS" order="10">
+			<resultItem type="result">
+				<id><![CDATA[1]]></id>
+				<property>
+					<key><![CDATA[code]]></key>
+					<value><![CDATA[HIT]]></value>
+				</property>
+				<property>
+					<key><![CDATA[trxId]]></key>
+					<value><![CDATA[3234906783365465088]]></value>
+				</property>
+			</resultItem>
+		</function>
+	</result>
+</results>]]></Result>
+</Message>
+
+-----
+<?xml version="1.0"?>
+<Message>
+<Id>SSSMP1VUIO#MONEYGRAM#SSU#2299_6ddd</Id>
+<Result><![CDATA[<results>
+	<result recordNumber="0">
+		<function name="WLM-PROCESS" order="10">
+			<resultItem type="result">
+				<id><![CDATA[1]]></id>
+				<property>
+					<key><![CDATA[code]]></key>
+					<value><![CDATA[HIT]]></value>
+				</property>
+				<property>
+					<key><![CDATA[trxId]]></key>
+					<value><![CDATA[3234906784422429696]]></value>
+				</property>
+			</resultItem>
+		</function>
+	</result>
+</results>]]></Result>
+</Message>
+
+-----
+<?xml version="1.0"?>
+<Message>
+<Id>SSSMP1VUIO#MONEYGRAM#SSU#2299_1609</Id>
+<Result><![CDATA[<results>
+	<result recordNumber="0">
+		<function name="WLM-PROCESS" order="10">
+			<resultItem type="result">
+				<id><![CDATA[1]]></id>
+				<property>
+					<key><![CDATA[code]]></key>
+					<value><![CDATA[HIT]]></value>
+				</property>
+				<property>
+					<key><![CDATA[trxId]]></key>
+					<value><![CDATA[3234906784355320832]]></value>
+				</property>
+			</resultItem>
+		</function>
+	</result>
+</results>]]></Result>
+</Message>
+
+-----
+<?xml version="1.0"?>
+<Message>
+<Id>SSSMP1VUIO#MONEYGRAM#SSU#2299_629a</Id>
+<Result><![CDATA[<results>
+	<result recordNumber="0">
+		<function name="WLM-PROCESS" order="10">
+			<resultItem type="result">
+				<id><![CDATA[1]]></id>
+				<property>
+					<key><![CDATA[code]]></key>
+					<value><![CDATA[HIT]]></value>
+				</property>
+				<property>
+					<key><![CDATA[trxId]]></key>
+					<value><![CDATA[3234906783868781568]]></value>
+				</property>
+			</resultItem>
+		</function>
+	</result>
+</results>]]></Result>
+</Message>
+
+-----
+<?xml version="1.0"?>
+<Message>
+<Id>SSSMP1VUIO#MONEYGRAM#SSU#2299_baf0</Id>
+<Result><![CDATA[<results>
+	<result recordNumber="0">
+		<function name="WLM-PROCESS" order="10">
+			<resultItem type="result">
+				<id><![CDATA[1]]></id>
+				<property>
+					<key><![CDATA[code]]></key>
+					<value><![CDATA[HIT]]></value>
+				</property>
+				<property>
+					<key><![CDATA[trxId]]></key>
+					<value><![CDATA[3234906792626488320]]></value>
+				</property>
+			</resultItem>
+		</function>
+	</result>
+</results>]]></Result>
+</Message>
+
+-----
