@@ -550,4 +550,40 @@ public class DatabaseStepDefs {
         }
     }
 
+    // -----------------------------------------------------------------------
+    // GEP-69 – fingerprint coverage (logic lives in Gep69FingerprintSupport)
+    // -----------------------------------------------------------------------
+
+    private final Gep69FingerprintSupport gep69 = new Gep69FingerprintSupport();
+
+    @When("I remember GEP-69 fingerprint state for cases")
+    public void iRememberGep69FingerprintStateForCases(List<String> caseKeys) {
+        gep69.rememberStateForCases(caseKeys);
+    }
+
+    @When("I remember all GEP-69 negative case fingerprint states")
+    public void iRememberAllGep69NegativeCaseFingerprintStates() {
+        gep69.rememberAllNegativeStates();
+    }
+
+    @When("I remember all GEP-69 positive case fingerprint states")
+    public void iRememberAllGep69PositiveCaseFingerprintStates() {
+        gep69.rememberAllPositiveStates();
+    }
+
+    @Then("GEP-69 positive cases have updated fingerprint, rescore flag and timestamp")
+    public void gep69PositiveCasesHaveUpdatedFingerprintRescoreFlagAndTimestamp(List<String> caseKeys) {
+        gep69.assertPositiveCases(caseKeys, CommonDataHolder.getInstance().getCurrentTimestmap());
+    }
+
+    @Then("all GEP-69 positive cases have updated fingerprint, rescore flag and timestamp")
+    public void allGep69PositiveCasesHaveUpdatedFingerprintRescoreFlagAndTimestamp() {
+        gep69.assertAllPositiveCases(CommonDataHolder.getInstance().getCurrentTimestmap());
+    }
+
+    @Then("all GEP-69 negative cases keep fingerprint and rescore markers unchanged")
+    public void allGep69NegativeCasesKeepFingerprintAndRescoreMarkersUnchanged() {
+        gep69.assertAllNegativeCases(CommonDataHolder.getInstance().getCurrentTimestmap());
+    }
+
 }
