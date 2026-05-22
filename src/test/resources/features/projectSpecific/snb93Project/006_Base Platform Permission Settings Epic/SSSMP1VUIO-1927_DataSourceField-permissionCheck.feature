@@ -17,7 +17,7 @@ Feature: SSSMP1VUIO-1927-Check if all users can access Data Source fields
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Watchlist Manager" on All Alerts Page
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I see following values in dropdown field
       | VALUE              | DROPDOWN FIELD NAME |
       | BankTrade          | AT_DATASOURCE_ID    |
@@ -32,7 +32,7 @@ Feature: SSSMP1VUIO-1927-Check if all users can access Data Source fields
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I maximise SEARCH MY ALERTS section
-    And I change search view to "Watchlist Manager" on All Alerts Page
+    And I change search view to "Watch List Manager" on All Alerts Page
     Then I see following values in dropdown field
       | VALUE              | DROPDOWN FIELD NAME |
       | BankTrade          | AT_DATASOURCE_ID    |
