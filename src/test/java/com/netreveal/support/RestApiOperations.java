@@ -11,7 +11,15 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.security.cert.X509Certificate;
 import java.util.*;
+import io.restassured.response.Response;
+import io.restassured.RestAssured;
+
+import javax.net.ssl.SSLContext;
+import javax.net.ssl.SSLParameters;
+import javax.net.ssl.TrustManager;
+import javax.net.ssl.X509TrustManager;
 
 public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
 
@@ -23,9 +31,15 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
     private final XmlMapper xmlMapper = new XmlMapper();
     private final TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private String token;
+    private final List<Response> ispResponses = new ArrayList<>();
 
     public String getToken() {
         token = token == null ? sendPostRequestToGetToken() : token;
+        return token;
+    }
+
+    public String getIspToken() {
+        token = token == null ? sendPostRequestToGetIspToken() : token;
         return token;
     }
 
@@ -51,6 +65,58 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
             throw new RuntimeException(e);
         }
         return root.get("access_token").asText();
+    }
+    public String sendPostRequestToGetIspToken() {
+
+        System.setProperty(
+                "jdk.internal.httpclient.disableHostnameVerification",
+                "true"
+        );
+
+        String keys = Config.getRestApiLoginName() + ":" + Config.getRestApiPassword();
+        String encodedKeys = Base64.getEncoder().encodeToString(keys.getBytes());
+
+        try {
+            TrustManager[] trustAllCerts = new TrustManager[]{
+                    new X509TrustManager() {
+                        public X509Certificate[] getAcceptedIssuers() { return null; }
+                        public void checkClientTrusted(X509Certificate[] certs, String authType) {}
+                        public void checkServerTrusted(X509Certificate[] certs, String authType) {}
+                    }
+            };
+
+            SSLContext sslContext = SSLContext.getInstance("TLS");
+            sslContext.init(null, trustAllCerts, new java.security.SecureRandom());
+
+            HttpClient httpClient = HttpClient.newBuilder()
+                    .sslContext(sslContext)
+                    .build();
+
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(Config.getRestApiUrlToGetIspToken()))
+                    .headers(
+                            "Content-Type", "application/json",
+                            "Authorization", "Basic " + encodedKeys
+                    )
+                    .POST(HttpRequest.BodyPublishers.noBody())
+                    .build();
+
+            HttpResponse<String> response =
+                    httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+
+            JsonNode root = jsonMapper.readTree(response.body());
+
+            if (root.has("error")) {
+                throw new RuntimeException(
+                        "Response ERROR: " + root.get("error_description").asText()
+                );
+            }
+
+            return root.get("access_token").asText();
+
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public String sendRequestToProcessRtMessage(String xmlMessage) {
@@ -99,4 +165,74 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         }
         scenarioDataContainer.putMap("responseInfo", responseInfo);
     }
+
+    public Response sendIspRequest(String jsonBody) {
+        try {
+            String url = Config.getRestApiUrlToProcessJsonRtMessage();
+
+            Response response = RestAssured.given()
+                    .baseUri(url)
+                    .header("Authorization", "Bearer " + getIspToken())
+                    .header("Content-Type", "application/json")
+                    .header("Accept", "application/json")
+                    .body(jsonBody)
+                    .post();
+
+            logger.info("ISP response status: {}", response.getStatusCode());
+            logger.debug("ISP response body: {}", response.getBody().asString());
+
+            return response;
+
+        } catch (Exception e) {
+            logger.error("Error while sending ISP request", e);
+            throw new RuntimeException(e);
+        }
+    }
+
+
+    public void sendIspMessagesFromFile (String fileName) {
+        try {
+            InputStream inputStream = getClass()
+                    .getClassLoader()
+                    .getResourceAsStream(fileName);
+
+            if (inputStream == null) {
+                throw new RuntimeException("File not found: " + fileName);
+            }
+
+            BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream));
+
+            String line;
+            int counter = 0;
+
+            while ((line = reader.readLine()) != null) {
+
+                if (line.trim().isEmpty()) {
+                    continue;
+                }
+
+                counter++;
+
+                logger.info("Sending message #{}: {}", counter, line);
+
+                Response response = sendIspRequest(line);
+
+                ispResponses.add(response);
+
+                logger.info("Response status: {}", response.getStatusCode());
+                logger.debug("Response body: {}", response.getBody().asString());
+            }
+
+            logger.info("Total messages SENT: {}", counter);
+
+        } catch (Exception e) {
+            logger.error("Error while sending ISP JSON messages", e);
+            throw new RuntimeException(e);
+        }
+    }
+
+    public List<Response> getIspResponses() {
+        return ispResponses;
+    }
+
 }

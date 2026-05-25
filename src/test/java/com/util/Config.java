@@ -112,8 +112,16 @@ public class Config {
         return sRestApiUrlToGetToken;
     }
 
+    public static String getRestApiUrlToGetIspToken() {
+        return sRestApiUrlToGetIspToken;
+    }
+
     public static String getRestApiUrlToProcessRtMessage() {
         return sRestApiUrlToProcessRtMessage;
+    }
+
+    public static String getRestApiUrlToProcessJsonRtMessage() {
+        return sRestApiUrlToProcessJsonRtMessage;
     }
 
     public static String getAppPort() {
