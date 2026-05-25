@@ -325,6 +325,7 @@ public class RestApiStepDefs {
             iPrepareRequestForEntityScreeningDetection(dataTable);
             iSendPostRequestToCaasApi();
             iValidateStatusCode("200");
+            iValidatePaymentStatusIsRejected("Entity", "Alert");
         }
     }
 

@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags=@PaymentFraud_LMDetectionStatic -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true "-Dmaven.surefire.debug=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.xcompiler=NONE" -Dapplication.environment=visa_qa3
 
-@PaymentFraud_LMDetectionStatic @Visa_Regression
+@PaymentFraud_LMDetectionStatic @Visa_Regression @Visa_Regression_Small
 Feature: Verify B2BC LM Detection Static UI Info Lists Functionality
 
   Background:
