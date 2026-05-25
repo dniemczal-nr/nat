@@ -341,6 +341,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I select a random value from the dropdown with id "WLM__ReasonAndCommentEdit__REASON_CODE"
     And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
+    And I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
     Then I assert that Alert status is "Closed"
     When I hove over Key Actions button
     And I click button with label: "VMWLM__uQAReview"
