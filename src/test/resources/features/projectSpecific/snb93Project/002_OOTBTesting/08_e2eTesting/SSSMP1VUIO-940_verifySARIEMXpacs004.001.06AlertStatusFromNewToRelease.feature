@@ -60,6 +60,7 @@ Feature: SSSMP1VUIO-940 SARIEMX pacs.004.001.06 Alert (status from New-to-Releas
       | transaction_reference                        | SSSMP1VUIO-940-INSTRID             |
       | endtoendid                                   | SSSMP1VUIO-940-E2E                 |
       | interbank_settlement_amount                  | 1500.00                            |
+      | interbank_settlement_currency                | SAR                                |
       | interbank_settlement_date                    | 2026-05-18                         |
       | instructing_agent_address_ctry               | SA                                 |
       | instructing_agent_bic11                      | SARBAINSTGX                        |
