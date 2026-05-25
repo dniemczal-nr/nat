@@ -21,6 +21,8 @@ Feature: [VMNRUPGRX-3819] - Typos in Column Names for "Export to CSV" Functional
     And I am providing and submitting a search criteria on All Alerts:
       | field                | value      |
       | Created Between/From | 01/01/2015 |
+    And I scroll to element with id: "VMEIM_AlertsSearchResultsEIM_AlertSearchNotify_62"
+    And I wait here for: "2" seconds
     And I select the first available alert on All Alerts Page
     And I wait here for: "5" seconds
     And I click on element with XPath: "//a[@title='Contrib Trx: View']"
