@@ -6,7 +6,7 @@ Feature: Verify single action workflow for B2BC Live Monitoring alert
   Background:
     Given I open NetReveal Environment
 
-  @Outline_PfLmSingle1
+  @Outline_PfLmSingleA
   Scenario Outline: <Jira Id> Verify live monitoring alert workflow from "<fromStatus>" to "<toStatus>"
     Given I create alert for live monitor screening alert using caas api
       | fieldName               | expectedValue |
@@ -50,7 +50,7 @@ Feature: Verify single action workflow for B2BC Live Monitoring alert
   #  | VSAML-1994 | test_b2bc_sm_01 | Payment Rejected        | Reopen -> 2nd Level Review | Additional Investigation Required | false                      | true         |
 
 
-  @Outline_PfLmSingle1
+  @Outline_PfLmSingleB
   Scenario Outline: <Jira Id> Verify live monitoring alert workflow from "<fromStatus>" to "<toStatus>"
     Given I create alert for live monitor screening alert using caas api
       | fieldName               | expectedValue |
@@ -92,7 +92,7 @@ Feature: Verify single action workflow for B2BC Live Monitoring alert
       | VSAML-1711 | test_b2bc_sm_01 | 2nd Level Review        | Under Compliance Review | Compliance Review needed | true                       | true         |
       | VSAML-1999 | test_b2bc_sm_02 | Under Compliance Review | Payment Rejected        | Suspicious               | true                       | false        |
 
-  @Outline_PfLmSingle2
+  @Outline_PfLmSingleC
   Scenario Outline: <Jira Id> Verify live monitoring alert workflow from "<fromStatus>" to "<toStatus>"
     Given I create alert for live monitor screening alert using caas api
       | fieldName               | expectedValue |
@@ -134,6 +134,7 @@ Feature: Verify single action workflow for B2BC Live Monitoring alert
       | VSAML-1710   | test_b2bc_sm_02 | RFI Raised       | Payment Released | Non Suspicious       | true                       | false        |
       | VSAML-1998   | test_b2bc_sm_02 | 2nd Level Review | Payment Rejected | Suspicious           | false                      | false        |
 
+  @Outline_PfLmSingleD
   Scenario Outline: <Jira Id> Verify live monitoring alert workflow from "<fromStatus>" to "<toStatus>"
     Given I create alert for live monitor screening alert using caas api
       | fieldName               | expectedValue |
@@ -175,7 +176,7 @@ Feature: Verify single action workflow for B2BC Live Monitoring alert
       | VSAML-1998 | test_b2bc_sm_02 | 2nd Level Review | Payment Rejected | Suspicious            | false                      | false        |
 
 
-  @Outline_PfLmSingle3
+  @Outline_PfLmSingleE
   Scenario Outline: <Jira Id> Verify live monitoring alert workflow from "<fromStatus>" to "<toStatus>"
     Given I create alert for live monitor screening alert using caas api
       | fieldName               | expectedValue |
@@ -216,7 +217,7 @@ Feature: Verify single action workflow for B2BC Live Monitoring alert
       | VSAML-1707   | test_b2bc_sm_01 | In Process              | Under Compliance Review | Compliance Review needed | false                      | false        |
       | VSAML-1713   | test_b2bc_sm_02 | Under Compliance Review | Payment Released        | Other                    | true                       | false        |
 
-  @Outline_PfLmSingle4
+  @Outline_PfLmSingleF
   Scenario Outline: <Jira Id> Verify live monitoring alert workflow from "<fromStatus>" to "<toStatus>"
     Given I create alert for live monitor screening alert using caas api
       | fieldName               | expectedValue |
@@ -256,7 +257,7 @@ Feature: Verify single action workflow for B2BC Live Monitoring alert
       | R_VSAML-1704 | test_b2bc_sm_01 | Ready      | In Process       | Other          | false                      | false        |
       | VSAML-1997   | test_b2bc_sm_02 | In Process | Payment Released | Non Suspicious | false                      | false        |
 
-  @Outline_PfLmSingle5
+  @Outline_PfLmSingleG
   Scenario Outline: <Jira Id> Verify live monitoring alert workflow from "<fromStatus>" to "<toStatus>"
     Given I create alert for live monitor screening alert using caas api
       | fieldName               | expectedValue |
@@ -299,7 +300,7 @@ Feature: Verify single action workflow for B2BC Live Monitoring alert
       | VSAML-2024   | test_b2bc_sm_02 | 2nd Level Review | RFI Raised       | Information Required  | false                      | true         |
       | VSAML-1706   | test_b2bc_sm_01 | RFI Raised       | Payment Rejected | Suspicious            | true                       | false        |
 
-  @Outline_PfLmSingle6
+  @Outline_PfLmSingleH
   Scenario Outline: <Jira Id> Verify live monitoring alert workflow from "<fromStatus>" to "<toStatus>"
     Given I create alert for live monitor screening alert using caas api
       | fieldName               | expectedValue |
@@ -340,7 +341,7 @@ Feature: Verify single action workflow for B2BC Live Monitoring alert
       | R_VSAML-1996 | test_b2bc_sm_02 | In Process | RFI Raised              | Information Required     | false                      | true         |
       | VSAML-1705   | test_b2bc_sm_02 | RFI Raised | Under Compliance Review | Compliance Review needed | true                       | true         |
 
-  @Outline_PfLmSingle7
+  @Outline_PfLmSingleI
   Scenario Outline: <Jira Id> Verify live monitoring alert workflow from "<fromStatus>" to "<toStatus>"
     Given I create alert for live monitor screening alert using caas api
       | fieldName               | expectedValue |
