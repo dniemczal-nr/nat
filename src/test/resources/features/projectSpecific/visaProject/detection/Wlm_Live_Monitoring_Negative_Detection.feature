@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags=@LiveMonitoringDetectionNegative -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true "-Dmaven.surefire.debug=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.xcompiler=NONE" -Dapplication.environment=visa_azureqa3
 
-@LiveMonitoringDetection @Visa_Regression @Negative_Scenario
+@LiveMonitoringDetection @Visa_Regression @Negative_Scenario @Visa_Regression_Small
 Feature: Validate alert is not creating for B2BC Payment Fraud / Live Monitoring Detection Test Scenario
 
   Scenario Outline: Validate Live monitoring detection is working as Expected for Jira id "<jiraId>".
