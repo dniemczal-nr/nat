@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@Visa_Regression @Visa_WFA_PF_LM @Visa_WFA_SINGLE @Visa_B2BC @Visa_PF_LM_Alert_SingleAction @Visa_Workflows @Visa_Regression_Small
+@Visa_Regression @Visa_WFA_PF_LM @Visa_WFA_SINGLE @Visa_B2BC @Visa_PF_LM_Alert_SingleAction @Visa_Workflows
 Feature: Verify single action workflow for B2BC Live Monitoring alert
 
   Background:

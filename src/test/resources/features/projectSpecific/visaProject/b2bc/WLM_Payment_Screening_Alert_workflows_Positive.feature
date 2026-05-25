@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@WFA_SINGLE" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@b2bc @Positive_Scenario @WFA_SINGLE @WFA_S&P&AM @JIRA-VSAML-39 @JIRA-VSAML-900 @Visa_Regression @WLM_Payment_Screening_Alert_workflows @Visa_Workflows @Visa_Regression_Small
+@b2bc @Positive_Scenario @WFA_SINGLE @WFA_S&P&AM @JIRA-VSAML-39 @JIRA-VSAML-900 @Visa_Regression @WLM_Payment_Screening_Alert_workflows
 
 Feature: Verify WLM Payment Screening Alert workflows
 
