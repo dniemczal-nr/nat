@@ -25,10 +25,10 @@ Feature: [VMNRUPGRX-1569] - Duplicate value is available for 'Suspected ' in Sta
     And I click button with label: "Search"
     Then  I see at least: "1" rows in All Alerts section
     When I will remember First Available Alert Id on All Alerts Page
-    And I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_8"
-    And I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_12"
-    And I extract data from table "WLM_AlertsSearchResults_interactiveListTable" for row "2006" and column class "BATCH_NAME" and store it
-    And I extract data from table "WLM_AlertsSearchResults_interactiveListTable" for row "2006" and store it
+    And I click element by id: "ToolTables_VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_8"
+    And I click element by id: "ToolTables_VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_13"
+    And I extract data from table "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable" for row "2006" and column class "BATCH_NAME" and store it
+    And I extract data from table "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable" for row "2006" and store it
     And I am on Main Menu
     And I open menu item: "Group Work->All Screening Batches"
     And I enter extracted data to text field with Id: "WLM_ActiveWLMBatchesFilter_EimInt__WLM_batchName_EimInt"
@@ -38,20 +38,23 @@ Feature: [VMNRUPGRX-1569] - Duplicate value is available for 'Suspected ' in Sta
     And I click on element with XPath: "//a[starts-with(@title, 'Batch name:')]"
     And I click on element with XPath: "//button[@aria-label='Filter Options']"
     Then I see only following values in dropdown field "ui-id-2" without duplicates:
-      | VALUE                     |
-      | Assigned                  |
-      | Closed                    |
-      | Disproved                 |
-      | New                       |
-      | Referred                  |
-      | Reopened                  |
-      | Ringfenced                |
-      | Suspected                 |
-      | True - Inside PEP Policy  |
-      | True - OWL                |
-      | True - Outside PEP Policy |
-      | True - Sanction           |
-      | WLM IET Disproved         |
+      | VALUE                                         |
+      | Assigned                                      |
+      | Closed                                        |
+      | Disproved                                     |
+      | New                                           |
+      | Referred                                      |
+      | Reopened                                      |
+      | Ringfenced                                    |
+      | Suspected                                     |
+      | True - Inside AMS Policy                      |
+      | True - Inside AMS Policy (Basic Account Only) |
+      | True - Inside PEP Policy                      |
+      | True - OWL                                    |
+      | True - Outside AMS Policy                     |
+      | True - Outside PEP Policy                     |
+      | True - Sanction                               |
+      | WLM IET Disproved                             |
     When I select value: "S_VMWLM_WL_008" from dropdown list with id: "ui-id-2"
     Then I check if value from element "//td[contains(@class, 'ALERT_IDENTIFIER')]/a[starts-with(@title, 'Alert ID:')]" exists in extracted row
 

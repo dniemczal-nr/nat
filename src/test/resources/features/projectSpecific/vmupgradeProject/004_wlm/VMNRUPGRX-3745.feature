@@ -43,8 +43,7 @@ Feature: [VMNRUPGRX-3745] - Verify that newly added alert types can be excluded 
     And I click button with label: "Search"
     And I click on element with XPath: "//table[@id='VMEIM_ListCustomersMatching_interactiveListTable']//td[contains(@class, 'CUSTOMER_NAME')]/a"
     And I click on element with XPath: "//table[@id='VMEIM_CustomerAlertsList_interactiveListTable']//td[contains(@class, 'ALERT_IDENTIFIER')]/a"
-    Then I ensure to see value greater than 0 in column: "IET Score" in row: "1" in table id: "WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47_listTable"
-    
+    Then I see value: "0" in column: "IET Score" in row: "1" in section name: "Individual Score Details for Watchlist Entry ID: 1505412"
 
     Examples:
       | user                |

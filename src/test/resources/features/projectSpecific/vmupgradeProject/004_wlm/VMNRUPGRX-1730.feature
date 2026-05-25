@@ -19,15 +19,35 @@ Feature: [VMNRUPGRX-1730] - All Screening Batch-->All Batch Alert , while users 
       | Alert ID             | W%         |
       | Created Between/From | 01/01/2015 |
       | Active/Inactive      | Active     |
-      | Status               | Assigned   |
+      | Status               | New        |
+    And I enter value: "W%" to text field with Id: "VMWLM_AlertsSearch__VMWLM_AlertsSearch_BatchName_1"
+    And I click button with label: "Search"
+    Then  I see at least: "1" rows in All Alerts section
+    And I wait for end of the processing
+    When I click on checkbox with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_checkAll"
+    And I hove over element with title: "Key Actions"
+    And I click element by id: "VMWLMRT_WLM_AlertsSearchResults_1WLM_MassActionWorkflowBatch_1VMWLM_MassActionWorkflows_120"
+    And I select value: "Assign" from dropdown list with name: "ACTION_CODE"
+    And I select value: "Assigned" from dropdown list with name: "REASON_CODE"
+    And I enter value: "test" to text field with Id: "VMWLM_MassActionWorkflowBatch_Popup__EIM_Comment"
+    And I click button with label: "VMWLM_MassActionWorkflowBatch_PopupWLM_SaveMassAction10" in popup section name: "WLM - Sanction & PEP Actions"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Watch List Manager" screen on All Alerts Page
+    When I am providing a search criteria in WLM view on All Alerts:
+      | field                | value      |
+      | Alert ID             | W%         |
+      | Created Between/From | 01/01/2015 |
+      | Active/Inactive      | Active     |
+      | Status               | Assigned        |
     And I enter value: "W%" to text field with Id: "VMWLM_AlertsSearch__VMWLM_AlertsSearch_BatchName_1"
     And I click button with label: "Search"
     Then  I see at least: "1" rows in All Alerts section
     And I wait for end of the processing
     When I will remember First Available Alert Id on All Alerts Page
-    And I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_8"
-    And I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_12"
-    And I extract batch name from first row of table "WLM_AlertsSearchResults_interactiveListTable" and store it
+    And I click element by id: "ToolTables_VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_8"
+    And I click element by id: "ToolTables_VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_13"
+    And I extract batch name from first row of table "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable" and store it
     And I wait for end of the processing
     And I am on Main Menu
     And I open menu item: "Group Work->All Screening Batches"
@@ -81,9 +101,9 @@ Feature: [VMNRUPGRX-1730] - All Screening Batch-->All Batch Alert , while users 
     And I click button with label: "Search"
     Then  I see at least: "1" rows in All Alerts section
     When I will remember First Available Alert Id on All Alerts Page
-    And I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_8"
-    And I click element by id: "ToolTables_WLM_AlertsSearchResults_interactiveListTable_12"
-    And I extract batch name from first row of table "WLM_AlertsSearchResults_interactiveListTable" and store it
+    And I click element by id: "ToolTables_VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_8"
+    And I click element by id: "ToolTables_VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_13"
+    And I extract batch name from first row of table "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable" and store it
     And I am on Main Menu
     And I open menu item: "Group Work->All Screening Batches"
     And I enter extracted data to text field with Id: "WLM_ActiveWLMBatchesFilter_EimInt__WLM_batchName_EimInt"
