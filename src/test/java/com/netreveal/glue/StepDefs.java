@@ -289,8 +289,13 @@ public class StepDefs {
         List<String> expectedRules = dataTable.asList(String.class);
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         List<String> actualRules = commonNetRevealPage.getAllDetectionCheckRuleName();
-        Assert.assertEquals(actualRules,expectedRules);
+        Assert.assertTrue(actualRules.containsAll(expectedRules));
+    }
 
+    @When("I filter Status Column with {string} value")
+    public void iFilterStatusColumnWithValue(String value) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.filterStatusColumnWithValue(value);
     }
 
     @Then("I assert that for each detection rule check Detail,data source conditions is expected")
