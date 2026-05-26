@@ -1144,15 +1144,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isCfg80017ErrorPresent() {
-        // Reset implicit wait to 0 – without this, findElements() would block for 5 s
-        // (set by selectFirstNotLockedCddAlert) when CFG-80017 is absent (the normal case).
         driver.manage().timeouts().implicitlyWait(0, java.util.concurrent.TimeUnit.SECONDS);
         By cfg80017 = By.xpath("//div[contains(@class,'ab-notification')]//p[contains(.,'CFG-80017')]");
         By pageHeader = By.xpath("//h1");
         try {
-            // Wait until EITHER the lock notification OR the normal page header is visible.
-            // This means we return as soon as the page content is ready (~page load time),
-            // instead of always waiting the full 5 s implicit-wait timeout.
             new org.openqa.selenium.support.ui.WebDriverWait(driver, 10).until(
                     org.openqa.selenium.support.ui.ExpectedConditions.or(
                             org.openqa.selenium.support.ui.ExpectedConditions
@@ -1160,9 +1155,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                             org.openqa.selenium.support.ui.ExpectedConditions
                                     .visibilityOfElementLocated(pageHeader)));
         } catch (org.openqa.selenium.TimeoutException ignored) {
-            // Page did not load within 10 s; assume no lock.
         }
-        // With implicit wait now 0, findElements returns immediately.
         return !driver.findElements(cfg80017).isEmpty();
     }
 

@@ -2718,18 +2718,6 @@ public class GroupWorkStepDefs {
         Assert.assertTrue(isPresent, "Expected to find value '" + expectedValue + "' in column '" + columnName + "', but did not.");
     }
 
-    /**
-     * Executes the New To Reject workflow N times in a single browser session.
-     * Login and logout are handled outside this step, so the browser stays open
-     * and only the core workflow (search → assign → request reject → reject) repeats.
-     *
-     * <p>Usage in feature file:
-     * <pre>
-     *   And I execute New To Reject workflow 1000 times with:
-     *     | Alert Domain | Alert Domain Investigator Group | Alert Domain Supervisor Group | dataSource |
-     *     | AML          | AML Investigator Group          | AML Supervisor Group          | SarieMX    |
-     * </pre>
-     */
     @When("I execute New To Reject workflow {int} times with:")
     public void iExecuteNewToRejectWorkflowNTimesWith(int count, DataTable dataTable) {
         Map<String, String> row = dataTable.asMaps().get(0);
