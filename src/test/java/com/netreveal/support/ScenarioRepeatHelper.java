@@ -10,13 +10,13 @@ import java.util.List;
 /**
  * Helper that allows repeating Cucumber scenarios N times by adding
  * a {@code @Repeat:N} tag directly in the .feature file.
- *
+ * <p>
  * Usage in feature file:
  * <pre>
  *   {@literal @}Repeat:1000
  *   Scenario Outline: My scenario ...
  * </pre>
- *
+ * <p>
  * Usage in TestNG runner – override scenarios() DataProvider:
  * <pre>
  *   {@literal @}Override
@@ -94,4 +94,5 @@ public class ScenarioRepeatHelper {
         return "<unknown>";
     }
 }
+
 
