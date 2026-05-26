@@ -20,7 +20,6 @@ Feature: New To Reject Workflow Action TC
             | Active/Inactive | Active         |
             | Status          | New            |
             | Date From       | 01/05/2009     |
-            | Message ID      | remembered     |
             | Data Source     | <dataSource>   |
             | Type/Sub-Type   | <Alert Domain> |
         And I select the first not locked Wlm Alert on the All Alerts Page

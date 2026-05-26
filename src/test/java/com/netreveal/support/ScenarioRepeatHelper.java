@@ -29,7 +29,7 @@ import java.util.List;
 public class ScenarioRepeatHelper {
 
     private static final Logger logger = LogManager.getLogger(ScenarioRepeatHelper.class);
-    private static final String REPEAT_TAG_PREFIX = "Repeat:";
+    private static final String REPEAT_TAG_PREFIX = "@Repeat:";
 
     private ScenarioRepeatHelper() {
         // utility class
@@ -94,6 +94,7 @@ public class ScenarioRepeatHelper {
         return "<unknown>";
     }
 }
+
 
 
 
