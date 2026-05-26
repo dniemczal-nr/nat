@@ -136,6 +136,7 @@ Feature: SSSMP1VUIO-940 SARIEMX pacs.004.001.06 Alert (status from New-to-Releas
       | other_field_values                           | CLRG                               |
       | other_field_values                           | SSSMP1VUIO-940-RETURN              |
       | other_field_values                           | SSSMP1VUIO-940-TXID                |
+      | other_field_values                           | SAR                                |
       | other_field_values                           | 10000.00                           |
       | other_field_values                           | 0.00                               |
       | other_field_values                           | DEBT                               |
