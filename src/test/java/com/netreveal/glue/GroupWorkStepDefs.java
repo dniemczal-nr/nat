@@ -15,6 +15,8 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.testng.Assert;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -2714,6 +2716,81 @@ public class GroupWorkStepDefs {
         Utils utils = new Utils();
         boolean isPresent = utils.isColumnValuePresent(columnName, expectedValue);
         Assert.assertTrue(isPresent, "Expected to find value '" + expectedValue + "' in column '" + columnName + "', but did not.");
+    }
+
+    /**
+     * Executes the New To Reject workflow N times in a single browser session.
+     * Login and logout are handled outside this step, so the browser stays open
+     * and only the core workflow (search → assign → request reject → reject) repeats.
+     *
+     * <p>Usage in feature file:
+     * <pre>
+     *   And I execute New To Reject workflow 1000 times with:
+     *     | Alert Domain | Alert Domain Investigator Group | Alert Domain Supervisor Group | dataSource |
+     *     | AML          | AML Investigator Group          | AML Supervisor Group          | SarieMX    |
+     * </pre>
+     */
+    @When("I execute New To Reject workflow {int} times with:")
+    public void iExecuteNewToRejectWorkflowNTimesWith(int count, DataTable dataTable) {
+        Map<String, String> row = dataTable.asMaps().get(0);
+        String alertDomain = row.get("Alert Domain");
+        String investigatorGroup = row.get("Alert Domain Investigator Group");
+        String supervisorGroup = row.get("Alert Domain Supervisor Group");
+        String dataSource = row.get("dataSource");
+
+        List<Map<String, String>> searchCriteria = buildNewToRejectSearchCriteria(alertDomain, dataSource);
+
+        for (int i = 0; i < count; i++) {
+            logger.info("New To Reject workflow - iteration {}/{}", i + 1, count);
+
+            allAlertsPage = AllAlertsPage.initAllAlertsPage();
+            allAlertsPage.applyViewClearAndReset("Watch List Manager");
+            if (simpleSupport == null) {
+                simpleSupport = new SimpleSupport();
+            }
+            simpleSupport.setAllAlerts(searchCriteria);
+            allAlertsPage.fillWlmViewSearchCriteriaFaster(simpleSupport.getAllAlerts(), searchCriteria);
+            allAlertsPage.clickSearch();
+
+            allAlertsPage.selectFirstNotLockedCddAlert();
+
+            alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+            alertDetailsManualPage.selectAlertAction("Assign");
+            alertDetailsManualPage.searchForUserAndGroupToAssignTo("%System User%", investigatorGroup);
+            alertDetailsManualPage.leaveAndSaveComment();
+
+            alertDetailsManualPage.selectAlertAction("Request Reject");
+            alertDetailsManualPage.addCommentSaveAndStayOnTheAlert();
+            alertDetailsManualPage.searchForUserAndGroupToAssignTo("%System User%", supervisorGroup);
+
+            alertDetailsManualPage.selectAlertAction("Reject");
+            alertDetailsManualPage.addCommentSaveAndStayOnTheAlert();
+            alertDetailsManualPage.clickConfirmButton();
+
+            assertThat(alertDetailsManualPage.isWorkflowSuccessMsgPresent()).isTrue();
+            logger.info("New To Reject workflow - iteration {}/{} PASSED", i + 1, count);
+
+            if (i < count - 1) {
+                alertDetailsManualPage.comeBackToAllAlertsPage();
+            }
+        }
+    }
+
+    private List<Map<String, String>> buildNewToRejectSearchCriteria(String alertDomain, String dataSource) {
+        List<Map<String, String>> criteria = new ArrayList<>();
+        criteria.add(newCriteriaRow("Active/Inactive", "Active"));
+        criteria.add(newCriteriaRow("Status", "New"));
+        criteria.add(newCriteriaRow("Date From", "01/05/2009"));
+        criteria.add(newCriteriaRow("Data Source", dataSource));
+        criteria.add(newCriteriaRow("Type/Sub-Type", alertDomain));
+        return criteria;
+    }
+
+    private Map<String, String> newCriteriaRow(String field, String value) {
+        Map<String, String> map = new HashMap<>();
+        map.put("field", field);
+        map.put("value", value);
+        return map;
     }
 
     @Then("^I see value: \"([^\"]*)\" in column: \"([^\"]*)\" in row: \"([^\"]*)\" in section name: \"(All Transactions|Active Transactions)\" on Transaction Worklist Page$")

@@ -3113,6 +3113,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         universalSaveButton.click();
     }
 
+    public void clickConfirmButton() {
+        waits.waitForElementToBeClickableAndClick(confirmKeyActionButton);
+    }
+
     public void assignUserCddMassAction(String user) {
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].scrollIntoView(true);", massAssignButton);
