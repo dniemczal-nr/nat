@@ -69,7 +69,7 @@ Feature: Verify WLM Payment Screening Alert workflows
     Examples:
       | user            | fromStatus       | toStatus         | reason                                                                                         | outcome | documentAttached | assignedUser |
       | test_b2bc_sm_01 | Ready            | 2nd Level Review | Potential match to hits on in the message field. Escalated for further review and disposition. |         | false            | true         |
-      | test_b2bc_sm_01 | 2nd Level Review | Payment Rejected | Match, Payment Rejected – Insufficient Data                                                    |         | false            | false        |
+      | test_b2bc_sm_01 | 2nd Level Review | Payment Rejected | Match, Payment Rejected – Insufficient Data                                                    |         | true             | false        |
 
   @Outline_WlmPs1_C
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
@@ -99,7 +99,7 @@ Feature: Verify WLM Payment Screening Alert workflows
     Examples:
       | user            | fromStatus       | toStatus         | reason                                                                                         | outcome                                                                                 | documentAttached | assignedUser |
       | test_b2bc_sm_01 | Ready            | 2nd Level Review | Potential match to hits on in the message field. Escalated for further review and disposition. |                                                                                         | false            | true         |
-      | test_b2bc_sm_01 | 2nd Level Review | False Positive   | False Positive                                                                                 | FM - Hits in the message field, no other parts of the message relate to the hit content | false            | false        |
+      | test_b2bc_sm_01 | 2nd Level Review | False Positive   | False Positive                                                                                 | FM - Hits in the message field, no other parts of the message relate to the hit content | true             | false        |
 
   @Outline_WlmPs1_D
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
@@ -194,7 +194,7 @@ Feature: Verify WLM Payment Screening Alert workflows
       | user            | fromStatus              | toStatus                | reason                                                                                         | outcome                                                                                 | documentAttached | assignedUser |
       | test_b2bc_sm_01 | Ready                   | 2nd Level Review        | Potential match to hits on in the message field. Escalated for further review and disposition. |                                                                                         | false            | true         |
       | test_b2bc_sm_01 | 2nd Level Review        | Under Compliance Review | Compliance Review needed                                                                       |                                                                                         | false            | true         |
-      | test_b2bc_sm_01 | Under Compliance Review | False Positive          | False Positive                                                                                 | FM - Hits in the message field, no other parts of the message relate to the hit content | false            | false        |
+      | test_b2bc_sm_01 | Under Compliance Review | False Positive          | False Positive                                                                                 | FM - Hits in the message field, no other parts of the message relate to the hit content | true             | false        |
 
   @Outline_WlmPs1_G
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
@@ -258,7 +258,7 @@ Feature: Verify WLM Payment Screening Alert workflows
       | user            | fromStatus       | toStatus                | reason                                                                                         | outcome                                                                                 | documentAttached | assignedUser |
       | test_b2bc_sm_01 | Ready            | 2nd Level Review        | Potential match to hits on in the message field. Escalated for further review and disposition. |                                                                                         | false            | true         |
       | test_b2bc_sm_01 | 2nd Level Review | RFI Raised              | Information Required                                                                           |                                                                                         | false            | true         |
-      | test_b2bc_sm_01 | RFI Raised       | Under Compliance Review | Compliance Review needed                                                                       | FM - Hits in the message field, no other parts of the message relate to the hit content | false            | true         |
+      | test_b2bc_sm_01 | RFI Raised       | Under Compliance Review | Compliance Review needed                                                                       | FM - Hits in the message field, no other parts of the message relate to the hit content | true             | true         |
 
   @Outline_WlmPs1_I
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
@@ -289,7 +289,7 @@ Feature: Verify WLM Payment Screening Alert workflows
       | user            | fromStatus       | toStatus         | reason                                                                                         | outcome                                                                                 | documentAttached | assignedUser |
       | test_b2bc_sm_01 | Ready            | 2nd Level Review | Potential match to hits on in the message field. Escalated for further review and disposition. |                                                                                         | false            | true         |
       | test_b2bc_sm_01 | 2nd Level Review | RFI Raised       | Information Required                                                                           |                                                                                         | false            | true         |
-      | test_b2bc_sm_01 | RFI Raised       | Payment Released | False Positive                                                                                 | FM - Hits in the message field, no other parts of the message relate to the hit content | false            | false        |
+      | test_b2bc_sm_01 | RFI Raised       | Payment Released | False Positive                                                                                 | FM - Hits in the message field, no other parts of the message relate to the hit content | true             | false        |
 
   @Outline_WlmPs1_J
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
@@ -320,7 +320,7 @@ Feature: Verify WLM Payment Screening Alert workflows
       | user            | fromStatus       | toStatus         | reason                                                                                         | outcome | documentAttached | assignedUser |
       | test_b2bc_sm_01 | Ready            | 2nd Level Review | Potential match to hits on in the message field. Escalated for further review and disposition. |         | false            | true         |
       | test_b2bc_sm_01 | 2nd Level Review | RFI Raised       | Information Required                                                                           |         | false            | true         |
-      | test_b2bc_sm_01 | RFI Raised       | Payment Rejected | Match, Payment Rejected – Insufficient Data                                                    |         | false            | false        |
+      | test_b2bc_sm_01 | RFI Raised       | Payment Rejected | Match, Payment Rejected – Insufficient Data                                                    |         | true             | false        |
 
   @Outline_WlmPs1_K
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"

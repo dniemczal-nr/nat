@@ -132,7 +132,6 @@ Feature: Verify single action workflow for B2BC Live Monitoring alert
       | R_VSAML-1704 | test_b2bc_sm_01 | Ready            | In Process       | Other                | false                      | false        |
       | VSAML-1996   | test_b2bc_sm_01 | In Process       | RFI Raised       | Information Required | false                      | true         |
       | VSAML-1710   | test_b2bc_sm_02 | RFI Raised       | Payment Released | Non Suspicious       | true                       | false        |
-      | VSAML-1998   | test_b2bc_sm_02 | 2nd Level Review | Payment Rejected | Suspicious           | false                      | false        |
 
   @Outline_PfLmSingleD
   Scenario Outline: <Jira Id> Verify live monitoring alert workflow from "<fromStatus>" to "<toStatus>"
@@ -173,7 +172,7 @@ Feature: Verify single action workflow for B2BC Live Monitoring alert
       | Jira Id    | user            | fromStatus       | toStatus         | reason                | isDocumentAttachedRequired | assignedUser |
       | VSAML-1704 | test_b2bc_sm_01 | Ready            | In Process       | Other                 | false                      | false        |
       | VSAML-1708 | test_b2bc_sm_01 | In Process       | 2nd Level Review | Second opinion needed | false                      | true         |
-      | VSAML-1998 | test_b2bc_sm_02 | 2nd Level Review | Payment Rejected | Suspicious            | false                      | false        |
+      | VSAML-1998 | test_b2bc_sm_02 | 2nd Level Review | Payment Rejected | Suspicious            | true                       | false        |
 
 
   @Outline_PfLmSingleE
