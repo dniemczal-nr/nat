@@ -3,7 +3,6 @@
 @VMNRUPGRX-1416
 @wlm_regression
 @full_regression
-@tz_testing
 
 Feature: [VMNRUPGRX-1416] - Country data does not mismatch between Subject detail section and Subject data source fields.
 
