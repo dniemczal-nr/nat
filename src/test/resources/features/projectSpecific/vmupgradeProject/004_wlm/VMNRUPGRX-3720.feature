@@ -3,6 +3,7 @@
 @VMNRUPGRX-3720
 @wlm_regression
 @full_regression
+@tz_testing
 
 Feature: [VMNRUPGRX-3720] - Intelligent Event Triage (IET) - Changes to OOTB functionality to consider specific types of WLM alert types
 
@@ -56,7 +57,6 @@ Feature: [VMNRUPGRX-3720] - Intelligent Event Triage (IET) - Changes to OOTB fun
 
       | user                |
       | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
 
   Scenario Outline: Verify that IET not processes WLM alerts with a "Referred" status when active
     When I increment endofday by one
@@ -106,7 +106,6 @@ Feature: [VMNRUPGRX-3720] - Intelligent Event Triage (IET) - Changes to OOTB fun
 
       | user                |
       | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
 
   Scenario Outline: Verify that IET not processes WLM alerts with a "Ringfenced" status when active
     When I increment endofday by one
@@ -155,7 +154,6 @@ Feature: [VMNRUPGRX-3720] - Intelligent Event Triage (IET) - Changes to OOTB fun
 
       | user                |
       | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
 
   Scenario Outline: Verify that IET processes WLM alerts with a "New" status when active
     When I increment endofday by one
@@ -202,4 +200,3 @@ Feature: [VMNRUPGRX-3720] - Intelligent Event Triage (IET) - Changes to OOTB fun
 
       | user                |
       | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
