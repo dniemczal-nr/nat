@@ -44,9 +44,9 @@ Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions
 
     Examples:
       | Jira Id    | From Status      | To Status               | Organization | Alert Type      | Action                       | Reason                   | Comment      | Is Document Required |
-      | VSAML-1683 | Ready            | In Process              | B2BC         | FRAUD - PAYMENT | In Process Mass              | Other                    |              | false                |
-      | VSAML-1685 | In Process       | RFI Raised              | B2BC         | FRAUD - PAYMENT | RFI Raised Mass              | Information Required     |              | false                |
-      | VSAML-1689 | RFI Raised       | 2nd Level Review        | B2BC         | FRAUD - PAYMENT | 2nd Level Review Mass        | Second opinion needed    |              | true                 |
+      | VSAML-1683 | Ready            | In Process              | B2BC         | FRAUD - PAYMENT | In Process Mass              | Other                    | Test Comment | false                |
+      | VSAML-1685 | In Process       | RFI Raised              | B2BC         | FRAUD - PAYMENT | RFI Raised Mass              | Information Required     | Test Comment | false                |
+      | VSAML-1689 | RFI Raised       | 2nd Level Review        | B2BC         | FRAUD - PAYMENT | 2nd Level Review Mass        | Second opinion needed    | Test Comment | true                 |
       | VSAML-2025 | 2nd Level Review | RFI Raised              | B2BC         | FRAUD - PAYMENT | RFI Raised Mass              | Information Required     | Test Comment | false                |
       | VSAML-1690 | RFI Raised       | Under Compliance Review | B2BC         | FRAUD - PAYMENT | Under Compliance Review Mass | Compliance Review needed | Test Comment | true                 |
 
@@ -67,8 +67,8 @@ Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions
 
     Examples:
       | Jira Id      | From Status      | To Status               | Organization | Alert Type      | Action                       | Reason                   | Comment      | Is Document Required |
-      | R_VSAML-1683 | Ready            | In Process              | B2BC         | FRAUD - PAYMENT | In Process Mass              | Other                    |              | false                |
-      | VSAML-1686   | In Process       | 2nd Level Review        | B2BC         | FRAUD - PAYMENT | 2nd Level Review Mass        | Second opinion needed    |              | false                |
+      | R_VSAML-1683 | Ready            | In Process              | B2BC         | FRAUD - PAYMENT | In Process Mass              | Other                    | Test Comment | false                |
+      | VSAML-1686   | In Process       | 2nd Level Review        | B2BC         | FRAUD - PAYMENT | 2nd Level Review Mass        | Second opinion needed    | Test Comment | false                |
       | VSAML-1691   | 2nd Level Review | Under Compliance Review | B2BC         | FRAUD - PAYMENT | Under Compliance Review Mass | Compliance Review needed | Test Comment | true                 |
 
 
@@ -88,5 +88,5 @@ Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions
 
     Examples:
       | Jira Id      | From Status | To Status               | Organization | Alert Type      | Action                       | Reason                   | Comment      | Is Document Required |
-      | R_VSAML-1683 | Ready       | In Process              | B2BC         | FRAUD - PAYMENT | In Process Mass              | Other                    |              | false                |
+      | R_VSAML-1683 | Ready       | In Process              | B2BC         | FRAUD - PAYMENT | In Process Mass              | Other                    | Test Comment | false                |
       | VSAML-1992   | In Process  | Under Compliance Review | B2BC         | FRAUD - PAYMENT | Under Compliance Review Mass | Compliance Review needed | Test Comment | false                |
