@@ -3,7 +3,6 @@
 @VMNRUPGRX-3268
 @wlm_regression
 @full_regression
-  @tz_testing
 
 Feature: [VMNRUPGRX-3268] - VM WLM Adhoc Full to Full batch processing
 
