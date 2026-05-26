@@ -3,6 +3,7 @@
 @VMNRUPGRX-3268
 @wlm_regression
 @full_regression
+  @tz_testing
 
 Feature: [VMNRUPGRX-3268] - VM WLM Adhoc Full to Full batch processing
 
@@ -25,7 +26,7 @@ Feature: [VMNRUPGRX-3268] - VM WLM Adhoc Full to Full batch processing
     And I open menu item: "Group Work->All Screening Batches"
     And I select value: "Subjects VM FF" from multi-choice dropdown list with name: "DATA_SOURCE_ID"
     And I enter current date value to text field with id: "WLM_ActiveWLMBatchesFilter_EimInt__WLM_batch_StartDate_EimInt__FROM"
-    And I wait here for: "2400" seconds
+    And I wait here for: "1200" seconds
     And I click button with label: "Submit"
     Then I assert that I can see any element with text "Ended" at XPath "//*[@id='WLM_ActiveWLMBatches_EimInt_interactiveListTable']//tr[1]/td[contains(concat(' ', normalize-space(@class), ' '), ' BATCH_STATE ') and normalize-space()='Ended']"
 
