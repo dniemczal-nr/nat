@@ -1143,6 +1143,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
+    public boolean isCfg80017ErrorPresent() {
+        return !driver.findElements(
+                By.xpath("//div[contains(@class,'ab-notification')]//p[contains(.,'CFG-80017')]"))
+                .isEmpty();
+    }
+
     public boolean isExactStatusPresent(String status) {
         String path = "//a[starts-with(text(), '" + status + ":') and contains(@id,'KeyAction')]";
         waits.waitForProcessingToFinish(processingTable);

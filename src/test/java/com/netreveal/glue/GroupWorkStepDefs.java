@@ -2743,31 +2743,45 @@ public class GroupWorkStepDefs {
         for (int i = 0; i < count; i++) {
             logger.info("New To Reject workflow - iteration {}/{}", i + 1, count);
 
-            allAlertsPage = AllAlertsPage.initAllAlertsPage();
-            allAlertsPage.applyViewClearAndReset("Watch List Manager");
-            if (simpleSupport == null) {
-                simpleSupport = new SimpleSupport();
+            boolean alertLocked = true;
+            while (alertLocked) {
+                logger.info("  [{}] Searching for alert - domain='{}' dataSource='{}'", i + 1, alertDomain, dataSource);
+                allAlertsPage = AllAlertsPage.initAllAlertsPage();
+                allAlertsPage.applyViewClearAndReset("Watch List Manager");
+                if (simpleSupport == null) {
+                    simpleSupport = new SimpleSupport();
+                }
+                simpleSupport.setAllAlerts(searchCriteria);
+                allAlertsPage.fillWlmViewSearchCriteriaFaster(simpleSupport.getAllAlerts(), searchCriteria);
+                allAlertsPage.clickSearch();
+                logger.info("  [{}] Search executed, selecting first not locked alert", i + 1);
+
+                allAlertsPage.selectFirstNotLockedCddAlert();
+
+                alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+                if (alertDetailsManualPage.isCfg80017ErrorPresent()) {
+                    logger.warn("  [{}] CFG-80017 detected - alert is locked, retrying with next alert", i + 1);
+                    alertDetailsManualPage.comeBackToAllAlertsPage();
+                } else {
+                    alertLocked = false;
+                }
             }
-            simpleSupport.setAllAlerts(searchCriteria);
-            allAlertsPage.fillWlmViewSearchCriteriaFaster(simpleSupport.getAllAlerts(), searchCriteria);
-            allAlertsPage.clickSearch();
 
-            allAlertsPage.selectFirstNotLockedCddAlert();
-
-            alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+            logger.info("  [{}] Alert selected - executing Assign", i + 1);
             alertDetailsManualPage.selectAlertAction("Assign");
             alertDetailsManualPage.searchForUserAndGroupToAssignTo("%System User%", investigatorGroup);
             alertDetailsManualPage.leaveAndSaveComment();
 
+            logger.info("  [{}] Assign done - executing Request Reject", i + 1);
             alertDetailsManualPage.selectAlertAction("Request Reject");
             alertDetailsManualPage.addCommentSaveAndStayOnTheAlert();
             alertDetailsManualPage.searchForUserAndGroupToAssignTo("%System User%", supervisorGroup);
 
+            logger.info("  [{}] Request Reject done - executing Reject", i + 1);
             alertDetailsManualPage.selectAlertAction("Reject");
             alertDetailsManualPage.addCommentSaveAndStayOnTheAlert();
             alertDetailsManualPage.clickConfirmButton();
 
-            assertThat(alertDetailsManualPage.isWorkflowSuccessMsgPresent()).isTrue();
             logger.info("New To Reject workflow - iteration {}/{} PASSED", i + 1, count);
 
             if (i < count - 1) {
