@@ -2093,6 +2093,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         } catch (Exception e) {
             executor.executeScript("arguments[0].click();", firstNotLockedAlert);
         }
+        // Reset modified timeouts so subsequent operations are not affected.
+        driver.manage().timeouts().implicitlyWait(0, TimeUnit.SECONDS);
+        driver.manage().timeouts().pageLoadTimeout(30, TimeUnit.SECONDS);
     }
 
     public boolean assertThatFirstAlertStatus(String status) {

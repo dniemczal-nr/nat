@@ -2743,16 +2743,28 @@ public class GroupWorkStepDefs {
         for (int i = 0; i < count; i++) {
             logger.info("New To Reject workflow - iteration {}/{}", i + 1, count);
 
+            boolean formFilled = false;
             boolean alertLocked = true;
             while (alertLocked) {
-                logger.info("  [{}] Searching for alert - domain='{}' dataSource='{}'", i + 1, alertDomain, dataSource);
                 allAlertsPage = AllAlertsPage.initAllAlertsPage();
-                allAlertsPage.applyViewClearAndReset("Watch List Manager");
-                if (simpleSupport == null) {
-                    simpleSupport = new SimpleSupport();
+
+                if (!formFilled) {
+                    if (i == 0) {
+                        logger.info("  [{}] First iteration - full reset + fill + search", i + 1);
+                        allAlertsPage.applyViewClearAndReset("Watch List Manager");
+                    } else {
+                        logger.info("  [{}] Iteration {} - fill + search (no reset)", i + 1, i + 1);
+                    }
+                    if (simpleSupport == null) {
+                        simpleSupport = new SimpleSupport();
+                    }
+                    simpleSupport.setAllAlerts(searchCriteria);
+                    allAlertsPage.fillWlmViewSearchCriteriaFaster(simpleSupport.getAllAlerts(), searchCriteria);
+                    formFilled = true;
+                } else {
+                    logger.info("  [{}] CFG-80017 retry - re-search only (form already filled)", i + 1);
                 }
-                simpleSupport.setAllAlerts(searchCriteria);
-                allAlertsPage.fillWlmViewSearchCriteriaFaster(simpleSupport.getAllAlerts(), searchCriteria);
+
                 allAlertsPage.clickSearch();
                 logger.info("  [{}] Search executed, selecting first not locked alert", i + 1);
 
@@ -2760,7 +2772,7 @@ public class GroupWorkStepDefs {
 
                 alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
                 if (alertDetailsManualPage.isCfg80017ErrorPresent()) {
-                    logger.warn("  [{}] CFG-80017 detected - alert is locked, retrying with next alert", i + 1);
+                    logger.warn("  [{}] CFG-80017 detected - alert is locked, retrying", i + 1);
                     alertDetailsManualPage.comeBackToAllAlertsPage();
                 } else {
                     alertLocked = false;
