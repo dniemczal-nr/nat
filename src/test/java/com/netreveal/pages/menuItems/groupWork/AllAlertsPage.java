@@ -3,6 +3,8 @@ package com.netreveal.pages.menuItems.groupWork;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.pages.AllAlerts;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
@@ -22,6 +24,8 @@ import java.util.HashMap;
 import java.util.function.Consumer;
 
 public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
+
+    private static final Logger log = LogManager.getLogger(AllAlertsPage.class);
 
     public static AllAlertsPage initAllAlertsPage() {
         return new AllAlertsPage().get();
@@ -1288,7 +1292,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectStatus(String status) {
-        String path = "//select[contains(@id,'STATUS_ID')]/option[contains(text(),\'" + status + "\')]";
+        String path = "//select[contains(@id,'STATUS_ID')]/option[contains(text(),'" + status + "\')]";
         waits.waitForElementToBeClickable(activeFlag);
         utils.chooseValueFromSelectDropdown(activeFlag, "Active");
         if (!utils.isElementPresent(By.xpath(path))) {
@@ -1299,13 +1303,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectActiveIncative(String status) {
-        String path = "//select[@id=\"EIM_AlertsSearch__ACTIVE_FLAG\"]/option[contains(text(),\'" + status + "\')]";
+        String path = "//select[@id=\"EIM_AlertsSearch__ACTIVE_FLAG\"]/option[contains(text(),'" + status + "\')]";
         waits.waitForElementToBeClickable(activeFlag);
         utils.chooseValueFromSelectDropdown(activeFlag, status);
     }
 
     public void selectAlertInStatus(String status) {
-        String path = "//select[@id=\"EIM_AlertsSearch__STATUS_ID\"]/option[contains(text(),\'" + status + "\')]";
+        String path = "//select[@id=\"EIM_AlertsSearch__STATUS_ID\"]/option[contains(text(),'" + status + "\')]";
         waits.waitForElementToBeClickable(alertStatus);
         utils.chooseValueFromSelectDropdown(alertStatus, status);
     }
@@ -2093,9 +2097,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         } catch (Exception e) {
             executor.executeScript("arguments[0].click();", firstNotLockedAlert);
         }
-        // Reset modified timeouts so subsequent operations are not affected.
-        driver.manage().timeouts().implicitlyWait(0, TimeUnit.SECONDS);
-        driver.manage().timeouts().pageLoadTimeout(30, TimeUnit.SECONDS);
     }
 
     public boolean assertThatFirstAlertStatus(String status) {
@@ -2129,6 +2130,45 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 .filter(s -> !s.isEmpty())
                 .collect(Collectors.joining(","));
     }
+
+    public static List<Map<String, String>> buildNewToRejectSearchCriteria(String alertDomain, String dataSource) {
+        List<Map<String, String>> criteria = new ArrayList<>();
+        criteria.add(criteriaRow("Active/Inactive", "Active"));
+        criteria.add(criteriaRow("Status", "New"));
+        criteria.add(criteriaRow("Date From", "01/05/2009"));
+        criteria.add(criteriaRow("Data Source", dataSource));
+        criteria.add(criteriaRow("Type/Sub-Type", alertDomain));
+        return criteria;
+    }
+
+    public static com.netreveal.pages.AlertDetailsManualPage findUnlockedNewAlert(
+            List<Map<String, String>> criteria, boolean fullReset, int iteration) {
+        AllAlertsPage allAlerts = AllAlertsPage.initAllAlertsPage();
+        if (fullReset) {
+            allAlerts.applyViewClearAndReset("Watch List Manager");
+        }
+        SimpleSupport simpleSupport = new SimpleSupport();
+        simpleSupport.setAllAlerts(criteria);
+        allAlerts.fillWlmViewSearchCriteriaFaster(simpleSupport.getAllAlerts(), criteria);
+        while (true) {
+            allAlerts.clickSearch();
+            log.info("  [{}] Search executed, selecting first not locked alert", iteration);
+            allAlerts.selectFirstNotLockedCddAlert();
+            com.netreveal.pages.AlertDetailsManualPage detailsPage =
+                    com.netreveal.pages.AlertDetailsManualPage.initAlertDetailsManualPage();
+            if (!detailsPage.isCfg80017ErrorPresent()) {
+                return detailsPage;
+            }
+            log.warn("  [{}] CFG-80017 detected - alert is locked, retrying", iteration);
+            detailsPage.comeBackToAllAlertsPage();
+            allAlerts = AllAlertsPage.initAllAlertsPage();
+        }
+    }
+
+    private static Map<String, String> criteriaRow(String field, String value) {
+        Map<String, String> map = new HashMap<>();
+        map.put("field", field);
+        map.put("value", value);
+        return map;
+    }
 }
-
-

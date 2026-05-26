@@ -15,8 +15,6 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.testng.Assert;
 
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -2721,90 +2719,21 @@ public class GroupWorkStepDefs {
     @When("I execute New To Reject workflow {int} times with:")
     public void iExecuteNewToRejectWorkflowNTimesWith(int count, DataTable dataTable) {
         Map<String, String> row = dataTable.asMaps().get(0);
-        String alertDomain = row.get("Alert Domain");
         String investigatorGroup = row.get("Alert Domain Investigator Group");
         String supervisorGroup = row.get("Alert Domain Supervisor Group");
-        String dataSource = row.get("dataSource");
 
-        List<Map<String, String>> searchCriteria = buildNewToRejectSearchCriteria(alertDomain, dataSource);
+        List<Map<String, String>> criteria = AllAlertsPage.buildNewToRejectSearchCriteria(
+                row.get("Alert Domain"), row.get("dataSource"));
 
         for (int i = 0; i < count; i++) {
             logger.info("New To Reject workflow - iteration {}/{}", i + 1, count);
-
-            boolean formFilled = false;
-            boolean alertLocked = true;
-            while (alertLocked) {
-                allAlertsPage = AllAlertsPage.initAllAlertsPage();
-
-                if (!formFilled) {
-                    if (i == 0) {
-                        logger.info("  [{}] First iteration - full reset + fill + search", i + 1);
-                        allAlertsPage.applyViewClearAndReset("Watch List Manager");
-                    } else {
-                        logger.info("  [{}] Iteration {} - fill + search (no reset)", i + 1, i + 1);
-                    }
-                    if (simpleSupport == null) {
-                        simpleSupport = new SimpleSupport();
-                    }
-                    simpleSupport.setAllAlerts(searchCriteria);
-                    allAlertsPage.fillWlmViewSearchCriteriaFaster(simpleSupport.getAllAlerts(), searchCriteria);
-                    formFilled = true;
-                } else {
-                    logger.info("  [{}] CFG-80017 retry - re-search only (form already filled)", i + 1);
-                }
-
-                allAlertsPage.clickSearch();
-                logger.info("  [{}] Search executed, selecting first not locked alert", i + 1);
-
-                allAlertsPage.selectFirstNotLockedCddAlert();
-
-                alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-                if (alertDetailsManualPage.isCfg80017ErrorPresent()) {
-                    logger.warn("  [{}] CFG-80017 detected - alert is locked, retrying", i + 1);
-                    alertDetailsManualPage.comeBackToAllAlertsPage();
-                } else {
-                    alertLocked = false;
-                }
-            }
-
-            logger.info("  [{}] Alert selected - executing Assign", i + 1);
-            alertDetailsManualPage.selectAlertAction("Assign");
-            alertDetailsManualPage.searchForUserAndGroupToAssignTo("%System User%", investigatorGroup);
-            alertDetailsManualPage.leaveAndSaveComment();
-
-            logger.info("  [{}] Assign done - executing Request Reject", i + 1);
-            alertDetailsManualPage.selectAlertAction("Request Reject");
-            alertDetailsManualPage.addCommentSaveAndStayOnTheAlert();
-            alertDetailsManualPage.searchForUserAndGroupToAssignTo("%System User%", supervisorGroup);
-
-            logger.info("  [{}] Request Reject done - executing Reject", i + 1);
-            alertDetailsManualPage.selectAlertAction("Reject");
-            alertDetailsManualPage.addCommentSaveAndStayOnTheAlert();
-            alertDetailsManualPage.clickConfirmButton();
-
+            alertDetailsManualPage = AllAlertsPage.findUnlockedNewAlert(criteria, i == 0, i + 1);
+            alertDetailsManualPage.executeNewToRejectActions(investigatorGroup, supervisorGroup, i + 1);
             logger.info("New To Reject workflow - iteration {}/{} PASSED", i + 1, count);
-
             if (i < count - 1) {
                 alertDetailsManualPage.comeBackToAllAlertsPage();
             }
         }
-    }
-
-    private List<Map<String, String>> buildNewToRejectSearchCriteria(String alertDomain, String dataSource) {
-        List<Map<String, String>> criteria = new ArrayList<>();
-        criteria.add(newCriteriaRow("Active/Inactive", "Active"));
-        criteria.add(newCriteriaRow("Status", "New"));
-        criteria.add(newCriteriaRow("Date From", "01/05/2009"));
-        criteria.add(newCriteriaRow("Data Source", dataSource));
-        criteria.add(newCriteriaRow("Type/Sub-Type", alertDomain));
-        return criteria;
-    }
-
-    private Map<String, String> newCriteriaRow(String field, String value) {
-        Map<String, String> map = new HashMap<>();
-        map.put("field", field);
-        map.put("value", value);
-        return map;
     }
 
     @Then("^I see value: \"([^\"]*)\" in column: \"([^\"]*)\" in row: \"([^\"]*)\" in section name: \"(All Transactions|Active Transactions)\" on Transaction Worklist Page$")

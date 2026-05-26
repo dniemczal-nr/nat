@@ -3252,4 +3252,21 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
         return lastUpdatedBy.getText();
     }
+
+    public void executeNewToRejectActions(String investigatorGroup, String supervisorGroup, int iteration) {
+        logger.info("  [{}] Alert selected - executing Assign", iteration);
+        selectAlertAction("Assign");
+        searchForUserAndGroupToAssignTo("%System User%", investigatorGroup);
+        leaveAndSaveComment();
+
+        logger.info("  [{}] Assign done - executing Request Reject", iteration);
+        selectAlertAction("Request Reject");
+        addCommentSaveAndStayOnTheAlert();
+        searchForUserAndGroupToAssignTo("%System User%", supervisorGroup);
+
+        logger.info("  [{}] Request Reject done - executing Reject", iteration);
+        selectAlertAction("Reject");
+        addCommentSaveAndStayOnTheAlert();
+        clickConfirmButton();
+    }
 }
