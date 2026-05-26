@@ -2716,6 +2716,26 @@ public class GroupWorkStepDefs {
         Assert.assertTrue(isPresent, "Expected to find value '" + expectedValue + "' in column '" + columnName + "', but did not.");
     }
 
+    @When("I execute New To Reject workflow {int} times with:")
+    public void iExecuteNewToRejectWorkflowNTimesWith(int count, DataTable dataTable) {
+        Map<String, String> row = dataTable.asMaps().get(0);
+        String investigatorGroup = row.get("Alert Domain Investigator Group");
+        String supervisorGroup = row.get("Alert Domain Supervisor Group");
+
+        List<Map<String, String>> criteria = AllAlertsPage.buildNewToRejectSearchCriteria(
+                row.get("Alert Domain"), row.get("dataSource"));
+
+        for (int i = 0; i < count; i++) {
+            logger.info("New To Reject workflow - iteration {}/{}", i + 1, count);
+            alertDetailsManualPage = AllAlertsPage.findUnlockedNewAlert(criteria, i == 0, i + 1);
+            alertDetailsManualPage.executeNewToRejectActions(investigatorGroup, supervisorGroup, i + 1);
+            logger.info("New To Reject workflow - iteration {}/{} PASSED", i + 1, count);
+            if (i < count - 1) {
+                alertDetailsManualPage.comeBackToAllAlertsPage();
+            }
+        }
+    }
+
     @Then("^I see value: \"([^\"]*)\" in column: \"([^\"]*)\" in row: \"([^\"]*)\" in section name: \"(All Transactions|Active Transactions)\" on Transaction Worklist Page$")
     public void iSeeValueInColumnInRowInTransactionWorklistSection(String expectedValue, String columnName, String rowNumber, String sectionName) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();

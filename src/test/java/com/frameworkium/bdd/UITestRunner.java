@@ -1,5 +1,6 @@
 package com.frameworkium.bdd;
 
+import com.netreveal.support.ScenarioRepeatHelper;
 import io.cucumber.testng.*;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -51,7 +52,7 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
 
     @DataProvider(parallel = true)
     public Object[][] scenarios() {
-        return testNGCucumberRunner.provideScenarios();
+        return ScenarioRepeatHelper.expandScenarios(testNGCucumberRunner.provideScenarios());
     }
 
     @AfterMethod(alwaysRun = true)

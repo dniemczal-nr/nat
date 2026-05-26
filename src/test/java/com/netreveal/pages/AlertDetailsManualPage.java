@@ -1143,6 +1143,22 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
+    public boolean isCfg80017ErrorPresent() {
+        driver.manage().timeouts().implicitlyWait(0, java.util.concurrent.TimeUnit.SECONDS);
+        By cfg80017 = By.xpath("//div[contains(@class,'ab-notification')]//p[contains(.,'CFG-80017')]");
+        By pageHeader = By.xpath("//h1");
+        try {
+            new org.openqa.selenium.support.ui.WebDriverWait(driver, 10).until(
+                    org.openqa.selenium.support.ui.ExpectedConditions.or(
+                            org.openqa.selenium.support.ui.ExpectedConditions
+                                    .presenceOfElementLocated(cfg80017),
+                            org.openqa.selenium.support.ui.ExpectedConditions
+                                    .visibilityOfElementLocated(pageHeader)));
+        } catch (org.openqa.selenium.TimeoutException ignored) {
+        }
+        return !driver.findElements(cfg80017).isEmpty();
+    }
+
     public boolean isExactStatusPresent(String status) {
         String path = "//a[starts-with(text(), '" + status + ":') and contains(@id,'KeyAction')]";
         waits.waitForProcessingToFinish(processingTable);
@@ -3113,6 +3129,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         universalSaveButton.click();
     }
 
+    public void clickConfirmButton() {
+        waits.waitForElementToBeClickableAndClick(confirmKeyActionButton);
+    }
+
     public void assignUserCddMassAction(String user) {
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].scrollIntoView(true);", massAssignButton);
@@ -3231,5 +3251,22 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public String getLastUpdatedUser() {
 
         return lastUpdatedBy.getText();
+    }
+
+    public void executeNewToRejectActions(String investigatorGroup, String supervisorGroup, int iteration) {
+        logger.info("  [{}] Alert selected - executing Assign", iteration);
+        selectAlertAction("Assign");
+        searchForUserAndGroupToAssignTo("%System User%", investigatorGroup);
+        leaveAndSaveComment();
+
+        logger.info("  [{}] Assign done - executing Request Reject", iteration);
+        selectAlertAction("Request Reject");
+        addCommentSaveAndStayOnTheAlert();
+        searchForUserAndGroupToAssignTo("%System User%", supervisorGroup);
+
+        logger.info("  [{}] Request Reject done - executing Reject", iteration);
+        selectAlertAction("Reject");
+        addCommentSaveAndStayOnTheAlert();
+        clickConfirmButton();
     }
 }
