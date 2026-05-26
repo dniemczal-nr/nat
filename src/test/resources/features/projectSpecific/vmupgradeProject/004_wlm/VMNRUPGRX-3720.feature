@@ -3,7 +3,6 @@
 @VMNRUPGRX-3720
 @wlm_regression
 @full_regression
-@tz_testing
 
 Feature: [VMNRUPGRX-3720] - Intelligent Event Triage (IET) - Changes to OOTB functionality to consider specific types of WLM alert types
 
