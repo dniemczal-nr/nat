@@ -3,7 +3,6 @@
 @VMNRUPGRX-3289
 @aml_regression
 @aml_regression_set_02
-@jc_testing
 @full_regression
 
 Feature: [VMNRUPGRX-3289] - Alerting Subjects screen not displaying AML automated alerts, only displaying manually created alerts and WLM alerts
