@@ -90,6 +90,10 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | SWIFT      |
             | SARIE      |
             | MoneyGram  |
+            | SarieMX    |
+            | SWIFT      |
+            | SARIE      |
+            | MoneyGram  |
 
  # Check that the user can use Information Received action at status Information Requested
     Scenario Outline: Non-compliance Alert - Test Information Received from Information Requested
@@ -142,6 +146,10 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
 
         Examples:
             | DataSource |
+            | SarieMX    |
+            | SWIFT      |
+            | SARIE      |
+            | MoneyGram  |
             | SarieMX    |
             | SWIFT      |
             | SARIE      |
