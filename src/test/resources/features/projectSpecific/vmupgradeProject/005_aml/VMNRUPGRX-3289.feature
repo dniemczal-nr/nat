@@ -3,6 +3,7 @@
 @VMNRUPGRX-3289
 @aml_regression
 @aml_regression_set_02
+@jc_testing
 @full_regression
 
 Feature: [VMNRUPGRX-3289] - Alerting Subjects screen not displaying AML automated alerts, only displaying manually created alerts and WLM alerts
@@ -15,7 +16,7 @@ Feature: [VMNRUPGRX-3289] - Alerting Subjects screen not displaying AML automate
     And I am on Main Menu
     And I open menu item: "Group Work->Alerting Subjects"
     And I execute the following query and get a customer id
-      | SELECT * FROM (SELECT CUSTOMER_SOURCE_REF_ID, COUNT(ALERT_KEY) AS ALERT_COUNT FROM ALERT_HEADER ah WHERE IS_OPEN = 'Y' AND WW_STATUS_ACTIVE_FLAG = 'Y' AND CUSTOMER_SOURCE_REF_ID IS NOT NULL GROUP BY CUSTOMER_SOURCE_REF_ID HAVING COUNT(ALERT_KEY) > 1 AND EXISTS (SELECT 1 FROM ALERT_HEADER ah2 WHERE ah2.SOURCE_SYSTEM = 'SM' AND ah2.CUSTOMER_SOURCE_REF_ID = ah.CUSTOMER_SOURCE_REF_ID AND ah2.IS_OPEN = 'Y' AND ah2.WW_STATUS_ACTIVE_FLAG = 'Y') ORDER BY dbms_random.value) WHERE rownum = 1 |
+      | SELECT customer_source_ref_id FROM (SELECT ah.customer_source_ref_id, COUNT(ah.alert_key) AS alert_count FROM alert_header ah WHERE ah.is_open='Y' AND ah.ww_status_active_flag='Y' AND ah.customer_source_ref_id IS NOT NULL AND EXISTS (SELECT 1 FROM alert_header ah2 WHERE ah2.customer_source_ref_id=ah.customer_source_ref_id AND ah2.source_system='SM' AND ah2.is_open='Y' AND ah2.ww_status_active_flag='Y') GROUP BY ah.customer_source_ref_id HAVING COUNT(ah.alert_key)>1 ORDER BY MAX(ah.alert_key) DESC) WHERE ROWNUM = 1 |
     Then I enter the remembered customerId into the field with xpath "//*[@id="VMEIM_AlertingSubjects_interactiveListTable_EIM_AlertingSubjects_ID_filterCell_0"]"
     And I wait here for: "20" seconds
     When I store alert count for remembered customerId from DB in variable "DB_ALERT_COUNT"
