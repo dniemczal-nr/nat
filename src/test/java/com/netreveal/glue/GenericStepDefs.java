@@ -275,6 +275,32 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         logger.info("Entered remembered value '" + value + "' into text field with Id '" + fieldId + "'");
     }
 
+    @When("^I enter remembered message ID to text field with Id: \"([^\"]*)\"$")
+    public void iEnterRememberedMessageIdToTextFieldWithId(String fieldId) {
+        String messageId = ScenarioDataContainer.getInstance().getValue("currentTransactionId");
+
+        if (messageId == null || messageId.isEmpty()) {
+            String txnIds = ScenarioDataContainer.getInstance().getValue("transactionIds");
+            if (txnIds != null && !txnIds.isEmpty()) {
+                String[] ids = txnIds.replaceAll("[\\[\\]]", "").split(",");
+                if (ids.length > 0) {
+                    messageId = ids[ids.length - 1].trim();
+                }
+            }
+        }
+
+        if (messageId == null || messageId.isEmpty()) {
+            throw new IllegalStateException("No remembered message ID found. "
+                    + "Make sure a previous step (e.g. SOAP API send with 'remember transaction IDs') "
+                    + "has populated 'currentTransactionId' or 'transactionIds' in ScenarioDataContainer.");
+        }
+
+        WebElement field = driver.findElement(By.id(fieldId));
+        field.clear();
+        field.sendKeys(messageId);
+        logger.info("Entered remembered message ID '" + messageId + "' into text field with Id '" + fieldId + "'");
+    }
+
     @When("^I enter random value to text field with Id: \"([^\"]*)\" and store it$")
     public void iEnterRandomValueToTextFieldWithIdAndStoreIt(String fieldId) {
         String random = Utils.generateRandomAlphanumeric(12);
@@ -3309,5 +3335,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 .format(DateTimeFormatter.ofPattern(pattern, Locale.ENGLISH));
     }
 }
+
 
 

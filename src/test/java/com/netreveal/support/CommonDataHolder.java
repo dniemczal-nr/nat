@@ -306,4 +306,28 @@ public class CommonDataHolder {
         return rememberedFieldValue;
     }
 
+    private String rememberedTransactionId;
+
+    public void setRememberedTransactionId(String transactionId) {
+        logger.info(String.format("Remembering transaction ID: '%s'", transactionId));
+        this.rememberedTransactionId = transactionId;
+    }
+
+    public String getRememberedTransactionId() {
+        logger.info(String.format("Fetching remembered transaction ID: '%s'", rememberedTransactionId));
+        return rememberedTransactionId;
+    }
+
+    /**
+     * Universal method to get any remembered value - checks transactionId first, then fieldValue
+     */
+    public String getRememberedValue() {
+        if (rememberedTransactionId != null && !rememberedTransactionId.isEmpty()) {
+            logger.info(String.format("Fetching remembered transaction ID as remembered value: '%s'", rememberedTransactionId));
+            return rememberedTransactionId;
+        }
+        logger.info(String.format("Fetching remembered field value as remembered value: '%s'", rememberedFieldValue));
+        return rememberedFieldValue;
+    }
+
 }
