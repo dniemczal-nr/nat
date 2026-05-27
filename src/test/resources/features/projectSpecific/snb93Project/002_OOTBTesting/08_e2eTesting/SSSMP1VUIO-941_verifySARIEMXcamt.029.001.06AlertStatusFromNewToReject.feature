@@ -133,7 +133,6 @@ Feature: SSSMP1VUIO-941 SARIEMX pacs.001.001.02 Alert (status from New-to-Reject
       | other_field_values                           | 1000.00                          |
       | other_field_values                           | 2025-06-15                       |
       | other_field_values                           | Settle Account Name              |
-      | other_field_values                           | SAR                              |
 
     #Execute Assign action
     And I select key action type: "Assign"
