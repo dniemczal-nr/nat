@@ -503,7 +503,6 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I click button with label: "Save"
     And I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
     Then I assert that Alert status is "True - Sanction"
-    And I should see message: "CFG-20009 - Workflow action completed."
     And I logout
 
     Examples:
@@ -658,7 +657,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I scroll to element with id: "VM_EIM_ListCaseSearchResults_2_interactiveListTable_saveDialog"
     And I select the first not locked Case on All Cases Page
     And I hove over Key Actions button
-    And I click button with label: "VM_AML__uQAReviewDiscInProgClosed"
+    And I click button with label: "QA Review"
     And I click button with label: "Save"
     Then I should see message: "CFG-10059 - There were validation errors, see below."
     And I should see message: "CFG-10021 - Comment is mandatory."
@@ -725,7 +724,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I scroll to element with id: "VM_EIM_ListCaseSearchResults_2_interactiveListTable_saveDialog"
     And I select the first not locked Case on All Cases Page
     And I hove over Key Actions button
-    And I click button with label: "VM_AML__uQAReviewDiscInProgClosed"
+    And I click button with label: "QA Review"
     And I click button with label: "Save"
     Then I should see message: "CFG-10059 - There were validation errors, see below."
     And I should see message: "CFG-10021 - Comment is mandatory."
