@@ -235,11 +235,12 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field                | value      |
-      | Created Between/From | 01/01/2025 |
-      | Active/Inactive      | Active     |
-      | Status               | New        |
-      |	Source				 | Batch	  |
+      | field                | value      			|
+      | Created Between/From | 01/01/2025 			|
+      | Alerted Watch List	 | WC SANCTIONS GROUP	|
+      | Active/Inactive      | Active     			|
+      | Status               | New        			|
+      |	Source				 | Batch	  			|
     And I wait for end of the processing
     And I see section with name: "Matching Alerts"
     And I scroll to element with id: "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_filterRow"
@@ -344,7 +345,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I click on element with XPath: "//a[@title='[Alt+R] Refresh']"
     Then I assert that Alert status is "Closed"
     When I hove over Key Actions button
-    And I click button with label: "VMWLM__uQAReview"
+    And I click button with label: "QA Review"
     And I click button with label: "Save"
     Then I should see message: "CFG-10059 - There were validation errors, see below."
     And I should see message: "CFG-10021 - Comment is mandatory."
@@ -386,7 +387,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     Then I assert that Alert status is "Suspected"
     When I hove over Key Actions button
     And I wait here for: "5" seconds
-    And I click button with label: "VMWLM__uQAReview"
+    And I click button with label: "QA Review"
     And I click button with label: "Save"
     Then I should see message: "CFG-10059 - There were validation errors, see below."
     And I should see message: "CFG-10021 - Comment is mandatory."
@@ -492,8 +493,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
 	And I wait here for: "5" seconds
     And I hove over Key Actions button
     And I wait here for: "5" seconds
-    #And I click button with label: "QA Review"
-    And I click button with label: "VMWLM__uQAReview"
+    And I click button with label: "QA Review"
     And I click button with label: "Save"
     Then I should see message: "CFG-10059 - There were validation errors, see below."
     And I should see message: "CFG-10021 - Comment is mandatory."
