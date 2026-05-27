@@ -83,6 +83,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
         Then I assert that Workflow completion success message is visible on Alert Details Page
         And I assert that Alert status is "No Response"
+        Then I am logging out
 
         Examples:
             | DataSource |
@@ -142,6 +143,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I add and save comment on the Reason and Comment page staying on the current Alert
         And I assert that Workflow completion success message is visible on Confirmation page
         And I assert that Alert status is "Under Investigation"
+        Then I am logging out
 
 
         Examples:
@@ -193,6 +195,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | <GroupName> | GROUP_ID            |
         And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
         And I add and save comment on the Reason and Comment page
+        Then I am logging out
 
         Examples:
             | alerts | users                                 | GroupName                             | Domain             | DataSource |
@@ -351,6 +354,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I assert that Key Action "Compliance Investigation Required" is not present on Alert Details Page
         And I assert that Key Action "Release" is not present on Alert Details Page
         And I assert that Key Action "Investigation Required" is not present on Alert Details Page
+        Then I am logging out
 
         Examples:
             | alerts | users                                 | GroupName                             | Domain             | DataSource |
@@ -450,6 +454,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I click element by id: "Save"
         And I assert that Alert status is "Information Requested"
         And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
+        Then I am logging out
 
         Examples:
             | alerts | users                                 | Domain             | GroupName                             | DataSource |
@@ -533,6 +538,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I assert that Alert status is "Escalation Requested"
         And I assert that Key Action "Escalate to Compliance" is not present on Alert Details Page
         And I assert that Key Action "Investigation Required" is not present on Alert Details Page
+        Then I am logging out
 
 
         Examples:
@@ -563,6 +569,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I select key action type: "Assign"
         And I assert that I can see any element with the following texts
             | SNB_Msg1 - You do not have permission to execute the action on this alert |
+        Then I am logging out
 
         Examples:
             | alerts | users                                 | Domain | DataSource |
@@ -592,6 +599,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I select key action type: "Request Escalation"
         And I assert that I can see any element with the following texts
             | SNB_Msg1 - You do not have permission to execute the action on this alert |
+        Then I am logging out
 
         Examples:
             | alerts | users                                 | Domain | DataSource |
@@ -621,6 +629,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I select key action type: "Request Information"
         And I assert that I can see any element with the following texts
             | SNB_Msg1 - You do not have permission to execute the action on this alert |
+        Then I am logging out
 
         Examples:
             | alerts | users                                 | Domain | DataSource |
@@ -663,6 +672,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I select key action type: "Request Reject"
         And I assert that I can see any element with the following texts
             | SNB_Msg1 - You do not have permission to execute the action on this alert |
+        Then I am logging out
 
         Examples:
             | alerts | users                                 | Domain | DataSource | Group                  |
@@ -692,6 +702,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I select key action type: "Request Release"
         And I assert that I can see any element with the following texts
             | SNB_Msg1 - You do not have permission to execute the action on this alert |
+        Then I am logging out
 
         Examples:
             | alerts | users                                 | Domain | DataSource |
@@ -721,6 +732,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I select key action type: "Request Escalation"
         And I assert that I can see any element with the following texts
             | SNB_Msg1 - You do not have permission to execute the action on this alert |
+        Then I am logging out
 
         Examples:
             | alerts | users                                 | Domain | DataSource |
@@ -750,6 +762,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I select key action type: "Request Information"
         And I assert that I can see any element with the following texts
             | SNB_Msg1 - You do not have permission to execute the action on this alert |
+        Then I am logging out
 
         Examples:
             | alerts | users                                 | Domain | DataSource |
@@ -779,6 +792,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I select key action type: "Request Reject"
         And I assert that I can see any element with the following texts
             | SNB_Msg1 - You do not have permission to execute the action on this alert |
+        Then I am logging out
 
         Examples:
             | alerts | users                                 | Domain | DataSource |
@@ -808,6 +822,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I select key action type: "Request Release"
         And I assert that I can see any element with the following texts
             | SNB_Msg1 - You do not have permission to execute the action on this alert |
+        Then I am logging out
 
         Examples:
             | alerts | users                                 | Domain | DataSource |
@@ -835,6 +850,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I click button with label: "Assign"
         And I assert that I can see any element with the following texts
             | SNB_Msg1 - You do not have permission to execute the action on this alert |
+        Then I am logging out
 
         Examples:
             | alerts | users                                 | Domain | DataSource |
