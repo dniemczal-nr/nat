@@ -265,7 +265,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I click button with label: "Save"
     Then I assert that Alert status is "Reopened"
     When I hove over Key Actions button
-    And I click button with label: "VMWLM__uQAReview"
+    And I click button with label: "QA Review"
     And I click button with label: "Save"
     Then I should see message: "CFG-10059 - There were validation errors, see below."
     And I should see message: "CFG-10021 - Comment is mandatory."
@@ -300,7 +300,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I click on element with XPath: "(//table[@id='VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//a[contains(@href,'screen/view.do')])[1]"
 	And I wait here for: "5" seconds
     And I hove over Key Actions button
-    And I click button with label: "VMWLM__uQAReview"
+    And I click button with label: "QA Review"
     And I click button with label: "Save"
     Then I should see message: "CFG-10059 - There were validation errors, see below."
     And I should see message: "CFG-10021 - Comment is mandatory."
@@ -422,7 +422,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I click on element with XPath: "(//table[@id='VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//a[contains(@href,'screen/view.do')])[1]"
 	And I wait here for: "5" seconds
     And I hove over Key Actions button
-    And I click button with label: "VMWLM__uQAReview"
+    And I click button with label: "QA Review"
     And I click button with label: "Save"
     Then I should see message: "CFG-10059 - There were validation errors, see below."
     And I should see message: "CFG-10021 - Comment is mandatory."
@@ -457,7 +457,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I click on element with XPath: "(//table[@id='VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//a[contains(@href,'screen/view.do')])[1]"
 	And I wait here for: "5" seconds
     And I hove over Key Actions button
-    And I click button with label: "VMWLM__uQAReview"
+    And I click button with label: "QA Review"
     And I click button with label: "Save"
     Then I should see message: "CFG-10059 - There were validation errors, see below."
     And I should see message: "CFG-10021 - Comment is mandatory."
@@ -528,7 +528,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I click on element with XPath: "(//table[@id='VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//a[contains(@href,'screen/view.do')])[1]"
 	And I wait here for: "5" seconds
     And I hove over Key Actions button
-    And I click button with label: "VMWLM__uQAReview"
+    And I click button with label: "QA Review"
     And I click button with label: "Save"
     Then I should see message: "CFG-10059 - There were validation errors, see below."
     And I should see message: "CFG-10021 - Comment is mandatory."
@@ -563,7 +563,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I click on element with XPath: "(//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
 	And I wait here for: "5" seconds
     And I hove over Key Actions button
-    And I click button with label: "VM_AML__uQAReviewCloseSuspicious"
+    And I click button with label: "QA Review"
     And I click button with label: "Save"
     Then I should see message: "CFG-10059 - There were validation errors, see below."
     And I should see message: "CFG-10021 - Comment is mandatory."
@@ -597,7 +597,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I click on element with XPath: "(//table[@id='VMEIM_AlertsSearchResults_interactiveListTable']//tbody/tr[not(.//td[contains(@class,'ROW_LOCK')]//img)]//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]"
 	And I wait here for: "5" seconds
     And I hove over Key Actions button
-    And I click button with label: "VM_AML__uQAReviewCloseNonSuspicious"
+    And I click button with label: "QA Review"
     And I click button with label: "Save"
     Then I should see message: "CFG-10059 - There were validation errors, see below."
     And I should see message: "CFG-10021 - Comment is mandatory."
@@ -627,7 +627,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I scroll to element with id: "VM_EIM_ListCaseSearchResults_2_interactiveListTable_saveDialog"
     And I select the first not locked Case on All Cases Page
     And I hove over Key Actions button
-    And I click button with label: "VM_AML__uQAReviewCaseClosed"
+    And I click button with label: "QA Review"
     And I click button with label: "Save"
     Then I should see message: "CFG-10059 - There were validation errors, see below."
     And I should see message: "CFG-10021 - Comment is mandatory."
@@ -694,7 +694,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     Then I assert that Case status is "Closed" on Case Details Page
     And I should see message: "CFG-20009 - Workflow action completed."
     When I hove over Key Actions button
-    And I click button with label: "VM_AML__uQAReviewCaseClosed"
+    And I click button with label: "QA Review"
     And I click button with label: "Save"
     Then I should see message: "CFG-10059 - There were validation errors, see below."
     And I should see message: "CFG-10021 - Comment is mandatory."
@@ -754,7 +754,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I scroll to element with id: "VM_EIM_ListCaseSearchResults_2_interactiveListTable_saveDialog"
     And I select the first not locked Case on All Cases Page
     And I hove over Key Actions button
-    And I click button with label: "VM_AML__uQAReviewCaseClosed"
+    And I click button with label: "QA Review"
     And I click button with label: "Save"
     Then I should see message: "CFG-10059 - There were validation errors, see below."
     And I should see message: "CFG-10021 - Comment is mandatory."
@@ -784,7 +784,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I scroll to element with id: "VM_EIM_ListCaseSearchResults_2_interactiveListTable_saveDialog"
     And I select the first not locked Case on All Cases Page
     And I hove over Key Actions button
-    And I click button with label: "VM_AML__uQAReviewLegalCaseRestrictionInProgress"
+    And I click button with label: "QA Review"
     And I click button with label: "Save"
     Then I should see message: "CFG-10059 - There were validation errors, see below."
     And I should see message: "CFG-10021 - Comment is mandatory."
@@ -826,7 +826,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I click button with label: "Save"
     Then I assert that Case status is "Rejected - Retained" on Case Details Page
     When I hove over Key Actions button
-    And I click button with label: "VMCDD_uExitCaseQAReviewRejectedRetained"
+    And I click button with label: "QA Review"
     And I click button with label: "Save"
     Then I should see message: "CFG-10059 - There were validation errors, see below."
     And I should see message: "CFG-10021 - Comment is mandatory."
@@ -856,7 +856,7 @@ Feature: [VMNRUPGRX-985] - CR23: All “QA Review” should have Comment free te
     And I scroll to element with id: "VM_EIM_ListCaseSearchResults_2_interactiveListTable_saveDialog"
     And I select the first not locked Case on All Cases Page
     And I hove over Key Actions button
-    And I click button with label: "VM_CDD_uExitCaseQAReviewApprovedExited"
+    And I click button with label: "QA Review"
     And I click button with label: "Save"
     Then I should see message: "CFG-10059 - There were validation errors, see below."
     And I should see message: "CFG-10021 - Comment is mandatory."
