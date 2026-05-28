@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-947
 @ncadisclosures_regression2
+@ncadisclosures_regression_set_02
 @full_regression
 
 Feature: [VMNRUPGRX-947] 12.AML Suspicious Activity Investigations->12.10 Creating DAML Case Details (one click)
