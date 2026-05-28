@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-2492
 @ncadisclosures_regression
+@ncadisclosures_regression_set_04
 @full_regression
 
 Feature: [VMNRUPGRX-2492] - Group Work --> Disclosure Home: Pending Approval --> View --> Audit log --> Null is displayed instead of "Disclosure" in the header
