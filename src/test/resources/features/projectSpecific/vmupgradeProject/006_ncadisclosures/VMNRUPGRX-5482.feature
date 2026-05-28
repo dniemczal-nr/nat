@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-5482
 @ncadisclosures_regression
+@ncadisclosures_regression_set_07
 @full_regression
 
 Feature: [VMNRUPGRX-5482] - Disclosures: Move Disclosure into Disclosure Deleted status
