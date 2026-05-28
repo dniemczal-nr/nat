@@ -26,16 +26,20 @@ Feature: 07 CDD - 35 - Next Review Date propagation and recalculation
   # STORAGE & SCHEMA
   ###########################################################################
 
+  @TC-024
   Scenario: NRD is stored as a timestamp in CUSTOMER_DYNAMIC
     Then I verify the column "NEXT_REVIEW_DATE" exists as a timestamp in table "CUSTOMER_DYNAMIC"
 
+  @TC-025
   Scenario: NRD is not stored in CDD_CUSTOMER_SCORE
     Then I verify the column "NEXT_REVIEW_DATE" does not exist in table "CDD_CUSTOMER_SCORE"
 
+  @TC-026
   Scenario: NRD_PICKED_FROM column exists in CUSTOMER_DYNAMIC
     Then I verify the column "NRD_PICKED_FROM" exists in table "CUSTOMER_DYNAMIC"
     
     # BATCH CUSTOMERS – Individual NRD assignment
+  @TC-027
   Scenario Outline: NRD is assigned to customers based on their risk level - BATCH
     When I that the customer "<customerId>" has NRD set to "<daysFromToday>" days from today based on their risk level
 
@@ -46,6 +50,7 @@ Feature: 07 CDD - 35 - Next Review Date propagation and recalculation
       | A7443E5727958EFEA32B163E5A | 1460          |
       | EEB0B7F9B0177DC3F0309D265D | 2555          |
 
+  @TC-028
   Scenario Outline: NRD is assigned to customers based on their risk level - REAL-TIME
     Given I prepare onboarding message from the following files
       | envelope | <envelopeFile> |
@@ -59,6 +64,7 @@ Feature: 07 CDD - 35 - Next Review Date propagation and recalculation
       | C05517882A73A5F1B4AB1B2459 | 1460          | ./testFiles/IFS-RT/CDD/07-35/envelope_ML01.xml | ./testFiles/IFS-RT/CDD/07-35/payload_ML01.xml |
       | EEB0B7F9B0177DC3F0309D265D | 2555          | ./testFiles/IFS-RT/CDD/07-35/envelope_LO01.xml | ./testFiles/IFS-RT/CDD/07-35/payload_LO01.xml |
 
+  @TC-029
   Scenario Outline: NRD is recalculated after EDR alert closure
     Given I update the customer with ID "<customerId>" to have NRD set to "<initialDaysFromToday>" days from today
     And I increment endofday by one for default orgunit
@@ -89,6 +95,7 @@ Feature: 07 CDD - 35 - Next Review Date propagation and recalculation
       | customerId                 | initialDaysFromToday | daysFromToday |
       | E935878CFE33F0489752A7EA60 | 365                  | 730           |
 
+  @TC-030
   Scenario Outline: NRD recalculated after EDR alert massive closure
     Given I update the customer with ID "<customerId>" to have NRD set to "<initialDaysFromToday>" days from today
     And I increment endofday by one for default orgunit
@@ -112,6 +119,7 @@ Feature: 07 CDD - 35 - Next Review Date propagation and recalculation
       | customerId                 | initialDaysFromToday | daysFromToday |
       | E935878CFE33F0489752A7EA60 | 365                  | 730           |
 
+    @TC-031
     Scenario Outline: CDD onboarding alert closure recalculates identifier
       Given I prepare onboarding message from the following files
         | envelope | <envelopeFile> |
@@ -122,6 +130,7 @@ Feature: 07 CDD - 35 - Next Review Date propagation and recalculation
         | customerId                 | daysFromToday | envelopeFile                                   | payloadFile                                   |
         | 97B9C6E721CA3FA46FFD612AB4 | 365           | ./testFiles/IFS-RT/CDD/07-35/envelope_HI01.xml | ./testFiles/IFS-RT/CDD/07-35/payload_HI01.xml |
 
+  @TC-032
   Scenario Outline: NRD is recalculated after batch rescore (customer data change)
     Given I update the customer with ID "<customerId>" to have NRD set to "<initialDaysFromToday>" days from today
     And I increment endofday by one for default orgunit
@@ -143,6 +152,7 @@ Feature: 07 CDD - 35 - Next Review Date propagation and recalculation
       | customerId                 | initialDaysFromToday | daysFromToday |
       | E935878CFE33F0489752A7EA60 | 2555                 | 730           |
 
+  @TC-033
   Scenario Outline: NRD is recalculated after manual rescore
     Given I update the customer with ID "<customerId>" to have NRD set to "<initialDaysFromToday>" days from today
     When I log into NetReveal as "admin"

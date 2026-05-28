@@ -2,6 +2,7 @@
 
 @REYL_SMOKE
 @REYL_SMOKE_03
+@TC-003
 
 Feature: 01 Smoke - 03 - User login verification
 
@@ -23,6 +24,6 @@ Feature: 01 Smoke - 03 - User login verification
     Then I am on login page
 
     Examples:
-      | login                | password          |
-      | invalid_reyl_user_01 | invalidPass#123   |
-      | admin                | invalidAdmin#123  |
+      | login                | password         |
+      | invalid_reyl_user_01 | invalidPass#123  |
+      | admin                | invalidAdmin#123 |

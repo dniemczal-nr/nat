@@ -45,12 +45,12 @@ public class AlertStepDefs {
         createAlertStepTwoPage.clickNextPageButton();
     }
 
-    @When("^I fill description: \"(.*)\" and score: \"(.*)\"")
-    public void iFillDescriptionAndScore(String description, String score) {
+    @When("^I fill description: \"(.*)\" type: \"(.*)\" orgunit: \"(.*)\" and score: \"(.*)\"")
+    public void iFillDescriptionAndScore(String description, String type, String orgunit, String score) {
         createAlertStepOnePage = CreateAlertStepOnePage.initCreateAlertStepOnePage();
         createAlertStepOnePage.fillAlertDescription(description);
-        createAlertStepOnePage.selectType("WLM");
-        createAlertStepOnePage.selectOrgUnit("New York");
+        createAlertStepOnePage.selectType(type);
+        createAlertStepOnePage.selectOrgUnit(orgunit);
         createAlertStepOnePage.clickNextPageButton();
         createAlertStepTwoPage = CreateAlertStepTwoPage.initCreateAlertStepTwoPage();
         createAlertStepTwoPage.fillScore(score);

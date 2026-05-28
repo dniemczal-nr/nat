@@ -1,0 +1,38 @@
+[
+  {
+    "test_id": "L01_CP1_TO_M3_AML",
+    "description": "CP1 linked to M3 (Investor role, AML relevant) for CCS no-propagation verification",
+    "customer1_id": "G39_CP_P_11_CCS_6B1123",
+    "customer2_id": "G39_M_C_11_M3_1F1A95"
+  },
+  {
+    "test_id": "L02_CP2_TO_M4_AML",
+    "description": "CP2 linked to M4 (Investor role, AML relevant) for KYC positive scope",
+    "customer1_id": "G39_CP_C_44_KYC_00C42A",
+    "customer2_id": "G39_M_C_44_M4_F0DF7B"
+  },
+  {
+    "test_id": "L03_CP3_TO_M4_AML",
+    "description": "CP3 linked to M4 (Investor role, AML relevant) for combined CCS+KYC scope",
+    "customer1_id": "G39_CP_P_22_BOTH_8B4093",
+    "customer2_id": "G39_M_C_44_M4_F0DF7B"
+  },
+  {
+    "test_id": "L04_CP4_TO_M5_AML",
+    "description": "CP4 linked to M5 (Investor role, AML relevant) for KYC negative UPDATED_KYC='N' case",
+    "customer1_id": "G39_CP_C_55_KYCN_02191A",
+    "customer2_id": "G39_M_C_55_M5_9FCD7A"
+  },
+  {
+    "test_id": "L05_CP7_TO_M1_NONAML",
+    "description": "CP7 linked to M1 (non-AML) for entity-link visibility coverage",
+    "customer1_id": "G39_CP_P_11_NONAML1_3ECE89",
+    "customer2_id": "G39_M_C_11_M1_E5052E"
+  },
+  {
+    "test_id": "L06_CP8_TO_M4_NONAML",
+    "description": "CP8 linked to M4 (non-AML) for entity-link visibility coverage",
+    "customer1_id": "G39_CP_C_44_NONAML2_D7578F",
+    "customer2_id": "G39_M_C_44_M4_F0DF7B"
+  }
+]

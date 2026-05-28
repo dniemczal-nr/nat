@@ -2,6 +2,7 @@
 
 @REYL_SMOKE
 @REYL_SMOKE_06
+@TC-006
 
 Feature: 01 Smoke - 06 - Manual alert creation via UI
 
@@ -18,5 +19,5 @@ Feature: 01 Smoke - 06 - Manual alert creation via UI
     Then I assert that I am on the NetReveal LoginPage
 
     Examples:
-      | user  | status | type | orgunit  |
-      | admin | Triage | WLM  | New York |
+      | user  | status                   | type | orgunit |
+      | admin | CC - Under Investigation |      | Dubai   |

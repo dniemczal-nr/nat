@@ -2,6 +2,7 @@
 
 @REYL_SMOKE
 @REYL_SMOKE_01
+@TC-001
 
 Feature: 01 Smoke - 01 - Application status check
 

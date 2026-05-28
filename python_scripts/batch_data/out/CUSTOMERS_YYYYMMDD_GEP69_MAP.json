@@ -1,0 +1,2775 @@
+{
+  "date": "YYYYMMDD",
+  "feature": "ISPREYLGEP-69",
+  "description": "Fingerprint field coverage \u2013 PRE/POST batch files",
+  "idField": "CustomerSourceUniqueId",
+  "negativeExcludedFields": [
+    "CustomerSourceRefId",
+    "CustomerSourceUniqueId",
+    "OrgUnitCode",
+    "RunTimestamp"
+  ],
+  "fingerprintFieldsNeedingConfirmation": [
+    "NNMitigationAFC \u2192 NegativeNewsMitigation (field 117): no AFC-specific variant in feed",
+    "PepFlagIngested \u2192 PepFlag (field 70): confirm 'Ingested' semantics",
+    "RcaFlagIngested \u2192 PepRelatedFlag (field 87): confirm 'Ingested' semantics",
+    "PublicFundsAFC \u2192 PublicFunds (field 127): confirm AFC variant mapping",
+    "Opco \u2192 OpcoFo (field 132) + OpcoAfc (field 133): single logical field split across two feed fields"
+  ],
+  "cases": {
+    "FP_ARMAMENTS_FLAG": {
+      "customerId": "332F289C7FEE19EC1752725387",
+      "label": "ArmamentsFlag",
+      "feedField": "ArmamentsFlag",
+      "feedFieldAlt": "",
+      "note": "Direct feed field (field 131).",
+      "expectFingerprintChange": true,
+      "pre": {
+        "ArmamentsFlag": "Y"
+      },
+      "post": {
+        "ArmamentsFlag": "N"
+      }
+    },
+    "FP_BEARER_SHARE": {
+      "customerId": "5324AB3CC98425CE5236D69D77",
+      "label": "BearerShare",
+      "feedField": "BearerShare",
+      "feedFieldAlt": "",
+      "note": "Direct feed field (field 130).",
+      "expectFingerprintChange": true,
+      "pre": {
+        "BearerShare": "Y"
+      },
+      "post": {
+        "BearerShare": "N"
+      }
+    },
+    "FP_BUSINESS_CLASSIFICATION": {
+      "customerId": "AC4DEFF749C77072161F5CBEEC",
+      "label": "BusinessClassificationCode",
+      "feedField": "BusinessClassificationCode",
+      "feedFieldAlt": "",
+      "note": "Direct feed field (field 101).",
+      "expectFingerprintChange": true,
+      "pre": {
+        "BusinessClassificationCode": "GEP69_BCC_PRE"
+      },
+      "post": {
+        "BusinessClassificationCode": "GEP69_BCC_POST"
+      }
+    },
+    "FP_BUSINESS_RELATIONS": {
+      "customerId": "7B2DAD7DD85C27DE1919E80A11",
+      "label": "BusinessRelations",
+      "feedField": "BusinessRelations",
+      "feedFieldAlt": "",
+      "note": "Direct feed field (field 120).",
+      "expectFingerprintChange": true,
+      "pre": {
+        "BusinessRelations": "GEP69_BR_PRE"
+      },
+      "post": {
+        "BusinessRelations": "GEP69_BR_POST"
+      }
+    },
+    "FP_CLASS_OF_BENEFICIARIES": {
+      "customerId": "6DD70A6172E11864410D5FC270",
+      "label": "ClassOfBeneficiaries",
+      "feedField": "ClassOfBeneficiaries",
+      "feedFieldAlt": "",
+      "note": "Direct feed field (field 121).",
+      "expectFingerprintChange": true,
+      "pre": {
+        "ClassOfBeneficiaries": "GEP69_COB_PRE"
+      },
+      "post": {
+        "ClassOfBeneficiaries": "GEP69_COB_POST"
+      }
+    },
+    "FP_COMPANY_FORM": {
+      "customerId": "0251DCAB65E804E4A6BC5457C0",
+      "label": "CompanyForm",
+      "feedField": "CompanyForm",
+      "feedFieldAlt": "",
+      "note": "Direct feed field (field 12).",
+      "expectFingerprintChange": true,
+      "pre": {
+        "CompanyForm": "GEP69_CF_PRE"
+      },
+      "post": {
+        "CompanyForm": "GEP69_CF_POST"
+      }
+    },
+    "FP_COMPLEX_STRUCTURE": {
+      "customerId": "C983CCB2D67EB1D9D12A7A78EA",
+      "label": "ComplexStructure",
+      "feedField": "ComplexStructure",
+      "feedFieldAlt": "",
+      "note": "Direct feed field (field 61).",
+      "expectFingerprintChange": true,
+      "pre": {
+        "ComplexStructure": "Y"
+      },
+      "post": {
+        "ComplexStructure": "N"
+      }
+    },
+    "FP_COMPLEX_STRUCTURE_AFC": {
+      "customerId": "2651CB19E51C2E3B820B93F2E5",
+      "label": "ComplexStructureAFC",
+      "feedField": "ComplexStructureAfc",
+      "feedFieldAlt": "",
+      "note": "Direct feed field (field 196). Feed field name is 'ComplexStructureAfc'.",
+      "expectFingerprintChange": true,
+      "pre": {
+        "ComplexStructureAfc": "Y"
+      },
+      "post": {
+        "ComplexStructureAfc": "N"
+      }
+    },
+    "FP_COUNTRIES_TRADED_WITH": {
+      "customerId": "F84D35FAB845DE25EFAD209910",
+      "label": "CountriesTradedWith",
+      "feedField": "CountriesTradedWith",
+      "feedFieldAlt": "",
+      "note": "Direct feed field (field 111).",
+      "expectFingerprintChange": true,
+      "pre": {
+        "CountriesTradedWith": "DE"
+      },
+      "post": {
+        "CountriesTradedWith": "CH"
+      }
+    },
+    "FP_COUNTRY_OF_OPERATION": {
+      "customerId": "CAF23FBED309C1AA785F830B92",
+      "label": "CountryOfOperation",
+      "feedField": "CountriesOfOperation",
+      "feedFieldAlt": "",
+      "note": "\u26a0 Mapped to CountriesOfOperation (field 114). Feed uses plural name \u2014 confirm mapping.",
+      "expectFingerprintChange": true,
+      "pre": {
+        "CountriesOfOperation": "DE"
+      },
+      "post": {
+        "CountriesOfOperation": "CH"
+      }
+    },
+    "FP_COUNTRY_OF_ORIGIN": {
+      "customerId": "42A54D0AD6686D325F5C6CF67E",
+      "label": "CountryOfOrigin",
+      "feedField": "CountryOfOrigin",
+      "feedFieldAlt": "",
+      "note": "Direct feed field (field 27).",
+      "expectFingerprintChange": true,
+      "pre": {
+        "CountryOfOrigin": "DE"
+      },
+      "post": {
+        "CountryOfOrigin": "CH"
+      }
+    },
+    "FP_COUNTRY_OF_RESIDENCE": {
+      "customerId": "D35B3031ACAE64A5B1917C3772",
+      "label": "CountryOfResidence",
+      "feedField": "CountryOfResidence",
+      "feedFieldAlt": "",
+      "note": "Direct feed field (field 26).",
+      "expectFingerprintChange": true,
+      "pre": {
+        "CountryOfResidence": "DE"
+      },
+      "post": {
+        "CountryOfResidence": "CH"
+      }
+    },
+    "FP_CRIMINAL_LEGAL_PROCEEDING_FO": {
+      "customerId": "D780AE77927D9FA6BAC65A79C8",
+      "label": "CriminalLegalProceedingFO",
+      "feedField": "CriminalLegalProceedingFO",
+      "feedFieldAlt": "",
+      "note": "Direct feed field (field 128).",
+      "expectFingerprintChange": true,
+      "pre": {
+        "CriminalLegalProceedingFO": "Y"
+      },
+      "post": {
+        "CriminalLegalProceedingFO": "N"
+      }
+    },
+    "FP_CUSTOMER_NAME": {
+      "customerId": "528D507CBD8B81865ED0B3B662",
+      "label": "CustomerName",
+      "feedField": "CustomerName",
+      "feedFieldAlt": "",
+      "note": "Direct feed field (field 10).",
+      "expectFingerprintChange": true,
+      "pre": {
+        "CustomerName": "GEP69_NAME_PRE"
+      },
+      "post": {
+        "CustomerName": "GEP69_NAME_POST"
+      }
+    },
+    "FP_CUSTOMER_TYPE_CODE": {
+      "customerId": "88723D4481080B58BBEA4ED000",
+      "label": "CustomerTypeCode",
+      "feedField": "CustomerTypeCode",
+      "feedFieldAlt": "",
+      "note": "Direct feed field (field 40). PRE=P (Personal), POST=C (Corporate).",
+      "expectFingerprintChange": true,
+      "pre": {
+        "CustomerTypeCode": "P"
+      },
+      "post": {
+        "CustomerTypeCode": "C"
+      }
+    },
+    "FP_FACE_TO_FACE_FLAG": {
+      "customerId": "C693A1E37647B9C6674D798A44",
+      "label": "FaceToFaceFlag",
+      "feedField": "FaceToFaceFlag",
+      "feedFieldAlt": "",
+      "note": "Direct feed field (field 55).",
+      "expectFingerprintChange": true,
+      "pre": {
+        "FaceToFaceFlag": "Y"
+      },
+      "post": {
+        "FaceToFaceFlag": "N"
+      }
+    },
+    "FP_INCORPORATION_COUNTRY": {
+      "customerId": "371C8D287F6A73955BB519CC9C",
+      "label": "IncorporationCountryCode",
+      "feedField": "IncorporationCountryCode",
+      "feedFieldAlt": "",
+      "note": "Direct feed field (field 15).",
+      "expectFingerprintChange": true,
+      "pre": {
+        "IncorporationCountryCode": "DE"
+      },
+      "post": {
+        "IncorporationCountryCode": "CH"
+      }
+    },
+    "FP_MARKET_SENSITIVE_INFO": {
+      "customerId": "62C17A4647F2E80B4EF5235674",
+      "label": "MarketSensitiveInformation",
+      "feedField": "MarketSensitiveInformation",
+      "feedFieldAlt": "",
+      "note": "Direct feed field (field 124).",
+      "expectFingerprintChange": true,
+      "pre": {
+        "MarketSensitiveInformation": "Y"
+      },
+      "post": {
+        "MarketSensitiveInformation": "N"
+      }
+    },
+    "FP_NATIONALITY_CODE": {
+      "customerId": "6F10915B8A04AC3283A82D119A",
+      "label": "NationalityCode",
+      "feedField": "NationalityCode",
+      "feedFieldAlt": "",
+      "note": "Direct feed field (field 28).",
+      "expectFingerprintChange": true,
+      "pre": {
+        "NationalityCode": "DE"
+      },
+      "post": {
+        "NationalityCode": "CH"
+      }
+    },
+    "FP_NN_MITIGATION_AFC": {
+      "customerId": "E97A7B1593FA7D583D800AB851",
+      "label": "NNMitigationAFC",
+      "feedField": "NegativeNewsMitigation",
+      "feedFieldAlt": "",
+      "note": "\u26a0 Mapped to NegativeNewsMitigation (field 117). No AFC-specific variant in feed \u2014 confirm mapping.",
+      "expectFingerprintChange": true,
+      "pre": {
+        "NegativeNewsMitigation": "Y"
+      },
+      "post": {
+        "NegativeNewsMitigation": "N"
+      }
+    },
+    "FP_NO_SAFE_DEPOSIT_BOXES": {
+      "customerId": "2371FA44F0B36A395DC8B583CB",
+      "label": "NoSafeDepositBoxes",
+      "feedField": "NoSafeDepositBoxes",
+      "feedFieldAlt": "",
+      "note": "Direct feed field (field 126).",
+      "expectFingerprintChange": true,
+      "pre": {
+        "NoSafeDepositBoxes": "1"
+      },
+      "post": {
+        "NoSafeDepositBoxes": "2"
+      }
+    },
+    "FP_OCCUPATION": {
+      "customerId": "8BBADD82272D67A81998849126",
+      "label": "Occupation",
+      "feedField": "Occupation",
+      "feedFieldAlt": "",
+      "note": "Direct feed field (field 36).",
+      "expectFingerprintChange": true,
+      "pre": {
+        "Occupation": "GEP69_OCC_PRE"
+      },
+      "post": {
+        "Occupation": "GEP69_OCC_POST"
+      }
+    },
+    "FP_OPCO": {
+      "customerId": "79E7829D006AACC6EFF2E64399",
+      "label": "Opco",
+      "feedField": "OpcoFo",
+      "feedFieldAlt": "OpcoAfc",
+      "note": "\u26a0 'Opco' maps to OpcoFo (field 132) AND OpcoAfc (field 133). Both updated together.",
+      "expectFingerprintChange": true,
+      "pre": {
+        "OpcoFo": "OPCO_PRE",
+        "OpcoAfc": "OPCO_AFC_PRE"
+      },
+      "post": {
+        "OpcoFo": "OPCO_POST",
+        "OpcoAfc": "OPCO_AFC_POST"
+      }
+    },
+    "FP_PEP_FLAG_INGESTED": {
+      "customerId": "558F460C5FAAA9FFBC092CB8D9",
+      "label": "PepFlagIngested",
+      "feedField": "PepFlag",
+      "feedFieldAlt": "",
+      "note": "\u26a0 Mapped to PepFlag (field 70). 'Ingested' = raw value from batch feed \u2014 confirm semantics.",
+      "expectFingerprintChange": true,
+      "pre": {
+        "PepFlag": "Y"
+      },
+      "post": {
+        "PepFlag": "N"
+      }
+    },
+    "FP_PUBLIC_FUNDS_AFC": {
+      "customerId": "FFCC35FE536BE80526FA041FE7",
+      "label": "PublicFundsAFC",
+      "feedField": "PublicFunds",
+      "feedFieldAlt": "",
+      "note": "\u26a0 Mapped to PublicFunds (field 127). No AFC-specific variant in feed \u2014 confirm this is the AFC field.",
+      "expectFingerprintChange": true,
+      "pre": {
+        "PublicFunds": "Y"
+      },
+      "post": {
+        "PublicFunds": "N"
+      }
+    },
+    "FP_PUBLIC_FUNDS_FO": {
+      "customerId": "C1E894A881538A35D421ADE272",
+      "label": "PublicFundsFO",
+      "feedField": "PublicFundsFo",
+      "feedFieldAlt": "",
+      "note": "Direct feed field (field 195). Feed field name is 'PublicFundsFo'.",
+      "expectFingerprintChange": true,
+      "pre": {
+        "PublicFundsFo": "Y"
+      },
+      "post": {
+        "PublicFundsFo": "N"
+      }
+    },
+    "FP_RCA_FLAG_INGESTED": {
+      "customerId": "FDE90222E5C5D40C7B3DCCBE13",
+      "label": "RcaFlagIngested",
+      "feedField": "PepRelatedFlag",
+      "feedFieldAlt": "",
+      "note": "\u26a0 Mapped to PepRelatedFlag (field 87). 'Ingested' = raw value from batch feed \u2014 confirm semantics.",
+      "expectFingerprintChange": true,
+      "pre": {
+        "PepRelatedFlag": "Y"
+      },
+      "post": {
+        "PepRelatedFlag": "N"
+      }
+    },
+    "FP_RELATIONSHIP_NATURE": {
+      "customerId": "378B5D9F1A766E9230C88196F2",
+      "label": "RelationshipNature",
+      "feedField": "RelationshipNature",
+      "feedFieldAlt": "",
+      "note": "Direct feed field (field 122).",
+      "expectFingerprintChange": true,
+      "pre": {
+        "RelationshipNature": "GEP69_RN_PRE"
+      },
+      "post": {
+        "RelationshipNature": "GEP69_RN_POST"
+      }
+    },
+    "FP_RELATIONSHIP_SCOPE": {
+      "customerId": "B02CA34B9256F381BD4F7E3B4E",
+      "label": "RelationshipScope",
+      "feedField": "RelationshipScope",
+      "feedFieldAlt": "",
+      "note": "Direct feed field (field 123).",
+      "expectFingerprintChange": true,
+      "pre": {
+        "RelationshipScope": "GEP69_RS_PRE"
+      },
+      "post": {
+        "RelationshipScope": "GEP69_RS_POST"
+      }
+    },
+    "FP_SAR": {
+      "customerId": "9CF08A8151AAD6E75427C25DA6",
+      "label": "SAR",
+      "feedField": "Sar",
+      "feedFieldAlt": "",
+      "note": "Direct feed field (field 125). Feed field name is 'Sar'.",
+      "expectFingerprintChange": true,
+      "pre": {
+        "Sar": "Y"
+      },
+      "post": {
+        "Sar": "N"
+      }
+    },
+    "FP_SOURCE_OF_FUNDS": {
+      "customerId": "2713ABE7BF06E662157067187E",
+      "label": "SourceOfFunds",
+      "feedField": "SourceOfFunds",
+      "feedFieldAlt": "",
+      "note": "Direct feed field (field 60).",
+      "expectFingerprintChange": true,
+      "pre": {
+        "SourceOfFunds": "GEP69_SOF_PRE"
+      },
+      "post": {
+        "SourceOfFunds": "GEP69_SOF_POST"
+      }
+    },
+    "FP_SOURCE_OF_WEALTH": {
+      "customerId": "9744641BAD1E581FF4AB5D2ACF",
+      "label": "SourceOfWealth",
+      "feedField": "SourceOfWealth",
+      "feedFieldAlt": "",
+      "note": "Direct feed field (field 113).",
+      "expectFingerprintChange": true,
+      "pre": {
+        "SourceOfWealth": "GEP69_SOW_PRE"
+      },
+      "post": {
+        "SourceOfWealth": "GEP69_SOW_POST"
+      }
+    },
+    "NEG_ACQUISITION_DATE": {
+      "customerId": "FBD32661401ADB9768ACE922E4",
+      "label": "AcquisitionDate",
+      "feedField": "AcquisitionDate",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "AcquisitionDate": "20200101"
+      },
+      "post": {
+        "AcquisitionDate": "20210101"
+      }
+    },
+    "NEG_ADDRESS": {
+      "customerId": "F3CA30D6003215671E31D09213",
+      "label": "Address",
+      "feedField": "Address",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "Address": "GEP69_Address_PRE"
+      },
+      "post": {
+        "Address": "GEP69_Address_POST"
+      }
+    },
+    "NEG_ADDRESS_VALID_FROM": {
+      "customerId": "475DCAED9040BEDEDFC2865427",
+      "label": "AddressValidFrom",
+      "feedField": "AddressValidFrom",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "AddressValidFrom": "20200101000000"
+      },
+      "post": {
+        "AddressValidFrom": "20210101000000"
+      }
+    },
+    "NEG_ADDRESS_VALID_TO": {
+      "customerId": "B49DE7D8347ACC89DFB5268081",
+      "label": "AddressValidTo",
+      "feedField": "AddressValidTo",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "AddressValidTo": "20200101000000"
+      },
+      "post": {
+        "AddressValidTo": "20210101000000"
+      }
+    },
+    "NEG_ADD_INFO_ACCOUNT_PURPOSE": {
+      "customerId": "3A3B61AAC364E5E0F8B6A6E6BB",
+      "label": "AddInfoAccountPurpose",
+      "feedField": "AddInfoAccountPurpose",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "AddInfoAccountPurpose": "GEP69_AddInfoAccountPu_PRE"
+      },
+      "post": {
+        "AddInfoAccountPurpose": "GEP69_AddInfoAccountPu_POST"
+      }
+    },
+    "NEG_ADVERSE_MEDIA_FLAG": {
+      "customerId": "6903275BA78E088D95FEFC5829",
+      "label": "AdverseMediaFlag",
+      "feedField": "AdverseMediaFlag",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "AdverseMediaFlag": "Y"
+      },
+      "post": {
+        "AdverseMediaFlag": "N"
+      }
+    },
+    "NEG_AGE": {
+      "customerId": "C4033D21A847DC535330F7A8B6",
+      "label": "Age",
+      "feedField": "Age",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "Age": "100"
+      },
+      "post": {
+        "Age": "200"
+      }
+    },
+    "NEG_ALTERNATE_NAME": {
+      "customerId": "472B1D1EAF0A42503958B360F4",
+      "label": "AlternateName",
+      "feedField": "AlternateName",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "AlternateName": "GEP69_AlternateName_PRE"
+      },
+      "post": {
+        "AlternateName": "GEP69_AlternateName_POST"
+      }
+    },
+    "NEG_AREA_CODE": {
+      "customerId": "ABA5CF16B7FCCDABEE2EC3D234",
+      "label": "AreaCode",
+      "feedField": "AreaCode",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "AreaCode": "AREACODE_A"
+      },
+      "post": {
+        "AreaCode": "AREACODE_B"
+      }
+    },
+    "NEG_ASSETS_INHERITED_PERIOD": {
+      "customerId": "FE8E0EF8551D52CB13C703F248",
+      "label": "AssetsInheritedPeriod",
+      "feedField": "AssetsInheritedPeriod",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "AssetsInheritedPeriod": "GEP69_AssetsInheritedP_PRE"
+      },
+      "post": {
+        "AssetsInheritedPeriod": "GEP69_AssetsInheritedP_POST"
+      }
+    },
+    "NEG_ASSETS_INHERITED_TYPE_VOLUME": {
+      "customerId": "B55959E719314F7462376921F9",
+      "label": "AssetsInheritedTypeVolume",
+      "feedField": "AssetsInheritedTypeVolume",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "AssetsInheritedTypeVolume": "100"
+      },
+      "post": {
+        "AssetsInheritedTypeVolume": "200"
+      }
+    },
+    "NEG_AUM": {
+      "customerId": "91AB4F92100B879D3466C7AA34",
+      "label": "Aum",
+      "feedField": "Aum",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "Aum": "100"
+      },
+      "post": {
+        "Aum": "200"
+      }
+    },
+    "NEG_BALANCE_SHEET_TOTAL": {
+      "customerId": "AF10609A17C8395D01E75D2C98",
+      "label": "BalanceSheetTotal",
+      "feedField": "BalanceSheetTotal",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "BalanceSheetTotal": "100"
+      },
+      "post": {
+        "BalanceSheetTotal": "200"
+      }
+    },
+    "NEG_BANKRUPT_FLAG": {
+      "customerId": "66545CFB921E967EA69531A333",
+      "label": "BankruptFlag",
+      "feedField": "BankruptFlag",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "BankruptFlag": "Y"
+      },
+      "post": {
+        "BankruptFlag": "N"
+      }
+    },
+    "NEG_BLACK_LISTED_FLAG": {
+      "customerId": "C038BC21F88F01BF2F1DAAAF36",
+      "label": "BlackListedFlag",
+      "feedField": "BlackListedFlag",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "BlackListedFlag": "Y"
+      },
+      "post": {
+        "BlackListedFlag": "N"
+      }
+    },
+    "NEG_BROKER_CODE": {
+      "customerId": "8EB7D326E0BA31EA4C47B4C4A8",
+      "label": "BrokerCode",
+      "feedField": "BrokerCode",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "BrokerCode": "BROKERCO_A"
+      },
+      "post": {
+        "BrokerCode": "BROKERCO_B"
+      }
+    },
+    "NEG_BUSINESS_CLASSIFICATION_SYSTEM": {
+      "customerId": "843E4B7091A2C6DC2FC4DB418B",
+      "label": "BusinessClassificationSystem",
+      "feedField": "BusinessClassificationSystem",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "BusinessClassificationSystem": "BUSINESS_A"
+      },
+      "post": {
+        "BusinessClassificationSystem": "BUSINESS_B"
+      }
+    },
+    "NEG_BUSINESS_SEGMENT1": {
+      "customerId": "6614B6D881CBC1C42ED6F55DE2",
+      "label": "BusinessSegment1",
+      "feedField": "BusinessSegment1",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "BusinessSegment1": "GEP69_BusinessSegment1_PRE"
+      },
+      "post": {
+        "BusinessSegment1": "GEP69_BusinessSegment1_POST"
+      }
+    },
+    "NEG_BUSINESS_SEGMENT2": {
+      "customerId": "60C748E0768E44F86E7B1A1905",
+      "label": "BusinessSegment2",
+      "feedField": "BusinessSegment2",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "BusinessSegment2": "GEP69_BusinessSegment2_PRE"
+      },
+      "post": {
+        "BusinessSegment2": "GEP69_BusinessSegment2_POST"
+      }
+    },
+    "NEG_BUSINESS_TYPE": {
+      "customerId": "412213B1A320D1592F27B64A6D",
+      "label": "BusinessType",
+      "feedField": "BusinessType",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "BusinessType": "BUSINESS_A"
+      },
+      "post": {
+        "BusinessType": "BUSINESS_B"
+      }
+    },
+    "NEG_CANCELLED_DATE": {
+      "customerId": "7F7B788B11462D64BEAA5C4159",
+      "label": "CancelledDate",
+      "feedField": "CancelledDate",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "CancelledDate": "20200101"
+      },
+      "post": {
+        "CancelledDate": "20210101"
+      }
+    },
+    "NEG_CASH_IN_VOLUME": {
+      "customerId": "2180462519ECA63D218C4557BF",
+      "label": "CashInVolume",
+      "feedField": "CashInVolume",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "CashInVolume": "100"
+      },
+      "post": {
+        "CashInVolume": "200"
+      }
+    },
+    "NEG_CASH_OUT_VOLUME": {
+      "customerId": "EC3D186EFE5EA4435920196652",
+      "label": "CashOutVolume",
+      "feedField": "CashOutVolume",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "CashOutVolume": "100"
+      },
+      "post": {
+        "CashOutVolume": "200"
+      }
+    },
+    "NEG_CATEGORY_OF_ASSETS": {
+      "customerId": "8A79FAB1B78458F5ABB16D2F1E",
+      "label": "CategoryOfAssets",
+      "feedField": "CategoryOfAssets",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "CategoryOfAssets": "GEP69_CategoryOfAssets_PRE"
+      },
+      "post": {
+        "CategoryOfAssets": "GEP69_CategoryOfAssets_POST"
+      }
+    },
+    "NEG_CATEGORY_OF_ASSETS_COMMENT": {
+      "customerId": "A4EA828F57CEAE0A6976B031A2",
+      "label": "CategoryOfAssetsComment",
+      "feedField": "CategoryOfAssetsComment",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "CategoryOfAssetsComment": "GEP69_CategoryOfAssets_PRE"
+      },
+      "post": {
+        "CategoryOfAssetsComment": "GEP69_CategoryOfAssets_POST"
+      }
+    },
+    "NEG_CHANNEL": {
+      "customerId": "AFFE775140770C186F91E00EFB",
+      "label": "Channel",
+      "feedField": "Channel",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "Channel": "GEP69_Channel_PRE"
+      },
+      "post": {
+        "Channel": "GEP69_Channel_POST"
+      }
+    },
+    "NEG_CHAPTER3_STATUS": {
+      "customerId": "1EC9511FFAF6ED0E8743F1209E",
+      "label": "Chapter3Status",
+      "feedField": "Chapter3Status",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "Chapter3Status": "CHAPTERS_A"
+      },
+      "post": {
+        "Chapter3Status": "CHAPTERS_B"
+      }
+    },
+    "NEG_CHAPTER4_STATUS": {
+      "customerId": "0522F4DACA53114632A6EE675C",
+      "label": "Chapter4Status",
+      "feedField": "Chapter4Status",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "Chapter4Status": "CHAPTERS_A"
+      },
+      "post": {
+        "Chapter4Status": "CHAPTERS_B"
+      }
+    },
+    "NEG_CHECK_IN_VOLUME": {
+      "customerId": "62289263A71A59481721EDA276",
+      "label": "CheckInVolume",
+      "feedField": "CheckInVolume",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "CheckInVolume": "100"
+      },
+      "post": {
+        "CheckInVolume": "200"
+      }
+    },
+    "NEG_CHECK_OUT_VOLUME": {
+      "customerId": "FC967D38D498C2BEFF0CF0A59B",
+      "label": "CheckOutVolume",
+      "feedField": "CheckOutVolume",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "CheckOutVolume": "100"
+      },
+      "post": {
+        "CheckOutVolume": "200"
+      }
+    },
+    "NEG_CITY": {
+      "customerId": "83376BD6528510142E7C66C843",
+      "label": "City",
+      "feedField": "City",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "City": "GEP69_City_PRE"
+      },
+      "post": {
+        "City": "GEP69_City_POST"
+      }
+    },
+    "NEG_CLIENT_INTRODUCED_BY": {
+      "customerId": "777B11704D55FFEC1A80F3CF92",
+      "label": "ClientIntroducedBy",
+      "feedField": "ClientIntroducedBy",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "ClientIntroducedBy": "GEP69_ClientIntroduced_PRE"
+      },
+      "post": {
+        "ClientIntroducedBy": "GEP69_ClientIntroduced_POST"
+      }
+    },
+    "NEG_CLIENT_ROLE_SENSITIVE_INFORMATION": {
+      "customerId": "261A51FA754D32CF02C3FE29D6",
+      "label": "ClientRoleSensitiveInformation",
+      "feedField": "ClientRoleSensitiveInformation",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "ClientRoleSensitiveInformation": "GEP69_ClientRoleSensit_PRE"
+      },
+      "post": {
+        "ClientRoleSensitiveInformation": "GEP69_ClientRoleSensit_POST"
+      }
+    },
+    "NEG_CLIENT_WEALTH_DSCR": {
+      "customerId": "D04549C9014213F68FCA2DB39D",
+      "label": "ClientWealthDscr",
+      "feedField": "ClientWealthDscr",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "ClientWealthDscr": "GEP69_ClientWealthDscr_PRE"
+      },
+      "post": {
+        "ClientWealthDscr": "GEP69_ClientWealthDscr_POST"
+      }
+    },
+    "NEG_COMMENTS": {
+      "customerId": "C16E31D134282432BE05EC848F",
+      "label": "Comments",
+      "feedField": "Comments",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "Comments": "GEP69_Comments_PRE"
+      },
+      "post": {
+        "Comments": "GEP69_Comments_POST"
+      }
+    },
+    "NEG_COMPANY_NAME": {
+      "customerId": "A30745771CAB362DECE3CC042E",
+      "label": "CompanyName",
+      "feedField": "CompanyName",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "CompanyName": "GEP69_CompanyName_PRE"
+      },
+      "post": {
+        "CompanyName": "GEP69_CompanyName_POST"
+      }
+    },
+    "NEG_COMPENSATION_REQD_FLAG": {
+      "customerId": "A14FD77689EAD513F8160C7680",
+      "label": "CompensationReqdFlag",
+      "feedField": "CompensationReqdFlag",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "CompensationReqdFlag": "Y"
+      },
+      "post": {
+        "CompensationReqdFlag": "N"
+      }
+    },
+    "NEG_COMPLEX_STRUCTURE_COMMENT": {
+      "customerId": "4F825F75EB2F8DFA4C8F61CA00",
+      "label": "ComplexStructureComment",
+      "feedField": "ComplexStructureComment",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "ComplexStructureComment": "GEP69_ComplexStructure_PRE"
+      },
+      "post": {
+        "ComplexStructureComment": "GEP69_ComplexStructure_POST"
+      }
+    },
+    "NEG_COMPLEX_STRUCTURE_PROVIDED": {
+      "customerId": "1BB763342E1844CFEBEEEF8CAD",
+      "label": "ComplexStructureProvided",
+      "feedField": "ComplexStructureProvided",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "ComplexStructureProvided": "GEP69_ComplexStructure_PRE"
+      },
+      "post": {
+        "ComplexStructureProvided": "GEP69_ComplexStructure_POST"
+      }
+    },
+    "NEG_COUNTRY_CODE": {
+      "customerId": "8A3FBC899853591A93EFFCEF33",
+      "label": "CountryCode",
+      "feedField": "CountryCode",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "CountryCode": "DE"
+      },
+      "post": {
+        "CountryCode": "CH"
+      }
+    },
+    "NEG_COUNTRY_OF_REGISTERED_OFFICE": {
+      "customerId": "D99DCA616A2CE0BF3EB1C3E297",
+      "label": "CountryOfRegisteredOffice",
+      "feedField": "CountryOfRegisteredOffice",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "CountryOfRegisteredOffice": "DE"
+      },
+      "post": {
+        "CountryOfRegisteredOffice": "CH"
+      }
+    },
+    "NEG_CRIMINAL_LEGAL_PROCEEDING_A_F_C": {
+      "customerId": "DAD40D399CF7D5BE2140E0D422",
+      "label": "CriminalLegalProceedingAFC",
+      "feedField": "CriminalLegalProceedingAFC",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "CriminalLegalProceedingAFC": "Y"
+      },
+      "post": {
+        "CriminalLegalProceedingAFC": "N"
+      }
+    },
+    "NEG_CROSS_BORDER_POLICY": {
+      "customerId": "1BE22707E8A166041BFEE6D314",
+      "label": "CrossBorderPolicy",
+      "feedField": "CrossBorderPolicy",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "CrossBorderPolicy": "GEP69_CrossBorderPolic_PRE"
+      },
+      "post": {
+        "CrossBorderPolicy": "GEP69_CrossBorderPolic_POST"
+      }
+    },
+    "NEG_CRS_ENTITY_TYPE": {
+      "customerId": "2CAD2995E6905004BA4135597C",
+      "label": "CrsEntityType",
+      "feedField": "CrsEntityType",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "CrsEntityType": "CRSENTIT_A"
+      },
+      "post": {
+        "CrsEntityType": "CRSENTIT_B"
+      }
+    },
+    "NEG_CUSTOMER_CAREER_PATH": {
+      "customerId": "1BB88B153C1109365706FB772A",
+      "label": "CustomerCareerPath",
+      "feedField": "CustomerCareerPath",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "CustomerCareerPath": "GEP69_CustomerCareerPa_PRE"
+      },
+      "post": {
+        "CustomerCareerPath": "GEP69_CustomerCareerPa_POST"
+      }
+    },
+    "NEG_CUSTOMER_CATEGORY_CODE": {
+      "customerId": "F7B0ABAEB59EB4368CABC5BF76",
+      "label": "CustomerCategoryCode",
+      "feedField": "CustomerCategoryCode",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "CustomerCategoryCode": "RETAIL"
+      },
+      "post": {
+        "CustomerCategoryCode": "PRIVATE"
+      }
+    },
+    "NEG_CUSTOMER_CHANNEL_REMOTE_FLAG": {
+      "customerId": "79673A28570C12283B4D41097A",
+      "label": "CustomerChannelRemoteFlag",
+      "feedField": "CustomerChannelRemoteFlag",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "CustomerChannelRemoteFlag": "Y"
+      },
+      "post": {
+        "CustomerChannelRemoteFlag": "N"
+      }
+    },
+    "NEG_CUSTOMER_COMPLAINT_FLAG": {
+      "customerId": "CEC4B0D84B0B6F0942073B32C3",
+      "label": "CustomerComplaintFlag",
+      "feedField": "CustomerComplaintFlag",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "CustomerComplaintFlag": "Y"
+      },
+      "post": {
+        "CustomerComplaintFlag": "N"
+      }
+    },
+    "NEG_CUSTOMER_LEI": {
+      "customerId": "C8BB4237F532BD070B8CDCA953",
+      "label": "CustomerLei",
+      "feedField": "CustomerLei",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "CustomerLei": "GEP69_CustomerLei_PRE"
+      },
+      "post": {
+        "CustomerLei": "GEP69_CustomerLei_POST"
+      }
+    },
+    "NEG_CUSTOMER_SEGMENT1": {
+      "customerId": "D97262F282F6241A74C0446F2C",
+      "label": "CustomerSegment1",
+      "feedField": "CustomerSegment1",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "CustomerSegment1": "GEP69_CustomerSegment1_PRE"
+      },
+      "post": {
+        "CustomerSegment1": "GEP69_CustomerSegment1_POST"
+      }
+    },
+    "NEG_CUSTOMER_SEGMENT2": {
+      "customerId": "1B504434342346E8779716DE91",
+      "label": "CustomerSegment2",
+      "feedField": "CustomerSegment2",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "CustomerSegment2": "GEP69_CustomerSegment2_PRE"
+      },
+      "post": {
+        "CustomerSegment2": "GEP69_CustomerSegment2_POST"
+      }
+    },
+    "NEG_CUSTOMER_SEGMENT3": {
+      "customerId": "EAA4733BB24CF1496DB0BEE144",
+      "label": "CustomerSegment3",
+      "feedField": "CustomerSegment3",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "CustomerSegment3": "GEP69_CustomerSegment3_PRE"
+      },
+      "post": {
+        "CustomerSegment3": "GEP69_CustomerSegment3_POST"
+      }
+    },
+    "NEG_CUSTOMER_STATUS_CODE": {
+      "customerId": "060132A08AAC870EBD40038812",
+      "label": "CustomerStatusCode",
+      "feedField": "CustomerStatusCode",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "CustomerStatusCode": "ACTIVE"
+      },
+      "post": {
+        "CustomerStatusCode": "INACTIVE"
+      }
+    },
+    "NEG_DATE_OF_BIRTH": {
+      "customerId": "2B3B4F5BEB9EE0F1B2277DC8DF",
+      "label": "DateOfBirth",
+      "feedField": "DateOfBirth",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "DateOfBirth": "20200101"
+      },
+      "post": {
+        "DateOfBirth": "20210101"
+      }
+    },
+    "NEG_DECEASED_FLAG": {
+      "customerId": "A722988BB4889B477E6E3C64BF",
+      "label": "DeceasedFlag",
+      "feedField": "DeceasedFlag",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "DeceasedFlag": "Y"
+      },
+      "post": {
+        "DeceasedFlag": "N"
+      }
+    },
+    "NEG_DOCUMENTATION_URL": {
+      "customerId": "9237C9A90311D45031AD34FBAE",
+      "label": "DocumentationUrl",
+      "feedField": "DocumentationUrl",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "DocumentationUrl": "GEP69_DocumentationUrl_PRE"
+      },
+      "post": {
+        "DocumentationUrl": "GEP69_DocumentationUrl_POST"
+      }
+    },
+    "NEG_DOMAIN_CODE": {
+      "customerId": "822C40E4B514C52737C25C9EEA",
+      "label": "DomainCode",
+      "feedField": "DomainCode",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "DomainCode": "DOMAINCO_A"
+      },
+      "post": {
+        "DomainCode": "DOMAINCO_B"
+      }
+    },
+    "NEG_DORMANT_OVERRIDE_DATE": {
+      "customerId": "71D9BCFEA316276D3C0EEAED6B",
+      "label": "DormantOverrideDate",
+      "feedField": "DormantOverrideDate",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "DormantOverrideDate": "20200101"
+      },
+      "post": {
+        "DormantOverrideDate": "20210101"
+      }
+    },
+    "NEG_EMAIL": {
+      "customerId": "003BB1814A5B19A8B95A059224",
+      "label": "Email",
+      "feedField": "Email",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "Email": "gep69.pre@example.com"
+      },
+      "post": {
+        "Email": "gep69.post@example.com"
+      }
+    },
+    "NEG_EMAIL_VALID_FROM": {
+      "customerId": "FB78CA600B41E435B3F8837DBE",
+      "label": "EmailValidFrom",
+      "feedField": "EmailValidFrom",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "EmailValidFrom": "20200101000000"
+      },
+      "post": {
+        "EmailValidFrom": "20210101000000"
+      }
+    },
+    "NEG_EMAIL_VALID_TO": {
+      "customerId": "6E23D4E4B1C89B7C59888E9BA6",
+      "label": "EmailValidTo",
+      "feedField": "EmailValidTo",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "EmailValidTo": "20200101000000"
+      },
+      "post": {
+        "EmailValidTo": "20210101000000"
+      }
+    },
+    "NEG_EMPLOYEE_FLAG": {
+      "customerId": "4E7DB16555A51CCCE253A681F6",
+      "label": "EmployeeFlag",
+      "feedField": "EmployeeFlag",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "EmployeeFlag": "Y"
+      },
+      "post": {
+        "EmployeeFlag": "N"
+      }
+    },
+    "NEG_EMPLOYEE_NUMBER": {
+      "customerId": "DE9471450628822F9E22F27545",
+      "label": "EmployeeNumber",
+      "feedField": "EmployeeNumber",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "EmployeeNumber": "11"
+      },
+      "post": {
+        "EmployeeNumber": "22"
+      }
+    },
+    "NEG_EMPLOYMENT_STATUS": {
+      "customerId": "074BD4922DB85A17EC3E561FCB",
+      "label": "EmploymentStatus",
+      "feedField": "EmploymentStatus",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "EmploymentStatus": "EMPLOYME_A"
+      },
+      "post": {
+        "EmploymentStatus": "EMPLOYME_B"
+      }
+    },
+    "NEG_END_RELATIONSHIP_FLAG": {
+      "customerId": "BCC9D2CC54E8FB1BE355272047",
+      "label": "EndRelationshipFlag",
+      "feedField": "EndRelationshipFlag",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "EndRelationshipFlag": "Y"
+      },
+      "post": {
+        "EndRelationshipFlag": "N"
+      }
+    },
+    "NEG_ESTIMATED_GLOBAL_VALUE": {
+      "customerId": "DE72D563FA9DC791A1EC2FE6DA",
+      "label": "EstimatedGlobalValue",
+      "feedField": "EstimatedGlobalValue",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "EstimatedGlobalValue": "100"
+      },
+      "post": {
+        "EstimatedGlobalValue": "200"
+      }
+    },
+    "NEG_EVIDENCE_REVERSE_SOLICITATION": {
+      "customerId": "52CE281AF3E4DC5AA5D7F5E011",
+      "label": "EvidenceReverseSolicitation",
+      "feedField": "EvidenceReverseSolicitation",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "EvidenceReverseSolicitation": "GEP69_EvidenceReverseS_PRE"
+      },
+      "post": {
+        "EvidenceReverseSolicitation": "GEP69_EvidenceReverseS_POST"
+      }
+    },
+    "NEG_EXISTING_CLIENT": {
+      "customerId": "F161DBFA709B6388ACAF8F83D2",
+      "label": "ExistingClient",
+      "feedField": "ExistingClient",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "ExistingClient": "GEP69_ExistingClient_PRE"
+      },
+      "post": {
+        "ExistingClient": "GEP69_ExistingClient_POST"
+      }
+    },
+    "NEG_EXPECTED_AMOUNT_INFLOW": {
+      "customerId": "DA624DC707BE8B01920F2D9C24",
+      "label": "ExpectedAmountInflow",
+      "feedField": "ExpectedAmountInflow",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "ExpectedAmountInflow": "100"
+      },
+      "post": {
+        "ExpectedAmountInflow": "200"
+      }
+    },
+    "NEG_EXPECTED_AMOUNT_OUTFLOW": {
+      "customerId": "ADCB2ABDA76A6AA1F27C8B8365",
+      "label": "ExpectedAmountOutflow",
+      "feedField": "ExpectedAmountOutflow",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "ExpectedAmountOutflow": "100"
+      },
+      "post": {
+        "ExpectedAmountOutflow": "200"
+      }
+    },
+    "NEG_EXPECTED_ANNUAL_TURNOVER": {
+      "customerId": "C05067416B94D8CCEA985EE0CA",
+      "label": "ExpectedAnnualTurnover",
+      "feedField": "ExpectedAnnualTurnover",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "ExpectedAnnualTurnover": "100"
+      },
+      "post": {
+        "ExpectedAnnualTurnover": "200"
+      }
+    },
+    "NEG_EXPECTED_CCY_INFLOW": {
+      "customerId": "0230CE24309B32A5172D89F7D5",
+      "label": "ExpectedCcyInflow",
+      "feedField": "ExpectedCcyInflow",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "ExpectedCcyInflow": "GEP69_ExpectedCcyInflo_PRE"
+      },
+      "post": {
+        "ExpectedCcyInflow": "GEP69_ExpectedCcyInflo_POST"
+      }
+    },
+    "NEG_EXPECTED_CCY_OUTFLOW": {
+      "customerId": "0799FF6B11DAAC374C1CFDF671",
+      "label": "ExpectedCcyOutflow",
+      "feedField": "ExpectedCcyOutflow",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "ExpectedCcyOutflow": "GEP69_ExpectedCcyOutfl_PRE"
+      },
+      "post": {
+        "ExpectedCcyOutflow": "GEP69_ExpectedCcyOutfl_POST"
+      }
+    },
+    "NEG_EXPECTED_INITIAL_DEPOSIT_AMOUNT": {
+      "customerId": "1C57D2E09032259D978ACAE167",
+      "label": "ExpectedInitialDepositAmount",
+      "feedField": "ExpectedInitialDepositAmount",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "ExpectedInitialDepositAmount": "100"
+      },
+      "post": {
+        "ExpectedInitialDepositAmount": "200"
+      }
+    },
+    "NEG_EXPECTED_INITIAL_DEPOSIT_CCY": {
+      "customerId": "4838FA8F8BCDEDB47609D1FFC3",
+      "label": "ExpectedInitialDepositCcy",
+      "feedField": "ExpectedInitialDepositCcy",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "ExpectedInitialDepositCcy": "100"
+      },
+      "post": {
+        "ExpectedInitialDepositCcy": "200"
+      }
+    },
+    "NEG_EXPECTED_NUMBER_TXN_YEARLY": {
+      "customerId": "CB95C4FB805F0D7F8DACC68861",
+      "label": "ExpectedNumberTxnYearly",
+      "feedField": "ExpectedNumberTxnYearly",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "ExpectedNumberTxnYearly": "100"
+      },
+      "post": {
+        "ExpectedNumberTxnYearly": "200"
+      }
+    },
+    "NEG_FIRST_NAME": {
+      "customerId": "580FFD479DDF462011973EE61A",
+      "label": "FirstName",
+      "feedField": "FirstName",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "FirstName": "GEP69_FirstName_PRE"
+      },
+      "post": {
+        "FirstName": "GEP69_FirstName_POST"
+      }
+    },
+    "NEG_FISCAL_RESIDENCE_SAME_AS_DOMICIL": {
+      "customerId": "1584DFE70777B4E621FDFC83F5",
+      "label": "FiscalResidenceSameAsDomicil",
+      "feedField": "FiscalResidenceSameAsDomicil",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "FiscalResidenceSameAsDomicil": "GEP69_FiscalResidenceS_PRE"
+      },
+      "post": {
+        "FiscalResidenceSameAsDomicil": "GEP69_FiscalResidenceS_POST"
+      }
+    },
+    "NEG_GENDER_CODE": {
+      "customerId": "7579898B4B748AB6FADC8EDBBC",
+      "label": "GenderCode",
+      "feedField": "GenderCode",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "GenderCode": "M"
+      },
+      "post": {
+        "GenderCode": "F"
+      }
+    },
+    "NEG_GROSS_MONTHLY_INCOME": {
+      "customerId": "E689BDB36608057C1005704584",
+      "label": "GrossMonthlyIncome",
+      "feedField": "GrossMonthlyIncome",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "GrossMonthlyIncome": "100"
+      },
+      "post": {
+        "GrossMonthlyIncome": "200"
+      }
+    },
+    "NEG_IDENTIFICATION_NUMBER": {
+      "customerId": "AA497BB02E5D7CADD57A3C82FE",
+      "label": "IdentificationNumber",
+      "feedField": "IdentificationNumber",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "IdentificationNumber": "100"
+      },
+      "post": {
+        "IdentificationNumber": "200"
+      }
+    },
+    "NEG_ID_VALIDATION_STATUS_CODE": {
+      "customerId": "81AF7BDE88ECFCD00F1CF7C7A0",
+      "label": "IdValidationStatusCode",
+      "feedField": "IdValidationStatusCode",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "IdValidationStatusCode": "IDVALIDA_A"
+      },
+      "post": {
+        "IdValidationStatusCode": "IDVALIDA_B"
+      }
+    },
+    "NEG_INCOMING_SUBSEQUENT_TRANSFER": {
+      "customerId": "0CCF4C1C16FD91317E93055EF2",
+      "label": "IncomingSubsequentTransfer",
+      "feedField": "IncomingSubsequentTransfer",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "IncomingSubsequentTransfer": "GEP69_IncomingSubseque_PRE"
+      },
+      "post": {
+        "IncomingSubsequentTransfer": "GEP69_IncomingSubseque_POST"
+      }
+    },
+    "NEG_INCORPORATION_DATE": {
+      "customerId": "450303295F3E07B8C6DE8F42E0",
+      "label": "IncorporationDate",
+      "feedField": "IncorporationDate",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "IncorporationDate": "20200101"
+      },
+      "post": {
+        "IncorporationDate": "20210101"
+      }
+    },
+    "NEG_INITIALS": {
+      "customerId": "80A98608BB4BA8B48E4A6F6DB5",
+      "label": "Initials",
+      "feedField": "Initials",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "Initials": "GEP69_Initials_PRE"
+      },
+      "post": {
+        "Initials": "GEP69_Initials_POST"
+      }
+    },
+    "NEG_INTENDED_PRODUCT_USE": {
+      "customerId": "2371712FE2DECF571A0A347826",
+      "label": "IntendedProductUse",
+      "feedField": "IntendedProductUse",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "IntendedProductUse": "GEP69_IntendedProductU_PRE"
+      },
+      "post": {
+        "IntendedProductUse": "GEP69_IntendedProductU_POST"
+      }
+    },
+    "NEG_INTERNET_SEARCH_SUMMARY_EVIDENCE": {
+      "customerId": "9F109A0394342D5BB6978B8EE0",
+      "label": "InternetSearchSummaryEvidence",
+      "feedField": "InternetSearchSummaryEvidence",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "InternetSearchSummaryEvidence": "GEP69_InternetSearchSu_PRE"
+      },
+      "post": {
+        "InternetSearchSummaryEvidence": "GEP69_InternetSearchSu_POST"
+      }
+    },
+    "NEG_INTRODUCED_BY": {
+      "customerId": "ED3EA53C38684C53DBBCEB89F9",
+      "label": "IntroducedBy",
+      "feedField": "IntroducedBy",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "IntroducedBy": "GEP69_IntroducedBy_PRE"
+      },
+      "post": {
+        "IntroducedBy": "GEP69_IntroducedBy_POST"
+      }
+    },
+    "NEG_IS_BANK": {
+      "customerId": "D50446A9AAD35B737F19076310",
+      "label": "IsBank",
+      "feedField": "IsBank",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "IsBank": "Y"
+      },
+      "post": {
+        "IsBank": "N"
+      }
+    },
+    "NEG_LAST_NAME": {
+      "customerId": "61B612E33BBC58072236368452",
+      "label": "LastName",
+      "feedField": "LastName",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "LastName": "GEP69_LastName_PRE"
+      },
+      "post": {
+        "LastName": "GEP69_LastName_POST"
+      }
+    },
+    "NEG_LEGACY_PERSON_OCCUPATION": {
+      "customerId": "BF2B5C06108DE273DE1A5490AB",
+      "label": "LegacyPersonOccupation",
+      "feedField": "LegacyPersonOccupation",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "LegacyPersonOccupation": "GEP69_LegacyPersonOccu_PRE"
+      },
+      "post": {
+        "LegacyPersonOccupation": "GEP69_LegacyPersonOccu_POST"
+      }
+    },
+    "NEG_LEGAL_ENTITY_STRUCTURE_RELATED_INFO": {
+      "customerId": "E6FAFD2B7FE836FC0D8E04E2B2",
+      "label": "LegalEntityStructureRelatedInfo",
+      "feedField": "LegalEntityStructureRelatedInfo",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "LegalEntityStructureRelatedInfo": "GEP69_LegalEntityStruc_PRE"
+      },
+      "post": {
+        "LegalEntityStructureRelatedInfo": "GEP69_LegalEntityStruc_POST"
+      }
+    },
+    "NEG_LEGAL_FORM": {
+      "customerId": "F2E5643FCD29B67BC58AED9799",
+      "label": "LegalForm",
+      "feedField": "LegalForm",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "LegalForm": "GEP69_LegalForm_PRE"
+      },
+      "post": {
+        "LegalForm": "GEP69_LegalForm_POST"
+      }
+    },
+    "NEG_LINKS": {
+      "customerId": "3DD401F25F43BD2E4663838D81",
+      "label": "Links",
+      "feedField": "Links",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "Links": "GEP69_Links_PRE"
+      },
+      "post": {
+        "Links": "GEP69_Links_POST"
+      }
+    },
+    "NEG_L_S_F_IN_CLASSIFICATION": {
+      "customerId": "B520AB22C3FA2054D93E6F3436",
+      "label": "LSFInClassification",
+      "feedField": "LSFInClassification",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "LSFInClassification": "GEP69_LSFInClassificat_PRE"
+      },
+      "post": {
+        "LSFInClassification": "GEP69_LSFInClassificat_POST"
+      }
+    },
+    "NEG_L_S_F_IN_CLASSIFICATION_SECTION_I_I": {
+      "customerId": "82A50F3DD2683ED8186CFA8A69",
+      "label": "LSFInClassificationSectionII",
+      "feedField": "LSFInClassificationSectionII",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "LSFInClassificationSectionII": "GEP69_LSFInClassificat_PRE"
+      },
+      "post": {
+        "LSFInClassificationSectionII": "GEP69_LSFInClassificat_POST"
+      }
+    },
+    "NEG_MAIN_CORP_REG_NUMBER": {
+      "customerId": "50760910A5CC7FD48AD3F889DC",
+      "label": "MainCorpRegNumber",
+      "feedField": "MainCorpRegNumber",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "MainCorpRegNumber": "100"
+      },
+      "post": {
+        "MainCorpRegNumber": "200"
+      }
+    },
+    "NEG_MANDATE_OPENING_PLACE": {
+      "customerId": "3C4B831D18B3B6550EAF8ED142",
+      "label": "MandateOpeningPlace",
+      "feedField": "MandateOpeningPlace",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "MandateOpeningPlace": "20200101"
+      },
+      "post": {
+        "MandateOpeningPlace": "20210101"
+      }
+    },
+    "NEG_MARITAL_STATUS": {
+      "customerId": "93FA8D2652671A91E03EF63BDF",
+      "label": "MaritalStatus",
+      "feedField": "MaritalStatus",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "MaritalStatus": "SINGLE"
+      },
+      "post": {
+        "MaritalStatus": "MARRIED"
+      }
+    },
+    "NEG_MARKETING_SERVICE_LEVEL": {
+      "customerId": "50EDFFB2EA9F5513D7B82C16E1",
+      "label": "MarketingServiceLevel",
+      "feedField": "MarketingServiceLevel",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "MarketingServiceLevel": "MARKETIN_A"
+      },
+      "post": {
+        "MarketingServiceLevel": "MARKETIN_B"
+      }
+    },
+    "NEG_MEETING_PLACE": {
+      "customerId": "D1B29135CDA6D2D3F5F849F1C0",
+      "label": "MeetingPlace",
+      "feedField": "MeetingPlace",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "MeetingPlace": "GEP69_MeetingPlace_PRE"
+      },
+      "post": {
+        "MeetingPlace": "GEP69_MeetingPlace_POST"
+      }
+    },
+    "NEG_MERCHANT_NUMBER": {
+      "customerId": "2FC7B25C0DFC9D4B882F6C95AA",
+      "label": "MerchantNumber",
+      "feedField": "MerchantNumber",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "MerchantNumber": "100"
+      },
+      "post": {
+        "MerchantNumber": "200"
+      }
+    },
+    "NEG_METHOD_OF_DELIVERY": {
+      "customerId": "1E3FFC3B3E75361A9758DD3924",
+      "label": "MethodOfDelivery",
+      "feedField": "MethodOfDelivery",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "MethodOfDelivery": "GEP69_MethodOfDelivery_PRE"
+      },
+      "post": {
+        "MethodOfDelivery": "GEP69_MethodOfDelivery_POST"
+      }
+    },
+    "NEG_MET_ON": {
+      "customerId": "C16A3E4F05B7F08B144D462D1C",
+      "label": "MetOn",
+      "feedField": "MetOn",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "MetOn": "GEP69_MetOn_PRE"
+      },
+      "post": {
+        "MetOn": "GEP69_MetOn_POST"
+      }
+    },
+    "NEG_MIDDLE_NAMES": {
+      "customerId": "A6DE0CCA51498F5FA8BF4D8F8C",
+      "label": "MiddleNames",
+      "feedField": "MiddleNames",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "MiddleNames": "GEP69_MiddleNames_PRE"
+      },
+      "post": {
+        "MiddleNames": "GEP69_MiddleNames_POST"
+      }
+    },
+    "NEG_NAME_OF_BIRTH": {
+      "customerId": "E80F551F7326AAE3BE01046EDE",
+      "label": "NameOfBirth",
+      "feedField": "NameOfBirth",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "NameOfBirth": "GEP69_NameOfBirth_PRE"
+      },
+      "post": {
+        "NameOfBirth": "GEP69_NameOfBirth_POST"
+      }
+    },
+    "NEG_NEAR_BORDER_FLAG": {
+      "customerId": "4997D751E02436CB860032431A",
+      "label": "NearBorderFlag",
+      "feedField": "NearBorderFlag",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "NearBorderFlag": "Y"
+      },
+      "post": {
+        "NearBorderFlag": "N"
+      }
+    },
+    "NEG_NEGATIVE_NEWS": {
+      "customerId": "E6C0C496218562B11098E501ED",
+      "label": "NegativeNews",
+      "feedField": "NegativeNews",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "NegativeNews": "Y"
+      },
+      "post": {
+        "NegativeNews": "N"
+      }
+    },
+    "NEG_NN_MITIGATION_COMMENT": {
+      "customerId": "F8D8D41C10D378FDFC8A097E0E",
+      "label": "NnMitigationComment",
+      "feedField": "NnMitigationComment",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "NnMitigationComment": "GEP69_NnMitigationComm_PRE"
+      },
+      "post": {
+        "NnMitigationComment": "GEP69_NnMitigationComm_POST"
+      }
+    },
+    "NEG_NN_SOURCE": {
+      "customerId": "B978D4427FEA9D2840EF45279C",
+      "label": "NnSource",
+      "feedField": "NnSource",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "NnSource": "GEP69_NnSource_PRE"
+      },
+      "post": {
+        "NnSource": "GEP69_NnSource_POST"
+      }
+    },
+    "NEG_NUMBER_OF_MANDATES": {
+      "customerId": "2D72E49F5481F04C8262DB3F7B",
+      "label": "NumberOfMandates",
+      "feedField": "NumberOfMandates",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "NumberOfMandates": "20200101"
+      },
+      "post": {
+        "NumberOfMandates": "20210101"
+      }
+    },
+    "NEG_ONBOARDING_SUB_TYPE": {
+      "customerId": "FB6A7F85C25394DD4D91AAD755",
+      "label": "OnboardingSubType",
+      "feedField": "OnboardingSubType",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "OnboardingSubType": "ONBOARDI_A"
+      },
+      "post": {
+        "OnboardingSubType": "ONBOARDI_B"
+      }
+    },
+    "NEG_ONBOARDING_TYPE": {
+      "customerId": "B14814DE7E486B806EC3CBA1F0",
+      "label": "OnboardingType",
+      "feedField": "OnboardingType",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "OnboardingType": "ONBOARDI_A"
+      },
+      "post": {
+        "OnboardingType": "ONBOARDI_B"
+      }
+    },
+    "NEG_ON_INTERNAL_WATCHLIST_FLAG": {
+      "customerId": "DF88926ECB0E284090E96D9301",
+      "label": "OnInternalWatchlistFlag",
+      "feedField": "OnInternalWatchlistFlag",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "OnInternalWatchlistFlag": "Y"
+      },
+      "post": {
+        "OnInternalWatchlistFlag": "N"
+      }
+    },
+    "NEG_ORIGINATOR_COUNTRY": {
+      "customerId": "0363BAB011EC66D14CF6C07D92",
+      "label": "OriginatorCountry",
+      "feedField": "OriginatorCountry",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "OriginatorCountry": "DE"
+      },
+      "post": {
+        "OriginatorCountry": "CH"
+      }
+    },
+    "NEG_OTHER_BANKING_RELATIONSHIP": {
+      "customerId": "F0A2B3B3599BB6A5443455C106",
+      "label": "OtherBankingRelationship",
+      "feedField": "OtherBankingRelationship",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "OtherBankingRelationship": "GEP69_OtherBankingRela_PRE"
+      },
+      "post": {
+        "OtherBankingRelationship": "GEP69_OtherBankingRela_POST"
+      }
+    },
+    "NEG_OVERALL_SCORE_ADJUSTMENT": {
+      "customerId": "B927D032657A3FF27CE984287C",
+      "label": "OverallScoreAdjustment",
+      "feedField": "OverallScoreAdjustment",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "OverallScoreAdjustment": "100"
+      },
+      "post": {
+        "OverallScoreAdjustment": "200"
+      }
+    },
+    "NEG_OWN_AFFILIATE_FLAG": {
+      "customerId": "ADA4429179CA099E03F9511F54",
+      "label": "OwnAffiliateFlag",
+      "feedField": "OwnAffiliateFlag",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "OwnAffiliateFlag": "Y"
+      },
+      "post": {
+        "OwnAffiliateFlag": "N"
+      }
+    },
+    "NEG_PARTICIPATING_JURISDICTION": {
+      "customerId": "3699D29522157A1458BF05F982",
+      "label": "ParticipatingJurisdiction",
+      "feedField": "ParticipatingJurisdiction",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "ParticipatingJurisdiction": "DE"
+      },
+      "post": {
+        "ParticipatingJurisdiction": "CH"
+      }
+    },
+    "NEG_PEP_RELATED_TYPE": {
+      "customerId": "141F211D90297B02B5D997A7AB",
+      "label": "PepRelatedType",
+      "feedField": "PepRelatedType",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "PepRelatedType": "PEPRELAT_A"
+      },
+      "post": {
+        "PepRelatedType": "PEPRELAT_B"
+      }
+    },
+    "NEG_PEP_TYPE": {
+      "customerId": "714F20D7802889215396C4E47D",
+      "label": "PepType",
+      "feedField": "PepType",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "PepType": "PEPTYPE_A"
+      },
+      "post": {
+        "PepType": "PEPTYPE_B"
+      }
+    },
+    "NEG_PERSON_TITLE": {
+      "customerId": "6C87FE64E60FC7CF9850D2197C",
+      "label": "PersonTitle",
+      "feedField": "PersonTitle",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "PersonTitle": "GEP69_PersonTitle_PRE"
+      },
+      "post": {
+        "PersonTitle": "GEP69_PersonTitle_POST"
+      }
+    },
+    "NEG_PHONE_EXTENSION": {
+      "customerId": "08411364FD13296769BEFE66F7",
+      "label": "PhoneExtension",
+      "feedField": "PhoneExtension",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "PhoneExtension": "10"
+      },
+      "post": {
+        "PhoneExtension": "20"
+      }
+    },
+    "NEG_PHONE_NUMBER": {
+      "customerId": "925D2CB6E568A0E59AABADD7F5",
+      "label": "PhoneNumber",
+      "feedField": "PhoneNumber",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "PhoneNumber": "111111111"
+      },
+      "post": {
+        "PhoneNumber": "222222222"
+      }
+    },
+    "NEG_PHONE_VALID_FROM": {
+      "customerId": "49AF75BE2FA0C81AB49087179F",
+      "label": "PhoneValidFrom",
+      "feedField": "PhoneValidFrom",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "PhoneValidFrom": "20200101000000"
+      },
+      "post": {
+        "PhoneValidFrom": "20210101000000"
+      }
+    },
+    "NEG_PHONE_VALID_TO": {
+      "customerId": "FE5F671554FCEA2B499D292843",
+      "label": "PhoneValidTo",
+      "feedField": "PhoneValidTo",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "PhoneValidTo": "20200101000000"
+      },
+      "post": {
+        "PhoneValidTo": "20210101000000"
+      }
+    },
+    "NEG_PLACEOF_BIRTH": {
+      "customerId": "42497090BC9CB2CE0077589AA1",
+      "label": "PlaceofBirth",
+      "feedField": "PlaceofBirth",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "PlaceofBirth": "GEP69_PlaceofBirth_PRE"
+      },
+      "post": {
+        "PlaceofBirth": "GEP69_PlaceofBirth_POST"
+      }
+    },
+    "NEG_POSTAL_CODE": {
+      "customerId": "4D270254E5D6FB99B6CEB5B9C0",
+      "label": "PostalCode",
+      "feedField": "PostalCode",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "PostalCode": "POSTALCO_A"
+      },
+      "post": {
+        "PostalCode": "POSTALCO_B"
+      }
+    },
+    "NEG_PRE_SCREEN": {
+      "customerId": "D57D95065B97A7601D7BFCA618",
+      "label": "PreScreen",
+      "feedField": "PreScreen",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "PreScreen": "GEP69_PreScreen_PRE"
+      },
+      "post": {
+        "PreScreen": "GEP69_PreScreen_POST"
+      }
+    },
+    "NEG_PRIME_BRANCH_ID": {
+      "customerId": "3DACB17F138A290D68E16B90B1",
+      "label": "PrimeBranchId",
+      "feedField": "PrimeBranchId",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "PrimeBranchId": "GEP69_PrimeBranchId_PRE"
+      },
+      "post": {
+        "PrimeBranchId": "GEP69_PrimeBranchId_POST"
+      }
+    },
+    "NEG_RECEIVED_FROM": {
+      "customerId": "2E2745145FDABE05563B386091",
+      "label": "ReceivedFrom",
+      "feedField": "ReceivedFrom",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "ReceivedFrom": "GEP69_ReceivedFrom_PRE"
+      },
+      "post": {
+        "ReceivedFrom": "GEP69_ReceivedFrom_POST"
+      }
+    },
+    "NEG_REGISTERED_NUMBER": {
+      "customerId": "A393D7B001E760E84D15498C29",
+      "label": "RegisteredNumber",
+      "feedField": "RegisteredNumber",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "RegisteredNumber": "100"
+      },
+      "post": {
+        "RegisteredNumber": "200"
+      }
+    },
+    "NEG_RELATIONSHIP_MGR_ID": {
+      "customerId": "1A212C799C23544612B381818C",
+      "label": "RelationshipMgrId",
+      "feedField": "RelationshipMgrId",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "RelationshipMgrId": "GEP69_RelationshipMgrI_PRE"
+      },
+      "post": {
+        "RelationshipMgrId": "GEP69_RelationshipMgrI_POST"
+      }
+    },
+    "NEG_RELATIONSHIP_WITH_OTHER_CLIENTS": {
+      "customerId": "1C0B498CBF4A4058B028FE910B",
+      "label": "RelationshipWithOtherClients",
+      "feedField": "RelationshipWithOtherClients",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "RelationshipWithOtherClients": "GEP69_RelationshipWith_PRE"
+      },
+      "post": {
+        "RelationshipWithOtherClients": "GEP69_RelationshipWith_POST"
+      }
+    },
+    "NEG_RELATION_BIOGRAPHY": {
+      "customerId": "EB215D93C281858108675CA1AA",
+      "label": "RelationBiography",
+      "feedField": "RelationBiography",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "RelationBiography": "GEP69_RelationBiograph_PRE"
+      },
+      "post": {
+        "RelationBiography": "GEP69_RelationBiograph_POST"
+      }
+    },
+    "NEG_RESIDENCE_FLAG": {
+      "customerId": "B91EF596B65F4B4388534FE3F8",
+      "label": "ResidenceFlag",
+      "feedField": "ResidenceFlag",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "ResidenceFlag": "Y"
+      },
+      "post": {
+        "ResidenceFlag": "N"
+      }
+    },
+    "NEG_REVERSE_SOLICITATION": {
+      "customerId": "936560C46F400F3010A9383E15",
+      "label": "ReverseSolicitation",
+      "feedField": "ReverseSolicitation",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "ReverseSolicitation": "GEP69_ReverseSolicitat_PRE"
+      },
+      "post": {
+        "ReverseSolicitation": "GEP69_ReverseSolicitat_POST"
+      }
+    },
+    "NEG_REVERSE_SOLICITATION_COMMENT": {
+      "customerId": "39D02516B143470962562292D8",
+      "label": "ReverseSolicitationComment",
+      "feedField": "ReverseSolicitationComment",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "ReverseSolicitationComment": "GEP69_ReverseSolicitat_PRE"
+      },
+      "post": {
+        "ReverseSolicitationComment": "GEP69_ReverseSolicitat_POST"
+      }
+    },
+    "NEG_RISK_SCORE": {
+      "customerId": "3AE07D2FCB9ECD8000BEF01E61",
+      "label": "RiskScore",
+      "feedField": "RiskScore",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "RiskScore": "1000"
+      },
+      "post": {
+        "RiskScore": "5000"
+      }
+    },
+    "NEG_SANCTIONED_FLAG": {
+      "customerId": "05717FFF1D921D6D9426CD07C1",
+      "label": "SanctionedFlag",
+      "feedField": "SanctionedFlag",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "SanctionedFlag": "Y"
+      },
+      "post": {
+        "SanctionedFlag": "N"
+      }
+    },
+    "NEG_SAVINGS_ORIGIN": {
+      "customerId": "EEC570CBCF08E34C81DDD88392",
+      "label": "SavingsOrigin",
+      "feedField": "SavingsOrigin",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "SavingsOrigin": "GEP69_SavingsOrigin_PRE"
+      },
+      "post": {
+        "SavingsOrigin": "GEP69_SavingsOrigin_POST"
+      }
+    },
+    "NEG_SIE_FLAG": {
+      "customerId": "C205F06F480E05DF9E830CCD9C",
+      "label": "SieFlag",
+      "feedField": "SieFlag",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "SieFlag": "Y"
+      },
+      "post": {
+        "SieFlag": "N"
+      }
+    },
+    "NEG_SIE_TYPE": {
+      "customerId": "AA10C728B013D9EE78EA8DAF93",
+      "label": "SieType",
+      "feedField": "SieType",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "SieType": "SIETYPE_A"
+      },
+      "post": {
+        "SieType": "SIETYPE_B"
+      }
+    },
+    "NEG_SIGNING_POWER": {
+      "customerId": "2CB8BF0A7AA10BF355AF012769",
+      "label": "SigningPower",
+      "feedField": "SigningPower",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "SigningPower": "GEP69_SigningPower_PRE"
+      },
+      "post": {
+        "SigningPower": "GEP69_SigningPower_POST"
+      }
+    },
+    "NEG_SIGNING_POWER_JOINT_BY": {
+      "customerId": "A3FD84EF6C6031504093196853",
+      "label": "SigningPowerJointBy",
+      "feedField": "SigningPowerJointBy",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "SigningPowerJointBy": "GEP69_SigningPowerJoin_PRE"
+      },
+      "post": {
+        "SigningPowerJointBy": "GEP69_SigningPowerJoin_POST"
+      }
+    },
+    "NEG_SOURCE_OF_INCOME": {
+      "customerId": "2B1F9A91A9E8BB6504A9B10BC1",
+      "label": "SourceOfIncome",
+      "feedField": "SourceOfIncome",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "SourceOfIncome": "100"
+      },
+      "post": {
+        "SourceOfIncome": "200"
+      }
+    },
+    "NEG_SOURCE_OF_WEALTH_EXPLANATION": {
+      "customerId": "2F72E3F31B9DA7540527CA137F",
+      "label": "SourceOfWealthExplanation",
+      "feedField": "SourceOfWealthExplanation",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "SourceOfWealthExplanation": "GEP69_SourceOfWealthEx_PRE"
+      },
+      "post": {
+        "SourceOfWealthExplanation": "GEP69_SourceOfWealthEx_POST"
+      }
+    },
+    "NEG_SPECIAL_ATTENTION_FLAG": {
+      "customerId": "0B2E84291334BA5C9FE807C527",
+      "label": "SpecialAttentionFlag",
+      "feedField": "SpecialAttentionFlag",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "SpecialAttentionFlag": "Y"
+      },
+      "post": {
+        "SpecialAttentionFlag": "N"
+      }
+    },
+    "NEG_SUFFIX": {
+      "customerId": "3028D0A9CA22DD7DF406FCF1E9",
+      "label": "Suffix",
+      "feedField": "Suffix",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "Suffix": "GEP69_Suffix_PRE"
+      },
+      "post": {
+        "Suffix": "GEP69_Suffix_POST"
+      }
+    },
+    "NEG_TAX_COMPLIANCE_DOC_PROVIDED": {
+      "customerId": "05E5D371E4115E07574FF3AE4E",
+      "label": "TaxComplianceDocProvided",
+      "feedField": "TaxComplianceDocProvided",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "TaxComplianceDocProvided": "Y"
+      },
+      "post": {
+        "TaxComplianceDocProvided": "N"
+      }
+    },
+    "NEG_TAX_NUMBER": {
+      "customerId": "AFB00A1FF913ABA3E46DBE3DDF",
+      "label": "TaxNumber",
+      "feedField": "TaxNumber",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "TaxNumber": "100"
+      },
+      "post": {
+        "TaxNumber": "200"
+      }
+    },
+    "NEG_TAX_NUMBER_ISSUED_BY": {
+      "customerId": "FD0A602811EACF435E13CC9996",
+      "label": "TaxNumberIssuedBy",
+      "feedField": "TaxNumberIssuedBy",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "TaxNumberIssuedBy": "100"
+      },
+      "post": {
+        "TaxNumberIssuedBy": "200"
+      }
+    },
+    "NEG_TAX_NUMBER_TYPE": {
+      "customerId": "3C6B9E6BFA2369E0E657A1A754",
+      "label": "TaxNumberType",
+      "feedField": "TaxNumberType",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "TaxNumberType": "100"
+      },
+      "post": {
+        "TaxNumberType": "200"
+      }
+    },
+    "NEG_TRADING_DURATION": {
+      "customerId": "6B769534316C8983FB4A974DFA",
+      "label": "TradingDuration",
+      "feedField": "TradingDuration",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "TradingDuration": "100"
+      },
+      "post": {
+        "TradingDuration": "200"
+      }
+    },
+    "NEG_TRANSFER_ORIGINATOR_NAME": {
+      "customerId": "3AF563C7ABBAEC5DDF374599D9",
+      "label": "TransferOriginatorName",
+      "feedField": "TransferOriginatorName",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "TransferOriginatorName": "GEP69_TransferOriginat_PRE"
+      },
+      "post": {
+        "TransferOriginatorName": "GEP69_TransferOriginat_POST"
+      }
+    },
+    "NEG_US_CITIZEN": {
+      "customerId": "F5038482858307EDF86E34FC17",
+      "label": "UsCitizen",
+      "feedField": "UsCitizen",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "UsCitizen": "Y"
+      },
+      "post": {
+        "UsCitizen": "N"
+      }
+    },
+    "NEG_VAT_NUMBER": {
+      "customerId": "D5145816A863012914021F61FF",
+      "label": "VatNumber",
+      "feedField": "VatNumber",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "VatNumber": "100"
+      },
+      "post": {
+        "VatNumber": "200"
+      }
+    },
+    "NEG_WIRE_IN_NUMBER": {
+      "customerId": "02AA2359D428E74FBC9BFBA142",
+      "label": "WireInNumber",
+      "feedField": "WireInNumber",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "WireInNumber": "100"
+      },
+      "post": {
+        "WireInNumber": "200"
+      }
+    },
+    "NEG_WIRE_IN_VOLUME": {
+      "customerId": "628A838C106A3DA5C17E218DCA",
+      "label": "WireInVolume",
+      "feedField": "WireInVolume",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "WireInVolume": "100"
+      },
+      "post": {
+        "WireInVolume": "200"
+      }
+    },
+    "NEG_WIRE_OUT_NUMBER": {
+      "customerId": "5222038C3E33D31CF85C6E4DF7",
+      "label": "WireOutNumber",
+      "feedField": "WireOutNumber",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "WireOutNumber": "100"
+      },
+      "post": {
+        "WireOutNumber": "200"
+      }
+    },
+    "NEG_WIRE_OUT_VOLUME": {
+      "customerId": "FF4F05D7E238EA406EC233FAC5",
+      "label": "WireOutVolume",
+      "feedField": "WireOutVolume",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "WireOutVolume": "100"
+      },
+      "post": {
+        "WireOutVolume": "200"
+      }
+    },
+    "NEG_ZONE": {
+      "customerId": "568359467E2741F7B83A6508D6",
+      "label": "Zone",
+      "feedField": "Zone",
+      "feedFieldAlt": "",
+      "note": "Negative case: field changes, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "Zone": "GEP69_Zone_PRE"
+      },
+      "post": {
+        "Zone": "GEP69_Zone_POST"
+      }
+    },
+    "NON_FP_CHANGE_BULK": {
+      "customerId": "E19CDCA17C6E34D7700C3D7F27",
+      "label": "NON_FINGERPRINT_FIELDS_BULK",
+      "feedField": "MULTIPLE",
+      "feedFieldAlt": "",
+      "note": "Negative bulk case: multiple non-fingerprint fields change together, fingerprint and timestamp must stay unchanged.",
+      "expectFingerprintChange": false,
+      "pre": {
+        "FirstName": "GEP69_NONFP_PRE",
+        "LastName": "GEP69_NONFP_PRE",
+        "Comments": "GEP69_COMMENT_PRE",
+        "CustomerCategoryCode": "RETAIL",
+        "CustomerStatusCode": "ACTIVE",
+        "RiskScore": "1000",
+        "GenderCode": "M",
+        "MaritalStatus": "SINGLE",
+        "Address": "1 PRE STREET",
+        "City": "PRE CITY",
+        "PostalCode": "PRE_PC",
+        "Email": "pre@gep69.test"
+      },
+      "post": {
+        "FirstName": "GEP69_NONFP_POST",
+        "LastName": "GEP69_NONFP_POST",
+        "Comments": "GEP69_COMMENT_POST",
+        "CustomerCategoryCode": "PRIVATE",
+        "CustomerStatusCode": "INACTIVE",
+        "RiskScore": "5000",
+        "GenderCode": "F",
+        "MaritalStatus": "MARRIED",
+        "Address": "2 POST AVENUE",
+        "City": "POST CITY",
+        "PostalCode": "POST_PC",
+        "Email": "post@gep69.test"
+      }
+    }
+  }
+}

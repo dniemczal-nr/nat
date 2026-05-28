@@ -2,6 +2,7 @@
 
 @REYL_SMOKE
 @REYL_SMOKE_04
+@TC-004
 
 Feature: 01 Smoke - 04 - Critical menu items availability
 

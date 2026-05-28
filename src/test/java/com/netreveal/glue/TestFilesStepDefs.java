@@ -113,6 +113,33 @@ public class TestFilesStepDefs {
         boolean ignored = fileToRemove.delete();
     }
 
+    @When("^I insert file \"([^\"]*)\" as \"([^\"]*)\" with correct end of day into default orgunit directory$")
+    public void iInsertFileAsWithCorrectEndofdayIntoDefaultOrgunitDirectory(String sourcePath, String targetFileName) {
+        String resolvedSourcePath = sourcePath.replace("YYYYMMDD", utils.getVariable("endofday"));
+        String resolvedTargetFileName = targetFileName.replace("YYYYMMDD", utils.getVariable("endofday"));
+
+        int sourceLastSlash = resolvedSourcePath.lastIndexOf('/');
+        String sourceDirectory = sourceLastSlash >= 0 ? resolvedSourcePath.substring(0, sourceLastSlash + 1) : "";
+        String tempRenamedPath = sourceDirectory + resolvedTargetFileName;
+
+        testDataHandler.copyExplicitFile(resolvedSourcePath, tempRenamedPath);
+        remoteServerConnection.putFileInRemoteDirectory(tempRenamedPath,
+                Config.getAcquisitionWaitingFolderOnBatchServerPath());
+
+        File fileToRemove = new File(tempRenamedPath);
+        boolean ignored = fileToRemove.delete();
+    }
+
+    @When("^I batch ingest file \"([^\"]*)\"$")
+    public void iBatchIngestFile(String sourcePath) {
+        utils.batchIngest(sourcePath);
+    }
+
+    @When("^I batch ingest file \"([^\"]*)\" as \"([^\"]*)\"$")
+    public void iBatchIngestFileAs(String sourcePath, String targetFileName) {
+        utils.batchIngest(sourcePath, targetFileName);
+    }
+
     @When("^I insert files with correct end of day into default orgunit directory$")
     public void iInsertFilesWithCorrectEndOfDayIntoDefaultOrgunitDirectory(List<String> pathnames) {
         for (String path : pathnames) {

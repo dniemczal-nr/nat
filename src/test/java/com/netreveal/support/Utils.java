@@ -4,6 +4,7 @@ import com.frameworkium.core.ui.pages.BasePage;
 import com.ibm.msg.client.jms.JmsConnectionFactory;
 import com.ibm.msg.client.jms.JmsFactoryFactory;
 import com.ibm.msg.client.wmq.WMQConstants;
+import com.util.Config;
 import net.lingala.zip4j.core.ZipFile;
 import net.lingala.zip4j.exception.ZipException;
 import org.apache.commons.io.FileUtils;
@@ -37,7 +38,9 @@ import java.nio.file.Path;
 import java.sql.Timestamp;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -172,6 +175,101 @@ public class Utils extends BasePage<Utils> {
     public String getDateFromValueWithoutSeparators(String dateWithoutSeparators) {
         return dateWithoutSeparators.substring(0, 4) + "-" + dateWithoutSeparators.substring(4, 6)
                 + "-" + dateWithoutSeparators.substring(6, 8);
+    }
+
+    public void batchIngest(String sourcePath) {
+        batchIngest(sourcePath, null);
+    }
+
+    public void batchIngest(String sourcePath, String targetFileName) {
+        incrementEndofdayForDefaultOrgunit();
+
+        RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
+        try {
+            remoteServerConnection.setConnection(Config.getBatchServerUserName(), Config.getBatchServerHost(),
+                    Integer.parseInt(Config.getBatchServerPort()), Config.getBatchServerPrivateKeyLocalPath());
+            remoteServerConnection.setSftpChannelConnection();
+
+            String endofday = remoteServerConnection.readFileFromRemoteDirectory(
+                    "endofday.txt", Config.getAcquisitionFolderOnBatchServerPath()).trim();
+            putVariable("endofday", endofday);
+
+            String resolvedSourcePath = sourcePath.replace("YYYYMMDD", endofday);
+            String resolvedTargetFileName = resolveTargetFileName(resolvedSourcePath, targetFileName, endofday);
+
+            String uploadPath = resolvedSourcePath;
+            boolean isTempCopyCreated = false;
+            String sourceFileName = new File(resolvedSourcePath).getName();
+            if (!sourceFileName.equals(resolvedTargetFileName)) {
+                int sourceLastSlash = resolvedSourcePath.lastIndexOf('/');
+                String sourceDirectory = sourceLastSlash >= 0 ? resolvedSourcePath.substring(0, sourceLastSlash + 1) : "";
+                uploadPath = sourceDirectory + resolvedTargetFileName;
+                new TestDataHandler().copyExplicitFile(resolvedSourcePath, uploadPath);
+                isTempCopyCreated = true;
+            }
+
+            remoteServerConnection.putFileInRemoteDirectory(uploadPath,
+                    Config.getAcquisitionWaitingFolderOnBatchServerPath());
+
+            if (isTempCopyCreated) {
+                boolean ignored = new File(uploadPath).delete();
+            }
+        } finally {
+            try {
+                remoteServerConnection.disconnectSftpChannel();
+            } catch (Exception ex) {
+                logger.debug("SFTP channel disconnect skipped", ex);
+            }
+            try {
+                remoteServerConnection.disconnectSession();
+            } catch (Exception ex) {
+                logger.debug("Session disconnect skipped", ex);
+            }
+        }
+
+        waitForAcquisitionToFinish();
+    }
+
+    private String resolveTargetFileName(String resolvedSourcePath, String targetFileName, String endofday) {
+        if (targetFileName == null || targetFileName.isBlank()) {
+            return new File(resolvedSourcePath).getName();
+        }
+        return targetFileName.replace("YYYYMMDD", endofday);
+    }
+
+    private void incrementEndofdayForDefaultOrgunit() {
+        String command = """
+                filename="endofday.txt"
+                cd /opt/netreveal_batch/data/acquisition
+                current_date=$(cat "$filename")
+                current_timestamp=$(date -d "$current_date" +%s)
+                next_timestamp="$((current_timestamp + 86400))"
+                next_date=$(date -d "@$next_timestamp" +%Y%m%d)
+                echo "$next_date" > "$filename"
+                """;
+        new RemoteServerConnection().sendSshCommand(
+                Config.getBatchServerUserName(),
+                Config.getBatchServerHost(),
+                Integer.parseInt(Config.getBatchServerPort()),
+                Config.getBatchServerPrivateKeyLocalPath(),
+                command);
+    }
+
+    private void waitForAcquisitionToFinish() {
+        String acquisitionPath = Config.getAcquisitionWaitingFolderOnBatchServerPath();
+        String command = """
+                while [ -d "%s" ] && [ "$(ls -A %s)" ]; do
+                  echo "Waiting for acquisition to finish..."
+                  sleep 5
+                done
+                echo "Acquisition finished."
+                """.formatted(acquisitionPath, acquisitionPath);
+        new RemoteServerConnection().sendSshCommand(
+                Config.getBatchServerUserName(),
+                Config.getBatchServerHost(),
+                Integer.parseInt(Config.getBatchServerPort()),
+                Config.getBatchServerPrivateKeyLocalPath(),
+                command);
     }
 
     public void goToMainMenuSection() throws InterruptedException {
@@ -611,11 +709,14 @@ public class Utils extends BasePage<Utils> {
     }
 
     public String getSampleDate() {
-        return "30/04/2025, 00:00:00";
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy, HH:mm:ss");
+        // Keep task datetime safely in the future to avoid server-side "earlier than present moment" validation.
+        return LocalDateTime.now().plusDays(1).withHour(12).withMinute(0).withSecond(0).format(formatter);
     }
 
     public String getSampleDueDate() {
-        return "30/04/2025";
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        return LocalDate.now().plusDays(1).format(formatter);
     }
 
 

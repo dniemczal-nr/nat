@@ -9,6 +9,7 @@ Feature: CUSTOMER_STATUS table verification
   Background:
     Given I open NetReveal Environment
 
+  @TC-043
   Scenario Outline: Verify CUSTOMER_STATUS_CODE values are correctly populated in CUSTOMER_STATUS table
     Given I assert that record with "<customer_status_code>" in column "CUSTOMER_STATUS_CODE" has value "<value>" in column "CUSTOMER_STATUS_CODE" in "CUSTOMER_STATUS" table
     Examples:
@@ -17,6 +18,7 @@ Feature: CUSTOMER_STATUS table verification
       | TC02_                | TC02_SCODE |
       | CCCCCCCCCC           | CCCCCCCCCC |
 
+  @TC-044
   Scenario Outline: Verify CUSTOMER_STATUS_DESC values are correctly populated in CUSTOMER_STATUS table
     Given I assert that record with "<customer_status_code>" in column "CUSTOMER_STATUS_CODE" has value "<value>" in column "CUSTOMER_STATUS_DESC" in "CUSTOMER_STATUS" table
     Examples:
@@ -26,6 +28,7 @@ Feature: CUSTOMER_STATUS table verification
       | TC09_                | 0                              |
 
 
+  @TC-045
   Scenario Outline: Verify that the CUSTOMER_STATUS table does not contain any unwanted records
     Given The "<value>" is not present in "CUSTOMER_STATUS_CODE" column in "CUSTOMER_STATUS" table
     Examples:
