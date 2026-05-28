@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3774
 @ncadisclosures_regression
+@ncadisclosures_regression_set_07
 @full_regression
 
 Feature: [VMNRUPGRX-3774] [NU-2563] 'Assigned To' field behavior is different across various statuses in disclosures screens.
