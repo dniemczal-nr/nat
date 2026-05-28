@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3160
 @ncadisclosures_regression
+@ncadisclosures_regression_set_06
 @full_regression
 
 Feature: [VMNRUPGRX-3160] - In All Disclosures search screen, Type/Sub-Type field has Case Type dropdown options for which the user cannot create the disclosure
