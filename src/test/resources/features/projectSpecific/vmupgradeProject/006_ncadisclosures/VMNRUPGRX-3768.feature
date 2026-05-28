@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3768
 @ncadisclosures_regression
+@ncadisclosures_regression_set_07
 @full_regression
 
 Feature: [VMNRUPGRX-3768] - In Disclosure section, For Pending Approval and Rework Required under ‘Assigned To’ column, is updated based on user who sent the disclosure for approval
