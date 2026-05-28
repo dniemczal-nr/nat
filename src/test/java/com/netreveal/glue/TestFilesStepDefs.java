@@ -130,6 +130,16 @@ public class TestFilesStepDefs {
         boolean ignored = fileToRemove.delete();
     }
 
+    @When("^I batch ingest file \"([^\"]*)\"$")
+    public void iBatchIngestFile(String sourcePath) {
+        utils.batchIngest(sourcePath);
+    }
+
+    @When("^I batch ingest file \"([^\"]*)\" as \"([^\"]*)\"$")
+    public void iBatchIngestFileAs(String sourcePath, String targetFileName) {
+        utils.batchIngest(sourcePath, targetFileName);
+    }
+
     @When("^I insert files with correct end of day into default orgunit directory$")
     public void iInsertFilesWithCorrectEndOfDayIntoDefaultOrgunitDirectory(List<String> pathnames) {
         for (String path : pathnames) {

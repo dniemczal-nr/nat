@@ -1,0 +1,72 @@
+[
+  {
+    "test_id": "TC01_CP1_CCS",
+    "description": "CP for CCS scenario (+M1;-M2 and linked to M3)",
+    "customer_id": "G39_CP_P_11_CCS_6B1123"
+  },
+  {
+    "test_id": "TC02_CP2_KYC",
+    "description": "CP for KYC positive scenario (linked to M4)",
+    "customer_id": "G39_CP_C_44_KYC_00C42A"
+  },
+  {
+    "test_id": "TC03_CP3_BOTH",
+    "description": "CP for CCS+KYC combined scenario",
+    "customer_id": "G39_CP_P_22_BOTH_8B4093"
+  },
+  {
+    "test_id": "TC04_CP4_KYCN",
+    "description": "CP for KYC negative scenario UPDATED_KYC='N'",
+    "customer_id": "G39_CP_C_55_KYCN_02191A"
+  },
+  {
+    "test_id": "TC05_CP5_NOLINK",
+    "description": "CP with KYC update and no linked mandate",
+    "customer_id": "G39_CP_P_33_NOLINK_D7058C"
+  },
+  {
+    "test_id": "TC06_CP6_BADMID",
+    "description": "CP for invalid mandate id in CCS",
+    "customer_id": "G39_CP_C_66_BADMID_453598"
+  },
+  {
+    "test_id": "TC07_CP7_NONAML1",
+    "description": "CP with non-AML link (entity link visibility)",
+    "customer_id": "G39_CP_P_11_NONAML1_3ECE89"
+  },
+  {
+    "test_id": "TC08_CP8_NONAML2",
+    "description": "CP with non-AML link (entity link visibility)",
+    "customer_id": "G39_CP_C_44_NONAML2_D7578F"
+  },
+  {
+    "test_id": "TC09_M1",
+    "description": "Mandate M1 for CCS/BOTH scope",
+    "customer_id": "G39_M_C_11_M1_E5052E"
+  },
+  {
+    "test_id": "TC10_M2",
+    "description": "Mandate M2 for CCS removal scope",
+    "customer_id": "G39_M_C_11_M2_A14A1E"
+  },
+  {
+    "test_id": "TC11_M3",
+    "description": "Mandate M3 for no-propagation check",
+    "customer_id": "G39_M_C_11_M3_1F1A95"
+  },
+  {
+    "test_id": "TC12_M4",
+    "description": "Mandate M4 for KYC/BOTH positive scope",
+    "customer_id": "G39_M_C_44_M4_F0DF7B"
+  },
+  {
+    "test_id": "TC13_M5",
+    "description": "Mandate M5 for KYC negative scope",
+    "customer_id": "G39_M_C_55_M5_9FCD7A"
+  },
+  {
+    "test_id": "TC14_M6",
+    "description": "Mandate M6 for open/closed alert balancing",
+    "customer_id": "G39_M_C_66_M6_C111ED"
+  }
+]
