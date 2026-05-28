@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-2498
 @ncadisclosures_regression
+@ncadisclosures_regression_set_05
 @full_regression
 
 Feature: [VMNRUPGRX-2498] Disclosure >> Subjects >> Click Add Additional Subjects - Checkboxes are unchecked for the Subjects which have been added as Other party customers from multiple pages
