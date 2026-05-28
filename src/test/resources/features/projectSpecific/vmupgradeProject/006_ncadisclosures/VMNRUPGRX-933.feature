@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-933
 @ncadisclosures_regression2
+@ncadisclosures_regression_set_02
 @full_regression
 
 Feature: [VMNRUPGRX-933] - Viewing AML Suspicious Activity Case Details
