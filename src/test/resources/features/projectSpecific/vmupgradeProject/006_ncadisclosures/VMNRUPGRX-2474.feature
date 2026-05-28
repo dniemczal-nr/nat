@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-2474
 @ncadisclosures_regression2
+@ncadisclosures_regression_set_04
 @full_regression
 
 Feature: [VMNRUPGRX-2474] - Disclosure >> Subjects >> Other Party (Legal Entity) - LOV's which are listed under Association Reason drop-down, are showing from Other Party (Person)
