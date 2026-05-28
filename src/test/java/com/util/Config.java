@@ -72,14 +72,14 @@ public class Config {
 
     public static String getLoginURL() {
         String loginURL = (Config.getProjectName().contains("SAAS")) ? "https://" + getAppHostName() + appsLoginURL
-                :  "https://" + getAppHostName() + ":" + getAppPort() + appsLoginURL;
+                :  "http://" + getAppHostName() + ":" + getAppPort() + appsLoginURL;
         System.out.println("Login URL: " + loginURL);
         return loginURL;
     }
 
     public static String getLogoutURL() {
         String logoutURL = (Config.getProjectName().contains("SAAS")) ? "https://" + getAppHostName() + appsLogoutURL
-                :  "https://" + getAppHostName() + ":" + getAppPort() + appsLoginURL;
+                :  "http://" + getAppHostName() + ":" + getAppPort() + appsLoginURL;
         System.out.println("Logout URL: " + logoutURL);
         return logoutURL;
     }
