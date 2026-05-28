@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-2479
 @ncadisclosures_regression2
+@ncadisclosures_regression_set_04
 @full_regression
 
 Feature: [VMNRUPGRX-2479] NCA Disclosures Step 5: Able to Navigate to Defence screen with no Report Type
