@@ -42,11 +42,11 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I am on Main Menu
         And I open menu item: "Group Work->Query Team Alert Search"
         And I am providing and submitting a search criteria on Query Team Alerts:
-            | field           | value        |
-            | Date From       | 01/05/2009   |
-            | Active/Inactive | Active       |
-            | Status          | New          |
-            | Data Source     | <DataSource> |
+            | field           | value      |
+            | Date From       | 01/05/2009 |
+            | Active/Inactive | Active     |
+            | Status          | New        |
+        And I filter results by "Data source" column with "<DataSource>" value
         And I filter results by "Type/Sub-Type" column with "Payment Operations" value
         And I select the first Wlm Alert on the Query Alerts Search Page
         And I wait for end of the processing
@@ -96,17 +96,17 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | SARIE      |
             | MoneyGram  |
 
- # Check that the user can use Information Received action at status Information Requested
+  # Check that the user can use Information Received action at status Information Requested
     Scenario Outline: Non-compliance Alert - Test Information Received from Information Requested
         When I log into NetReveal as "admin"
         And I am on Main Menu
         And I open menu item: "Group Work->Query Team Alert Search"
         And I am providing and submitting a search criteria on Query Team Alerts:
-            | field           | value        |
-            | Date From       | 01/05/2009   |
-            | Active/Inactive | Active       |
-            | Status          | New          |
-            | Data Source     | <DataSource> |
+            | field           | value      |
+            | Date From       | 01/05/2009 |
+            | Active/Inactive | Active     |
+            | Status          | New        |
+        And I filter results by "Data source" column with "<DataSource>" value
         And I filter results by "Type/Sub-Type" column with "Payment Operations" value
         And I select the first Wlm Alert on the Query Alerts Search Page
         And I wait for end of the processing
@@ -158,17 +158,17 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | MoneyGram  |
 
 
-  #Testing that user can perform Mass Assign action for Payment Operations Alerts
+   #Testing that user can perform Mass Assign action for Payment Operations Alerts
     Scenario Outline: Verify if PayOpsAMLSSU can perform Mass Assign action to Payment Operations Alerts
         When I log into NetReveal as "admin"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
         And I am providing and submitting a search criteria in WLM view on All Alerts:
-            | field           | value        |
-            | Alert ID        | <alerts>     |
-            | Active/Inactive | Active       |
-            | Status          | New          |
-            | Data Source     | <DataSource> |
+            | field           | value    |
+            | Alert ID        | <alerts> |
+            | Active/Inactive | Active   |
+            | Status          | New      |
+        And I filter results by "Data source" column with "<DataSource>" value
         And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked alert on All Alerts Page
         And I wait for end of the processing
@@ -186,7 +186,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Alert ID        | <alerts>            |
             | Active/Inactive | Active              |
             | Status          | Under Investigation |
-            | Data Source     | <DataSource>        |
+        And I filter results by "Data source" column with "<DataSource>" value
         And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select first checkbox on Alert Details Page
         And I click button with label: "Assign"
@@ -205,18 +205,18 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | MoneyGram  |
   #  | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | QuickPay    |
 
-  # Verify that user can perfrom Request Release and Request Reject from under investigation and No Response
+   # Verify that user can perfrom Request Release and Request Reject from under investigation and No Response
     Scenario Outline: Verify if PayOpsAMLSSU can perform Request Release and Request Reject from Under Investigation and No Response.
         When I log into NetReveal as "<users>"
-  #Request Reject from Under Investigation
+   #Request Reject from Under Investigation
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
         And I am providing and submitting a search criteria in WLM view on All Alerts:
-            | field           | value        |
-            | Alert ID        | <alerts>     |
-            | Active/Inactive | Active       |
-            | Status          | New          |
-            | Data Source     | <DataSource> |
+            | field           | value    |
+            | Alert ID        | <alerts> |
+            | Active/Inactive | Active   |
+            | Status          | New      |
+        And I filter results by "Data source" column with "<DataSource>" value
         And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I select key action type: "Assign"
@@ -235,15 +235,15 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I assert that Key Action "Compliance Investigation Required" is not present on Alert Details Page
         And I assert that Key Action "Reject" is not present on Alert Details Page
         And I assert that Key Action "Investigation Required" is not present on Alert Details Page
-  #Request Reject from No Response
+   #Request Reject from No Response
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
         And I am providing and submitting a search criteria in WLM view on All Alerts:
-            | field           | value        |
-            | Alert ID        | <alerts>     |
-            | Active/Inactive | Active       |
-            | Status          | New          |
-            | Data Source     | <DataSource> |
+            | field           | value    |
+            | Alert ID        | <alerts> |
+            | Active/Inactive | Active   |
+            | Status          | New      |
+        And I filter results by "Data source" column with "<DataSource>" value
         And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
@@ -280,15 +280,15 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I assert that Key Action "Compliance Investigation Required" is not present on Alert Details Page
         And I assert that Key Action "Reject" is not present on Alert Details Page
         And I assert that Key Action "Investigation Required" is not present on Alert Details Page
-  #Request Release from Under Investigation
+   #Request Release from Under Investigation
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
         And I am providing and submitting a search criteria in WLM view on All Alerts:
-            | field           | value        |
-            | Alert ID        | <alerts>     |
-            | Active/Inactive | Active       |
-            | Status          | New          |
-            | Data Source     | <DataSource> |
+            | field           | value    |
+            | Alert ID        | <alerts> |
+            | Active/Inactive | Active   |
+            | Status          | New      |
+        And I filter results by "Data source" column with "<DataSource>" value
         And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
@@ -309,15 +309,15 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I assert that Key Action "Compliance Investigation Required" is not present on Alert Details Page
         And I assert that Key Action "Release" is not present on Alert Details Page
         And I assert that Key Action "Investigation Required" is not present on Alert Details Page
-  #Request Release from No Response
+   #Request Release from No Response
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
         And I am providing and submitting a search criteria in WLM view on All Alerts:
-            | field           | value        |
-            | Alert ID        | <alerts>     |
-            | Active/Inactive | Active       |
-            | Status          | New          |
-            | Data Source     | <DataSource> |
+            | field           | value    |
+            | Alert ID        | <alerts> |
+            | Active/Inactive | Active   |
+            | Status          | New      |
+        And I filter results by "Data source" column with "<DataSource>" value
         And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
@@ -367,15 +367,15 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
   #Verify that user can perform Request Information action from Under Investigation status and No Response
     Scenario Outline: Verify if PayOpsAMLSSU can perform Request Information from Under Investigation and No Response.
         When I log into NetReveal as "<users>"
-  #Request Information from Under Investigation
+   #Request Information from Under Investigation
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
         And I am providing and submitting a search criteria in WLM view on All Alerts:
-            | field           | value        |
-            | Alert ID        | <alerts>     |
-            | Active/Inactive | Active       |
-            | Status          | New          |
-            | Data Source     | <DataSource> |
+            | field           | value    |
+            | Alert ID        | <alerts> |
+            | Active/Inactive | Active   |
+            | Status          | New      |
+        And I filter results by "Data source" column with "<DataSource>" value
         And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
@@ -405,15 +405,15 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
         Then I assert that Workflow completion success message is visible on Alert Details Page
         And I assert that Alert status is "No Response"
-  #Request Information from No Response
+   #Request Information from No Response
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
         And I am providing and submitting a search criteria in WLM view on All Alerts:
-            | field           | value        |
-            | Alert ID        | <alerts>     |
-            | Active/Inactive | Active       |
-            | Status          | New          |
-            | Data Source     | <DataSource> |
+            | field           | value    |
+            | Alert ID        | <alerts> |
+            | Active/Inactive | Active   |
+            | Status          | New      |
+        And I filter results by "Data source" column with "<DataSource>" value
         And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
@@ -464,18 +464,18 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | W%     | payment_operations_aml_ssu_query_user | Payment Operations | Payment Operations Investigator Group | MoneyGram  |
    # | W%     | payment_operations_aml_ssu_query_user | Payment Operations | Payment Operations Investigator Group | QuickPay   |
 
- #Check if user can perform Request Escalation from Under Investigation status and No response
+  #Check if user can perform Request Escalation from Under Investigation status and No response
     Scenario Outline: Verify if PayOpsAMLSSU can perform Request Escalation from Under Investigation and No Response.
         When I log into NetReveal as "<users>"
-  #Request Escalation from Under Investigation
+   #Request Escalation from Under Investigation
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
         And I am providing and submitting a search criteria in WLM view on All Alerts:
-            | field           | value        |
-            | Alert ID        | <alerts>     |
-            | Active/Inactive | Active       |
-            | Status          | New          |
-            | Data Source     | <DataSource> |
+            | field           | value    |
+            | Alert ID        | <alerts> |
+            | Active/Inactive | Active   |
+            | Status          | New      |
+        And I filter results by "Data source" column with "<DataSource>" value
         And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
@@ -495,15 +495,15 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I assert that Alert status is "Escalation Requested"
         And I assert that Key Action "Escalate to Compliance" is not present on Alert Details Page
         And I assert that Key Action "Investigation Required" is not present on Alert Details Page
-  #Request Escalation from No Response
+   #Request Escalation from No Response
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
         And I am providing and submitting a search criteria in WLM view on All Alerts:
-            | field           | value        |
-            | Alert ID        | <alerts>     |
-            | Active/Inactive | Active       |
-            | Status          | New          |
-            | Data Source     | <DataSource> |
+            | field           | value    |
+            | Alert ID        | <alerts> |
+            | Active/Inactive | Active   |
+            | Status          | New      |
+        And I filter results by "Data source" column with "<DataSource>" value
         And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I select key action type: "Assign"
@@ -552,17 +552,17 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
 
    #NEGATIVE TESTS, THINGS THAT THE USER CAN'T DO
 
-  #Verify if user can't use the Assign action in AML or SSU Alerts
+   #Verify if user can't use the Assign action in AML or SSU Alerts
     Scenario Outline: Verify if PayOpsAMLSSU can't perform Assign action in AML or SSU Alerts
         When I log into NetReveal as "<users>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
         And I am providing and submitting a search criteria in WLM view on All Alerts:
-            | field           | value        |
-            | Alert ID        | <alerts>     |
-            | Active/Inactive | Active       |
-            | Status          | New          |
-            | Data Source     | <DataSource> |
+            | field           | value    |
+            | Alert ID        | <alerts> |
+            | Active/Inactive | Active   |
+            | Status          | New      |
+        And I filter results by "Data source" column with "<DataSource>" value
         And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
@@ -576,7 +576,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | W%     | payment_operations_aml_ssu_query_user | AML    | SarieMX    |
             | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      |
 
-      #Verify if user can't use the Request Escalation action with No Response Status in AML or SSU Alerts
+       #Verify if user can't use the Request Escalation action with No Response Status in AML or SSU Alerts
     Scenario Outline: Verify if PayOpsAMLSSU can't perform Request Escalation action with No Response Status in AML or SSU Alerts
         When I log into NetReveal as "admin"
         And I am on Main Menu
@@ -588,11 +588,11 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
         And I am providing and submitting a search criteria in WLM view on All Alerts:
-            | field           | value        |
-            | Alert ID        | <alerts>     |
-            | Active/Inactive | Active       |
-            | Status          | No Response  |
-            | Data Source     | <DataSource> |
+            | field           | value       |
+            | Alert ID        | <alerts>    |
+            | Active/Inactive | Active      |
+            | Status          | No Response |
+        And I filter results by "Data source" column with "<DataSource>" value
         And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
@@ -618,11 +618,11 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
         And I am providing and submitting a search criteria in WLM view on All Alerts:
-            | field           | value        |
-            | Alert ID        | <alerts>     |
-            | Active/Inactive | Active       |
-            | Status          | No Response  |
-            | Data Source     | <DataSource> |
+            | field           | value       |
+            | Alert ID        | <alerts>    |
+            | Active/Inactive | Active      |
+            | Status          | No Response |
+        And I filter results by "Data source" column with "<DataSource>" value
         And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
@@ -642,11 +642,11 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
         And I am providing and submitting a search criteria in WLM view on All Alerts:
-            | field           | value        |
-            | Alert ID        | <alerts>     |
-            | Active/Inactive | Active       |
-            | Status          | New          |
-            | Data Source     | <DataSource> |
+            | field           | value    |
+            | Alert ID        | <alerts> |
+            | Active/Inactive | Active   |
+            | Status          | New      |
+        And I filter results by "Data source" column with "<DataSource>" value
         And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I select key action type: "Assign"
@@ -661,11 +661,11 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
         And I am providing and submitting a search criteria in WLM view on All Alerts:
-            | field           | value        |
-            | Alert ID        | <alerts>     |
-            | Active/Inactive | Active       |
-            | Status          | No Response  |
-            | Data Source     | <DataSource> |
+            | field           | value       |
+            | Alert ID        | <alerts>    |
+            | Active/Inactive | Active      |
+            | Status          | No Response |
+        And I filter results by "Data source" column with "<DataSource>" value
         And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
@@ -691,11 +691,11 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
         And I am providing and submitting a search criteria in WLM view on All Alerts:
-            | field           | value        |
-            | Alert ID        | <alerts>     |
-            | Active/Inactive | Active       |
-            | Status          | No Response  |
-            | Data Source     | <DataSource> |
+            | field           | value       |
+            | Alert ID        | <alerts>    |
+            | Active/Inactive | Active      |
+            | Status          | No Response |
+        And I filter results by "Data source" column with "<DataSource>" value
         And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
@@ -725,7 +725,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Alert ID        | <alerts>            |
             | Active/Inactive | Active              |
             | Status          | Under Investigation |
-            | Data Source     | <DataSource>        |
+        And I filter results by "Data source" column with "<DataSource>" value
         And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
@@ -755,7 +755,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Alert ID        | <alerts>            |
             | Active/Inactive | Active              |
             | Status          | Under Investigation |
-            | Data Source     | <DataSource>        |
+        And I filter results by "Data source" column with "<DataSource>" value
         And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
@@ -785,7 +785,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Alert ID        | <alerts>            |
             | Active/Inactive | Active              |
             | Status          | Under Investigation |
-            | Data Source     | <DataSource>        |
+        And I filter results by "Data source" column with "<DataSource>" value
         And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
@@ -815,7 +815,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Alert ID        | <alerts>            |
             | Active/Inactive | Active              |
             | Status          | Under Investigation |
-            | Data Source     | <DataSource>        |
+        And I filter results by "Data source" column with "<DataSource>" value
         And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
@@ -844,7 +844,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Alert ID        | <alerts>            |
             | Active/Inactive | Active              |
             | Status          | Under Investigation |
-            | Data Source     | <DataSource>        |
+        And I filter results by "Data source" column with "<DataSource>" value
         And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select first checkbox on Alert Details Page
         And I click button with label: "Assign"
