@@ -404,27 +404,131 @@ public class Utils extends BasePage<Utils> {
 
     public void callScreen(String menuOption) {
         List<String> menuPath = new ArrayList<String>(Arrays.asList(menuOption.split("->")));
-        String lastElementXpath = "//nav//li[contains(.,\'" + menuPath.get(0) + "\')]";
-        for (int i = 0; i <= menuPath.size() - 1; i++) {
-            if (i == 0) {
-                waits.waitForElementToBeClickable(By.xpath(lastElementXpath));
-            } else if (i == menuPath.size() - 1) { // last menu option must be clicked
-                WebElement menuElement = driver.findElement(By.xpath(lastElementXpath));
-                hoverActionForElement(menuElement, lastElementXpath);
-                lastElementXpath += "//a[contains(.,\'" + menuPath.get(i) + "\')]";
+        logger.info("callScreen called with menuOption: {}", menuOption);
+        logger.info("Menu path items: {}", String.join(" -> ", menuPath));
 
-                waits.waitForElementToBeClickable(By.xpath(lastElementXpath));
-                WebElement lastMenuElement = driver.findElement(By.xpath(lastElementXpath));
+        try {
+            String firstItemText = menuPath.get(0).trim();
 
-                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", lastMenuElement);
-                waits.waitForElementToBeClickable(lastMenuElement);
-                lastMenuElement.click();
-            } else {
-                WebElement menuElement = driver.findElement(By.xpath(lastElementXpath));
-                hoverActionForElement(menuElement, lastElementXpath);
-                lastElementXpath += "//li[contains(.,\'" + menuPath.get(i) + "\')]";
-                waits.waitForElementToBeClickable(By.xpath(lastElementXpath));
+            String[] xpathStrategies = {
+              "//nav//li[.//a[normalize-space()='" + firstItemText + "'] or .//span[normalize-space()='" + firstItemText + "']]",
+              "//nav//li[.//a[contains(normalize-space(),'" + firstItemText + "')] or .//span[contains(normalize-space(),'" + firstItemText + "')]]",
+              "//nav//li[contains(normalize-space(),'" + firstItemText + "')]"
+            };
+
+            String lastElementXpath = null;
+            TimeoutException lastException = null;
+
+            for (int strategyIdx = 0; strategyIdx < xpathStrategies.length; strategyIdx++) {
+                try {
+                    String currentXpath = xpathStrategies[strategyIdx];
+                    logger.info("Trying XPath strategy {}: {}", strategyIdx + 1, currentXpath);
+
+                    WebElement testElement = driver.findElement(By.xpath(currentXpath));
+                    if (testElement != null) {
+                        lastElementXpath = currentXpath;
+                        logger.info("Found element using strategy {}", strategyIdx + 1);
+                        break;
+                    }
+                } catch (NoSuchElementException e) {
+                    logger.debug("Strategy {} did not find element", strategyIdx + 1);
+                    lastException = new TimeoutException("Strategy " + (strategyIdx + 1) + " failed", e);
+                }
             }
+
+            if (lastElementXpath == null) {
+                logger.error("Could not find first menu item '{}' using any XPath strategy", firstItemText);
+                logger.info("Attempting to list all visible nav menu items for diagnostics...");
+                try {
+                    List<WebElement> allItems = driver.findElements(By.xpath("//nav//li[.//span or .//a]"));
+                    logger.info("Found {} potential menu items", allItems.size());
+                    for (int idx = 0; idx < Math.min(10, allItems.size()); idx++) {
+                        try {
+                            WebElement item = allItems.get(idx);
+                            String text = item.getText();
+                            if (!text.isEmpty()) {
+                                logger.info("  Menu item {}: '{}...'", idx + 1, text.substring(0, Math.min(50, text.length())));
+                            }
+                        } catch (Exception e) {
+                            logger.debug("Could not read menu item");
+                        }
+                    }
+                } catch (Exception diagEx) {
+                    logger.warn("Diagnostics failed: {}", diagEx.getMessage());
+                }
+                throw new TimeoutException("Could not locate menu item: " + firstItemText);
+            }
+
+            for (int i = 0; i < menuPath.size(); i++) {
+                String currentItemText = menuPath.get(i).trim();
+
+                if (i == 0) {
+                    logger.info("Step {}/{}: Waiting for first menu item '{}' to be clickable", i + 1, menuPath.size(), currentItemText);
+
+                    try {
+                        waits.waitForElementToBeClickable(By.xpath(lastElementXpath), 10);
+                        logger.info("Step {}/{}: First menu item is clickable", i + 1, menuPath.size());
+                    } catch (TimeoutException e) {
+                        logger.warn("Step {}/{}: First menu item not clickable, attempting JavaScript click", i + 1, menuPath.size());
+                        WebElement elem = driver.findElement(By.xpath(lastElementXpath));
+                        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", elem);
+                    }
+                } else if (i == menuPath.size() - 1) {
+                    logger.info("Step {}/{}: Processing last menu item '{}'", i + 1, menuPath.size(), currentItemText);
+
+                    WebElement parentElement = driver.findElement(By.xpath(lastElementXpath));
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", parentElement);
+
+                    new Actions(driver).moveToElement(parentElement).perform();
+                    waits.waitForMilliseconds(500);
+
+                    String[] clickStrategies = {
+                      lastElementXpath + "//a[normalize-space()='" + currentItemText + "']",
+                      lastElementXpath + "//a[contains(normalize-space(),'" + currentItemText + "')]",
+                      lastElementXpath + "//li[.//a[contains(.,'" + currentItemText + "')]]//a",
+                      lastElementXpath + "//span[normalize-space()='" + currentItemText + "']",
+                      lastElementXpath + "//li[contains(.,'" + currentItemText + "')]"
+                    };
+
+                    boolean clicked = false;
+                    for (int strategyIdx = 0; strategyIdx < clickStrategies.length; strategyIdx++) {
+                        try {
+                            String xpath = clickStrategies[strategyIdx];
+                            logger.info("Trying click strategy {}: {}", strategyIdx + 1, xpath);
+                            waits.waitForElementToBeClickableAndClick(By.xpath(xpath));
+                            clicked = true;
+                            logger.info("Step {}/{}: Successfully clicked last menu item using strategy {}",
+                                       i + 1, menuPath.size(), strategyIdx + 1);
+                            break;
+                        } catch (Exception e) {
+                            logger.debug("Click strategy {} failed: {}", strategyIdx + 1, e.getMessage());
+                        }
+                    }
+
+                    if (!clicked) {
+                        logger.error("Could not click last menu item: {}", currentItemText);
+                        throw new TimeoutException("Could not click menu item: " + currentItemText);
+                    }
+                } else {
+                    logger.info("Step {}/{}: Processing intermediate menu item '{}'", i + 1, menuPath.size(), currentItemText);
+
+                    WebElement currentElement = driver.findElement(By.xpath(lastElementXpath));
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", currentElement);
+
+                    new Actions(driver).moveToElement(currentElement).perform();
+                    waits.waitForMilliseconds(300);
+
+                    String nextItemText = menuPath.get(i + 1).trim();
+                    lastElementXpath += "//li[.//a[contains(normalize-space(),'" + currentItemText + "')] or .//span[contains(normalize-space(),'" + currentItemText + "')]]";
+
+                    logger.info("Step {}/{}: Updated path to: {}", i + 1, menuPath.size(), lastElementXpath);
+                }
+            }
+
+            logger.info("callScreen completed successfully for: {}", menuOption);
+        } catch (Exception e) {
+            logger.error("callScreen failed: {}", e.getMessage(), e);
+            throw e;
         }
     }
 
