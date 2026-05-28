@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3136
 @ncadisclosures_regression
+@ncadisclosures_regression_set_06
 @full_regression
 
 Feature: [VMNRUPGRX-3136] When performing the disclosure after Update DAML Response, alert status is also updated but the alert audit log is not updating with the comment entered
