@@ -716,4 +716,80 @@ public class OddReylSteps {
         CommonDataHolder.getInstance().setCurrentAlertId(alertIdentifier);
         logger.info("Fetched and stored active CDD alert identifier '{}' for customer {}", alertIdentifier, customerId);
     }
+
+    @When("The customer {string} has open alert")
+    public void theCustomerHasOpenAlert(String customerId) {
+        int openAlertCount = getOpenAlertCount(customerId);
+        if (openAlertCount == 0) {
+            throw new AssertionError("Expected at least one open alert for customer '%s', but found none."
+                    .formatted(customerId));
+        }
+        logger.info("Customer {} has {} open alert(s) as expected.", customerId, openAlertCount);
+    }
+
+    @When("The customer {string} has open alert in {word}")
+    public void theCustomerHasOpenAlertInDomain(String customerId, String domainCode) {
+        String normalizedDomainCode = normalizeAndValidateDomainCode(domainCode);
+        int openAlertCount = getOpenAlertCountByDomain(customerId, normalizedDomainCode);
+        if (openAlertCount == 0) {
+            throw new AssertionError("Expected at least one open %s alert for customer '%s', but found none."
+                    .formatted(normalizedDomainCode, customerId));
+        }
+        logger.info("Customer {} has {} open {} alert(s) as expected.", customerId, openAlertCount, normalizedDomainCode);
+    }
+
+    @When("The customer {string} has no alerts")
+    @When("The customer {string} has no open alert")
+    public void theCustomerHasNoAlerts(String customerId) {
+        int openAlertCount = getOpenAlertCount(customerId);
+        if (openAlertCount > 0) {
+            throw new AssertionError("Expected no open alerts for customer '%s', but found %d."
+                    .formatted(customerId, openAlertCount));
+        }
+        logger.info("Customer {} has no open alerts as expected.", customerId);
+    }
+
+    @When("The customer {string} has no alerts in {word}")
+    @When("The customer {string} has no open alert in {word}")
+    public void theCustomerHasNoAlertsInDomain(String customerId, String domainCode) {
+        String normalizedDomainCode = normalizeAndValidateDomainCode(domainCode);
+        int openAlertCount = getOpenAlertCountByDomain(customerId, normalizedDomainCode);
+        if (openAlertCount > 0) {
+            throw new AssertionError("Expected no open %s alerts for customer '%s', but found %d."
+                    .formatted(normalizedDomainCode, customerId, openAlertCount));
+        }
+        logger.info("Customer {} has no open {} alerts as expected.", customerId, normalizedDomainCode);
+    }
+
+    private int getOpenAlertCountByDomain(String customerId, String domainCode) {
+        String query = """
+                SELECT COUNT(1) AS OPEN_ALERT_COUNT
+                FROM ALERT_HEADER
+                WHERE CUSTOMER_ID = '%s'
+                AND WW_DOMAIN_CODE = '%s'
+                AND WW_STATUS_ACTIVE_FLAG = 'Y'
+                """.formatted(customerId, domainCode);
+        return Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
+                .executeSelectStatementAndGetSpecificColumn(query, "OPEN_ALERT_COUNT"));
+    }
+
+    private int getOpenAlertCount(String customerId) {
+        String query = """
+                SELECT COUNT(1) AS OPEN_ALERT_COUNT
+                FROM ALERT_HEADER
+                WHERE CUSTOMER_ID = '%s'
+                AND WW_STATUS_ACTIVE_FLAG = 'Y'
+                """.formatted(customerId);
+        return Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
+                .executeSelectStatementAndGetSpecificColumn(query, "OPEN_ALERT_COUNT"));
+    }
+
+    private String normalizeAndValidateDomainCode(String domainCode) {
+        String normalizedDomainCode = domainCode == null ? "" : domainCode.trim().toUpperCase();
+        if (!normalizedDomainCode.matches("[A-Z_]{2,20}")) {
+            throw new AssertionError("Invalid domain code '%s'. Expected an uppercase code like CDD, ODD, or CDD_TL."
+                    .formatted(domainCode));
+        }
+        return normalizedDomainCode;
+    }
 }
