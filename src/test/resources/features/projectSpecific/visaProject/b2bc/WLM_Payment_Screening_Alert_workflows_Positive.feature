@@ -350,3 +350,65 @@ Feature: Verify WLM Payment Screening Alert workflows
       | user            | fromStatus | toStatus         | reason                                                                                         | outcome                                                                                 | documentAttached | assignedUser |
       | test_b2bc_sm_01 | Ready      | RFI Raised       | Information Required                                                                           | FM - Hits in the message field, no other parts of the message relate to the hit content | true             | true         |
       | test_b2bc_sm_01 | RFI Raised | 2nd Level Review | Potential match to hits on in the message field. Escalated for further review and disposition. |                                                                                         | true             | true         |
+
+  @Outline_WlmPs1_L
+  Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
+    Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
+    And I log into NetReveal as "<user>"
+    When I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field         | value                 |
+      | Date From     | 01/02/2026            |
+      | Type/Sub-Type | Transaction Filtering |
+    And I clear filters from Matching Alerts table on All Alerts Page
+    And I filter the results by "Payment ID" column with "" value
+    And I filter results by "Transaction Filtering" in typeSubType dropdown
+    And I select the first available alert on My Alerts Page
+    And I perform an outcome action with outcome value "<outcome>" if required for the payment screening alerts
+    And I navigate and attach document on Alert Details Page for payment screening if document attach is required "<documentAttached>"
+    Then I assert that remembered document is present on Alert Details Page if "<documentAttached>" is true
+    When I select key action "<toStatus>" on Alert Details Page
+    And I search and select for "" user in "B2BC Sanctions Manager Group" group on the Search EIM User Page if user assigned is required "<assignedUser>"
+    And I fill the comment, reason and hit save on "<reason>" and Comment screen
+    And I navigate to "Audit Log" tab on TF Alert Details Page
+    Then I assert that following reason: "<reason>" is present on Alert Audit Log page
+    And I assert that following from status: "<fromStatus>" is present on Alert Audit Log page
+    And I assert that following to status: "<toStatus>" is present on Alert Audit Log page
+
+    Examples:
+      | user            | fromStatus | toStatus       | reason               | outcome                                                                                 | documentAttached | assignedUser |
+      | test_b2bc_sm_01 | Ready      | RFI Raised     | Information Required |                                                                                         | false            | true         |
+      | test_b2bc_sm_01 | RFI Raised | False Positive | False Positive       | FM - Hits in the message field, no other parts of the message relate to the hit content | true             | false        |
+
+
+  @Outline_WlmPs1_M
+  Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
+    Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
+    And I log into NetReveal as "<user>"
+    When I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field         | value                 |
+      | Date From     | 01/02/2026            |
+      | Type/Sub-Type | Transaction Filtering |
+    And I clear filters from Matching Alerts table on All Alerts Page
+    And I filter the results by "Payment ID" column with "" value
+    And I filter results by "Transaction Filtering" in typeSubType dropdown
+    And I select the first available alert on My Alerts Page
+    And I perform an outcome action with outcome value "<outcome>" if required for the payment screening alerts
+    And I navigate and attach document on Alert Details Page for payment screening if document attach is required "<documentAttached>"
+    Then I assert that remembered document is present on Alert Details Page if "<documentAttached>" is true
+    When I select key action "<toStatus>" on Alert Details Page
+    And I search and select for "" user in "B2BC Sanctions Manager Group" group on the Search EIM User Page if user assigned is required "<assignedUser>"
+    And I fill the comment, reason and hit save on "<reason>" and Comment screen
+    And I navigate to "Audit Log" tab on TF Alert Details Page
+    Then I assert that following reason: "<reason>" is present on Alert Audit Log page
+    And I assert that following from status: "<fromStatus>" is present on Alert Audit Log page
+    And I assert that following to status: "<toStatus>" is present on Alert Audit Log page
+
+    Examples:
+      | user            | fromStatus              | toStatus                | reason                                                                                         | outcome                                           | documentAttached | assignedUser |
+      | test_b2bc_sm_01 | Ready                   | 2nd Level Review        | Potential match to hits on in the message field. Escalated for further review and disposition. |                                                   | false            | true         |
+      | test_b2bc_sm_01 | 2nd Level Review        | Under Compliance Review | Compliance Review needed                                                                       |                                                   | false            | true         |
+      | test_b2bc_sm_01 | Under Compliance Review | Payment Rejected        | Match, Payment Rejected – Insufficient Data                                                    | TM - Potential match to hits in the message field | false            | false        |
