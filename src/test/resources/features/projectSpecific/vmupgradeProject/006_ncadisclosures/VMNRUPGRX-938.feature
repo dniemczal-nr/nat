@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-938
 @ncadisclosures_regression2
+@ncadisclosures_regression_set_02
 @full_regression
 
 Feature: [VMNRUPGRX-938] 2 New NCA Disclosure ->2.5 Defence Section
