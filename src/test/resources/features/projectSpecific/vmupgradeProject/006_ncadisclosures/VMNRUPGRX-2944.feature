@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-2944
 @ncadisclosures_regression
+@ncadisclosures_regression_set_05
 @full_regression
 
 Feature: [VMNRUPGRX-2944] - For Update Sar Id /Enter Moratorium Actions, when date selected manually Time stamp is not getting removed.
