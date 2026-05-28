@@ -1,7 +1,7 @@
-
+#mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_HO_05_workflows_02_TransactionFilteringWorkflows_02_WU_AlertWorkflows_10 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa3.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 @T3Workflows
-@ISPT3_branch_HO_05_workflows_02_TransactionFilteringWorkflows_03_WU_AlertWorkflows
-@ISPT3_branch_HO_05_workflows_02_TransactionFilteringWorkflows_03_WU_AlertWorkflows_10
+@ISPT3_branch_HO_05_workflows_02_TransactionFilteringWorkflows_02_WU_AlertWorkflows
+@ISPT3_branch_HO_05_workflows_02_TransactionFilteringWorkflows_02_WU_AlertWorkflows_10
     # DEL-07 Chapter: 3.8.3.16
   # Can be done by NM L1 Analyst Maker
 Feature: 05 TF Alert HO Workflows - 10 - Request Info Sanctions on any active TF WU alert (key action)

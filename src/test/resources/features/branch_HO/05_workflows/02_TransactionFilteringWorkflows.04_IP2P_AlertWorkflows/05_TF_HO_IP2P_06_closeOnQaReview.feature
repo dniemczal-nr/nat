@@ -1,3 +1,4 @@
+#mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_HO_05_workflows_02_TransactionFilteringWorkflows_04_IP2P_AlertWorkflows_06 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa3.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 @T3Workflows
 @ISPT3_branch_HO_05_workflows_02_TransactionFilteringWorkflows_04_IP2P_AlertWorkflows
 @ISPT3_branch_HO_05_workflows_02_TransactionFilteringWorkflows_04_IP2P_AlertWorkflows_06
@@ -41,7 +42,7 @@ Feature: 05 TF Alert HO Workflows - 06 - Close on QA Review TF IP2P alert
       |0101800_tf_qa_team  | Investigation Complete                  |
       |0101800_tf_qa_team  | Other                                   |
 
-  Scenario Outline: Checking if user without enough permissions cannot perform alert Close on a QA Review TF MoneyTransfer Alert (permission test, negative)
+  Scenario Outline: Checking if user without enough permissions cannot perform alert Close on a QA Review TF IP2P Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:

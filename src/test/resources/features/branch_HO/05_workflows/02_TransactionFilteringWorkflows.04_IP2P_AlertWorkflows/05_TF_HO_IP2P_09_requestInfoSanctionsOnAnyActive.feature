@@ -1,4 +1,4 @@
-
+#mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_HO_05_workflows_02_TransactionFilteringWorkflows_04_IP2P_AlertWorkflows_09 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa3.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 @T3Workflows
 @ISPT3_branch_HO_05_workflows_02_TransactionFilteringWorkflows_04_IP2P_AlertWorkflows
 @ISPT3_branch_HO_05_workflows_02_TransactionFilteringWorkflows_04_IP2P_AlertWorkflows_09
@@ -85,5 +85,3 @@ Feature: 05 TF Alert HO Workflows - 09 - Request Info Sanctions on any active TF
       | Active   | Pending RFI                 |
       | Inactive | Blocked L1                  |
       | Inactive | Released L1                 |
-
-

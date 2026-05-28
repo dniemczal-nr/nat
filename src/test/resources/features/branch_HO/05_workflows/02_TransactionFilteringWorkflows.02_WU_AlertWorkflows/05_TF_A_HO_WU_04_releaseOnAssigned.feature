@@ -1,3 +1,4 @@
+#mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_HO_05_workflows_02_TransactionFilteringWorkflows_02_WU_AlertWorkflows_04 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa3.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 @T3Workflows
 @ISPT3_branch_HO_05_workflows_02_TransactionFilteringWorkflows_02_WU_AlertWorkflows
 @ISPT3_branch_HO_05_workflows_02_TransactionFilteringWorkflows_02_WU_AlertWorkflows_04
@@ -43,7 +44,7 @@ Feature: 05 TF Alert HO Workflows - 03 - Release on assigned TF WU alert
       |0101800_tf_l1_analyst_maker    | Confirmed false positive and Excluded                      |
       |0101800_tf_l1_analyst_maker    | Confirmed false positive                                   |
 
- 
+
 
 
   Scenario Outline: Checking if user without enough permissions cannot perform alert Release on an Assigned Alert (permission test, negative)
