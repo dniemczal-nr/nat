@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3212
 @ncadisclosures_regression
+@ncadisclosures_regression_set_06
 @full_regression
 
 Feature: [VMNRUPGRX-3212] - In Case audit log, For actions Update DAML Response and Update moratorium response same comment is captured
