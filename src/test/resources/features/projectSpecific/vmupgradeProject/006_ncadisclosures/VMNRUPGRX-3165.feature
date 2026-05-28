@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3165
 @ncadisclosures_regression
+@ncadisclosures_regression_set_06
 @full_regression
 
 Feature: [VMNRUPGRX-3165] Disclosure status with Reported and closed -> Alert linked with disclosure is updating to Linked reported and closed but it is not updating in the alert's and case audit log
