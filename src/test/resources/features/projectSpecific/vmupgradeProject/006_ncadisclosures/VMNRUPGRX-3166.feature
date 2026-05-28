@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3166
 @ncadisclosures_regression
+@ncadisclosures_regression_set_06
 @full_regression
 
 Feature: [VMNRUPGRX-3166] - Investigator role/Senior investigator role don’t have access to edit disclosure, when status is Rework Required
