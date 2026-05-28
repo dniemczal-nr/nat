@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-2547
 @ncadisclosures_regression
+@ncadisclosures_regression_set_05
 @full_regression
 
 Feature: Disclosure - cannot remove phone number
