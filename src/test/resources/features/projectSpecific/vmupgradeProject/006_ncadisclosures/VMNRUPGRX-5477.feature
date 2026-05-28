@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-5477
 @ncadisclosures_regression
+@ncadisclosures_regression_set_07
 @full_regression
 
 Feature: [VMNRUPGRX-5477] Disclosures: Move Disclosure into DAML Assumed status
