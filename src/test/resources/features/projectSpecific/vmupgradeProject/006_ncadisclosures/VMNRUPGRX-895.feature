@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-895
 @ncadisclosures_regression2
+@ncadisclosures_regression_set_01
 @full_regression
 
 Feature: [VMNRUPGRX-895] - 2 New NCA Disclosure ->2.2.5 Edit Main Party Details(Legal Entity)
