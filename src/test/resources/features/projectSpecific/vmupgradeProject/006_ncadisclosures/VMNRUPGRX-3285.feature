@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3285
 @ncadisclosures_regression
+@ncadisclosures_regression_set_07
 @full_regression
 
 Feature: [VMNRUPGRX-3285] - When added More accounts(More than 1) to a disclosure, then those number of disclosures were repeated in All Disclosures screen
