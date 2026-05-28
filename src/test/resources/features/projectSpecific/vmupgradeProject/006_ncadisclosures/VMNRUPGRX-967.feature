@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-967
 @ncadisclosures_regression2
+@ncadisclosures_regression_set_03
 @full_regression
 
 Feature: [VMNRUPGRX-967] - Account Balance varies in two different screens and not displaying as expected in Disclosure screen
