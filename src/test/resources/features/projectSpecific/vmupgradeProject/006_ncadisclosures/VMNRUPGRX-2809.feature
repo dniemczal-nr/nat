@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-2809
 @ncadisclosures_regression
+@ncadisclosures_regression_set_05
 @full_regression
 
 Feature: [VMNRUPGRX-2809] - Transaction Date Value is not visible completely under Transactions section of Disclosure.
