@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3140
 @ncadisclosures_regression
+@ncadisclosures_regression_set_06
 @full_regression
 
 Feature: [VMNRUPGRX-3140] - When user trying to validate additional Corporate subject in disclosure then getting DB error message
