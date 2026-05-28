@@ -39,7 +39,7 @@ Feature: Verify the Organisation Units structure.
       | Name   | Code | Description                                                          | IsChecked |
       | Shared | SHA  | Shared organization - accessible to all orgs (child of all children) | checked   |
 
-  @Visa_Regression @Visa_Smoke
+  @Visa_Regression @Visa_Smoke @Visa_Regression_Small
   Scenario Outline: Verify "<Code>" Organisation Units structure.
     Given I log into NetReveal as "admin"
     And I am on Main Menu
@@ -56,7 +56,7 @@ Feature: Verify the Organisation Units structure.
       | Name | Code | Description | IsChecked |
       | B2BC | B2BC |             | checked   |
 
-  @Visa_Regression @Visa_Smoke
+  @Visa_Regression @Visa_Smoke @Visa_Regression_Small
   Scenario Outline: Verify "<Code>" Organisation Units structure.
     Given I log into NetReveal as "admin"
     And I am on Main Menu

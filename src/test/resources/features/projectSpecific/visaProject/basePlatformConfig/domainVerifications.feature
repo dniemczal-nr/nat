@@ -1,4 +1,4 @@
-@BP @Positive_Scenario @JIRA-VSAML-506
+@BP @Positive_Scenario @JIRA-VSAML-506 @Visa_Regression_Small
 
 Feature: Base platform - Domains configuration
 

@@ -65,6 +65,8 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     private WebElement detectionCheckName;
     @FindBy(xpath = "(//td[@class='mainScreenTableCell opened_horizontal']//span[@class='ab-value ab-read-only'])[1]")
     private WebElement wlmDetectionCheckName;
+    @FindBy(xpath = "//a[contains(@class,'next')]")
+    private WebElement nextPageButton;
 
     @FindAll({
             @FindBy(xpath = "//td[@class='CHECK_NAME sorting_1']")
@@ -284,10 +286,32 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     }
 
     public List<String> getAllDetectionCheckRuleName() {
-        waits.waitForElementVisibility(allDataSourceCheckNames.get(0));
-        return allDataSourceCheckNames.stream()
-                .map(WebElement::getText)
-                .collect(Collectors.toList());
+        List<String> allRuleNames = new ArrayList<>();
+        while (true) {
+            waits.waitForElementVisibility(allDataSourceCheckNames.get(0));
+            allRuleNames.addAll(
+                    allDataSourceCheckNames.stream()
+                            .map(WebElement::getText)
+                            .map(String::trim)
+                            .collect(Collectors.toList())
+            );
+            if (!nextPageButton.isEnabled()
+                    || nextPageButton.getAttribute("class").contains("disabled")) {
+                break;
+            }
+            WebElement firstElement = allDataSourceCheckNames.get(0);
+            nextPageButton.click();
+            waits.waitForElementInvisibility(firstElement);
+        }
+        return allRuleNames;
+    }
+
+    public void filterStatusColumnWithValue(String value) {
+        String filterInputXpath = "//input[@title='Status']";
+        WebElement filterInput = driver.findElement(By.xpath(filterInputXpath));
+        filterInput.clear();
+        filterInput.sendKeys(value);
+        waits.waitForProcessingToFinish(processingTable);
     }
 
     public void clickOnDetectionCheckRuleName(String ruleName) {

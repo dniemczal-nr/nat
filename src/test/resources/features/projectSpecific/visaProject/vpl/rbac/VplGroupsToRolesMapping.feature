@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@VisaRBAC @VisaGroupsToRolesMapping @VisaGroupsToRolesMapping_Vpl @Visa_Regression @Visa_Vpl @Visa_VPL_RBAC
+@VisaRBAC @VisaGroupsToRolesMapping @VisaGroupsToRolesMapping_Vpl @Visa_Regression @Visa_Vpl @Visa_VPL_RBAC @Visa_Regression_Small
 
 Feature: Groups To Roles Mapping for VPL Groups
 

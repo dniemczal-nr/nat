@@ -9,11 +9,12 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
   @Outline_WlmEs1_A
   Scenario Outline: Verify alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
     Given  I created a entity alert using caas api with following details:
-      | fieldName        | expectedValue   |
-      | inputName        | JAVEDAN MEHR TO |
-      | inputCountry     | ZZ              |
-      | inputNationality | ZZ              |
-      | inputIdNumber    | 10000000000     |
+      | fieldName        | expectedValue    |
+      | inputName        | JAVEDAN MEHR TOO |
+      | inputCountry     | ZZ               |
+      | inputNationality | ZZ               |
+      | inputIdNumber    | 1000000000       |
+      | inputEntityType  | UltimateDebtor   |
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -46,11 +47,12 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
   @Outline_WlmEs1_B
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
     Given  I created a entity alert using caas api with following details:
-      | fieldName        | expectedValue   |
-      | inputName        | JAVEDAN MEHR TO |
-      | inputCountry     | ZZ              |
-      | inputNationality | ZZ              |
-      | inputIdNumber    | 10000000000     |
+      | fieldName        | expectedValue    |
+      | inputName        | JAVEDAN MEHR TOO |
+      | inputCountry     | ZZ               |
+      | inputNationality | ZZ               |
+      | inputIdNumber    | 1000000000       |
+      | inputEntityType  | UltimateDebtor   |
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -82,11 +84,12 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
   @Outline_WlmEs1_C
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
     Given  I created a entity alert using caas api with following details:
-      | fieldName        | expectedValue   |
-      | inputName        | JAVEDAN MEHR TO |
-      | inputCountry     | ZZ              |
-      | inputNationality | ZZ              |
-      | inputIdNumber    | 10000000000     |
+      | fieldName        | expectedValue    |
+      | inputName        | JAVEDAN MEHR TOO |
+      | inputCountry     | ZZ               |
+      | inputNationality | ZZ               |
+      | inputIdNumber    | 1000000000       |
+      | inputEntityType  | UltimateDebtor   |
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -117,11 +120,12 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
   @Outline_WlmEs1_D
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
     Given  I created a entity alert using caas api with following details:
-      | fieldName        | expectedValue   |
-      | inputName        | JAVEDAN MEHR TO |
-      | inputCountry     | ZZ              |
-      | inputNationality | ZZ              |
-      | inputIdNumber    | 10000000000     |
+      | fieldName        | expectedValue    |
+      | inputName        | JAVEDAN MEHR TOO |
+      | inputCountry     | ZZ               |
+      | inputNationality | ZZ               |
+      | inputIdNumber    | 1000000000       |
+      | inputEntityType  | UltimateDebtor   |
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -153,11 +157,12 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
   @Outline_WlmEs1_E
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
     Given  I created a entity alert using caas api with following details:
-      | fieldName        | expectedValue   |
-      | inputName        | JAVEDAN MEHR TO |
-      | inputCountry     | ZZ              |
-      | inputNationality | ZZ              |
-      | inputIdNumber    | 10000000000     |
+      | fieldName        | expectedValue    |
+      | inputName        | JAVEDAN MEHR TOO |
+      | inputCountry     | ZZ               |
+      | inputNationality | ZZ               |
+      | inputIdNumber    | 1000000000       |
+      | inputEntityType  | UltimateDebtor   |
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -188,11 +193,12 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
   @Outline_WlmEs1_F
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
     Given  I created a entity alert using caas api with following details:
-      | fieldName        | expectedValue   |
-      | inputName        | JAVEDAN MEHR TO |
-      | inputCountry     | ZZ              |
-      | inputNationality | ZZ              |
-      | inputIdNumber    | 10000000000     |
+      | fieldName        | expectedValue    |
+      | inputName        | JAVEDAN MEHR TOO |
+      | inputCountry     | ZZ               |
+      | inputNationality | ZZ               |
+      | inputIdNumber    | 1000000000       |
+      | inputEntityType  | UltimateDebtor   |
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -222,11 +228,12 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
   @Outline_WlmEs1_G
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
     Given  I created a entity alert using caas api with following details:
-      | fieldName        | expectedValue   |
-      | inputName        | JAVEDAN MEHR TO |
-      | inputCountry     | ZZ              |
-      | inputNationality | ZZ              |
-      | inputIdNumber    | 10000000000     |
+      | fieldName        | expectedValue    |
+      | inputName        | JAVEDAN MEHR TOO |
+      | inputCountry     | ZZ               |
+      | inputNationality | ZZ               |
+      | inputIdNumber    | 1000000000       |
+      | inputEntityType  | UltimateDebtor   |
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -258,11 +265,12 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
   @Outline_WlmEs1_H
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
     Given  I created a entity alert using caas api with following details:
-      | fieldName        | expectedValue   |
-      | inputName        | JAVEDAN MEHR TO |
-      | inputCountry     | ZZ              |
-      | inputNationality | ZZ              |
-      | inputIdNumber    | 10000000000     |
+      | fieldName        | expectedValue    |
+      | inputName        | JAVEDAN MEHR TOO |
+      | inputCountry     | ZZ               |
+      | inputNationality | ZZ               |
+      | inputIdNumber    | 1000000000       |
+      | inputEntityType  | UltimateDebtor   |
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -293,11 +301,12 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
   @Outline_WlmEs1_I
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
     Given  I created a entity alert using caas api with following details:
-      | fieldName        | expectedValue   |
-      | inputName        | JAVEDAN MEHR TO |
-      | inputCountry     | ZZ              |
-      | inputNationality | ZZ              |
-      | inputIdNumber    | 10000000000     |
+      | fieldName        | expectedValue    |
+      | inputName        | JAVEDAN MEHR TOO |
+      | inputCountry     | ZZ               |
+      | inputNationality | ZZ               |
+      | inputIdNumber    | 1000000000       |
+      | inputEntityType  | UltimateDebtor   |
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -328,11 +337,12 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
   @Outline_WlmEs1_J
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
     Given  I created a entity alert using caas api with following details:
-      | fieldName        | expectedValue   |
-      | inputName        | JAVEDAN MEHR TO |
-      | inputCountry     | ZZ              |
-      | inputNationality | ZZ              |
-      | inputIdNumber    | 10000000000     |
+      | fieldName        | expectedValue    |
+      | inputName        | JAVEDAN MEHR TOO |
+      | inputCountry     | ZZ               |
+      | inputNationality | ZZ               |
+      | inputIdNumber    | 1000000000       |
+      | inputEntityType  | UltimateDebtor   |
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -360,14 +370,15 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
       | VSAML-1578 | test_b2bc_sm_01 | 2nd Level Review       | Enhanced Due Diligence | Match, Enhanced Due Diligence needed                                                           |                           | true             | false        |
       | VSAML-1591 | test_b2bc_sm_01 | Enhanced Due Diligence | Closed                 | Client request                                                                                 | Name and country mismatch | false            | false        |
 
-  @Outline_WlmEs1_K
+  @Outline_WlmEs1_K @122
   Scenario Outline: Verify alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
     Given  I created a entity alert using caas api with following details:
-      | fieldName        | expectedValue   |
-      | inputName        | JAVEDAN MEHR TO |
-      | inputCountry     | ZZ              |
-      | inputNationality | ZZ              |
-      | inputIdNumber    | 10000000000     |
+      | fieldName        | expectedValue    |
+      | inputName        | JAVEDAN MEHR TOO |
+      | inputCountry     | ZZ               |
+      | inputNationality | ZZ               |
+      | inputIdNumber    | 1000000000       |
+      | inputEntityType  | UltimateDebtor   |
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
