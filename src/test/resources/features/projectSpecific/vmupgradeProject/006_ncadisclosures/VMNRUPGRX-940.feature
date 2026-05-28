@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-940
 @ncadisclosures_regression2
+@ncadisclosures_regression_set_02
 @full_regression
 
 Feature: [VMNRUPGRX-940] - Group Work Menu Delta Spec

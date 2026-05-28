@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-1091
 @ncadisclosures_regression2
+@ncadisclosures_regression_set_04
 @full_regression
 
 Feature: [VMNRUPGRX-1091] - Addresses are not mandatory for a Main Party or other party

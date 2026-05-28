@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-2490
 @ncadisclosures_regression2
+@ncadisclosures_regression_set_04
 @full_regression
 
 Feature: [VMNRUPGRX-2490] Disclosure >> Reporting Details & Reason >> Report Details - When unchecking Defence requested Check-box then Confirmation pop-up is not showing

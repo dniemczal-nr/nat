@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3431
 @ncadisclosures_regression
+@ncadisclosures_regression_set_07
 @full_regression
   
 Feature: [VMNRUPGRX-3431] - Able to find similar Country of Nationalities 1,2 and 3 for the customer in DB, but unable to validate with similar country of nationalities in Disclosure and as per the doc

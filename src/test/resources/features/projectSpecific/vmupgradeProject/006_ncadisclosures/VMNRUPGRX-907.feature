@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-907
 @ncadisclosures_regression2
+@ncadisclosures_regression_set_01
 @full_regression
 
 Feature: [VMNRUPGRX-907] - ADD NEW ACTIVE WORKFLOW STATUS CODES

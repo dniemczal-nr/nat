@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-953
 @ncadisclosures_regression2
+@ncadisclosures_regression_set_03
 @full_regression
 
 Feature: [VMNRUPGRX-953] 6. Defence Requested

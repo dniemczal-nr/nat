@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-961
 @ncadisclosures_regression2
+@ncadisclosures_regression_set_03
 @full_regression
 
 Feature: [VMNRUPGRX-961] 7.Disclosure Search->7.1 Search for Disclosures

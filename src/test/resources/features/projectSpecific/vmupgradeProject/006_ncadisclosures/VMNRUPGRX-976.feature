@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-976
 @ncadisclosures_regression2
+@ncadisclosures_regression_set_04
 @full_regression
 
 Feature: [VMNRUPGRX-976] - 5.Acknowledgements->5.2.NCA Submission Fails

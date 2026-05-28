@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-924
 @ncadisclosures_regression2
+@ncadisclosures_regression_set_02
 @full_regression
 
 Feature: [VMNRUPGRX-924] - Disclosures in Customer Details screen->8.2 Content: Disclosures

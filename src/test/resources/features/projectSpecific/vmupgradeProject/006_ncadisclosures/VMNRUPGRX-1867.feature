@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-1867
 @ncadisclosures_regression2
+@ncadisclosures_regression_set_04
 @full_regression
 
 Feature: [VMNRUPGRX-1867] Disclosure account details validation error

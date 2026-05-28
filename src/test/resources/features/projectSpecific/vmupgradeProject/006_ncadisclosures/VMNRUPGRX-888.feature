@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-888
 @ncadisclosures_regression2
+@ncadisclosures_regression_set_01
 @full_regression
 
 Feature: [VMNRUPGRX-888] - Completing a Disclosure

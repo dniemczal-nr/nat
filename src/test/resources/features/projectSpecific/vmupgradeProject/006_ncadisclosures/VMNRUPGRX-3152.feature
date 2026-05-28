@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3152
 @ncadisclosures_regression
+@ncadisclosures_regression_set_06
 @full_regression
 
 Feature: [VMNRUPGRX-3152] - After creating any disclosure->Header displaying as NCA

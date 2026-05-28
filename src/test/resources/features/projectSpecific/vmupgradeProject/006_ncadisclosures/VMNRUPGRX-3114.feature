@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3114
 @ncadisclosures_regression
+@ncadisclosures_regression_set_05
 @full_regression
 
 Feature: [VMNRUPGRX-3114] For Disclosures in Report Details Section Name field is not editable.

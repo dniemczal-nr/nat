@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-2810
 @ncadisclosures_regression
+@ncadisclosures_regression_set_05
 @full_regression
 
 Feature: [VMNRUPGRX-2810] Getting System Error when searched with Subject Tax Number in Supplementary attributes section of Search for Disclosures

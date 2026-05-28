@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-5479
 @ncadisclosures_regression
+@ncadisclosures_regression_set_07
 @full_regression
 
 Feature: [VMNRUPGRX-5479] Disclosures: Move Disclosure into Reported and Closed status

@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3213
 @ncadisclosures_regression
+@ncadisclosures_regression_set_06
 @full_regression
 
 Feature: [VMNRUPGRX-3213] [NU-2412] In Disclosures, Post code of Address section and Transaction address section and Account name of Account details section are accepting special characters but should accept alphanumeric as per document

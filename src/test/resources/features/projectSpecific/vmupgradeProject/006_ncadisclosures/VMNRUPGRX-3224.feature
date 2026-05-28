@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3224
 @ncadisclosures_regression
+@ncadisclosures_regression_set_06
 @full_regression
 
 Feature: [VMNRUPGRX-3224] - Disable button Criminal Terrorist Property if Report Type has not been selected

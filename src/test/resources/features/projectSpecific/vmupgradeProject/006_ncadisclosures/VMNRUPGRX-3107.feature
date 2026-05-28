@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3107
 @ncadisclosures_regression
+@ncadisclosures_regression_set_05
 @full_regression
 
 Feature: [VMNRUPGRX-3107] - Update DAML Response - System not showing any validation error message for mandatory field i.e. DAML Response dropdown

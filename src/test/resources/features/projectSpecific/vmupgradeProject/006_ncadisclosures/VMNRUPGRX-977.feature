@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-977
 @ncadisclosures_regression2
+@ncadisclosures_regression_set_04
 @full_regression
 
 Feature: [VMNRUPGRX-977] 12.AML Suspicious Activity Investigations->12.6 Creating AML Manual SAR Cases

@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-923
 @ncadisclosures_regression2
+@ncadisclosures_regression_set_02
 @full_regression
 
 Feature: [VMNRUPGRX-923] - 2 New NCA Disclosure ->2.2.8.2.Information Types: Passports;

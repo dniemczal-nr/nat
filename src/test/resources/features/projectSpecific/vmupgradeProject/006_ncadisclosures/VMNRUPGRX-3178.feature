@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3178
 @ncadisclosures_regression
+@ncadisclosures_regression_set_06
 @full_regression
 
 Feature: [VMNRUPGRX-3178] - Reason column is not updated in doc and button names were displayed different when compared with doc

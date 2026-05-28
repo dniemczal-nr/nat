@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3223
 @ncadisclosures_regression
+@ncadisclosures_regression_set_06
 @full_regression
 
 Feature: [VMNRUPGRX-3223] - Add NCA Failure and Submitted statuses to Preview
