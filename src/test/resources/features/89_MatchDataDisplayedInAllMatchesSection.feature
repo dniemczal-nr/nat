@@ -3,7 +3,7 @@
 @NetReveal
 @89
 
-Feature: Verify that match data is displayed correctly in the All Matches Section and alert is in correct status
+Feature: 89 Verify that match data is displayed correctly in the All Matches Section and alert is in correct status
 
   Background:
     Given I open NetReveal Environment
@@ -14,7 +14,7 @@ Feature: Verify that match data is displayed correctly in the All Matches Sectio
     @Sanity89-1
     @Sanity
     @Positive
-  Scenario Outline: Verify that match data is displayed correctly in the All Matches Section and alert is in correct status
+  Scenario Outline: 89-1 Verify that match data is displayed correctly in the All Matches Section and alert is in correct status
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
@@ -26,6 +26,7 @@ Feature: Verify that match data is displayed correctly in the All Matches Sectio
       | Created Between (From) | 01/01/2025             |
       | Active/Inactive        | <Active/Inactive>      |
       | Status                 | <Status>               |
+    And I filter results by "Number of Matches From" column with "2" value
     And I open first alert from search results list on All Alerts screen
     Then I see a match in All Matches section with Check Name "<Check Name>" that Match Data column contains "<Match Data>" on Alert Details screen
     And I see a match in All Matches section with Check Name "<Check Name>" that Match Exclusion column equals "<Match Exclusion>" on Alert Details screen

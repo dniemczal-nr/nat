@@ -8,7 +8,7 @@
 @90
 @EBE000320-2487
 
-Feature: Verify that match data is displayed correctly in the All Matches Section of Message Details tab for Location ISO checks
+Feature: 90 Verify that match data is displayed correctly in the All Matches Section of Message Details tab for Location ISO checks
 
   Background:
     Given I open NetReveal Environment
