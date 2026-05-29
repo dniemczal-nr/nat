@@ -3,6 +3,7 @@
 @VMNRUPGRX-1273
 @wlm_regression
 @full_regression
+@wlm_regression_set_01
 
 Feature: [VMNRUPGRX-1273] - When WLM Alert status changes from Reopened to Disproved then the reason on Audit log is coming as 'Other'.
 

@@ -3,6 +3,7 @@
 @VMNRUPGRX-1740
 @wlm_regression
 @full_regression
+@wlm_regression_set_01
 
 Feature: [VMNRUPGRX-1740] - All Screening Batches >> Batch Report hyperlink - Not able to access through Investigator/Sr investigator role
 

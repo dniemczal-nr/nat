@@ -3,6 +3,7 @@
 @VMNRUPGRX-1426
 #@wlm_regression
 @full_regression
+@wlm_regression_set_01
 
 Feature: [VMNRUPGRX-1426] - WLM Alert in New Status, does update the flags in Alert or Subject Audit log
 

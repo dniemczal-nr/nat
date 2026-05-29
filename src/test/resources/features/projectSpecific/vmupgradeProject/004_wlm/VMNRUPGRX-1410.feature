@@ -3,6 +3,7 @@
 @VMNRUPGRX-1410
 @wlm_regression
 @full_regression
+@wlm_regression_set_01
 
 Feature: [VMNRUPGRX-1410] Ensure VM Users have correct screen access for IET Scenario Manager
 #Feature: Test of accessibility of NetReveal menu items for users

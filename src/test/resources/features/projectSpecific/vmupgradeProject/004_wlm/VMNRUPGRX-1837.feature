@@ -3,6 +3,7 @@
 @VMNRUPGRX-1837
 @wlm_regression
 @full_regression
+@wlm_regression_set_01
 
 Feature: [VMNRUPGRX-1837] - Fields should be in uppercase under Subject Details section in Alert details screen for VM AD HOC/ HMT
 

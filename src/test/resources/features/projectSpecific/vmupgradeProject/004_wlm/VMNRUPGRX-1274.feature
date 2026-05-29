@@ -3,6 +3,7 @@
 @VMNRUPGRX-1274
 @wlm_regression
 @full_regression
+@wlm_regression_set_01
 
 Feature: [VMNRUPGRX-1274] - IETWLMSP Workflow Changes - Reopen Hibernated Alerts
 

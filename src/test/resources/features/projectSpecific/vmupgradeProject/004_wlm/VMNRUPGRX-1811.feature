@@ -3,6 +3,7 @@
 @VMNRUPGRX-1811
 @wlm_regression
 @full_regression
+@wlm_regression_set_01
 
 Feature: [VMNRUPGRX-1811] - Detailed View of a match - List Description is visible for Worldcheck under List details section
   Background:

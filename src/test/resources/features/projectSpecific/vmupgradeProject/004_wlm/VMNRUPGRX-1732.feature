@@ -3,6 +3,7 @@
 @VMNRUPGRX-1732
 @wlm_regression
 @full_regression
+@wlm_regression_set_01
 
 Feature: [VMNRUPGRX-1732] - Adding of any documents in WLM alerts screen in documents tab it is not showing any action in Audit log
 

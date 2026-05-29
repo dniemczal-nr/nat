@@ -3,6 +3,7 @@
 @VMNRUPGRX-1702
 @wlm_regression
 @full_regression
+@wlm_regression_set_01
 
 Feature: [VMNRUPGRX-1702] - Pop up screen is available for the field 'IET Entity score' in the Alert management section in WLM alert detail screen
 

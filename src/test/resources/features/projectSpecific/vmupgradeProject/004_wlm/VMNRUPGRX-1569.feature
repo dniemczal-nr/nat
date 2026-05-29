@@ -3,6 +3,7 @@
 @VMNRUPGRX-1569
 @wlm_regression
 @full_regression
+@wlm_regression_set_01
 
 
 Feature: [VMNRUPGRX-1569] - Duplicate value is available for 'Suspected ' in Status field LOV in the All Batch alerts screen

@@ -3,6 +3,7 @@
 @VMNRUPGRX-1378
 @wlm_regression
 @full_regression
+@wlm_regression_set_01
 
 Feature: [VMNRUPGRX-1378] - WLM View is defaulting results to Sanctions & PEP
 
