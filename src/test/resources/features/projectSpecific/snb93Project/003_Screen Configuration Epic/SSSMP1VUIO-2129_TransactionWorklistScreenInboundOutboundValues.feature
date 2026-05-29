@@ -2,7 +2,6 @@
 
 
 @snb_apps_93
-face
 @snb_apps_93_2.04.0
 @snb_apps_93_004
 

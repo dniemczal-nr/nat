@@ -2141,6 +2141,16 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return criteria;
     }
 
+    public static List<Map<String, String>> buildNewToReleaseSearchCriteria(String alertDomain, String dataSource) {
+        List<Map<String, String>> criteria = new ArrayList<>();
+        criteria.add(criteriaRow("Active/Inactive", "Active"));
+        criteria.add(criteriaRow("Status", "New"));
+        criteria.add(criteriaRow("Date From", "01/05/2009"));
+        criteria.add(criteriaRow("Data Source", dataSource));
+        criteria.add(criteriaRow("Type/Sub-Type", alertDomain));
+        return criteria;
+    }
+
     public static com.netreveal.pages.AlertDetailsManualPage findUnlockedNewAlert(
             List<Map<String, String>> criteria, boolean fullReset, int iteration) {
         AllAlertsPage allAlerts = AllAlertsPage.initAllAlertsPage();
