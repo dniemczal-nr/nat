@@ -14,6 +14,11 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.apache.logging.log4j.*;
 import org.testng.asserts.SoftAssert;
+import java.time.LocalDateTime;
+import java.time.ZonedDateTime;
+import java.time.ZoneId;
+import java.time.Duration;
+import java.time.format.DateTimeFormatter;
 
 import java.text.DecimalFormat;
 import java.util.*;
@@ -608,6 +613,63 @@ public class AlertStepDefs {
                 return data.path("entities").get(0);
             default:
                 throw new IllegalArgumentException("Unknown tab name: " + tabName);
+        }
+    }
+
+    @When("^I verify the mandate for comment is \"(.*)\" and reason is \"(.*)\"$")
+    public void iVerifyIfCommentReasonMandatory(String isCommentMandatory, String isReasonMandatory) {
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        reasonAndCommentPage.isReasonCommentMandatory(isReasonMandatory, isCommentMandatory);
+    }
+
+    @When("^I verify that 'Action on Save' is \"(.*)\", validate available actions \"(.*)\" and select \"(.*)\"$")
+    public void iVerifyAndSelectActionOnSaveIfApplicable(String isActionOnSavePresent, String availableActions, String selectedActionOnSave) {
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        reasonAndCommentPage.actionOnSaveVerification(isActionOnSavePresent, availableActions, selectedActionOnSave);
+    }
+
+    @When("^I validate reason is not empty, fill the comment if mandatory and click on save button$")
+    public void iValidateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton() {
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
+    }
+
+    @Then("^I validate workflow action completion message is displayed$")
+    public void iValidateWorkflowActionCompletionMessageIsDisplayed() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.verifyWorkflowActionCompletion();
+    }
+
+    @Then("^I validate on alert details - alert status is \"(.*)\", assigned to is \"(.*)\", closed by is \"(.*)\"$")
+    public void iValidateOnAlertDetailsAlertStatusIsAssignedToIsClosedByIsClosedOn(String expectedStatus, String expectedAssignedTo, String expectedClosedBy) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOnAlertManagementTabPage();
+        String actualStatus = alertDetailsManualPage.getAlertStatus();
+        String actualAssignedTo = alertDetailsManualPage.getAssignedToUserRTM();
+        String actualClosedBy = alertDetailsManualPage.getClosedByUserRTM();
+        SoftAssert softAssert = new SoftAssert();
+        softAssert.assertEquals(actualStatus, expectedStatus, "Mismatched Alert Status. Expected: " + expectedStatus + ", but was: " + actualStatus);
+        softAssert.assertEquals(actualAssignedTo, expectedAssignedTo, "Mismatched Assigned To. Expected: " + expectedAssignedTo + ", but was: " + actualAssignedTo);
+        softAssert.assertEquals(actualClosedBy, expectedClosedBy, "Mismatched Closed By. Expected: " + expectedClosedBy + ", but was: " + actualClosedBy);
+        softAssert.assertAll();
+    }
+
+    @Then("^I validate Closed On timestamp in GMT if \"(.*)\" is true$")
+    public void iValidateClosedOnTimestampInGMT(Boolean isClosedOnValidationRequired) {
+        if (isClosedOnValidationRequired) {
+            alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+            String actualClosedOn = alertDetailsManualPage.getClosedOnRTM();
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy, HH:mm");
+            ZoneId gmtZone = ZoneId.of("GMT");
+            LocalDateTime actualLocalTime = LocalDateTime.parse(actualClosedOn, formatter);
+            ZonedDateTime actualTimeGMT = actualLocalTime.atZone(gmtZone);
+            ZonedDateTime nowGMT = ZonedDateTime.now(gmtZone);
+            long diffInMinutes = Math.abs(Duration.between(actualTimeGMT, nowGMT).toMinutes());
+            SoftAssert softAssert = new SoftAssert();
+            softAssert.assertTrue(
+                    diffInMinutes <= 1,
+                    "Closed On time mismatch. Expected GMT now ±1 min, but was: " + actualClosedOn
+            );
         }
     }
 }

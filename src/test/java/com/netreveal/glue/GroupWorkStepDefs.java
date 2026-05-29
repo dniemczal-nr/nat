@@ -2339,6 +2339,18 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectKeyActionAml(keyAction);
     }
 
+    @When("I select key action {string} on 'AML - Suspicious Activity B2BC' Alert Details Page")
+    public void iSelectKeyActionOnAmlB2BCAlertDetailsPage(String keyAction) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectRTMAlertKeyAction(keyAction);
+    }
+
+    @When("^I Open the first non locked alert on All Alerts Page$")
+    public void iOpenTheFirstNonLockedAlertOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.openFirstNotLockedAlertId();
+    }
+
     @When("I select key action {string} on Case Details Page")
     public void iSelectKeyActionOnCaseDetailsPage(String keyAction) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
