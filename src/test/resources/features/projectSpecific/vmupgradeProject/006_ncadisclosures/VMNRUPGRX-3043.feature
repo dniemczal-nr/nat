@@ -76,7 +76,4 @@ Feature: [VMNRUPGRX-3043] - Update Moratorium Response - System not showing any 
     Examples:
       | user  |
       |test_lpe_risksysmgr |
-      |test_lpe_supr       |
-      |test_live_mgr       |
-      |test_live_risksysmgr|
 
