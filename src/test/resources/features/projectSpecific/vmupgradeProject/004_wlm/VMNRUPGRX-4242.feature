@@ -3,6 +3,7 @@
 @VMNRUPGRX-4242
 @wlm_regression
 @full_regression
+@wlm_regression_set_03
 
 Feature: [VMNRUPGRX-4242] Verify that IET uses the latest configuration (alert type and thresholds) to process new WLM alerts.
 

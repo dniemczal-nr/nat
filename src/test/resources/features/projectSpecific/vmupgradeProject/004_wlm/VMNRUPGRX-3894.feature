@@ -3,6 +3,7 @@
 @VMNRUPGRX-3894
 @wlm_regression
 @full_regression
+@wlm_regression_set_03
 
 Feature: [VMNRUPGRX-3894] - Verify the system's behaviour when all WLM alert types are deselected.
 

@@ -4,6 +4,7 @@
 @wlm_regression
 @full_regression
 @wlmspiet_regression
+@wlm_regression_set_03
 
 Feature: [VMNRUPGRX-3749] - Verify that unauthorized users cannot modify the configuration of WLM alert types for IET
 

@@ -3,6 +3,7 @@
 @VMNRUPGRX-3981
 @wlm_regression
 @full_regression
+@wlm_regression_set_03
 
 Feature: [VMNRUPGRX-3981] - Verify that IET processes only WLM alerts with a "New" status when active.
 

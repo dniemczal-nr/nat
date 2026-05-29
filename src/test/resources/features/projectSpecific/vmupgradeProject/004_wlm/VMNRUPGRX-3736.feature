@@ -3,6 +3,7 @@
 @VMNRUPGRX-3736
 @wlm_regression
 @full_regression
+@wlm_regression_set_03
 
 Feature: [VMNRUPGRX-3736] - Verify that authorized users can exclude specific WLM alert types (e.g., OWL) from IET processing.
 

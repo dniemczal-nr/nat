@@ -3,6 +3,7 @@
 @VMNRUPGRX-3745
 @wlm_regression
 @full_regression
+@wlm_regression_set_03
 
 Feature: [VMNRUPGRX-3745] - Verify that newly added alert types can be excluded from IET processing.
 
