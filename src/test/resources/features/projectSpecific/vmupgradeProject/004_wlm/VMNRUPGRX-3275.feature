@@ -3,6 +3,7 @@
 @VMNRUPGRX-3275
 @wlm_regression
 @full_regression
+@wlm_regression_set_02
 
 Feature: [VMNRUPGRX-3275] - Additional AML and WLM datasets - WLM data source
 

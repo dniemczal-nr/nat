@@ -3,6 +3,7 @@
 @VMNRUPGRX-3264
 @wlm_regression
 @full_regression
+@wlm_regression_set_02
 
 Feature: [VMNRUPGRX-3264] - Export VM's custom WLM Matching Algorithms
 

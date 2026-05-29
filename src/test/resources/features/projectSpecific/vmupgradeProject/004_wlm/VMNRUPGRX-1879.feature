@@ -3,6 +3,7 @@
 @VMNRUPGRX-1879
 @wlm_regression
 @full_regression
+@wlm_regression_set_02
 
 Feature: [VMNRUPGRX-1879] - WLM Alert -Audit logs are not updating fully once Reopened and updating the status
 

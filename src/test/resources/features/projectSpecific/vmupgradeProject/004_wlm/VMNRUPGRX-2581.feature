@@ -3,6 +3,7 @@
 @VMNRUPGRX-2581
 @wlm_regression
 @full_regression
+@wlm_regression_set_02
 
 Feature: [VMNRUPGRX-2581] - Detection - AML Analytics FF - Full AML Analytics against Full WC Sanctions
 

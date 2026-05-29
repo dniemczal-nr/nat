@@ -3,6 +3,7 @@
 @VMNRUPGRX-3265
 @wlm_regression
 @full_regression
+@wlm_regression_set_02
 
   #Before running this feature, ensure that the following files are present in the specified directory:
 

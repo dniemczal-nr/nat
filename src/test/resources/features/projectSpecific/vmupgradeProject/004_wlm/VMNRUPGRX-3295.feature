@@ -3,6 +3,7 @@
 @VMNRUPGRX-3295
 @wlm_regression
 @full_regression
+@wlm_regression_set_02
 
 Feature: [VMNRUPGRX-3295] -Menu > Dashboards > WLM Alert Volumes Dashboard
 

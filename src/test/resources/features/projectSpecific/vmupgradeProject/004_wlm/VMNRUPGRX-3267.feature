@@ -3,6 +3,7 @@
 @VMNRUPGRX-3267
 @wlm_regression
 @full_regression
+@wlm_regression_set_02
 
 Feature: [VMNRUPGRX-3267] Create/Edit/Remove World check List Filters
 

@@ -3,6 +3,7 @@
 @VMNRUPGRX-3269
 #@wlm_regression
 @full_regression
+@wlm_regression_set_02
 
 Feature: [VMNRUPGRX-3269] - WLM Full Customer List vs. Delta Watchlist Screening
 

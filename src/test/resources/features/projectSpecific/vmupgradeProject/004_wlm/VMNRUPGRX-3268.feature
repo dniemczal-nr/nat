@@ -3,6 +3,7 @@
 @VMNRUPGRX-3268
 @wlm_regression
 @full_regression
+@wlm_regression_set_02
 
 Feature: [VMNRUPGRX-3268] - VM WLM Adhoc Full to Full batch processing
 
