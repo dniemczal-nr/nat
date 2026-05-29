@@ -2736,6 +2736,26 @@ public class GroupWorkStepDefs {
         }
     }
 
+    @When("I execute New To Release workflow {int} times with:")
+    public void iExecuteNewToReleaseWorkflowNTimesWith(int count, DataTable dataTable) {
+        Map<String, String> row = dataTable.asMaps().get(0);
+        String investigatorGroup = row.get("Alert Domain Investigator Group");
+        String supervisorGroup = row.get("Alert Domain Supervisor Group");
+
+        List<Map<String, String>> criteria = AllAlertsPage.buildNewToReleaseSearchCriteria(
+                row.get("Alert Domain"), row.get("dataSource"));
+
+        for (int i = 0; i < count; i++) {
+            logger.info("New To Release workflow - iteration {}/{}", i + 1, count);
+            alertDetailsManualPage = AllAlertsPage.findUnlockedNewAlert(criteria, i == 0, i + 1);
+            alertDetailsManualPage.executeNewToReleaseActions(investigatorGroup, supervisorGroup, i + 1);
+            logger.info("New To Release workflow - iteration {}/{} PASSED", i + 1, count);
+            if (i < count - 1) {
+                alertDetailsManualPage.comeBackToAllAlertsPage();
+            }
+        }
+    }
+
     @Then("^I see value: \"([^\"]*)\" in column: \"([^\"]*)\" in row: \"([^\"]*)\" in section name: \"(All Transactions|Active Transactions)\" on Transaction Worklist Page$")
     public void iSeeValueInColumnInRowInTransactionWorklistSection(String expectedValue, String columnName, String rowNumber, String sectionName) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();

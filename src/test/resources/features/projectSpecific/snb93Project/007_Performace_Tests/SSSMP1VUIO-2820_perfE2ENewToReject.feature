@@ -1,5 +1,6 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_perf93 -Dcucumber.filter.tags=@SSSMP1VUIO-NewToReject_PERF -Dheadless=false
 
+@e2ePerf
 @SSSMP1VUIO-NewToReject_PERF
 
 Feature: New To Reject Workflow Action TC for Performance Testing

@@ -71,10 +71,15 @@ Feature: SSSMP1VUIO-2043-Exclusion WF testing for SWIFT-MT
 
     #Ensure the data entered in the previous steps (both pre-populated & populated by NAT) appears in the expected columns of the Exclusion List
     And I click element by id: "sys_wlm_section_QueryListDatatab"
+    And I wait here for: "1" seconds
     And I select value: "SP_NAME" from dropdown list with name: "COLUMN_NAME"
+    And I wait here for: "1" seconds
     And I enter value: "REMEMBERED_RANDOM_VALUE" to text field with Id: "sys_wlm_section_QueryListData__sys_wlm_field_ListColumnValue"
+    And I wait here for: "1" seconds
     And I click button with label: "OK"
+    And I wait here for: "1" seconds
     And I click element by id: "sys_wlm_section_ListData_StdListtab"
+    And I wait here for: "1" seconds
     And I see value: "Val_59_acc" in column: "ACCOUNT" in row: "1" in section name: "List Data"
     And I see value: "BNLIITR1" in column: "AGENT_BIC" in row: "1" in section name: "List Data"
     And I see value: "SSSMP1VUIO-2043" in column: "WATCHLIST_ENTRY_ID" in row: "1" in section name: "List Data"

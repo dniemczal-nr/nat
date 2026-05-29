@@ -47,12 +47,12 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Active/Inactive | Active     |
             | Status          | New        |
         And I filter results by "Data source" column with "<DataSource>" value
-        And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+        And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
         And I select the first Wlm Alert on the Query Alerts Search Page
         And I wait for end of the processing
    #Assign
         And I select key action type: "Assign"
-        And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+        And I search and select for "%System%" user in "<GroupName>" group on the Search EIM User Page
         And I add and save comment on the Reason and Comment page
         And I assert that Alert status is "Under Investigation"
    #Request Information
@@ -86,15 +86,23 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         Then I am logging out
 
         Examples:
-            | DataSource |
-            | SarieMX    |
-            | SWIFT      |
-            | SARIE      |
-            | MoneyGram  |
-            | SarieMX    |
-            | SWIFT      |
-            | SARIE      |
-            | MoneyGram  |
+            | DataSource | TypeSubType        | GroupName                             |
+            | SarieMX    | Payment Operations | Payment Operations Investigator Group |
+            | SWIFT      | Payment Operations | Payment Operations Investigator Group |
+            | SARIE      | Payment Operations | Payment Operations Investigator Group |
+            | MoneyGram  | Payment Operations | Payment Operations Investigator Group |
+            | SarieMX    | AML                | AML Investigator Group                |
+            | SWIFT      | AML                | AML Investigator Group                |
+            | SARIE      | AML                | AML Investigator Group                |
+            | MoneyGram  | AML                | AML Investigator Group                |
+            | SarieMX    | Payment Operations | Payment Operations Investigator Group |
+            | SWIFT      | Payment Operations | Payment Operations Investigator Group |
+            | SARIE      | Payment Operations | Payment Operations Investigator Group |
+            | MoneyGram  | Payment Operations | Payment Operations Investigator Group |
+            | SarieMX    | AML                | AML Investigator Group                |
+            | SWIFT      | AML                | AML Investigator Group                |
+            | SARIE      | AML                | AML Investigator Group                |
+            | MoneyGram  | AML                | AML Investigator Group                |
 
   # Check that the user can use Information Received action at status Information Requested
     Scenario Outline: Non-compliance Alert - Test Information Received from Information Requested
@@ -107,12 +115,12 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Active/Inactive | Active     |
             | Status          | New        |
         And I filter results by "Data source" column with "<DataSource>" value
-        And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+        And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
         And I select the first Wlm Alert on the Query Alerts Search Page
         And I wait for end of the processing
-   #Assign
+    #Assign
         And I select key action type: "Assign"
-        And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+        And I search and select for "%System%" user in "<GroupName>" group on the Search EIM User Page
         And I add and save comment on the Reason and Comment page
         And I assert that Alert status is "Under Investigation"
    #Request Information
@@ -147,18 +155,26 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
 
 
         Examples:
-            | DataSource |
-            | SarieMX    |
-            | SWIFT      |
-            | SARIE      |
-            | MoneyGram  |
-            | SarieMX    |
-            | SWIFT      |
-            | SARIE      |
-            | MoneyGram  |
+            | DataSource | TypeSubType        | GroupName                             |
+            | SarieMX    | Payment Operations | Payment Operations Investigator Group |
+            | SWIFT      | Payment Operations | Payment Operations Investigator Group |
+            | SARIE      | Payment Operations | Payment Operations Investigator Group |
+            | MoneyGram  | Payment Operations | Payment Operations Investigator Group |
+            | SarieMX    | AML                | AML Investigator Group                |
+            | SWIFT      | AML                | AML Investigator Group                |
+            | SARIE      | AML                | AML Investigator Group                |
+            | MoneyGram  | AML                | AML Investigator Group                |
+            | SarieMX    | Payment Operations | Payment Operations Investigator Group |
+            | SWIFT      | Payment Operations | Payment Operations Investigator Group |
+            | SARIE      | Payment Operations | Payment Operations Investigator Group |
+            | MoneyGram  | Payment Operations | Payment Operations Investigator Group |
+            | SarieMX    | AML                | AML Investigator Group                |
+            | SWIFT      | AML                | AML Investigator Group                |
+            | SARIE      | AML                | AML Investigator Group                |
+            | MoneyGram  | AML                | AML Investigator Group                |
 
 
-   #Testing that user can perform Mass Assign action for Payment Operations Alerts
+    #Testing that user can perform Mass Assign action for Payment Operations Alerts
     Scenario Outline: Verify if PayOpsAMLSSU can perform Mass Assign action to Payment Operations Alerts
         When I log into NetReveal as "admin"
         And I am on Main Menu
@@ -579,6 +595,39 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
        #Verify if user can't use the Request Escalation action with No Response Status in AML or SSU Alerts
     Scenario Outline: Verify if PayOpsAMLSSU can't perform Request Escalation action with No Response Status in AML or SSU Alerts
         When I log into NetReveal as "admin"
+   #Request Information from Under Investigation
+        And I am on Main Menu
+        And I open menu item: "Group Work->All Alerts"
+        And I am providing and submitting a search criteria in WLM view on All Alerts:
+            | field           | value    |
+            | Alert ID        | <alerts> |
+            | Active/Inactive | Active   |
+            | Status          | New      |
+        And I filter results by "Data source" column with "<DataSource>" value
+        And I filter results by "Type/Sub-Type" column with "<Domain>" value
+        And I select the first not locked Wlm Alert on the All Alerts Page
+        And I wait for end of the processing
+        And I select key action type: "Assign"
+        And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
+        And I add and save comment on the Reason and Comment page
+        And I assert that Alert status is "Under Investigation"
+        Then I assert that Workflow completion success message is visible on Alert Details Page
+        And I select key action type: "Request Information"
+        And I add and save comment on the Reason and Comment page staying on the current Alert
+        And I see following values in dropdown field
+            | VALUE            | DROPDOWN FIELD NAME |
+            | Query Team Group | GROUP_ID            |
+        And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
+        And I wait for end of the processing
+        And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
+        And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
+        And I click element by id: "Save"
+        And I assert that Alert status is "Information Requested"
+        And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
+  #No Response from Information Requested
+        Then I select key action type: "No Response"
+        And I add and save comment on the Reason and Comment page
+        And I search and select for "%System%" user in "<GroupName>" group on the Search EIM User Page
         And I am on Main Menu
         And I open menu item: "Administration->Operations->Lock Manager"
         And I click on checkbox with name: "Select All"
@@ -602,13 +651,46 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         Then I am logging out
 
         Examples:
-            | alerts | users                                 | Domain | DataSource |
-            | W%     | payment_operations_aml_ssu_query_user | AML    | SarieMX    |
-            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      |
+            | alerts | users                                 | Domain | DataSource | GroupName              |
+            | W%     | payment_operations_aml_ssu_query_user | AML    | SarieMX    | AML Investigator Group |
+            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      | SSU Investigator Group |
 
           #Verify if user can't use the Request Information action with No Response Status in AML or SSU Alerts
     Scenario Outline: Verify if PayOpsAMLSSU can't perform Request Information action with No Response Status in AML or SSU Alerts
         When I log into NetReveal as "admin"
+   #Request Information from Under Investigation
+        And I am on Main Menu
+        And I open menu item: "Group Work->All Alerts"
+        And I am providing and submitting a search criteria in WLM view on All Alerts:
+            | field           | value    |
+            | Alert ID        | <alerts> |
+            | Active/Inactive | Active   |
+            | Status          | New      |
+        And I filter results by "Data source" column with "<DataSource>" value
+        And I filter results by "Type/Sub-Type" column with "<Domain>" value
+        And I select the first not locked Wlm Alert on the All Alerts Page
+        And I wait for end of the processing
+        And I select key action type: "Assign"
+        And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
+        And I add and save comment on the Reason and Comment page
+        And I assert that Alert status is "Under Investigation"
+        Then I assert that Workflow completion success message is visible on Alert Details Page
+        And I select key action type: "Request Information"
+        And I add and save comment on the Reason and Comment page staying on the current Alert
+        And I see following values in dropdown field
+            | VALUE            | DROPDOWN FIELD NAME |
+            | Query Team Group | GROUP_ID            |
+        And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
+        And I wait for end of the processing
+        And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
+        And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
+        And I click element by id: "Save"
+        And I assert that Alert status is "Information Requested"
+        And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
+  #No Response from Information Requested
+        Then I select key action type: "No Response"
+        And I add and save comment on the Reason and Comment page
+        And I search and select for "%System%" user in "<GroupName>" group on the Search EIM User Page
         And I am on Main Menu
         And I open menu item: "Administration->Operations->Lock Manager"
         And I click on checkbox with name: "Select All"
@@ -632,13 +714,14 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         Then I am logging out
 
         Examples:
-            | alerts | users                                 | Domain | DataSource |
-            | W%     | payment_operations_aml_ssu_query_user | AML    | SarieMX    |
-            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      |
+            | alerts | users                                 | Domain | DataSource | GroupName              |
+            | W%     | payment_operations_aml_ssu_query_user | AML    | SarieMX    | AML Investigator Group |
+            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      | SSU Investigator Group |
 
              #Verify if user can't use the Request Reject action with No Response Status in AML or SSU Alerts
     Scenario Outline: Verify if PayOpsAMLSSU can't perform Request Reject action with No Response Status in AML or SSU Alerts
         When I log into NetReveal as "admin"
+   #Request Information from Under Investigation
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
         And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -649,9 +732,28 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I filter results by "Data source" column with "<DataSource>" value
         And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
+        And I wait for end of the processing
         And I select key action type: "Assign"
-        And I search and select for "%System%" user in "<Group>" group on the Search EIM User Page
+        And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
         And I add and save comment on the Reason and Comment page
+        And I assert that Alert status is "Under Investigation"
+        Then I assert that Workflow completion success message is visible on Alert Details Page
+        And I select key action type: "Request Information"
+        And I add and save comment on the Reason and Comment page staying on the current Alert
+        And I see following values in dropdown field
+            | VALUE            | DROPDOWN FIELD NAME |
+            | Query Team Group | GROUP_ID            |
+        And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
+        And I wait for end of the processing
+        And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
+        And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
+        And I click element by id: "Save"
+        And I assert that Alert status is "Information Requested"
+        And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
+  #No Response from Information Requested
+        Then I select key action type: "No Response"
+        And I add and save comment on the Reason and Comment page
+        And I search and select for "%System%" user in "<GroupName>" group on the Search EIM User Page
         And I am on Main Menu
         And I open menu item: "Administration->Operations->Lock Manager"
         And I click on checkbox with name: "Select All"
@@ -675,13 +777,46 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         Then I am logging out
 
         Examples:
-            | alerts | users                                 | Domain | DataSource | Group                  |
+            | alerts | users                                 | Domain | DataSource | GroupName              |
             | W%     | payment_operations_aml_ssu_query_user | AML    | SarieMX    | AML Investigator Group |
             | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      | SSU Investigator Group |
 
                  #Verify if user can't use the Request Release action with No Response Status in AML or SSU Alerts
     Scenario Outline: Verify if PayOpsAMLSSU can't perform Request Release action with No Response Status in AML or SSU Alerts
         When I log into NetReveal as "admin"
+   #Request Information from Under Investigation
+        And I am on Main Menu
+        And I open menu item: "Group Work->All Alerts"
+        And I am providing and submitting a search criteria in WLM view on All Alerts:
+            | field           | value    |
+            | Alert ID        | <alerts> |
+            | Active/Inactive | Active   |
+            | Status          | New      |
+        And I filter results by "Data source" column with "<DataSource>" value
+        And I filter results by "Type/Sub-Type" column with "<Domain>" value
+        And I select the first not locked Wlm Alert on the All Alerts Page
+        And I wait for end of the processing
+        And I select key action type: "Assign"
+        And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
+        And I add and save comment on the Reason and Comment page
+        And I assert that Alert status is "Under Investigation"
+        Then I assert that Workflow completion success message is visible on Alert Details Page
+        And I select key action type: "Request Information"
+        And I add and save comment on the Reason and Comment page staying on the current Alert
+        And I see following values in dropdown field
+            | VALUE            | DROPDOWN FIELD NAME |
+            | Query Team Group | GROUP_ID            |
+        And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
+        And I wait for end of the processing
+        And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
+        And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
+        And I click element by id: "Save"
+        And I assert that Alert status is "Information Requested"
+        And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
+  #No Response from Information Requested
+        Then I select key action type: "No Response"
+        And I add and save comment on the Reason and Comment page
+        And I search and select for "%System%" user in "<GroupName>" group on the Search EIM User Page
         And I am on Main Menu
         And I open menu item: "Administration->Operations->Lock Manager"
         And I click on checkbox with name: "Select All"
@@ -705,9 +840,9 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         Then I am logging out
 
         Examples:
-            | alerts | users                                 | Domain | DataSource |
-            | W%     | payment_operations_aml_ssu_query_user | AML    | SarieMX    |
-            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      |
+            | alerts | users                                 | Domain | DataSource | GroupName              |
+            | W%     | payment_operations_aml_ssu_query_user | AML    | SarieMX    | AML Investigator Group |
+            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      | SSU Investigator Group |
 
           #Verify if user can't use the Request Escalation action with Under Investigation Status in AML or SSU Alerts
     Scenario Outline: Verify if PayOpsAMLSSU can't perform Request Escalation action with Under Investigation Status in AML or SSU Alerts

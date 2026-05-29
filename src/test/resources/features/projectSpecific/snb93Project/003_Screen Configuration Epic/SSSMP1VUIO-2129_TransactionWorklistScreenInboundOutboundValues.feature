@@ -12,7 +12,7 @@ Feature: SSSMP1VUIO-2129-Verify I/O field if is presenting correct calculated va
     Given I open NetReveal Environment
 
   Scenario Outline: Verify I/O field if is presenting correct calculated value
-    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+    When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | <svnFile> |
 
     And I log into NetReveal as "admin"
