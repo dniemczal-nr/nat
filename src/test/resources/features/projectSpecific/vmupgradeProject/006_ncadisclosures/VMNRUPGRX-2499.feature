@@ -41,6 +41,7 @@ Feature: [VMNRUPGRX-2499] Disclosure - When trying to add email address / add Oc
     Then I assert that I can see any element with the following texts
       | Hint                                                                                              |
       | Each category of the report is represented as separate step on the left hand side of this screen. |
+    And I logout
 
     Examples:
       | user         |
