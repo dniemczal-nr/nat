@@ -651,9 +651,9 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         Then I am logging out
 
         Examples:
-            | alerts | users                                 | Domain | DataSource |
-            | W%     | payment_operations_aml_ssu_query_user | AML    | SarieMX    |
-            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      |
+            | alerts | users                                 | Domain | DataSource | GroupName |
+            | W%     | payment_operations_aml_ssu_query_user | AML    | SarieMX    | AML Investigator Group          |
+            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      | SSU Investigator Group          |
 
           #Verify if user can't use the Request Information action with No Response Status in AML or SSU Alerts
     Scenario Outline: Verify if PayOpsAMLSSU can't perform Request Information action with No Response Status in AML or SSU Alerts
@@ -714,9 +714,9 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         Then I am logging out
 
         Examples:
-            | alerts | users                                 | Domain | DataSource |
-            | W%     | payment_operations_aml_ssu_query_user | AML    | SarieMX    |
-            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      |
+            | alerts | users                                 | Domain | DataSource | GroupName |
+            | W%     | payment_operations_aml_ssu_query_user | AML    | SarieMX    | AML Investigator Group          |
+            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      | SSU Investigator Group          |
 
              #Verify if user can't use the Request Reject action with No Response Status in AML or SSU Alerts
     Scenario Outline: Verify if PayOpsAMLSSU can't perform Request Reject action with No Response Status in AML or SSU Alerts
@@ -777,9 +777,9 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         Then I am logging out
 
         Examples:
-            | alerts | users                                 | Domain | DataSource | Group                  |
-            | W%     | payment_operations_aml_ssu_query_user | AML    | SarieMX    | AML Investigator Group |
-            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      | SSU Investigator Group |
+            | alerts | users                                 | Domain | DataSource | GroupName |
+            | W%     | payment_operations_aml_ssu_query_user | AML    | SarieMX    | AML Investigator Group          |
+            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      | SSU Investigator Group          |
 
                  #Verify if user can't use the Request Release action with No Response Status in AML or SSU Alerts
     Scenario Outline: Verify if PayOpsAMLSSU can't perform Request Release action with No Response Status in AML or SSU Alerts
@@ -840,9 +840,9 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         Then I am logging out
 
         Examples:
-            | alerts | users                                 | Domain | DataSource |
-            | W%     | payment_operations_aml_ssu_query_user | AML    | SarieMX    |
-            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      |
+            | alerts | users                                 | Domain | DataSource | GroupName |
+            | W%     | payment_operations_aml_ssu_query_user | AML    | SarieMX    | AML Investigator Group          |
+            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      | SSU Investigator Group          |
 
           #Verify if user can't use the Request Escalation action with Under Investigation Status in AML or SSU Alerts
     Scenario Outline: Verify if PayOpsAMLSSU can't perform Request Escalation action with Under Investigation Status in AML or SSU Alerts
