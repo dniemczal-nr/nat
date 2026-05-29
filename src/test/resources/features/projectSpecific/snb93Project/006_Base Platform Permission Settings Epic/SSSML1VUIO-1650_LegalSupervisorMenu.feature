@@ -99,7 +99,7 @@ Feature: SSSMP1VUIO-1650-Legal Supervisor Menu permissions
   Scenario Outline: Verify if Legal Supervisor does not see unpermitted menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
-    And I assert that menu item: "My Work->Get Next Alert" "is not" available
+    And I assert that menu item: "My Work->Get Next TF Alert" "is not" available
     And I open menu item: "My Work->Home"
     And I am on Main Menu
     And I assert that menu item: "My Work->Get Next SP Alert" "is not" available

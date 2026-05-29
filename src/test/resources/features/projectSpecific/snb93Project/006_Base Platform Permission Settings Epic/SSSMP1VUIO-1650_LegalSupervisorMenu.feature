@@ -92,7 +92,7 @@ Feature: SSSMP1VUIO-1650-Legal Supervisor Menu permissions
     Then I compare the actual menu items with expected
     #    | path to menu item | is path expected | is submenu |
       | My Work->Home              | True | False |
-      | My Work->Get Next Alert | True | False |
+      | My Work->Get Next Alert    | True | False |
     And I open menu item: "My Work->Home"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
@@ -107,7 +107,7 @@ Feature: SSSMP1VUIO-1650-Legal Supervisor Menu permissions
     And I fetch and store all of the menu items available
     Then I compare the actual menu items with expected
     #    | path to menu item | is path expected | is submenu |
-      | My Work->Get Next Alert             | False | False |
+      | My Work->Get Next TF Alert          | False | False |
       | My Work->Get Next SP Alert          | False | False |
       | My Work->My Cases                   | False | False |
       | My Work->My Minor Groups            | False | False |

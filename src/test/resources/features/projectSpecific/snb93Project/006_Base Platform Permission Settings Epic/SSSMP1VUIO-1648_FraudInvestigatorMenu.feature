@@ -84,7 +84,7 @@ Feature: SSSMP1VUIO-1648 - Fraud Investigator Menu permissions
   Scenario Outline: Verify if Fraud Investigator does not see unpermitted menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
-    And I assert that menu item: "My Work->Get Next Alert" "is not" available
+    And I assert that menu item: "My Work->Get Next TF Alert" "is not" available
     And I open menu item: "My Work->Home"
     And I am on Main Menu
     And I assert that menu item: "My Work->Get Next SP Alert" "is not" available
