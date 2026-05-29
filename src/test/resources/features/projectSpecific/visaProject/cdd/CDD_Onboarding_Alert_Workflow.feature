@@ -4,7 +4,7 @@ Feature: Verify cdd onboarding alert workflow
   Background:
     Given I open NetReveal Environment
 
-  Scenario: Verify alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
+  Scenario: Verify alert workflow for cdd onboarding alert
     When I log into NetReveal as "test_b2bc_cdd_m_02"
     And I am on Main Menu
     And I open menu item: "Group Work->B2BC Initiate Onboarding"
