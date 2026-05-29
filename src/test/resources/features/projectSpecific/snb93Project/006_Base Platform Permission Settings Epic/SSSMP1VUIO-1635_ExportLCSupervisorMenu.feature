@@ -110,16 +110,16 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Menu permissions
       | WC_SANCTIONS_QUICKPAY  | Group List     |
       | WC_SANCTIONS_SARIE     | Group List     |
       | WC_SANCTIONS_SWIFT     | Group List     |
-#Check HomePage and Get Next TF Alert
+#Check HomePage and Get Next Alert
     And I am on Main Menu
     And I fetch and store all of the menu items available
     Then I compare the actual menu items with expected
         #    | path to menu item | is path expected | is submenu |
       | My Work->Home              | True | False |
-      | My Work->Get Next TF Alert | True | False |
+      | My Work->Get Next Alert | True | False |
     And I open menu item: "My Work->Home"
     And I am on Main Menu
-    And I open menu item: "My Work->Get Next TF Alert"
+    And I open menu item: "My Work->Get Next Alert"
 
     Examples:
       | users                |

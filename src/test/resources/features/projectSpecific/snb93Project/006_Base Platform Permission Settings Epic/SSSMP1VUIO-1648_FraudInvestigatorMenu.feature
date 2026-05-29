@@ -73,7 +73,7 @@ Feature: SSSMP1VUIO-1648 - Fraud Investigator Menu permissions
     And I assert that menu item: "My Work->Home" "is" available
     And I open menu item: "My Work->Home"
     And I am on Main Menu
-    And I assert that menu item: "My Work->Get Next TF Alert" "is" available
+    And I assert that menu item: "My Work->Get Next Alert" "is" available
 
 
 
