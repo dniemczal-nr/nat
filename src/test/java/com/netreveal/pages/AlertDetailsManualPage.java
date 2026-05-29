@@ -991,6 +991,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//td[contains(@class, 'MatchData')]")
     private List<WebElement> checkScoreDetailMatchDataS;
 
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[text()='VGSI AMLQ Review']")
+    private WebElement vgsiAmlqReviewKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[text()='VGSI AMLQ Pending with Client']")
+    private WebElement vgsiAmlqPendingWithClientKeyActionButton;
+
+    @FindBy(xpath = "//table[@id='EIM_AuditLog_Results_interactiveListTable']//tbody//tr")
+    private List<WebElement> allAuditRows;
+
     @FindBy(xpath = "//div[@id='EIM_AlertKeyAction']//div[contains(@class, 'collapsibleButtons')]/a")
     private WebElement firstRTMAlertKeyActionButton;
 
@@ -3583,4 +3592,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         expandPeopleAndDatesIfCollapsed();
         return closedOnRTM.getText().trim();
     }
+
+    public List<WebElement> getAuditRows() {
+        waits.waitForElementVisibility(allAuditRows.get(0));
+        return allAuditRows;
+    }
+
 }
