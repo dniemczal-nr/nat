@@ -991,6 +991,54 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//td[contains(@class, 'MatchData')]")
     private List<WebElement> checkScoreDetailMatchDataS;
 
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[text()='VGSI AMLQ Review']")
+    private WebElement vgsiAmlqReviewKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[text()='VGSI AMLQ Pending with Client']")
+    private WebElement vgsiAmlqPendingWithClientKeyActionButton;
+
+    @FindBy(xpath = "//table[@id='EIM_AuditLog_Results_interactiveListTable']//tbody//tr")
+    private List<WebElement> allAuditRows;
+
+    @FindBy(xpath = "//div[@id='EIM_AlertKeyAction']//div[contains(@class, 'collapsibleButtons')]/a")
+    private WebElement firstRTMAlertKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Review Alert Information')]")
+    private WebElement reviewAlertInformationKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Transaction Review')]")
+    private WebElement transactionReviewKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Activity Appears to be Not Unusual')]")
+    private WebElement activityAppearsToBeNotUnusualKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Activity Appears to be Unusual')]")
+    private WebElement activityAppearsToBeUnusualKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Reopen')]")
+    private WebElement reopenRTMKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Chief Compliance Officer Review')]")
+    private WebElement chiefComplianceOfficerReviewKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'SAR Required')]")
+    private WebElement sarRequiredKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'SAR Not Required')]")
+    private WebElement sarNotRequiredKeyActionButton;
+
+    @FindBy(xpath = "//span[contains(@class,'AssignedTo') and contains(@class,'Right')]")
+    private WebElement assignedToUserRTM;
+
+    @FindBy(xpath = "//span[contains(@class,'Status') and contains(@class,'Right')]")
+    private WebElement alertStatusRTM;
+
+    @FindBy(xpath = "//span[contains(@class,'ClosedBy') and contains(@class,'Right')]")
+    private WebElement closedByRTM;
+
+    @FindBy(xpath = "//span[contains(@class,'ClosedOn') and contains(@class,'Right')]")
+    private WebElement closedOnRTM;
+
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
     }
@@ -3445,4 +3493,109 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         WebElement value = driver.findElement(By.xpath(path));
         return value.getText().trim();
     }
+
+    public void selectRTMAlertKeyAction(String action) {
+        Actions actionLinkNewCase = new Actions(driver);
+        actionLinkNewCase.moveToElement(firstRTMAlertKeyActionButton).perform();
+        switch (action) {
+            case "Review Alert Information":
+                keyAction(reviewAlertInformationKeyActionButton);
+                break;
+            case "Link to Current Case":
+                keyAction(linkToCurrentCaseKeyActionButton);
+                break;
+            case "Link to Existing Case":
+                keyAction(linkToExistingCaseKeyActionButton);
+                break;
+            case "Link to New Case":
+                keyAction(linkToNewCaseKeyActionButton);
+                break;
+            case "Assign":
+                keyAction(assignKeyActionButton);
+                break;
+            case "Transaction Review":
+                keyAction(transactionReviewKeyActionButton);
+                break;
+            case "2nd Level Review":
+                keyAction(secondLevelReviewActionButton);
+                break;
+            case "RFI Raised":
+                keyAction(rfiRaisedKeyActionButton);
+                break;
+            case "Activity Appears to be Not Unusual":
+                keyAction(activityAppearsToBeNotUnusualKeyActionButton);
+                break;
+            case "Activity Appears to be Unusual":
+                keyAction(activityAppearsToBeUnusualKeyActionButton);
+                break;
+            case "Closed":
+                keyAction(closedKeyActionButton);
+                break;
+            case "Reopen":
+                keyAction(reopenRTMKeyActionButton);
+                break;
+            case "Chief Compliance Officer Review":
+                keyAction(chiefComplianceOfficerReviewKeyActionButton);
+                break;
+            case "SAR Required":
+                keyAction(sarRequiredKeyActionButton);
+                break;
+            case "SAR Not Required":
+                keyAction(sarNotRequiredKeyActionButton);
+                break;
+            case "Unlink":
+                keyAction(unlinkKeyActionButton);
+                break;
+            default:
+                System.out.println("Action not found");
+                break;
+        }
+    }
+
+    public void verifyWorkflowActionCompletion() {
+        String successLabelExpected = "CFG-20009 - Workflow action completed.";
+
+        String actualText = successLabel.getText()
+                .replace("\n", "")
+                .replace("\r", "")
+                .trim();
+
+        if (!actualText.equalsIgnoreCase(successLabelExpected)) {
+            throw new AssertionError("Workflow action not completed! Expected: '" + successLabelExpected + "', but found: '" + actualText + "'.");
+        }
+    }
+
+    public String getAlertStatus() {
+        waits.waitForElementVisibility(alertStatusRTM);
+        return alertStatusRTM.getText().trim();
+    }
+
+    public void expandPeopleAndDatesIfCollapsed() {
+        if (peopleAndDatesSection.getAttribute("class").contains("collapsed")) {
+            peopleAndDatesSection.click();
+        }
+    }
+
+    public String getAssignedToUserRTM() {
+        expandPeopleAndDatesIfCollapsed();
+        waits.waitForElementVisibility(assignedToUserRTM);
+        return assignedToUserRTM.getText().trim();
+    }
+
+    public String getClosedByUserRTM() {
+        expandPeopleAndDatesIfCollapsed();
+        waits.waitForElementVisibility(closedByRTM);
+        return closedByRTM.getText().trim();
+    }
+
+    public String getClosedOnRTM() {
+        expandPeopleAndDatesIfCollapsed();
+        return closedOnRTM.getText().trim();
+    }
+
+    public List<WebElement> getAuditRows() {
+        waits.waitForElementVisibility(allAuditRows.get(0));
+        return allAuditRows;
+    }
+
 }

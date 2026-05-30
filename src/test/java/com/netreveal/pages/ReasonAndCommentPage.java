@@ -3,6 +3,7 @@ package com.netreveal.pages;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.Select;
 
 import java.util.HashSet;
@@ -33,6 +34,9 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
 
     @FindBy(xpath = "//label[contains(text(), 'Stay on this alert')]")
     private WebElement stayOnThisAlert;
+
+    @FindBy(xpath = "//label[text()='Action on Save']")
+    private WebElement actionOnSaveHeader;
 
 
     public static ReasonAndCommentPage initAlertDetailsManualPage() {
@@ -95,5 +99,64 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
                 break;
             default:
         }
+    }
+
+    public void isReasonCommentMandatory(String isReasonMandatory, String isCommentMandatory) {
+        boolean reasonExpected = Boolean.parseBoolean(isReasonMandatory);
+        waits.waitForElementVisibility(reasonSelect);
+        boolean reasonActualMandatory = reasonSelect.getAttribute("class").contains("mandatory");
+        if (reasonExpected && !reasonActualMandatory) {
+            throw new RuntimeException("Reason field is expected to be mandatory, but it's not.");
+        } else if (!reasonExpected && reasonActualMandatory) {
+            throw new RuntimeException("Reason field is not expected to be mandatory, but it is.");
+        }
+
+        boolean commentExpected = Boolean.parseBoolean(isCommentMandatory);
+        waits.waitForElementVisibility(commentField);
+        boolean commentActualMandatory = commentField.getAttribute("class").contains("mandatory");
+        if (commentExpected && !commentActualMandatory) {
+            throw new RuntimeException("Comment field is expected to be mandatory, but it's not.");
+        } else if (!commentExpected && commentActualMandatory) {
+            throw new RuntimeException("Comment field is not expected to be mandatory, but it is.");
+        }
+    }
+
+    public void actionOnSaveVerification(String isActionOnSavePresent, String availableActions, String selectedActionOnSave) {
+        boolean shouldBePresent = Boolean.parseBoolean(isActionOnSavePresent);
+        if (shouldBePresent) {
+            waits.waitForElementVisibility(actionOnSaveHeader);
+            String[] actionsArray = availableActions.split("\\s*,\\s*");
+            for (String action : actionsArray) {
+                By actionLocator = By.xpath("//label[contains(text(),'" + action + "')]");
+                WebElement actionElement = driver.findElement(actionLocator);
+                if (!actionElement.isDisplayed()) {
+                    throw new RuntimeException("Action '" + action + "' is not visible on the page.");
+                }
+            }
+            By selectedActionLocator = By.xpath(
+                    "//label[contains(text(),'" + selectedActionOnSave + "')]/preceding-sibling::input[@type='radio'][1]"
+            );
+            driver.findElement(selectedActionLocator).click();
+        } else {
+            try {
+                if (actionOnSaveHeader.isDisplayed()) {
+                    throw new RuntimeException("Action on Save is visible on the page when it should not be.");
+                }
+            } catch (NoSuchElementException e) {
+                // Section is not present — which is exactly what we expect, so do nothing
+            }
+        }
+    }
+
+    public void validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton() {
+        waits.waitForElementVisibility(reasonSelect);
+        String selectedReason = new Select(reasonSelect).getFirstSelectedOption().getText();
+        if (selectedReason == null || selectedReason.trim().isEmpty()) {
+            throw new RuntimeException("Reason should not be empty");
+        }
+        if (commentField.getAttribute("class").contains("mandatory") && (commentField.getText() == null || commentField.getText().trim().isEmpty())) {
+            writeComment();
+        }
+        saveButton.click();
     }
 }

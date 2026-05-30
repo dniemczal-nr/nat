@@ -1656,4 +1656,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public String getTextFromWarningForAlerts() {
         return warningMessage.getText();
     }
+
+    public void openFirstNotLockedAlertId() {
+        waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
+    }
 }

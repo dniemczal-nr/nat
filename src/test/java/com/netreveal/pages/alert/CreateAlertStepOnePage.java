@@ -15,6 +15,9 @@ public class CreateAlertStepOnePage extends CommonNetRevealPage<CreateAlertStepO
     @FindBy(xpath = "//span[contains(@id,'Continue')]")
     private WebElement continueButton;
 
+    @FindBy(xpath = "//div[@id='bottomButtons-VISA_B2BC_InitiateOnboardingCreateAlert']//a[@class='textbutton right']")
+    private WebElement onBoardingSaveButton;
+
     public void fillAlertDescription(String description) {
         waits.waitForElementVisibility(alertDescription);
         alertDescription.sendKeys(description);
@@ -22,5 +25,9 @@ public class CreateAlertStepOnePage extends CommonNetRevealPage<CreateAlertStepO
 
     public void clickNextPageButton() {
         waits.waitForElementToBeClickableAndClick(continueButton);
+    }
+
+    public void clickOnBoardingSaveButton() {
+        waits.waitForElementToBeClickableAndClick(onBoardingSaveButton);
     }
 }

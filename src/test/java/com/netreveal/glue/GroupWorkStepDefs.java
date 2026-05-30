@@ -2,6 +2,8 @@ package com.netreveal.glue;
 
 import com.netreveal.ErrorMessages;
 import com.netreveal.pages.AlertDetailsManualPage;
+import com.netreveal.pages.ReasonAndCommentPage;
+import com.netreveal.pages.alert.CreateAlertStepOnePage;
 import com.netreveal.pages.menuItems.groupWork.*;
 import com.netreveal.pages.menuItems.myWork.myNotifications.InboxPage;
 import com.netreveal.pages.other.CaseDetailsPage;
@@ -19,6 +21,7 @@ import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
+import static org.junit.Assert.assertEquals;
 
 public class GroupWorkStepDefs {
     private AlertDetailsManualPage alertDetailsManualPage;
@@ -36,6 +39,7 @@ public class GroupWorkStepDefs {
     private StepDefs stepDefs;
 
     private FintracStrHomePage fintracStrHomePage;
+    private CreateAlertStepOnePage createAlertStepOnePage;
 
     @When("I assign one of alerts to me on All Alerts screen")
     public void iAssignOneOfAlertsToMeOnAllAlertsScreen() {
@@ -2339,6 +2343,18 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectKeyActionAml(keyAction);
     }
 
+    @When("I select key action {string} on 'AML - Suspicious Activity B2BC' Alert Details Page")
+    public void iSelectKeyActionOnAmlB2BCAlertDetailsPage(String keyAction) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectRTMAlertKeyAction(keyAction);
+    }
+
+    @When("^I Open the first non locked alert on All Alerts Page$")
+    public void iOpenTheFirstNonLockedAlertOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.openFirstNotLockedAlertId();
+    }
+
     @When("I select key action {string} on Case Details Page")
     public void iSelectKeyActionOnCaseDetailsPage(String keyAction) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
@@ -3239,4 +3255,64 @@ public class GroupWorkStepDefs {
     public void clearFiltersFromMatchingAlertsTable() {
         allAlertsPage.clearFiltersFromMatchingAlertsTable();
     }
+
+    @Then("I create cdd onboarding alert")
+    public void iCreateCDDOnboardingAlert() {
+        createAlertStepOnePage = CreateAlertStepOnePage.initCreateAlertStepOnePage();
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        createAlertStepOnePage.clickOnBoardingSaveButton();
+    }
+
+    @When("I select key action {string} on Alert Details Page for cdd alert")
+    public void iSelectKeyActionOnAlertDetailsPageForCdd(String keyAction) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectCddAlertKeyAction(keyAction);
+    }
+
+    @When("I fill the comment, reason and hit save on {string} and Comment screen if comment and Reason required {string}")
+    public void iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreenIfRequired(String reason, String isRequired) {
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        if (isRequired.equals("true")) {
+            reasonAndCommentPage.selectReason(reason).writeComment().submitWorkflow();
+        } else {
+            reasonAndCommentPage.submitWorkflow();
+        }
+
+    }
+
+    @When("I perform the different workflow action on cdd alert details page for the following status transition:")
+    public void performWorkflowActions(DataTable dataTable) {
+        List<Map<String, String>> transitions = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> row : transitions) {
+            String fromStatus = row.get("fromStatus");
+            String toStatus = row.get("toStatus");
+            String isCommentReasonRequired = row.get("commentReasonRequired");
+            iSelectKeyActionOnAlertDetailsPageForCdd(toStatus);
+            iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreenIfRequired("", isCommentReasonRequired);
+            alertDetailsManualPage.clickAuditButton();
+        }
+    }
+
+    @Then("^I assert that there is a row in Audit Logs tab with exact columns values on Alert Details Page for cdd$")
+    public void iAssertThatThereIsARowInAuditLogsTabWithExactColumnsValuesOnAlertDetailsPageForCdd(DataTable dataTable) {
+
+        List<List<String>> expectedRows = dataTable.asLists(String.class);
+        expectedRows = expectedRows.subList(1, expectedRows.size());
+        List<WebElement> tableRows = alertDetailsManualPage.getAuditRows();
+
+        for (int i = 0; i < expectedRows.size(); i++) {
+            List<String> expected = expectedRows.get(i);
+            WebElement row = tableRows.get(i);
+            List<WebElement> cells = row.findElements(By.tagName("td"));
+            String actualFromStatus = cells.get(5).getText();
+            String actualToStatus = cells.get(6).getText();
+            String actualReason = cells.get(7).getText();
+
+            assertEquals(expected.get(0), actualFromStatus);
+            assertEquals(expected.get(1), actualToStatus);
+            assertEquals(expected.get(2), actualReason);
+        }
+
+    }
+
 }
