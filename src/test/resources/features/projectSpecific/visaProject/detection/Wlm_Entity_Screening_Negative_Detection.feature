@@ -10,6 +10,7 @@ Feature: Validate alert is not creating for B2BC Entity Screening Tests detectio
       | inputCountry     | <inputCountry>     |
       | inputNationality | <inputNationality> |
       | inputIdNumber    | <inputIdNumber>    |
+      | inputEntityType  | UltimateDebtor     |
     When I send post request to caas API endpoint
     Then I validate status code is "200"
     Given I open NetReveal Environment
