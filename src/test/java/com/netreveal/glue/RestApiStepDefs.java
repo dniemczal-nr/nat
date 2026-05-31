@@ -241,7 +241,7 @@ public class RestApiStepDefs {
             String expectedValue = field.get("expectedValue");
             requestBody = requestBody.replaceAll(fieldName, expectedValue);
         }
-        String uniquePaymentId = UUID.randomUUID().toString().replace("-", "").substring(0, 8);
+        String uniquePaymentId = System.currentTimeMillis() + UUID.randomUUID().toString().replace("-", "").substring(0, 4);
         requestBody = requestBody.replace("uniquePaymentId", uniquePaymentId);
         ScenarioDataContainer.getInstance().putValue("requestBody", requestBody);
         ScenarioDataContainer.getInstance().putValue("paymentId", "PAYID-" + uniquePaymentId);
