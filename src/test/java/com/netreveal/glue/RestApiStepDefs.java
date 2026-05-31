@@ -112,6 +112,17 @@ public class RestApiStepDefs {
         ScenarioDataContainer.getInstance().putValue("paymentId", "VISA_" + uniqueSuffix);
     }
 
+    @Given("I prepare request for wlm payment screening workflows for field {string} with value {string}")
+    public void iPrepareRequestForWlmPaymentScreeningWorkflows(String field, String value) throws IOException {
+        String template = FileUtils.readFileToString(new java.io.File("testFiles/detactionRequest/Wlm_Payment_Screening.txt"), StandardCharsets.UTF_8);
+        String uniqueSuffix = System.currentTimeMillis() + UUID.randomUUID().toString().replace("-", "").substring(0, 4);
+        String requestBody = template.replaceAll("QA3_327", uniqueSuffix);
+        requestBody = requestBody.replace("valueName", value + uniqueSuffix);
+        requestBody = requestBody.replace("fieldName", field);
+        ScenarioDataContainer.getInstance().putValue("requestBody", requestBody);
+        ScenarioDataContainer.getInstance().putValue("paymentId", "VISA_" + uniqueSuffix);
+    }
+
     @When("I assert that status for alert type {string} is {string} in response")
     public void iValidatePaymentStatusIsRejected(String alertType, String expectedStatus) {
         Response response = ScenarioDataContainer.getInstance().getRestAssuredResponse("response");
@@ -122,7 +133,8 @@ public class RestApiStepDefs {
     @Given("I create alert for payment screening detection using caas api with field {string} and value {string}")
     public void iCreatePaymentScreeningAlert(String fieldName, String value) throws IOException {
         if (ScenarioDataContainer.getInstance().getValue("paymentId") == null) {
-            iPrepareRequestForWlmPaymentScreeningDetection(fieldName, value);
+            // iPrepareRequestForWlmPaymentScreeningDetection(fieldName, value);
+            iPrepareRequestForWlmPaymentScreeningWorkflows(fieldName, value);
             iSendPostRequestToCaasApi();
             iValidateStatusCode("200");
             iValidatePaymentStatusIsRejected("Payment", "Alert");
