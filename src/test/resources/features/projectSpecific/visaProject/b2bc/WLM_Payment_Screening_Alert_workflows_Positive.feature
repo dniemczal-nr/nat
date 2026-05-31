@@ -9,7 +9,7 @@ Feature: Verify WLM Payment Screening Alert workflows
 
   @Outline_WlmPs1_A
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
-    Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
+    Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "NATIONAL INVESTMENT COMPANY OF IRAN"
     And I log into NetReveal as "<user>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -43,7 +43,7 @@ Feature: Verify WLM Payment Screening Alert workflows
 
   @Outline_WlmPs1_B
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
-    Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
+    Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "NATIONAL INVESTMENT COMPANY OF IRAN"
     And I log into NetReveal as "<user>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -73,7 +73,7 @@ Feature: Verify WLM Payment Screening Alert workflows
 
   @Outline_WlmPs1_C
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
-    Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
+    Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "NATIONAL INVESTMENT COMPANY OF IRAN"
     And I log into NetReveal as "<user>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -103,7 +103,7 @@ Feature: Verify WLM Payment Screening Alert workflows
 
   @Outline_WlmPs1_D
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
-    Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
+    Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "NATIONAL INVESTMENT COMPANY OF IRAN"
     And I log into NetReveal as "<user>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -136,7 +136,7 @@ Feature: Verify WLM Payment Screening Alert workflows
 
   @Outline_WlmPs1_E
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
-    Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
+    Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "NATIONAL INVESTMENT COMPANY OF IRAN"
     And I log into NetReveal as "<user>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -167,7 +167,7 @@ Feature: Verify WLM Payment Screening Alert workflows
 
   @Outline_WlmPs1_F
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
-    Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
+    Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "NATIONAL INVESTMENT COMPANY OF IRAN"
     And I log into NetReveal as "<user>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -200,7 +200,7 @@ Feature: Verify WLM Payment Screening Alert workflows
 
   @Outline_WlmPs1_G
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
-    Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
+    Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "NATIONAL INVESTMENT COMPANY OF IRAN"
     And I log into NetReveal as "<user>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -231,7 +231,7 @@ Feature: Verify WLM Payment Screening Alert workflows
 
   @Outline_WlmPs1_H
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
-    Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
+    Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "NATIONAL INVESTMENT COMPANY OF IRAN"
     And I log into NetReveal as "<user>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -262,7 +262,7 @@ Feature: Verify WLM Payment Screening Alert workflows
 
   @Outline_WlmPs1_I
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
-    Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
+    Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "NATIONAL INVESTMENT COMPANY OF IRAN"
     And I log into NetReveal as "<user>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -293,7 +293,7 @@ Feature: Verify WLM Payment Screening Alert workflows
 
   @Outline_WlmPs1_J
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
-    Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
+    Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "NATIONAL INVESTMENT COMPANY OF IRAN"
     And I log into NetReveal as "<user>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -323,7 +323,7 @@ Feature: Verify WLM Payment Screening Alert workflows
 
   @Outline_WlmPs1_K
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
-    Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
+    Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "NATIONAL INVESTMENT COMPANY OF IRAN"
     And I log into NetReveal as "<user>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -353,7 +353,7 @@ Feature: Verify WLM Payment Screening Alert workflows
 
   @Outline_WlmPs1_L
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
-    Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
+    Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "NATIONAL INVESTMENT COMPANY OF IRAN"
     And I log into NetReveal as "<user>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -384,7 +384,7 @@ Feature: Verify WLM Payment Screening Alert workflows
 
   @Outline_WlmPs1_M
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>"
-    Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "10100686779"
+    Given I create alert for payment screening detection using caas api with field "additionalMessageInfo" and value "NATIONAL INVESTMENT COMPANY OF IRAN"
     And I log into NetReveal as "<user>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
