@@ -436,9 +436,9 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
     And I assert that following to status: "<toStatus>" is present on Alert Audit Log page
 
     Examples:
-      | jiraId     | user            | fromStatus | toStatus         | reason                              | outcome                            | documentAttached | assignedUser |
-      | VSAML-1501 | test_b2bc_sm_01 | Ready      | RFI Raised       | Information Required                |                                    | false            | true         |
-      | VSAML-1573 | test_b2bc_sm_01 | RFI Raised | 2nd Level Review | Escalating alert for further review | Close name match and country match | true             | true         |
+      | jiraId     | user            | fromStatus | toStatus         | reason                                                                                             | outcome                            | documentAttached | assignedUser |
+      | VSAML-1501 | test_b2bc_sm_01 | Ready      | RFI Raised       | Information Required                                                                               |                                    | false            | true         |
+      | VSAML-1573 | test_b2bc_sm_01 | RFI Raised | 2nd Level Review | Name and country match. Potential match to a sanctions list.  Escalating alert for further review. | Close name match and country match | true             | true         |
 
   @Outline_WlmEs1_M
   Scenario Outline: Verify alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
