@@ -639,6 +639,11 @@ public class GroupWorkStepDefs {
         assertAlertStatusAfterMassActionGeneric(status, "adhocAlertIds");
     }
 
+    @Then("I assert that Alert statuses are \"(.*)\" on All Alerts Page after Mass Action on CaaS alerts$")
+    public void iAssertAlertStatusOnAllAlertsPageAfterMassActionOnCaasAlerts(String status) {
+        assertAlertStatusAfterMassActionGeneric(status, "alertIds");
+    }
+
     private void assertAlertStatusAfterMassActionGeneric(String status, String listName) {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         List<String> alertIds = scenarioDataContainer.getList(listName);
@@ -1941,7 +1946,7 @@ public class GroupWorkStepDefs {
     @When("I navigate and attach document to alerts for mass action on WLM Payment Screening if document attach is required {string}")
     public void iAttachDocumentForMassActionOnPaymentScreening(String isDocumentAttach) {
         if (isDocumentAttach.equalsIgnoreCase("true")) {
-            attachDocumentForMassGeneric("adhocAlertIds", "Attached Files", "WLM");
+            attachDocumentForMassGeneric("alertIds", "Attached Files", "WLM");
         }
     }
 
@@ -3214,6 +3219,45 @@ public class GroupWorkStepDefs {
 
     @When("^I get alert id's for alerts created by caas api for payment fraud$")
     public void iGetAlertIdsForAlertsCreatedByCaasApiForPaymentFraud() {
+        iAmSearchingAllTodayAlerts();
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> paymentIds = scenarioDataContainer.getList("paymentIds");
+        Utils utils = new Utils();
+        List<String> alertIds = scenarioDataContainer.getList("alertIds");
+        System.out.println(alertIds);
+        if (alertIds == null || alertIds.isEmpty()) {
+            alertIds = new ArrayList<>();
+            for (String paymentId : paymentIds) {
+                int retryCount = 0;
+                int maxRetries = 4;
+                while (retryCount < maxRetries) {
+                    try {
+                        utils.filterResultsByColumnAndValue("Payment ID", paymentId);
+                        if (allAlertsPage.isTableEmpty()) {
+                            throw new NoSuchElementException("Try again to filter result");
+                        } else {
+                            break;
+                        }
+                    } catch (Exception e) {
+                        retryCount++;
+                        try {
+                            Thread.sleep(1000);
+                        } catch (InterruptedException ie) {
+                            Thread.currentThread().interrupt();
+                        }
+                    }
+                }
+                String alertId = allAlertsPage.returnFirstAlertId();
+                alertIds.add(alertId);
+                allAlertsPage.clearFiltersFromMatchingAlertsTable();
+            }
+            scenarioDataContainer.putList("alertIds", alertIds);
+            System.out.println(alertIds);
+        }
+    }
+
+    @When("^I get alert id's for alerts created by caas api for WLM$")
+    public void iGetAlertIdsForAlertsCreatedByCaasApiForWLM() {
         iAmSearchingAllTodayAlerts();
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         List<String> paymentIds = scenarioDataContainer.getList("paymentIds");

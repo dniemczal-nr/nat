@@ -8,18 +8,13 @@ Feature: Verify WLM Payment Screening Alert workflow with Mass Actions
 
   @Outline_WlmPsMass1
   Scenario Outline: <Jira Id> Verify Alert workflow mass action from "<From Status>" to "<To Status>"
-    Given I log into NetReveal as "test_b2bc_cba_01"
-    When I perform the complete alert creation for "2" alerts using adhoc lookup with the following fields:
-      | field                 | value                |
-      | Processing Group      | WLM Processing Group |
-      | Data Source           | PaymentB2BC          |
-      | sanctionscheckenabled | Y                    |
-      | screeningchannel      | RT                   |
-      | messageinstructions   | Anthony George CENCI |
-    And I am logging out
+    Given I create "2" alerts for payment screening using caas api with field "additionalMessageInfo" and value "NATIONAL INVESTMENT COMPANY OF IRAN"
+    And I open NetReveal Environment
     And I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I get alert id's for alerts created by caas api for WLM
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria in Generic view on All Alerts:
       | field             | value                 |
@@ -27,10 +22,10 @@ Feature: Verify WLM Payment Screening Alert workflow with Mass Actions
       | Organization Unit | <Organization>        |
     And I am searching for all alerts created today
     And I navigate and attach document to alerts for mass action on WLM Payment Screening if document attach is required "<Is Document Required>"
-    And I select multiple Alerts raised by Mass Action on All Alerts
+    And I select multiple alerts for mass action on All Alerts Page
     And I click appropriate Mass Action for "<Organization>" and "<Alert Type>" on All Alerts
     And I enter Mass Action details "<Action>" "<Reason>" and "<Comment>" on All Alerts
-    Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action
+    Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action on CaaS alerts
 
     Examples:
       | Jira Id    | User            | From Status      | To Status               | Organization | Alert Type             | Action                       | Reason                   | Comment      | Is Document Required |
@@ -41,18 +36,13 @@ Feature: Verify WLM Payment Screening Alert workflow with Mass Actions
 
   @Outline_WlmPsMass2
   Scenario Outline: <Jira Id> Verify Alert workflow mass action from "<From Status>" to "<To Status>"
-    Given I log into NetReveal as "test_b2bc_cba_01"
-    When I perform the complete alert creation for "2" alerts using adhoc lookup with the following fields:
-      | field                 | value                |
-      | Processing Group      | WLM Processing Group |
-      | Data Source           | PaymentB2BC          |
-      | sanctionscheckenabled | Y                    |
-      | screeningchannel      | RT                   |
-      | messageinstructions   | Anthony George CENCI |
-    And I am logging out
+    Given I create "2" alerts for payment screening using caas api with field "additionalMessageInfo" and value "NATIONAL INVESTMENT COMPANY OF IRAN"
+    And I open NetReveal Environment
     And I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I get alert id's for alerts created by caas api for WLM
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria in Generic view on All Alerts:
       | field             | value                 |
@@ -60,10 +50,10 @@ Feature: Verify WLM Payment Screening Alert workflow with Mass Actions
       | Organization Unit | <Organization>        |
     And I am searching for all alerts created today
     And I navigate and attach document to alerts for mass action on WLM Payment Screening if document attach is required "<Is Document Required>"
-    And I select multiple Alerts raised by Mass Action on All Alerts
+    And I select multiple alerts for mass action on All Alerts Page
     And I click appropriate Mass Action for "<Organization>" and "<Alert Type>" on All Alerts
     And I enter Mass Action details "<Action>" "<Reason>" and "<Comment>" on All Alerts
-    Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action
+    Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action on CaaS alerts
 
     Examples:
       | Jira Id    | User            | From Status      | To Status               | Organization | Alert Type             | Action                       | Reason                   | Comment      | Is Document Required |
