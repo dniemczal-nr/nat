@@ -1282,7 +1282,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isAppropriateAssignmentPresentInOpenAMLAlertsTab(String assignment) {
         waits.waitForElementVisibility(firstAvailableAlert);
-        String path = "(//td[@class=' ASSIGNED_TO')[contains(text(),'" + assignment + "')])[1]";
+        String path = "(//td[@class=' ASSIGNED_TO'][contains(text(),'" + assignment + "')])[1]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -3097,9 +3097,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         Select groupDropdown = new Select(inGroupDropdown);
         groupDropdown.selectByVisibleText(group);
         waits.waitForElementToBeClickableAndClick(searchEimUserButton);
-        // Quick check (1s) whether the processing spinner appears; only wait longer if it actually does.
-        // Avoids blocking the full 10s when search results return instantly and the spinner never shows up.
-        waits.waitForProcessingToFinishOptimized(processingTable, 1, 15);
         waits.waitForElementToBeClickableAndClick(firstUserFromList);
     }
 
@@ -3144,9 +3141,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         searchEimUserInput.clear();
         searchEimUserInput.sendKeys(user);
         waits.waitForElementToBeClickableAndClick(searchEimUserButton);
-        // Quick check (1s) whether the processing spinner appears; only wait longer if it actually does.
-        // Avoids blocking the full 10s when search results return instantly and the spinner never shows up.
-        waits.waitForProcessingToFinishOptimized(processingTable, 1, 15);
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(firstUserFromList);
     }
 

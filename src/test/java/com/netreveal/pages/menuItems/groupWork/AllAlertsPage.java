@@ -1043,8 +1043,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         final long totalDuration = endTime - startTime;
         System.out.println("PERF: applyViewClearAndReset - TOTAL took " + totalDuration + " ms");
         System.out.println("PERF: applyViewClearAndReset - BREAKDOWN: step1=" + (step1End - step1Start)
-                         + "ms, step2=" + (step2End - step2Start) + "ms, step3=" + (step3End - step3Start)
-                         + "ms, step4=" + (step4End - step4Start) + "ms");
+                + "ms, step2=" + (step2End - step2Start) + "ms, step3=" + (step3End - step3Start)
+                + "ms, step4=" + (step4End - step4Start) + "ms");
     }
 
     private void setTextField(WebElement element, String value) {
