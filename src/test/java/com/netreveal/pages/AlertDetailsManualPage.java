@@ -1282,7 +1282,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isAppropriateAssignmentPresentInOpenAMLAlertsTab(String assignment) {
         waits.waitForElementVisibility(firstAvailableAlert);
-        String path = "(//td[@class=' ASSIGNED_TO')[contains(text(),'" + assignment + "')])[1]";
+        String path = "(//td[@class=' ASSIGNED_TO'][contains(text(),'" + assignment + "')])[1]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -3099,7 +3099,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(searchEimUserButton);
         // Quick check (1s) whether the processing spinner appears; only wait longer if it actually does.
         // Avoids blocking the full 10s when search results return instantly and the spinner never shows up.
-        waits.waitForProcessingToFinishOptimized(processingTable, 1, 15);
+        // OPTIMIZED: Reduced timeout from 15s to 5s for faster performance
+        waits.waitForProcessingToFinishOptimized(processingTable, 1, 5);
         waits.waitForElementToBeClickableAndClick(firstUserFromList);
     }
 

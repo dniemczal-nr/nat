@@ -959,7 +959,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 // Wait for page to stabilize after view change - OPTIMIZED!
                 long stabilizeStart = System.currentTimeMillis();
                 try {
-                    waits.waitForProcessingToFinishOptimized(processingTable, 1, 30);
+                    waits.waitForProcessingToFinishOptimized(processingTable, 1, 15);
                     long stabilizeEnd = System.currentTimeMillis();
                     System.out.println("PERF: applyViewClearAndReset - STEP 2 stabilization took " + (stabilizeEnd - stabilizeStart) + "ms");
                 } catch (Exception ignored) {
@@ -990,7 +990,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         long step35End;
         try {
             System.out.println("PERF: applyViewClearAndReset - STEP 3.5 (wait for processing after Clear) STARTING...");
-            waits.waitForProcessingToFinishOptimized(processingTable, 1, 30);
+            waits.waitForProcessingToFinishOptimized(processingTable, 1, 15);
             step35End = System.currentTimeMillis();
             System.out.println("PERF: applyViewClearAndReset - STEP 3.5 took " + (step35End - step35Start) + " ms - ✅ Processing finished, dropdown is now clickable");
         } catch (Exception e) {
@@ -1023,9 +1023,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             long processingWaitStart = System.currentTimeMillis();
             try {
                 System.out.println("PERF: applyViewClearAndReset - STEP 4.4 (waitForProcessingToFinish) STARTING...");
-                // Use OPTIMIZED version: quick 1s check if processing appears, then wait max 30s for completion
+                // Use OPTIMIZED version: quick 1s check if processing appears, then wait max 15s for completion
                 // This prevents wasting 10s when table loads quickly and processing indicator never appears
-                waits.waitForProcessingToFinishOptimized(processingTable, 1, 30);
+                // ALSO OPTIMIZED: Reduced timeout from 30s to 15s for faster performance
+                waits.waitForProcessingToFinishOptimized(processingTable, 1, 15);
                 long processingWaitEnd = System.currentTimeMillis();
                 System.out.println("PERF: applyViewClearAndReset - STEP 4.4 (waitForProcessingToFinishOptimized) took " + (processingWaitEnd - processingWaitStart) + " ms");
             } catch (Exception e) {
