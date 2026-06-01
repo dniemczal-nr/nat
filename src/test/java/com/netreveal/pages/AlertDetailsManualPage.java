@@ -3097,10 +3097,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         Select groupDropdown = new Select(inGroupDropdown);
         groupDropdown.selectByVisibleText(group);
         waits.waitForElementToBeClickableAndClick(searchEimUserButton);
-        // Quick check (1s) whether the processing spinner appears; only wait longer if it actually does.
-        // Avoids blocking the full 10s when search results return instantly and the spinner never shows up.
-        // OPTIMIZED: Reduced timeout from 15s to 5s for faster performance
-        waits.waitForProcessingToFinishOptimized(processingTable, 1, 5);
         waits.waitForElementToBeClickableAndClick(firstUserFromList);
     }
 
@@ -3145,9 +3141,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         searchEimUserInput.clear();
         searchEimUserInput.sendKeys(user);
         waits.waitForElementToBeClickableAndClick(searchEimUserButton);
-        // Quick check (1s) whether the processing spinner appears; only wait longer if it actually does.
-        // Avoids blocking the full 10s when search results return instantly and the spinner never shows up.
-        waits.waitForProcessingToFinishOptimized(processingTable, 1, 15);
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(firstUserFromList);
     }
 

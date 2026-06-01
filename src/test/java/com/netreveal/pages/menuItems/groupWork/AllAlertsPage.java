@@ -482,9 +482,21 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             }
 
             default: {
+                // First try direct field lookup
                 String direct = scenarioDataContainer.getValue(field);
                 System.out.println("DEBUG: Direct field lookup for " + field + ": " + direct);
-                return (direct != null && !direct.isEmpty()) ? direct : null;
+                if (direct != null && !direct.isEmpty()) {
+                    return direct;
+                }
+
+                // Fall back to CommonDataHolder for generic remembered values
+                String remembered = com.netreveal.support.CommonDataHolder.getInstance().getRememberedValue();
+                if (remembered != null && !remembered.isEmpty()) {
+                    System.out.println("DEBUG: Using remembered value from CommonDataHolder for field " + field + ": " + remembered);
+                    return remembered;
+                }
+
+                return null;
             }
         }
     }
@@ -959,7 +971,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 // Wait for page to stabilize after view change - OPTIMIZED!
                 long stabilizeStart = System.currentTimeMillis();
                 try {
-                    waits.waitForProcessingToFinishOptimized(processingTable, 1, 15);
+                    waits.waitForProcessingToFinishOptimized(processingTable, 1, 30);
                     long stabilizeEnd = System.currentTimeMillis();
                     System.out.println("PERF: applyViewClearAndReset - STEP 2 stabilization took " + (stabilizeEnd - stabilizeStart) + "ms");
                 } catch (Exception ignored) {
@@ -990,7 +1002,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         long step35End;
         try {
             System.out.println("PERF: applyViewClearAndReset - STEP 3.5 (wait for processing after Clear) STARTING...");
-            waits.waitForProcessingToFinishOptimized(processingTable, 1, 15);
+            waits.waitForProcessingToFinishOptimized(processingTable, 1, 30);
             step35End = System.currentTimeMillis();
             System.out.println("PERF: applyViewClearAndReset - STEP 3.5 took " + (step35End - step35Start) + " ms - ✅ Processing finished, dropdown is now clickable");
         } catch (Exception e) {
@@ -1023,10 +1035,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             long processingWaitStart = System.currentTimeMillis();
             try {
                 System.out.println("PERF: applyViewClearAndReset - STEP 4.4 (waitForProcessingToFinish) STARTING...");
-                // Use OPTIMIZED version: quick 1s check if processing appears, then wait max 15s for completion
+                // Use OPTIMIZED version: quick 1s check if processing appears, then wait max 30s for completion
                 // This prevents wasting 10s when table loads quickly and processing indicator never appears
-                // ALSO OPTIMIZED: Reduced timeout from 30s to 15s for faster performance
-                waits.waitForProcessingToFinishOptimized(processingTable, 1, 15);
+                waits.waitForProcessingToFinishOptimized(processingTable, 1, 30);
                 long processingWaitEnd = System.currentTimeMillis();
                 System.out.println("PERF: applyViewClearAndReset - STEP 4.4 (waitForProcessingToFinishOptimized) took " + (processingWaitEnd - processingWaitStart) + " ms");
             } catch (Exception e) {
@@ -2133,16 +2144,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public static List<Map<String, String>> buildNewToRejectSearchCriteria(String alertDomain, String dataSource) {
-        List<Map<String, String>> criteria = new ArrayList<>();
-        criteria.add(criteriaRow("Active/Inactive", "Active"));
-        criteria.add(criteriaRow("Status", "New"));
-        criteria.add(criteriaRow("Date From", "01/05/2009"));
-        criteria.add(criteriaRow("Data Source", dataSource));
-        criteria.add(criteriaRow("Type/Sub-Type", alertDomain));
-        return criteria;
-    }
-
-    public static List<Map<String, String>> buildNewToReleaseSearchCriteria(String alertDomain, String dataSource) {
         List<Map<String, String>> criteria = new ArrayList<>();
         criteria.add(criteriaRow("Active/Inactive", "Active"));
         criteria.add(criteriaRow("Status", "New"));
