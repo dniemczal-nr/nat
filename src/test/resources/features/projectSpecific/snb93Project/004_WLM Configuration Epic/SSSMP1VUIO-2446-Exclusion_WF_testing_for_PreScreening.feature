@@ -1,11 +1,12 @@
-#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-2043 -Dheadless=false
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-2446 -Dheadless=false
 
 
 @snb_apps_93
 @snb_apps_93_2.3.0
+@snb_apps_93_2.5.0
 @SSSMP1VUIO-2446
-@snb_apps_93_002 #moved for daytime issue solution
-@rt2
+@SSSMP1VUIO-2903
+@snb_apps_93_004
 
 Feature: SSSMP1VUIO-2446 - Exclusion WF testing for PreScreening
 
@@ -81,6 +82,10 @@ Feature: SSSMP1VUIO-2446 - Exclusion WF testing for PreScreening
 
 
     Examples:
-      | XML SOAP Message                                      | Domain       | users                   | Name                    | Check Name                                  | Exclusion List                         | Excluded WatchList Entry ID | Excluded ID Number Field | Excluded ID Number    |
-      | PRESCREENING_AML_EXCLUSION_TESTDATA_SOAP.xml          | AML          | aml_supervisor          | SNB AML Supervisor Test | receiver_AMLRestrictedClientsList_na_020019 | Worldcheck PreScreening Exclusion List | AMLEXRESTRICTIDCRTTT        | ID_NUMBER                | AMLEXIDNUMBERNATBBBB1 |
-      | PRESCREENING_PRESCREENING_EXCLUSION_TESTDATA_SOAP.xml | PreScreening | prescreening_supervisor | Prescreening Supervisor | receiver_OFAC_na_021018                     | Worldcheck PreScreening Exclusion List | 54235                       | ID_NUMBER                | WCEXOFACIDNUMBERNATQ1 |
+      | XML SOAP Message                                      | Domain       | users                   | Name                    | Check Name                                   | Exclusion List                         | Excluded WatchList Entry ID | Excluded ID Number Field | Excluded ID Number       |
+      | PRESCREENING_AML_EXCLUSION_TESTDATA_SOAP.xml          | AML          | aml_supervisor          | SNB AML Supervisor Test | receiver_AMLRestrictedClientsList_na_020019  | Worldcheck PreScreening Exclusion List | AMLEXRESTRICTIDCRTTT        | ID_NUMBER                | AMLEXIDNUMBERNATBBBB1    |
+      | PRESCREENING_PRESCREENING_EXCLUSION_TESTDATA_SOAP.xml | PreScreening | prescreening_supervisor | Prescreening Supervisor | receiver_OFAC_na_021018                      | Worldcheck PreScreening Exclusion List | 54235                       | ID_NUMBER                | WCEXOFACIDNUMBERNATQ1    |
+      | PRESCREENING_EU_EXCLUSION_TESTDATA_SOAP.xml           | PreScreening | prescreening_supervisor | Prescreening Supervisor | requester_EU_na_062302           			| Worldcheck PreScreening Exclusion List | 1573                        | ID_NUMBER                | WCEXOFEUIDNUMBERNATQ1    |
+      | PRESCREENING_SAMOI_EXCLUSION_TESTDATA_SOAP.xml        | PreScreening | prescreening_supervisor | Prescreening Supervisor | requester_SAMOI_na_034057             		| Worldcheck PreScreening Exclusion List | 	755502                     | ID_NUMBER                | WCEXOFSAMOIIDNUMBERNATQ1 |
+      | PRESCREENING_UK_EXCLUSION_TESTDATA_SOAP.xml           | PreScreening | prescreening_supervisor | Prescreening Supervisor | requester_UK_na_062302             			| Worldcheck PreScreening Exclusion List | 1313                        | ID_NUMBER                | WCEXOFUKIDNUMBERNATQ1    |
+      | PRESCREENING_UN_EXCLUSION_TESTDATA_SOAP.xml           | PreScreening | prescreening_supervisor | Prescreening Supervisor | requester_UNLists_na_001010           	  	| Worldcheck PreScreening Exclusion List | 1495                        | ID_NUMBER                | WCEXOFUNIDNUMBERNATQ1    |
