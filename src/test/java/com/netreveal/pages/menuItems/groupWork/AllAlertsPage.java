@@ -482,21 +482,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             }
 
             default: {
-                // First try direct field lookup
                 String direct = scenarioDataContainer.getValue(field);
                 System.out.println("DEBUG: Direct field lookup for " + field + ": " + direct);
-                if (direct != null && !direct.isEmpty()) {
-                    return direct;
-                }
-
-                // Fall back to CommonDataHolder for generic remembered values
-                String remembered = com.netreveal.support.CommonDataHolder.getInstance().getRememberedValue();
-                if (remembered != null && !remembered.isEmpty()) {
-                    System.out.println("DEBUG: Using remembered value from CommonDataHolder for field " + field + ": " + remembered);
-                    return remembered;
-                }
-
-                return null;
+                return (direct != null && !direct.isEmpty()) ? direct : null;
             }
         }
     }
@@ -1055,8 +1043,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         final long totalDuration = endTime - startTime;
         System.out.println("PERF: applyViewClearAndReset - TOTAL took " + totalDuration + " ms");
         System.out.println("PERF: applyViewClearAndReset - BREAKDOWN: step1=" + (step1End - step1Start)
-                         + "ms, step2=" + (step2End - step2Start) + "ms, step3=" + (step3End - step3Start)
-                         + "ms, step4=" + (step4End - step4Start) + "ms");
+                + "ms, step2=" + (step2End - step2Start) + "ms, step3=" + (step3End - step3Start)
+                + "ms, step4=" + (step4End - step4Start) + "ms");
     }
 
     private void setTextField(WebElement element, String value) {
@@ -2144,6 +2132,16 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public static List<Map<String, String>> buildNewToRejectSearchCriteria(String alertDomain, String dataSource) {
+        List<Map<String, String>> criteria = new ArrayList<>();
+        criteria.add(criteriaRow("Active/Inactive", "Active"));
+        criteria.add(criteriaRow("Status", "New"));
+        criteria.add(criteriaRow("Date From", "01/05/2009"));
+        criteria.add(criteriaRow("Data Source", dataSource));
+        criteria.add(criteriaRow("Type/Sub-Type", alertDomain));
+        return criteria;
+    }
+
+    public static List<Map<String, String>> buildNewToReleaseSearchCriteria(String alertDomain, String dataSource) {
         List<Map<String, String>> criteria = new ArrayList<>();
         criteria.add(criteriaRow("Active/Inactive", "Active"));
         criteria.add(criteriaRow("Status", "New"));

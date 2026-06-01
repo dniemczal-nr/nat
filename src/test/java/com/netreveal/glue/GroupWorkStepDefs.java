@@ -318,7 +318,6 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I am clicking on Assign To Me text to assign Case on All Cases Page")
-    @When("^I am clicking on Assign To Me text to assign Case on All Cases Page$")
     public void iAmClickingOnAssignToMeTextToAssignCaseOnAllCasesPage() {
         allCasesPage.assignToMeCase();
     }
@@ -1248,7 +1247,6 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I wait for case to be unlocked on Minor Group Details Page")
-    @When("^I wait for case to be unlocked on Minor Group Details Page$")
     public void iWaitForCaseToBeUnlockedOnMinorGroupDetailsPage() {
         minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
         minorGroupDetailsPage.iWaitForCaseToBeUnlocked();
