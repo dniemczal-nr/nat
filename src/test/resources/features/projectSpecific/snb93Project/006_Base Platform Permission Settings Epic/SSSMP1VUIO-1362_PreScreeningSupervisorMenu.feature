@@ -94,12 +94,12 @@ Feature: SSSML1VUIO-1362-PreScreening Supervisor Menu permissions
     And I filter results by "List Name" column with "UN_LISTS_PRE_SCREEN" value
     And I click on link with text: "UN_LISTS_PRE_SCREEN"
 
-#Check HomePage and Get Next TF Alert
+#Check HomePage and Get Next Alert
     And I am on Main Menu
     And I assert that menu item: "My Work->Home" "is" available
     And I open menu item: "My Work->Home"
     And I am on Main Menu
-    And I assert that menu item: "My Work->Get Next TF Alert" "is" available
+    And I assert that menu item: "My Work->Get Next Alert" "is" available
 
     Examples:
       | users                   |
@@ -111,7 +111,7 @@ Feature: SSSML1VUIO-1362-PreScreening Supervisor Menu permissions
     And I fetch and store all of the menu items available
     Then I compare the actual menu items with expected
     #    | path to menu item | is path expected | is submenu |
-      | My Work->Get Next Alert             | False | False |
+      | My Work->Get Next TF Alert          | False | False |
       | My Work->Get Next SP Alert          | False | False |
       | My Work->My Cases                   | False | False |
       | My Work->My Minor Groups            | False | False |

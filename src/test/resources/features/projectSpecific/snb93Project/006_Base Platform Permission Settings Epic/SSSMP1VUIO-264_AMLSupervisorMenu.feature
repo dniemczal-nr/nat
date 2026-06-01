@@ -94,12 +94,12 @@ Feature: SSSMP1VUIO-264-AML Supervisor Menu permissions
       | AML Monitoring List-MoneyGram           | Generic List   |
       | AML Monitoring List-QuickPay            | Generic List   |
       | AML Restricted Clients List             | Generic List   |
-#Check HomePage and Get Next TF Alert
+#Check HomePage and Get Next Alert
     And I am on Main Menu
     And I assert that menu item: "My Work->Home" "is" available
     And I open menu item: "My Work->Home"
     And I am on Main Menu
-    And I assert that menu item: "My Work->Get Next TF Alert" "is" available
+    And I assert that menu item: "My Work->Get Next Alert" "is" available
     
     Examples:
       | users          |
@@ -108,7 +108,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Menu permissions
   Scenario Outline: Verify if AML Supervisor does not see unpermitted menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
-    And I assert that menu item: "My Work->Get Next Alert" "is not" available
+    And I assert that menu item: "My Work->Get Next TF Alert" "is not" available
     And I open menu item: "My Work->Home"
     And I am on Main Menu
     And I assert that menu item: "My Work->Get Next SP Alert" "is not" available

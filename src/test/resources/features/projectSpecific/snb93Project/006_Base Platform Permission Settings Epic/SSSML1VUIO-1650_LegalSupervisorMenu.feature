@@ -85,12 +85,12 @@ Feature: SSSMP1VUIO-1650-Legal Supervisor Menu permissions
     Then I see the following values in field-value pairs in Lists section
       | Expected Key | Expected Value |
       | Legal List   | Generic List   |
-#Check HomePage and Get Next TF Alert
+#Check HomePage and Get Next Alert
     And I am on Main Menu
     And I assert that menu item: "My Work->Home" "is" available
     And I open menu item: "My Work->Home"
     And I am on Main Menu
-    And I assert that menu item: "My Work->Get Next TF Alert" "is" available
+    And I assert that menu item: "My Work->Get Next Alert" "is" available
     
     Examples:
       | users            |
@@ -99,7 +99,7 @@ Feature: SSSMP1VUIO-1650-Legal Supervisor Menu permissions
   Scenario Outline: Verify if Legal Supervisor does not see unpermitted menu items
     When I log into NetReveal as "<users>"
     And I am on Main Menu
-    And I assert that menu item: "My Work->Get Next Alert" "is not" available
+    And I assert that menu item: "My Work->Get Next TF Alert" "is not" available
     And I open menu item: "My Work->Home"
     And I am on Main Menu
     And I assert that menu item: "My Work->Get Next SP Alert" "is not" available
