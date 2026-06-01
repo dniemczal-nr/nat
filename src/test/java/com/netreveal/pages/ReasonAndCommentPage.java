@@ -133,9 +133,7 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
                     throw new RuntimeException("Action '" + action + "' is not visible on the page.");
                 }
             }
-            By selectedActionLocator = By.xpath(
-                    "//label[contains(text(),'" + selectedActionOnSave + "')]/preceding-sibling::input[@type='radio'][1]"
-            );
+            By selectedActionLocator = By.xpath("//label[contains(text(),'" + selectedActionOnSave + "')]");
             driver.findElement(selectedActionLocator).click();
         } else {
             try {

@@ -659,7 +659,7 @@ public class AlertStepDefs {
         if (isClosedOnValidationRequired) {
             alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
             String actualClosedOn = alertDetailsManualPage.getClosedOnRTM();
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy, HH:mm");
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy, HH:mm:ss");
             ZoneId gmtZone = ZoneId.of("GMT");
             LocalDateTime actualLocalTime = LocalDateTime.parse(actualClosedOn, formatter);
             ZonedDateTime actualTimeGMT = actualLocalTime.atZone(gmtZone);
@@ -670,6 +670,7 @@ public class AlertStepDefs {
                     diffInMinutes <= 1,
                     "Closed On time mismatch. Expected GMT now ±1 min, but was: " + actualClosedOn
             );
+            softAssert.assertAll();
         }
     }
 }
