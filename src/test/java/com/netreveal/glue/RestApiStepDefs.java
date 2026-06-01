@@ -141,6 +141,31 @@ public class RestApiStepDefs {
         }
     }
 
+    @Given("I create {string} alerts for payment screening using caas api with field {string} and value {string}")
+    public void iCreateMultiplePaymentScreeningAlerts(String noOfAlerts, String fieldName, String value) throws IOException {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> paymentIds = scenarioDataContainer.getList("paymentIds");
+        if (paymentIds == null) {
+            paymentIds = new ArrayList<>();
+            for (int i = 0; i < Integer.parseInt(noOfAlerts); i++) {
+                String template = FileUtils.readFileToString(new java.io.File("testFiles/detactionRequest/Wlm_Payment_Screening.txt"), StandardCharsets.UTF_8);
+                String uniqueSuffix = System.currentTimeMillis() + UUID.randomUUID().toString().replace("-", "").substring(0, 4);
+                String requestBody = template.replaceAll("QA3_327", uniqueSuffix);
+                requestBody = requestBody.replace("valueName", value + uniqueSuffix);
+                requestBody = requestBody.replace("fieldName", fieldName);
+                ScenarioDataContainer.getInstance().putValue("requestBody", requestBody);
+                ScenarioDataContainer.getInstance().putValue("paymentId", "VISA_" + uniqueSuffix);
+                iSendPostRequestToCaasApi();
+                iValidateStatusCode("200");
+                iValidatePaymentStatusIsRejected("Payment", "Alert");
+                paymentIds.add("VISA_" + uniqueSuffix);
+            }
+            scenarioDataContainer.putList("paymentIds", paymentIds);
+            scenarioDataContainer.putValue("alertStatus", "Ready");
+            System.out.println(paymentIds);
+        }
+    }
+
     @Given("I prepare request for live monitoring screening detection:")
     public void iPrepareRequestForLiveMonitoringScreeningDetection(DataTable dataTable) throws IOException {
         String requestBody = FileUtils.readFileToString(new java.io.File("testFiles/detactionRequest/Live_Monitoring_Screening.txt"), StandardCharsets.UTF_8);
