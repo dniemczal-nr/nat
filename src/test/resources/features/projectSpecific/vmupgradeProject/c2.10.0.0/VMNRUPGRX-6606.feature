@@ -2,7 +2,7 @@
 
 @VMNRUPGRX-6606
 
-Feature: [VMNRUPGRX-6606] Disc-ref section is having mismatch for 3 fields in caption & for 'Disclosure Date' caption , field formatter is not present in Del08 document
+Feature: [VMNRUPGRX-6606] Disc-ref section is having mismatch for 3 fields in caption & for 'Disclosure Date' caption, field formatter is not present in Del08 document
 
   Background:
     Given I open NetReveal Environment

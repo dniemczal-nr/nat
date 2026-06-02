@@ -2,12 +2,12 @@
 
 @VMNRUPGRX-6624
 
-Feature: [VMNRUPGRX-6624] Cases historical details screen, attachments should have date and time
+Feature: [VMNRUPGRX-6624] Cases historical details screen - attachments should have date and time
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Cases historical details screen, attachments should have date and time
+  Scenario Outline: Cases historical details screen - attachments should have date and time
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     Then I open menu item: "Group Work->Historical Data->Search for Historical Cases"
