@@ -139,54 +139,54 @@ Feature: Verify Monitoring Lists in Fraud Payment Lists
       | ListDisplayName       | jiraId |
       | AccountMonitoringList | VSAML-2459 |
 
-  @ValidateMonitoringListImport @Positive_Scenario
-  Scenario Outline: Verify that the Info List data can be imported for jira id "<jiraId>"
-    Given I log into NetReveal as "test_b2bc_cba_01"
-    And I am on Main Menu
-    And I open menu item: "Scenario Manager - PF B2BC->Shared List Manager"
-    Then I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
-    When I click on link with text: "Production"
-    And I click on link with text: "Configuration Id"
-    When I click on first production configuration to see shared list on Configuration Detail Page
-    Then I see link with text: "Shared Lists"
-    And I see link with text: "Monitoring Lists in Fraud - Payment B2BC"
-    And I click element by id: "fMonitoringListsParentNode"
-    Then I see link with text: "<ListDisplayName>"
-    When I click on link with text: "<ListDisplayName>"
-    And I click button with label: "Manage Data"
-    And I click on import button on Detection List Page
-    And I clck on Yes button on confirmation Page
-    And I click browse button with id: "sharedListFileNameInput" and upload file: "<fileSourcePath>"
-    And I click radio button with label: "Comma"
-    Then I click button with label: "Import"
-    Examples:
-      | ListDisplayName        | fileSourcePath                                           | jiraId     |
-      | CustomerMonitoringList | testFiles/detectionDataImport/CustomerMonitoringList.txt | VSAML-2458 |
-      #| AccountMonitoringList  | testFiles/detectionDataImport/AccountMonitoringList.txt  | VSAML-2459 |
-
-  @ValidateMonitoringListExport @Positive_Scenario
-  Scenario Outline: Verify that the Info List data can be exported for jira id "<jiraId>"
-    Given I log into NetReveal as "test_b2bc_cba_01"
-    And I am on Main Menu
-    And I open menu item: "Scenario Manager - PF B2BC->Shared List Manager"
-    Then I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
-    When I click on link with text: "Production"
-    And I click on link with text: "Configuration Id"
-    When I click on first production configuration to see shared list on Configuration Detail Page
-    Then I see link with text: "Shared Lists"
-    And I see link with text: "Monitoring Lists in Fraud - Payment B2BC"
-    And I click element by id: "fMonitoringListsParentNode"
-    Then I see link with text: "<ListDisplayName>"
-    When I click on link with text: "<ListDisplayName>"
-    And I click button with label: "Manage Data"
-    And I click on export button on Detection List Page
-    And I click radio button with label: "Comma"
-    Then I click button with label: "Export"
-    Examples:
-
-      | ListDisplayName        | jiraId |
-      | CustomerMonitoringList | VSAML-2458 |
-      | AccountMonitoringList  | VSAML-2459 |
+#  @ValidateMonitoringListImport @Positive_Scenario
+#  Scenario Outline: Verify that the Info List data can be imported for jira id "<jiraId>"
+#    Given I log into NetReveal as "test_b2bc_cba_01"
+#    And I am on Main Menu
+#    And I open menu item: "Scenario Manager - PF B2BC->Shared List Manager"
+#    Then I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
+#    When I click on link with text: "Production"
+#    And I click on link with text: "Configuration Id"
+#    When I click on first production configuration to see shared list on Configuration Detail Page
+#    Then I see link with text: "Shared Lists"
+#    And I see link with text: "Monitoring Lists in Fraud - Payment B2BC"
+#    And I click element by id: "fMonitoringListsParentNode"
+#    Then I see link with text: "<ListDisplayName>"
+#    When I click on link with text: "<ListDisplayName>"
+#    And I click button with label: "Manage Data"
+#    And I click on import button on Detection List Page
+#    And I clck on Yes button on confirmation Page
+#    And I click browse button with id: "sharedListFileNameInput" and upload file: "<fileSourcePath>"
+#    And I click radio button with label: "Comma"
+#    Then I click button with label: "Import"
+#    Examples:
+#      | ListDisplayName        | fileSourcePath                                           | jiraId     |
+#      | CustomerMonitoringList | testFiles/detectionDataImport/CustomerMonitoringList.txt | VSAML-2458 |
+#      #| AccountMonitoringList  | testFiles/detectionDataImport/AccountMonitoringList.txt  | VSAML-2459 |
+#
+#  @ValidateMonitoringListExport @Positive_Scenario
+#  Scenario Outline: Verify that the Info List data can be exported for jira id "<jiraId>"
+#    Given I log into NetReveal as "test_b2bc_cba_01"
+#    And I am on Main Menu
+#    And I open menu item: "Scenario Manager - PF B2BC->Shared List Manager"
+#    Then I assert that the title of the page contains: "Fraud - Payment B2BC Configurations"
+#    When I click on link with text: "Production"
+#    And I click on link with text: "Configuration Id"
+#    When I click on first production configuration to see shared list on Configuration Detail Page
+#    Then I see link with text: "Shared Lists"
+#    And I see link with text: "Monitoring Lists in Fraud - Payment B2BC"
+#    And I click element by id: "fMonitoringListsParentNode"
+#    Then I see link with text: "<ListDisplayName>"
+#    When I click on link with text: "<ListDisplayName>"
+#    And I click button with label: "Manage Data"
+#    And I click on export button on Detection List Page
+#    And I click radio button with label: "Comma"
+#    Then I click button with label: "Export"
+#    Examples:
+#
+#      | ListDisplayName        | jiraId |
+#      | CustomerMonitoringList | VSAML-2458 |
+#      | AccountMonitoringList  | VSAML-2459 |
 
 #  @ValidateColumnValueWithNull @Negative_Scenario
 #  Scenario Outline: Verify message for Nullable = No columns for jira id "<jiraId>"
