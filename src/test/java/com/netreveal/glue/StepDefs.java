@@ -230,6 +230,9 @@ public class StepDefs {
             Map<String, String> fieldsValue = dataTable.asMap(String.class, String.class);
             adHocLookupPage.changeProcessingGroupTo(fieldsValue.get("Processing Group"));
             adHocLookupPage.changeDataSourceTo(fieldsValue.get("Data Source"));
+            if (fieldsValue.containsKey("subject_name") && fieldsValue.get("subject_name") != null && !fieldsValue.get("subject_name").trim().isEmpty()) {
+                adHocLookupPage.enterUniqueSubjectName(fieldsValue.get("subject_name"));
+            }
             adHocLookupPage.enterValuesToDataSourceFields(fieldsValue);
             adHocLookupPage.selectStoreAlertOptionAndPerform("Yes");
             adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
@@ -249,11 +252,10 @@ public class StepDefs {
                 adHocLookupPage.openFirstGeneratedAlertPopUp();
                 By locator = By.xpath("//td[contains(@class, 'AlertsListPopUp_AlertIdentifier')]/a");
                 String text = utils.getTextFromElement(locator);
+                adHocLookupPage.closeAlertIdPopUp();
                 if (text != null && !text.isEmpty()) {
-                    adHocLookupPage.closeAlertIdPopUp();
                     return text;
                 }
-                adHocLookupPage.closeAlertIdPopUp();
             } catch (Exception e) {
                 // Alert ID not found, continue retry
             }
@@ -285,21 +287,20 @@ public class StepDefs {
                 Map<String, String> fieldsValue = dataTable.asMap(String.class, String.class);
                 adHocLookupPage.changeProcessingGroupTo(fieldsValue.get("Processing Group"));
                 adHocLookupPage.changeDataSourceTo(fieldsValue.get("Data Source"));
+                adHocLookupPage.enterUniqueSubjectName(fieldsValue.get("subject_name"));
                 adHocLookupPage.enterValuesToDataSourceFields(fieldsValue);
                 adHocLookupPage.selectStoreAlertOptionAndPerform("Yes");
                 adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
                 assertThat(adHocLookupPage.getNumberOfCreatedAlerts()).isGreaterThan(0);
-                adHocLookupPage.openFirstGeneratedAlertPopUp();
-                By locator = By.xpath("//td[contains(@class, 'AlertsListPopUp_AlertIdentifier')]/a");
-                String text = utils.getTextFromElement(locator);
+                String text = getAlertIdWithRetry();
                 adhocAlertIds.add(text);
             }
             scenarioDataContainer.putList("adhocAlertIds", adhocAlertIds);
             System.out.println("adhocAlertIds: " + adhocAlertIds);
             scenarioDataContainer.putValue("alertStatus", "Ready");
             // Added code for closing the alert id popup, so that we can logout
-            By popupContainerCloseButton = By.xpath("//button[@title='Close']");
-            waits.waitForElementToBeClickableAndClick(popupContainerCloseButton);
+            // By popupContainerCloseButton = By.xpath("//button[@title='Close']");
+            // waits.waitForElementToBeClickableAndClick(popupContainerCloseButton);
         }
     }
 
