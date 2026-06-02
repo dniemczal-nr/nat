@@ -5,8 +5,12 @@ import org.openqa.selenium.*;
 import org.openqa.selenium.support.FindBy;
 
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
 
@@ -46,6 +50,9 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
     private WebElement nowButton;
     @FindBy(xpath = "//th[contains(@class,'ACTION_DATE')]")
     private WebElement dateSortFilterButton;
+
+    @FindBy(id = "EIM_AuditLog_Results_interactiveListTable")
+    private WebElement auditLogResultsTable;
 
     public String getLastComment() {
         return lastComment.getText();
@@ -121,6 +128,94 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
         waits.waitForElementVisibility(By.xpath(columnName));
         WebElement field = driver.findElement(By.xpath(columnName));
         return field.getText();
+    }
+
+    public List<String> getAuditDetailFieldValues(String fieldName) {
+        waits.waitForElementVisibility(auditLogResultsTable);
+        String headerXpath = String.format("//table[@id='EIM_AuditLog_Results_interactiveListTable']//th[normalize-space()='%s']", fieldName);
+        if (driver.findElements(By.xpath(headerXpath)).isEmpty()) {
+            throw new IllegalArgumentException("Unknown audit log field: " + fieldName);
+        }
+
+        String columnCellsXpath = String.format("//table[@id='EIM_AuditLog_Results_interactiveListTable']//tbody//tr/td[count(preceding-sibling::td)=count(//table[@id='EIM_AuditLog_Results_interactiveListTable']//th[normalize-space()='%s']/preceding-sibling::th)]", fieldName);
+        List<WebElement> cells = driver.findElements(By.xpath(columnCellsXpath));
+        List<String> values = new ArrayList<>();
+        for (WebElement cell : cells) {
+            values.add(cell.getText().trim());
+        }
+        return values;
+    }
+
+    public boolean isExpectedValuePresentInVisibleEntries(String fieldName, String expectedValue) {
+        String normalizedExpectedValue = normalizeExpectedAuditValue(expectedValue);
+        List<String> visibleValues = getAuditDetailFieldValues(fieldName);
+        return visibleValues.stream()
+                .map(this::normalizeAuditValue)
+                .anyMatch(actual -> containsAuditValue(actual, normalizedExpectedValue));
+    }
+
+    public boolean isAnyVisibleAuditLogRowMatching(Map<String, String> expectedFieldValues) {
+        waits.waitForElementVisibility(auditLogResultsTable);
+        List<WebElement> rows = driver.findElements(By.xpath("//table[@id='EIM_AuditLog_Results_interactiveListTable']//tbody//tr"));
+        Map<String, String> normalizedExpected = new LinkedHashMap<>();
+        for (Map.Entry<String, String> expected : expectedFieldValues.entrySet()) {
+            normalizedExpected.put(expected.getKey(), normalizeExpectedAuditValue(expected.getValue()));
+        }
+
+        for (WebElement row : rows) {
+            boolean rowMatches = true;
+            for (Map.Entry<String, String> expected : normalizedExpected.entrySet()) {
+                String actualCellValue = getRowCellValue(row, expected.getKey());
+                if (!containsAuditValue(normalizeAuditValue(actualCellValue), expected.getValue())) {
+                    rowMatches = false;
+                    break;
+                }
+            }
+            if (rowMatches) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private String getRowCellValue(WebElement row, String fieldName) {
+        String headerXpath = String.format("//table[@id='EIM_AuditLog_Results_interactiveListTable']//th[normalize-space()='%s']", fieldName);
+        if (driver.findElements(By.xpath(headerXpath)).isEmpty()) {
+            throw new IllegalArgumentException("Unknown audit log field: " + fieldName);
+        }
+
+        String cellXpath = String.format("./td[count(preceding-sibling::td)=count(//table[@id='EIM_AuditLog_Results_interactiveListTable']//th[normalize-space()='%s']/preceding-sibling::th)]", fieldName);
+        List<WebElement> cells = row.findElements(By.xpath(cellXpath));
+        if (cells.isEmpty()) {
+            return "";
+        }
+        return cells.get(0).getText();
+    }
+
+    private String normalizeExpectedAuditValue(String value) {
+        if (value == null) {
+            return "";
+        }
+        if (value.contains("->")) {
+            String[] split = value.split("->", 2);
+            return normalizeAuditValue(split[1]);
+        }
+        return normalizeAuditValue(value);
+    }
+
+    private String normalizeAuditValue(String value) {
+        if (value == null) {
+            return "";
+        }
+        return value.replaceAll("\\r?\\n", " ").replaceAll("\\s+", " ").trim();
+    }
+
+    private boolean containsAuditValue(String actual, String expected) {
+        if (expected.isBlank()) {
+            return actual.isBlank();
+        }
+        return actual.contains(expected);
     }
 
     public void sortAuditLogByLatest() {

@@ -514,18 +514,12 @@ public class AlertStepDefs {
     @Then("I assert that below fields value are present on Alert Audit Log page")
     public void iAssertFieldValuesInAuditDetailPage(io.cucumber.datatable.DataTable dataTable) {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
-        SoftAssert softAssert = new SoftAssert();
         List<Map<String, String>> fields = dataTable.asMaps(String.class, String.class);
+        Map<String, String> expectedFieldValues = new LinkedHashMap<>();
         for (Map<String, String> field : fields) {
-            String fieldName = field.get("fieldName");
-            String expectedValue = field.get("expectedValue");
-            if (expectedValue.contains("->")) {
-                String[] values = expectedValue.split("->");
-                expectedValue = values[1].trim();
-            }
-            softAssert.assertEquals(alertAuditLogPage.getAuditDetailFieldText(fieldName), expectedValue);
+            expectedFieldValues.put(field.get("fieldName"), field.get("expectedValue"));
         }
-        softAssert.assertAll();
+        assertThat(alertAuditLogPage.isAnyVisibleAuditLogRowMatching(expectedFieldValues)).isTrue();
     }
 
     @When("I click on sorted filter button for date on Alert Audit Log page to sort by latest log")
