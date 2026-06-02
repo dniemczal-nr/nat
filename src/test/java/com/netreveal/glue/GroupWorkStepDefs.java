@@ -3333,7 +3333,6 @@ public class GroupWorkStepDefs {
             String isCommentReasonRequired = row.get("commentReasonRequired");
             iSelectKeyActionOnAlertDetailsPageForCdd(toStatus);
             iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreenIfRequired("", isCommentReasonRequired);
-            alertDetailsManualPage.clickAuditButton();
         }
     }
 

@@ -2820,6 +2820,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "Rework":
                 keyAction(reworkCddKeyActionButton);
                 break;
+            case "VGSI AMLQ Review":
+                keyAction(vgsiAmlqReviewKeyActionButton);
+                break;
+            case "VGSI AMLQ Pending with Client":
+                keyAction(vgsiAmlqPendingWithClientKeyActionButton);
+                break;
             default:
                 System.out.println("Action not found");
                 break;
