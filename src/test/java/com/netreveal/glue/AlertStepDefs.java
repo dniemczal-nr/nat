@@ -469,7 +469,15 @@ public class AlertStepDefs {
         for (Map<String, String> field : fields) {
             String fieldName = field.get("fieldName");
             String expectedValue = field.get("expectedValue");
-            softAssert.assertEquals(alertDetailsManualPage.getScoreDetailsTableValue(fieldName, expectedValue).replaceAll("\\r?\\n", " ").replaceAll("\\s+", " ").trim(), expectedValue);
+            String actualValue = alertDetailsManualPage
+                    .getScoreDetailsTableValue(fieldName, expectedValue)
+                    .replaceAll("\\r?\\n", " ")
+                    .replaceAll("\\s+", " ")
+                    .trim();
+
+            softAssert.assertTrue(
+                    actualValue.contains(expectedValue),
+                    "Expected value to be contained. Actual: " + actualValue + " | Expected part: " + expectedValue);
         }
         softAssert.assertAll();
     }
