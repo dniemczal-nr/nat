@@ -27,6 +27,7 @@ Feature: Verify negative test cases for Payment Fraud Live Monitoring Alert work
       | Type/Sub-Type     | Fraud - Payment B2BC |
       | Organization Unit | B2BC                 |
     And I am searching for all alerts created today
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I select multiple alerts for mass action on All Alerts Page
 
   @Outline_PfLmNegativeMass1
@@ -40,10 +41,12 @@ Feature: Verify negative test cases for Payment Fraud Live Monitoring Alert work
     When I click appropriate Mass Action for "B2BC" and "FRAUD - PAYMENT" on All Alerts
     And I enter Mass Action details "In Process Mass" "Other" and "Test Comment Ready To In Process Mass" on All Alerts
     Then I assert that Alert statuses are "In Process" on All Alerts Page after Mass Action for Payment Fraud
+    And I clear filters from Matching Alerts table on All Alerts Page
     When I select multiple alerts for mass action on All Alerts Page
     And I click appropriate Mass Action for "B2BC" and "FRAUD - PAYMENT" on All Alerts
     And I enter Mass Action details "RFI Raised Mass" "Information Required" and "Test Comment In Process To RFI Raised Mass" on All Alerts
     Then I assert that Alert statuses are "RFI Raised" on All Alerts Page after Mass Action for Payment Fraud
+    And I clear filters from Matching Alerts table on All Alerts Page
     When I select multiple alerts for mass action on All Alerts Page
     When I click appropriate Mass Action for "B2BC" and "FILTERING TRANSACTIONS" on All Alerts
     And I enter Mass Action details "2nd Level Review Mass" "Potential Match" and "Test Comment Negative" on All Alerts

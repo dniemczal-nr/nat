@@ -17,6 +17,7 @@ Feature: Verify negative test cases for WLM Payment Screening Alert workflow wit
       | Type/Sub-Type     | Transaction Filtering |
       | Organization Unit | B2BC                  |
     And I am searching for all alerts created today
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I select multiple alerts for mass action on All Alerts Page
 
   @Outline_WlmPsMass6

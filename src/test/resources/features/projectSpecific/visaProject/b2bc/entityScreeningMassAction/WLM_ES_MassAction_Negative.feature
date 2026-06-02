@@ -25,6 +25,7 @@ Feature: Verify negative test cases for WLM Entity Screening Alert workflow with
       | Type/Sub-Type     | Sanctions & PEP |
       | Organization Unit | B2BC            |
     And I am searching for all alerts created today
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I select multiple Alerts raised by Mass Action on All Alerts
 
   @Outline_WlmEsMass4
@@ -38,10 +39,12 @@ Feature: Verify negative test cases for WLM Entity Screening Alert workflow with
     And I enter Mass Action details "2nd Level Review Mass" "Match on Name or alias/es and Country, Party name is a suspected potential match to a sanctions list. Escalating alert for further review." and "Test Ready To 2nd Level Review Comment" on All Alerts
     Then I assert that Alert statuses are "2nd Level Review" on All Alerts Page after Mass Action
     When I navigate and attach document to alerts for mass action if document attach is required "true"
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I select multiple Alerts raised by Mass Action on All Alerts
     And I click appropriate Mass Action for "B2BC" and "SANCTIONS AND PEP" on All Alerts
     And I enter Mass Action details "Enhanced Due Diligence Mass" "Match, Enhanced Due Diligence needed" and "Test 2nd Level Review To Enhanced Due Diligence Comment" on All Alerts
     Then I assert that Alert statuses are "Enhanced Due Diligence" on All Alerts Page after Mass Action
+    And I clear filters from Matching Alerts table on All Alerts Page
     When I select multiple Alerts raised by Mass Action on All Alerts
     And I click appropriate Mass Action for "B2BC" and "FILTERING TRANSACTIONS" on All Alerts
     And I enter Mass Action details "2nd Level Review Mass" "Potential Match" and "Test Comment" on All Alerts

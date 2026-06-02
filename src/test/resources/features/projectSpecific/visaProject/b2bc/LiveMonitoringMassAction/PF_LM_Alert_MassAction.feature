@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@Visa_Regression @Visa_WFA_PF_LM @Visa_WFA_MASS @Visa_B2BC @Visa_PF_LM_Alert_MassAction @Visa_Workflows
+@Visa_Regression @Visa_WFA_PF_LM @Visa_WFA_MASS @Visa_B2BC @Visa_PF_LM_Alert_MassAction @Visa_Workflows @Amit_123
 Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions
 
   Background:
@@ -37,6 +37,7 @@ Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions
       | Type/Sub-Type     | Fraud - Payment B2BC |
       | Organization Unit | B2BC                 |
     And I am searching for all alerts created today
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I select multiple alerts for mass action on All Alerts Page
     And I click appropriate Mass Action for "<Organization>" and "<Alert Type>" on All Alerts
     And I enter Mass Action details "<Action>" "<Reason>" and "<Comment>" on All Alerts
@@ -60,6 +61,7 @@ Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions
       | Type/Sub-Type     | Fraud - Payment B2BC |
       | Organization Unit | B2BC                 |
     And I am searching for all alerts created today
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I select multiple alerts for mass action on All Alerts Page
     And I click appropriate Mass Action for "<Organization>" and "<Alert Type>" on All Alerts
     And I enter Mass Action details "<Action>" "<Reason>" and "<Comment>" on All Alerts
@@ -81,6 +83,7 @@ Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions
       | Type/Sub-Type     | Fraud - Payment B2BC |
       | Organization Unit | B2BC                 |
     And I am searching for all alerts created today
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I select multiple alerts for mass action on All Alerts Page
     And I click appropriate Mass Action for "<Organization>" and "<Alert Type>" on All Alerts
     And I enter Mass Action details "<Action>" "<Reason>" and "<Comment>" on All Alerts
