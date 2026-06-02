@@ -3573,6 +3573,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void expandPeopleAndDatesIfCollapsed() {
         if (peopleAndDatesSection.getAttribute("class").contains("collapsed")) {
             peopleAndDatesSection.click();
+            waits.waitForElementVisibility(assignedToUserRTM);
         }
     }
 
