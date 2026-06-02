@@ -10,7 +10,7 @@ Feature: [VMNRUPGRX-6624] Cases historical details screen, attachments should ha
   Scenario Outline: Cases historical details screen, attachments should have date and time
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I open menu item: "Group Work->Historical Data->Search for Historical Cases"
+    Then I open menu item: "Group Work->Historical Data->Search for Historical Cases"
     And I enter value: "C%" to text field with Id: "VMRO_EIM_HistCasesSearch__VMRO_EIM_HistCasesSearch_CaseIdentifier"
     And I click button with label: "Submit"
     And I wait here for: "3" seconds

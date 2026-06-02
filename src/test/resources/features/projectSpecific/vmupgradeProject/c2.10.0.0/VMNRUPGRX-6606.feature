@@ -12,7 +12,7 @@ Feature: [VMNRUPGRX-6606] Disc-ref section is having mismatch for 3 fields in ca
     And I am on Main Menu
     And I open menu item: "Group Work->Historical Data->Search for Historical Cases"
     When I enter value: "C%" to text field with Id: "VMRO_EIM_HistCasesSearch__VMRO_EIM_HistCasesSearch_CaseIdentifier"
-    And I click button with label: "Submit"
+    Then I click button with label: "Submit"
     And I wait here for: "3" seconds
     Then I see section with name: "Matching Cases"
     And I click on element with XPath: "//tr[td[contains(@class,'STATUS') and normalize-space()='Disclosure In Progress']]//td[contains(@class,'CASE_IDENTIFIER')]//a"
