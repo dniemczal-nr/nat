@@ -13,7 +13,7 @@ Feature: Validate Detection for WLM B2BC Entity Screening Tests
     Then I validate status code is "200"
     And I assert that status for alert type "Entity" is "Alert" in response
     And I open NetReveal Environment
-    And I log into NetReveal as "test_b2bc_sm_02"
+    And I log into NetReveal as "test_b2bc_sa_01"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
