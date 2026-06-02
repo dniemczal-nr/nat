@@ -532,6 +532,7 @@ public class AlertStepDefs {
     public void iClickOnDateSortFilterToSortLogsByLatestEntry() {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
         alertAuditLogPage.sortAuditLogByLatest();
+        utils.waitForTableProcessingToFinish();
     }
 
     @Then("^I validate that the following tabs are displayed on Payment Details page:$")

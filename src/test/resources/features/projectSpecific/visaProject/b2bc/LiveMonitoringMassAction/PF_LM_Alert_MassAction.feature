@@ -37,6 +37,7 @@ Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions
       | Type/Sub-Type     | Fraud - Payment B2BC |
       | Organization Unit | B2BC                 |
     And I am searching for all alerts created today
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I select multiple alerts for mass action on All Alerts Page
     And I click appropriate Mass Action for "<Organization>" and "<Alert Type>" on All Alerts
     And I enter Mass Action details "<Action>" "<Reason>" and "<Comment>" on All Alerts
@@ -60,6 +61,7 @@ Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions
       | Type/Sub-Type     | Fraud - Payment B2BC |
       | Organization Unit | B2BC                 |
     And I am searching for all alerts created today
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I select multiple alerts for mass action on All Alerts Page
     And I click appropriate Mass Action for "<Organization>" and "<Alert Type>" on All Alerts
     And I enter Mass Action details "<Action>" "<Reason>" and "<Comment>" on All Alerts
@@ -81,6 +83,7 @@ Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions
       | Type/Sub-Type     | Fraud - Payment B2BC |
       | Organization Unit | B2BC                 |
     And I am searching for all alerts created today
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I select multiple alerts for mass action on All Alerts Page
     And I click appropriate Mass Action for "<Organization>" and "<Alert Type>" on All Alerts
     And I enter Mass Action details "<Action>" "<Reason>" and "<Comment>" on All Alerts

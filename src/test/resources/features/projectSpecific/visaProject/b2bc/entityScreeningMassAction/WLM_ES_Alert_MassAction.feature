@@ -28,7 +28,9 @@ Feature: Verify WLM Entity Screening Alert workflow with Mass Actions
       | Type/Sub-Type     | Sanctions & PEP |
       | Organization Unit | <Organization>  |
     And I am searching for all alerts created today
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I navigate and attach document to alerts for mass action if document attach is required "<Is Document Required>"
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I select multiple Alerts raised by Mass Action on All Alerts
     And I click appropriate Mass Action for "<Organization>" and "<Alert Type>" on All Alerts
     And I enter Mass Action details "<Action>" "<Reason>" and "<Comment>" on All Alerts
@@ -66,7 +68,9 @@ Feature: Verify WLM Entity Screening Alert workflow with Mass Actions
       | Type/Sub-Type     | Sanctions & PEP |
       | Organization Unit | <Organization>  |
     And I am searching for all alerts created today
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I navigate and attach document to alerts for mass action if document attach is required "<Is Document Required>"
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I select multiple Alerts raised by Mass Action on All Alerts
     And I click appropriate Mass Action for "<Organization>" and "<Alert Type>" on All Alerts
     And I enter Mass Action details "<Action>" "<Reason>" and "<Comment>" on All Alerts

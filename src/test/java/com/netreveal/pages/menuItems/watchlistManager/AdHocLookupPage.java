@@ -10,6 +10,7 @@ import org.openqa.selenium.support.FindBy;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 public class AdHocLookupPage extends CommonNetRevealPage<AdHocLookupPage> {
@@ -67,7 +68,7 @@ public class AdHocLookupPage extends CommonNetRevealPage<AdHocLookupPage> {
         By xpath;
         for (Map.Entry<String, String> entry : map.entrySet()) {
             String key = entry.getKey();
-            if (!key.equals("field")) {
+            if (!key.equals("field") && !key.equals("subject_name")) {
                 if (key.equals("Processing Group"))
                 {
                     key = "PG_ID";
@@ -203,5 +204,14 @@ public class AdHocLookupPage extends CommonNetRevealPage<AdHocLookupPage> {
 
     public void closeAlertIdPopUp() {
         waits.waitForElementToBeClickableAndClick(closeButtonOnAlertIdPopup);
+    }
+
+    public void enterUniqueSubjectName(String baseSubjectName) {
+        String uniqueSuffix = System.currentTimeMillis() + UUID.randomUUID().toString().replace("-", "").substring(0, 4);
+        String uniqueSubjectName = baseSubjectName + uniqueSuffix;
+        WebElement subjectField = dataSourceFieldsSection.findElement(By.xpath(".//input[@name='subject_name']"));
+        utils.fillTextField(subjectField, uniqueSubjectName);
+        scenarioDataContainer.putValue("uniqueSubjectName", uniqueSubjectName);
+        System.out.println("Generated unique subject name: " + uniqueSubjectName);
     }
 }
