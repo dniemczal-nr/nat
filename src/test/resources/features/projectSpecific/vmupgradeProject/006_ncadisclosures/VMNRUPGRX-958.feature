@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-958
 @ncadisclosures_regression2
+@ncadisclosures_regression_set_03
 @full_regression
 
 Feature: [VMNRUPGRX-958] - 2 New NCA Disclosure ->2.2.8.6.Supervisory Body

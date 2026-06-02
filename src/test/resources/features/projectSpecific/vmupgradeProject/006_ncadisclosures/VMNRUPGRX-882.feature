@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-882
 @ncadisclosures_regression2
+@ncadisclosures_regression_set_01
 @full_regression
 
 Feature: [VMNRUPGRX-882] - New NCA Disclosure -> 2.1 Reporting Source section

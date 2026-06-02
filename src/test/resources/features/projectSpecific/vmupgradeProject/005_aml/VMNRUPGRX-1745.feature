@@ -60,6 +60,7 @@ Feature: [VMNRUPGRX-1745] Alert with Closed Suspicious / Non-suspicious status >
     And I click button with label: "Save"
     Then I should see message: "CFG-20009 - Workflow action completed."
     And I assert that Alert status is "Triage"
+    And I logout
 
     Examples:
       | user  |

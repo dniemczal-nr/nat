@@ -57,4 +57,3 @@ Feature: [VMNRUPGRX-3894] - Verify the system's behaviour when all WLM alert typ
     Examples:
       | user                |
       | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |

@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3379
 @ncadisclosures_regression
+@ncadisclosures_regression_set_07
 @full_regression
 
 Feature: [VMNRUPGRX-3379] - Disclosure Step 5 Defense section is displaying for the validated disclosure.

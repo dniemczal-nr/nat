@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-5478
 @ncadisclosures_regression
+@ncadisclosures_regression_set_07
 @full_regression
 
 Feature: [VMNRUPGRX-5478] Disclosures: Move Disclosure into DAML Declined - Asset Restriction status

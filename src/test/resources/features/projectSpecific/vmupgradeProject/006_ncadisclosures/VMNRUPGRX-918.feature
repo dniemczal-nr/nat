@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-918
 @ncadisclosures_regression2
+@ncadisclosures_regression_set_02
 @full_regression
 
 Feature: [VMNRUPGRX-918]12.AML Suspicious Activity Investigations->12.4. Creating AML Suspicious Activity Cases

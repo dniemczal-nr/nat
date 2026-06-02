@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-965
 @ncadisclosures_regression2
+@ncadisclosures_regression_set_03
 @full_regression
 
 Feature: [VMNRUPGRX-965] - Case Details - Content - Disclosures

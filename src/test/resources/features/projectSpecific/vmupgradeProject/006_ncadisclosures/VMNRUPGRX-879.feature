@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-879
 @ncadisclosures_regression2
+@ncadisclosures_regression_set_01
 @full_regression
 
 Feature: [VMNRUPGRX-879] - Disclosures: Move Disclosure into Rework required status

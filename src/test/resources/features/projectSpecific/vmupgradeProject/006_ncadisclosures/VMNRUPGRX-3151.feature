@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3151
 @ncadisclosures_regression
+@ncadisclosures_regression_set_06
 @full_regression
 
 Feature: [VMNRUPGRX-3151] In Application, action name 'Enter Moratorium' in not as per the del document

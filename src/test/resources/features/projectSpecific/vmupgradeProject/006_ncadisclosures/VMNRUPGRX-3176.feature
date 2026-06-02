@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3176
 @ncadisclosures_regression
+@ncadisclosures_regression_set_06
 @full_regression
 
 Feature: [VMNRUPGRX-3176] Group Work -> All Disclosures -> Click Update Moratorium Response -> Moratorium Response Dropdown has DAML declined - Asset Restriction Instead of DAML Declined

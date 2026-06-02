@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-901
 @ncadisclosures_regression2
+@ncadisclosures_regression_set_01
 @full_regression
 
 Feature: [VMNRUPGRX-901] NCA Disclosure-DAML : NCA Failure- Re-Send - Submitted

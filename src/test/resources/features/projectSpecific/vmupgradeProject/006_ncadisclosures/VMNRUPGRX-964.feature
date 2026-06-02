@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-964
 @ncadisclosures_regression2
+@ncadisclosures_regression_set_03
 @full_regression
 
 Feature: [VMNRUPGRX-964] - 9.Disclosures in Associated Party Details screen->9.1	Overview: Disclosures

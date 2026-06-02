@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-925
 @ncadisclosures_regression
+@ncadisclosures_regression_set_02
 @full_regression
 
 Feature: [VMNRUPGRX-925] - 2.3 Subject Accounts & Transactions Section -> 2.3.2 Editing and validating accounts

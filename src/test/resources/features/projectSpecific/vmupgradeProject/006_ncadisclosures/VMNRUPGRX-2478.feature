@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-2478
 @ncadisclosures_regression2
+@ncadisclosures_regression_set_04
 @full_regression
 
 Feature: [VMNRUPGRX-2478] - NCA Disclosures: Multiple Transactions with same Counterparty can cause issues with adding/deleting from Disclosure

@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-894
 @ncadisclosures_regression2
+@ncadisclosures_regression_set_01
 @full_regression
 
 Feature: [VMNRUPGRX-894] - Group Work: Disclosures Home: My Disclosures Pending Approval

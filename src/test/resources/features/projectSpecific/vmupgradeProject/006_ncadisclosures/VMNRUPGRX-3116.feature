@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3116
 @ncadisclosures_regression
+@ncadisclosures_regression_set_06
 @full_regression
 
 Feature: [VMNRUPGRX-3116] Group Work >> All Disclosures / Disclosure Home -Pending Approval - Case name is not updating in Case Name column

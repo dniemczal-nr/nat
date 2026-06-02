@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-3109
 @ncadisclosures_regression
+@ncadisclosures_regression_set_05
 @full_regression
 
 Feature: [VMNRUPGRX-3109] - Group Work -> All Disclosures -> Under View -> Click on Audit log -> Able to see some backend options in Action LOV

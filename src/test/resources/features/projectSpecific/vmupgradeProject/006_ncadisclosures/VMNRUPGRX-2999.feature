@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-2999
 @ncadisclosures_regression
+@ncadisclosures_regression_set_05
 @full_regression
 
 Feature: [VMNRUPGRX-2999] - Disclosure -> Accounts & Transactions -> Account Details -> As per the Condition (c) , Account number and customer reference number both should be displayed then able to validate but as per del 10 to prepopulate both cannot be validated at once

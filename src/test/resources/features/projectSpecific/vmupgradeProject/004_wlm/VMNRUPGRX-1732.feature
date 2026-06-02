@@ -9,13 +9,13 @@ Feature: [VMNRUPGRX-1732] - Adding of any documents in WLM alerts screen in docu
   Background:
     Given I open NetReveal Environment
 
-    Scenario Outline: Check if specified elements in popup are displayed
+  Scenario Outline: Check if specified elements in popup are displayed
     When I log into NetReveal as "<user>"
     And I wait for end of the processing
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Watch List Manager" on All Alerts Page
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
+    Then I assert that I am on the "Watch List Manager" screen on All Alerts Page
+    When I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                | value      |
       | Created Between/From | 01/01/2015 |
       | Active/Inactive      | Active     |
@@ -62,5 +62,5 @@ Feature: [VMNRUPGRX-1732] - Adding of any documents in WLM alerts screen in docu
     And I logout
 
     Examples:
-      | user                |
-      | test_lpe_inv        |
+      | user         |
+      | test_lpe_inv |

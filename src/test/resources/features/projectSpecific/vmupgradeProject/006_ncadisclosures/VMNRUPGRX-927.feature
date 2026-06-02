@@ -2,6 +2,7 @@
 
 @VMNRUPGRX-927
 @ncadisclosures_regression2
+@ncadisclosures_regression_set_02
 @full_regression
 
 Feature: [VMNRUPGRX-927] - New NCA Disclosure ->2.4 Reporting Details and Reasons Section

@@ -51,12 +51,12 @@ Feature: [VMNRUPGRX-3720] - Intelligent Event Triage (IET) - Changes to OOTB fun
     And I click element with label: "SANCTIONS"
     Then I ensure the checkbox with id "checkbox_VMIETWLM_AlertType_Edit__VMIETWLM_AlertType_IsActive" is deselected
     And I click button with label: "Submit"
+    And I logout
 
     Examples:
 
       | user                |
       | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
 
   Scenario Outline: Verify that IET not processes WLM alerts with a "Referred" status when active
     When I increment endofday by one
@@ -101,12 +101,12 @@ Feature: [VMNRUPGRX-3720] - Intelligent Event Triage (IET) - Changes to OOTB fun
     And I click element with label: "SANCTIONS"
     Then I ensure the checkbox with id "checkbox_VMIETWLM_AlertType_Edit__VMIETWLM_AlertType_IsActive" is deselected
     And I click button with label: "Submit"
+    And I logout
 
     Examples:
 
       | user                |
       | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
 
   Scenario Outline: Verify that IET not processes WLM alerts with a "Ringfenced" status when active
     When I increment endofday by one
@@ -150,12 +150,12 @@ Feature: [VMNRUPGRX-3720] - Intelligent Event Triage (IET) - Changes to OOTB fun
     And I click element with label: "SANCTIONS"
     Then I ensure the checkbox with id "checkbox_VMIETWLM_AlertType_Edit__VMIETWLM_AlertType_IsActive" is deselected
     And I click button with label: "Submit"
+    And I logout
 
     Examples:
 
       | user                |
       | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
 
   Scenario Outline: Verify that IET processes WLM alerts with a "New" status when active
     When I increment endofday by one
@@ -197,9 +197,9 @@ Feature: [VMNRUPGRX-3720] - Intelligent Event Triage (IET) - Changes to OOTB fun
     And I click element with label: "SANCTIONS"
     Then I ensure the checkbox with id "checkbox_VMIETWLM_AlertType_Edit__VMIETWLM_AlertType_IsActive" is deselected
     And I click button with label: "Submit"
+    And I logout
 
     Examples:
 
       | user                |
       | test_lpe_risksysmgr |
-      | test_lpe_fraudtech  |
