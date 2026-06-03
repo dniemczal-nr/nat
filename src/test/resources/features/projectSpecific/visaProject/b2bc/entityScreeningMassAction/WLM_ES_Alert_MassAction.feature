@@ -6,35 +6,34 @@ Feature: Verify WLM Entity Screening Alert workflow with Mass Actions
   Background:
     Given I open NetReveal Environment
 
-  @Outline_WlmEsMass1
+  @Outline_WlmEsMass1   @122
   Scenario Outline: <Jira Id> Verify Alert workflow mass action from "<From Status>" to "<To Status>"
-    Given I log into NetReveal as "test_b2bc_cba_01"
-    When I perform the complete alert creation for "2" alerts using adhoc lookup with the following fields:
-      | field                 | value                |
-      | Processing Group      | WLM Processing Group |
-      | Data Source           | EntityB2BC           |
-      | delta_record_flag     | Y                    |
-      | sanctionscheckenabled | Y                    |
-      | screeningchannel      | RT                   |
-      | screeningtype         | U                    |
-      | subject_name          | Shahabuddin DELAWAR  |
-    And I am logging out
+    Given  I create "2" alerts for entity screening using caas api
+      | fieldName        | expectedValue    |
+      | inputName        | JAVEDAN MEHR TOO |
+      | inputCountry     | ZZ               |
+      | inputNationality | ZZ               |
+      | inputIdNumber    | 1000000000       |
+      | inputEntityType  | UltimateDebtor   |
+    And I open NetReveal Environment
     And I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I get alert id's for alerts created by caas api for WLM
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria in Generic view on All Alerts:
-      | field             | value           |
-      | Type/Sub-Type     | Sanctions & PEP |
-      | Organization Unit | <Organization>  |
+      | field             | value                 |
+      | Type/Sub-Type     | Sanctions & PEP       |
+      | Organization Unit | <Organization>        |
     And I am searching for all alerts created today
     And I clear filters from Matching Alerts table on All Alerts Page
-    And I navigate and attach document to alerts for mass action if document attach is required "<Is Document Required>"
+    And I navigate and attach document to alerts for mass action on WLM Payment Screening if document attach is required "<Is Document Required>"
     And I clear filters from Matching Alerts table on All Alerts Page
-    And I select multiple Alerts raised by Mass Action on All Alerts
+    And I select multiple alerts for mass action on All Alerts Page
     And I click appropriate Mass Action for "<Organization>" and "<Alert Type>" on All Alerts
     And I enter Mass Action details "<Action>" "<Reason>" and "<Comment>" on All Alerts
-    Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action
+    Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action on CaaS alerts
 
     Examples:
       | Jira Id    | User            | From Status            | To Status               | Organization | Alert Type        | Action                       | Reason                                                                                                                                     | Comment      | Is Document Required |
@@ -48,33 +47,32 @@ Feature: Verify WLM Entity Screening Alert workflow with Mass Actions
 
   @Outline_WlmEsMass2
   Scenario Outline: <Jira Id> Verify Alert workflow mass action from "<From Status>" to "<To Status>"
-    Given I log into NetReveal as "test_b2bc_cba_01"
-    When I perform the complete alert creation for "2" alerts using adhoc lookup with the following fields:
-      | field                 | value                |
-      | Processing Group      | WLM Processing Group |
-      | Data Source           | EntityB2BC           |
-      | delta_record_flag     | Y                    |
-      | sanctionscheckenabled | Y                    |
-      | screeningchannel      | RT                   |
-      | screeningtype         | U                    |
-      | subject_name          | Shahabuddin DELAWAR  |
-    And I am logging out
+    Given  I create "2" alerts for entity screening using caas api
+      | fieldName        | expectedValue    |
+      | inputName        | JAVEDAN MEHR TOO |
+      | inputCountry     | ZZ               |
+      | inputNationality | ZZ               |
+      | inputIdNumber    | 1000000000       |
+      | inputEntityType  | UltimateDebtor   |
+    And I open NetReveal Environment
     And I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I get alert id's for alerts created by caas api for WLM
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria in Generic view on All Alerts:
-      | field             | value           |
-      | Type/Sub-Type     | Sanctions & PEP |
-      | Organization Unit | <Organization>  |
+      | field             | value                 |
+      | Type/Sub-Type     | Sanctions & PEP       |
+      | Organization Unit | <Organization>        |
     And I am searching for all alerts created today
     And I clear filters from Matching Alerts table on All Alerts Page
-    And I navigate and attach document to alerts for mass action if document attach is required "<Is Document Required>"
+    And I navigate and attach document to alerts for mass action on WLM Payment Screening if document attach is required "<Is Document Required>"
     And I clear filters from Matching Alerts table on All Alerts Page
-    And I select multiple Alerts raised by Mass Action on All Alerts
+    And I select multiple alerts for mass action on All Alerts Page
     And I click appropriate Mass Action for "<Organization>" and "<Alert Type>" on All Alerts
     And I enter Mass Action details "<Action>" "<Reason>" and "<Comment>" on All Alerts
-    Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action
+    Then I assert that Alert statuses are "<To Status>" on All Alerts Page after Mass Action on CaaS alerts
 
     Examples:
       | Jira Id    | User            | From Status            | To Status               | Organization | Alert Type        | Action                       | Reason                               | Comment      | Is Document Required |
