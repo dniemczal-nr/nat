@@ -8,7 +8,6 @@
 @snb_apps_93_002 #moved for daytime issue solution
 @rt2
 @SSSMP1VUIO-2903
-@snb_apps_93_004
 
 Feature: SSSMP1VUIO-2446 - Exclusion WF testing for PreScreening
 
