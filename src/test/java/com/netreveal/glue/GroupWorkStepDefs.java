@@ -3358,4 +3358,11 @@ public class GroupWorkStepDefs {
 
     }
 
+    @When("I navigate and attach document to alerts for mass action on WLM Entity Screening if document attach is required {string}")
+    public void iAttachDocumentForMassActionOnEntityScreening(String isDocumentAttach) {
+        if (isDocumentAttach.equalsIgnoreCase("true")) {
+            attachDocumentForMassGeneric("alertIds", "Documents", "WLM");
+        }
+    }
+
 }
