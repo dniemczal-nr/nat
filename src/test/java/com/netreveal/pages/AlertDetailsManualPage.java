@@ -997,6 +997,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[text()='VGSI AMLQ Pending with Client']")
     private WebElement vgsiAmlqPendingWithClientKeyActionButton;
 
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[text()='AMLQ Uploaded']")
+    private WebElement amlqUploadedKeyActionButton;
+
     @FindBy(xpath = "//table[@id='EIM_AuditLog_Results_interactiveListTable']//tbody//tr")
     private List<WebElement> allAuditRows;
 
@@ -2826,6 +2829,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "VGSI AMLQ Pending with Client":
                 keyAction(vgsiAmlqPendingWithClientKeyActionButton);
                 break;
+            case "AMLQ Upload":
+                keyAction(amlqUploadedKeyActionButton);
+                break;
             default:
                 System.out.println("Action not found");
                 break;
@@ -3612,6 +3618,17 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public List<WebElement> getAuditRows() {
         waits.waitForElementVisibility(allAuditRows.get(0));
         return allAuditRows;
+    }
+
+    public void uploadOnboardingPdfFile() {
+        String fileName = "VBC_AMLQ_GoodPDF_Editable.pdf";
+        String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
+        scenarioDataContainer.putValue("OnboardingComment", uniqueText);
+        File file = new File(Config.getOnboardingPDFFilesFolderPath() + File.separator + fileName);
+        attachedDocumentComment.sendKeys(uniqueText);
+        WebElement dropArea = driver.findElement(By.xpath("//div[contains(@id,'drag')]"));
+        waits.waitForElementVisibility((By.xpath("//div[contains(@id,'drag')]")));
+        Utils.dropFileInDragAndDropField(file, dropArea, 0, 0);
     }
 
 }

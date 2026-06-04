@@ -3365,6 +3365,15 @@ public class GroupWorkStepDefs {
         }
     }
 
+    @When("I perform the pdf upload action on cdd alert details page for the following status transition:")
+    public void performPdfUploadActions() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        iSelectKeyActionOnAlertDetailsPageForCdd("AMLQ Upload");
+        alertDetailsManualPage.uploadOnboardingPdfFile();
+        alertDetailsManualPage.clickSave();
+
+    }
+
     @When("^I am providing and submitting a search criteria on All Alerts for RTM Alerts:$")
     public void iAmProvidingAndSubmittingASearchCriteriaOnAllAlertsForRTM(DataTable dataTable) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
