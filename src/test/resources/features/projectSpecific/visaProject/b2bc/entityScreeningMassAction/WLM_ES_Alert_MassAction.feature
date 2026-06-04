@@ -6,7 +6,7 @@ Feature: Verify WLM Entity Screening Alert workflow with Mass Actions
   Background:
     Given I open NetReveal Environment
 
-  @Outline_WlmEsMass1   @122
+  @Outline_WlmEsMass1
   Scenario Outline: <Jira Id> Verify Alert workflow mass action from "<From Status>" to "<To Status>"
     Given  I create "2" alerts for entity screening using caas api
       | fieldName        | expectedValue    |
@@ -28,7 +28,7 @@ Feature: Verify WLM Entity Screening Alert workflow with Mass Actions
       | Organization Unit | <Organization>        |
     And I am searching for all alerts created today
     And I clear filters from Matching Alerts table on All Alerts Page
-    And I navigate and attach document to alerts for mass action on WLM Payment Screening if document attach is required "<Is Document Required>"
+    And I navigate and attach document to alerts for mass action on WLM Entity Screening if document attach is required "<Is Document Required>"
     And I clear filters from Matching Alerts table on All Alerts Page
     And I select multiple alerts for mass action on All Alerts Page
     And I click appropriate Mass Action for "<Organization>" and "<Alert Type>" on All Alerts
@@ -67,7 +67,7 @@ Feature: Verify WLM Entity Screening Alert workflow with Mass Actions
       | Organization Unit | <Organization>        |
     And I am searching for all alerts created today
     And I clear filters from Matching Alerts table on All Alerts Page
-    And I navigate and attach document to alerts for mass action on WLM Payment Screening if document attach is required "<Is Document Required>"
+    And I navigate and attach document to alerts for mass action on WLM Entity Screening if document attach is required "<Is Document Required>"
     And I clear filters from Matching Alerts table on All Alerts Page
     And I select multiple alerts for mass action on All Alerts Page
     And I click appropriate Mass Action for "<Organization>" and "<Alert Type>" on All Alerts
