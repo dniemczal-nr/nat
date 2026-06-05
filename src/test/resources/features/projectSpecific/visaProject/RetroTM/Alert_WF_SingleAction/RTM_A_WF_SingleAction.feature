@@ -11,9 +11,14 @@ Feature: Verify single action workflow for Retro TM alert
     Given I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching default alerts
+    And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
+      | field             | value                          |
+      | Type/Sub-Type     | AML - Suspicious Activity B2BC |
+      | Organization Unit | B2BC                           |
+      | Alert Source      | SM                             |
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Status" column with "<fromStatus>" value
-    And I Open the first non locked alert on All Alerts Page
+    And I Open the first non locked alert with status "<fromStatus>" on All Alerts Page
     When I select key action "<keyAction>" on 'AML - Suspicious Activity B2BC' Alert Details Page
     And I verify the mandate for comment is "<isCommentMandatory>" and reason is "<isReasonMandatory>"
     And I verify that 'Action on Save' is "<isActionOnSavePresent>", validate available actions "<availableActions>" and select "<selectedActionOnSave>"
