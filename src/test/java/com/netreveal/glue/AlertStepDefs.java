@@ -604,7 +604,12 @@ public class AlertStepDefs {
         for (Map<String, String> row : headersTable) {
             String headerName = row.get("headerName");
             String expectedValue = relevantDataNode.path(tabDetailsHeadersToCaasFieldMap.get(headerName)).asText();
-            String actualValue = alertDetailsManualPage.getHeaderValueForTab(tabName, headerName);
+            String actualValue;
+            if (headerName.equals("Name")) {
+                actualValue = alertDetailsManualPage.getColumnValueForHeader(headerName);
+            } else {
+                actualValue = alertDetailsManualPage.getHeaderValueForTab(tabName, headerName);
+            }
             softAssert.assertEquals(actualValue, expectedValue, "Mismatched values for header: " + headerName);
         }
         softAssert.assertAll();

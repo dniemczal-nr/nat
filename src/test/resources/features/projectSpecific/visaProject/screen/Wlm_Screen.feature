@@ -8,7 +8,7 @@ Feature: Validation of screen for all screening Detections scenarios
     When I send post request to caas API endpoint
     Then I validate status code is "200"
     When I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    And I log into NetReveal as "test_b2bc_sm_02"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -30,7 +30,7 @@ Feature: Validation of screen for all screening Detections scenarios
     When I send post request to caas API endpoint
     Then I validate status code is "200"
     When I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    And I log into NetReveal as "test_b2bc_sm_02"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -50,7 +50,7 @@ Feature: Validation of screen for all screening Detections scenarios
     When I send post request to caas API endpoint
     Then I validate status code is "200"
     When I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    And I log into NetReveal as "test_b2bc_sm_02"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in Fraud-Payment view on All Alerts:
@@ -69,7 +69,7 @@ Feature: Validation of screen for all screening Detections scenarios
     When I send post request to caas API endpoint
     Then I validate status code is "200"
     When I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    And I log into NetReveal as "test_b2bc_sm_02"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -136,10 +136,10 @@ Feature: Validation of screen for all screening Detections scenarios
 
   Scenario: Validate Visa specific fields for Personal Entity
     Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    And I log into NetReveal as "test_b2bc_sm_02"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for all customers with type "Personal"
+    And I am searching with customer name "Shahabuddin DELAWAR" and customer with type "Personal"
     And I get first Customer Name on Customers Page
     And I select the first available Customer on Customers Page
     Then I see link with text: "Biographical Summary"
@@ -148,7 +148,7 @@ Feature: Validation of screen for all screening Detections scenarios
 
   Scenario: Validate Visa specific fields for Corporate Entity
     Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    And I log into NetReveal as "test_b2bc_sm_02"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching with customer name "Johnathan D. Doe" and customer with type "Corporate"

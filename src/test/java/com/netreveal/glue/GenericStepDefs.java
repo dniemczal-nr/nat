@@ -2318,7 +2318,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String[] fieldList = fields.split(",");
         for (String fieldName : fieldList) {
             fieldName = fieldName.trim();
-            String path = "//form//div[contains(@id,'OtherDivider')]//table//td//label[contains(text(),'" + fieldName + "')]";
+            // String path = "//form//div[contains(@id,'OtherDivider')]//table//td//label[contains(text(),'" + fieldName + "')]";
+            String path = "//div[contains(@id,'OtherDivider')]//label[text()='" + fieldName + "']";
             waits.waitForElementVisibility(driver.findElement(By.xpath(path)));
             softAssert.assertEquals(fieldName, driver.findElement(By.xpath(path)).getText().trim());
         }

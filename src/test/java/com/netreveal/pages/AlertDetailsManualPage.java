@@ -3500,6 +3500,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return value.getText().trim();
     }
 
+    public String getColumnValueForHeader(String headerName) {
+        WebElement header = driver.findElement(By.xpath("//th/div[text() = '" + headerName + "']/parent::th"));
+        int columnIndex = header.findElements(By.xpath("./preceding-sibling::th")).size() + 1;
+        String path = "//tbody/tr/td[" + columnIndex + "]";
+        waits.waitForElementVisibility(By.xpath(path));
+        WebElement value = driver.findElement(By.xpath(path));
+        return value.getText().trim();
+    }
+
     public void selectRTMAlertKeyAction(String action) {
         Actions actionLinkNewCase = new Actions(driver);
         actionLinkNewCase.moveToElement(firstRTMAlertKeyActionButton).perform();
