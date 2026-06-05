@@ -366,4 +366,33 @@ public class RestApiStepDefs {
         }
     }
 
+    @Given("I create {string} alerts for entity screening using caas api")
+    public void iCreateMultipleEntitySCreeningAlerts(String noOfAlerts, DataTable dataTable) throws IOException {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> paymentIds = scenarioDataContainer.getList("paymentIds");
+        if (paymentIds == null) {
+            paymentIds = new ArrayList<>();
+            for (int i = 0; i < Integer.parseInt(noOfAlerts); i++) {
+                String requestBody = FileUtils.readFileToString(new java.io.File("testFiles/detactionRequest/Wlm_Entity_Screening.txt"), StandardCharsets.UTF_8);
+                List<Map<String, String>> fields = dataTable.asMaps(String.class, String.class);
+                for (Map<String, String> field : fields) {
+                    String fieldName = field.get("fieldName");
+                    String expectedValue = field.get("expectedValue");
+                    requestBody = requestBody.replace(fieldName, expectedValue);
+                }
+                String uniquePaymentId = UUID.randomUUID().toString().replace("-", "").substring(0, 8);
+                requestBody = requestBody.replace("uniquePaymentId", uniquePaymentId);
+                ScenarioDataContainer.getInstance().putValue("requestBody", requestBody);
+                iSendPostRequestToCaasApi();
+                iValidateStatusCode("200");
+                iValidatePaymentStatusIsRejected("Entity", "Alert");
+                paymentIds.add("PAYID-" + uniquePaymentId);
+            }
+            scenarioDataContainer.putList("paymentIds", paymentIds);
+            scenarioDataContainer.putValue("alertStatus", "Ready");
+            System.out.println(paymentIds);
+        }
+    }
+
+
 }

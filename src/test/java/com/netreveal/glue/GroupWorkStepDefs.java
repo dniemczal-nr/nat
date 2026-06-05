@@ -3333,7 +3333,6 @@ public class GroupWorkStepDefs {
             String isCommentReasonRequired = row.get("commentReasonRequired");
             iSelectKeyActionOnAlertDetailsPageForCdd(toStatus);
             iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreenIfRequired("", isCommentReasonRequired);
-            alertDetailsManualPage.clickAuditButton();
         }
     }
 
@@ -3357,6 +3356,13 @@ public class GroupWorkStepDefs {
             assertEquals(expected.get(2), actualReason);
         }
 
+    }
+
+    @When("I navigate and attach document to alerts for mass action on WLM Entity Screening if document attach is required {string}")
+    public void iAttachDocumentForMassActionOnEntityScreening(String isDocumentAttach) {
+        if (isDocumentAttach.equalsIgnoreCase("true")) {
+            attachDocumentForMassGeneric("alertIds", "Documents", "WLM");
+        }
     }
 
 }

@@ -2820,6 +2820,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "Rework":
                 keyAction(reworkCddKeyActionButton);
                 break;
+            case "VGSI AMLQ Review":
+                keyAction(vgsiAmlqReviewKeyActionButton);
+                break;
+            case "VGSI AMLQ Pending with Client":
+                keyAction(vgsiAmlqPendingWithClientKeyActionButton);
+                break;
             default:
                 System.out.println("Action not found");
                 break;
@@ -2921,9 +2927,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void selectSpecifiedCheckboxInPSAllMatchesTab(String row) {
-        String rowCheckboxXpath = "(//table[contains(@id, 'AllMatches')]//label[contains(@for,'listRow')])[" + row + "]";
+        String rowCheckboxXpath = "(//*[@id='WLM_AlertDetailsAllMatches_EimInt_v46_interactiveListTable_checkAll'])[1]//following-sibling::label";
         waits.waitForElementVisibility(By.xpath(rowCheckboxXpath));
-        driver.findElement(By.xpath(rowCheckboxXpath)).click();
+        waits.waitForElementToBeClickableAndClick(By.xpath(rowCheckboxXpath));
     }
 
     public void clickContinue() {

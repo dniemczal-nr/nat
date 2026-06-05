@@ -15,6 +15,7 @@ Feature: Verify cdd onboarding alert workflow
       | VGSI AMLQ Review              | VGSI AMLQ Pending with Client | false                 |
       | VGSI AMLQ Pending with Client | VGSI AMLQ Review              | false                 |
     And I click on Audit button on Alert Details Page
+    And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
     Then I assert that there is a row in Audit Logs tab with exact columns values on Alert Details Page for cdd
       | fromStatus                    | toStatus                      | reason                        |
       | VGSI AMLQ Pending with Client | VGSI AMLQ Review              | AMLQ Review In Progress       |
