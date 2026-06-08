@@ -5,6 +5,7 @@ import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.ReasonAndCommentPage;
 import com.netreveal.pages.alert.CreateAlertStepOnePage;
 import com.netreveal.pages.menuItems.groupWork.*;
+import com.netreveal.pages.menuItems.myWork.myCases.CreateCasePage;
 import com.netreveal.pages.menuItems.myWork.myNotifications.InboxPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.DisclosureDetailsPage;
@@ -37,6 +38,7 @@ public class GroupWorkStepDefs {
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private DisclosureDetailsPage disclosureDetailsPage;
     private StepDefs stepDefs;
+    private CreateCasePage createCasePage;
 
     private FintracStrHomePage fintracStrHomePage;
     private CreateAlertStepOnePage createAlertStepOnePage;
@@ -3375,5 +3377,14 @@ public class GroupWorkStepDefs {
         allAlertsPage.fillWlmViewSearchCriteria(simpleSupport.getAllAlerts(), list);
         allAlertsPage.collapseSupplementaryAttributesLabel();
         allAlertsPage.clickSearch();
+    }
+
+    @When("^I create a new RTM case with following data if \"(.*)\" and save:$")
+    public void iCreateNewRtmCaseWithFollowingDataAndSave(Boolean isCaseCreationReqd, DataTable dataTable) {
+        if (isCaseCreationReqd) {
+            Map<String, String> data = dataTable.asMap(String.class, String.class);
+            createCasePage = CreateCasePage.initCreateCasePage();
+            createCasePage.linkToNewCaseCreateCaseRTM(data);
+        }
     }
 }
