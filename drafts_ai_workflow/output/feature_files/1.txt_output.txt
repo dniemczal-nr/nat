@@ -1,0 +1,88 @@
+```
+#mvn clean verify -Dcucumber.filter.tags="@REYL_ODD_WORKFLOW and @REYL_CDD_WORKFLOW and @REYL_WORKFLOW_CDD_01" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_WORKFLOW_CDD_01
+
+Feature: CDD - 001 - Automated Creation of New CDD Alert via NetReveal
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario: CDD - 001 - System automatically creates a new CDD Alert as result of CDD scoring process
+    # This scenario covers the automated (system) creation of a new CDD alert.
+    # Preconditions: Mandate received, no existing CDD/ODD Alert in place, EDD flag set to Y for all risk levels (for RT Onboarding alerts only).
+    When the CDD scoring process is executed in NetReveal
+    Then a new Alert should be generated in the system
+    And the Alert should have status "New"
+    And the Alert should be ready for treatment by CC
+
+  Scenario: CDD - 001 - Mail notification is sent to appropriate group addresses (RT Onboarding alerts only)
+    # This scenario checks for email notification after automated alert creation for RT Onboarding alerts.
+    When the CDD scoring process results in a new CDD Alert for RT Onboarding
+    Then a mail notification should be sent automatically to:
+      | group                      | OrgUnit        |
+      | CC KYC Switzerland         | Switzerland    |
+      | AFC Analyst Switzerland    | Switzerland    |
+      | AFC Manager Switzerland    | Switzerland    |
+    And if OrgUnit is Dubai, notification is sent to:
+      | group                      | OrgUnit        |
+      | CC KYC Dubai               | Dubai          |
+      | AFC Analyst Dubai          | Dubai          |
+      | AFC Manager Dubai          | Dubai          |
+    # TODO confirm exact email content and address mappings
+
+  Scenario: CDD - 001 - Outgoing message is sent by NetReveal upon alert creation
+    # This scenario validates that an outgoing message is issued containing alert information.
+    When the system creates a new CDD alert automatically
+    Then an outgoing message should be sent by NetReveal containing alert details
+    # TODO confirm interface specification and message content details
+
+  Scenario Outline: CDD - 001 - No user-initiated action available for system-created alerts
+    # There is no action for manual alert creation for users in this workflow step
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value    |
+      | Created Between/From | 01/01/2020 |
+      | Active/Inactive      | Active   |
+      | Type/Sub-Type        | CDD - ODD|
+      | Status               | New      |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that there is no action available to create (manual) a new alert
+
+    Examples:
+      | user                                |
+      | cdd_afc_analyst_dubai_user_1        |
+      | cdd_afc_analyst_switzerland_user_1  |
+      | wlm_afc_analyst_dubai_user_1        |
+      | wlm_afc_analyst_switzerland_user_1  |
+      | admin                               |
+      | afc_governance_user_1               |
+      | cdd_afc_manager_dubai_user_1        |
+      | cdd_afc_manager_switzerland_user_1  |
+      | cdd_cc_dubai_user_1                 |
+      | cdd_cc_switzerland_user_1           |
+      | cdd_qa_dubai_user_1                 |
+      | cdd_qa_switzerland_user_1           |
+      | wlm_afc_manager_dubai_user_1        |
+      | wlm_afc_manager_switzerland_user_1  |
+      | wlm_cc_dubai_user_1                 |
+      | wlm_cc_switzerland_user_1           |
+      | wlm_hr_dubai_user_1                 |
+      | wlm_hr_switzerland_user_1           |
+      | wlm_procurement_dubai_user_1        |
+      | wlm_procurement_switzerland_user_1  |
+
+# Assumptions / TODOs
+- No manual action/permission is available for system-automated alert creation (step 1 in documentation).
+- Alerts are created with status "New" and are ready for CC action according to the provided documentation.
+- No reason or comment fields apply at this step, as this is a system action.
+- Email and outgoing message dispatch are noted, but contents and technical interface details require confirmation.
+- No direct UI action exists for users in this scenario; confirmation of non-availability of manual creation is covered.
+- Step definitions for email/outgoing message checks may require implementation or stubbing.
+- Permission scenarios are not generated beyond system automation as per documentation scope.
+```

@@ -1,0 +1,85 @@
+#mvn clean verify -Dcucumber.filter.tags="REYL_WORKFLOW_CDD_04" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_WORKFLOW_CDD_04
+
+Feature: CDD - 004 - Assign to Me (Key Action) transitions ODD Alert from New to CC - Under Investigation
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: CDD - 004 - User with permission can Assign to Me (Key Action) an ODD Alert in New status
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value            |
+      | Created Between/From | 01/01/2020       |
+      | Active/Inactive      | Active           |
+      | Type/Sub-Type        | ODD              |
+      | Status               | New              |
+    And I select the first not locked alert on All Alerts Page
+    When I select key action "Assign to me" on ODD Alert Details Page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    Then I assert that the status of the alert is "CC - Under Investigation" on Alert Details Page
+    When I select Audit button on the ODD Alert Details screen
+    Then I assert that Audit log contains the following data on the Alert Details Page:
+      | Action        | Status Before | Status After             | Reason                        |
+      | Assign to me  | New           | CC - Under Investigation | Assigned to user <user>       |
+    # Assert that alert is assigned to the logged-in user
+    Then I assert that the alert is assigned to "<user>" on Alert Details Page
+
+    Examples:
+      | user                                 |
+      | cdd_afc_analyst_dubai_user_1         |
+      | cdd_afc_analyst_switzerland_user_1   |
+      | cdd_afc_manager_dubai_user_1         |
+      | cdd_afc_manager_switzerland_user_1   |
+      | cdd_cc_dubai_user_1                  |
+      | cdd_cc_switzerland_user_1            |
+      | admin                                |
+
+
+  Scenario Outline: CDD - 004 - User without permission cannot Assign to Me (Key Action) an ODD Alert in New status
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value      |
+      | Created Between/From | 01/01/2020 |
+      | Active/Inactive      | Active     |
+      | Type/Sub-Type        | ODD        |
+      | Status               | New        |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Assign to me" action is absent or not clickable
+
+    Examples:
+      | user                                 |
+      | wlm_afc_analyst_dubai_user_1         |
+      | wlm_afc_analyst_switzerland_user_1   |
+      | afc_governance_user_1                |
+      | cdd_qa_dubai_user_1                  |
+      | cdd_qa_switzerland_user_1            |
+      | wlm_afc_manager_dubai_user_1         |
+      | wlm_afc_manager_switzerland_user_1   |
+      | wlm_cc_dubai_user_1                  |
+      | wlm_cc_switzerland_user_1            |
+      | wlm_hr_dubai_user_1                  |
+      | wlm_hr_switzerland_user_1            |
+      | wlm_procurement_dubai_user_1         |
+      | wlm_procurement_switzerland_user_1   |
+
+
+# Assumptions / TODOs
+- Used all roles as per provided list and the permissions matrix: only CC KYC (CC), AFC Analyst, AFC Manager, and admin have access to "Assign to me (Key Action)" on ODD alerts.
+- Assumed "Assign to me" action is shown as a key action button on the Alert Details Page.
+- Used search criteria fields analogous to the provided example.
+- "Assigned to user <user>" is the correct form of the audit comment, per documentation; verify exact audit log output in implementation.
+- Status after action is exactly "CC - Under Investigation", per documentation.
+- No mandatory comment or reason is required for this transition, according to the documentation.
+- Omitted users with no relevant assignment permissions entirely from positive scenario.
+- # TODO: Confirm that step for asserting assignment ("Then I assert that the alert is assigned to \"<user>\" on Alert Details Page") exists and is implemented.
+- # TODO: Confirm exact menu path and type/sub-type field values per application implementation or mapping.

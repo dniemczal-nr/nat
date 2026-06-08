@@ -1,0 +1,12 @@
+#	Status Before the Action	Action	Status After the Action	Action Description	Mass Action	Key Action	Reasons
+29.		•	Closed -  Accepted
+•	Closed - Accepted with condition
+•	Closed - Rejected	•	QA Review	•	QA Review (CDD)	User selects alert(s) and clicks on the ‘Open for QA’ button on All Alerts screen and clicks on CDD / ODD domain subbutton:
+
+ 
+
+1.      Navigates to Reason/Comment Screen.
+2.      Selected alert(s) are moved to QA Review status
+3.      Sets their QA flag to true. 
+
+NOTE: Only alerts which did not go through the QA process already can be moved to QA. Once QA has been done on the alert the workflow button should NOT be visible anymore.	Y	N	•	QA Manual (Mass)

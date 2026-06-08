@@ -1,0 +1,119 @@
+#mvn clean verify -Dcucumber.filter.tags="REYL_ODD_WORKFLOW and REYL_CDD_WORKFLOW and REYL_WORKFLOW_CDD_19" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_WORKFLOW_CDD_19
+
+Feature: CDD - 019 - Authorize to Accept with condition from Pending Manager Authorization for Medium-High risk alerts
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: CDD - 019 - User with permission can Authorize to Accept with condition from Pending Manager Authorization for Medium-High risk alerts
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                   | value                      |
+      | Created Between/From    | 01/01/2020                 |
+      | Active/Inactive         | Active                     |
+      | Type/Sub-Type           | CDD - ODD                  |
+      | Status                  | Pending Manager Authorization |
+      | Risk Level to Consider  | Medium-High                |
+    And I select the first not locked alert on All Alerts Page
+    When I select key action "Authorize to Approve with condition" on CDD Alert Details Page
+    Then I confirm the action on the confirmation screen
+    When I enter the following on the Accept with Condition screen:
+      | field                   | value            |
+      | Reason                  | <reason>         |
+      | Review date             | <review_date>    |
+      | Review Date Option      | <date_option>    | # "Refresh" or "No change"
+      | Next Alert/Stay Option  | <screen_option>  | # "Get Next Alert" or "Stay on this Alert"
+      | Conditions              | <conditions>     |
+      | Additional comment      | <additional_comment> |
+    And I save and complete the action
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    Then I assert that alert status is "Closed - Accepted with condition"
+    When I select Audit button on the CDD Alert Details screen
+    Then I assert that Audit log contains the following data on the Alert Details Page:
+      | Action                         | Status Before                  | Status After                    | Reason     | Comment                                                 |
+      | Authorize to Approve with condition | Pending Manager Authorization | Closed - Accepted with condition | <reason>   | <conditions>\r\nComment: <additional_comment>           |
+    # Optionally check: alert_header.Authorized_flag is set to 'Y'
+    # Optionally check: mandate status is updated to Approved
+    # TODO confirm fields for NRD/multiple classic customer logic if UI-relevant
+
+    Examples:
+      | user                           | reason        | review_date | date_option | screen_option         | conditions            | additional_comment     |
+      | admin                          | After Opening | 12/12/2024  | Refresh     | Stay on this Alert    | Condition applied     | Additional comment 1   |
+      | cdd_afc_manager_dubai_user_1   | Before Opening| 20/11/2024  | No change   | Get Next Alert        | Maintain relationship | Follow up in 6 months  |
+      | cdd_afc_manager_switzerland_user_1 | Maintain Relationship with condition | 10/07/2024  | Refresh  | Stay on this Alert | Extra condition here   | Needs extra docs      |
+
+  Scenario Outline: CDD - 019 - Action is unavailable if any linked customer with "To be Reviewed" flag not completed DD
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                   | value                      |
+      | Created Between/From    | 01/01/2020                 |
+      | Active/Inactive         | Active                     |
+      | Type/Sub-Type           | CDD - ODD                  |
+      | Status                  | Pending Manager Authorization |
+      | Risk Level to Consider  | Medium-High                |
+    And I select the first not locked alert with linked customers having "To be Reviewed" flag set to Y and Due Diligence not performed
+    Then I assert that "Authorize to Approve with condition" action cannot be performed due to Due Diligence not completed
+    Then I assert that system shows warning "Action cannot be performed - The Due Diligence is not performed on subject [Customer ID] for which the “To be Reviewed” flag is set to Y"
+
+    Examples:
+      | user                         |
+      | admin                        |
+      | cdd_afc_manager_dubai_user_1 |
+      | cdd_afc_manager_switzerland_user_1 |
+
+  Scenario Outline: CDD - 019 - User without permission cannot Authorize to Accept with condition
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                   | value                      |
+      | Created Between/From    | 01/01/2020                 |
+      | Active/Inactive         | Active                     |
+      | Type/Sub-Type           | CDD - ODD                  |
+      | Status                  | Pending Manager Authorization |
+      | Risk Level to Consider  | Medium-High                |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Authorize to Approve with condition" action is absent or not clickable
+
+    Examples:
+      | user                                |
+      | cdd_afc_analyst_dubai_user_1        |
+      | cdd_afc_analyst_switzerland_user_1  |
+      | wlm_afc_analyst_dubai_user_1        |
+      | wlm_afc_analyst_switzerland_user_1  |
+      | afc_governance_user_1               |
+      | cdd_cc_dubai_user_1                 |
+      | cdd_cc_switzerland_user_1           |
+      | cdd_qa_dubai_user_1                 |
+      | cdd_qa_switzerland_user_1           |
+      | wlm_afc_manager_dubai_user_1        |
+      | wlm_afc_manager_switzerland_user_1  |
+      | wlm_cc_dubai_user_1                 |
+      | wlm_cc_switzerland_user_1           |
+      | wlm_hr_dubai_user_1                 |
+      | wlm_hr_switzerland_user_1           |
+      | wlm_procurement_dubai_user_1        |
+      | wlm_procurement_switzerland_user_1  |
+
+
+# Assumptions / TODOs
+- The "Authorize to Approve with condition" UI action is referenced per documentation; if actual step wording differs, update as per implemented step.
+- Reason options ("After Opening", "Before Opening", etc.) are those mapped from documentation; update if a UI list differs.
+- Comment structure for audit log combines conditions and additional comment as per documented output.
+- "Due Diligence not performed" logic must be exposed in UI for negative scenario selection; if not directly available, test approach may need adjusting.
+- Only admin and manager roles (for Dubai and Switzerland) are allowed this action per given permission matrix; rest are negative tests.
+- Assumed single alert per test, and exact field names should be refined for implemented NetReveal UI.
+- Placeholders (e.g., review_date, date_option) should be mapped to actual control names where possible.
+- No mass action required as per workflow doc.
+- # TODO: Confirm if explicit checks on NRD/mandate updates or CDDRejectedCustomer list removal are required in the UI test flow.

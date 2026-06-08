@@ -1,0 +1,28 @@
+#	Status Before the Action	Action	Status After the Action	Action Description	Mass Action	Key Action	Reasons
+16.		•	Pending Manager Authorization
+	•	Authorize to Approve 	•	Closed - Accepted 	Accepts the customer and closes the alert. 
+Finalizes the alert investigation and changes customer status accordingly (see customer workflow).
+
+Action is available from “Pending Manager Authorization” only if alert_header.Risk_level_to_consider is equal to “Medium-High”.
+Checks if the Due Diligence is performed on all classic customers linked to the alert, in case not performed the alert cannot be closed and a warning message will be provided (Action cannot be performed - The Due Diligence is not performed on subject [Customer ID] for which the “To be Reviewed” flag is set to Y
+
+1.	Shows first step asking for a confirmation of the action.
+2.	Shows a screen with a reason box, the current review date, Refresh and No change radio buttons to determine whether the review date has to be reset or not, Get Next Alert and Stay on this Alert radio buttons to determine the target screen after the action is executed, and two comment textboxes (comment+ Additional comment).
+3.	Updates the alert status to Closed - Accepted 
+4.	Set a specific flag alert_header.Authorized_flag to ‘Y’
+5.	If the user selects the: 
+	Get Next Alert radio button, the user is navigated to the next alert pulled from a queue that the user is subscribed to
+	Stay on Alert radio button, the user is navigated back to the current alert
+6.	Updates the customer status to Approved and logs an audit record in the customer action log
+7.	For onboarding alerts only, sends the final investigation results message to the originating application
+8.	Check if any classic customer linked was set on the “CDDRejectedCustomer” list, and if so, entry is removed (set an entry on customer audit log “Removed from CDDRejectedCustomer”), and customer is rescored (leading to NRD update and to linked mandates rescores).
+9.	Update NRD date of the linked classic customers that have been reviewed since the alert creation date (REYL_CUSTOMER_INFO.LAST_REVIEW_BY USER >=alert_header.ww_creation_timestamp), to set alert closure date + Review Period related to risk level.
+10.	Basing on all the classic customers linked to the current alert, check NRD for all the mandates linked to them, to ensure mandate’s NRD reflects the most recent NRD of all customers linked to them.
+
+Audit Log:
+A "Close Accept" entry is added to the audit log. Its comment is populated with text set in first Comment field, and with second text set in a dedicated comment field.	N	Y	•	Irrelevant Alert 
+•	No Match 
+•	Source Of Funds Identified 
+•	Client Identified 
+•	Economic Justification 
+•	Other 

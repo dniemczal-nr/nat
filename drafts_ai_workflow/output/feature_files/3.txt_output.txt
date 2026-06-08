@@ -1,0 +1,84 @@
+```
+#mvn clean verify -Dcucumber.filter.tags="REYL_WORKFLOW_CDD_03" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_WORKFLOW_CDD_03
+
+Feature: CDD - 003 - Assign to me (Single Action - not Key Action) from "New" status
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: CDD - 003 - User with permission can assign a "New" CDD Alert to themselves via "Assign to me"
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value     |
+      | Created Between/From | 01/01/2020|
+      | Active/Inactive      | Active    |
+      | Type/Sub-Type        | CDD - ODD |
+      | Status               | New       |
+    And I select the first not locked alert on All Alerts Page
+    And I click the "Assign to me" hyperlink in the Assigned To column
+    Then I assert that I am on the CDD Alert Details Page
+    Then I assert that the alert status is "CC - Under Investigation"
+    And I select Audit button on the CDD Alert Details screen
+    Then I assert that Audit log contains the following data on the Alert Details Page:
+      | Action        | Status Before | Status After           | Reason              | Comment                      |
+      | Assign to me  | New           | CC - Under Investigation | Alert Ready For Treatment by CC | Assigned to user <user> |
+
+    Examples:
+      | user                                   |
+      | admin                                  |
+      | cdd_cc_dubai_user_1                    |
+      | cdd_cc_switzerland_user_1              |
+      | cdd_afc_analyst_dubai_user_1           |
+      | cdd_afc_analyst_switzerland_user_1     |
+      | cdd_afc_manager_dubai_user_1           |
+      | cdd_afc_manager_switzerland_user_1     |
+
+  Scenario Outline: CDD - 003 - User without permission cannot assign a "New" CDD Alert to themselves
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value     |
+      | Created Between/From | 01/01/2020|
+      | Active/Inactive      | Active    |
+      | Type/Sub-Type        | CDD - ODD |
+      | Status               | New       |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Assign to me" hyperlink is absent or not clickable in the Assigned To column
+
+    Examples:
+      | user                               |
+      | wlm_afc_analyst_dubai_user_1       |
+      | wlm_afc_analyst_switzerland_user_1 |
+      | afc_governance_user_1              |
+      | cdd_qa_dubai_user_1                |
+      | cdd_qa_switzerland_user_1          |
+      | wlm_afc_manager_dubai_user_1       |
+      | wlm_afc_manager_switzerland_user_1 |
+      | wlm_cc_dubai_user_1                |
+      | wlm_cc_switzerland_user_1          |
+      | wlm_hr_dubai_user_1                |
+      | wlm_hr_switzerland_user_1          |
+      | wlm_procurement_dubai_user_1       |
+      | wlm_procurement_switzerland_user_1 |
+```
+
+# Assumptions / TODOs
+
+- All steps for opening "Group Work->All Alerts" and field names in the data table align with the global automation framework naming.
+- Status, type/sub-type, and workflow naming are reused from the example and doc; "CDD - ODD" is used for Type/Sub-Type as in example.
+- The "Assign to me" action appears as a hyperlink in the Assigned To column, per documentation.
+- Users with roles: admin, cdd_cc_xxx, cdd_afc_analyst_xxx, cdd_afc_manager_xxx have permission, others do not, as per supplied permissions table.
+- Audit log columns include Action, Status Before, Status After, Reason, and Comment per documentation.
+- For users without permission, the absence/disabling of "Assign to me" hyperlink is asserted.
+- # TODO: Confirm screen/component names if deviating from "Generic"/"CDD Alert Details".
+- # TODO: Confirm that audit log columns support "Reason", as documentation only lists "Alert Ready For Treatment by CC" informationally and "Assigned to user [user]".
+- # TODO: If "Assign to me" is available from context menus/elsewhere, ensure selector in step definition targets "Assigned To" column specifically.

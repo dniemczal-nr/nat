@@ -1,0 +1,9 @@
+#	Status Before the Action	Action	Status After the Action	Action Description	Mass Action	Key Action	Reasons
+25.		•	Pending Manager Authorization 	•	AFC - Information Not Complete	•	AFC - Under Investigation	AFC Manager estimate AFC investigator user should perform a further analysis.
+Action is available from “Pending Manager Authorization” only if alert_header.Risk_level_to_consider is equal to “Medium-High” or “High”.
+Shows a screen with a reason box, two comment textboxes (Comment + additional comment), Get Next Alert and Stay on this Alert radio buttons to determine the target screen after the action is executed.
+On validation, alert is assigned back to the user that performed “Request for Manager Authorization”, and status is moved to “AFC - Under Investigation”,  and a mail should be automatically sent to the user.
+See 5.1 for mail content detail (notification #6).
+
+Audit Log: 
+A "AFC - Information Not Complete" entry is added to the audit log. Its comment is populated with text set in first Comment field + with second text set in a dedicated comment field	N	Y	•	Additional information required

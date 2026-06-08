@@ -1,0 +1,76 @@
+api_config_file: "api-config.local.yaml" # Change to api-config.example.yaml for the committed template.
+
+api:
+  # Optional per-workflow overrides.
+  # model: "gpt4-advanced"
+
+defaults:
+  max_retries: 5
+  retry_delay_seconds: 30
+  timeout_seconds: 120
+  encoding: "utf-8"
+
+steps:
+  - id: generate-check-outputs
+    iterate:
+      type: files
+      files:
+        - "resources/checks/14_9_1_delta.txt"
+        - "resources/checks/14_9_1_full.txt"
+        - "resources/checks/14_9_10_delta.txt"
+        - "resources/checks/14_9_10_full.txt"
+        - "resources/checks/14_9_2_delta.txt"
+        - "resources/checks/14_9_2_full.txt"
+        - "resources/checks/14_9_3_delta.txt"
+        - "resources/checks/14_9_3_full.txt"
+        - "resources/checks/14_9_4_delta.txt"
+        - "resources/checks/14_9_4_full.txt"
+        - "resources/checks/14_9_5_delta.txt"
+        - "resources/checks/14_9_5_full.txt"
+        - "resources/checks/14_9_6_delta.txt"
+        - "resources/checks/14_9_6_full.txt"
+        - "resources/checks/14_9_7_delta.txt"
+        - "resources/checks/14_9_7_full.txt"
+        - "resources/checks/14_9_8_delta.txt"
+        - "resources/checks/14_9_8_full.txt"
+        - "resources/checks/14_9_9_delta.txt"
+        - "resources/checks/14_9_9_full.txt"
+    prompt_parts:
+      - file: "resources/common_resources/custom_prompt_01.txt"
+      - text: "\n\n"
+      - context: "input_content"
+      - text: "\n\n"
+      - file: "resources/common_resources/eu_frozen_list.txt"
+      - text: "\n\n"
+      - file: "resources/common_resources/exemplar_messages.xml"
+      - text: "\n\n"
+      - file: "resources/common_resources/orgunit_codes.txt"
+      - text: "\n\n"
+    save:
+      mode: per_input
+      output_dir: "output/checks"
+      suffix: "_output.txt"
+
+  - id: generate-test-details
+    iterate:
+      type: lines
+      from_step: generate-check-outputs
+      extract_regex: "\\{([^}]+)\\}"
+    prompt_parts:
+      - file: "resources/common_resources/custom_prompt_02.txt"
+      - text: "\n\nTest name: "
+      - context: "match_1"
+      - text: "\n\n"
+      - context: "line"
+      - text: "\n\n"
+      - file: "resources/common_resources/eu_frozen_list.txt"
+      - text: "\n\n"
+      - file: "resources/common_resources/exemplar_messages.xml"
+      - text: "\n\n"
+      - file: "resources/common_resources/orgunit_codes.txt"
+      - text: "\n\n"
+    save:
+      mode: template
+      output_dir: "output"
+      template: "{match_1}_output.txt"
+

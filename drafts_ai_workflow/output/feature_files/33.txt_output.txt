@@ -1,0 +1,105 @@
+#mvn clean verify -Dcucumber.filter.tags="@REYL_ODD_WORKFLOW and @REYL_CDD_WORKFLOW and @REYL_WORKFLOW_CDD_33" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_WORKFLOW_CDD_33
+
+Feature: CDD - 033 - Assign (Single Action) - Reassign the CDD Alert for investigation to another user
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: CDD - 033 - User can assign (reassign) an active CDD Alert to another user
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value           |
+      | Created Between/From | 01/01/2020      |
+      | Active/Inactive      | Active          |
+      | Type/Sub-Type        | CDD - ODD       |
+    And I select the first not locked alert on All Alerts Page
+    When I select key action "Assign" on CDD Alert Details Page
+    Then I search and select the target user on the Search User screen
+    And I am on the Reason and Comment screen
+    When I select a reason from available options:
+      | reason                       |
+      | Alert Ready For Treatment    |
+      | Reassign in Absence          |
+      | Other                        |
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    When I select Audit button on the CDD Alert Details screen
+    Then I assert that Audit log contains the following data on the Alert Details Page:
+      | Action | Status Before | Status After | Reason                   |
+      | Assign | <statusBefore> | <statusAfter> | <selectedReason>        |
+
+    Examples:
+      | user                             | statusBefore        | statusAfter           | selectedReason              |
+      | admin                            | Any active status   | Any active status     | Alert Ready For Treatment   |
+      | cdd_afc_analyst_dubai_user_1     | Any active status   | Any active status     | Alert Ready For Treatment   |
+      | cdd_afc_analyst_switzerland_user_1| Any active status  | Any active status     | Reassign in Absence         |
+      | cdd_afc_manager_dubai_user_1     | Any active status   | Any active status     | Other                       |
+      | cdd_afc_manager_switzerland_user_1| Any active status  | Any active status     | Alert Ready For Treatment   |
+      | cdd_cc_dubai_user_1              | Any active status   | Any active status     | Reassign in Absence         |
+      | cdd_cc_switzerland_user_1        | Any active status   | Any active status     | Other                       |
+
+  Scenario Outline: CDD - 033 - User cannot assign (reassign) an active CDD Alert to another user
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value      |
+      | Created Between/From | 01/01/2020 |
+      | Active/Inactive      | Active     |
+      | Type/Sub-Type        | CDD - ODD  |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Assign" action is absent or not clickable
+
+    Examples:
+      | user                               |
+      | wlm_afc_analyst_dubai_user_1       |
+      | wlm_afc_analyst_switzerland_user_1 |
+      | afc_governance_user_1              |
+      | cdd_qa_dubai_user_1                |
+      | cdd_qa_switzerland_user_1          |
+      | wlm_afc_manager_dubai_user_1       |
+      | wlm_afc_manager_switzerland_user_1 |
+      | wlm_cc_dubai_user_1                |
+      | wlm_cc_switzerland_user_1          |
+      | wlm_hr_dubai_user_1                |
+      | wlm_hr_switzerland_user_1          |
+      | wlm_procurement_dubai_user_1       |
+      | wlm_procurement_switzerland_user_1 |
+
+  # Negative scenario: reason and comment are mandatory
+  Scenario: CDD - 033 - Assign action requires reason and comment
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value      |
+      | Created Between/From | 01/01/2020 |
+      | Active/Inactive      | Active     |
+      | Type/Sub-Type        | CDD - ODD  |
+    And I select the first not locked alert on All Alerts Page
+    When I select key action "Assign" on CDD Alert Details Page
+    Then I search and select the target user on the Search User screen
+    And I am on the Reason and Comment screen
+    When I do not select a reason
+    And I try to proceed without filling the mandatory fields
+    Then I assert that a validation message is displayed requiring the reason and comment
+
+# Assumptions / TODOs
+- "Any active status" is used as source and target per documentation: all active statuses permitted, no transition to/inactive.
+- Audit log and workflow messages are asserted per sampling; specific wording should align to application under test.
+- User permission mapping is based strictly on the documentation table (Assign: permitted to KYC CC, AFC Analyst, AFC Manager only).
+- Reason options are exactly those listed in documentation; no others added.
+- The select user/search user step is phrased generally; if a standard step definition exists, replace accordingly.
+- Status assertions and field values assume screen conventions per example.
+- Negative mandatory fields scenario includes both reason and comment as required per documentation sequence.
+- If positive/negative assignment action scenarios require more granular role segregation per application mapping, update examples accordingly.
+- # TODO confirm exact screen or field naming conventions if different from examples.

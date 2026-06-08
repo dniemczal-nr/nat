@@ -1,0 +1,11 @@
+#	Status Before the Action	Action	Status After the Action	Action Description	Mass Action	Key Action	Reasons
+26.		•	Pending Manager Authorization	•	Request CAC Approval	•	Pending CAC Approval 	Upon the AFC Manager approval, the alert outcome and the Compliance MEMO are submitted for approval to the CAC (outside NR).
+
+Action is available from “Pending Manager Authorization” only if alert_header.Risk_level_to_consider is equal to “High”.
+
+When performed, shows a screen with a reason box, two comment textboxes (Comment + Additional comment), Get Next Alert and Stay on this Alert radio buttons to determine the target screen after the action is executed.
+On validation, alert status is moved to “Pending CAC Approval”.
+Audit Log:
+A "Request CAC Approval" entry is added to the audit log. Its comment says "[explanatory comments provided during the action]".	N	Y	•	Request CAC Authorization to Accept
+•	Request CAC Authorization to Accept with Condition
+•	Request CAC Authorization to Reject

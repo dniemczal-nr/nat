@@ -1,0 +1,110 @@
+#mvn clean verify -Dcucumber.filter.tags="@REYL_ODD_WORKFLOW and @REYL_CDD_WORKFLOW and @REYL_WORKFLOW_CDD_06" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_WORKFLOW_CDD_06
+
+Feature: CDD - 006 - Assign (Mass Action) - Assign CDD Alerts to a user using Mass Action
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: CDD - 006 - User with permission can assign multiple New alerts to another user (Mass Action)
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value      |
+      | Created Between/From | 01/01/2020 |
+      | Active/Inactive      | Active     |
+      | Type/Sub-Type        | CDD - ODD  |
+      | Status               | New        |
+    And I select multiple not locked alerts on All Alerts Page
+    When I select mass action "Assign" on the All Alerts Page
+    Then I select a user to assign the alerts to on the Assign screen
+    Then I select a reason and add a comment on the Reason and Comment page and submit
+    Then I assert that Workflow completion success message is visible on All Alerts Page
+    When I select Audit button on the CDD Alert Details screen for one of the assigned alerts
+    Then I assert that Audit log contains the following data on the Alert Details Page:
+      | Action             | Status Before | Status After              | Reason                  | Comment                                 |
+      | Assign (Mass Action) | New          | CC - Under Investigation | <reason>                | Assigned to <assigned_user>: <comment>   |
+
+    Examples:
+      | user                                | reason                       | assigned_user                     | comment               |
+      | admin                               | Alert Ready For Treatment by CC | cdd_cc_dubai_user_1               | Mass assigning alerts |
+      | cdd_afc_analyst_dubai_user_1        | Reassign in Absence          | cdd_cc_dubai_user_1               | Handing over work     |
+      | cdd_afc_analyst_switzerland_user_1  | Other                        | cdd_cc_switzerland_user_1         | For review            |
+      | cdd_afc_manager_dubai_user_1        | Alert Ready For Treatment by CC | cdd_cc_dubai_user_1               | Assigning batch       |
+      | cdd_afc_manager_switzerland_user_1  | Alert Ready For Treatment by CC | cdd_cc_switzerland_user_1         | Assigning to CC       |
+      | cdd_cc_dubai_user_1                 | Other                        | cdd_cc_switzerland_user_1         | Cross org allocation  |
+      | cdd_cc_switzerland_user_1           | Reassign in Absence          | cdd_cc_dubai_user_1               | Covering absence      |
+
+  Scenario Outline: CDD - 006 - User without permission cannot assign New alerts using Mass Action
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value      |
+      | Created Between/From | 01/01/2020 |
+      | Active/Inactive      | Active     |
+      | Type/Sub-Type        | CDD - ODD  |
+      | Status               | New        |
+    And I select multiple not locked alerts on All Alerts Page
+    Then I assert that "Assign" mass action is absent or not clickable
+
+    Examples:
+      | user                                |
+      | afc_governance_user_1               |
+      | cdd_qa_dubai_user_1                 |
+      | cdd_qa_switzerland_user_1           |
+      | wlm_afc_analyst_dubai_user_1        |
+      | wlm_afc_analyst_switzerland_user_1  |
+      | wlm_afc_manager_dubai_user_1        |
+      | wlm_afc_manager_switzerland_user_1  |
+      | wlm_cc_dubai_user_1                 |
+      | wlm_cc_switzerland_user_1           |
+      | wlm_hr_dubai_user_1                 |
+      | wlm_hr_switzerland_user_1           |
+      | wlm_procurement_dubai_user_1        |
+      | wlm_procurement_switzerland_user_1  |
+
+  Scenario Outline: CDD - 006 - Assign fails if required reason or comment is not provided
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value      |
+      | Created Between/From | 01/01/2020 |
+      | Active/Inactive      | Active     |
+      | Type/Sub-Type        | CDD - ODD  |
+      | Status               | New        |
+    And I select multiple not locked alerts on All Alerts Page
+    When I select mass action "Assign" on the All Alerts Page
+    Then I select a user to assign the alerts to on the Assign screen
+    Then I try to submit without selecting a reason or providing a comment on the Reason and Comment page
+    Then I assert that validation error messages for missing reason and/or comment are displayed
+
+    Examples:
+      | user                                |
+      | admin                               |
+      | cdd_afc_analyst_dubai_user_1        |
+      | cdd_afc_analyst_switzerland_user_1  |
+      | cdd_afc_manager_dubai_user_1        |
+      | cdd_afc_manager_switzerland_user_1  |
+      | cdd_cc_dubai_user_1                 |
+      | cdd_cc_switzerland_user_1           |
+
+# Assumptions / TODOs
+- Reason field options as per documentation: "Alert Ready For Treatment by CC", "Reassign in Absence", "Other"
+- Assign screen fields and step names adapted from Step pattern style in example
+- Assigned user selection step abstracted (exact UI component not specified)
+- Audit log assertion assumes format described in documentation ("Assigned to [user name]: [explanatory comment]")
+- Not all available user roles in the negative scenario are explicitly prohibited by documentation, but included all not listed as allowed in permissions matrix
+- Comment and reason are mandatory as per step 4 of action description
+- # TODO confirm if cross-orgunit assignments are permitted
+- # TODO confirm if user selection list includes users outside CC/KYC, implementation step may need refinement
+- # Documentation does not specify whether assignment can be undone/cancelled
+- # TODO confirm existing step definition for mass action selection if not present

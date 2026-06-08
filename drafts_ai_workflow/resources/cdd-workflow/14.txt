@@ -1,0 +1,7 @@
+#	Status Before the Action	Action	Status After the Action	Action Description	Mass Action	Key Action	Reasons
+14.		•	AFC - Under Investigation	•	CC – Information Not Complete	•	CC - Under Investigation	AFC user estimate CC users should perform further analysis..
+Shows a screen with a reason box, two comment textboxes (Comment, Additional comment), Get Next Alert and Stay on this Alert radio buttons to determine the target screen after the action is executed.
+On validation, alert is assigned back to the user that performed last “Recommend to…” action, and status is moved to “CC - Under Investigation”, and a mail should be automatically sent to the user.
+See 5.1 for mail content detail (notification #6).
+Audit Log:
+A "CC - Information Not Complete" entry is added to the audit log. Its comment says "[explanatory comments provided during the action]".	N	Y	•	Information not complete

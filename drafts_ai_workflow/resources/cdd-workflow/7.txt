@@ -1,0 +1,4 @@
+#	Status Before the Action	Action	Status After the Action	Action Description	Mass Action	Key Action	Reasons
+7.		•	Any Active Status	•	Edit Alert	•	 Same status as before the action 	The Due Date of an alert in the Alert Details screen can be updated and saved using the Save button. 
+Audit Log:
+An "Edit Alert" entry is added to the audit log. Its comment says "Update Alert Details".	N	N	•	Update Required 

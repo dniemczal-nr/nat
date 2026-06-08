@@ -1,0 +1,122 @@
+#mvn clean verify -Dcucumber.filter.tags="16_CloseAcceptAuthorizeToApprove" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_WORKFLOW_CDD_16
+
+Feature: CDD - 016 - Authorize to Approve: Close Accept Action from Pending Manager Authorization
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: CDD - 016 - User can Authorize to Approve (Close Accept) CDD Alert from Pending Manager Authorization, Medium-High risk, with valid Due Diligence performed
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value                           |
+      | Created Between/From | 01/01/2020                      |
+      | Active/Inactive      | Active                          |
+      | Type/Sub-Type        | CDD - ODD                       |
+      | Status               | Pending Manager Authorization    |
+      | Risk Level           | Medium-High                     |
+    And I select the first not locked alert on All Alerts Page
+    # Simulate precondition: All classic customers linked have Due Diligence performed
+    When I select key action "Authorize to Approve" on CDD Alert Details Page
+    Then I see action confirmation screen
+    And I provide and save all required fields on Authorize to Approve screen:
+      | field                     | value                            |
+      | Reason                    | <reason>                         |
+      | Review Date               | <review_date>                    |
+      | Review Date Option        | <review_date_option>             |
+      | Get Next/Stay on This     | <navigation_action>              |
+      | Comment                   | <comment>                        |
+      | Additional Comment        | <additional_comment>             |
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that alert status is updated to "Closed - Accepted"
+    And I assert that alert audit log contains:
+      | Action              | Status Before                  | Status After         | Reason          | Comment          | Additional Comment    |
+      | Close Accept        | Pending Manager Authorization  | Closed - Accepted    | <reason>        | <comment>        | <additional_comment> |
+    # Optional: Customer status update and customer audit log, if available in UI
+    # TODO: Confirm if customer audit record and customer status should be asserted
+
+    Examples:
+      | user                                 | reason                | review_date | review_date_option | navigation_action     | comment           | additional_comment |
+      | cdd_afc_manager_dubai_user_1          | No Match              | 01/01/2022  | Refresh            | Stay on this Alert    | Accept OK         | See docs          |
+      | cdd_afc_manager_switzerland_user_1     | Source Of Funds Identified | 15/03/2023  | No change           | Get Next Alert         | Investigation complete | Second note     |
+      | admin                                 | Economic Justification | 30/10/2021  | Refresh            | Stay on this Alert    | As discussed      | Final notes       |
+      # Accept only "cdd_afc_manager_x" and "admin" per permissions
+
+  Scenario Outline: CDD - 016 - User cannot Authorize to Approve (Close Accept) CDD Alert from Pending Manager Authorization (action not visible or not allowed)
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value                           |
+      | Created Between/From | 01/01/2020                      |
+      | Active/Inactive      | Active                          |
+      | Type/Sub-Type        | CDD - ODD                       |
+      | Status               | Pending Manager Authorization    |
+      | Risk Level           | Medium-High                     |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Authorize to Approve" action is absent or not clickable
+
+    Examples:
+      | user                                 |
+      | cdd_afc_analyst_dubai_user_1         |
+      | cdd_afc_analyst_switzerland_user_1    |
+      | wlm_afc_analyst_dubai_user_1          |
+      | wlm_afc_analyst_switzerland_user_1    |
+      | afc_governance_user_1                 |
+      | cdd_cc_dubai_user_1                   |
+      | cdd_cc_switzerland_user_1             |
+      | cdd_qa_dubai_user_1                   |
+      | cdd_qa_switzerland_user_1             |
+      | wlm_afc_manager_dubai_user_1          |
+      | wlm_afc_manager_switzerland_user_1    |
+      | wlm_cc_dubai_user_1                   |
+      | wlm_cc_switzerland_user_1             |
+      | wlm_hr_dubai_user_1                   |
+      | wlm_hr_switzerland_user_1             |
+      | wlm_procurement_dubai_user_1          |
+      | wlm_procurement_switzerland_user_1    |
+
+  Scenario Outline: CDD - 016 - User cannot Authorize to Approve (Close Accept) if Due Diligence is not performed on all classic customers
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value                           |
+      | Created Between/From | 01/01/2020                      |
+      | Active/Inactive      | Active                          |
+      | Type/Sub-Type        | CDD - ODD                       |
+      | Status               | Pending Manager Authorization    |
+      | Risk Level           | Medium-High                     |
+    And I select the first not locked alert on All Alerts Page
+    # Precondition: At least one linked classic customer does NOT have Due Diligence performed
+    When I select key action "Authorize to Approve" on CDD Alert Details Page
+    Then I assert that warning message is visible:
+      | message |
+      | Action cannot be performed - The Due Diligence is not performed on subject [Customer ID] for which the “To be Reviewed” flag is set to Y |
+    # TODO: Confirm existence and step for specifying Customer ID in the warning
+
+    Examples:
+      | user                                 |
+      | cdd_afc_manager_dubai_user_1         |
+      | cdd_afc_manager_switzerland_user_1    |
+      | admin                                |
+
+  # Assumptions / TODOs
+  # - Only cdd_afc_manager_[location] and admin have permission to Authorize to Approve per documentation.
+  # - Reason, comment fields, review date, navigation options inferred from workflow doc; labels may differ in UI.
+  # - Step definitions for providing/saving fields on Authorize to Approve action may need refinement.
+  # - Audit log assertion assumes comments are both logged.
+  # - Customer status/audit log check is noted as optional pending step support.
+  # - Risk level filter (Medium-High) added as required by business rule for action availability.
+  # - Precondition for Due Diligence status described in comments; actual step may need to manipulate test data or use mocks.
+  # - Warning message wording exactly as per documentation; UI string may require update in real tests.
+  # - If additional negative/field validation scenarios required (eg, missing mandatory fields), must refer to further documentation.
+  # - Example user lists trimmed to only those relevant per permissions table.

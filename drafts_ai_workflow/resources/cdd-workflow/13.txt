@@ -1,0 +1,9 @@
+#	Status Before the Action	Action	Status After the Action	Action Description	Mass Action	Key Action	Reasons
+13.		•	Recommend to Accept
+•	Recommend to Accept with conditions
+•	Recommend to reject	•	AFC Analysis	•	AFC - Under Investigation	AFC user pick alert from CC recommendation and start analysis.
+Shows a screen with a reason box, two comment textboxes (Comment, Additional comment), Get Next Alert and Stay on this Alert radio buttons to determine the target screen after the action is executed.
+Alert is assigned to the user that perform the action.
+
+Audit Log:
+A "AFC Analysis" entry is added to the audit log. Its comment says"[explanatory comments provided during the action]".	N	Y	•	Alert Ready for Treatment by AFC

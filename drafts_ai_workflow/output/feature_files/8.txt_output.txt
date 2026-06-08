@@ -1,0 +1,176 @@
+#mvn clean verify -Dcucumber.filter.tags="@REYL_ODD_WORKFLOW and @REYL_CDD_WORKFLOW and @REYL_WORKFLOW_CDD_08" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_WORKFLOW_CDD_08
+
+Feature: CDD - 008 - Customer - Rework Required on Alert from Under Investigation Status
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: CDD - 008 - User can perform "Rework Requested" on Alert in Under Investigation status
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value                   |
+      | Created Between/From | 01/01/2020              |
+      | Active/Inactive      | Active                  |
+      | Type/Sub-Type        | CDD - ODD               |
+      | Status               | CC - Under Investigation|
+    And I select the first not locked alert on All Alerts Page
+    When I select key action "Rework Requested" on Alert Details Page
+    Then I am presented with reasons for Rework Requested
+    When I select reason "<reason>" for Rework Requested
+    And I add and save comment "<rework_comment>" on the Reason and Comment page staying on the current Alert
+    And I select the required subject(s) for Rework Requested
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    When I select Audit button on the Alert Details screen
+    Then I assert that Audit log contains the following data on the Alert Details Page:
+      | Action           | Status Before             | Status After  | Reason        | Comment           |
+      | Rework Requested | CC - Under Investigation  | Under Rework  | <reason>      | <rework_comment>  |
+
+    Examples:
+      | user                               | reason             | rework_comment                       |
+      | admin                              | KYC Data Collection| Data incomplete for subject A        |
+      | cdd_cc_switzerland_user_1          | Full Rework        | Mandate is not compliant             |
+      | cdd_cc_dubai_user_1                | KYC Rework         | Coherence of submitted documents     |
+      | cdd_afc_analyst_switzerland_user_1 | KYC Data Collection| Clarify beneficial owner information |
+      | cdd_afc_analyst_dubai_user_1       | Full Rework        | Missing address documentation        |
+      | cdd_afc_manager_switzerland_user_1 | KYC Rework         | Additional information required      |
+      | cdd_afc_manager_dubai_user_1       | KYC Data Collection| Signature mismatch                   |
+
+  Scenario Outline: CDD - 008 - User can perform "Rework Requested" on Alert in AFC - Under Investigation status
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value                       |
+      | Created Between/From | 01/01/2020                  |
+      | Active/Inactive      | Active                      |
+      | Type/Sub-Type        | CDD - ODD                   |
+      | Status               | AFC - Under Investigation   |
+    And I select the first not locked alert on All Alerts Page
+    When I select key action "Rework Requested" on Alert Details Page
+    Then I am presented with reasons for Rework Requested
+    When I select reason "<reason>" for Rework Requested
+    And I add and save comment "<rework_comment>" on the Reason and Comment page staying on the current Alert
+    And I select the required subject(s) for Rework Requested
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    When I select Audit button on the Alert Details screen
+    Then I assert that Audit log contains the following data on the Alert Details Page:
+      | Action           | Status Before               | Status After  | Reason        | Comment           |
+      | Rework Requested | AFC - Under Investigation   | Under Rework  | <reason>      | <rework_comment>  |
+
+    Examples:
+      | user                               | reason             | rework_comment                         |
+      | admin                              | KYC Data Collection| Data unavailable for subject B         |
+      | cdd_cc_switzerland_user_1          | Full Rework        | Missing mandate signature              |
+      | cdd_cc_dubai_user_1                | KYC Rework         | Update document for KYC compliance     |
+      | cdd_afc_analyst_switzerland_user_1 | KYC Data Collection| Clarification required for address     |
+      | cdd_afc_analyst_dubai_user_1       | Full Rework        | Mandate not matching KYC records       |
+      | cdd_afc_manager_switzerland_user_1 | KYC Rework         | Further details required on entity     |
+      | cdd_afc_manager_dubai_user_1       | KYC Data Collection| Incorrect document format              |
+
+  Scenario Outline: CDD - 008 - User cannot perform "Rework Requested" on Alert in Under Investigation status - No Permission
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value                   |
+      | Created Between/From | 01/01/2020              |
+      | Active/Inactive      | Active                  |
+      | Type/Sub-Type        | CDD - ODD               |
+      | Status               | CC - Under Investigation|
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Rework Requested" action is absent or not clickable
+
+    Examples:
+      | user                               |
+      | wlm_afc_analyst_dubai_user_1       |
+      | wlm_afc_analyst_switzerland_user_1 |
+      | afc_governance_user_1              |
+      | cdd_qa_dubai_user_1                |
+      | cdd_qa_switzerland_user_1          |
+      | wlm_afc_manager_dubai_user_1       |
+      | wlm_afc_manager_switzerland_user_1 |
+      | wlm_cc_dubai_user_1                |
+      | wlm_cc_switzerland_user_1          |
+      | wlm_hr_dubai_user_1                |
+      | wlm_hr_switzerland_user_1          |
+      | wlm_procurement_dubai_user_1       |
+      | wlm_procurement_switzerland_user_1 |
+
+  Scenario Outline: CDD - 008 - User cannot perform "Rework Requested" on Alert in AFC - Under Investigation status - No Permission
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value                       |
+      | Created Between/From | 01/01/2020                  |
+      | Active/Inactive      | Active                      |
+      | Type/Sub-Type        | CDD - ODD                   |
+      | Status               | AFC - Under Investigation   |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Rework Requested" action is absent or not clickable
+
+    Examples:
+      | user                               |
+      | wlm_afc_analyst_dubai_user_1       |
+      | wlm_afc_analyst_switzerland_user_1 |
+      | afc_governance_user_1              |
+      | cdd_qa_dubai_user_1                |
+      | cdd_qa_switzerland_user_1          |
+      | wlm_afc_manager_dubai_user_1       |
+      | wlm_afc_manager_switzerland_user_1 |
+      | wlm_cc_dubai_user_1                |
+      | wlm_cc_switzerland_user_1          |
+      | wlm_hr_dubai_user_1                |
+      | wlm_hr_switzerland_user_1          |
+      | wlm_procurement_dubai_user_1       |
+      | wlm_procurement_switzerland_user_1 |
+
+
+  Scenario Outline: CDD - 008 - User must provide a comment when performing Rework Requested
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value                   |
+      | Created Between/From | 01/01/2020              |
+      | Active/Inactive      | Active                  |
+      | Type/Sub-Type        | CDD - ODD               |
+      | Status               | CC - Under Investigation|
+    And I select the first not locked alert on All Alerts Page
+    When I select key action "Rework Requested" on Alert Details Page
+    Then I am presented with reasons for Rework Requested
+    When I select reason "<reason>" for Rework Requested
+    And I do not add a comment on the Reason and Comment page
+    Then I assert that validation message "Comment is mandatory" is visible
+
+    Examples:
+      | user                      | reason             |
+      | admin                     | KYC Data Collection|
+      | cdd_cc_switzerland_user_1 | Full Rework        |
+      | cdd_afc_analyst_dubai_user_1 | KYC Rework      |
+
+  # TODO: Additional negative scenario for not selecting subject(s) can be added if UI prevents submission.
+
+# Assumptions / TODOs
+- Permissions are mapped as per documentation; only users with CC and AFC (Analyst/Manager) roles + admin can perform Rework Requested.
+- Alert search status filters use "CC - Under Investigation" and "AFC - Under Investigation" as explicitly given in documentation.
+- Reason and comment are both mandatory, per business flow.
+- The list of reasons for rework is exactly: KYC Data Collection, Full Rework, KYC Rework.
+- "Select the required subject(s)" step included as per documentation requirement.
+- Audit log assertion assumes reason and comment fields are displayed.
+- "Workflow completion success message" used generically as per example until UI message is known.
+- # TODO: Confirm subject selection step supports automation (no step definition available in example).
+- # TODO: Confirm whether failure to select subject(s) results in a validation message (not specified).
+- # TODO: Validate if additional roles/users should have access based on more granular orgunit/role mapping if such documentation is provided.
+- # TODO: If "AFC governance" or "QA" roles are allowed, update permission scenarios accordingly.

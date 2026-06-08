@@ -1,0 +1,15 @@
+#	Status Before the Action	Action	Status After the Action	Action Description	Mass Action	Key Action	Reasons
+9.		•	Under Rework	•	Rework completed	•	CC - Under Investigation
+•	AFC - Under Investigation	Completion of the information is done outside NR, and sent to NR through a new RT message.
+We will then potentially regenerate WLM alert, calculate risk levels and update the CDD alerts on mandates. In case of WLM Alert regenerated the WF of the CDD Alert should be blocked until all the WLM Alert are closed.
+
+In this situation (alert in status “Under Rework”) the status should be automatically moved to previous value (“CC Under Investigation” or “AFC - Under Investigation)” and a mail should be automatically sent to addresse set on user that performed the Rework Requested action.
+See 5.1 for mail content detail (notification #7).
+Audit Log:
+A "Rework completed" entry is added to the audit log.
+Comment will be populated with “Rework Completed”	N	N
+
+
+
+
+	•	Alert Ready For Treatment after Rework Completed
