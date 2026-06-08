@@ -110,3 +110,4 @@ src/test/resources/features/branch_FR_IMI_CIB/05_workflows/02_TransactionFilteri
 /testFiles/ispt3/sanity/watchlists_IMICIB/ISP WC test
 /plans/
 drafts_ai_workflow/api-config.local.yaml
+.github
