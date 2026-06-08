@@ -86,6 +86,7 @@ Feature: SSSMP1VUIO-1215-Verify Fields on Transaction worklist screen
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
     And I see page with title: "Transaction Worklist"
+    And I maximise TRANSACTION WORKLIST PARAMETERS section
     And I apply the following search criteria on Transaction Worklist Page:
       | field           | value               |
       | Date From       | 01/05/2009          |
