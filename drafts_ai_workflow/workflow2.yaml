@@ -1,0 +1,64 @@
+api_config_file: "api-config.local.yaml" # Change to api-config.example.yaml for the committed template.
+
+api:
+# Optional per-workflow overrides.
+# model: "gpt4-advanced"
+
+defaults:
+  max_retries: 5
+  retry_delay_seconds: 30
+  timeout_seconds: 120
+  encoding: "utf-8"
+
+steps:
+  - id: generate-feature-files
+    iterate:
+      type: files
+      files:
+        - "resources/cdd-workflow/1.txt"
+        - "resources/cdd-workflow/2.txt"
+        - "resources/cdd-workflow/3.txt"
+        - "resources/cdd-workflow/4.txt"
+        - "resources/cdd-workflow/5.txt"
+        - "resources/cdd-workflow/6.txt"
+        - "resources/cdd-workflow/7.txt"
+        - "resources/cdd-workflow/8.txt"
+        - "resources/cdd-workflow/9.txt"
+        - "resources/cdd-workflow/10.txt"
+        - "resources/cdd-workflow/11.txt"
+        - "resources/cdd-workflow/12.txt"
+        - "resources/cdd-workflow/13.txt"
+        - "resources/cdd-workflow/14.txt"
+        - "resources/cdd-workflow/15.txt"
+        - "resources/cdd-workflow/16.txt"
+        - "resources/cdd-workflow/17.txt"
+        - "resources/cdd-workflow/18.txt"
+        - "resources/cdd-workflow/19.txt"
+        - "resources/cdd-workflow/20.txt"
+        - "resources/cdd-workflow/21.txt"
+        - "resources/cdd-workflow/22.txt"
+        - "resources/cdd-workflow/23.txt"
+        - "resources/cdd-workflow/24.txt"
+        - "resources/cdd-workflow/25.txt"
+        - "resources/cdd-workflow/26.txt"
+        - "resources/cdd-workflow/27.txt"
+        - "resources/cdd-workflow/28.txt"
+        - "resources/cdd-workflow/29.txt"
+        - "resources/cdd-workflow/30.txt"
+        - "resources/cdd-workflow/31.txt"
+        - "resources/cdd-workflow/32.txt"
+        - "resources/cdd-workflow/33.txt"
+        - "resources/cdd-workflow/34.txt"
+        - "resources/cdd-workflow/35.txt"
+    prompt_parts:
+      - file: "resources/common_resources/custom_prompt_01.txt"
+      - text: "\nDOCUMENTATION:\n```\n"
+      - context: "input_content"
+      - text: "\n```\n\nPERMISSIONS:\n```\n"
+      - file: "resources/common_resources/permissions"
+      - text: "\n```"
+    save:
+      mode: per_input
+      output_dir: "output/feature_files"
+      suffix: "_output.txt"
+

@@ -1,0 +1,101 @@
+#mvn clean verify -Dcucumber.filter.tags="REYL_ODD_WORKFLOW and REYL_CDD_WORKFLOW and REYL_WORKFLOW_CDD_32" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_WORKFLOW_CDD_32
+
+Feature: CDD - 032 - Assign to me (Single Action - not Key Action)
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: CDD - 032 - User with permission can assign an unassigned active CDD Alert to self using 'Assign to me'
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value         |
+      | Created Between/From | 01/01/2024    |
+      | Active/Inactive      | Active        |
+      | Type/Sub-Type        | CDD - ODD     |
+      | Status               | Alert Ready For Treatment |
+      | Assigned To          | -- Unassigned -- |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Assign to me" action is present and clickable in the Assigned To column
+    When I click "Assign to me" hyperlink in the Assigned To column
+    Then I assert that the alert is assigned to the currently logged in user "<user>"
+    Then I assert that I am navigated to the Alert Details screen for this alert
+
+    Examples:
+      | user                              |
+      | admin                             |
+      | cdd_afc_analyst_dubai_user_1      |
+      | cdd_afc_analyst_switzerland_user_1|
+      | cdd_afc_manager_dubai_user_1      |
+      | cdd_afc_manager_switzerland_user_1|
+
+  Scenario Outline: CDD - 032 - User without permission cannot see or use 'Assign to me' on unassigned CDD Alert
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value         |
+      | Created Between/From | 01/01/2024    |
+      | Active/Inactive      | Active        |
+      | Type/Sub-Type        | CDD - ODD     |
+      | Status               | Alert Ready For Treatment |
+      | Assigned To          | -- Unassigned -- |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Assign to me" action is absent or not clickable in the Assigned To column
+
+    Examples:
+      | user                                |
+      | afc_governance_user_1               |
+      | cdd_cc_dubai_user_1                 |
+      | cdd_cc_switzerland_user_1           |
+      | cdd_qa_dubai_user_1                 |
+      | cdd_qa_switzerland_user_1           |
+      | wlm_afc_analyst_dubai_user_1        |
+      | wlm_afc_analyst_switzerland_user_1  |
+      | wlm_afc_manager_dubai_user_1        |
+      | wlm_afc_manager_switzerland_user_1  |
+      | wlm_cc_dubai_user_1                 |
+      | wlm_cc_switzerland_user_1           |
+      | wlm_hr_dubai_user_1                 |
+      | wlm_hr_switzerland_user_1           |
+      | wlm_procurement_dubai_user_1        |
+      | wlm_procurement_switzerland_user_1  |
+
+  Scenario Outline: CDD - 032 - User cannot see 'Assign to me' for alerts already assigned to another user
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value         |
+      | Created Between/From | 01/01/2024    |
+      | Active/Inactive      | Active        |
+      | Type/Sub-Type        | CDD - ODD     |
+      | Status               | Alert Ready For Treatment |
+      | Assigned To          | [Another User] |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Assign to me" action is absent or not clickable in the Assigned To column
+
+    Examples:
+      | user                              |
+      | admin                             |
+      | cdd_afc_analyst_dubai_user_1      |
+      | cdd_afc_analyst_switzerland_user_1|
+      | cdd_afc_manager_dubai_user_1      |
+      | cdd_afc_manager_switzerland_user_1|
+
+# Assumptions / TODOs
+# - There is no explicit reason or comment required for this action according to documentation.
+# - The action is available for admin, AFC Analyst, and AFC Manager roles only.
+# - Step: "I assert that the alert is assigned to the currently logged in user" assumes alert assignment is reflected in UI.
+# - "[Another User]" in Assigned To filter is a placeholder for any user other than the currently logged-in user.
+# - Audit log assertion not included, as documentation does not mention it for this action.
+# - If step definition for clicking "Assign to me" hyperlink does not exist, it must be created.
+# - If "Assign to me" is not present for an already assigned alert, it should be asserted as per documentation (negative scenario).

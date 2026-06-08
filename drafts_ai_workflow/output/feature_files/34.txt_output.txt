@@ -1,0 +1,104 @@
+#mvn clean verify -Dcucumber.filter.tags="REYL_WORKFLOW_CDD_34" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_WORKFLOW_CDD_34
+
+Feature: CDD - 034 - Assign alerts to a particular user (Mass Action)
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: CDD - 034 - User can assign one or more alerts to another user using Assign (Mass Action)
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value         |
+      | Created Between/From | 01/01/2020    |
+      | Active/Inactive      | Active        |
+      | Type/Sub-Type        | CDD - ODD     |
+    And I select the first two not locked alerts on All Alerts Page
+    When I select mass action "Assign" on All Alerts Page
+    Then I am prompted to select a user to assign the alert(s) to
+    When I select "<assignee>" as the assignee user
+    And I am on the Select Reason and Audit Comment screen
+    When I provide and submit the following reason and comment:
+      | field  | value                   |
+      | Reason | <reason>                |
+      | Comment| Bulk assignment for QA  |
+    Then I assert that workflow completion success message is visible on All Alerts Page
+    # TODO confirm: After assignment, alert is shown as assigned to <assignee>
+    # TODO confirm: Audit log should record action "Assign", old and new assignee, reason, and comment
+
+    Examples:
+      | user                             | assignee                        | reason                   |
+      | admin                            | cdd_afc_analyst_dubai_user_1    | Alert Ready For Treatment|
+      | cdd_afc_analyst_dubai_user_1     | cdd_afc_analyst_switzerland_user_1 | Reassign in Absence    |
+      | cdd_afc_manager_dubai_user_1     | cdd_qa_dubai_user_1             | Other                    |
+      | cdd_afc_analyst_switzerland_user_1 | cdd_cc_dubai_user_1            | Alert Ready For Treatment|
+      | cdd_afc_manager_switzerland_user_1 | afc_governance_user_1          | Other                    |
+
+  Scenario Outline: CDD - 034 - User cannot assign alerts using Assign (Mass Action) - action not available
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value      |
+      | Created Between/From | 01/01/2020 |
+      | Active/Inactive      | Active     |
+      | Type/Sub-Type        | CDD - ODD  |
+    And I select the first two not locked alerts on All Alerts Page
+    Then I assert that "Assign" action is absent or not clickable
+
+    Examples:
+      | user                              |
+      | wlm_afc_analyst_dubai_user_1      |
+      | wlm_afc_analyst_switzerland_user_1|
+      | wlm_afc_manager_dubai_user_1      |
+      | wlm_afc_manager_switzerland_user_1|
+      | wlm_cc_dubai_user_1               |
+      | wlm_cc_switzerland_user_1         |
+      | wlm_hr_dubai_user_1               |
+      | wlm_hr_switzerland_user_1         |
+      | wlm_procurement_dubai_user_1      |
+      | wlm_procurement_switzerland_user_1|
+
+  Scenario Outline: CDD - 034 - Assign (Mass Action) requires a reason and comment
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value      |
+      | Created Between/From | 01/01/2020 |
+      | Active/Inactive      | Active     |
+      | Type/Sub-Type        | CDD - ODD  |
+    And I select the first two not locked alerts on All Alerts Page
+    When I select mass action "Assign" on All Alerts Page
+    Then I am prompted to select a user to assign the alert(s) to
+    When I select "<assignee>" as the assignee user
+    And I am on the Select Reason and Audit Comment screen
+    When I try to submit the form with missing "<missing_field>"
+    Then I assert that a validation message is displayed for "<missing_field>"
+
+    Examples:
+      | user                       | assignee                        | missing_field |
+      | admin                      | cdd_afc_analyst_dubai_user_1    | Reason        |
+      | admin                      | cdd_afc_analyst_dubai_user_1    | Comment       |
+      | cdd_afc_analyst_dubai_user_1 | cdd_afc_manager_dubai_user_1  | Reason        |
+      | cdd_afc_manager_dubai_user_1 | cdd_afc_analyst_dubai_user_1  | Comment       |
+
+# Assumptions / TODOs
+- Documentation specifies three possible reasons: "Alert Ready For Treatment", "Reassign in Absence", "Other".
+- Action "Assign" (Mass Action) is available only for users in roles: CC KYC, AFC Analyst, AFC Manager (all org units), admin.
+- No documentation on post-assignment screen or fields; # TODO step left for verifying assignee update.
+- No explicit audit log format; # TODO left for audit log assertion.
+- Negative permission scenarios included for all users not listed as permitted.
+- Comment is assumed mandatory based on screen; if not, remove those scenarios.
+- Menu item path "Group Work->All Alerts" used per example; adjust if required.
+- All alerts filtered for "Active" status per requirements and sample style.
+- No evidence of additional restrictiveness by org unit, so cross-org assignments shown.
+- Step "select mass action 'Assign'" is assumed to exist based on documentation; adjust if UI differs.

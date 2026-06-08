@@ -1,0 +1,18 @@
+#	Status Before the Action	Action	Status After the Action	Action Description	Mass Action	Key Action	Reasons
+2.		•	/	•	Create Alert	•	Under Investigation	The Create Alert action is actually defined in the Framework, but has been set up in such a way that it is sensitive to the needs of all installed verticals. For this action: 
+1.	The user clicks on a Create New Alert button. 
+2.	Navigates to the create alert step 1 screen. 
+3.	The user provides a Type/Sub-Type value of CDD-ODD and provides other values as required 
+4.	On Continue, navigates to the create alert step 2 screen. 
+5.	The user provides values for additional fields in step 2 
+6.	A new step 3 is displayed, to force user to search and select a mandate (customer_category=”RETAIL”).
+7.	A new step 4 is displayed, to force the user to select at least 1 subject linked to the Mandate with AML Relevant Role and impose the “To be Reviewed” flag to Y 
+On Save the alert is created in the system and the navigation goes to alert details screen. 
+The selected mandate is linked to the alert (automatic link) and set as main customer.
+All customers linked to the selected mandate are linked to the alert, but only the ones selected in the dedicated step will have the flag “To_Be_Reviewed’ set to ‘Y’.
+Field Alert_header.Risk_level_to_consider is populated with current mandate risk level.
+If mandate risk level is increased when a CDD alert is already active, the field should be updated to store the new risk level.
+If mandate risk level is decreased when a CDD alert is already active, the field should not be updated (existing alert will then still follow the initial workflow). 
+
+If the user had checked items to link to the new alert, then the appropriate linking records are created. The alert moves to a status of Under Investigation.	N	N	•	Money Laundering
+•	Other

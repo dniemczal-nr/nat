@@ -1,0 +1,86 @@
+#mvn clean verify -Dcucumber.filter.tags="14_CCInformationNotComplete" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_WORKFLOW_CDD_14
+
+Feature: CDD - 014 - AFC - Under Investigation to CC - Information Not Complete (Key Action)
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: CDD - 014 - AFC user can perform "CC - Information Not Complete" from "AFC - Under Investigation"
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value                    |
+      | Created Between/From | 01/01/2020               |
+      | Active/Inactive      | Active                   |
+      | Type/Sub-Type        | CDD - ODD                |
+      | Status               | AFC - Under Investigation|
+    And I select the first not locked alert on All Alerts Page
+    When I select key action "CC - Information Not Complete" on CDD Alert Details Page
+    Then I add reason and save on the Reason and Comment page staying on the current Alert:
+      | field                         | value                          |
+      | Reason                        | Information not complete       |
+      | Comment                       | <comment>                      |
+      | Additional comment            | <additional_comment>           |
+      | Stay/Get Next Alert           | Stay on this Alert             |
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    Then I assert that Alert status is "CC - Under Investigation"
+    When I select Audit button on the CDD Alert Details screen
+    Then I assert that Audit log contains the following data on the Alert Details Page:
+      | Action                           | Status Before                | Status After                | Reason                   | Comment         |
+      | CC - Information Not Complete    | AFC - Under Investigation    | CC - Under Investigation    | Information not complete | <comment>       |
+
+    Examples:
+      | user                          | comment                     | additional_comment      |
+      | cdd_afc_analyst_dubai_user_1  | Information missing from CC | Further details needed.|
+      | cdd_afc_analyst_switzerland_user_1 | Information required           | Awaiting response.      |
+      | cdd_afc_manager_dubai_user_1  | Data incomplete             | Contact initiated.      |
+      | cdd_afc_manager_switzerland_user_1 | Please clarify docs             | Reviewing.              |
+      | admin                         | Test admin comment          | Admin additional info.  |
+
+  Scenario Outline: CDD - 014 - Users without permission cannot perform "CC - Information Not Complete" from "AFC - Under Investigation"
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value                    |
+      | Created Between/From | 01/01/2020               |
+      | Active/Inactive      | Active                   |
+      | Type/Sub-Type        | CDD - ODD                |
+      | Status               | AFC - Under Investigation|
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "CC - Information Not Complete" action is absent or not clickable
+
+    Examples:
+      | user                                 |
+      | wlm_afc_analyst_dubai_user_1         |
+      | wlm_afc_analyst_switzerland_user_1   |
+      | afc_governance_user_1                |
+      | cdd_cc_dubai_user_1                  |
+      | cdd_cc_switzerland_user_1            |
+      | cdd_qa_dubai_user_1                  |
+      | cdd_qa_switzerland_user_1            |
+      | wlm_afc_manager_dubai_user_1         |
+      | wlm_afc_manager_switzerland_user_1   |
+      | wlm_cc_dubai_user_1                  |
+      | wlm_cc_switzerland_user_1            |
+      | wlm_hr_dubai_user_1                  |
+      | wlm_hr_switzerland_user_1            |
+      | wlm_procurement_dubai_user_1         |
+      | wlm_procurement_switzerland_user_1   |
+
+# Assumptions / TODOs
+# - Only AFC Analyst, AFC Manager, and admin have permission for this action as per permission matrix.
+# - Example covers all required fields for Reason/Comment as described in documentation.
+# - No mass action scenario is included since step definitions and documentation refer to single Key Action.
+# - Audit log format assumes existing fields per example style; mapped as closely as possible to documentation.
+# - Email notification is out of scope for UI automation and not asserted here.
+# - Stay/Get Next Alert radiobutton step is included; exact step definition may require refinement.
+# - If more roles/users have permission, this matrix should be updated according to future documentation.
+# - Documentation does not specify additional negative validations (such as missing mandatory comments), not implemented here.

@@ -1,0 +1,13 @@
+#	Status Before the Action	Action	Status After the Action	Action Description	Mass Action	Key Action	Reasons
+24.		•	AFC - Under Investigation	•	Request for Manager Authorization	•	Pending Manager Authorization	AFC analyst escalates the alert to the AFC Manager for 4-eyes review, with a decision proposal for approval.
+Action is available from “AFC - Under Investigation” only if alert_header.Risk_level_to_consider is equal to  “Medium-High” or “High”.
+Checks if the Due Diligence is performed on all classic customers linked to the alert, in case not performed the alert cannot be closed and a warning message will be provided (Action cannot be performed - The Due Diligence is not performed on subject [Customer ID] for which the “To be Reviewed” flag is set to Y
+
+Shows a screen with a reason box, two comment textboxes (Comment + Additional comment), Get Next Alert and Stay on this Alert radio buttons to determine the target screen after the action is executed.
+On validation, alert status is moved to “Pending Manager Authorization”.
+An email is automatically sent to mail address set in the groups “AFC Manager Switzerland” or “AFC Manager Dubai” depending on the OU of the alert.
+See 5.1 for email content(notification #5)
+Audit Log: 
+A "Request for Manager Authorization" entry is added to the audit log. Its comment is populated with text set in first Comment field + second text set in a dedicated comment field	N	Y	•	Request Authorization to Accept
+•	Request Authorization to Accept with Condition
+•	Request Authorization to Reject

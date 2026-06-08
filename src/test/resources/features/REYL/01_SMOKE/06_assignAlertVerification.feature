@@ -18,6 +18,13 @@ Feature: 01 Smoke - 06 - Manual alert creation via UI
     When I am logging out
     Then I assert that I am on the NetReveal LoginPage
 
+    #TODO: adjust when resolved https://netreveal.atlassian.net/browse/ISPREYLGEP-91
+    @ignore
+    @ISPREYLGEP-91
     Examples:
       | user  | status                   | type | orgunit |
       | admin | CC - Under Investigation |      | Dubai   |
+
+    Examples:
+      | user  | status              | type | orgunit |
+      | admin | Under Investigation |      | Dubai   |

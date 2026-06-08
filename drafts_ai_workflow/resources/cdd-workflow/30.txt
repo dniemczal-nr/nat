@@ -1,0 +1,10 @@
+#	Status Before the Action	Action	Status After the Action	Action Description	Mass Action	Key Action	Reasons
+30.		•	QA Review (CDD)	•	Close	•	Closed -  Accepted
+•	Closed – Accepted with condition
+•	Closed - Rejected	Accessed from Alert Detail Screen:
+4.	Displays screen to associate a reason and audit comment
+5.	Updates the Alert status to set it back to the last inactive status
+
+Audit Log:
+A "Close" entry is added to the audit log. Its comment says "[explanatory comment provided during the action]".	N	Y	•	Investigation complete
+•	Other

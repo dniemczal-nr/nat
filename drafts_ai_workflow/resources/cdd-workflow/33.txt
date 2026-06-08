@@ -1,0 +1,10 @@
+#	Status Before the Action	Action	Status After the Action	Action Description	Mass Action	Key Action	Reasons
+33.		•	All active statuses	•	Assign (Single Action) 	•	All active statuses	Reassign the alert for investigation to another user. 
+
+1.	User clicks on the Assign button in the Key actions section on the Alert Details screen
+2.	Search User screen appears to the user which allows a user to be selected to whom the alert will be assigned 
+3.	Navigates to Select Reason and Audit Comment screen 
+4.	User selects a reason and adds a comment 
+5.	Alert is assigned to the selected user on the submission of the screen	N	Y	•	Alert Ready For Treatment 
+•	Reassign in Absence 
+•	Other 

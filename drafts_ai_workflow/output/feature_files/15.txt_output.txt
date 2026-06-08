@@ -1,0 +1,130 @@
+#mvn clean verify -Dcucumber.filter.tags="@REYL_WORKFLOW_CDD_15" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_WORKFLOW_CDD_15
+
+Feature: CDD - 015 - Close Accept the CDD Alert from "AFC - Under Investigation" status
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: CDD - 015 - User can Close Accept the CDD Alert from "AFC - Under Investigation" when Due Diligence is performed and Risk Level is eligible
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                    | value                   |
+      | Active/Inactive          | Active                  |
+      | Type/Sub-Type            | CDD - ODD               |
+      | Status                   | AFC - Under Investigation |
+      | Risk Level to Consider   | Low                     |
+    And I select the first not locked alert on All Alerts Page
+    When I select key action "Close Accept" on CDD Alert Details Page
+    Then I confirm action on the confirmation screen
+    When I enter the required data on the Close Accept screen for CDD alert:
+      | Reason                       | Comment                   | Additional comment        | Review Date   | Refresh Review Date | Target after action         |
+      | <reason>                     | <comment>                 | <additional_comment>      | <review_date> | <refresh_review>   | <target_after_action>       |
+    And I save the changes staying on the current alert
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    When I select Audit button on the CDD Alert Details screen
+    Then I assert that Audit log contains the following data on the Alert Details Page:
+      | Action       | Status Before               | Status After        | Reason             | Comment           | Additional comment      |
+      | Close Accept | AFC - Under Investigation   | Closed - Accepted   | <reason>           | <comment>         | <additional_comment>   |
+
+    Examples:
+      | user                              | reason                  | comment                   | additional_comment         | review_date | refresh_review | target_after_action   |
+      | cdd_afc_analyst_dubai_user_1      | Irrelevant Alert        | Accept justified          | Additional commentary      | 12/11/2022  | No change      | Stay on this Alert   |
+      | cdd_afc_analyst_switzerland_user_1| No Match                | Valid close accept        | None                      | 12/11/2022  | Refresh        | Get Next Alert       |
+      | cdd_afc_manager_dubai_user_1      | Other                   | Test closure              | Secondary comment          | 12/11/2022  | No change      | Stay on this Alert   |
+      | cdd_afc_manager_switzerland_user_1| Client Identified       | Complete and closed       | ---                       | 12/11/2022  | Refresh        | Get Next Alert       |
+      | admin                             | Economic Justification  | Analyst closing           | Finalization               | 12/11/2022  | No change      | Stay on this Alert   |
+
+  Scenario Outline: CDD - 015 - User cannot Close Accept the CDD Alert from "AFC - Under Investigation" due to insufficient permissions
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                  | value                   |
+      | Active/Inactive        | Active                  |
+      | Type/Sub-Type          | CDD - ODD               |
+      | Status                 | AFC - Under Investigation |
+      | Risk Level to Consider | Low                     |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Close Accept" action is absent or not clickable
+
+    Examples:
+      | user                             |
+      | wlm_afc_analyst_dubai_user_1     |
+      | wlm_afc_analyst_switzerland_user_1|
+      | afc_governance_user_1            |
+      | cdd_cc_dubai_user_1              |
+      | cdd_cc_switzerland_user_1        |
+      | cdd_qa_dubai_user_1              |
+      | cdd_qa_switzerland_user_1        |
+      | wlm_afc_manager_dubai_user_1     |
+      | wlm_afc_manager_switzerland_user_1|
+      | wlm_cc_dubai_user_1              |
+      | wlm_cc_switzerland_user_1        |
+      | wlm_hr_dubai_user_1              |
+      | wlm_hr_switzerland_user_1        |
+      | wlm_procurement_dubai_user_1     |
+      | wlm_procurement_switzerland_user_1|
+
+  Scenario Outline: CDD - 015 - User cannot Close Accept the CDD Alert when Due Diligence is not performed on all linked classic customers
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                  | value                   |
+      | Active/Inactive        | Active                  |
+      | Type/Sub-Type          | CDD - ODD               |
+      | Status                 | AFC - Under Investigation |
+      | Risk Level to Consider | Low                     |
+    And I select the first not locked alert with linked classic customer pending Due Diligence on All Alerts Page
+    Then I assert that "Close Accept" action is present but not available, with warning: "Action cannot be performed - The Due Diligence is not performed on subject [Customer ID] for which the “To be Reviewed” flag is set to Y"
+
+    Examples:
+      | user                              |
+      | cdd_afc_analyst_dubai_user_1      |
+      | cdd_afc_analyst_switzerland_user_1|
+      | cdd_afc_manager_dubai_user_1      |
+      | cdd_afc_manager_switzerland_user_1|
+      | admin                             |
+
+  Scenario Outline: CDD - 015 - User cannot Close Accept the CDD Alert if Risk Level to Consider is not eligible
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                  | value                   |
+      | Active/Inactive        | Active                  |
+      | Type/Sub-Type          | CDD - ODD               |
+      | Status                 | AFC - Under Investigation |
+      | Risk Level to Consider | High                    |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Close Accept" action is absent or not clickable
+
+    Examples:
+      | user                              |
+      | cdd_afc_analyst_dubai_user_1      |
+      | cdd_afc_analyst_switzerland_user_1|
+      | cdd_afc_manager_dubai_user_1      |
+      | cdd_afc_manager_switzerland_user_1|
+      | admin                             |
+
+# Assumptions / TODOs
+- Only users with CDD AFC Analyst, CDD AFC Manager, or admin roles can "Close Accept" from "AFC - Under Investigation".
+- The scenario uses known possible values for "Reason" as in documentation; "Comment" and "Additional comment" are generic text fields.
+- The step "I select the first not locked alert with linked classic customer pending Due Diligence on All Alerts Page" is a placeholder; need to ensure such test data exists.
+- Documentation does not specify exact UI for confirmation and save; step names re-use the example style or are neutral.
+- Audit log validation includes comment and additional comment fields, assumed based on documented audit description.
+- Warning message text for Due Diligence is taken from documentation verbatim.
+- "Review Date", "Refresh Review Date", and target radio options are entered per the workflow, but exact UI steps may require adjustment.
+- No mass action, only key action covered as per documentation.
+- # TODO: Validate and update menu paths or alert search fields if application configuration differs.
+- # TODO: If automation step exists for switching target after action (Get next alert/Stay on), reuse or adapt accordingly.

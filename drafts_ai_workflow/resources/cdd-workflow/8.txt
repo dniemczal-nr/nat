@@ -1,0 +1,16 @@
+#	Status Before the Action	Action	Status After the Action	Action Description	Mass Action	Key Action	Reasons
+8.		•	CC - Under Investigation
+•	AFC - Under Investigation	•	Rework Requested	•	Under Rework	The required information is not available/coherent or the mandate is not compliant, the CC user (Or AFC user, depending on initial status) selects:
+1.	the action “Rework required” 
+2.	select the reason/add a comment to specify what is preventing the start of the alert assessment.
+3.	a table is displayed where user selects the subject/subjects for which Rework is required 
+
+Alert remains assigned to the user.
+
+Audit Log :
+A "Rework Requested" entry is added to the audit log. The comment field contains the explanatory comment entered by the user who performed the action.
+An online call (RT message) is triggered, transmitting the relevant information (for content of the RT message please refer to Real Time Interface Specification).
+
+An email is automatically sent, depending on the selected reason. For more details see 5.1 for email content and addresses (notification #3)	N	Y	•	KYC Data Collection
+•	Full Rework
+•	KYC Rework

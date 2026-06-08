@@ -1,0 +1,73 @@
+#mvn clean verify -Dcucumber.filter.tags="35_MassiveClosure" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_WORKFLOW_CDD_35
+
+Feature: CDD - 035 - Massive Closure of CDD Alerts via Technical Action
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario: CDD - 035 - System closes specified CDD Alerts with Closed - Massive Closure status via technical action
+    # This workflow is triggered automatically by an UPDATE_ALERT IFS ingestion specifying alert IDs.
+    # UI user cannot manually trigger or perform this action.
+    # The affected alerts must be in CDD domain and in an active status before the update.
+    # For validation purposes, we simulate post-action state validation after system ingestion.
+    When the UPDATE_ALERT IFS with target alert IDs is ingested by the system
+    Then the corresponding CDD Alerts move to "Closed - Massive Closure" status
+    And the status transition is reflected for each specified Alert
+    # TODO confirm if audit log assertion is applicable for this technical action
+
+  Scenario: CDD - 035 - System does not close non-active or non-CDD domain alerts via technical massive closure
+    # Only active CDD alerts can be closed through this process.
+    When the UPDATE_ALERT IFS with alert IDs including inactive or non-CDD domain alerts is ingested by the system
+    Then the system does not update the status of inactive or non-CDD domain alerts to "Closed - Massive Closure"
+    And these alerts retain their original status
+
+  Scenario: CDD - 035 - Users cannot initiate Massive Closure of CDD Alerts via UI
+    Given I am on Main Menu
+    And I log into NetReveal as "admin"
+    When I open menu item: "Group Work->All Alerts"
+    Then I assert that "Massive Closure" action is absent or not clickable
+    # Applies to all users; action is system-triggered only
+
+  Scenario Outline: CDD - 035 - All users cannot perform Massive Closure action from UI
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that "Massive Closure" action is absent or not clickable
+
+    Examples:
+      | user                                |
+      | cdd_afc_analyst_dubai_user_1        |
+      | cdd_afc_analyst_switzerland_user_1  |
+      | wlm_afc_analyst_dubai_user_1        |
+      | wlm_afc_analyst_switzerland_user_1  |
+      | admin                               |
+      | afc_governance_user_1               |
+      | cdd_afc_manager_dubai_user_1        |
+      | cdd_afc_manager_switzerland_user_1  |
+      | cdd_cc_dubai_user_1                 |
+      | cdd_cc_switzerland_user_1           |
+      | cdd_qa_dubai_user_1                 |
+      | cdd_qa_switzerland_user_1           |
+      | wlm_afc_manager_dubai_user_1        |
+      | wlm_afc_manager_switzerland_user_1  |
+      | wlm_cc_dubai_user_1                 |
+      | wlm_cc_switzerland_user_1           |
+      | wlm_hr_dubai_user_1                 |
+      | wlm_hr_switzerland_user_1           |
+      | wlm_procurement_dubai_user_1        |
+      | wlm_procurement_switzerland_user_1  |
+
+# Assumptions / TODOs
+# - Massive Closure is a technical/system action only; not triggerable via UI.
+# - No reasons, comments, or manual UI steps are supported for this action.
+# - Audit log assertion step included as a TODO, as documentation is silent.
+# - No permissions to validate; action is unavailable to all users in UI per documentation.
+# - Status/value/field names matched literally to documentation and example.
+# - Domain is "CDD" as specified in documentation. No other domains applicable.
+# - No mass-closure search-criteria/assertion steps; update is systemic.  
+# - Documentation does not define audit trail requirements or post-action system messages; 
+#   manual assertion steps on workflow completion message are not included.

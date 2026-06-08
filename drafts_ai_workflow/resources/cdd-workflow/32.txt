@@ -1,0 +1,6 @@
+#	Status Before the Action	Action	Status After the Action	Action Description	Mass Action	Key Action	Reasons
+32.		All active statuses	•	Assign to me (Single Action - not Key Action)	•	All active statuses	Assign an alert to the user that is logged on.
+1.	User clicks the Assign to me hyperlink in the Assigned To column in any list of Alerts (on any non-workflow screen) except the My Alerts Screen 
+2.	The Assign to me hyperlink is shown if the Alert has not yet been assigned to anyone
+3.	Alert is assigned to the user that is logged on
+ Navigates to the Alert Details Screen for this Alert	N	N	•	Alert Ready For Treatment

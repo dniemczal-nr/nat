@@ -1,0 +1,110 @@
+#mvn clean verify -Dcucumber.filter.tags="REYL_ODD_WORKFLOW and REYL_CDD_WORKFLOW and REYL_WORKFLOW_CDD_22" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_WORKFLOW_CDD_22
+
+Feature: CDD - 022 - Authorize to Reject - Pending Manager Authorization to Closed - Rejected
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: CDD - 022 - User with permission can Authorize to Reject the CDD Alert from Pending Manager Authorization (Risk level to consider: Medium-High)
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                       | value                      |
+      | Created Between/From        | 01/01/2020                 |
+      | Active/Inactive             | Active                     |
+      | Type/Sub-Type               | CDD - ODD                  |
+      | Status                      | Pending Manager Authorization |
+      | Risk level to consider      | Medium-High                |
+    And I select the first not locked alert on All Alerts Page
+    When I select key action "Authorize to Reject" on CDD Alert Details Page
+    Then I confirm action "Authorize to Reject" confirmation step
+    And I select a reason and provide both comment fields and decide to "Stay on this Alert"
+    And I select one or more Connected Party classic customers with AML Relevant Role on Reason and Comment page # if applicable
+    And I save on the Reason and Comment page staying on the current Alert
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    Then I assert that alert status is "Closed - Rejected" on Alert Details Page
+    When I select Audit button on the CDD Alert Details screen
+    Then I assert that Audit log contains the following data on the Alert Details Page:
+      | Action           | Status Before               | Status After        | Comment        |
+      | Close Reject     | Pending Manager Authorization | Closed - Rejected | <comment_1>    |
+    # TODO: Confirm if both comment fields are separately visible on audit log
+    
+    Examples:
+      | user                                 | comment_1        |
+      | cdd_afc_manager_dubai_user_1         | Test Reason 1    |
+      | cdd_afc_manager_switzerland_user_1   | Test Reason 2    |
+      | admin                                | Test Reason 3    |
+
+  Scenario Outline: CDD - 022 - User cannot Authorize to Reject the CDD Alert if Due Diligence is not performed on all linked classic customers with To be Reviewed flag = Y
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                       | value                      |
+      | Created Between/From        | 01/01/2020                 |
+      | Active/Inactive             | Active                     |
+      | Type/Sub-Type               | CDD - ODD                  |
+      | Status                      | Pending Manager Authorization |
+      | Risk level to consider      | Medium-High                |
+    And I select the first not locked alert on All Alerts Page where not all linked classic customers with "To be Reviewed" flag = Y have Due Diligence performed
+    Then I select key action "Authorize to Reject" on CDD Alert Details Page
+    Then I assert that a warning is displayed: "Action cannot be performed - The Due Diligence is not performed on subject [Customer ID] for which the 'To be Reviewed' flag is set to Y"
+
+    Examples:
+      | user                                 |
+      | cdd_afc_manager_dubai_user_1         |
+      | cdd_afc_manager_switzerland_user_1   |
+      | admin                                |
+
+  Scenario Outline: CDD - 022 - User without permission cannot Authorize to Reject the CDD Alert from Pending Manager Authorization
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                       | value                      |
+      | Created Between/From        | 01/01/2020                 |
+      | Active/Inactive             | Active                     |
+      | Type/Sub-Type               | CDD - ODD                  |
+      | Status                      | Pending Manager Authorization |
+      | Risk level to consider      | Medium-High                |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Authorize to Reject" action is absent or not clickable
+
+    Examples:
+      | user                               |
+      | cdd_afc_analyst_dubai_user_1       |
+      | cdd_afc_analyst_switzerland_user_1 |
+      | wlm_afc_analyst_dubai_user_1       |
+      | wlm_afc_analyst_switzerland_user_1 |
+      | afc_governance_user_1              |
+      | cdd_cc_dubai_user_1                |
+      | cdd_cc_switzerland_user_1          |
+      | cdd_qa_dubai_user_1                |
+      | cdd_qa_switzerland_user_1          |
+      | wlm_afc_manager_dubai_user_1       |
+      | wlm_afc_manager_switzerland_user_1 |
+      | wlm_cc_dubai_user_1                |
+      | wlm_cc_switzerland_user_1          |
+      | wlm_hr_dubai_user_1                |
+      | wlm_hr_switzerland_user_1          |
+      | wlm_procurement_dubai_user_1       |
+      | wlm_procurement_switzerland_user_1 |
+
+
+# Assumptions / TODOs
+- TODO: Confirm whether both comment fields ("Comment" and "Additional Comment") are separately asserted in the audit log.
+- Action is only available for users in the AFC Manager role and admin, per provided permissions table.
+- The step to select Connected Party classic customers is included, but may require refinement for test data and supporting step definition.
+- No mass action or Get Next Alert tested here, as documentation focuses on single alert and on "Stay on this Alert".
+- The reasons presented are as listed in the documentation; select one of them for the scenario.
+- Due Diligence failure scenario assumes appropriate test data exists where not all classic customers are reviewed.
+- The user list was taken from the prompt; no users outside the prompt-feature permutation set were included.
+- TODO: Confirm if additional customer-level audit log checks are required for "Added to CDDRejectedCustomer list”.

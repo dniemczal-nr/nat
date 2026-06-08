@@ -1,0 +1,86 @@
+#mvn clean verify -Dcucumber.filter.tags="@REYL_ODD_WORKFLOW and @REYL_CDD_WORKFLOW and @REYL_WORKFLOW_CDD_09" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_WORKFLOW_CDD_09
+
+Feature: CDD - 009 - Automatic transition of CDD Alert from Under Rework to previous status upon external Rework Completed event
+
+  Background:
+    Given I open NetReveal Environment
+
+  # ---------------------- POSITIVE SCENARIO -------------------------------------
+  Scenario Outline: CDD - 009 - Alert is automatically transitioned from Under Rework to previous status upon external Rework Completed event
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value              |
+      | Created Between/From | 01/01/2020         |
+      | Active/Inactive      | Active             |
+      | Type/Sub-Type        | CDD - ODD          |
+      | Status               | Under Rework       |
+    And I select the first not locked alert on All Alerts Page
+    # Simulate reception of external Rework Completed RT message
+    When Rework Completed event is received for the current alert
+    Then I assert that the alert status is updated to its previous status ("CC - Under Investigation" or "AFC - Under Investigation")
+    Then I assert that an email notification is sent to the user who performed the Rework Requested action
+    When I select Audit button on the CDD Alert Details screen
+    Then I assert that Audit log contains the following data on the Alert Details Page:
+      | Action            | Status Before   | Status After               | Comment           |
+      | Rework completed  | Under Rework    | <PreviousStatus>           | Rework Completed  |
+
+    Examples:
+      | user                                   | PreviousStatus                |
+      | admin                                  | CC - Under Investigation      |
+      | admin                                  | AFC - Under Investigation     |
+
+  # ---------------------- NEGATIVE SCENARIO: ACTION IS NOT AVAILABLE IN UI ---------------
+  Scenario Outline: CDD - 009 - "Rework Completed" is not available as a manual action in UI
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value        |
+      | Created Between/From | 01/01/2020   |
+      | Active/Inactive      | Active       |
+      | Type/Sub-Type        | CDD - ODD    |
+      | Status               | Under Rework |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Rework Completed" action is absent or not clickable
+
+    Examples:
+      | user                                       |
+      | cdd_afc_analyst_dubai_user_1               |
+      | cdd_afc_analyst_switzerland_user_1         |
+      | wlm_afc_analyst_dubai_user_1               |
+      | wlm_afc_analyst_switzerland_user_1         |
+      | admin                                      |
+      | afc_governance_user_1                      |
+      | cdd_afc_manager_dubai_user_1               |
+      | cdd_afc_manager_switzerland_user_1         |
+      | cdd_cc_dubai_user_1                        |
+      | cdd_cc_switzerland_user_1                  |
+      | cdd_qa_dubai_user_1                        |
+      | cdd_qa_switzerland_user_1                  |
+      | wlm_afc_manager_dubai_user_1               |
+      | wlm_afc_manager_switzerland_user_1         |
+      | wlm_cc_dubai_user_1                        |
+      | wlm_cc_switzerland_user_1                  |
+      | wlm_hr_dubai_user_1                        |
+      | wlm_hr_switzerland_user_1                  |
+      | wlm_procurement_dubai_user_1               |
+      | wlm_procurement_switzerland_user_1         |
+
+# Assumptions / TODOs
+- "Rework Completed" occurs only via external RT message, not a UI action.
+- Users should never see "Rework Completed" as a key action in the UI; step asserts this is true for all roles.
+- Audit log entry, status update, and email notification are to be verified as per documentation.
+- The previous status may be "CC - Under Investigation" or "AFC - Under Investigation"; both tested.
+- "When Rework Completed event is received for the current alert" is a simulation step; an automation placeholder.
+- # TODO: Confirm if alert screen shows the updated status immediately after RT event.
+- # TODO: Confirm presence of email testability, otherwise this step may require implementation-specific adaptation.
+- Documentation does not specify any permission matrix or role-specific restrictions for this transition.
+- If further detail needed for menu strings or page navigation, update accordingly.

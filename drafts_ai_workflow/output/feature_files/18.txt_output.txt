@@ -1,0 +1,145 @@
+#mvn clean verify -Dcucumber.filter.tags="REYL_ODD_WORKFLOW and REYL_CDD_WORKFLOW and REYL_WORKFLOW_CDD_18" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_WORKFLOW_CDD_18
+
+Feature: CDD - 018 - Close Accept with Condition from AFC - Under Investigation 
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: CDD - 018 - User can Close Accept with condition from AFC - Under Investigation when Risk Level is suitable and Due Diligence is performed
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                     | value                     |
+      | Created Between/From      | 01/01/2020                |
+      | Active/Inactive           | Active                    |
+      | Type/Sub-Type             | CDD - ODD                 |
+      | Status                    | AFC - Under Investigation |
+      | Risk Level To Consider    | Low                       |
+    And I select the first not locked alert on All Alerts Page
+    When I select key action "Close Accept with condition" on CDD Alert Details Page
+    Then I confirm the action on confirmation dialog
+    When I fill the following data and submit on Condition screen:
+      | field                    | value                                   |
+      | Reason                   | After Opening                           |
+      | Review date radio        | No change                               |
+      | Get Next Alert / Stay on | Stay on this Alert                      |
+      | Conditions               | Condition for closure (auto-generated)  |
+      | Additional comment       | Closing with condition per requirements |
+
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    Then I assert that the Alert status is "Closed - Accepted with condition" on Alert Details Page
+    When I select Audit button on the CDD Alert Details screen
+    Then I assert that Audit log contains the following data on the Alert Details Page:
+      | Action                        | Status Before                | Status After                  | Reason         | Comment                                                               |
+      | Close Accept with conditions  | AFC - Under Investigation    | Closed - Accepted with condition | After Opening  | Condition for closure (auto-generated)\nComment: Closing with condition per requirements |
+
+    Examples:
+      | user                                        |
+      | admin                                       |
+      | cdd_afc_analyst_dubai_user_1                |
+      | cdd_afc_analyst_switzerland_user_1          |
+      | cdd_afc_manager_dubai_user_1                |
+      | cdd_afc_manager_switzerland_user_1          |
+
+  Scenario Outline: CDD - 018 - User cannot Close Accept with condition from AFC - Under Investigation if lacking permission
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                     | value                     |
+      | Created Between/From      | 01/01/2020                |
+      | Active/Inactive           | Active                    |
+      | Type/Sub-Type             | CDD - ODD                 |
+      | Status                    | AFC - Under Investigation |
+      | Risk Level To Consider    | Low                       |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Close Accept with condition" action is absent or not clickable
+
+    Examples:
+      | user                                |
+      | wlm_afc_analyst_dubai_user_1        |
+      | wlm_afc_analyst_switzerland_user_1  |
+      | afc_governance_user_1               |
+      | cdd_cc_dubai_user_1                 |
+      | cdd_cc_switzerland_user_1           |
+      | cdd_qa_dubai_user_1                 |
+      | cdd_qa_switzerland_user_1           |
+      | wlm_afc_manager_dubai_user_1        |
+      | wlm_afc_manager_switzerland_user_1  |
+      | wlm_cc_dubai_user_1                 |
+      | wlm_cc_switzerland_user_1           |
+      | wlm_hr_dubai_user_1                 |
+      | wlm_hr_switzerland_user_1           |
+      | wlm_procurement_dubai_user_1        |
+      | wlm_procurement_switzerland_user_1  |
+
+  Scenario Outline: CDD - 018 - Cannot Close Accept with condition when Due Diligence is not performed on all linked classic customers
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                     | value                     |
+      | Created Between/From      | 01/01/2020                |
+      | Active/Inactive           | Active                    |
+      | Type/Sub-Type             | CDD - ODD                 |
+      | Status                    | AFC - Under Investigation |
+      | Risk Level To Consider    | Low                       |
+    And I select the first not locked alert on All Alerts Page
+    # Assume this alert has at least one linked classic customer for whom Due Diligence is not performed and "To be Reviewed" flag is set to Y
+    Then I assert that attempting key action "Close Accept with condition" results in warning:
+      | message                                                                     |
+      | Action cannot be performed - The Due Diligence is not performed on subject [Customer ID] for which the “To be Reviewed” flag is set to Y |
+
+    Examples:
+      | user                                       |
+      | admin                                      |
+      | cdd_afc_analyst_dubai_user_1               |
+      | cdd_afc_analyst_switzerland_user_1         |
+      | cdd_afc_manager_dubai_user_1               |
+      | cdd_afc_manager_switzerland_user_1         |
+
+  Scenario Outline: CDD - 018 - User cannot Close Accept with condition if Risk Level to Consider is not Low or Medium-Low
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                     | value                     |
+      | Created Between/From      | 01/01/2020                |
+      | Active/Inactive           | Active                    |
+      | Type/Sub-Type             | CDD - ODD                 |
+      | Status                    | AFC - Under Investigation |
+      | Risk Level To Consider    | High                      |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Close Accept with condition" action is absent or not clickable
+
+    Examples:
+      | user                                       |
+      | admin                                      |
+      | cdd_afc_analyst_dubai_user_1               |
+      | cdd_afc_analyst_switzerland_user_1         |
+      | cdd_afc_manager_dubai_user_1               |
+      | cdd_afc_manager_switzerland_user_1         |
+
+# Assumptions / TODOs
+- Reason codes used: "After Opening" as provided in documentation.
+- Used "Low" for "Risk Level To Consider" as value; "Medium-Low" would be handled identically in practice.
+- "Review date radio", "Get Next Alert / Stay on" assumed field names based on documentation, not the actual UI.
+- Placeholder for comment population in audit log as per audit log requirements.
+- For Due Diligence validation, assumed suitable data setup and alert state.
+- No invention of menu paths, statuses, or step names outside example + documentation.
+- "Confirmation dialog" step phrasing adapted from documented process step.
+- "Additional comment" textbox is based on documentation (two comment fields).
+- Permission matrix per documentation: only AFC Analyst and AFC Manager (and admin) can perform this action.
+- If "Risk Level to Consider" is "High", action is not available.
+- If Due Diligence is missing, a warning is shown and action cannot be performed.
+- # TODO: Confirm actual field names for "Risk Level To Consider", confirmation screens, condition/comment boxes.
+- # TODO: Confirm the search/result pages and action/button naming match test implementation.

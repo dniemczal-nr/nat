@@ -1,0 +1,8 @@
+#	Status Before the Action	Action	Status After the Action	Action Description	Mass Action	Key Action	Reasons
+3.		•	New	•	Assign to me (Single Action - not Key Action)	•	CC - Under Investigation 	Assign an alert to the user that is logged on.
+1.	User clicks the Assign to me hyperlink in the Assigned To column in any list of Alerts (on any non-workflow screen) except the My Alerts Screen 
+2.	Alert is assigned to the user that is logged on
+3.	Navigates to the Alert Details Screen for this Alert
+
+Audit Log:
+An "Assign to me" entry is added to the audit log. Its comment says "Assigned to user [user name]".	N	N	•	Alert Ready For Treatment by CC
