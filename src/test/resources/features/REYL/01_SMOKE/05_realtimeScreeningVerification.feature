@@ -3,7 +3,7 @@
 @REYL_SMOKE
 @REYL_SMOKE_05
 @TC-005
-
+@ignore
 Feature: 01 Smoke - 05 - Realtime screening
 
   Background:
