@@ -1975,6 +1975,29 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @When("^I maximise TRANSACTION WORKLIST PARAMETERS section$")
+    public void iMaximiseTransactionWorklistParametersSection() throws Throwable {
+        String sectionId = "outerSectionWLM_TransactionWorklist_Parameters";
+        String sectionXpath = "//*[@id=\"" + sectionId + "\"]";
+        String buttonXpath = sectionXpath + "//span[contains(@class, 'minMaxButton')]";
+
+        // Wait for section visibility
+        waits.waitForElementVisibility(By.xpath(sectionXpath));
+
+        try {
+            WebElement minMaxButton = driver.findElement(By.xpath(buttonXpath));
+
+            // Check if button has "Maximise" title and is in collapsed state
+            if (minMaxButton.getAttribute("class").contains("ab-collapse")
+                    && minMaxButton.getAttribute("class").contains("collapsed")) {
+                minMaxButton.click();
+                iWaitForProcessingEnd();
+            }
+        } catch (org.openqa.selenium.NoSuchElementException e) {
+            throw new RuntimeException("Maximize/Minimize button not found in Transaction Worklist Parameters section", e);
+        }
+    }
+
     @When("^I see following columns in section$")
     public void iSeeFollowingColumnsInSection(List<Map<String, String>> valueList) throws Throwable {
         for (Map<String, String> valueRow : valueList) {

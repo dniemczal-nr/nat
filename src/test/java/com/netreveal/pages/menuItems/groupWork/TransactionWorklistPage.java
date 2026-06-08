@@ -692,6 +692,8 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         }
 
         String tableId = sectionId + "_interactiveListTable";
+
+        waits.waitForElementVisibility(By.id(tableId), 15);
         waits.waitForProcessingToFinish(processingTable);
 
         // Find column index by header text
@@ -709,15 +711,28 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
             throw new AssertionError("Column '" + columnName + "' not found in section '" + sectionName + "'");
         }
 
-        // Get cell value at row/column
-        List<WebElement> rows = driver.findElements(
-                By.xpath("//table[@id='" + tableId + "']//tbody/tr")
-        );
-        if (rowNumber < 1 || rowNumber > rows.size()) {
-            throw new AssertionError("Row " + rowNumber + " not found in section '" + sectionName + "' (total rows: " + rows.size() + ")");
+        // Wait for the specific cell to be visible
+        String cellXPath = "//table[@id='" + tableId + "']//tbody/tr[" + rowNumber + "]/td[" + columnIndex + "]";
+        By cellLocator = By.xpath(cellXPath);
+
+        try {
+            waits.waitForElementVisibility(cellLocator, 15);
+        } catch (TimeoutException e) {
+            List<WebElement> rows = driver.findElements(
+                    By.xpath("//table[@id='" + tableId + "']//tbody/tr")
+            );
+            String rowInfo = "Row " + rowNumber + " not found in section '" + sectionName + "'";
+            if (rowNumber <= rows.size()) {
+                WebElement row = rows.get(rowNumber - 1);
+                List<WebElement> cells = row.findElements(By.xpath("./td"));
+                rowInfo = "Row " + rowNumber + " exists but has only " + cells.size() + " cells (need column index " + columnIndex + ")";
+            } else {
+                rowInfo = "Row " + rowNumber + " not found (total rows: " + rows.size() + ")";
+            }
+            throw new AssertionError(rowInfo + ". Error: " + e.getMessage(), e);
         }
 
-        WebElement cell = rows.get(rowNumber - 1).findElement(By.xpath("./td[" + columnIndex + "]"));
+        WebElement cell = driver.findElement(cellLocator);
         String actualValue = cell.getText().trim();
 
         System.out.println("DEBUG [verifyValueInColumnAndRow]: section='" + sectionName

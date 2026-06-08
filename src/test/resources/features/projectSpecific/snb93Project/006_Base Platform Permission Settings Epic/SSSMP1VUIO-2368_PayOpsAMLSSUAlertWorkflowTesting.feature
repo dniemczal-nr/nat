@@ -80,7 +80,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
    #Execute No Response Action
         And I select key action type: "No Response"
         And I add and save comment on the Reason and Comment page
-        And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+        And I search and select for "%System%" user in "<GroupName>" group on the Search EIM User Page
         Then I assert that Workflow completion success message is visible on Alert Details Page
         And I assert that Alert status is "No Response"
         Then I am logging out
