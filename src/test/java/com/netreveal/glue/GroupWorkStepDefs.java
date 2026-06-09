@@ -34,6 +34,7 @@ public class GroupWorkStepDefs {
     private Utils utils;
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private TransactionWorklistPage transactionWorklistPage;
+    private GenericStepDefs genericStepDefs;
 
     @When("I assign one of alerts to me on All Alerts screen")
     public void iAssignOneOfAlertsToMeOnAllAlertsScreen() {
@@ -135,31 +136,83 @@ public class GroupWorkStepDefs {
 
     @When("^I apply the following search criteria on Transaction Worklist Page:$")
     public void iApplyTheFollowingCriteriaTransactionWorklist(DataTable dataTable) {
-        final long startTime = System.currentTimeMillis();
+        final long stepStartTime = System.currentTimeMillis();
         logger.info("Step Definition: Starting applyCriteriaToTransactionWorklist");
 
-        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        long initTime = System.currentTimeMillis() - stepStartTime;
+        logger.info("PERF: TransactionWorklistPage.init took {} ms", initTime);
+
+        // First, maximize TRANSACTION WORKLIST PARAMETERS section
+        long maximiseStartTime = System.currentTimeMillis();
+        try {
+            transactionWorklistPage.iMaximiseSection();
+            long maximiseDuration = System.currentTimeMillis() - maximiseStartTime;
+            logger.info("PERF: iMaximiseSection took {} ms", maximiseDuration);
+        } catch (Throwable e) {
+            logger.error("Error maximizing Transaction Worklist Parameters section", e);
+        }
+
+        long criteriaStartTime = System.currentTimeMillis();
+        final List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        long parseDuration = System.currentTimeMillis() - criteriaStartTime;
+        logger.info("PERF: dataTable parsing took {} ms", parseDuration);
+
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllTransactions(list);
-        transactionWorklistPage.applyCriteriaToTransactionWorklist(simpleSupport.getAllTransactions(), list);
-        transactionWorklistPage.clickSearch();
 
-        long totalDuration = System.currentTimeMillis() - startTime;
-        logger.info("Step Definition: applyCriteriaToTransactionWorklist completed in {} ms", totalDuration);
+        long applyStartTime = System.currentTimeMillis();
+        transactionWorklistPage.applyCriteriaToTransactionWorklist(simpleSupport.getAllTransactions(), list);
+        long applyDuration = System.currentTimeMillis() - applyStartTime;
+        logger.info("PERF: applyCriteriaToTransactionWorklist took {} ms", applyDuration);
+
+        long searchStartTime = System.currentTimeMillis();
+        transactionWorklistPage.clickSearch();
+        long searchDuration = System.currentTimeMillis() - searchStartTime;
+        logger.info("PERF: clickSearch took {} ms", searchDuration);
+
+        long totalDuration = System.currentTimeMillis() - stepStartTime;
+        logger.info("PERF: ========== TOTAL SEARCH CRITERIA STEP: {} ms ==========", totalDuration);
+        logger.info("  Init: {} ms, Maximise: {}, Parse: {} ms, Apply: {} ms, Search: {} ms",
+                initTime, "N/A", parseDuration, applyDuration, searchDuration);
     }
 
     @When("^I apply the following filters on Transaction Worklist Page:$")
     public void iApplyTheFollowingFiltersTransactionWorklist(DataTable dataTable) {
-        final long startTime = System.currentTimeMillis();
+        final long stepStartTime = System.currentTimeMillis();
         logger.info("Step Definition: Starting applyFiltersToTransactionWorklist");
 
-        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        transactionWorklistPage.applyFiltersToTransactionWorklist(list);
+        // First ensure Message Id column is visible
+        long columnStartTime = System.currentTimeMillis();
+        try {
+            iAddTheColumnToTheResultSectionOnTransactionWorklistIfNotVisible("Message Id");
+            long columnDuration = System.currentTimeMillis() - columnStartTime;
+            logger.info("PERF: Ensure Message Id column visible took {} ms", columnDuration);
+        } catch (Exception e) {
+            logger.warn("Could not ensure Message Id column visibility: {}", e.getMessage());
+            long columnDuration = System.currentTimeMillis() - columnStartTime;
+            logger.info("PERF: Ensure Message Id column visible took {} ms (with error)", columnDuration);
+        }
 
-        long totalDuration = System.currentTimeMillis() - startTime;
-        logger.info("Step Definition: applyFiltersToTransactionWorklist completed in {} ms", totalDuration);
+        long initStartTime = System.currentTimeMillis();
+        final List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        long parseDuration = System.currentTimeMillis() - initStartTime;
+        logger.info("PERF: dataTable parsing took {} ms", parseDuration);
+
+        long pageInitTime = System.currentTimeMillis();
+        transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
+        long pageInitDuration = System.currentTimeMillis() - pageInitTime;
+        logger.info("PERF: TransactionWorklistPage.init took {} ms", pageInitDuration);
+
+        long filterStartTime = System.currentTimeMillis();
+        transactionWorklistPage.applyFiltersToTransactionWorklist(list);
+        long filterDuration = System.currentTimeMillis() - filterStartTime;
+        logger.info("PERF: applyFiltersToTransactionWorklist took {} ms", filterDuration);
+
+        long totalDuration = System.currentTimeMillis() - stepStartTime;
+        logger.info("PERF: ========== TOTAL FILTERS STEP: {} ms ==========", totalDuration);
+        logger.info("  Column Check: {} ms, Parse: {} ms, PageInit: {} ms, Filters: {} ms",
+                System.currentTimeMillis() - columnStartTime, parseDuration, pageInitDuration, filterDuration);
     }
 
     @When("I apply the following filters in Related Cases view on Case Details Page:")
@@ -228,11 +281,45 @@ public class GroupWorkStepDefs {
 
     @Then("^I add the \"(.*)\" column to the result section on Transaction Worklist if not visible$")
     public void iAddTheColumnToTheResultSectionOnTransactionWorklistIfNotVisible(String column) {
+        final long startTime = System.currentTimeMillis();
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
-        if (!transactionWorklistPage.isColumnVisible(column)) {
+
+        // Check visibility
+        boolean isVisible = transactionWorklistPage.isColumnVisible(column);
+        if (!isVisible) {
+            logger.info("[addColumnIfNotVisible] Column '{}' not visible, attempting to add it", column);
             transactionWorklistPage.selectColumnToBeVisible(column);
+            
+            // After making the column visible, wait a bit for the DOM to update
+            // then retry visibility checks with backoff
+            int maxRetries = 3;
+            int retryDelayMs = 100;
+            
+            for (int attempt = 1; attempt <= maxRetries; attempt++) {
+                try {
+                    Thread.sleep(retryDelayMs);
+                    if (transactionWorklistPage.isColumnVisible(column)) {
+                        isVisible = true;
+                        logger.info("[addColumnIfNotVisible] Column '{}' found visible on attempt {}", column, attempt);
+                        break;
+                    }
+                    logger.debug("[addColumnIfNotVisible] Column '{}' still not visible, retrying... (attempt {})", column, attempt);
+                    retryDelayMs *= 2; // exponential backoff
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    logger.warn("[addColumnIfNotVisible] Thread interrupted during visibility check");
+                }
+            }
         }
-        assertThat(transactionWorklistPage.isColumnVisible(column)).isTrue();
+
+        // Final verification
+        if (!isVisible) {
+            long elapsedMs = System.currentTimeMillis() - startTime;
+            throw new AssertionError("Column '" + column + "' is not visible after " + elapsedMs + "ms");
+        }
+        
+        long elapsedMs = System.currentTimeMillis() - startTime;
+        logger.info("[addColumnIfNotVisible] Column '{}' verified visible (confirmed in {} ms total)", column, elapsedMs);
     }
 
     @Then("^I add the \"(.*)\" column to the result section on all alerts if not visible$")
@@ -317,7 +404,7 @@ public class GroupWorkStepDefs {
         allCasesPage.clickSearch();
     }
 
-    @When("^I am clicking on Assign To Me text to assign Case on All Cases Page")
+    @When("^I am clicking on Assign To Me text to assign Case on All Cases Page$")
     public void iAmClickingOnAssignToMeTextToAssignCaseOnAllCasesPage() {
         allCasesPage.assignToMeCase();
     }
@@ -1246,7 +1333,7 @@ public class GroupWorkStepDefs {
         allCasesPage.clickSearch();
     }
 
-    @When("^I wait for case to be unlocked on Minor Group Details Page")
+    @When("^I wait for case to be unlocked on Minor Group Details Page$")
     public void iWaitForCaseToBeUnlockedOnMinorGroupDetailsPage() {
         minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
         minorGroupDetailsPage.iWaitForCaseToBeUnlocked();
@@ -2762,3 +2849,4 @@ public class GroupWorkStepDefs {
         transactionWorklistPage.verifyValueInColumnAndRow(expectedValue, columnName, Integer.parseInt(rowNumber), sectionName);
     }
 }
+

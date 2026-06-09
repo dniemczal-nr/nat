@@ -930,8 +930,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void getAlertIdFromMainContent() {
-        waits.waitForProcessingToFinish(processingTable);
-        String alertId = alertIdentifier.getAttribute("value");
+        // The Alert ID is rendered almost immediately. We give it a short 2s grace
+        // period to be populated instead of waiting on the processing indicator
+        // (which never appears here and previously wasted ~13s via implicit waits).
+        String alertId = new WebDriverWait(driver, 2)
+                .ignoring(StaleElementReferenceException.class)
+                .until(d -> {
+                    String value = alertIdentifier.getAttribute("value");
+                    return (value != null && !value.trim().isEmpty()) ? value : null;
+                });
         scenarioDataContainer.putValue("alertId", alertId);
     }
 
