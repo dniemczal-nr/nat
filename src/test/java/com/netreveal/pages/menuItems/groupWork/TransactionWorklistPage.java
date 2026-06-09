@@ -92,8 +92,8 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     public void resetResultView() {
         // Use optimized version that checks quickly if processing appears
         // If processing doesn't appear within 1 second, it means table is already loaded
-        // Reduced timeouts from (2,60) to (1,20) for better performance
-        waits.waitForProcessingToFinishOptimized(processingTable, 1, 20);
+        // Reduced timeouts from (2,60) to (1,10) for better performance
+        waits.waitForProcessingToFinishOptimized(processingTable, 1, 10);
         waits.waitForElementToBeClickableAndClick(changeOrResetViewDropdown);
         waits.waitForElementToBeClickableAndClick(resetResultViewButton);
     }
@@ -303,8 +303,9 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
                 );
 
                 // Wait for the table to finish processing using optimized version
-                // Reduced timeout from (3,60) to (2,20) for better performance
-                waits.waitForProcessingToFinishOptimized(processingTable, 2, 20);
+                // Super aggressive timeout: 1s quick check, 10s max waiting
+                // Filter operations should complete quickly or fail fast
+                waits.waitForProcessingToFinishOptimized(processingTable, 1, 10);
                 System.out.println("DEBUG [insertValueIntoVisibleMessageIdField]: value [" + idToInsert + "] inserted on attempt " + attempt);
                 return;
 
@@ -394,8 +395,8 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
             wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(labelPath)));
 
             // Wait for processing then do multiple visibility checks with backoff
-            // Reduced timeout from (2,60) to (1,20) for better performance
-            waits.waitForProcessingToFinishOptimized(processingTable, 1, 20);
+            // Super aggressive: 1s quick check, 10s max (column visibility should be fast)
+            waits.waitForProcessingToFinishOptimized(processingTable, 1, 10);
 
             // Add additional verification attempts with small delays to ensure DOM has updated
             int maxVerificationAttempts = 3;
@@ -716,11 +717,11 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     }
 
     private WebElement findVisibleMessageIdField() {
-        // First ensure the table has finished any processing
-        waits.waitForProcessingToFinish(processingTable);
+        // First ensure the table has finished any processing using optimized version
+        waits.waitForProcessingToFinishOptimized(processingTable, 1, 10);
 
-        // Use WebDriverWait to poll until the visible filter input appears (up to 10 s)
-        WebDriverWait wait = new WebDriverWait(driver, 10);
+        // Use WebDriverWait to poll until the visible filter input appears (reduced to 5s - field should be visible quickly)
+        WebDriverWait wait = new WebDriverWait(driver, 5);
         try {
             WebElement field = wait.until(driver -> {
                 List<WebElement> candidates = driver.findElements(By.xpath(XPATH_MESSAGE_ID_FILTER_ANY));
@@ -752,17 +753,18 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
                     + " candidate(s) found but none visible. IDs: "
                     + String.join(", ", ids));
             throw new NoSuchElementException(
-                    "No visible Message ID filter field found after 10s (xpath: " + XPATH_MESSAGE_ID_FILTER_ANY + ")", e);
+                    "No visible Message ID filter field found after 5s (xpath: " + XPATH_MESSAGE_ID_FILTER_ANY + ")", e);
         }
     }
 
     private void waitForFilterResultsToAppear() {
         final long startTime = System.currentTimeMillis();
-        final int maxWaitSeconds = 20;
+        // Reduced from 20s to 10s for better performance after filter application
+        final int maxWaitSeconds = 10;
 
         // First ensure processing finishes using optimized version
-        // Reduced timeout from (3,60) to (1,20) for better performance
-        waits.waitForProcessingToFinishOptimized(processingTable, 1, 20);
+        // Super aggressive: 1s quick check, 10s max waiting
+        waits.waitForProcessingToFinishOptimized(processingTable, 1, 10);
 
         // Wait for at least one row to appear in the active worklist section
         String allTransactionsTableId = "SNB_WLM_TransactionWorklist_SelectedTransactions_interactiveListTable";
@@ -872,7 +874,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
         // Step 2: Wait for processing to finish (optimized) - reduced timeouts for performance
         long step2Start = System.currentTimeMillis();
-        waits.waitForProcessingToFinishOptimized(processingTable, 1, 20);
+        waits.waitForProcessingToFinishOptimized(processingTable, 1, 10);
         long step2Duration = System.currentTimeMillis() - step2Start;
         logger.info("[verifyValueInColumnAndRow] Step 2 - Processing wait (optimized): {} ms", step2Duration);
 
@@ -904,7 +906,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
         // Step 5: Second processing wait before reading value - reduced timeouts for performance
         long step5Start = System.currentTimeMillis();
-        waits.waitForProcessingToFinishOptimized(processingTable, 1, 20);
+        waits.waitForProcessingToFinishOptimized(processingTable, 1, 10);
         long step5Duration = System.currentTimeMillis() - step5Start;
         logger.info("[verifyValueInColumnAndRow] Step 5 - Second processing wait (optimized): {} ms", step5Duration);
 
