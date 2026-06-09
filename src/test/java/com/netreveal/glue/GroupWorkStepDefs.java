@@ -10,6 +10,7 @@ import com.netreveal.pages.menuItems.myWork.myNotifications.InboxPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.DisclosureDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
+import com.netreveal.pages.other.SearchCasePage;
 import com.netreveal.support.*;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.*;
@@ -39,6 +40,7 @@ public class GroupWorkStepDefs {
     private DisclosureDetailsPage disclosureDetailsPage;
     private StepDefs stepDefs;
     private CreateCasePage createCasePage;
+    private SearchCasePage searchCasePage;
 
     private FintracStrHomePage fintracStrHomePage;
     private CreateAlertStepOnePage createAlertStepOnePage;
@@ -3385,6 +3387,46 @@ public class GroupWorkStepDefs {
             Map<String, String> data = dataTable.asMap(String.class, String.class);
             createCasePage = CreateCasePage.initCreateCasePage();
             createCasePage.linkToNewCaseCreateCaseRTM(data);
+        }
+    }
+
+    @When("^I select the first available case on Search Cases Page for org-unit \"(.*)\"$")
+    public void iSelectTheFirstAvailableCaseOnSearchCasesPage(String orgUnit) {
+        searchCasePage = SearchCasePage.initSearchCasePage();
+        searchCasePage.validateUserPresentOnSearchCases();
+        searchCasePage.selectOrganizationUnit(orgUnit);
+        searchCasePage.clickSearchButton();
+        searchCasePage.selectTheFirstAvailableCase();
+    }
+
+    @When("^I change an alert from status \"Ready\" to status \"SAR Required\" if pre-requisite is \"(.*)\"$")
+    public void iSelectTheFirstAvailableCaseOnSearchCasesPage(Boolean preReq) {
+        if (preReq) {
+            Utils utils = new Utils();
+            utils.filterResultsByColumnAndValue("Status", "Ready");
+            allAlertsPage = AllAlertsPage.initAllAlertsPage();
+            allAlertsPage.openFirstNotLockedAlertId("Ready");
+            alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+            alertDetailsManualPage.selectRTMAlertKeyAction("Review Alert Information");
+            ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+            reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
+            alertDetailsManualPage.selectRTMAlertKeyAction("Transaction Review");
+            reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
+            alertDetailsManualPage.selectRTMAlertKeyAction("Activity Appears to be Unusual");
+            reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
+            alertDetailsManualPage.selectRTMAlertKeyAction("Chief Compliance Officer Review");
+            reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
+            alertDetailsManualPage.selectRTMAlertKeyAction("SAR Required");
+            reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
+            alertDetailsManualPage.clickOnAlertManagementTabPage();
+            String actualStatus = alertDetailsManualPage.getAlertStatus();
+            if (actualStatus.equalsIgnoreCase("SAR Required")) {
+                System.out.println("Alert status successfully changed to SAR Required");
+            } else {
+                throw new AssertionError("Alert status did not change to SAR Required. Current status: " + actualStatus);
+            }
+            alertDetailsManualPage.comeBackToAllAlertsPage();
+            allAlertsPage.clearFiltersFromMatchingAlertsTable();
         }
     }
 }
