@@ -2,9 +2,11 @@ package com.hook;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.LoginPage;
+import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.TestDataHandler;
 import com.netreveal.support.Utils;
 import io.cucumber.java.After;
+import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
 import io.qameta.allure.Attachment;
 import org.apache.logging.log4j.LogManager;
@@ -15,21 +17,38 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 import static com.frameworkium.core.ui.UITestLifecycle.get;
 import static com.util.Config.getLogoutURL;
 
 public class Addons {
+    private static final Map<Long, String> LAST_FINISHED_FEATURE_URI_BY_THREAD = new ConcurrentHashMap<>();
     private LoginPage loginPage;
     private CommonNetRevealPage commonNetRevealPage;
     private TestDataHandler testDataHandler = new TestDataHandler();
     private Utils utils = new Utils();
+
+    @Before(order = 1)
+    public void clearScenarioDataBeforeScenario(Scenario scenario) {
+        clearScenarioDataWhenFeatureChanges(scenario);
+    }
 
     @After
     public void afterProcess(Scenario scenario) {
         embedScreenshot(scenario);
         isLockedEntityNotificationPresent(scenario);
         logOutUsingBrowser();
+    }
+
+    private void clearScenarioDataWhenFeatureChanges(Scenario scenario) {
+        long threadId = Thread.currentThread().getId();
+        String currentFeatureUri = scenario.getUri().toString();
+        String previousFeatureUri = LAST_FINISHED_FEATURE_URI_BY_THREAD.put(threadId, currentFeatureUri);
+        if (previousFeatureUri != null && !previousFeatureUri.equals(currentFeatureUri)) {
+            ScenarioDataContainer.getInstance().clear();
+        }
     }
 
     public void embedScreenshot(Scenario scenario) {

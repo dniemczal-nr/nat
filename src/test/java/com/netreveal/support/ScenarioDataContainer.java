@@ -6,74 +6,78 @@ import com.netreveal.support.pages.User;
 import java.util.*;
 
 public class ScenarioDataContainer {
-    private static ScenarioDataContainer instance;
+    private static final ScenarioDataContainer INSTANCE = new ScenarioDataContainer();
+
+    private static final class ThreadScopedData {
+        private final Map<String, String> valueContainer = new HashMap<>();
+        private final Map<String, Map<String, Map<String, String>>> mapsContainer = new HashMap<>();
+        private final Map<String, List<String>> listContainer = new HashMap<>();
+        private List<User> userList = new ArrayList<>();
+        private List<Alert> alertList = new ArrayList<>();
+        private List<Map<String, String>> listOfMaps = new ArrayList<>();
+        private final Map<String, Map<String, String>> mapOfMaps = new HashMap<>();
+        private final Map<String, Map.Entry<String, String>> mapOfEntries = new HashMap<>();
+
+    }
+
+    private final ThreadLocal<ThreadScopedData> threadData = ThreadLocal.withInitial(ThreadScopedData::new);
 
     public static ScenarioDataContainer getInstance() {
-        if (instance == null) {
-            instance = new ScenarioDataContainer();
-        }
-        return instance;
+        return INSTANCE;
     }
 
     private ScenarioDataContainer() {
     }
 
-    private HashMap<String, String> valueContainer = new HashMap<>();
-    private HashMap<String, Map<String, Map<String, String>>> mapsContainer = new HashMap<>();
-    private HashMap<String, List<String>> listContainer = new HashMap<>();
-    private List<User> userList = new ArrayList<>();
-    private List<Alert> alertList = new ArrayList<>();
-    private List<Map<String, String>> listOfMaps = new ArrayList<>();
-    private Map<String, Map<String, String>> mapOfMaps = new HashMap<>();
-    private Map<String, Map.Entry<String, String>> mapOfEntries = new HashMap<>();
-
     public void putValue(String key, String value) {
-        Thread currentThread = Thread.currentThread();
-        valueContainer.put(key + currentThread.getId(), value);
+        threadData.get().valueContainer.put(key, value);
     }
 
     public String getValue(String key) {
-        Thread currentThread = Thread.currentThread();
-        return valueContainer.get(key + currentThread.getId());
+        return threadData.get().valueContainer.get(key);
     }
 
     public void putUsers(List<User> userList) {
-        this.userList = userList;
+        threadData.get().userList = userList;
     }
 
     public List<User> getUsers() {
-        return userList;
+        return threadData.get().userList;
     }
 
     public void putAlerts(List<Alert> alertList) {
-        this.alertList = alertList;
+        threadData.get().alertList = alertList;
     }
 
     public List<Alert> getAlerts() {
-        return alertList;
+        return threadData.get().alertList;
     }
 
     public void putListOfMaps(List<Map<String, String>> listOfMaps) {
-        this.listOfMaps = listOfMaps;
+        threadData.get().listOfMaps = listOfMaps;
     }
 
     public List<Map<String, String>> getListOfMaps() {
-        return listOfMaps;
+        return threadData.get().listOfMaps;
     }
 
     public void putMap(String mapName, Map map) {
-        mapsContainer.put(mapName, map);
+        threadData.get().mapsContainer.put(mapName, map);
     }
 
     public Map<String, Map<String, String>> getMapOfMaps(String mapName) {
-        return mapsContainer.get(mapName);
+        return threadData.get().mapsContainer.get(mapName);
     }
 
     public void putList(String listName, List<String> list) {
-        listContainer.put(listName, list);
+        threadData.get().listContainer.put(listName, list);
     }
 
     public List<String> getList(String listName) {
-        return listContainer.get(listName);
+        return threadData.get().listContainer.get(listName);
+    }
+
+    public void clear() {
+        threadData.remove();
     }
 }
