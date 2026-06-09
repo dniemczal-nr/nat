@@ -3,7 +3,7 @@
 
 @snb_apps_93
 @SSSMP1VUIO-2129
-@snb_apps_93_2.04.0
+@snb_apps_93_2.05.0
 @snb_apps_93_004
 
 Feature: SSSMP1VUIO-2129-Verify I/O field if is presenting correct calculated value
