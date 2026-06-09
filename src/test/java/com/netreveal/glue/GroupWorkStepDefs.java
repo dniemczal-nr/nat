@@ -2354,10 +2354,10 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectRTMAlertKeyAction(keyAction);
     }
 
-    @When("^I Open the first non locked alert on All Alerts Page$")
-    public void iOpenTheFirstNonLockedAlertOnAllAlertsPage() {
+    @When("^I Open the first non locked alert with status \"(.*)\" on All Alerts Page$")
+    public void iOpenTheFirstNonLockedAlertOnAllAlertsPage(String status) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.openFirstNotLockedAlertId();
+        allAlertsPage.openFirstNotLockedAlertId(status);
     }
 
     @When("I select key action {string} on Case Details Page")
@@ -3384,6 +3384,7 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.waitUntilAlertStatusBecome(status);
     }
+
     @When("^I am providing and submitting a search criteria on All Alerts for RTM Alerts:$")
     public void iAmProvidingAndSubmittingASearchCriteriaOnAllAlertsForRTM(DataTable dataTable) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();

@@ -40,8 +40,10 @@ Feature: Verify cdd onboarding alert workflow
     And I open menu item: "Group Work->B2BC Initiate Onboarding"
     And I create cdd onboarding alert
     And I perform the different workflow action on cdd alert details page for the following status transition:
-      | fromStatus | toStatus         | commentReasonRequired |
-      | Ready      | VGSI AMLQ Review | false                 |
+      | fromStatus                    | toStatus                      | commentReasonRequired |
+      | Ready                         | VGSI AMLQ Review              | false                 |
+      | VGSI AMLQ Review              | VGSI AMLQ Pending with Client | false                 |
+      | VGSI AMLQ Pending with Client | VGSI AMLQ Review              | false                 |
     And I update the customer onboarding PDF file
     And I perform the pdf upload action on cdd alert details page for the following status transition:
     And I am on Main Menu
@@ -49,7 +51,6 @@ Feature: Verify cdd onboarding alert workflow
     And I am providing and submitting a search criteria on All Alerts:
       | field         | value                          |
       | Date From     | 01/02/2026                     |
-
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Alert Identifier" column with "" value
     And I wait for the alert until status become "Screening and Scoring Completed" on all alerts search page
