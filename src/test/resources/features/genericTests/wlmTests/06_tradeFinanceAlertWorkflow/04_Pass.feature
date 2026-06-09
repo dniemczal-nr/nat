@@ -8,7 +8,6 @@
 @04_Pass
 @QuickRegressionAlerts
 @Regression
-@WIP
 
 Feature: WLM - TF - 004 - Alert - Pass key action
 
