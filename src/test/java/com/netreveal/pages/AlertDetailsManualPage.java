@@ -1039,6 +1039,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class,'ClosedOn') and contains(@class,'Right')]")
     private WebElement closedOnRTM;
 
+    @FindBy(xpath = "//a[@title = 'Alert Details']")
+    private WebElement alertDetailsTab;
+
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
     }
@@ -3171,6 +3174,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             }
         }
         return result;
+    }
+
+    public void clickOnAlertDetailsTab() {
+        waits.waitForElementToBeClickableAndClick(alertDetailsTab);
     }
 
     public void clickOnAlertManagementTabPage() {

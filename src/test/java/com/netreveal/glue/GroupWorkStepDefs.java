@@ -3386,7 +3386,7 @@ public class GroupWorkStepDefs {
         if (isCaseCreationReqd) {
             Map<String, String> data = dataTable.asMap(String.class, String.class);
             createCasePage = CreateCasePage.initCreateCasePage();
-            createCasePage.linkToNewCaseCreateCaseRTM(data);
+            createCasePage.fillCreateCaseRTM(data);
         }
     }
 

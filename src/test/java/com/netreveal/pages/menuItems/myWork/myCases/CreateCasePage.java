@@ -121,7 +121,7 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
-    public void linkToNewCaseCreateCaseRTM(Map<String, String> data) {
+    public void fillCreateCaseRTM(Map<String, String> data) {
         waits.waitForElementVisibility(name);
         String caseName = data.get("Case Name Prefix");
         String uniqueId = UUID.randomUUID().toString().replace("-", "").substring(0, 5);
