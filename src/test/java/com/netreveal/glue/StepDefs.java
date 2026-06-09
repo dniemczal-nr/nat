@@ -242,7 +242,7 @@ public class StepDefs {
             // String text = utils.getTextFromElement(locator);
             // adHocLookupPage.closeAlertIdPopUp();
             String text = getAlertIdWithRetry();
-            scenarioDataContainer.putValue("adhocAlertId", text);
+            scenarioDataContainer.putValue("alertId", text);
         }
     }
 

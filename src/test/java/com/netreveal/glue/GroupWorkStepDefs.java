@@ -451,13 +451,13 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I filter the results by \"(.*)\" column with \"(.*)\" value$")
-    public void iFilterTheResultsByColumnWithValue(String columnName, String filterValue) {
+    public void iFilterTheResultsByColumnWithValue(String columnName, String filterValue) throws InterruptedException {
         Utils utils = new Utils();
         int maxRetries = 10;
 
         String valueToFilter = filterValue;
         if (columnName.equals("Alert Identifier") && filterValue.isEmpty()) {
-            valueToFilter = scenarioDataContainer.getValue("adhocAlertId");
+            valueToFilter = scenarioDataContainer.getValue("alertId");
         } else if (columnName.equals("Payment ID") && filterValue.isEmpty()) {
             valueToFilter = scenarioDataContainer.getValue("paymentId");
         }
@@ -2354,10 +2354,10 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectRTMAlertKeyAction(keyAction);
     }
 
-    @When("^I Open the first non locked alert with status \"(.*)\" on All Alerts Page$")
-    public void iOpenTheFirstNonLockedAlertOnAllAlertsPage(String status) {
+    @When("^I Open the first non locked alert on All Alerts Page$")
+    public void iOpenTheFirstNonLockedAlertOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.openFirstNotLockedAlertId(status);
+        allAlertsPage.openFirstNotLockedAlertId();
     }
 
     @When("I select key action {string} on Case Details Page")
@@ -3305,6 +3305,7 @@ public class GroupWorkStepDefs {
         createAlertStepOnePage = CreateAlertStepOnePage.initCreateAlertStepOnePage();
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         createAlertStepOnePage.clickOnBoardingSaveButton();
+        alertDetailsManualPage.getAlertIdFromMainContent();
     }
 
     @When("I select key action {string} on Alert Details Page for cdd alert")
@@ -3332,7 +3333,11 @@ public class GroupWorkStepDefs {
             String toStatus = row.get("toStatus");
             String isCommentReasonRequired = row.get("commentReasonRequired");
             iSelectKeyActionOnAlertDetailsPageForCdd(toStatus);
-            iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreenIfRequired("", isCommentReasonRequired);
+            if (toStatus.equals("Bank Not AML Approved")) {
+                iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreenIfRequired("Bank Not AML Approved", isCommentReasonRequired);
+            } else {
+                iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreenIfRequired("", isCommentReasonRequired);
+            }
         }
     }
 
@@ -3374,6 +3379,11 @@ public class GroupWorkStepDefs {
 
     }
 
+    @And("I wait for the alert until status become {string} on all alerts search page")
+    public void waitForStatusToBecome(String status) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.waitUntilAlertStatusBecome(status);
+    }
     @When("^I am providing and submitting a search criteria on All Alerts for RTM Alerts:$")
     public void iAmProvidingAndSubmittingASearchCriteriaOnAllAlertsForRTM(DataTable dataTable) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
