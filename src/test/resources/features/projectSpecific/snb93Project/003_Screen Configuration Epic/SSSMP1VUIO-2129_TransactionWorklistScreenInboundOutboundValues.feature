@@ -22,9 +22,7 @@ Feature: SSSMP1VUIO-2129-Verify I/O field if is presenting correct calculated va
     And I apply the following search criteria on Transaction Worklist Page:
       | field           | value               |
       | Date From       | 01/05/2009          |
-    And I wait for end of the processing
     And I click on link with text: "All Transactions"
-    And I add the "Message Id" column to the result section on Transaction Worklist if not visible
     And I apply the following filters on Transaction Worklist Page:
     | field               | value                |
     | Message Id          | remembered           |

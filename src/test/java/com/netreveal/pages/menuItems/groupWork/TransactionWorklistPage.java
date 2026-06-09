@@ -73,7 +73,9 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
-            waits.waitForProcessingToFinish(processingTable);
+            // Use optimized version: quick check if processing appears, then wait for completion
+            // Reduced timeouts for better performance - 2s quick check, 20s max for completion
+            waits.waitForProcessingToFinishOptimized(processingTable, 2, 20);
         }
     }
 
@@ -88,7 +90,10 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     }
 
     public void resetResultView() {
-        waits.waitForProcessingToFinish(processingTable);
+        // Use optimized version that checks quickly if processing appears
+        // If processing doesn't appear within 1 second, it means table is already loaded
+        // Reduced timeouts from (2,60) to (1,20) for better performance
+        waits.waitForProcessingToFinishOptimized(processingTable, 1, 20);
         waits.waitForElementToBeClickableAndClick(changeOrResetViewDropdown);
         waits.waitForElementToBeClickableAndClick(resetResultViewButton);
     }
@@ -120,9 +125,18 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         final long startTime = System.currentTimeMillis();
         logger.info("[applyCriteriaToTransactionWorklist] Starting, {} criteria to apply", mapList.size());
 
-        resetResultView();
-        logger.info("[applyCriteriaToTransactionWorklist] resetResultView() done in {} ms",
-                System.currentTimeMillis() - startTime);
+        // Optimize: Reset result view only if it's dirty (has active filters).
+        // This saves ~14 seconds on a clean page while still ensuring reset when needed.
+        long resetStart = System.currentTimeMillis();
+        if (isResultViewDirty()) {
+            logger.info("[applyCriteriaToTransactionWorklist] Dirty filter state detected – resetting result view");
+            resetResultView();
+            logger.info("[applyCriteriaToTransactionWorklist] resetResultView() took {} ms",
+                    System.currentTimeMillis() - resetStart);
+        } else {
+            logger.info("[applyCriteriaToTransactionWorklist] Result view is clean – skipping reset (saved {} ms)",
+                    System.currentTimeMillis() - resetStart);
+        }
 
         WebElement sectionToExpand = driver.findElement(By.xpath(XPATH_SECTION_TO_EXPAND));
         boolean isCollapsed = sectionToExpand.getAttribute("class").contains("collapsed");
@@ -214,6 +228,12 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
             }
         }
 
+        // After all filters applied, verify that results have actually loaded
+        long waitStart = System.currentTimeMillis();
+        waitForFilterResultsToAppear();
+        logger.info("[applyFiltersToTransactionWorklist] Verified filter results appeared in {} ms",
+                System.currentTimeMillis() - waitStart);
+
         logger.info("[applyFiltersToTransactionWorklist] All filters applied in {} ms total",
                 System.currentTimeMillis() - startTime);
     }
@@ -282,8 +302,9 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
                         field
                 );
 
-                // Wait for the table to finish processing instead of a fixed sleep
-                waits.waitForProcessingToFinish(processingTable);
+                // Wait for the table to finish processing using optimized version
+                // Reduced timeout from (3,60) to (2,20) for better performance
+                waits.waitForProcessingToFinishOptimized(processingTable, 2, 20);
                 System.out.println("DEBUG [insertValueIntoVisibleMessageIdField]: value [" + idToInsert + "] inserted on attempt " + attempt);
                 return;
 
@@ -322,7 +343,15 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
     public boolean isColumnVisible(String column) {
         String columnPath = String.format(XPATH_COLUMN_LABEL_TEMPLATE, column);
-        return utils.isElementPresent(By.xpath(columnPath));
+        try {
+            driver.manage().timeouts().implicitlyWait(0, java.util.concurrent.TimeUnit.MILLISECONDS);
+            List<WebElement> elements = driver.findElements(By.xpath(columnPath));
+            return !elements.isEmpty() && elements.get(0).isDisplayed();
+        } catch (Exception e) {
+            return false;
+        } finally {
+            driver.manage().timeouts().implicitlyWait(5, java.util.concurrent.TimeUnit.SECONDS);
+        }
     }
 
     public void selectColumnToBeInvisible(String column) {
@@ -341,13 +370,59 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     }
 
     public void selectColumnToBeVisible(String column) {
-        clickColumnIfNotSelectedOnPlusMinusDropdown(column);
-        clickColumnOnPlusMinusDropdown(column);
-        WebDriverWait wait = new WebDriverWait(driver, 10);
-        String labelPath = String.format(XPATH_COLUMN_LABEL_TEMPLATE, column);
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(labelPath)));
-        if (utils.isElementPresent(processingField)) {
-            wait.until(ExpectedConditions.invisibilityOf(processingField));
+        final long startTime = System.currentTimeMillis();
+
+        // Quick exit if column already visible
+        if (isColumnVisible(column)) {
+            logger.info("[selectColumnToBeVisible] Column '{}' already visible", column);
+            return;
+        }
+
+        try {
+            WebDriverWait wait = new WebDriverWait(driver, 5);
+
+            // Click dropdown button
+            wait.until(ExpectedConditions.elementToBeClickable(plusMinusColumns)).click();
+
+            // Find and click checkbox
+            String checkboxPath = String.format(XPATH_COLUMN_CHECKBOX_TEMPLATE, column);
+            WebElement checkbox = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(checkboxPath)));
+            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true); arguments[0].click();", checkbox);
+
+            // Wait for column to appear in the header
+            String labelPath = String.format(XPATH_COLUMN_LABEL_TEMPLATE, column);
+            wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(labelPath)));
+
+            // Wait for processing then do multiple visibility checks with backoff
+            // Reduced timeout from (2,60) to (1,20) for better performance
+            waits.waitForProcessingToFinishOptimized(processingTable, 1, 20);
+
+            // Add additional verification attempts with small delays to ensure DOM has updated
+            int maxVerificationAttempts = 3;
+            int delayMs = 100;
+            for (int attempt = 1; attempt <= maxVerificationAttempts; attempt++) {
+                if (isColumnVisible(column)) {
+                    long elapsedMs = System.currentTimeMillis() - startTime;
+                    logger.info("[selectColumnToBeVisible] Column '{}' confirmed visible (attempt {}, {} ms total)",
+                            column, attempt, elapsedMs);
+                    return;
+                }
+                if (attempt < maxVerificationAttempts) {
+                    try {
+                        Thread.sleep(delayMs);
+                        delayMs *= 2; // exponential backoff
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                    }
+                }
+            }
+
+            // If we get here, column was not visible after all retries
+            throw new AssertionError("Column '" + column + "' did not appear visible after selection (all verification attempts failed)");
+
+        } catch (TimeoutException e) {
+            long elapsedMs = System.currentTimeMillis() - startTime;
+            throw new AssertionError("Failed to add column '" + column + "' within 5 seconds (elapsed: " + elapsedMs + "ms)", e);
         }
     }
 
@@ -681,7 +756,103 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         }
     }
 
+    private void waitForFilterResultsToAppear() {
+        final long startTime = System.currentTimeMillis();
+        final int maxWaitSeconds = 20;
+
+        // First ensure processing finishes using optimized version
+        // Reduced timeout from (3,60) to (1,20) for better performance
+        waits.waitForProcessingToFinishOptimized(processingTable, 1, 20);
+
+        // Wait for at least one row to appear in the active worklist section
+        String allTransactionsTableId = "SNB_WLM_TransactionWorklist_SelectedTransactions_interactiveListTable";
+        String activeTransactionsTableId = "SNB_WLM_TransactionWorklist_SelectedActiveTransactions_interactiveListTable";
+
+        // Try to find which table section is visible
+        String activeTableXPath = "//table[@id='" + allTransactionsTableId + "'] | //table[@id='" + activeTransactionsTableId + "']";
+        WebElement activeTable = null;
+        try {
+            activeTable = driver.findElement(By.xpath(activeTableXPath));
+        } catch (NoSuchElementException e) {
+            logger.warn("[waitForFilterResultsToAppear] Could not find active table, using default");
+            activeTable = driver.findElement(By.id(allTransactionsTableId));
+        }
+
+        // Wait for tbody to have at least one row or until we get "No records found" message
+        WebDriverWait wait = new WebDriverWait(driver, maxWaitSeconds);
+
+        try {
+            // Check for either results rows OR "No records found" message
+            wait.until(driver1 -> {
+                // Check if "No records found" message is displayed
+                try {
+                    List<WebElement> noRecordsElements = driver1.findElements(
+                            By.xpath("//td[contains(text(),'No records found')]")
+                    );
+                    if (!noRecordsElements.isEmpty() && noRecordsElements.get(0).isDisplayed()) {
+                        logger.info("[waitForFilterResultsToAppear] No records found message displayed");
+                        return true;
+                    }
+                } catch (Exception ignored) {
+                }
+
+                // Check for at least one data row in tbody
+                try {
+                    List<WebElement> rows = driver1.findElements(
+                            By.xpath(activeTableXPath + "//tbody/tr")
+                    );
+                    if (!rows.isEmpty()) {
+                        long elapsedMs = System.currentTimeMillis() - startTime;
+                        logger.info("[waitForFilterResultsToAppear] Results appeared with {} row(s) in {} ms",
+                                rows.size(), elapsedMs);
+                        return true;
+                    }
+                } catch (Exception ignored) {
+                }
+
+                return false;
+            });
+
+            // Verify row count has stabilized (check a second time after small delay)
+            int rowCountFirst = driver.findElements(By.xpath(activeTableXPath + "//tbody/tr")).size();
+
+            if (rowCountFirst > 0) {
+                try {
+                    Thread.sleep(200);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+
+                int rowCountSecond = driver.findElements(By.xpath(activeTableXPath + "//tbody/tr")).size();
+                long totalElapsedMs = System.currentTimeMillis() - startTime;
+
+                if (rowCountFirst == rowCountSecond) {
+                    logger.debug("[waitForFilterResultsToAppear] Row count stable at {} rows (elapsed: {} ms)",
+                            rowCountFirst, totalElapsedMs);
+                } else {
+                    logger.warn("[waitForFilterResultsToAppear] Row count changed from {} to {} - data might still be loading",
+                            rowCountFirst, rowCountSecond);
+                }
+            }
+
+        } catch (TimeoutException e) {
+            long elapsedMs = System.currentTimeMillis() - startTime;
+            throw new AssertionError(
+                    "Filter results did not appear within " + maxWaitSeconds + " seconds (elapsed: " + elapsedMs + "ms). "
+                    + "Either table is empty, has no visible rows, or processing overlay did not disappear.",
+                    e
+            );
+        }
+
+        logger.info("[waitForFilterResultsToAppear] Filter results verification completed in {} ms",
+                System.currentTimeMillis() - startTime);
+    }
+
     public void verifyValueInColumnAndRow(String expectedValue, String columnName, int rowNumber, String sectionName) {
+        final long totalStartTime = System.currentTimeMillis();
+        logger.info("[verifyValueInColumnAndRow] ===== STARTING VERIFICATION (section='{}', column='{}', row={}, expected='{}') =====",
+                sectionName, columnName, rowNumber, expectedValue);
+
         String sectionId;
         if ("All Transactions".equalsIgnoreCase(sectionName)) {
             sectionId = "SNB_WLM_TransactionWorklist_SelectedTransactions";
@@ -693,63 +864,195 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
         String tableId = sectionId + "_interactiveListTable";
 
+        // Step 1: Wait for table visibility
+        long step1Start = System.currentTimeMillis();
         waits.waitForElementVisibility(By.id(tableId), 15);
-        waits.waitForProcessingToFinish(processingTable);
+        long step1Duration = System.currentTimeMillis() - step1Start;
+        logger.info("[verifyValueInColumnAndRow] Step 1 - Table visibility wait: {} ms", step1Duration);
 
-        // Find column index by header text
-        List<WebElement> headers = driver.findElements(
-                By.xpath("//table[@id='" + tableId + "']//thead/tr[last()]/th")
-        );
-        int columnIndex = -1;
-        for (int i = 0; i < headers.size(); i++) {
-            if (headers.get(i).getText().trim().equalsIgnoreCase(columnName)) {
-                columnIndex = i + 1;
-                break;
-            }
-        }
+        // Step 2: Wait for processing to finish (optimized) - reduced timeouts for performance
+        long step2Start = System.currentTimeMillis();
+        waits.waitForProcessingToFinishOptimized(processingTable, 1, 20);
+        long step2Duration = System.currentTimeMillis() - step2Start;
+        logger.info("[verifyValueInColumnAndRow] Step 2 - Processing wait (optimized): {} ms", step2Duration);
+
+        // Step 3: Find column index
+        long step3Start = System.currentTimeMillis();
+        int columnIndex = findColumnIndex(tableId, columnName, sectionName);
+        long step3Duration = System.currentTimeMillis() - step3Start;
+        logger.info("[verifyValueInColumnAndRow] Step 3 - Find column index: {} ms (columnIndex={})", step3Duration, columnIndex);
+
         if (columnIndex == -1) {
             throw new AssertionError("Column '" + columnName + "' not found in section '" + sectionName + "'");
         }
 
-        // Wait for the specific cell to be visible
+        // Step 4: Build XPath and wait for cell visibility
+        long step4Start = System.currentTimeMillis();
         String cellXPath = "//table[@id='" + tableId + "']//tbody/tr[" + rowNumber + "]/td[" + columnIndex + "]";
         By cellLocator = By.xpath(cellXPath);
 
         try {
             waits.waitForElementVisibility(cellLocator, 15);
         } catch (TimeoutException e) {
-            List<WebElement> rows = driver.findElements(
-                    By.xpath("//table[@id='" + tableId + "']//tbody/tr")
-            );
-            String rowInfo = "Row " + rowNumber + " not found in section '" + sectionName + "'";
+            long step4Duration = System.currentTimeMillis() - step4Start;
+            logger.error("[verifyValueInColumnAndRow] Step 4 - Cell visibility failed after {} ms", step4Duration);
+            String detailedError = buildDetailedErrorMessage(tableId, rowNumber, columnIndex, columnName, sectionName);
+            throw new AssertionError(detailedError, e);
+        }
+        long step4Duration = System.currentTimeMillis() - step4Start;
+        logger.info("[verifyValueInColumnAndRow] Step 4 - Cell visibility wait: {} ms", step4Duration);
+
+        // Step 5: Second processing wait before reading value - reduced timeouts for performance
+        long step5Start = System.currentTimeMillis();
+        waits.waitForProcessingToFinishOptimized(processingTable, 1, 20);
+        long step5Duration = System.currentTimeMillis() - step5Start;
+        logger.info("[verifyValueInColumnAndRow] Step 5 - Second processing wait (optimized): {} ms", step5Duration);
+
+        // Step 6: Retrieve cell value with stability check (retry logic for race condition fix)
+        long step6Start = System.currentTimeMillis();
+        String actualValue = waitForCellValueStability(cellLocator, 5, 100);
+        long step6Duration = System.currentTimeMillis() - step6Start;
+        logger.info("[verifyValueInColumnAndRow] Step 6 - Get cell value: {} ms (actualValue='{}')", step6Duration, actualValue);
+
+        long totalElapsedTime = System.currentTimeMillis() - totalStartTime;
+        logger.info("[verifyValueInColumnAndRow] ===== VERIFICATION COMPLETE =====");
+        logger.info("[verifyValueInColumnAndRow] BREAKDOWN: TableVis={}ms, ProcWait1={}ms, FindCol={}ms, CellVis={}ms, ProcWait2={}ms, GetValue={}ms | TOTAL={}ms",
+                step1Duration, step2Duration, step3Duration, step4Duration, step5Duration, step6Duration, totalElapsedTime);
+
+        if (!expectedValue.equals(actualValue)) {
+            logger.error("[verifyValueInColumnAndRow] VALUE MISMATCH: expected='{}' but actual='{}'", expectedValue, actualValue);
+            throw new AssertionError("Expected value '" + expectedValue + "' but found '" + actualValue
+                    + "' in column '" + columnName + "', row " + rowNumber + ", section '" + sectionName + "'");
+        }
+        logger.info("[verifyValueInColumnAndRow] VALUE VERIFIED: '{}' matches expected value", actualValue);
+    }
+
+    /**
+     * Waits for cell value to stabilize (handles race condition where element renders but text is still updating).
+     * Reads the value multiple times and verifies it doesn't change between reads.
+     *
+     * @param cellLocator locator of the cell element
+     * @param maxRetries maximum number of retry attempts
+     * @param stabilityWaitMs wait time between stability checks in milliseconds
+     * @return stable cell value
+     */
+    private String waitForCellValueStability(By cellLocator, int maxRetries, int stabilityWaitMs) {
+        String previousValue = null;
+        int attempt = 0;
+
+        while (attempt < maxRetries) {
+            try {
+                WebElement cell = driver.findElement(cellLocator);
+                String currentValue = cell.getText().trim();
+
+                if (previousValue != null && previousValue.equals(currentValue)) {
+                    // Value is stable - hasn't changed between reads
+                    logger.debug("[waitForCellValueStability] Value stabilized after {} attempts: '{}'", attempt + 1, currentValue);
+                    return currentValue;
+                }
+
+                previousValue = currentValue;
+
+                if (attempt < maxRetries - 1) {
+                    // Wait before next read to detect value changes
+                    try {
+                        Thread.sleep(stabilityWaitMs);
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                        return currentValue;
+                    }
+                }
+
+                attempt++;
+            } catch (StaleElementReferenceException e) {
+                // Element became stale, re-find it and try again
+                logger.debug("[waitForCellValueStability] StaleElementReferenceException on attempt {}, retrying", attempt + 1);
+                attempt++;
+                previousValue = null; // Reset previous value check
+            }
+        }
+
+        // Return last stable value even if we didn't get perfect stability
+        try {
+            WebElement cell = driver.findElement(cellLocator);
+            String finalValue = cell.getText().trim();
+            logger.warn("[waitForCellValueStability] Value did not fully stabilize after {} attempts, returning last value: '{}'", maxRetries, finalValue);
+            return finalValue;
+        } catch (Exception e) {
+            logger.error("[waitForCellValueStability] Failed to get cell value after {} attempts: {}", maxRetries, e.getMessage());
+            throw new AssertionError("Failed to read cell value after " + maxRetries + " stability check attempts", e);
+        }
+    }
+
+    /**
+     * Finds the column index efficiently using JavaScript or fallback to Selenium
+     */
+    private int findColumnIndex(String tableId, String columnName, String sectionName) {
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        String columnNameEscaped = columnName.trim().replace("'", "\\'");
+        String jsCode = "return Array.from(document.querySelectorAll(\"table[id='" + tableId + "'] thead tr:last-child th\")).findIndex(el => el.textContent.trim() === '" + columnNameEscaped + "') + 1";
+
+        try {
+            Object result = js.executeScript(jsCode);
+            if (result instanceof Long) {
+                int index = ((Long) result).intValue();
+                if (index > 0) {
+                    return index;
+                }
+            } else if (result instanceof Double) {
+                int index = ((Double) result).intValue();
+                if (index > 0) {
+                    return index;
+                }
+            }
+        } catch (Exception e) {
+            logger.debug("[findColumnIndex] JS lookup failed, using Selenium fallback");
+        }
+
+        // Fallback: Selenium search
+        String caseInsensitiveXPath = "//table[@id='" + tableId + "']//thead/tr[last()]/th";
+        List<WebElement> headers = driver.findElements(By.xpath(caseInsensitiveXPath));
+        for (int i = 0; i < headers.size(); i++) {
+            if (headers.get(i).getText().trim().equalsIgnoreCase(columnName)) {
+                return i + 1;
+            }
+        }
+        return -1;
+    }
+
+    /**
+     * Builds a detailed error message when cell verification fails
+     */
+    private String buildDetailedErrorMessage(String tableId, int rowNumber, int columnIndex, String columnName, String sectionName) {
+        try {
+            driver.manage().timeouts().implicitlyWait(0, java.util.concurrent.TimeUnit.MILLISECONDS);
+
+            List<WebElement> rows = driver.findElements(By.xpath("//table[@id='" + tableId + "']//tbody/tr"));
+            String baseMessage = "Row " + rowNumber + " not found in section '" + sectionName + "'";
+
             if (rowNumber <= rows.size()) {
                 WebElement row = rows.get(rowNumber - 1);
                 List<WebElement> cells = row.findElements(By.xpath("./td"));
-                rowInfo = "Row " + rowNumber + " exists but has only " + cells.size() + " cells (need column index " + columnIndex + ")";
+                baseMessage = "Row " + rowNumber + " exists but has only " + cells.size() + " cells (need column index " + columnIndex + " for column '" + columnName + "')";
             } else {
-                rowInfo = "Row " + rowNumber + " not found (total rows: " + rows.size() + ")";
+                baseMessage = "Row " + rowNumber + " not found (total rows: " + rows.size() + ")";
             }
-            throw new AssertionError(rowInfo + ". Error: " + e.getMessage(), e);
-        }
 
-        WebElement cell = driver.findElement(cellLocator);
-        String actualValue = cell.getText().trim();
-
-        System.out.println("DEBUG [verifyValueInColumnAndRow]: section='" + sectionName
-                + "', column='" + columnName + "', row=" + rowNumber
-                + ", expected='" + expectedValue + "', actual='" + actualValue + "'");
-
-        if (!expectedValue.equals(actualValue)) {
-            throw new AssertionError("Expected value '" + expectedValue + "' but found '" + actualValue
-                    + "' in column '" + columnName + "', row " + rowNumber + ", section '" + sectionName + "'");
+            return baseMessage;
+        } catch (Exception e) {
+            return "Unable to retrieve cell at row " + rowNumber + ", column '" + columnName + "' in section '" + sectionName + "'";
+        } finally {
+            driver.manage().timeouts().implicitlyWait(5, java.util.concurrent.TimeUnit.SECONDS);
         }
     }
 
     public void openTransactionNew() {
+        final long startTime = System.currentTimeMillis();
         By linkBy = By.xpath(XPATH_TRANSACTION_LINK);
 
-        // Wait for overlays before searching for and clicking link
-        waits.waitForProcessingToFinish(processingTable);
+        // Wait for overlays before searching for and clicking link (optimized)
+        // Reduced timeout from (3,60) to (2,20) for better performance
+        waits.waitForProcessingToFinishOptimized(processingTable, 2, 20);
 
         boolean clicked = false;
         int attempt = 0;
@@ -761,16 +1064,20 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
                 // Scroll into view
                 ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", link);
 
-                // Wait for overlays again (in case they reappear after scroll or sort)
-                waits.waitForProcessingToFinish(processingTable);
+                // Wait for overlays again (in case they reappear after scroll or sort) - optimized
+                // Reduced timeout from (3,60) to (2,20) for better performance
+                waits.waitForProcessingToFinishOptimized(processingTable, 2, 20);
 
                 waits.waitForElementToBeClickable(link);
                 link.click();
                 clicked = true;
+                long totalTime = System.currentTimeMillis() - startTime;
+                logger.info("[openTransactionNew] Transaction opened successfully in {} ms", totalTime);
             } catch (StaleElementReferenceException e) {
                 // retry
             } catch (ElementClickInterceptedException e) {
-                waits.waitForProcessingToFinish(processingTable);
+                // Reduced timeout from (3,60) to (2,20) for better performance
+                waits.waitForProcessingToFinishOptimized(processingTable, 2, 20);
                 // optionally sleep a tiny bit before retrying
                 try {
                     Thread.sleep(300);
