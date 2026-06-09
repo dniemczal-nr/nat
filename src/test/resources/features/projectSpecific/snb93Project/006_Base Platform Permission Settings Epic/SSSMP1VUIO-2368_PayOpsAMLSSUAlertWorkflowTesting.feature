@@ -147,7 +147,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I wait for end of the processing
    #Execute Information Received
         And I select key action type: "Information Received"
-        And I search and select for "%_%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+        And I search and select for "%_%" user in "<GroupName>" group on the Search EIM User Page
         And I add and save comment on the Reason and Comment page staying on the current Alert
         And I assert that Workflow completion success message is visible on Confirmation page
         And I assert that Alert status is "Under Investigation"
