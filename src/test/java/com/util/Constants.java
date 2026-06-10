@@ -116,6 +116,7 @@ public class Constants {
     public static final String sGroupsTestFilesFolderPath = sTestDataFolderPath + "/userGroups";
     public static final String sUsersTestFilesFolderPath = sTestDataFolderPath + "/users";
     public static final String sAttachmentsTestFilesFolderPath = sTestDataFolderPath + "/attachments";
+    public static final String sOnboardingFileFolderPath = sTestDataFolderPath + "/onboarding";
     public static final String sRealTimeMessagesFolderPath = sTestDataFolderPath + "/realTimeMessages";
     public static final String sCaasMessagesFolderPath = sTestDataFolderPath + "/caasMessages";
     public static final String sSqlQueriesFolderPath = sTestDataFolderPath + "/sqlQueries";

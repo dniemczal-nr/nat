@@ -910,6 +910,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'2nd Level Review')]")
     private WebElement secondLevelReviewActionButton;
 
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Pending Approval')]")
+    private WebElement pendingApprovalActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Bank Not AML Approved')]")
+    private WebElement bankNotAmlApprovedKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Reset To Ready')]")
+    private WebElement resetToReadyActionButton;
+
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Payment Blocked')]")
     private WebElement paymentBlockedActionButton;
 
@@ -996,6 +1005,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[text()='VGSI AMLQ Pending with Client']")
     private WebElement vgsiAmlqPendingWithClientKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[text()='AMLQ Uploaded']")
+    private WebElement amlqUploadedKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[text()='Alert Review']")
+    private WebElement alertReviewKeyActionButton;
 
     @FindBy(xpath = "//table[@id='EIM_AuditLog_Results_interactiveListTable']//tbody//tr")
     private List<WebElement> allAuditRows;
@@ -2826,9 +2841,26 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "VGSI AMLQ Pending with Client":
                 keyAction(vgsiAmlqPendingWithClientKeyActionButton);
                 break;
-            default:
-                System.out.println("Action not found");
+            case "AMLQ Upload":
+                keyAction(amlqUploadedKeyActionButton);
                 break;
+            case "Alert Review":
+                keyAction(alertReviewKeyActionButton);
+                break;
+            case "2nd Level Review":
+                keyAction(secondLevelReviewActionButton);
+                break;
+            case "Pending Approval":
+                keyAction(pendingApprovalActionButton);
+                break;
+            case "Bank Not AML Approved":
+                keyAction(bankNotAmlApprovedKeyActionButton);
+                break;
+            case "Reset To Ready":
+                keyAction(resetToReadyActionButton);
+                break;
+            default:
+                throw new RuntimeException("Action not found" + action);
         }
     }
 
@@ -3612,6 +3644,17 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public List<WebElement> getAuditRows() {
         waits.waitForElementVisibility(allAuditRows.get(0));
         return allAuditRows;
+    }
+
+    public void uploadOnboardingPdfFile() {
+        String fileName = "VBC_AMLQ_GoodPDF_Editable.pdf";
+        String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
+        scenarioDataContainer.putValue("OnboardingComment", uniqueText);
+        File file = new File(Config.getOnboardingPDFFilesFolderPath() + File.separator + fileName);
+        attachedDocumentComment.sendKeys(uniqueText);
+        WebElement dropArea = driver.findElement(By.xpath("//div[contains(@id,'drag')]"));
+        waits.waitForElementVisibility((By.xpath("//div[contains(@id,'drag')]")));
+        Utils.dropFileInDragAndDropField(file, dropArea, 0, 0);
     }
 
 }
