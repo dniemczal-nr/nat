@@ -1,365 +1,461 @@
-#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-264Workflow -Dheadless=false
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_dev293 -Dcucumber.filter.tags=@SSSMP1VUIO-262
 
-
+@Background
 
 @snb_apps_93
-@SSSMP1VUIO-264Workflow
+@SSSMP1VUIO-266
 @snb_apps_93_2.02.0
-#Moving to @snb_apps_93_005 for time saving purposes
 @snb_apps_93_005
+#changed for time-saver strategy
 
-Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
-  
+Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
+
   Background:
     Given I open NetReveal Environment
-  
-  Scenario Outline: Preparing Reject Requested and Release Requested alerts
-    #Supervisor needs 1 alert in "Request Release" and in "Request Reject" status each
-    #Once "Release" and "Reject" action will be fully working he will need 2 more alerts in those statuses, which can be achieved by adding 2 more examples at the bottom of this scenario
- #1 Searching new alerts as admin
-    When I log into NetReveal as "admin"
+
+  Scenario Outline: 1- Negative test for Compliance Supervisor from Under Investigation status
+    When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value        |
       | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
- #2 Perform initial assign action for the alert
+  # Perform initial assign action for the alert
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                  | DROPDOWN FIELD NAME |
-      | AML Investigator Group | GROUP_ID            |
-    And I search and select for "SNB AML Investigator Test" user in "AML Investigator Group" group on the Search EIM User Page
+      | VALUE                         | DROPDOWN FIELD NAME |
+      | Compliance Investigator Group | GROUP_ID            |
+    And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
-    And I assert that Alert status is "Under Investigation"
- #3 Moving alert to Reject Requested, Release Requested statuses
-    And I select key action type: "<Action>"
-    And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I see following values in dropdown field
-      | VALUE   | DROPDOWN FIELD NAME |
-      | <Group> | GROUP_ID            |
-    And I search and select for "SNB AML Supervisor Test" user in "<Group>" group on the Search EIM User Page
-    And I assert that Alert status is "<Status>"
-    Then I am logging out
-    
-    Examples:
-      | Domain | Action          | Status            | Group                | DataSource |
-      | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | SarieMX    |
-      | AML    | Request Release | Release Requested | AML Supervisor Group | SarieMX    |
-      | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | SWIFT      |
-      | AML    | Request Release | Release Requested | AML Supervisor Group | SWIFT      |
-      | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | SARIE      |
-      | AML    | Request Release | Release Requested | AML Supervisor Group | SARIE      |
-      | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | MoneyGram  |
-      | AML    | Request Release | Release Requested | AML Supervisor Group | MoneyGram  |
-      | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | QuickPay   |
-      | AML    | Request Release | Release Requested | AML Supervisor Group | QuickPay   |
-      | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | SarieMX    |
-      | AML    | Request Release | Release Requested | AML Supervisor Group | SarieMX    |
-      | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | SWIFT      |
-      | AML    | Request Release | Release Requested | AML Supervisor Group | SWIFT      |
-      | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | SARIE      |
-      | AML    | Request Release | Release Requested | AML Supervisor Group | SARIE      |
-      | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | MoneyGram  |
-      | AML    | Request Release | Release Requested | AML Supervisor Group | MoneyGram  |
-      | AML    | Request Reject  | Reject Requested  | AML Supervisor Group | QuickPay   |
-      | AML    | Request Release | Release Requested | AML Supervisor Group | QuickPay   |
-  
-  
-  
-  Scenario Outline: Preparing Information Requested alerts
-   #1 Searching new alerts as admin
-    When I log into NetReveal as "admin"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value        |
-      | Date From       | 01/05/2009   |
-      | Active/Inactive | Active       |
-      | Status          | New          |
-      | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait for end of the processing
- #2 Perform initial assign action for the alert
-    And I select key action type: "Assign"
-    And I see following values in dropdown field
-      | VALUE                  | DROPDOWN FIELD NAME |
-      | AML Investigator Group | GROUP_ID            |
-    And I search and select for "SNB AML Investigator Test" user in "AML Investigator Group" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page
-    And I assert that Alert status is "Under Investigation"
- #3 Moving alerts to Information Requested statuses
-    And I select key action type: "<Action>"
-    And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
-    And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "SNB WLM Query Team" user in "<Group>" group on the Search EIM User Page
-    And I assert that Alert status is "<Status>"
-    Then I am logging out
-    
-    Examples:
-      | Domain | Action              | Status                | Group            | DataSource |
-      | AML    | Request Information | Information Requested | Query Team Group | SarieMX    |
-      | AML    | Request Information | Information Requested | Query Team Group | SWIFT      |
-      | AML    | Request Information | Information Requested | Query Team Group | SARIE      |
-      | AML    | Request Information | Information Requested | Query Team Group | MoneyGram  |
-      | AML    | Request Information | Information Requested | Query Team Group | QuickPay   |
-      | AML    | Request Information | Information Requested | Query Team Group | SarieMX    |
-      | AML    | Request Information | Information Requested | Query Team Group | SWIFT      |
-      | AML    | Request Information | Information Requested | Query Team Group | SARIE      |
-      | AML    | Request Information | Information Requested | Query Team Group | MoneyGram  |
-      | AML    | Request Information | Information Requested | Query Team Group | QuickPay   |
-      | AML    | Request Information | Information Requested | Query Team Group | SarieMX    |
-      | AML    | Request Information | Information Requested | Query Team Group | SWIFT      |
-      | AML    | Request Information | Information Requested | Query Team Group | SARIE      |
-      | AML    | Request Information | Information Requested | Query Team Group | MoneyGram  |
-      | AML    | Request Information | Information Requested | Query Team Group | QuickPay   |
-  
-    Scenario Outline: Preparing No Response alert
-    When I log into NetReveal as "admin"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value                 |
-      | Date From       | 01/05/2009            |
-      | Active/Inactive | Active                |
-      | Status          | Information Requested |
-      | Data Source     | <DataSource>          |
-    And I filter results by "Type/Sub-Type" column with "AML" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait for end of the processing
-    And I select key action type: "No Response"
-    And I add and save comment on the Reason and Comment page
-    And I see following values in dropdown field
-      | VALUE                  | DROPDOWN FIELD NAME |
-      | AML Investigator Group | GROUP_ID            |
-    And I search and select for "SNB AML Investigator Test" user in "AML Investigator Group" group on the Search EIM User Page
-    And I assert that Alert status is "No Response"
-    Then I am logging out
-    
-    Examples:
-      | DataSource |
-      | SarieMX    |
-      | SWIFT      |
-      | SARIE      |
-      | MoneyGram  |
-      | QuickPay   |
-  
-  Scenario Outline: Verify if AML Supervisor can perform Assign action from the New and any other statuses
- #1 Searching new alerts as Supervisor
-    When I log into NetReveal as "aml_supervisor"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value        |
-      | Date From       | 01/05/2009   |
-      | Active/Inactive | Active       |
-      | Status          | New          |
-      | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait for end of the processing
- #2 Checking Assign action on the New alert
-    And I select key action type: "Assign"
-    And I see following values in dropdown field
-      | VALUE                  | DROPDOWN FIELD NAME |
-      | AML Investigator Group | GROUP_ID            |
-    And I search and select for "SNB AML Investigator Test" user in "AML Investigator Group" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page
-    And I assert that Alert status is "Under Investigation"
-    Then I assert that Workflow completion success message is visible on Alert Details Page
-  #3 Checking Assign action on the Under Investigation alert
-    And I select key action type: "Assign"
-    And I see following values in dropdown field
-      | VALUE                  | DROPDOWN FIELD NAME |
-      | AML Investigator Group | GROUP_ID            |
-    And I search and select for "SNB AML Investigator Test" user in "AML Investigator Group" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page
-    And I assert that Alert status is "Under Investigation"
-    Then I assert that Workflow completion success message is visible on Alert Details Page
-  #4 Negative testing to ensure AML Supervisor does not have visibility on other key actions
+    And I assert that Key Action "Request Release" is not present on Alert Details Page
     And I assert that Key Action "Request Information" is not present on Alert Details Page
     And I assert that Key Action "Request Reject" is not present on Alert Details Page
-    And I assert that Key Action "Request Release" is not present on Alert Details Page
-    And I assert that Key Action "Request Escalation" is not present on Alert Details Page
-    Then I am logging out
-    
+
     Examples:
-      | Domain | DataSource |
-      | AML    | SarieMX    |
-      | AML    | SWIFT      |
-      | AML    | SARIE      |
-      | AML    | MoneyGram  |
-      | AML    | QuickPay   |
-  
-    Scenario Outline: Verify if AML Supervisor can see Reject and Release actions and can perform Investigation Required action
-    When I log into NetReveal as "aml_supervisor"
+      | users                 | Alerts | Domain     | DataSource  |
+      | Compliance_supervisor | W%     | Compliance | SarieMX     |
+      | Compliance_supervisor | W%     | Compliance | SWIFT       |
+      | Compliance_supervisor | W%     | Compliance | SARIE       |
+      | Compliance_supervisor | W%     | Compliance | MoneyGram   |
+      | Compliance_supervisor | W%     | Compliance | QuickPay    |
+
+  Scenario Outline: 2 - Negative test for Compliance Supervisor from Information Requested status
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value        |
       | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
       | Active/Inactive | Active       |
-      | Status          | <Status>     |
+      | Status          | New          |
       | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
-    And I assert that Key Action "Assign" is present on Alert Details Page
-    And I assert that Key Action "Investigation Required" is present on Alert Details Page
-    And I assert that Key Action "<Action>" is present on Alert Details Page
-    And I assert that Key Action "Compliance Investigation Required" is not present on Alert Details Page
+    And I select the Alert Details subpage on the Alert Details page
+    And I get Alert ID from main content on Alert Details Page
+ #2 Perform initial assign action for the alert
+    And I select key action type: "Assign"
+    And I see following values in dropdown field
+      | VALUE                         | DROPDOWN FIELD NAME |
+      | Compliance Investigator Group | GROUP_ID            |
+    And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Alert status is "Under Investigation"
+    #Request Information
+    And I select key action type: "Request Information"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I see following values in dropdown field
+      | VALUE            | DROPDOWN FIELD NAME |
+      | Query Team Group | GROUP_ID            |
+    And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
+    And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
+    And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
+    And I click element by id: "Save"
+    And I assert that Alert status is "Information Requested"
+    Then I am logging out
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I search remembered Alert on All Alerts Page
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait for end of the processing
+    And I assert that Key Action "Information Received" is not present on Alert Details Page
+    And I assert that Key Action "No Response" is not present on Alert Details Page
+
+    Examples:
+      | users                 | Alerts | Domain     | DataSource  |
+      | Compliance_supervisor | W%     | Compliance | SarieMX     |
+      | Compliance_supervisor | W%     | Compliance | SWIFT       |
+      | Compliance_supervisor | W%     | Compliance | SARIE       |
+      | Compliance_supervisor | W%     | Compliance | MoneyGram   |
+      | Compliance_supervisor | W%     | Compliance | QuickPay    |
+
+  Scenario Outline: 3 - Negative test for Compliance Supervisor from No Response status
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
+    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait for end of the processing
+    And I select the Alert Details subpage on the Alert Details page
+    And I get Alert ID from main content on Alert Details Page
+ #2 Perform initial assign action for the alert
+    And I select key action type: "Assign"
+    And I see following values in dropdown field
+      | VALUE                         | DROPDOWN FIELD NAME |
+      | Compliance Investigator Group | GROUP_ID            |
+    And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Alert status is "Under Investigation"
+    #Request Information
+    And I select key action type: "Request Information"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I see following values in dropdown field
+      | VALUE            | DROPDOWN FIELD NAME |
+      | Query Team Group | GROUP_ID            |
+    And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
+    And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
+    And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
+    And I click element by id: "Save"
+    And I assert that Alert status is "Information Requested"
+    #Execute No Response action
+    And I hove over Key Actions button
+    And I click button with label: "No Response"
+    And I see following values in dropdown field
+      | VALUE                   | DROPDOWN FIELD NAME |
+      | No Information Provided | REASON_CODE         |
+    And I add and save comment on the Reason and Comment page
+    And I see following values in dropdown field
+      | VALUE                         | DROPDOWN FIELD NAME |
+      | Compliance Investigator Group | GROUP_ID            |
+    And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
+    And I assert that Alert status is "No Response"
+    #Login as Compliance Supervisor
+    Then I am logging out
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I search remembered Alert on All Alerts Page
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait for end of the processing
+    And I assert that Key Action "Request Reject" is not present on Alert Details Page
+    And I assert that Key Action "Request Release" is not present on Alert Details Page
+    And I assert that Key Action "Request Information" is not present on Alert Details Page
+
+    Examples:
+      | users                 | Alerts | Domain     | DataSource  |
+      | Compliance_supervisor | W%     | Compliance | SarieMX     |
+      | Compliance_supervisor | W%     | Compliance | SWIFT       |
+      | Compliance_supervisor | W%     | Compliance | SARIE       |
+      | Compliance_supervisor | W%     | Compliance | MoneyGram   |
+      | Compliance_supervisor | W%     | Compliance | QuickPay    |
+
+
+  Scenario Outline: 4 - Positive test Investigation Required for Compliance Supervisor from Reject Requested, Release Requested status
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
+    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait for end of the processing
+    And I select the Alert Details subpage on the Alert Details page
+    And I get Alert ID from main content on Alert Details Page
+    #Execute Assign action
+    When I hove over Key Actions button
+    And I select key action type: "Assign"
+    And I select value: "Compliance Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    Then I assert that Alert status is "Under Investigation"
+    #MAKING REQUEST RELEASE ACTION ON ALERT
+    When I hove over Key Actions button
+    And I select key action type: "<Action>"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%_%" user in "Compliance Supervisor Group" group on the Search EIM User Page
+    Then I assert that Alert status is "<Status>"
+    Then I am logging out
+    #login as Compliance Supervisor
+    And I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I search remembered Alert on All Alerts Page
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait for end of the processing
+    #Execute Investigation Required action
+    When I hove over Key Actions button
     And I select key action type: "Investigation Required"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "SNB AML Investigator Test" user in "AML Investigator Group" group on the Search EIM User Page
-    And I assert that Workflow completion success message is visible on Confirmation page
-    And I assert that Alert status is "Under Investigation"
-    And I am logging out
-    
+    And I select value: "Compliance Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    Then I assert that Alert status is "Under Investigation"
+
     Examples:
-      | Domain | Status            | Action  | DataSource |
-      | AML    | Reject Requested  | Reject  | SarieMX    |
-      | AML    | Release Requested | Release | SarieMX    |
-      | AML    | Reject Requested  | Reject  | SWIFT      |
-      | AML    | Release Requested | Release | SWIFT      |
-      | AML    | Reject Requested  | Reject  | SARIE      |
-      | AML    | Release Requested | Release | SARIE      |
-      | AML    | Reject Requested  | Reject  | MoneyGram  |
-      | AML    | Release Requested | Release | MoneyGram  |
-      | AML    | Reject Requested  | Reject  | QuickPay   |
-      | AML    | Release Requested | Release | QuickPay   |
-  
-  Scenario Outline: Verify if AML Supervisor can't see any actions on "Information Requested" and "No Response" alerts
-   #1 Information Requested alert check
-    When I log into NetReveal as "aml_supervisor"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value                 |
-      | Date From       | 01/05/2009            |
-      | Active/Inactive | Active                |
-      | Status          | Information Requested |
-      | Data Source     | <DataSource>          |
-    And I filter results by "Type/Sub-Type" column with "AML" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait for end of the processing
-    And I assert that Key Action "Assign" is present on Alert Details Page
-    And I assert that Key Action "No Response" is not present on Alert Details Page
-    And I assert that Key Action "Information Received" is not present on Alert Details Page
-    And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
-    #2 No Response alert check
-    Then I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value        |
-      | Date From       | 01/05/2009   |
-      | Active/Inactive | Active       |
-      | Status          | No Response  |
-      | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "AML" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait for end of the processing
-    And I assert that Key Action "Assign" is present on Alert Details Page
-    And I assert that Key Action "Request Reject" is not present on Alert Details Page
-    And I assert that Key Action "Request Information" is not present on Alert Details Page
-    And I assert that Key Action "Request Escalation" is not present on Alert Details Page
-    And I assert that Key Action "Request Release" is not present on Alert Details Page
-    Then I am logging out
-    
-    Examples:
-      | DataSource |
-      | SarieMX    |
-      | SWIFT      |
-      | SARIE      |
-      | MoneyGram  |
-      | QuickPay   |
-  
-  
-  Scenario Outline: Verify if AML Supervisor can perform Reject actions
-  This below can be uncommented and modified once https://netreveal.atlassian.net/browse/SSSMP1VUIO-1061 is done
-    When I log into NetReveal as "aml_supervisor"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value        |
-      | Date From       | 01/05/2009   |
-      | Active/Inactive | Active       |
-      | Status          | <Status>     |
-      | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
-    And I select key action type: "Reject"
-    And I select value: "Others" from dropdown list with name: "REASON_CODE"
-    And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
-    And I click radio button with label: "Stay on this alert"
-    And I click button with label: "Save"
-    And I wait for end of the processing
-    And I click button with label: "Confirm"
-    And I assert that Alert status is "Rejected"
-    Then I am logging out
-    
-    
-    Examples:
-      | Domain | Status           | DataSource |
-      | AML    | Reject Requested | SarieMX    |
-      | AML    | Reject Requested | SWIFT      |
-      | AML    | Reject Requested | SARIE      |
-      | AML    | Reject Requested | MoneyGram  |
-      | AML    | Reject Requested | QuickPay   |
-  
-  Scenario Outline: - Positive test Release for AML Supervisor from Release Requested status
+      | users                 | Action          | Status            | Alerts | Domain     | DataSource |
+      | Compliance_supervisor | Request Release | Release Requested | W%     | Compliance | SarieMX    |
+      | Compliance_supervisor | Request Reject  | Reject Requested  | W%     | Compliance | SarieMX    |
+      | Compliance_supervisor | Request Release | Release Requested | W%     | Compliance | SWIFT      |
+      | Compliance_supervisor | Request Reject  | Reject Requested  | W%     | Compliance | SWIFT      |
+      | Compliance_supervisor | Request Release | Release Requested | W%     | Compliance | SARIE      |
+      | Compliance_supervisor | Request Reject  | Reject Requested  | W%     | Compliance | SARIE      |
+      | Compliance_supervisor | Request Release | Release Requested | W%     | Compliance | MoneyGram  |
+      | Compliance_supervisor | Request Reject  | Reject Requested  | W%     | Compliance | MoneyGram  |
+      | Compliance_supervisor | Request Release | Release Requested | W%     | Compliance | QuickPay   |
+      | Compliance_supervisor | Request Reject  | Reject Requested  | W%     | Compliance | QuickPay   |
+
+
+  Scenario Outline: 5 - Positive test Reject,Release for Compliance Supervisor from Reject Requested, Release Requested status
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value        |
       | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
+    And I select the Alert Details subpage on the Alert Details page
+    And I get Alert ID from main content on Alert Details Page
+    #Execute Assign action
     And I select key action type: "Assign"
-    And I select value: "AML Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "SNB AML Investigator Test" user in "AML Investigator Group" group on the Search EIM User Page
+    And I select value: "Compliance Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
     #MAKING REQUEST RELEASE ACTION ON ALERT
     And I select key action type: "<Action>"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%_%" user in "AML Supervisor Group" group on the Search EIM User Page
+    And I search and select for "%_%" user in "Compliance Supervisor Group" group on the Search EIM User Page
     Then I assert that Alert status is "<Status>"
-    And I select the Alert Details subpage on the Alert Details page
-    And I get Alert ID from main content on Alert Details Page
-    And I am logging out
-    #login as AML Supervisor
+    Then I am logging out
+    #login as Compliance Supervisor
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am clearing search criteria on All Alerts Page
-    And I reset result view on All Alerts Page
+    And I search remembered Alert on All Alerts Page
+    Then I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait for end of the processing
+    #Execute Release action
+    And I assert that Key Action "<FinalAction>" is present on Alert Details Page
+
+    Examples:
+      | users                 | Action          | Status            | FinalAction | Alerts | Domain     | DataSource |
+      | Compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | SarieMX    |
+      | Compliance_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Compliance | SarieMX    |
+      | Compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | SWIFT      |
+      | Compliance_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Compliance | SWIFT      |
+      | Compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | SARIE      |
+      | Compliance_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Compliance | SARIE      |
+      | Compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | MoneyGram  |
+      | Compliance_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Compliance | MoneyGram  |
+      | Compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | QuickPay   |
+      | Compliance_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Compliance | QuickPay   |
+
+  Scenario Outline: 6 - Negative test for Compliance Supervisor from Compliance Confirmation
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
+    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+    Then I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait for end of the processing
+    And I select the Alert Details subpage on the Alert Details page
+    And I get Alert ID from main content on Alert Details Page
+  # Execute Assign action
+    And I select key action type: "Assign"
+    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    Then I assert that Alert status is "Under Investigation"
+  # Execute Request Escalation action
+    When I hove over Key Actions button
+    And I select key action type: "Request Escalation"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
+    Then I assert that Alert status is "Escalation Requested"
+  # Execute Escalate to Compliance action
+    And I select key action type: "Escalate to Compliance"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
+    Then I assert that Alert status is "Compliance Confirmation"
+    Then I am logging out
+  # Login as Compliance Supervisor and perform assertions
+    And I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I search remembered Alert on All Alerts Page
+    Then I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait for end of the processing
+  # Assert negative actions are not present
+    And I assert that Key Action "Compliance Request Reject" is not present on Alert Details Page
+    And I assert that Key Action "Compliance Request Release" is not present on Alert Details Page
+    And I assert that Key Action "Compliance Request Information" is not present on Alert Details Page
+
+    Examples:
+      | users                 | Alerts | Domain             | DataSource  |
+      | Compliance_supervisor | W%     | Payment Operations | SarieMX     |
+      | Compliance_supervisor | W%     | Payment Operations | SWIFT       |
+      | Compliance_supervisor | W%     | Payment Operations | SARIE       |
+      | Compliance_supervisor | W%     | Payment Operations | MoneyGram   |
+      | Compliance_supervisor | W%     | Payment Operations | QuickPay    |
+
+  Scenario Outline: 7 - Positive test Compliance Investigation Required for Compliance Supervisor from Reject Requested, Release Requested status
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | W%           |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
+    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    Then I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait for end of the processing
+    And I select the Alert Details subpage on the Alert Details page
+    And I get Alert ID from main content on Alert Details Page
+    #Execute Assign to Under Investigation action
+    And I select key action type: "Assign"
+    And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Alert status is "Under Investigation"
+  #Execute Request Escalation
+    When I hove over Key Actions button
+    And I select key action type: "Request Escalation"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I select value: "Payment Operations Supervisor Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+  #Execute Escalate to Compliance
+    And I select key action type: "Escalate to Compliance"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
+    And I assert that Alert status is "Compliance Confirmation"
+    #Execute Compliance Request Reject action
+    And I hove over Key Actions button
+    And I select key action type: "<Action>"
+    And I select value: "Others" from dropdown list with name: "REASON_CODE"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I select value: "Compliance Supervisor Group" from dropdown list with name: "GROUP_ID"
+    And I click button with label: "Search"
+    And I search and select for "%System%" user in "Compliance Supervisor Group" group on the Search EIM User Page
+    And I assert that Alert status is "<Status>"
+    Then I am logging out
+  # Login as Compliance Supervisor and perform assertions
+    And I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I search remembered Alert on All Alerts Page
+    Then I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait for end of the processing
+  #Execute Compliance Investigation Required (From Reject Requested)
+    And I select key action type: "Compliance Investigation Required"
+    And I select value: "More Investigation Required" from dropdown list with name: "REASON_CODE"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I select value: "Compliance Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I click button with label: "Search"
+    And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
+    And I assert that Alert status is "Compliance Confirmation"
+    And I assert that Key Action "Assign" is present on Alert Details Page
+
+    Examples:
+      | users                 | Action                     | Status            | DataSource |
+      | Compliance_supervisor | Compliance Request Release | Release Requested | SarieMX    |
+      | Compliance_supervisor | Compliance Request Reject  | Reject Requested  | SarieMX    |
+      | Compliance_supervisor | Compliance Request Release | Release Requested | SWIFT      |
+      | Compliance_supervisor | Compliance Request Reject  | Reject Requested  | SWIFT      |
+      | Compliance_supervisor | Compliance Request Release | Release Requested | SARIE      |
+      | Compliance_supervisor | Compliance Request Reject  | Reject Requested  | SARIE      |
+      | Compliance_supervisor | Compliance Request Release | Release Requested | MoneyGram  |
+      | Compliance_supervisor | Compliance Request Reject  | Reject Requested  | MoneyGram  |
+      | Compliance_supervisor | Compliance Request Release | Release Requested | QuickPay   |
+      | Compliance_supervisor | Compliance Request Reject  | Reject Requested  | QuickPay   |
+
+
+  Scenario Outline: 8 - Positive test Release for Compliance Supervisor from Release Requested status
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value        |
+      | Date From       | 01/05/2009   |
+      | Alert ID        | <Alerts>     |
+      | Active/Inactive | Active       |
+      | Status          | New          |
+      | Data Source     | <DataSource> |
+    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+#    And I filter results by "Data source" column with "SarieMX" value
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait for end of the processing
+    And I select the Alert Details subpage on the Alert Details page
+    And I get Alert ID from main content on Alert Details Page
+    #Execute Assign action
+    And I select key action type: "Assign"
+    And I select value: "Compliance Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    Then I assert that Alert status is "Under Investigation"
+    #MAKING REQUEST RELEASE ACTION ON ALERT
+    And I select key action type: "<Action>"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%_%" user in "Compliance Supervisor Group" group on the Search EIM User Page
+    Then I assert that Alert status is "<Status>"
+    Then I am logging out
+    #login as Compliance Supervisor
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
     And I search remembered Alert on All Alerts Page
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     #Release Action
+    And I hove over Key Actions button
     And I select key action type: "<FinalAction>"
     And I select value: "<Reason>" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I wait for end of the processing
     And I click button with label: "Confirm"
     And I assert that Alert status is "<FinalStatus>"
-    Then I am logging out
-    
+
     Examples:
-      | users          | Action          | Status            | FinalAction | Domain | Reason | FinalStatus | DataSource |
-      | aml_supervisor | Request Release | Release Requested | Release     | AML    | Others | Released    | SarieMX    |
-      | aml_supervisor | Request Release | Release Requested | Release     | AML    | Others | Released    | SWIFT      |
-      | aml_supervisor | Request Release | Release Requested | Release     | AML    | Others | Released    | SARIE      |
-      | aml_supervisor | Request Release | Release Requested | Release     | AML    | Others | Released    | MoneyGram  |
-      | aml_supervisor | Request Release | Release Requested | Release     | AML    | Others | Released    | QuickPay   |
+      | users                 | Action          | Status            | FinalAction | Alerts | Domain     | Reason | FinalStatus | DataSource  |
+      | Compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | Others | Released    | SarieMX     |
+      | Compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | Others | Released    | SWIFT       |
+      | Compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | Others | Released    | SARIE       |
+      | Compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | Others | Released    | MoneyGram   |
+      | Compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | Others | Released    | QuickPay    |
