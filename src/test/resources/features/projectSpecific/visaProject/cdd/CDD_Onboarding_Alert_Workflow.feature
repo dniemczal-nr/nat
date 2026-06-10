@@ -59,3 +59,40 @@ Feature: Verify cdd onboarding alert workflow
       | VGSI AMLQ Pending with Client            | VGSI AMLQ Review                         | AMLQ Review In Progress                                        |
       | VGSI AMLQ Review                         | VGSI AMLQ Pending with Client            | Clarifications sent to client                                  |
       | Ready                                    | VGSI AMLQ Review                         | AMLQ Review In Progress                                        |
+    
+  Scenario: Verify CDD onboarding alert workflow for Jira cases VSAML-4806 and additional data table test cases
+    When I log into NetReveal as "test_b2bc_cdd_m_02"
+    And I am on Main Menu
+    And I open menu item: "Group Work->B2BC Initiate Onboarding"
+    And I create cdd onboarding alert
+    And I perform the different workflow action on cdd alert details page for the following status transition:
+      | fromStatus       | toStatus                      | commentReasonRequired | jiraId     |
+      | Ready            | VGSI AMLQ Review              | false                 | VSAML-4444 |
+      | VGSI AMLQ Review | VGSI AMLQ Pending with Client | false                 | VSAML-4445 |
+    And I update the customer onboarding PDF file
+    And I perform the pdf upload action on cdd alert details page for the following status transition:
+    And I logout
+    When I log into NetReveal as "test_b2bc_cdd_m_02"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field     | value      |
+      | Date From | 01/02/2026 |
+    And I clear filters from Matching Alerts table on All Alerts Page
+    And I filter the results by "Alert Identifier" column with "" value
+    And I wait for the alert until status become "Screening and Scoring Completed" on all alerts search page
+    And I select the first available alert on My Alerts Page
+    And I perform the different workflow action on cdd alert details page for the following status transition:
+      | fromStatus                      | toStatus              | commentReasonRequired | jiraId     |
+      | Screening and Scoring Completed | Bank Not AML Approved | true                  | VSAML-4453 |
+    And I click on Audit button on Alert Details Page
+    And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
+    Then I assert that there is a row in Audit Logs tab with exact columns values on Alert Details Page for cdd
+      | fromStatus                               | toStatus                                 | reason                                                         |
+      | Screening and Scoring Completed          | Bank not AML Approved                    | Bank Not AML Approved                                          |
+      | Validation Successful - Customer Created | Screening and Scoring Completed          | Customer and related parties created, screened and risk scored |
+      | AMLQ Validation in Progress              | Validation Successful - Customer Created | AMLQ Successfully validated in NetReveal.                      |
+      | AMLQ Uploaded                            | AMLQ Validation in Progress              | AMLQ in Progress                                               |
+      | VGSI AMLQ Pending with Client            | AMLQ Uploaded                            | AMLQ Uploaded                                                  |
+      | VGSI AMLQ Review                         | VGSI AMLQ Pending with Client            | Clarifications sent to client                                  |
+      | Ready                                    | VGSI AMLQ Review                         | AMLQ Review In Progress                                        |
