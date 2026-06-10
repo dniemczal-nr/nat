@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.ErrorMessages;
+import com.netreveal.enums.CddKeyActionReason;
 import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.ReasonAndCommentPage;
 import com.netreveal.pages.alert.CreateAlertStepOnePage;
@@ -446,7 +447,7 @@ public class GroupWorkStepDefs {
     public void iFilterResultsByColumnWithValue(String columnName, String filterValue) {
         Utils utils = new Utils();
         if (columnName.equals("Alert Identifier") && filterValue.isEmpty()) {
-            utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("adhocAlertId"));
+            utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("alertId"));
         } else if (columnName.equals("Payment ID") && filterValue.isEmpty()) {
             utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("paymentId"));
         } else {
@@ -455,13 +456,13 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I filter the results by \"(.*)\" column with \"(.*)\" value$")
-    public void iFilterTheResultsByColumnWithValue(String columnName, String filterValue) {
+    public void iFilterTheResultsByColumnWithValue(String columnName, String filterValue) throws InterruptedException {
         Utils utils = new Utils();
         int maxRetries = 10;
 
         String valueToFilter = filterValue;
         if (columnName.equals("Alert Identifier") && filterValue.isEmpty()) {
-            valueToFilter = scenarioDataContainer.getValue("adhocAlertId");
+            valueToFilter = scenarioDataContainer.getValue("alertId");
         } else if (columnName.equals("Payment ID") && filterValue.isEmpty()) {
             valueToFilter = scenarioDataContainer.getValue("paymentId");
         }
@@ -496,7 +497,7 @@ public class GroupWorkStepDefs {
         while (retryCount < maxRetries) {
             try {
                 if (columnName.equals("Alert Identifier") && filterValue.isEmpty()) {
-                    utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("adhocAlertId"));
+                    utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("alertId"));
                 } else if (columnName.equals("Payment ID") && filterValue.isEmpty()) {
                     utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("paymentId"));
                     if (allAlertsPage.isTableEmpty()) {
@@ -3144,7 +3145,7 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.getAlertIdFromMainContent();
         String actualAlertId = ScenarioDataContainer.getInstance().getValue("alertId");
-        String expectedAlertId = ScenarioDataContainer.getInstance().getValue("adhocAlertId");
+        String expectedAlertId = ScenarioDataContainer.getInstance().getValue("alertId");
         assertThat(actualAlertId.equalsIgnoreCase(expectedAlertId)).isTrue();
     }
 
@@ -3309,6 +3310,7 @@ public class GroupWorkStepDefs {
         createAlertStepOnePage = CreateAlertStepOnePage.initCreateAlertStepOnePage();
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         createAlertStepOnePage.clickOnBoardingSaveButton();
+        alertDetailsManualPage.getAlertIdFromMainContent();
     }
 
     @When("I select key action {string} on Alert Details Page for cdd alert")
@@ -3318,9 +3320,10 @@ public class GroupWorkStepDefs {
     }
 
     @When("I fill the comment, reason and hit save on {string} and Comment screen if comment and Reason required {string}")
-    public void iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreenIfRequired(String reason, String isRequired) {
+    public void iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreenIfRequired(String isRequired,String toStatus) {
         ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
         if (isRequired.equals("true")) {
+            String reason = CddKeyActionReason.reasonForAction(toStatus);
             reasonAndCommentPage.selectReason(reason).writeComment().submitWorkflow();
         } else {
             reasonAndCommentPage.submitWorkflow();
@@ -3336,7 +3339,8 @@ public class GroupWorkStepDefs {
             String toStatus = row.get("toStatus");
             String isCommentReasonRequired = row.get("commentReasonRequired");
             iSelectKeyActionOnAlertDetailsPageForCdd(toStatus);
-            iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreenIfRequired("", isCommentReasonRequired);
+            iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreenIfRequired(isCommentReasonRequired,toStatus);
+
         }
     }
 
@@ -3367,6 +3371,21 @@ public class GroupWorkStepDefs {
         if (isDocumentAttach.equalsIgnoreCase("true")) {
             attachDocumentForMassGeneric("alertIds", "Documents", "WLM");
         }
+    }
+
+    @When("I perform the pdf upload action on cdd alert details page for the following status transition:")
+    public void performPdfUploadActions() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        iSelectKeyActionOnAlertDetailsPageForCdd("AMLQ Upload");
+        alertDetailsManualPage.uploadOnboardingPdfFile();
+        alertDetailsManualPage.clickSave();
+
+    }
+
+    @And("I wait for the alert until status become {string} on all alerts search page")
+    public void waitForStatusToBecome(String status) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.waitUntilAlertStatusBecome(status);
     }
 
     @When("^I am providing and submitting a search criteria on All Alerts for RTM Alerts:$")

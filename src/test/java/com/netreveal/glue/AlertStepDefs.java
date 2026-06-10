@@ -10,6 +10,8 @@ import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.other.AlertAuditLogPage;
 import com.netreveal.support.*;
 import com.netreveal.support.helperRecords.EntityB2BCListCheckDetails;
+import com.util.DateUtil;
+import com.util.PdfBusinessIdEditior;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.apache.logging.log4j.*;
@@ -695,5 +697,14 @@ public class AlertStepDefs {
             );
             softAssert.assertAll();
         }
+    }
+
+    @When("I update the customer onboarding PDF file")
+    public void iUploadCustomerPDFFile() {
+        PdfBusinessIdEditior pdfEditor = new PdfBusinessIdEditior();;
+        String inputPdfPath = "testFiles/onboarding/VBC_AMLQ_GoodPDF_Editable.pdf";
+        String uniqueBivValue = DateUtil.getCurrentDateAndTime();
+        pdfEditor.editBusinessIDInPDF(inputPdfPath,uniqueBivValue);
+
     }
 }

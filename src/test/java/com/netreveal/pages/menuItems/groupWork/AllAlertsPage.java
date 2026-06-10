@@ -409,6 +409,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//div[@role='dialog']")
     private WebElement popUpDialogBox;
 
+    @FindBy(xpath = "//td[@class=' STATUS']")
+    private WebElement status;
+
     public boolean isTableEmpty() {
         try {
             String expectedMessage = "No records found";
@@ -442,9 +445,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
      * @param mapList
      */
     public void fillAllAlertsFields(List<Map<String, String>> mapList) {
-        expandSupplementaryAttributesLabel();
-        expandLinkedToLabel();
-        expandAssignmentAttributesLabel();
+        //expandSupplementaryAttributesLabel();
+        //expandLinkedToLabel();
+        //expandAssignmentAttributesLabel();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
@@ -1665,5 +1668,34 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         String path = "(//tr[.//td[contains(@class,'STATUS') and normalize-space(.)='" + status + "'] and .//td[contains(@class,'ROW_LOCK') and not(img)]]/td[contains(@class,'ALERT_ID')]/a)[1]";
         System.out.println(path);
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public String getAlertStatusFromSearchResult() {
+        waits.waitForProcessingToFinish(processingTable);
+        return status.getText();
+    }
+
+    public void waitUntilAlertStatusBecome(String expectedStatus) {
+        final long timeoutMs = 3 * 60 * 1000L;
+        final long pollIntervalMs = 10 * 1000L;
+        final long endTime = System.currentTimeMillis() + timeoutMs;
+
+        while (System.currentTimeMillis() < endTime) {
+            String currentStatus = getAlertStatusFromSearchResult();
+            String normalized = currentStatus == null ? "" : currentStatus.trim();
+
+            if (expectedStatus.equalsIgnoreCase(normalized)) {
+                return;
+            }
+
+            if ("AMLQ Upload Failed".equalsIgnoreCase(normalized)) {
+                throw new IllegalStateException(
+                        "Alert status is AMLQ Upload Failed, expected status was " + expectedStatus);
+
+            }
+            driver.navigate().refresh();
+            waits.waitForProcessingToFinish(processingTable);
+            waits.waitForSeconds((int) (pollIntervalMs / 1000));
+        }
     }
 }

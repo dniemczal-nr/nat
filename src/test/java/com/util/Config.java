@@ -210,6 +210,10 @@ public class Config {
         return sAttachmentsTestFilesFolderPath;
     }
 
+    public static String getOnboardingPDFFilesFolderPath() {
+        return sOnboardingFileFolderPath;
+    }
+
     public static String getProjectName() {
         return getProperty(sProjectName, false);
     }
