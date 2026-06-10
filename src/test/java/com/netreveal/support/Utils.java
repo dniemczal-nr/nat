@@ -997,4 +997,12 @@ public class Utils extends BasePage<Utils> {
         }
         throw new IOException("No non-empty lines found in file: " + p.toAbsolutePath());
     }
+
+    public void chooseValueFromSelectDropdownIfNotSelected(WebElement elementDropdown, String value) {
+        Select dropdown = new Select(elementDropdown);
+        String selectedValue = dropdown.getFirstSelectedOption().getText();
+        if (!selectedValue.equals(value)) {
+            dropdown.selectByVisibleText(value);
+        }
+    }
 }

@@ -245,7 +245,12 @@ public class AlertStepDefs {
     @When("^I click on Audit button on Alert Details Page$")
     public void iClickOnAuditButtonOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.clickAuditButton();
+        try {
+            alertDetailsManualPage.clickAuditButton();
+        } catch (Exception e) {
+            alertDetailsManualPage.clickAlertAuditButton();
+        }
+
     }
 
     @When("I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page")
@@ -446,6 +451,9 @@ public class AlertStepDefs {
         for (Map<String, String> field : fields) {
             String fieldName = field.get("fieldName");
             String expectedValue = field.get("expectedValue");
+            if (fieldName.equalsIgnoreCase("Match Data")) {
+                expectedValue = expectedValue.replace("${FIELD_VALUE}", ScenarioDataContainer.getInstance().getValue("FIELD_VALUE"));
+            }
             softAssert.assertEquals(alertDetailsManualPage.getAlertDetailFieldText(fieldName), expectedValue);
         }
         softAssert.assertAll();
@@ -659,6 +667,7 @@ public class AlertStepDefs {
     @Then("^I validate on alert details - alert status is \"(.*)\", assigned to is \"(.*)\", closed by is \"(.*)\"$")
     public void iValidateOnAlertDetailsAlertStatusIsAssignedToIsClosedByIsClosedOn(String expectedStatus, String expectedAssignedTo, String expectedClosedBy) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOnAlertDetailsTab();
         alertDetailsManualPage.clickOnAlertManagementTabPage();
         String actualStatus = alertDetailsManualPage.getAlertStatus();
         String actualAssignedTo = alertDetailsManualPage.getAssignedToUserRTM();

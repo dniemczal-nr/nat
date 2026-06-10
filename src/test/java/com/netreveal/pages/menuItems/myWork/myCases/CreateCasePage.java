@@ -6,6 +6,9 @@ import org.openqa.selenium.ElementClickInterceptedException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.Map;
+import java.util.UUID;
+
 public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     public static CreateCasePage initCreateCasePage() {
         return new CreateCasePage().get();
@@ -43,6 +46,9 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
 
     @FindBy(xpath = "(//td[contains(@class, 'datepicker-today')])[1]")
     private WebElement todayHighlightedCalendarDayButton;
+
+    @FindBy(xpath = "//select[contains(@name,'REASONS')]")
+    private WebElement caseReason;
 
     public void fillCreateCaseFieldsAml(CreateCase createCase) {
         waits.waitForElementVisibility(name);
@@ -112,6 +118,25 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         waits.waitForElementVisibility(dueDate);
         waits.waitForElementToBeClickableAndClick(dueDate);
         waits.waitForElementToBeClickableAndClick(todayButton);
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void fillCreateCaseRTM(Map<String, String> data) {
+        waits.waitForElementVisibility(name);
+        String caseName = data.get("Case Name Prefix");
+        String uniqueId = UUID.randomUUID().toString().replace("-", "").substring(0, 5);
+        name.sendKeys(caseName + "-" + uniqueId);
+        description.sendKeys(caseName + "-" + uniqueId);
+        String typeSubType = data.get("Type/Sub-Type");
+        utils.chooseValueFromSelectDropdownIfNotSelected(domainType, typeSubType);
+        String orgUnitValue = data.get("Organization Unit");
+        utils.chooseValueFromSelectDropdownIfNotSelected(orgUnit, orgUnitValue);
+        waits.waitForElementToBeClickableAndClick(continueButton);
+        waits.waitForElementVisibility(risk);
+        String riskValue = data.get("Risk");
+        utils.chooseValueFromSelectDropdownIfNotSelected(risk, riskValue);
+        String caseReasonValue = data.get("Case Reason");
+        utils.chooseValueFromSelectDropdownIfNotSelected(caseReason, caseReasonValue);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 }
