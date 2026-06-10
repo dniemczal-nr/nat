@@ -57,7 +57,11 @@ Feature: Verify single action workflow for Retro TM alert
       | VSAML-4111 | test_b2bc_aml_m_01  | Activity appears to be Unusual     | Chief Compliance Officer Review    | Chief Compliance Officer Review    | false              | false             | false                 |                                                        |                      |                                     |                          | false            | AML - Suspicious Activity B2BC | B2BC             |        | false              |
       | VSAML-4113 | test_b2bc_aml_co_01 | Chief Compliance Officer Review    | SAR Required                       | SAR Required                       | false              | false             | false                 |                                                        |                      | B2BC AML Compliance Officer 01 Test |                          | false            | AML - Suspicious Activity B2BC | B2BC             |        | false              |
       | VSAML-4086 | test_b2bc_aml_a_01  | SAR Required                       | Link to New Case                   | Case Linked                        | false              | false             | true                  | Go to case details, Get next alert, Stay on this alert | Stay on this alert   | B2BC AML Analyst 01 Test            |                          | false            | AML - Suspicious Activity B2BC | B2BC             | Medium | true               |
-      | VSAML-4091 | test_b2bc_aml_a_01  | Case Linked                        | Unlink                             | Ready                              | false              | false             | false                 |                                                        |                      | B2BC AML Analyst 01 Test            |                          | false            | AML - Suspicious Activity B2BC | B2BC             |        | false              |
+
+    @Visa_KnownIssue @VSAML-5623
+    Examples:
+      | Jira Id    | user               | fromStatus  | keyAction | toStatus | isCommentMandatory | isReasonMandatory | isActionOnSavePresent | availableActions | selectedActionOnSave | assignedTo               | closedBy | validateClosedOn | typeSubType                    | organizationUnit | risk | isCaseCreationReqd |
+      | VSAML-4091 | test_b2bc_aml_a_01 | Case Linked | Unlink    | Ready    | false              | false             | false                 |                  |                      | B2BC AML Analyst 01 Test |          | false            | AML - Suspicious Activity B2BC | B2BC             |      | false              |
 
 
   @Outline_RtmSingleB
@@ -182,3 +186,19 @@ Feature: Verify single action workflow for Retro TM alert
       | Jira Id    | user               | fromStatus   | keyAction            | toStatus    | isCommentMandatory | isReasonMandatory | isActionOnSavePresent | availableActions                                       | selectedActionOnSave | assignedTo               | closedBy | validateClosedOn | typeSubType                    | organizationUnit | preReq | isCaseCreationReqd | risk   |
       | VSAML-4089 | test_b2bc_aml_a_01 | Ready        | Link to Current Case | Case Linked | false              | false             | true                  | Go to case details, Get next alert, Stay on this alert | Stay on this alert   | B2BC AML Analyst 01 Test |          | false            | AML - Suspicious Activity B2BC | B2BC             | false  | true               | Medium |
       | VSAML-4090 | test_b2bc_aml_m_01 | SAR Required | Link to Current Case | Case Linked | false              | false             | true                  | Go to case details, Get next alert, Stay on this alert | Stay on this alert   | B2BC AML Manager 01 Test |          | false            | AML - Suspicious Activity B2BC | B2BC             | true   | true               | Low    |
+
+
+  @Outline_RtmSingleE
+  Scenario: Scenario Outline: VSAML-4802 Verify Retro Transaction Monitoring alert workflow action "Create Alert" to status "Ready"
+    Given I log into NetReveal as "test_b2bc_aml_a_01"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->Create Alert"
+    And I am providing and submitting a search criteria on Create Alert:
+      | field             | value                          |
+      | Type/Sub-Type     | AML - Suspicious Activity B2BC |
+      | Description       | Manual Alert                   |
+      | Organization Unit | B2BC                           |
+      | Score             | 100                            |
+      | Due Date          | default                        |
+    Then I assert that Alert is created on Alert Details Page
+    And I assert that Alert status is "Ready" on Alert Details Page
