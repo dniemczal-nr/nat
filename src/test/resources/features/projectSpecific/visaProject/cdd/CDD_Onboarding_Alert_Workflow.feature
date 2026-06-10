@@ -71,8 +71,8 @@ Feature: Verify cdd onboarding alert workflow
     And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
     Then I assert that there is a row in Audit Logs tab with exact columns values on Alert Details Page for cdd
       | fromStatus                               | toStatus                                 | reason                                                         |
-      | Bank Not AML Approved                    | Ready                                    | Reset to Ready                                                 |
-      | Pending Approval                         | Bank Not AML Approved                    | Bank Not AML Approved                                          |
+      | Bank not AML Approved                    | Ready                                    | Reset to Ready                                                 |
+      | Pending Approval                         | Bank not AML Approved                    | Bank Not AML Approved                                          |
       | 2nd Level Review                         | Pending Approval                         | Sent to CCO/Delegate for Approval                              |
       | Alert Review in Progress                 | 2nd Level Review                         | For 2nd Level Review                                           |
       | Pending Approval                         | Alert Review in Progress                 | For Analyst Rework                                             |

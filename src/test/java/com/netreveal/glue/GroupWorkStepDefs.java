@@ -442,7 +442,7 @@ public class GroupWorkStepDefs {
     public void iFilterResultsByColumnWithValue(String columnName, String filterValue) {
         Utils utils = new Utils();
         if (columnName.equals("Alert Identifier") && filterValue.isEmpty()) {
-            utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("adhocAlertId"));
+            utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("alertId"));
         } else if (columnName.equals("Payment ID") && filterValue.isEmpty()) {
             utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("paymentId"));
         } else {
@@ -492,7 +492,7 @@ public class GroupWorkStepDefs {
         while (retryCount < maxRetries) {
             try {
                 if (columnName.equals("Alert Identifier") && filterValue.isEmpty()) {
-                    utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("adhocAlertId"));
+                    utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("alertId"));
                 } else if (columnName.equals("Payment ID") && filterValue.isEmpty()) {
                     utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("paymentId"));
                     if (allAlertsPage.isTableEmpty()) {
@@ -3140,7 +3140,7 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.getAlertIdFromMainContent();
         String actualAlertId = ScenarioDataContainer.getInstance().getValue("alertId");
-        String expectedAlertId = ScenarioDataContainer.getInstance().getValue("adhocAlertId");
+        String expectedAlertId = ScenarioDataContainer.getInstance().getValue("alertId");
         assertThat(actualAlertId.equalsIgnoreCase(expectedAlertId)).isTrue();
     }
 

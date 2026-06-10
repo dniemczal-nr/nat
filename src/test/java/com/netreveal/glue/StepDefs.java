@@ -224,7 +224,7 @@ public class StepDefs {
         mainMenuPage = MainMenuPage.initMainMenuPage();
         adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
         scenarioDataContainer = ScenarioDataContainer.getInstance();
-        if (scenarioDataContainer.getValue("adhocAlertId") == null) {
+        if (scenarioDataContainer.getValue("alertId") == null) {
             mainMenuPage.goToMainMenuSection();
             commonNetRevealPage = mainMenuPage.goToPage("Watchlist Manager->Ad hoc Lookup");
             Map<String, String> fieldsValue = dataTable.asMap(String.class, String.class);
