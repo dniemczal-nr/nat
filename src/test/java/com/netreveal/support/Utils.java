@@ -798,8 +798,8 @@ public class Utils extends BasePage<Utils> {
         long step1Duration = System.currentTimeMillis() - step1Start;
         logger.info("Step 1 - waitForTableProcessingToFinish took: {} ms", step1Duration);
 
-        waits.waitForMilliseconds(500);
-        logger.info("Step 2 - Additional 500ms wait completed");
+        waits.waitForMilliseconds(250);
+        logger.info("Step 2 - Additional 250ms settle wait completed");
 
         long step3Start = System.currentTimeMillis();
         executeWithRetry(() -> {

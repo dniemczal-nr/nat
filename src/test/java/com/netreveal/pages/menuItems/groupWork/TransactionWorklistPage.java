@@ -18,8 +18,8 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     private static final String XPATH_MESSAGE_ID_FILTER_ANY = "//input[contains(@id,'_MessageID_filterCell_0')]";
     private static final String XPATH_COLUMN_CHECKBOX_TEMPLATE = "//span[text()='%s']/preceding-sibling::input";
     private static final String XPATH_COLUMN_LABEL_TEMPLATE = "//div[text()=\"%s\"]";
-    private static final String XPATH_NO_OF_ALERTS_FIRST = "(//td[@class='NO_OF_ALERTS sorting_1']/a)[1]";
-    private static final String XPATH_NO_OF_ALERTS_BY_INDEX = "(//td[@class='NO_OF_ALERTS sorting_1']/a)[%d]";
+    private static final String XPATH_NO_OF_ALERTS_FIRST = "(//td[contains(@class,'NO_OF_ALERTS')]/a)[1]";
+    private static final String XPATH_NO_OF_ALERTS_BY_INDEX = "(//td[contains(@class,'NO_OF_ALERTS')]/a)[%d]";
     private static final String XPATH_ALERT_IDENTIFIER_BY_INDEX = "(//td[contains(@class,'ALERT_IDENTIFIER')]/a)[%d]";
     private static final String XPATH_TRANSACTION_LINK = "//td[contains(@class,'NO_OF_ALERTS')]/a[@convert-to-form and starts-with(@href, '/netreveal/screen/view.do') and @title]";
 
@@ -73,8 +73,6 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
-            // Use optimized version: quick check if processing appears, then wait for completion
-            // Reduced timeouts for better performance - 2s quick check, 20s max for completion
             waits.waitForProcessingToFinishOptimized(processingTable, 2, 20);
         }
     }
@@ -90,9 +88,6 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     }
 
     public void resetResultView() {
-        // Use optimized version that checks quickly if processing appears
-        // If processing doesn't appear within 1 second, it means table is already loaded
-        // Reduced timeouts from (2,60) to (1,10) for better performance
         waits.waitForProcessingToFinishOptimized(processingTable, 1, 10);
         waits.waitForElementToBeClickableAndClick(changeOrResetViewDropdown);
         waits.waitForElementToBeClickableAndClick(resetResultViewButton);
@@ -183,10 +178,6 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     public void applyFiltersToTransactionWorklist(List<Map<String, String>> mapList) {
         final long startTime = System.currentTimeMillis();
         logger.info("[applyFiltersToTransactionWorklist] Starting, {} filter(s) to apply", mapList.size());
-
-        // Reset the result view only when filters are already active (dirty state).
-        // This avoids the 3-step UI reset cost on a clean page while still guaranteeing
-        // a reset at least once whenever stale filter values are present.
         long resetStart = System.currentTimeMillis();
         if (isResultViewDirty()) {
             logger.info("[applyFiltersToTransactionWorklist] Dirty filter state detected – resetting result view");
@@ -228,7 +219,6 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
             }
         }
 
-        // After all filters applied, verify that results have actually loaded
         long waitStart = System.currentTimeMillis();
         waitForFilterResultsToAppear();
         logger.info("[applyFiltersToTransactionWorklist] Verified filter results appeared in {} ms",
@@ -238,11 +228,6 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
                 System.currentTimeMillis() - startTime);
     }
 
-    /**
-     * Resolves the numeric message ID to use in the Transaction Worklist filter.
-     * Priority: "messageId" (if numeric) → "currentTransactionId" (if numeric) → AssertionError.
-     * Only purely numeric values (e.g. 3341951047986841089) are accepted by the filter.
-     */
     private String resolveNumericMessageId() {
         String messageId = scenarioDataContainer.getValue("messageId");
         String currentTransactionId = scenarioDataContainer.getValue("currentTransactionId");
@@ -266,8 +251,6 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
      * and triggers the filter events. Retries up to 3 times on StaleElementReferenceException.
      */
     private void insertValueIntoVisibleMessageIdField(String idToInsert) {
-        // No need to waitForProcessingToFinish here – called after resetResultView() or section expand
-        // which already ensures the table is stable.
         int maxAttempts = 3;
         for (int attempt = 1; attempt <= maxAttempts; attempt++) {
             try {
@@ -459,6 +442,9 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     public void openFirstAlert() {
         boolean found = false;
         int row = 1;
+        // Wait for the table to finish (re)loading after filters are applied,
+        // otherwise we may try to click the link before the rows are rendered.
+        waits.waitForProcessingToFinish(processingTable);
         while (!found) {
             try {
                 String path = String.format(XPATH_NO_OF_ALERTS_BY_INDEX, row);
@@ -762,26 +748,26 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         // Reduced from 20s to 10s for better performance after filter application
         final int maxWaitSeconds = 10;
 
-        // First ensure processing finishes using optimized version
-        // Super aggressive: 1s quick check, 10s max waiting
-        waits.waitForProcessingToFinishOptimized(processingTable, 1, 10);
+        // NOTE: We intentionally do NOT call waitForProcessingToFinishOptimized here.
+        // filterResultsByColumnAndValue() already waits for the table processing overlay to
+        // disappear after applying the filter, so repeating that quick-check just wasted ~1s
+        // on every filter. The row-presence wait below implicitly waits for the (re)load to
+        // finish anyway, because rows only appear once processing is done.
 
         // Wait for at least one row to appear in the active worklist section
         String allTransactionsTableId = "SNB_WLM_TransactionWorklist_SelectedTransactions_interactiveListTable";
         String activeTransactionsTableId = "SNB_WLM_TransactionWorklist_SelectedActiveTransactions_interactiveListTable";
 
-        // Try to find which table section is visible
-        String activeTableXPath = "//table[@id='" + allTransactionsTableId + "'] | //table[@id='" + activeTransactionsTableId + "']";
-        WebElement activeTable = null;
-        try {
-            activeTable = driver.findElement(By.xpath(activeTableXPath));
-        } catch (NoSuchElementException e) {
-            logger.warn("[waitForFilterResultsToAppear] Could not find active table, using default");
-            activeTable = driver.findElement(By.id(allTransactionsTableId));
-        }
+        // XPath that matches the data rows of whichever worklist table is present.
+        // Each union branch must repeat the //tbody/tr suffix, otherwise XPath operator
+        // precedence ('|' binds weakest) would make the first branch match the <table>
+        // element itself instead of its rows.
+        final String rowsXPath =
+                "//table[@id='" + allTransactionsTableId + "']//tbody/tr"
+                + " | //table[@id='" + activeTransactionsTableId + "']//tbody/tr";
 
-        // Wait for tbody to have at least one row or until we get "No records found" message
-        WebDriverWait wait = new WebDriverWait(driver, maxWaitSeconds);
+        // Poll quickly (250ms) instead of the default 500ms so we react as soon as rows render.
+        WebDriverWait wait = new WebDriverWait(driver, maxWaitSeconds, 250);
 
         try {
             // Check for either results rows OR "No records found" message
@@ -800,9 +786,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
                 // Check for at least one data row in tbody
                 try {
-                    List<WebElement> rows = driver1.findElements(
-                            By.xpath(activeTableXPath + "//tbody/tr")
-                    );
+                    List<WebElement> rows = driver1.findElements(By.xpath(rowsXPath));
                     if (!rows.isEmpty()) {
                         long elapsedMs = System.currentTimeMillis() - startTime;
                         logger.info("[waitForFilterResultsToAppear] Results appeared with {} row(s) in {} ms",
@@ -816,7 +800,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
             });
 
             // Verify row count has stabilized (check a second time after small delay)
-            int rowCountFirst = driver.findElements(By.xpath(activeTableXPath + "//tbody/tr")).size();
+            int rowCountFirst = driver.findElements(By.xpath(rowsXPath)).size();
 
             if (rowCountFirst > 0) {
                 try {
@@ -825,7 +809,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
                     Thread.currentThread().interrupt();
                 }
 
-                int rowCountSecond = driver.findElements(By.xpath(activeTableXPath + "//tbody/tr")).size();
+                int rowCountSecond = driver.findElements(By.xpath(rowsXPath)).size();
                 long totalElapsedMs = System.currentTimeMillis() - startTime;
 
                 if (rowCountFirst == rowCountSecond) {
