@@ -243,7 +243,12 @@ public class AlertStepDefs {
     @When("^I click on Audit button on Alert Details Page$")
     public void iClickOnAuditButtonOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.clickAuditButton();
+        try {
+            alertDetailsManualPage.clickAuditButton();
+        } catch (Exception e) {
+            alertDetailsManualPage.clickAlertAuditButton();
+        }
+
     }
 
     @When("I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page")

@@ -817,6 +817,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'udit')]")
     private WebElement auditButton;
 
+    @FindBy(xpath = "//span[contains(@id,'udit') and ./img]")
+    private WebElement alertAuditButton;
+
     @FindBy(xpath = "//td[contains(@class,'ACTION_RESOURCE_KEY')][1]")
     private WebElement auditAction;
 
@@ -3025,6 +3028,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(auditButton);
     }
 
+    public void clickAlertAuditButton() {
+        waits.waitForElementToBeClickableAndClick(alertAuditButton);
+    }
+
     public boolean goToNextPageIfExists() {
         boolean disableNextPageButtonNotExists = !utils.isElementPresent(disabledNextPageButton);
         if (disableNextPageButtonNotExists) {
@@ -3594,8 +3601,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void expandPeopleAndDatesIfCollapsed() {
         if (peopleAndDatesSection.getAttribute("class").contains("collapsed")) {
-            peopleAndDatesSection.click();
-            waits.waitForElementVisibility(assignedToUserRTM);
+            try {
+                peopleAndDatesSection.click();
+                waits.waitForElementVisibility(assignedToUserRTM);
+            } catch (Exception e) {
+                if (peopleAndDatesSection.getAttribute("class").contains("collapsed")) {
+                    peopleAndDatesSection.click();
+                    waits.waitForElementVisibility(assignedToUserRTM);
+                }
+            }
         }
     }
 
