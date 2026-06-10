@@ -7,7 +7,7 @@ import org.apache.pdfbox.pdmodel.interactive.form.PDField;
 import java.io.File;
 import java.io.IOException;
 
-public class PDFBusinessIDEditor {
+public class PdfBusinessIdEditior {
 
     public void editBusinessIDInPDF(String pdfPath, String bicValue) {
         File file = new File(pdfPath);

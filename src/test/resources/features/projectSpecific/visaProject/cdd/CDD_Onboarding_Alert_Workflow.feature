@@ -34,7 +34,7 @@ Feature: Verify cdd onboarding alert workflow
       | 2nd Level Review                | Alert Review          | false                 |VSAML-4457    |
       | Alert Review                    | Pending Approval      | false                 |VSAML-4455    |
       | Pending Approval                | Alert Review          | false                 |VSAML-4459    |
-      | Alert Review                    | 2nd Level Review      | false                 |VSAML-44456   |
+      | Alert Review                    | 2nd Level Review      | false                 |VSAML-4456   |
       | 2nd Level Review                | Pending Approval      | false                 |VSAML-4458    |
       | Pending Approval                | Bank Not AML Approved | true                  |VSAML-4460    |
       | Bank Not AML Approved           | Reset To Ready        | false                 |VSAML-4461    |
