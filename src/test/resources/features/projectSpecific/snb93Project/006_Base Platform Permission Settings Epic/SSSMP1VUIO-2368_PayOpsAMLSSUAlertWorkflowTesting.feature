@@ -28,6 +28,9 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I send the prepared WLM TF messages for IMI CIB on queue "QPMG.IN"
         When I prepare an unique WLM TF messages from SVN file "MULTIPLE_MONEYGRAM_SSU_TESTDATA.xml"
         And I send the prepared WLM TF messages for IMI CIB on queue "QPMG.IN"
+        When I prepare an unique WLM TF messages from SVN file "MULTIPLE_QUICKPAY_PAYOPS_TESTDATA.xml"
+        And I send the prepared WLM TF messages for IMI CIB on queue "QPMG.IN"
+
 
     Scenario: Sending an MT message using SOAP, and checking the WLM response
    #We generate alerts so we can have enough for testing
@@ -87,23 +90,23 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         Then I am logging out
 
         Examples:
-            | DataSource | TypeSubType        | GroupName                              |
+            | DataSource | TypeSubType        | GroupName                             |
             | SarieMX    | Payment Operations | Payment Operations Investigator Group |
-            | SWIFT      | Payment Operations | Payment Operations Investigator Group  |
-            | SARIE      | Payment Operations | Payment Operations Investigator Group  |
-            | MoneyGram  | Payment Operations | Payment Operations Investigator Group  |
-            | SarieMX    | AML                | AML Investigator Group                 |
-            | SWIFT      | AML                | AML Investigator Group                 |
-            | SARIE      | AML                | AML Investigator Group                 |
-            | MoneyGram  | AML                | AML Investigator Group                 |
-            | SarieMX    | Payment Operations | Payment Operations Investigator Group  |
-            | SWIFT      | Payment Operations | Payment Operations Investigator Group  |
-            | SARIE      | Payment Operations | Payment Operations Investigator Group  |
-            | MoneyGram  | Payment Operations | Payment Operations Investigator Group  |
-            | SarieMX    | AML                | AML Investigator Group                 |
-            | SWIFT      | AML                | AML Investigator Group                 |
-            | SARIE      | AML                | AML Investigator Group                 |
-            | MoneyGram  | AML                | AML Investigator Group                 |
+            | SWIFT      | Payment Operations | Payment Operations Investigator Group |
+            | SARIE      | Payment Operations | Payment Operations Investigator Group |
+            | MoneyGram  | Payment Operations | Payment Operations Investigator Group |
+            | SarieMX    | AML                | AML Investigator Group                |
+            | SWIFT      | AML                | AML Investigator Group                |
+            | SARIE      | AML                | AML Investigator Group                |
+            | MoneyGram  | AML                | AML Investigator Group                |
+            | SarieMX    | Payment Operations | Payment Operations Investigator Group |
+            | SWIFT      | Payment Operations | Payment Operations Investigator Group |
+            | SARIE      | Payment Operations | Payment Operations Investigator Group |
+            | MoneyGram  | Payment Operations | Payment Operations Investigator Group |
+            | SarieMX    | AML                | AML Investigator Group                |
+            | SWIFT      | AML                | AML Investigator Group                |
+            | SARIE      | AML                | AML Investigator Group                |
+            | MoneyGram  | AML                | AML Investigator Group                |
 
   # Check that the user can use Information Received action at status Information Requested
     Scenario Outline: Non-compliance Alert - Test Information Received from Information Requested
@@ -206,6 +209,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Status          | Under Investigation |
         And I filter results by "Data source" column with "<DataSource>" value
         And I filter results by "Type/Sub-Type" column with "<Domain>" value
+        And I filter results by "Realtime Message ID" column with "<RtMessage>" value
         And I select first checkbox on Alert Details Page
         And I click button with label: "Assign"
         And I see following values in dropdown field
@@ -216,12 +220,12 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         Then I am logging out
 
         Examples:
-            | alerts | users                                 | GroupName                             | Domain             | DataSource |
-            | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | SarieMX    |
-            | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | SWIFT      |
-            | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | SARIE      |
-            | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | MoneyGram  |
-            | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | QuickPay   |
+            | alerts | users                                 | GroupName                             | Domain             | DataSource | RtMessage                   |
+            | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | SarieMX    | SSSMP1VUIO#SARIEMX#PayOps   |
+            | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | SWIFT      | SSSMP1VUIO#SWIFTMT#PAYOPS   |
+            | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | SARIE      | SSSMP1VUIO#SWIFTMT#PAYOPS   |
+            | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | MoneyGram  | SSSMP1VUIO#MONEYGRAM#PAYOPS |
+            | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | QuickPay   | SSSMP1VUIO#QUICKPAY         |
 
    # Verify that user can perfrom Request Release and Request Reject from under investigation and No Response
     Scenario Outline: Verify if PayOpsAMLSSU can perform Request Release and Request Reject from Under Investigation and No Response.
