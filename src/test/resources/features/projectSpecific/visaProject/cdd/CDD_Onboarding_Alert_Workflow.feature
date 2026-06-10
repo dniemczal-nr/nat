@@ -10,10 +10,10 @@ Feature: Verify cdd onboarding alert workflow
     And I open menu item: "Group Work->B2BC Initiate Onboarding"
     And I create cdd onboarding alert
     And I perform the different workflow action on cdd alert details page for the following status transition:
-      | fromStatus                    | toStatus                      | commentReasonRequired | jiraId    |
-      | Ready                         | VGSI AMLQ Review              | false                 | VSAML-4444|
-      | VGSI AMLQ Review              | VGSI AMLQ Pending with Client | false                 | VSAML-4445|
-      | VGSI AMLQ Pending with Client | VGSI AMLQ Review              | false                 | VSAML-4446|
+      | fromStatus                    | toStatus                      | commentReasonRequired | jiraId     |
+      | Ready                         | VGSI AMLQ Review              | false                 | VSAML-4444 |
+      | VGSI AMLQ Review              | VGSI AMLQ Pending with Client | false                 | VSAML-4445 |
+      | VGSI AMLQ Pending with Client | VGSI AMLQ Review              | false                 | VSAML-4446 |
     And I update the customer onboarding PDF file
     And I perform the pdf upload action on cdd alert details page for the following status transition:
     And I logout
@@ -21,23 +21,23 @@ Feature: Verify cdd onboarding alert workflow
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field         | value                          |
-      | Date From     | 01/02/2026                     |
+      | field     | value      |
+      | Date From | 01/02/2026 |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Alert Identifier" column with "" value
     And I wait for the alert until status become "Screening and Scoring Completed" on all alerts search page
     And I select the first available alert on My Alerts Page
     And I perform the different workflow action on cdd alert details page for the following status transition:
-      | fromStatus                      | toStatus              | commentReasonRequired |jiraId        |
-      | Screening and Scoring Completed | Alert Review          | false                 |VSAML-4926    |
-      | Alert Review                    | 2nd Level Review      | false                 |VSAML-4456    |
-      | 2nd Level Review                | Alert Review          | false                 |VSAML-4457    |
-      | Alert Review                    | Pending Approval      | false                 |VSAML-4455    |
-      | Pending Approval                | Alert Review          | false                 |VSAML-4459    |
-      | Alert Review                    | 2nd Level Review      | false                 |VSAML-4456   |
-      | 2nd Level Review                | Pending Approval      | false                 |VSAML-4458    |
-      | Pending Approval                | Bank Not AML Approved | true                  |VSAML-4460    |
-      | Bank Not AML Approved           | Reset To Ready        | false                 |VSAML-4461    |
+      | fromStatus                      | toStatus              | commentReasonRequired | jiraId     |
+      | Screening and Scoring Completed | Alert Review          | false                 | VSAML-4926 |
+      | Alert Review                    | 2nd Level Review      | false                 | VSAML-4456 |
+      | 2nd Level Review                | Alert Review          | false                 | VSAML-4457 |
+      | Alert Review                    | Pending Approval      | false                 | VSAML-4455 |
+      | Pending Approval                | Alert Review          | false                 | VSAML-4459 |
+      | Alert Review                    | 2nd Level Review      | false                 | VSAML-4456 |
+      | 2nd Level Review                | Pending Approval      | false                 | VSAML-4458 |
+      | Pending Approval                | Bank Not AML Approved | true                  | VSAML-4460 |
+      | Bank Not AML Approved           | Reset To Ready        | false                 | VSAML-4461 |
 
     And I click on Audit button on Alert Details Page
     And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
