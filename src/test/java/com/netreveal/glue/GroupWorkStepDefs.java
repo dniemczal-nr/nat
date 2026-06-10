@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.ErrorMessages;
+import com.netreveal.enums.CddKeyActionReason;
 import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.ReasonAndCommentPage;
 import com.netreveal.pages.alert.CreateAlertStepOnePage;
@@ -3315,9 +3316,10 @@ public class GroupWorkStepDefs {
     }
 
     @When("I fill the comment, reason and hit save on {string} and Comment screen if comment and Reason required {string}")
-    public void iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreenIfRequired(String reason, String isRequired) {
+    public void iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreenIfRequired(String isRequired,String toStatus) {
         ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
         if (isRequired.equals("true")) {
+            String reason = CddKeyActionReason.reasonForAction(toStatus);
             reasonAndCommentPage.selectReason(reason).writeComment().submitWorkflow();
         } else {
             reasonAndCommentPage.submitWorkflow();
@@ -3333,11 +3335,8 @@ public class GroupWorkStepDefs {
             String toStatus = row.get("toStatus");
             String isCommentReasonRequired = row.get("commentReasonRequired");
             iSelectKeyActionOnAlertDetailsPageForCdd(toStatus);
-            if (toStatus.equals("Bank Not AML Approved")) {
-                iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreenIfRequired("Bank Not AML Approved", isCommentReasonRequired);
-            } else {
-                iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreenIfRequired("", isCommentReasonRequired);
-            }
+            iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreenIfRequired(isCommentReasonRequired,toStatus);
+
         }
     }
 
