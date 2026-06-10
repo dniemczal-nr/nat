@@ -407,6 +407,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//select[contains(@id, 'SNB_WLM_AlertsSearch__SNB_PRIORITY_FLAG')]")
     private WebElement priorityField;
 
+    @FindBy(xpath = "//select[@name='SNB_BPS_FLAG' or contains(@id, 'SNB_BPS_FLAG')]")
+    private WebElement bpsFlag;
+
     @FindBy(xpath = "//a[contains(text(), 'Assign to me')][1]")
     private WebElement assignToMeLink;
 
@@ -819,6 +822,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(priorityField);
                         utils.chooseValueFromSelectDropdown(priorityField, value);
                         break;
+                    case "BPS Flag":
+                        waits.waitForElementVisibility(bpsFlag);
+                        utils.chooseValueFromSelectDropdown(bpsFlag, value);
+                        break;
                     case "Transaction Message ID":
                         waits.waitForElementVisibility(transactionMessageIdInput);
                         transactionMessageIdInput.clear();
@@ -882,6 +889,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         fieldActions.put("Follow-up", v -> utils.chooseValueFromSelectDropdown(followUp, v));
         fieldActions.put("Value Date", v -> setTextField(valueDate, v));
         fieldActions.put("Priority?", v -> utils.chooseValueFromSelectDropdown(priorityField, v));
+        fieldActions.put("BPS Flag", v -> utils.chooseValueFromSelectDropdown(bpsFlag, v));
         fieldActions.put("Transaction Message ID", v -> setTextField(transactionMessageIdInput, v));
         fieldActions.put("Transaction End to End ID", v -> setTextField(transactionEndToEndIdInput, v));
         fieldActions.put("Transaction Instruction ID", v -> setTextField(transactionInstructionIdInput, v));
