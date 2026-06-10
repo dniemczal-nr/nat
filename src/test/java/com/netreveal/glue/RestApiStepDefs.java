@@ -121,6 +121,7 @@ public class RestApiStepDefs {
         requestBody = requestBody.replace("fieldName", field);
         ScenarioDataContainer.getInstance().putValue("requestBody", requestBody);
         ScenarioDataContainer.getInstance().putValue("paymentId", "VISA_" + uniqueSuffix);
+        ScenarioDataContainer.getInstance().putValue("FIELD_VALUE", value + uniqueSuffix);
     }
 
     @When("I assert that status for alert type {string} is {string} in response")

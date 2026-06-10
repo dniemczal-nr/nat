@@ -444,6 +444,9 @@ public class AlertStepDefs {
         for (Map<String, String> field : fields) {
             String fieldName = field.get("fieldName");
             String expectedValue = field.get("expectedValue");
+            if (fieldName.equalsIgnoreCase("Match Data")) {
+                expectedValue = expectedValue.replace("${FIELD_VALUE}", ScenarioDataContainer.getInstance().getValue("FIELD_VALUE"));
+            }
             softAssert.assertEquals(alertDetailsManualPage.getAlertDetailFieldText(fieldName), expectedValue);
         }
         softAssert.assertAll();
