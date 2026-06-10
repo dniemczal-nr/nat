@@ -191,6 +191,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Status          | New      |
         And I filter results by "Data source" column with "<DataSource>" value
         And I filter results by "Type/Sub-Type" column with "<Domain>" value
+        And I filter results by "Realtime Message ID" column with "<RtMessage>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
    #Assign
