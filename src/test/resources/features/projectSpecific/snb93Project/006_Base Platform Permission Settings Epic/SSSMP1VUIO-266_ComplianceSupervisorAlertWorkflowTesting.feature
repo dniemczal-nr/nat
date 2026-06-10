@@ -40,11 +40,11 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
 
     Examples:
       | users                 | Alerts | Domain     | DataSource  |
-      | Compliance_supervisor | W%     | Compliance | SarieMX     |
-      | Compliance_supervisor | W%     | Compliance | SWIFT       |
-      | Compliance_supervisor | W%     | Compliance | SARIE       |
-      | Compliance_supervisor | W%     | Compliance | MoneyGram   |
-      | Compliance_supervisor | W%     | Compliance | QuickPay    |
+      | compliance_supervisor | W%     | Compliance | SarieMX     |
+      | compliance_supervisor | W%     | Compliance | SWIFT       |
+      | compliance_supervisor | W%     | Compliance | SARIE       |
+      | compliance_supervisor | W%     | Compliance | MoneyGram   |
+      | compliance_supervisor | W%     | Compliance | QuickPay    |
 
   Scenario Outline: 2 - Negative test for Compliance Supervisor from Information Requested status
     When I log into NetReveal as "admin"
@@ -93,11 +93,11 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
 
     Examples:
       | users                 | Alerts | Domain     | DataSource  |
-      | Compliance_supervisor | W%     | Compliance | SarieMX     |
-      | Compliance_supervisor | W%     | Compliance | SWIFT       |
-      | Compliance_supervisor | W%     | Compliance | SARIE       |
-      | Compliance_supervisor | W%     | Compliance | MoneyGram   |
-      | Compliance_supervisor | W%     | Compliance | QuickPay    |
+      | compliance_supervisor | W%     | Compliance | SarieMX     |
+      | compliance_supervisor | W%     | Compliance | SWIFT       |
+      | compliance_supervisor | W%     | Compliance | SARIE       |
+      | compliance_supervisor | W%     | Compliance | MoneyGram   |
+      | compliance_supervisor | W%     | Compliance | QuickPay    |
 
   Scenario Outline: 3 - Negative test for Compliance Supervisor from No Response status
     When I log into NetReveal as "admin"
@@ -160,11 +160,11 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
 
     Examples:
       | users                 | Alerts | Domain     | DataSource  |
-      | Compliance_supervisor | W%     | Compliance | SarieMX     |
-      | Compliance_supervisor | W%     | Compliance | SWIFT       |
-      | Compliance_supervisor | W%     | Compliance | SARIE       |
-      | Compliance_supervisor | W%     | Compliance | MoneyGram   |
-      | Compliance_supervisor | W%     | Compliance | QuickPay    |
+      | compliance_supervisor | W%     | Compliance | SarieMX     |
+      | compliance_supervisor | W%     | Compliance | SWIFT       |
+      | compliance_supervisor | W%     | Compliance | SARIE       |
+      | compliance_supervisor | W%     | Compliance | MoneyGram   |
+      | compliance_supervisor | W%     | Compliance | QuickPay    |
 
 
   Scenario Outline: 4 - Positive test Investigation Required for Compliance Supervisor from Reject Requested, Release Requested status
@@ -215,16 +215,16 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
 
     Examples:
       | users                 | Action          | Status            | Alerts | Domain     | DataSource |
-      | Compliance_supervisor | Request Release | Release Requested | W%     | Compliance | SarieMX    |
-      | Compliance_supervisor | Request Reject  | Reject Requested  | W%     | Compliance | SarieMX    |
-      | Compliance_supervisor | Request Release | Release Requested | W%     | Compliance | SWIFT      |
-      | Compliance_supervisor | Request Reject  | Reject Requested  | W%     | Compliance | SWIFT      |
-      | Compliance_supervisor | Request Release | Release Requested | W%     | Compliance | SARIE      |
-      | Compliance_supervisor | Request Reject  | Reject Requested  | W%     | Compliance | SARIE      |
-      | Compliance_supervisor | Request Release | Release Requested | W%     | Compliance | MoneyGram  |
-      | Compliance_supervisor | Request Reject  | Reject Requested  | W%     | Compliance | MoneyGram  |
-      | Compliance_supervisor | Request Release | Release Requested | W%     | Compliance | QuickPay   |
-      | Compliance_supervisor | Request Reject  | Reject Requested  | W%     | Compliance | QuickPay   |
+      | compliance_supervisor | Request Release | Release Requested | W%     | Compliance | SarieMX    |
+      | compliance_supervisor | Request Reject  | Reject Requested  | W%     | Compliance | SarieMX    |
+      | compliance_supervisor | Request Release | Release Requested | W%     | Compliance | SWIFT      |
+      | compliance_supervisor | Request Reject  | Reject Requested  | W%     | Compliance | SWIFT      |
+      | compliance_supervisor | Request Release | Release Requested | W%     | Compliance | SARIE      |
+      | compliance_supervisor | Request Reject  | Reject Requested  | W%     | Compliance | SARIE      |
+      | compliance_supervisor | Request Release | Release Requested | W%     | Compliance | MoneyGram  |
+      | compliance_supervisor | Request Reject  | Reject Requested  | W%     | Compliance | MoneyGram  |
+      | compliance_supervisor | Request Release | Release Requested | W%     | Compliance | QuickPay   |
+      | compliance_supervisor | Request Reject  | Reject Requested  | W%     | Compliance | QuickPay   |
 
 
   Scenario Outline: 5 - Positive test Reject,Release for Compliance Supervisor from Reject Requested, Release Requested status
@@ -267,16 +267,16 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
 
     Examples:
       | users                 | Action          | Status            | FinalAction | Alerts | Domain     | DataSource |
-      | Compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | SarieMX    |
-      | Compliance_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Compliance | SarieMX    |
-      | Compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | SWIFT      |
-      | Compliance_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Compliance | SWIFT      |
-      | Compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | SARIE      |
-      | Compliance_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Compliance | SARIE      |
-      | Compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | MoneyGram  |
-      | Compliance_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Compliance | MoneyGram  |
-      | Compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | QuickPay   |
-      | Compliance_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Compliance | QuickPay   |
+      | compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | SarieMX    |
+      | compliance_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Compliance | SarieMX    |
+      | compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | SWIFT      |
+      | compliance_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Compliance | SWIFT      |
+      | compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | SARIE      |
+      | compliance_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Compliance | SARIE      |
+      | compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | MoneyGram  |
+      | compliance_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Compliance | MoneyGram  |
+      | compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | QuickPay   |
+      | compliance_supervisor | Request Reject  | Reject Requested  | Reject      | W%     | Compliance | QuickPay   |
 
   Scenario Outline: 6 - Negative test for Compliance Supervisor from Compliance Confirmation
     When I log into NetReveal as "admin"
@@ -325,11 +325,11 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
 
     Examples:
       | users                 | Alerts | Domain             | DataSource  |
-      | Compliance_supervisor | W%     | Payment Operations | SarieMX     |
-      | Compliance_supervisor | W%     | Payment Operations | SWIFT       |
-      | Compliance_supervisor | W%     | Payment Operations | SARIE       |
-      | Compliance_supervisor | W%     | Payment Operations | MoneyGram   |
-      | Compliance_supervisor | W%     | Payment Operations | QuickPay    |
+      | compliance_supervisor | W%     | Payment Operations | SarieMX     |
+      | compliance_supervisor | W%     | Payment Operations | SWIFT       |
+      | compliance_supervisor | W%     | Payment Operations | SARIE       |
+      | compliance_supervisor | W%     | Payment Operations | MoneyGram   |
+      | compliance_supervisor | W%     | Payment Operations | QuickPay    |
 
   Scenario Outline: 7 - Positive test Compliance Investigation Required for Compliance Supervisor from Reject Requested, Release Requested status
     When I log into NetReveal as "admin"
@@ -395,16 +395,16 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
 
     Examples:
       | users                 | Action                     | Status            | DataSource |
-      | Compliance_supervisor | Compliance Request Release | Release Requested | SarieMX    |
-      | Compliance_supervisor | Compliance Request Reject  | Reject Requested  | SarieMX    |
-      | Compliance_supervisor | Compliance Request Release | Release Requested | SWIFT      |
-      | Compliance_supervisor | Compliance Request Reject  | Reject Requested  | SWIFT      |
-      | Compliance_supervisor | Compliance Request Release | Release Requested | SARIE      |
-      | Compliance_supervisor | Compliance Request Reject  | Reject Requested  | SARIE      |
-      | Compliance_supervisor | Compliance Request Release | Release Requested | MoneyGram  |
-      | Compliance_supervisor | Compliance Request Reject  | Reject Requested  | MoneyGram  |
-      | Compliance_supervisor | Compliance Request Release | Release Requested | QuickPay   |
-      | Compliance_supervisor | Compliance Request Reject  | Reject Requested  | QuickPay   |
+      | compliance_supervisor | Compliance Request Release | Release Requested | SarieMX    |
+      | compliance_supervisor | Compliance Request Reject  | Reject Requested  | SarieMX    |
+      | compliance_supervisor | Compliance Request Release | Release Requested | SWIFT      |
+      | compliance_supervisor | Compliance Request Reject  | Reject Requested  | SWIFT      |
+      | compliance_supervisor | Compliance Request Release | Release Requested | SARIE      |
+      | compliance_supervisor | Compliance Request Reject  | Reject Requested  | SARIE      |
+      | compliance_supervisor | Compliance Request Release | Release Requested | MoneyGram  |
+      | compliance_supervisor | Compliance Request Reject  | Reject Requested  | MoneyGram  |
+      | compliance_supervisor | Compliance Request Release | Release Requested | QuickPay   |
+      | compliance_supervisor | Compliance Request Reject  | Reject Requested  | QuickPay   |
 
 
   Scenario Outline: 8 - Positive test Release for Compliance Supervisor from Release Requested status
@@ -454,8 +454,8 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
 
     Examples:
       | users                 | Action          | Status            | FinalAction | Alerts | Domain     | Reason | FinalStatus | DataSource  |
-      | Compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | Others | Released    | SarieMX     |
-      | Compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | Others | Released    | SWIFT       |
-      | Compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | Others | Released    | SARIE       |
-      | Compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | Others | Released    | MoneyGram   |
-      | Compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | Others | Released    | QuickPay    |
+      | compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | Others | Released    | SarieMX     |
+      | compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | Others | Released    | SWIFT       |
+      | compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | Others | Released    | SARIE       |
+      | compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | Others | Released    | MoneyGram   |
+      | compliance_supervisor | Request Release | Release Requested | Release     | W%     | Compliance | Others | Released    | QuickPay    |
