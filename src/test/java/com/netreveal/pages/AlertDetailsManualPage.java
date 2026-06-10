@@ -934,11 +934,17 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Closed')]")
     private WebElement closedActionButton;
 
+    @FindBy(xpath = "//span[@id='VISA_B2BC_CDD_CA_Alert_Closed(PendingApproval)_spanicon']")
+    private WebElement cddClosedActionButton;
+
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Under Compliance Review')]")
     private WebElement underComplianceReviewActionButton;
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Closed with Issue')]")
     private WebElement closedWithIssueKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Closed - Issue')]")
+    private WebElement cddClosedIssueKeyActionButton;
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Entity Rejected')]")
     private WebElement entityRejectedKeyActionButton;
@@ -2864,6 +2870,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
             case "Reset To Ready":
                 keyAction(resetToReadyActionButton);
+                break;
+            case "Closed":
+                keyAction(cddClosedActionButton);
+                break;
+            case "Closed-Issue":
+                keyAction(cddClosedIssueKeyActionButton);
                 break;
             default:
                 throw new RuntimeException("Action not found" + action);
