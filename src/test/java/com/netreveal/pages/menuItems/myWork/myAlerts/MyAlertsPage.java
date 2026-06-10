@@ -213,6 +213,9 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//select[contains(@id, 'SNB_WLM_MyAlertsSearch__SNB_PRIORITY_FLAG')]")
     private WebElement priorityField;
 
+    @FindBy(xpath = "//select[@name='SNB_BPS_FLAG' or contains(@id, 'SNB_BPS_FLAG')]")
+    private WebElement bpsFlag;
+
     // Panel labels for optimized expansion
     @FindBy(xpath = "//a[contains(@id,'SNB_WLM_AlertsSearch__WLM_AlertsSearch_LinkedTo_Static')]")
     private WebElement linkedToLabel;
@@ -223,21 +226,6 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//a[contains(@id,'SNB_WLM_AlertsSearch__SNB_Attributes_Static')]")
     private WebElement snbAttributesLabel;
 
-    /**
-     * Ensures the My Alerts search panel is fully open and ready for interaction,
-     * regardless of what state previous tests may have left it in.
-     * This method is idempotent - calling it multiple times is safe.
-     *
-     * <p>Steps:
-     * 1. Wait for any pending processing to finish.
-     * 2. Expand the main "Search My Alerts" collapsible section if collapsed.
-     * 3. Expand all sub-panels (Core Attributes, Linked To, Supplementary Attributes, SNB Attributes).
-     * 4. Click "Reset to Default View" on the results table (resets column selection, sort, ordering, sizing).
-     * 5. Click "Clear" on the search form (removes all search criteria values).
-     *
-     * <p>Steps 4 and 5 MUST happen AFTER panels are expanded (so buttons are visible and clickable)
-     * but BEFORE filling new search criteria.
-     */
     public void ensureSearchPanelReady() {
         System.out.println("DEBUG: ensureSearchPanelReady - START");
         final long startTime = System.nanoTime();
@@ -1126,6 +1114,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         fieldActions.put("Follow-up", v -> utils.chooseValueFromSelectDropdown(followUp, v));
         fieldActions.put("Value Date", v -> setTextField(valueDate, v));
         fieldActions.put("Priority?", v -> utils.chooseValueFromSelectDropdown(priorityField, v));
+        fieldActions.put("BPS Flag", v -> utils.chooseValueFromSelectDropdown(bpsFlag, v));
 
         for (Map.Entry<String, String> entry : criteria.entrySet()) {
             String field = entry.getKey();
