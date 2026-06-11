@@ -158,7 +158,7 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         }
     }
 
-    public void modifyXML(String filePath) throws Exception {
+    public void modifyXMLCustomerSourceUniqueId(String filePath) throws Exception {
         BufferedReader reader;
         reader = new BufferedReader(new FileReader(filePath));
         String line = reader.readLine();
@@ -184,6 +184,73 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
 
             updateFile(filePath, tempLine);
         }
+    }
+
+    public void modifyXML(String filePath) throws Exception {
+        BufferedReader reader = new BufferedReader(new FileReader(filePath));
+        String line = reader.readLine();
+        reader.close();
+
+        if (line == null || line.isEmpty()) {
+            return;
+        }
+
+        line = line.replace("\\", "\\\\");
+        String tempLine = line;
+
+        // 1) <Id>...</Id> : CUST_QA_5033_01 -> CUST_QA_5033_02
+        String idStart = "<Id>";
+        String idEnd = "</Id>";
+        String messageId = findSubstringBetween(tempLine, idStart, idEnd);
+        if (messageId != null) {
+            String updatedMessageId = incrementTrailingNumberAfterSeparator(messageId);
+            tempLine = tempLine.replace(messageId, updatedMessageId);
+            scenarioDataContainer.putValue("messageId", updatedMessageId);
+            System.out.println("Updated messageId: " + updatedMessageId);
+        }
+
+        // 2) <CustomerSourceUniqueId>...</CustomerSourceUniqueId>
+        String custStart = "<CustomerSourceUniqueId>";
+        String custEnd = "</CustomerSourceUniqueId>";
+        String customerId = findSubstringBetween(tempLine, custStart, custEnd);
+        if (customerId != null) {
+            String updatedCustomerId = incrementTrailingNumberAfterSeparator(customerId);
+            tempLine = tempLine.replace(customerId, updatedCustomerId);
+            scenarioDataContainer.putValue("customerId", updatedCustomerId);
+            System.out.println("Updated customerId: " + updatedCustomerId);
+        }
+
+        // 3) <CustomerSourceRefId>...</CustomerSourceRefId>
+        String refStart = "<CustomerSourceRefId>";
+        String refEnd = "</CustomerSourceRefId>";
+        String customerRefId = findSubstringBetween(tempLine, refStart, refEnd);
+        if (customerRefId != null) {
+            String updatedCustomerRefId = incrementTrailingNumberAfterSeparator(customerRefId);
+            tempLine = tempLine.replace(customerRefId, updatedCustomerRefId);
+            scenarioDataContainer.putValue("customerRefId", updatedCustomerRefId);
+            System.out.println("Updated customerRefId: " + updatedCustomerRefId);
+        }
+
+        updateFile(filePath, tempLine);
+    }
+
+    private static String incrementTrailingNumberAfterSeparator(String value) {
+        if (value == null) {
+            return null;
+        }
+
+        Pattern pattern = Pattern.compile("(?<=_|-)\\d+$");
+        Matcher matcher = pattern.matcher(value);
+
+        if (!matcher.find()) {
+            return value;
+        }
+
+        String originalNumbers = matcher.group();
+        String updatedNumbers = String.format("%0" + originalNumbers.length() + "d",
+                Integer.parseInt(originalNumbers) + 1);
+
+        return value.replaceFirst("(?<=_|-)\\d+$", updatedNumbers);
     }
 
     public void sendTempXML(String filePath, String tag, String content) throws Exception {

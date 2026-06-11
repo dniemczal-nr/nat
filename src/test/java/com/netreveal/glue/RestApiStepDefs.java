@@ -37,6 +37,13 @@ public class RestApiStepDefs {
         databaseDataHandler.checkCustomerOnTable();
     }
 
+    @When("I send xml RT messages via REST API from file {string}")
+    public void iSendXmlRtMessagesViaRestApiFromFile(String messagesFilePath)
+            throws InterruptedException {
+        RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
+        restApiOperations.sendRtMessagesFileViaRestAndStoreResponseInfo(messagesFilePath);
+    }
+
     @When("I send xml RT messages via REST API from file {string} and expect failure")
     public void iSendXmlRtMessagesViaRestApiFromFileAndExpectFailure(String messagesFilePath)
             throws InterruptedException {
