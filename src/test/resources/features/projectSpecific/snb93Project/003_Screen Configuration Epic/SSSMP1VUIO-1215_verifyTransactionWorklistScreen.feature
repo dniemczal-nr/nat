@@ -63,6 +63,7 @@ Feature: SSSMP1VUIO-1215-Verify Fields on Transaction worklist screen
       | Linked Flag                      |
       | Currency Cut-Off Time            |
       | Data Source                      |
+    Then I am logging out
     Examples:
       | users |
       | admin |
@@ -96,6 +97,7 @@ Feature: SSSMP1VUIO-1215-Verify Fields on Transaction worklist screen
     | field               | value                |
     | Message Id          | remembered           |
     And I open first Alert on Transaction Worklist Page
+    Then I am logging out
 
     Examples:
       | users                     | TypeSubType           |

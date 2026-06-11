@@ -52,6 +52,7 @@ Feature: SSSMP1VUIO-702-Test Restriction of workflow action from Information Req
     And I assert that Key Action "Compliance No Response" is not present on Alert Details Page
     And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
     And I assert that Key Action "No Response" is present on Alert Details Page
+    Then I am logging out
 
     Examples:
       | users                           | Action |  TypeSubType        |  Group                                       |
@@ -103,6 +104,7 @@ Feature: SSSMP1VUIO-702-Test Restriction of workflow action from Information Req
     And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
     And I assert that Key Action "No Response" is present on Alert Details Page
     And I assert that Key Action "Information Received" is present on Alert Details Page
+    Then I am logging out
 
 
     Examples:
@@ -177,6 +179,7 @@ Feature: SSSMP1VUIO-702-Test Restriction of workflow action from Information Req
     And I assert that Key Action "Information Received" is not present on Alert Details Page
     And I assert that Key Action "No Response" is not present on Alert Details Page
     And I assert that Key Action "Compliance No Response" is present on Alert Details Page
+    Then I am logging out
 
 
     Examples:

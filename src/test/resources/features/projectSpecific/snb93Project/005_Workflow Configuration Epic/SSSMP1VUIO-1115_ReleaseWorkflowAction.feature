@@ -62,6 +62,7 @@
      Then I assert that following to status: "<AuditToStatus>" is present on Alert Audit Log page
      Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
      Then I assert that following domain: "<Domain>" is present on Alert Audit Log page
+     Then I am logging out
 
      Examples:
        | users | Action         | Comment          | AuditFromStatus     | AuditToStatus    | Reason | Domain             |
@@ -117,6 +118,7 @@
      And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
      And I save the response to file "testFiles/MxMessages/secondResponse.xml.out"
      And I read the checks from the response file and confirm DISAPPROVED for second <value> tags "testFiles/MxMessages/secondResponse.xml.out"
+     Then I am logging out
      
      Examples:
        | users | realtimeMessageId | Comment       |

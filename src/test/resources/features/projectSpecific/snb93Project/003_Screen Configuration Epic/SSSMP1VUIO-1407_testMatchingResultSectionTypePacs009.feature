@@ -83,19 +83,6 @@ Feature: SSSMP1VUIO-1407-Ensure Pacs009 details in matching result section is ma
       | Receiver BIC             | CREDTICX               |
       | Alert ID                 | W%                     |
       | Currency                 | EUR – Euro Currency    |
-
-#    And I enter value: "PACS00900108" to text field: "SNB_TXN_REF_20"
-#    And I enter value: "25/10/2023" to text field: "SNB_VALUE_DATE_FROM"
-#    And I enter value: "1000" to text field with Id: "SNB_WLM_MyAlertsSearch__SNB_WLM_Txn_Amount__FROM"
-#    And I select value: "EUR – Euro Currency" from dropdown list with name: "AT_TXN_CURRENCY"
-#    And I enter value: "DE89370400440532013000" to text field: "SNB_REQUESTER_ACCOUNT"
-#    And I enter value: "GB29NWBK60161331926819" to text field: "SNB_RECEIVER_ACCOUNT"
-#    And I enter value: "Debtor Bank Name" to text field: "SNB_REQUESTER_NAME"
-#    And I enter value: "Creditor Bank Name" to text field: "SNB_RECEIVER_NAME"
-#    And I enter value: "DEBTBICX" to text field: "AT_TXN_SENDER_BIC"
-#    And I enter value: "CREDTICX" to text field: "AT_TXN_RECEIVER_BIC"
-#    And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
-#    And I click button with label: "Search"
     And I filter results by "Realtime Message ID" column with "PACS009_MAP_00108" value
 #    And I reset result view on All Alerts Page
     And I see value: "PACS00900108" in column: "Ref 20" in row: "1" in section name: "My Alerts"

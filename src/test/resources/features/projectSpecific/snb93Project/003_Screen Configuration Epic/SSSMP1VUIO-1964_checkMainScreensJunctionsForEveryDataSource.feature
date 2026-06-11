@@ -54,6 +54,7 @@ And I am providing and submitting a search criteria on My Alerts:
     Then I assert that I can see any element with the following texts
       | <Text1>        |
       | Parsed Fields: |
+    Then I am logging out
 
     Examples:
       | DataSource         | Text1                  |

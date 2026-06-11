@@ -78,6 +78,7 @@ Feature: SSSMP1VUIO-1404 Test final actions Reject for transactions with multipl
     And I save the WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
     And I save all responses to file "testFiles/MxMessages/1404noSecondResponse.xml.out"
     Then I confirm there is no second response for remembered unique message id in file "testFiles/MxMessages/1404noSecondResponse.xml.out"
+    Then I am logging out
 
     Examples:
       | users | Action  | Comment          | AuditFromStatus   | AuditToStatus | Reason | Domain |
@@ -154,6 +155,7 @@ Feature: SSSMP1VUIO-1404 Test final actions Reject for transactions with multipl
     And I save all WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
     And I save all responses to file "testFiles/MxMessages/1404secondResponse.xml.out"
     Then I read the checks from the response file and confirm APPROVED for second <value> tags for unique message Id in file "testFiles/MxMessages/1404secondResponse.xml.out"
+    Then I am logging out
 
 
     Examples:

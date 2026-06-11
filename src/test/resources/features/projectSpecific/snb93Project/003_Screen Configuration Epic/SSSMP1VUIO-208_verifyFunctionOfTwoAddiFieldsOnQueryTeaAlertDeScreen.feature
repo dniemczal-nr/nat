@@ -30,6 +30,7 @@ Feature: SSSMP1VUIO-208-Verify Functionality Of Additional Fields And Buttons on
       | Priority        | No        |
     And I assert that no Validation Error message is visible on All Alerts Page
     And I wait here for: "3" seconds
+    Then I am logging out
 
     Examples:
 
@@ -51,6 +52,7 @@ Feature: SSSMP1VUIO-208-Verify Functionality Of Additional Fields And Buttons on
     And I click button with label: "SNB_WLM_Query_AlertsSearchResultsSNB_WLM_QAlertsSearchResultsExpToExcel4"
     And I wait for end of the processing
     And I assert that no Validation Error message is visible on All Alerts Page
+    Then I am logging out
     
 
     Examples:

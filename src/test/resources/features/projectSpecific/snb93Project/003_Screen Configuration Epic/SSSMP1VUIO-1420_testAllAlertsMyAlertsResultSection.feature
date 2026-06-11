@@ -60,6 +60,7 @@ Feature: SSSMP1VUIO-1420 Receive a SWIFT Message then make a search first on All
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I wait here for: "1" seconds
+    Then I am logging out
 
 
     Examples:
@@ -99,6 +100,7 @@ And I am providing and submitting a search criteria on My Alerts:
     And I see value: "GB82WEST12345698765432" in column: "Beneficiary Account Number" in row: "1" in section name: "My Alerts"
     And I see value: "Open" in column: "Transaction Status" in row: "1" in section name: "My Alerts"
     Then I wait here for: "1" seconds
+    Then I am logging out
 
 
     Examples:

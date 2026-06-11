@@ -35,6 +35,7 @@ Feature: SSSMP1VUIO-104-Test functionality of Priority? search field. Test visib
             | Status          | New        |
             | Priority?       | No         |
         And I assert that no Validation Error message is visible on All Alerts Page
+        Then I am logging out
 
         Examples:
             | users |
@@ -84,6 +85,7 @@ Feature: SSSMP1VUIO-104-Test functionality of Priority? search field. Test visib
         And I click popup field by id: "popup_null__SNB_WLM_AlertDetails_PriorityFlag__SNB_WLM_Priority_Popup"
         And I wait here for: "3" seconds
         And I assert that button with name: "Save" is greyed out
+        Then I am logging out
 
         Examples:
             | users | Comment  |
@@ -130,6 +132,7 @@ Feature: SSSMP1VUIO-104-Test functionality of Priority? search field. Test visib
         And I click popup field by id: "popup_null__SNB_WLM_AlertDetails_PriorityFlag__SNB_WLM_Priority_Popup"
         And I wait here for: "3" seconds
         And I assert that button with name: "Save" is greyed out
+        Then I am logging out
 
         Examples:
             | users |

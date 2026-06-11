@@ -42,6 +42,7 @@ Feature: SSSMP1VUIO-70-Request to change status from 'Under Investigation' to 'R
     Then I assert that following from status: "<AuditFromStatus1>" is present on Alert Audit Log page
     Then I assert that following to status: "<AuditToStatus1>" is present on Alert Audit Log page
     And I assert that following domain: "<Domain1>" is present on Alert Audit Log page
+    Then I am logging out
 
     Examples:
       | users | Action | Action1         | Reason1                                             | AuditFromStatus1    | AuditToStatus1        | Domain1            |

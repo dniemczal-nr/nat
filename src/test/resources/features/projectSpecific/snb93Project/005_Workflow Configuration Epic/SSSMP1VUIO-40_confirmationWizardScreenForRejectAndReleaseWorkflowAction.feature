@@ -46,6 +46,7 @@ Feature: SSSMP1VUIO-40 Add additional Confirmation wizard screen for Reject and 
     Then I assert that following to status: "<AuditToStatus>" is present on Alert Audit Log page
     Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
     Then I assert that following domain: "<Domain>" is present on Alert Audit Log page
+    Then I am logging out
     #Execute Reject/Release action
 
 

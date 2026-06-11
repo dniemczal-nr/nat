@@ -47,6 +47,7 @@ Feature: SSSMP1VUIO-1963-Testing junction routing for GT Message and SWIFT MT me
     Then I assert that I can see any element with the following texts
       | Complete GT Message |
       | Parsed Fields:      |
+    Then I am logging out
     
     Examples:
       | users | TypeSubType |
@@ -88,6 +89,7 @@ Feature: SSSMP1VUIO-1963-Testing junction routing for GT Message and SWIFT MT me
     Then I assert that I can see any element with the following texts
       | Complete SWIFT Message |
       | Parsed Fields:         |
+    Then I am logging out
     
     Examples:
       | users | TypeSubType |

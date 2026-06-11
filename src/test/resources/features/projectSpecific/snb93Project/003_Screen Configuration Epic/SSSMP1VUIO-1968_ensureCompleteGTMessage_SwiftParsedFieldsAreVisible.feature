@@ -29,6 +29,7 @@ Feature: SSSMP1VUIO-1968-Ensure that CompleteGTMessage and Parsed Fields section
     Then I assert that I can see any element with the following texts
       | Complete GT Message         |
       | Parsed Fields:              |
+    Then I am logging out
 
     Examples:
       | users | TypeSubType        |

@@ -58,6 +58,7 @@ Feature: SSSMP1VUIO-1421-Ensure Pacs004 fields are mapped correctly in matching 
     And I search and select for "%System User%" user in "AML Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Workflow completion success message is visible on Alert Details Page
+    Then I am logging out
 
     Examples:
       | users |
@@ -91,6 +92,7 @@ Feature: SSSMP1VUIO-1421-Ensure Pacs004 fields are mapped correctly in matching 
     And I see value: "DEBTOR-ACCOUNT-001" in column: "Remitter Account Number" in row: "1" in section name: "My Alerts"
     And I see value: "Creditor Bank Name" in column: "Beneficiary Name" in row: "1" in section name: "My Alerts"
     And I see value: "CREDITOR-ACCOUNT-001" in column: "Beneficiary Account Number" in row: "1" in section name: "My Alerts"
+    Then I am logging out
 
     Examples:
       | users |

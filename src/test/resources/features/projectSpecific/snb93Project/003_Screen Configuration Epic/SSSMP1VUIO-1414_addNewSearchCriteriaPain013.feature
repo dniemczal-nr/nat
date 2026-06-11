@@ -59,6 +59,7 @@ Feature: SSSMP1VUIO-1414-Ensure Pain013 search criteria are added and mapped cor
     And I search and select for "%System User%" user in "AML Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Workflow completion success message is visible on Alert Details Page
+    Then I am logging out
 
     Examples:
       | users |
@@ -95,6 +96,7 @@ Feature: SSSMP1VUIO-1414-Ensure Pain013 search criteria are added and mapped cor
       | Receiver Name                     |
       | Requester BIC                     |
       | Receiver BIC                      |
+    Then I am logging out
 
     Examples:
       | users |

@@ -76,6 +76,7 @@ Feature: SSSMP1VUIO-209-Verify that Query Team Alert Details screen is configure
       | Yes   | SNB_PRIORITY_FLAG              |
       | No    | SNB_PRIORITY_FLAG              |
     And I click CLOSE button
+    Then I am logging out
 
     Examples:
 # Domains used by SNB

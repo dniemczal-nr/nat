@@ -79,6 +79,7 @@ Feature: SSSMP1VUIO-76-Workflow Action Request Release From No-Response
     Then I assert that following from status: "<AuditFromStatus>" is present on Alert Audit Log page
     Then I assert that following to status: "<AuditToStatus>" is present on Alert Audit Log page
     And I assert that following domain: "<TypeSubType>" is present on Alert Audit Log page
+    Then I am logging out
 
     Examples:
       | users | Status | TypeSubType        | Action | Group                                 | Group2                              | ActionAudit     | Reason | Comment          | AuditFromStatus | AuditToStatus     |

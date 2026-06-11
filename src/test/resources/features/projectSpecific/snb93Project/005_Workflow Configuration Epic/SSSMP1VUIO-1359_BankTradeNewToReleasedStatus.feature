@@ -75,6 +75,7 @@ Feature: SSSMP1VUIO-1359 Testing - Workflow - BankTrade New to Released status
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
+    Then I am logging out
     Examples:
       | users | username | dataSource |
       | admin | %System% | BankTrade  |
@@ -159,6 +160,7 @@ Feature: SSSMP1VUIO-1359 Testing - Workflow - BankTrade New to Released status
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "SSU" is present on Alert Audit Log page
+    Then I am logging out
     Examples:
       | users | username | dataSource |
       | admin | %System% | BankTrade  |
@@ -243,6 +245,7 @@ Feature: SSSMP1VUIO-1359 Testing - Workflow - BankTrade New to Released status
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
+    Then I am logging out
     Examples:
       | users | username | dataSource |
       | admin | %System% | BankTrade  |

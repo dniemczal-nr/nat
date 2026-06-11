@@ -51,6 +51,7 @@ Feature: SSSMP1VUIO-608-Ensure Matching Alerts Section Displays Statuses for Esc
       | Active/Inactive | Active               |
       | Status          | Escalation Requested |
     And I see values: "Escalation Requested" in field: "STATUS_CODE"
+    Then I am logging out
 
 
     Examples:

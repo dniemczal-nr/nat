@@ -70,6 +70,7 @@ And I see value: "Alert ID" in field: "pairLeft captionspan_WLM_AlertsSearch_Ale
     And I see header with name: "Related Alerts" in field: "RELATED_ALERTS ui-state-default sorting_disabled"
     And I see value: "Realtime Message ID" in field: "DataTables_sort_wrapper"
     And I see value: "Model Name" in field: "DataTables_sort_wrapper"
+    Then I am logging out
 
     Examples:
       | users |

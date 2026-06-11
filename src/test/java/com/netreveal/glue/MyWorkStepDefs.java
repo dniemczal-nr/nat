@@ -496,8 +496,7 @@ public class MyWorkStepDefs {
     @When("^I mark created task as done on Daily Tasks Page$")
     public void iMarkCreatedTaskAsDoneOnDailyTasksPage() {
         dailyViewPage = DailyViewPage.initMyTasksDailyViewPage();
-        dailyViewPage.selectCreatedTask();
-        dailyViewPage.clickMarkAsDoneHyperlink();
+        dailyViewPage.markCreatedTaskAsDone();
     }
 
     @Then("^I assert that task is marked as \"(.*)\" on Daily Tasks Page$")
@@ -524,8 +523,7 @@ public class MyWorkStepDefs {
     @When("^I mark created overdue task as done on Overdue Tasks Page$")
     public void iMarkCreatedOverdueTaskAsDoneOnOverdueTasksPage() {
         overduePage = OverduePage.initMyTasksOverduePage();
-        overduePage.selectCreatedTask();
-        overduePage.clickMarkAsDoneHyperlink();
+        overduePage.markCreatedTaskAsDone();
     }
 
     @When("^I mark first Weekly task as done on Weekly Tasks Page$")

@@ -81,6 +81,7 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
+    Then I am logging out
     Examples:
       | users | username | dataSource |
       | admin | %System% | SARIE      |
@@ -169,6 +170,7 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
+    Then I am logging out
     Examples:
       | users | username | dataSource |
       | admin | %System% | SARIE      |
@@ -257,6 +259,7 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
+    Then I am logging out
     Examples:
       | users | username | dataSource |
       | admin | %System% | SARIE      |
@@ -320,6 +323,7 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
+    Then I am logging out
     Examples:
       | users | username | dataSource |
       | admin | %System% | SARIE      |
@@ -408,6 +412,7 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
+    Then I am logging out
     Examples:
       | users | username | dataSource |
       | admin | %System% | SARIE      |
@@ -496,6 +501,7 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
+    Then I am logging out
     Examples:
       | users | username | dataSource |
       | admin | %System% | SARIE      |
@@ -583,6 +589,7 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
+    Then I am logging out
     Examples:
       | users | username | dataSource |
       | admin | %System% | SARIE      |
@@ -695,6 +702,7 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
+    Then I am logging out
     Examples:
       | users | username | dataSource |
       | admin | %System% | SARIE      |
@@ -807,6 +815,7 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I assert that following from status: "Release Requested" is present on Alert Audit Log page
     And I assert that following to status: "Released" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
+    Then I am logging out
     Examples:
       | users | username | dataSource |
       | admin | %System% | SARIE      |

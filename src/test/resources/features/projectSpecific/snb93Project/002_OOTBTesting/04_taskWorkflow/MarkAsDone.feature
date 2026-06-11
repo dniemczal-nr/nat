@@ -3,7 +3,7 @@
 
 
 @snb_apps_93
-@Permission-OOTB
+@Permission-OOTB_MarkAsDone
 @snb_apps_93_2.04.0
 @snb_apps_93_002
 

@@ -78,6 +78,7 @@ Feature: SSSMP1VUIO-137-Confirm if the workflow actions are in proper state hidd
     And I click button with label: "Filter"
     And I wait for end of the processing
     And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I am logging out
     Examples:
       | users |
       | admin |
@@ -126,6 +127,7 @@ Feature: SSSMP1VUIO-137-Confirm if the workflow actions are in proper state hidd
     And I click button with label: "Filter"
     And I wait for end of the processing
     And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I am logging out
     Examples:
       | users |
       | admin |
@@ -175,6 +177,7 @@ Feature: SSSMP1VUIO-137-Confirm if the workflow actions are in proper state hidd
     And I click button with label: "Filter"
     And I wait for end of the processing
     And I check if Workflow Action Name Hidden Attribute is marked as: "Y"
+    Then I am logging out
     Examples:
       | users |
       | admin |
@@ -216,6 +219,7 @@ Feature: SSSMP1VUIO-137-Confirm if the workflow actions are in proper state hidd
     And I click button with label: "Filter"
     And I wait for end of the processing
     And I check if Workflow Action Name Hidden Attribute is marked as: "N"
+    Then I am logging out
     Examples:
       | users |
       | admin |

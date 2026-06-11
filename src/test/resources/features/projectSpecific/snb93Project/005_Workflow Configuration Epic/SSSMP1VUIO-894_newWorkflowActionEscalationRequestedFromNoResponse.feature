@@ -67,6 +67,7 @@ Feature: SSSMP1VUIO-894-Workflow Action Escalation Requested (from No Response)
     Then I assert that following from status: "<AuditFromStatus>" is present on Alert Audit Log page
     Then I assert that following to status: "<AuditToStatus>" is present on Alert Audit Log page
     And I assert that following domain: "<Domain>" is present on Alert Audit Log page
+    Then I am logging out
 
     Examples:
       | users | alerts | AuditFromStatus | AuditToStatus        | Domain             | Action             | Reason                           | Comment          | Group                                 | Group2                              |

@@ -61,6 +61,7 @@ Feature: SSSMP1VUIO-92 New action: Compliance No Response
     Then I assert that following to status: "<AuditToStatus>" is present on Alert Audit Log page
     Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
     Then I assert that following domain: "<Domain>" is present on Alert Audit Log page
+    Then I am logging out
 
     Examples:
       | users | Action                 | Comment          | AuditFromStatus       | AuditToStatus           | Reason               | Domain     |

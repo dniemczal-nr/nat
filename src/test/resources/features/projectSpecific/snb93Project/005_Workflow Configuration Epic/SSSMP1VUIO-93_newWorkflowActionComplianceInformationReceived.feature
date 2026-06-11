@@ -93,6 +93,7 @@ Feature: SSSMP1VUIO-93-Workflow Action Compliance Information Received (from Inf
     Then I assert that following from status: "<AuditFromStatus>" is present on Alert Audit Log page
     Then I assert that following to status: "<AuditToStatus>" is present on Alert Audit Log page
     And I assert that following domain: "<Domain>" is present on Alert Audit Log page
+    Then I am logging out
 
     Examples:
       | users | alerts | AuditFromStatus       | AuditToStatus           | Domain     | Action                          | Reason               | Comment          | Group                         |

@@ -37,6 +37,7 @@ Feature: SSSMP1VUIO - 2650-Lookup Create Edit and Delete actions
     Then I click "Submit" button on the lookup edit screen
     Then I click "Delete Lookup" in the context menu for the first item on the lookup list
     Then I click "Delete" button on the lookup edit screen
+    Then I am logging out
 
     Examples:
       | users        |

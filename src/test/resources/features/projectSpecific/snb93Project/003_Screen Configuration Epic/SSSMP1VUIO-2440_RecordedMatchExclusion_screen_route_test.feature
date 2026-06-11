@@ -23,6 +23,7 @@ Feature: SSSMP1VUIO-2440-Routing from Recorded Match Exclusion screen for all da
     Then I open first Alert on Recorded Match Exclusions Page
     And I wait here for: "5" seconds
     And I assert that I can see any element with text "<ScreenID>"
+    Then I am logging out
 
     Examples:
       | Datasource                | ScreenID                          |

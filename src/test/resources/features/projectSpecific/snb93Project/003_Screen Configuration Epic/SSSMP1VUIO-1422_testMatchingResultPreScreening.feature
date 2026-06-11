@@ -60,6 +60,7 @@ Feature: SSSMP1VUIO-1422-Ensure PreScreening fields are mapped correctly in matc
     And I see value: "receivername_DATest" in column: "Beneficiary Name" in row: "1" in section name: "My Alerts"
     And I see value: "requesterName_DATest" in column: "Remitter Name" in row: "1" in section name: "My Alerts"
     And I see value: "PreScreening" in column: "Data source" in row: "1" in section name: "My Alerts"
+    Then I am logging out
 
     Examples:
       | users |

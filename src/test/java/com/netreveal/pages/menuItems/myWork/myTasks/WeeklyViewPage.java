@@ -477,27 +477,138 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     }
 
     public void markCreatedTaskAsDone() {
-        final String taskText = scenarioDataContainer.getValue("sampleText");
-        final String[] doneIds = {
-                "EIM_ListTaskMondaysEIM_CaseTask_Done",
-                "EIM_ListTaskTuesdayEIM_CaseTask_Done",
-                "EIM_ListTaskWednesdayEIM_CaseTask_Done",
-                "EIM_ListTaskThursdayEIM_CaseTask_Done",
-                "EIM_ListTaskFridayEIM_CaseTask_Done"
-        };
-        for (int i = 0; i < DAY_SECTIONS.length; i++) {
-            final String checkboxPath = "//table[contains(@id,'EIM_ListTask" + DAY_SECTIONS[i]
-                    + "_listTable')]//td[contains(@class,'urlLink')]"
-                    + "/a[contains(text(),'" + taskText + "')]/ancestor::tr//label";
-            if (utils.isElementPresent(By.xpath(checkboxPath))) {
-                waits.waitForElementToBeClickableAndClick(By.xpath(checkboxPath));
-                waits.waitForElementToBeClickableAndClick(
-                        By.xpath("//a[contains(@id,'" + doneIds[i] + "')]"));
+        final String createdTaskText = scenarioDataContainer.getValue("sampleText");
+        System.out.println("[Weekly.markCreatedTaskAsDone] looking for task: '" + createdTaskText + "'");
+
+        // Search order: today's weekday section first, then the remaining weekdays.
+        final String todaySection = getDaySectionName(java.time.LocalDate.now().getDayOfWeek());
+        final java.util.List<String> searchOrder = new java.util.ArrayList<>();
+        searchOrder.add(todaySection);
+        for (String day : DAY_SECTIONS) {
+            if (!day.equals(todaySection)) {
+                searchOrder.add(day);
+            }
+        }
+
+        // Give today's table a chance to render before scanning (task was just created there).
+        try {
+            waits.waitForElementVisibility(
+                    By.xpath("//table[contains(@id,'EIM_ListTask" + todaySection + "_listTable')]"), 15);
+        } catch (Exception ignored) {
+            // table may not be present yet for today; the per-section loop will handle it
+        }
+
+        for (String day : searchOrder) {
+            if (markTaskAsDoneInDaySection(day, createdTaskText)) {
+                System.out.println("[Weekly.markCreatedTaskAsDone] marked as done in section: " + day);
                 return;
             }
         }
-        System.out.println("Created task not found for marking as done.");
+        throw new org.openqa.selenium.NoSuchElementException(
+                "Created Weekly task not found in any weekday section: '" + createdTaskText + "'");
     }
+
+    private boolean markTaskAsDoneInDaySection(String daySection, String taskText) {
+        final String tableXPath = "//table[contains(@id,'EIM_ListTask" + daySection + "_listTable')]";
+        // No table for this weekday means it has no tasks ('no rows found') - skip quickly.
+        if (!utils.isElementPresent(By.xpath(tableXPath))) {
+            return false;
+        }
+
+        final String rowXPath = tableXPath
+                + "//td[contains(@class,'urlLink')]"
+                + "/a[normalize-space(.)='" + taskText + "'"
+                + " or @title='Description: " + taskText + "'"
+                + " or contains(@title,'" + taskText + "')]"
+                + "/ancestor::tr[1]";
+
+        // Pagination controls for this weekday (day-scoped via the pagination form's data-cspid).
+        final String activePageXPath = "//form[contains(@data-cspid,'formPagination_EIM_ListTask"
+                + daySection + "')]//span[contains(@class,'currentPageNumber')]";
+        final String firstPageXPath = "//a[@data-cspid='link_EIM_ListTask" + daySection + "_GoToPage1_id']";
+        final String nextPageXPath = "//a[@data-cspid='link_EIM_ListTask" + daySection + "_GoToNextPage_id']";
+
+        // Make sure we start from page 1 (a GoToPage1 link is only present when we are NOT on page 1).
+        if (utils.isElementPresent(By.xpath(firstPageXPath))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(firstPageXPath));
+            waitForActivePage(activePageXPath, 1);
+        }
+
+        // Walk forward page by page via 'Go To Next Page' (absent on the last page),
+        // so we visit exactly as many pages as exist - no wasted DOM scans.
+        final int maxPages = 50;
+        for (int page = 1; page <= maxPages; page++) {
+            if (utils.isElementPresent(By.xpath(rowXPath))) {
+                System.out.println("[Weekly.markTaskAsDoneInDaySection] found in " + daySection
+                        + " on page " + page);
+                return markRowAsDone(daySection, rowXPath);
+            }
+            if (!utils.isElementPresent(By.xpath(nextPageXPath))) {
+                break; // last page reached
+            }
+            waits.waitForElementToBeClickableAndClick(By.xpath(nextPageXPath));
+            // Wait until the next page is actually active (AJAX content swapped in) before scanning.
+            waitForActivePage(activePageXPath, page + 1);
+            System.out.println("[Weekly.markTaskAsDoneInDaySection] not on " + daySection
+                    + " page " + page + ", advanced");
+        }
+        return false;
+    }
+
+    /** Best-effort wait until the day-scoped pagination indicator shows the given page number. */
+    private void waitForActivePage(String activePageXPath, int pageNum) {
+        try {
+            waits.waitForElementVisibility(
+                    By.xpath(activePageXPath + "[normalize-space(.)='" + pageNum + "']"), 10);
+        } catch (Exception ignored) {
+            // proceed and still attempt the row check
+        }
+    }
+
+
+    /**
+     * Ticks the checkbox of the row matched by {@code rowXPath} and clicks the given weekday
+     * section's 'Mark as Done' button.
+     */
+    private boolean markRowAsDone(String daySection, String rowXPath) {
+        final WebElement row = driver.findElement(By.xpath(rowXPath));
+        final WebElement checkbox = row.findElement(By.xpath(".//input[@type='checkbox']"));
+        if (checkbox.getAttribute("disabled") != null) {
+            System.out.println("[Weekly.markRowAsDone] WARNING: checkbox disabled - row may be locked");
+        }
+        selectRowCheckbox(checkbox);
+
+        final By doneButton = By.xpath(
+                "//a[contains(@id,'EIM_ListTask" + daySection + "EIM_CaseTask_Done')]"
+                + " | //span[contains(@id,'EIM_ListTask" + daySection + "EIM_CaseTask_Done')]");
+        waits.waitForElementToBeClickableAndClick(doneButton);
+        System.out.println("[Weekly.markRowAsDone] clicked 'Mark as Done' for " + daySection);
+        return true;
+    }
+
+
+
+    /**
+     * Ensures the given checkbox ends up selected. Prefers a real click (which fires the app's
+     * handlers), falling back to a JS click and finally to forcing the checked state, so it works
+     * even when the element is partially obscured or visually hidden (sr-only).
+     */
+    private void selectRowCheckbox(WebElement checkbox) {
+        if (checkbox.isSelected()) {
+            return;
+        }
+        try {
+            checkbox.click(); // fast native click; throws immediately if not interactable
+        } catch (Exception e) {
+            ((org.openqa.selenium.JavascriptExecutor) driver).executeScript("arguments[0].click();", checkbox);
+        }
+        if (!checkbox.isSelected()) {
+            ((org.openqa.selenium.JavascriptExecutor) driver).executeScript(
+                    "arguments[0].checked = true;"
+                    + "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));", checkbox);
+        }
+    }
+
 
     public void accessFirstTaskDetails() {
         if (utils.isElementPresent(firstMondayTask)) {

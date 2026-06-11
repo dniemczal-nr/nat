@@ -116,6 +116,7 @@ Feature: SSSMP1VUIO-205-Ensure that the 'Search Alert' screen is proper
     And I wait here for: "2" seconds
     And I click CLOSE button
 #    And I reset result view on All Alerts Page
+    Then I am logging out
 
 
     Examples:

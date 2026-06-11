@@ -35,6 +35,7 @@ Feature: SSSMP1VUIO-2098-Transaction Secondary Status screen check
     And I filter results by "Transaction Secondary Status for Other Domains" column with "Under Investigation Alert(s)" value
     And I filter results by "Transaction Secondary Status for Other Domains" column with "New Alert(s)" value
     And I filter results by "Transaction Secondary Status for Other Domains" column with "Information Pending Alert(s)" value
+    Then I am logging out
 
     Examples:
       | XML SOAP File                                 | 2nd Response Queue   |

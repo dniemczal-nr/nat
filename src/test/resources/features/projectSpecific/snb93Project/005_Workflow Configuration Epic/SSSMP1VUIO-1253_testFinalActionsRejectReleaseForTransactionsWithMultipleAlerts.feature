@@ -92,6 +92,7 @@
      And I save the WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
      And I save the response which can be empty to file "testFiles/MxMessages/noSecondResponse.xml.out"
      And I check the Id tag in the response file "testFiles/MxMessages/noSecondResponse.xml.out" should not be "SSSMP1VUIO-1253_tstmsg003" for unexpected second response
+     Then I am logging out
 
 
      Examples:
@@ -169,6 +170,7 @@
      And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
      And I save the response to file "testFiles/MxMessages/1253SecondResponse.xml.out"
      And I read the checks from the response file and confirm APPROVED for second <value> tags "testFiles/MxMessages/1253SecondResponse.xml.out"
+     Then I am logging out
 
      Examples:
        | users | Action | Comment          | AuditFromStatus  | AuditToStatus | Reason | Domain |

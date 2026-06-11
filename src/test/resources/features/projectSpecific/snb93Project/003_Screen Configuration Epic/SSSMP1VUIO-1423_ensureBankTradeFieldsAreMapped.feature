@@ -65,6 +65,7 @@ Feature: SSSMP1VUIO-1423-Ensure BankTrade fields are mapped correctly in matchin
         And I see value: "AmlSrAcc55555555555555555555555555" in column: "Remitter Account Number" in row: "1" in section name: "My Alerts"
         And I see value: "AmlSrCustNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN" in column: "Beneficiary Name" in row: "1" in section name: "My Alerts"
         And I see value: "Open" in column: "Transaction Status" in row: "1" in section name: "My Alerts"
+        Then I am logging out
 
         Examples:
             | users |

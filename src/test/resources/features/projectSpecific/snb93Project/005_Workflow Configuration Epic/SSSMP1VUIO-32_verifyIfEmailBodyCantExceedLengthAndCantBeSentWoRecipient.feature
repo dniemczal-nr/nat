@@ -47,6 +47,7 @@ Feature: SSSMP1VUIO-32- Confirm if the email message body cannot exceed a length
     And I assert that Workflow completion success message is visible on Alert Details Page
     And I click element by id: "WLM_AddEmail_EimInttab"
     And I assert that I can see the element in email preview "From: System UserTo:"
+    Then I am logging out
 
     Examples:
       | users | Action | Action1             |

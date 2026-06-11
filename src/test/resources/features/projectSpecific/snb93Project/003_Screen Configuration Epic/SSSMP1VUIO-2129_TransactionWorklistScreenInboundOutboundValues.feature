@@ -28,6 +28,7 @@ Feature: SSSMP1VUIO-2129-Verify I/O field if is presenting correct calculated va
     | Message Id          | remembered           |
 #    And I wait here for: "2" seconds
     And I see value: "<ExpectedValue>" in column: "I/O" in row: "1" in section name: "All Transactions" on Transaction Worklist Page
+    Then I am logging out
 
 
     Examples:

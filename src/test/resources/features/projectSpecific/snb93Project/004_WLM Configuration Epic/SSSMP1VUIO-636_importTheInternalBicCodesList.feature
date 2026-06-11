@@ -42,6 +42,7 @@ Feature: SSSMP1VUIO-636-Import the list of internal BIC codes
     And I click button with label: "OK"
     And I assert that I can see any element with the following texts
       | SWFT03 |
+    Then I am logging out
 
 
     Examples:
