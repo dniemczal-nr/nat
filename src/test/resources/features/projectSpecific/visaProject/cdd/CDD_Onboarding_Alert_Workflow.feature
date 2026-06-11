@@ -208,14 +208,14 @@ Feature: Verify cdd onboarding alert workflow
     And I filter the results by "Alert Identifier" column with "" value
     And I wait for the alert until status become "Screening and Scoring Completed" on all alerts search page
     And I select the first available alert on My Alerts Page
-    And I verify that there is no key action is present for analyst mentioned in dataTable
+    Then I verify that there is no key action is present for analyst mentioned in dataTable
       | keyAction             |
       | Bank Not AML Approved |
     And I perform the different workflow action on cdd alert details page for the following status transition:
       | fromStatus                      | toStatus         | commentReasonRequired | jiraId     |
       | Screening and Scoring Completed | Alert Review     | false                 | VSAML-4926 |
       | Alert Review                    | Pending Approval | false                 | VSAML-4455 |
-    And I verify that there is no key action is present for analyst mentioned in dataTable
+    Then I verify that there is no key action is present for analyst mentioned in dataTable
       | keyAction             |
       | Closed                |
       | Closed-Issue          |
@@ -244,7 +244,7 @@ Feature: Verify cdd onboarding alert workflow
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Alert Identifier" column with "" value
     And I select the first available alert on My Alerts Page
-    And I verify that there is no key action is present for analyst mentioned in dataTable
+    Then I verify that there is no key action is present for analyst mentioned in dataTable
       | keyAction             |
       | Bank Not AML Approved |
 
