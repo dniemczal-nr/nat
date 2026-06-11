@@ -4,6 +4,7 @@ Feature: Verify cdd onboarding alert workflow
   Background:
     Given I open NetReveal Environment
 
+  @Outline_Cdd_A
   Scenario: Verify CDD onboarding alert workflow for Jira cases VSAML-4448, VSAML-4451, and VSAML-4452 using additional data table test cases
     When I log into NetReveal as "test_b2bc_cdd_m_02"
     And I am on Main Menu
@@ -60,6 +61,7 @@ Feature: Verify cdd onboarding alert workflow
       | VGSI AMLQ Review                         | VGSI AMLQ Pending with Client            | Clarifications sent to client                                  |
       | Ready                                    | VGSI AMLQ Review                         | AMLQ Review In Progress                                        |
 
+  @Outline_Cdd_B
   Scenario: Verify CDD onboarding alert workflow for Jira cases VSAML-4806 and additional data table test cases
     When I log into NetReveal as "test_b2bc_cdd_m_02"
     And I am on Main Menu
@@ -97,6 +99,7 @@ Feature: Verify cdd onboarding alert workflow
       | VGSI AMLQ Review                         | VGSI AMLQ Pending with Client            | Clarifications sent to client                                  |
       | Ready                                    | VGSI AMLQ Review                         | AMLQ Review In Progress                                        |
 
+  @Outline_Cdd_C
   Scenario: Verify CDD onboarding alert workflow for mentioned data table test cases
     When I log into NetReveal as "test_b2bc_cdd_m_02"
     And I am on Main Menu
@@ -142,6 +145,7 @@ Feature: Verify cdd onboarding alert workflow
       | VGSI AMLQ Review                         | VGSI AMLQ Pending with Client            | Clarifications sent to client                                  |
       | Ready                                    | VGSI AMLQ Review                         | AMLQ Review In Progress                                        |
 
+  @Outline_Cdd_D
   Scenario: Verify CDD onboarding alert workflow for mentioned data table test cases
     When I log into NetReveal as "test_b2bc_cdd_m_02"
     And I am on Main Menu
@@ -187,6 +191,7 @@ Feature: Verify cdd onboarding alert workflow
       | VGSI AMLQ Review                         | VGSI AMLQ Pending with Client            | Clarifications sent to client                                  |
       | Ready                                    | VGSI AMLQ Review                         | AMLQ Review In Progress                                        |
 
+  @Outline_Cdd_E
   Scenario: Verify CDD onboarding alert workflow for Jira cases VSAML-4814, VSAML-4813, and VSAML-4812 using additional data table test cases
     When I log into NetReveal as "test_b2bc_cdd_a_02"
     And I am on Main Menu
