@@ -6,7 +6,7 @@ Feature: Verify negative scenarios for single action workflow for Retro TM alert
   Background:
     Given I open NetReveal Environment
 
-  @Outline_RtmSingleA @Amit_123
+  @Outline_RtmSingleA
   Scenario Outline: <Jira Id> Verify Retro Transaction Monitoring alert workflow action "<keyAction>" from status "<fromStatus>" to status "<keyAction>" is not allowed for <user> user
     Given I log into NetReveal as "<user>"
     And I am on Main Menu
