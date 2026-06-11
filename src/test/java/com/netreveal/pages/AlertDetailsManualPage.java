@@ -1066,6 +1066,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[@title = 'Alert Details']")
     private WebElement alertDetailsTab;
 
+    @FindBy(xpath = "//div[@id='EIM_AlertKeyAction']//div[@class='collapsibleButtonsOuter']//span")
+    private List<WebElement> allKeyActionButtons;
+
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
     }
@@ -3688,6 +3691,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         WebElement dropArea = driver.findElement(By.xpath("//div[contains(@id,'drag')]"));
         waits.waitForElementVisibility((By.xpath("//div[contains(@id,'drag')]")));
         Utils.dropFileInDragAndDropField(file, dropArea, 0, 0);
+    }
+
+    public List<String> getAllKeyActionPresent() {
+        return allKeyActionButtons.stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
 }

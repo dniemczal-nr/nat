@@ -18,8 +18,11 @@ import io.cucumber.java.en.*;
 import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
 import org.testng.Assert;
+import org.testng.asserts.SoftAssert;
 
 import java.util.*;
+import java.util.stream.Collectors;
+
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
@@ -3423,12 +3426,32 @@ public class GroupWorkStepDefs {
         searchCasePage.selectTheFirstAvailableCase();
     }
 
-    @When("^I change \"(.*)\" alerts from status \"Ready\" to status \"SAR Required\" if pre-requisite is \"(.*)\" and logged in user \"(.*)\"$")
-    public void iChangeAlertStatusFromReadyToSarRequired(String noOfAlerts, Boolean preReq, String loggedInUser) {
+    @When("^I change an alert from status \"Ready\" to status \"SAR Required\" if pre-requisite is \"(.*)\"$")
+    public void iChangeAlertStatusFromReadyToSarRequired(Boolean preReq) {
         if (preReq) {
-            for (int i = 0; i < Integer.parseInt(noOfAlerts); i++) {
-                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review->SAR Required", loggedInUser);
+            Utils utils = new Utils();
+            utils.filterResultsByColumnAndValue("Status", "Ready");
+            allAlertsPage = AllAlertsPage.initAllAlertsPage();
+            allAlertsPage.openFirstNotLockedAlertId("Ready");
+            alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+            alertDetailsManualPage.selectRTMAlertKeyAction("Review Alert Information");
+            ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+            reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
+            alertDetailsManualPage.selectRTMAlertKeyAction("Transaction Review");
+            reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
+            alertDetailsManualPage.selectRTMAlertKeyAction("Activity Appears to be Unusual");
+            reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
+            alertDetailsManualPage.selectRTMAlertKeyAction("Chief Compliance Officer Review");
+            reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
+            alertDetailsManualPage.selectRTMAlertKeyAction("SAR Required");
+            reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
+            alertDetailsManualPage.clickOnAlertManagementTabPage();
+            String actualStatus = alertDetailsManualPage.getAlertStatus();
+            if (!actualStatus.equalsIgnoreCase("SAR Required")) {
+                throw new AssertionError("Alert status did not change to SAR Required. Current status: " + actualStatus);
             }
+            alertDetailsManualPage.comeBackToAllAlertsPage();
+            allAlertsPage.clearFiltersFromMatchingAlertsTable();
         }
     }
 
@@ -3475,6 +3498,7 @@ public class GroupWorkStepDefs {
             iFilterB2bcAmlSmAlerts();
         }
         Utils utils = new Utils();
+        utils.filterResultsByColumnAndValue("Type/Sub-Type", "AML - Suspicious Activity B2BC");
         utils.filterResultsByColumnAndValue("Status", "Ready");
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.openFirstNotLockedAlertId("Ready");
@@ -3546,6 +3570,23 @@ public class GroupWorkStepDefs {
         allAlertsPage.fillWlmViewSearchCriteria(simpleSupport.getAllAlerts(), list);
         allAlertsPage.collapseSupplementaryAttributesLabel();
         allAlertsPage.clickSearch();
+    }
+
+    @When("I verify that there is no key action is present for analyst mentioned in dataTable")
+    public void iAssertMentionedKeyActionIsNotPresentForAnalystUser(DataTable dataTable) {
+        SoftAssert softAssert = new SoftAssert();
+        List<String> disallowedKeyActions = dataTable.asMaps(String.class, String.class)
+                .stream()
+                .map(row -> row.get("keyAction").toString())
+                .collect(Collectors.toList());
+        List<String> allKeyActions = alertDetailsManualPage.getAllKeyActionPresent();
+        for (String disallowedKeyAction : disallowedKeyActions) {
+            softAssert.assertFalse(
+                    allKeyActions.contains(disallowedKeyAction),
+                    "Disallowed key action found: " + disallowedKeyAction
+            );
+        }
+        softAssert.assertAll();
     }
 
     @When("^I click on 'Link to New Case' Mass Action$")

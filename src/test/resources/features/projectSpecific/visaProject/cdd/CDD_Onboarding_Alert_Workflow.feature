@@ -186,3 +186,67 @@ Feature: Verify cdd onboarding alert workflow
       | VGSI AMLQ Pending with Client            | VGSI AMLQ Review                         | AMLQ Review In Progress                                        |
       | VGSI AMLQ Review                         | VGSI AMLQ Pending with Client            | Clarifications sent to client                                  |
       | Ready                                    | VGSI AMLQ Review                         | AMLQ Review In Progress                                        |
+
+  Scenario: Verify CDD onboarding alert workflow for Jira cases VSAML-4814, VSAML-4813, and VSAML-4812 using additional data table test cases
+    When I log into NetReveal as "test_b2bc_cdd_a_02"
+    And I am on Main Menu
+    And I open menu item: "Group Work->B2BC Initiate Onboarding"
+    And I create cdd onboarding alert
+    And I perform the different workflow action on cdd alert details page for the following status transition:
+      | fromStatus | toStatus         | commentReasonRequired | jiraId     |
+      | Ready      | VGSI AMLQ Review | false                 | VSAML-4444 |
+    And I update the customer onboarding PDF file
+    And I perform the pdf upload action on cdd alert details page for the following status transition:
+    And I logout
+    When I log into NetReveal as "test_b2bc_cdd_a_02"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field     | value      |
+      | Date From | 01/02/2026 |
+    And I clear filters from Matching Alerts table on All Alerts Page
+    And I filter the results by "Alert Identifier" column with "" value
+    And I wait for the alert until status become "Screening and Scoring Completed" on all alerts search page
+    And I select the first available alert on My Alerts Page
+    And I verify that there is no key action is present for analyst mentioned in dataTable
+      | keyAction             |
+      | Bank Not AML Approved |
+    And I perform the different workflow action on cdd alert details page for the following status transition:
+      | fromStatus                      | toStatus         | commentReasonRequired | jiraId     |
+      | Screening and Scoring Completed | Alert Review     | false                 | VSAML-4926 |
+      | Alert Review                    | Pending Approval | false                 | VSAML-4455 |
+    And I verify that there is no key action is present for analyst mentioned in dataTable
+      | keyAction             |
+      | Closed                |
+      | Closed-Issue          |
+      | Bank Not Aml Approved |
+      | Alert Review          |
+    And I logout
+    When I log into NetReveal as "test_b2bc_cdd_m_02"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field     | value      |
+      | Date From | 01/02/2026 |
+    And I clear filters from Matching Alerts table on All Alerts Page
+    And I filter the results by "Alert Identifier" column with "" value
+    And I select the first available alert on My Alerts Page
+    And I perform the different workflow action on cdd alert details page for the following status transition:
+      | fromStatus       | toStatus | commentReasonRequired | jiraId     |
+      | Pending Approval | Closed   | true                  | VSAML-4462 |
+    And I logout
+    When I log into NetReveal as "test_b2bc_cdd_a_02"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field     | value      |
+      | Date From | 01/02/2026 |
+    And I clear filters from Matching Alerts table on All Alerts Page
+    And I filter the results by "Alert Identifier" column with "" value
+    And I select the first available alert on My Alerts Page
+    And I verify that there is no key action is present for analyst mentioned in dataTable
+      | keyAction             |
+      | Bank Not AML Approved |
+
+
+
