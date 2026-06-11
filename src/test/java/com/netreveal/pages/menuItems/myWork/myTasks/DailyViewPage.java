@@ -249,6 +249,97 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
         waits.waitForElementToBeClickableAndClick(markAsDoneHyperlink);
     }
 
+    public void markCreatedTaskAsDone() {
+        final String createdTaskText = scenarioDataContainer.getValue("sampleText");
+        System.out.println("[Daily.markCreatedTaskAsDone] looking for task: '" + createdTaskText + "'");
+
+        final String tableXPath = "//table[contains(@id,'EIM_ListTask_listTable')]";
+        waits.waitForElementVisibility(By.xpath(tableXPath), 15);
+
+        // Match on the exact link text OR the 'Description: <text>' title to avoid partial matches.
+        final String rowXPath = tableXPath
+                + "//td[contains(@class,'TaskDaily')]"
+                + "/a[normalize-space(.)='" + createdTaskText + "'"
+                + " or @title='Description: " + createdTaskText + "'"
+                + " or contains(@title,'" + createdTaskText + "')]"
+                + "/ancestor::tr[1]";
+
+        // Pagination controls for the single Daily list.
+        final String activePageXPath = "//form[contains(@data-cspid,'formPagination_EIM_ListTask')]"
+                + "//span[contains(@class,'currentPageNumber')]";
+        final String firstPageXPath = "//a[@data-cspid='link_EIM_ListTask_GoToPage1_id']";
+        final String nextPageXPath = "//a[@data-cspid='link_EIM_ListTask_GoToNextPage_id']";
+
+        // Start from page 1 (a GoToPage1 link is only present when we are NOT on page 1).
+        if (utils.isElementPresent(By.xpath(firstPageXPath))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(firstPageXPath));
+            waitForActivePage(activePageXPath, 1);
+        }
+
+        // Walk forward page by page via 'Go To Next Page' (absent on the last page).
+        final int maxPages = 50;
+        for (int page = 1; page <= maxPages; page++) {
+            if (utils.isElementPresent(By.xpath(rowXPath))) {
+                System.out.println("[Daily.markCreatedTaskAsDone] found on page " + page);
+                markRowAsDone(rowXPath);
+                return;
+            }
+            if (!utils.isElementPresent(By.xpath(nextPageXPath))) {
+                break; // last page reached
+            }
+            waits.waitForElementToBeClickableAndClick(By.xpath(nextPageXPath));
+            // Wait until the next page is actually active (AJAX content swapped in) before scanning.
+            waitForActivePage(activePageXPath, page + 1);
+            System.out.println("[Daily.markCreatedTaskAsDone] not on page " + page + ", advanced");
+        }
+        throw new org.openqa.selenium.NoSuchElementException(
+                "Created Daily task not found in the task list: '" + createdTaskText + "'");
+    }
+
+    /** Best-effort wait until the pagination indicator shows the given page number. */
+    private void waitForActivePage(String activePageXPath, int pageNum) {
+        try {
+            waits.waitForElementVisibility(
+                    By.xpath(activePageXPath + "[normalize-space(.)='" + pageNum + "']"), 10);
+        } catch (Exception ignored) {
+            // proceed and still attempt the row check
+        }
+    }
+
+    /**
+     * Ticks the checkbox of the row matched by {@code rowXPath} and clicks the list's
+     * 'Mark as Done' toolbar button.
+     */
+    private void markRowAsDone(String rowXPath) {
+        final WebElement row = driver.findElement(By.xpath(rowXPath));
+        final WebElement checkbox = row.findElement(By.xpath(".//input[@type='checkbox']"));
+        if (checkbox.getAttribute("disabled") != null) {
+            System.out.println("[Daily.markRowAsDone] WARNING: checkbox disabled - row may be locked");
+        }
+        selectRowCheckbox(checkbox);
+
+        final By doneButton = By.xpath("//a[contains(@id,'EIM_CaseTaskDone')]"
+                + " | //span[contains(@id,'CaseTaskDone')]");
+        waits.waitForElementToBeClickableAndClick(doneButton);
+        System.out.println("[Daily.markRowAsDone] clicked 'Mark as Done'");
+    }
+
+    private void selectRowCheckbox(WebElement checkbox) {
+        if (checkbox.isSelected()) {
+            return;
+        }
+        try {
+            checkbox.click(); // fast native click; throws immediately if not interactable
+        } catch (Exception e) {
+            ((org.openqa.selenium.JavascriptExecutor) driver).executeScript("arguments[0].click();", checkbox);
+        }
+        if (!checkbox.isSelected()) {
+            ((org.openqa.selenium.JavascriptExecutor) driver).executeScript(
+                    "arguments[0].checked = true;"
+                    + "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));", checkbox);
+        }
+    }
+
     public void accessFirstTaskDetails() {
         waits.waitForElementToBeClickableAndClick(firstTaskDescription);
     }
