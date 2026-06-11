@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@374_Verify_Successful_Services_Manager_Error_Suppression"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
+#TO-DO Add-Again
+#@NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
 @374_Verify_Successful_Services_Manager_Error_Suppression
