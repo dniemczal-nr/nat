@@ -7,6 +7,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.Select;
 
 import java.util.HashSet;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPage> {
@@ -156,5 +157,18 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
             writeComment();
         }
         saveButton.click();
+    }
+
+    public void selectActionOnSaveIfPresent(Boolean actionOnSavePresent, String selectedActionOnSave) {
+        if (actionOnSavePresent) {
+            waits.waitForElementVisibility(actionOnSaveHeader);
+            By selectedActionLocator = By.xpath("//label[contains(text(),'" + selectedActionOnSave + "')]");
+            driver.findElement(selectedActionLocator).click();
+        }
+    }
+
+    public boolean isActionOnSavePresent(String keyAction) {
+        Set<String> keyActionsWithActionOnSave = Set.of("Link to New Case", "Link to Existing Case", "Link to Current Case", "Closed", "2nd Level Review");
+        return keyActionsWithActionOnSave.contains(keyAction);
     }
 }

@@ -21,6 +21,7 @@ import org.testng.Assert;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
@@ -3419,7 +3420,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I change an alert from status \"Ready\" to status \"SAR Required\" if pre-requisite is \"(.*)\"$")
-    public void iSelectTheFirstAvailableCaseOnSearchCasesPage(Boolean preReq) {
+    public void iChangeAlertStatusFromReadyToSarRequired(Boolean preReq) {
         if (preReq) {
             Utils utils = new Utils();
             utils.filterResultsByColumnAndValue("Status", "Ready");
@@ -3439,13 +3440,67 @@ public class GroupWorkStepDefs {
             reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
             alertDetailsManualPage.clickOnAlertManagementTabPage();
             String actualStatus = alertDetailsManualPage.getAlertStatus();
-            if (actualStatus.equalsIgnoreCase("SAR Required")) {
-                System.out.println("Alert status successfully changed to SAR Required");
-            } else {
+            if (!actualStatus.equalsIgnoreCase("SAR Required")) {
                 throw new AssertionError("Alert status did not change to SAR Required. Current status: " + actualStatus);
             }
             alertDetailsManualPage.comeBackToAllAlertsPage();
             allAlertsPage.clearFiltersFromMatchingAlertsTable();
         }
+    }
+
+    @When("^I change an alert from status \"Ready\" to status \"2nd Level Review\" if pre-requisite is \"(.*)\" and logged in user \"(.*)\"$")
+    public void iChangeAlertStatusFromReadyTo2ndLevelReview(Boolean preReq, String loggedInUser) {
+        if (preReq) {
+            iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->2nd Level Review", loggedInUser);
+        }
+    }
+
+    @When("^I change an alert from status \"Ready\" to status \"Chief Compliance Officer Review\" if pre-requisite is \"(.*)\" and logged in user \"(.*)\"$")
+    public void iChangeAlertStatusFromReadyToChiefComplianceOfficerReview(Boolean preReq, String loggedInUser) {
+        if (preReq) {
+            iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review", loggedInUser);
+        }
+    }
+
+    public void iChangeAlertStatusFromReadyToAnyStatusForRTM(String flow, String loggedInUser) {
+        Set<String> authorizedUsers = Set.of("test_b2bc_aml_m_01", "test_b2bc_aml_m_02", "test_b2bc_aml_co_01", "test_b2bc_aml_co_02");
+        if (!authorizedUsers.contains(loggedInUser)) {
+            stepDefs = new StepDefs();
+            stepDefs.iLogOut();
+            stepDefs.iLogIntoNetRevealAs("test_b2bc_aml_m_01");
+            stepDefs.iAmOnMainMenu();
+            stepDefs.iOpenMenuItem("Group Work->All Alerts");
+            iAmSearchingDefaultAlerts();
+        }
+        Utils utils = new Utils();
+        utils.filterResultsByColumnAndValue("Type/Sub-Type", "AML - Suspicious Activity B2BC");
+        utils.filterResultsByColumnAndValue("Status", "Ready");
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.openFirstNotLockedAlertId("Ready");
+        String[] keyActions = flow.split("->");
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        for (String keyAction : keyActions) {
+            alertDetailsManualPage.selectRTMAlertKeyAction(keyAction);
+            boolean isActionOnSavePresent = reasonAndCommentPage.isActionOnSavePresent(keyAction);
+            reasonAndCommentPage.selectActionOnSaveIfPresent(isActionOnSavePresent, "Stay on this alert");
+            reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
+        }
+        alertDetailsManualPage.clickOnAlertManagementTabPage();
+        String actualStatus = alertDetailsManualPage.getAlertStatus();
+        String toStatus = keyActions[keyActions.length - 1].trim();
+        if (!actualStatus.equalsIgnoreCase(toStatus)) {
+            throw new AssertionError("Alert status did not change to " + toStatus + " . Current status: " + actualStatus);
+        }
+        alertDetailsManualPage.comeBackToAllAlertsPage();
+        if (!authorizedUsers.contains(loggedInUser)) {
+            stepDefs = new StepDefs();
+            stepDefs.iLogOut();
+            stepDefs.iLogIntoNetRevealAs(loggedInUser);
+            stepDefs.iAmOnMainMenu();
+            stepDefs.iOpenMenuItem("Group Work->All Alerts");
+            iAmSearchingDefaultAlerts();
+        }
+        allAlertsPage.clearFiltersFromMatchingAlertsTable();
     }
 }
