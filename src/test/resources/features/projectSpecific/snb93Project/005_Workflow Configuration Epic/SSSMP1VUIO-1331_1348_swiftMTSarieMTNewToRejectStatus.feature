@@ -84,6 +84,7 @@ Feature: SSSMP1VUIO-1331_1348 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
+    Then I am logging out
     Examples:
       | users     | username | comment              | name            | dataSource |
       | admin     | %System% | Test SSSMP1VUIO-1348 | System User     |  SARIE     |
@@ -176,6 +177,7 @@ Feature: SSSMP1VUIO-1331_1348 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     Then I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     Then I assert that following to status: "Rejected" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
+    Then I am logging out
     Examples:
       | users     | username | comment              | name            | dataSource |
       | admin     | %System% | Test SSSMP1VUIO-1348 | System User     |  SARIE     |
@@ -268,6 +270,7 @@ Feature: SSSMP1VUIO-1331_1348 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
     And I assert that following domain: "AML" is present on Alert Audit Log page
+    Then I am logging out
     Examples:
       | users     | username | comment              | name            | dataSource |
       | admin     | %System% | Test SSSMP1VUIO-1348 | System User     |  SARIE     |
@@ -333,6 +336,7 @@ Feature: SSSMP1VUIO-1331_1348 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
+    Then I am logging out
     Examples:
       | users     | username | comment              | name            | dataSource  |
       | admin     | %System% | Test SSSMP1VUIO-1348 | System User     |  SARIE      |
@@ -425,6 +429,7 @@ Feature: SSSMP1VUIO-1331_1348 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
+    Then I am logging out
     Examples:
       | users     | username | comment              | name            | dataSource  |
       | admin     | %System% | Test SSSMP1VUIO-1348 | System User     |  SARIE      |
@@ -517,6 +522,7 @@ Feature: SSSMP1VUIO-1331_1348 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
+    Then I am logging out
     Examples:
       | users     | username | comment              | name            | dataSource  |
       | admin     | %System% | Test SSSMP1VUIO-1348 | System User     |  SARIE      |
@@ -608,6 +614,7 @@ Feature: SSSMP1VUIO-1331_1348 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
+    Then I am logging out
     Examples:
       | users     | username | comment              | name            | dataSource  |
       | admin     | %System% | Test SSSMP1VUIO-1348 | System User     |  SARIE      |
@@ -728,6 +735,7 @@ Feature: SSSMP1VUIO-1331_1348 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
+    Then I am logging out
     Examples:
       | users     | username | comment              | name            | dataSource  |
       | admin     | %System% | Test SSSMP1VUIO-1348 | System User     |  SARIE      |
@@ -848,6 +856,7 @@ Feature: SSSMP1VUIO-1331_1348 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I assert that following from status: "Reject Requested" is present on Alert Audit Log page
     And I assert that following to status: "Rejected" is present on Alert Audit Log page
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
+    Then I am logging out
     Examples:
       | users     | username | comment              | name            | dataSource  |
       | admin     | %System% | Test SSSMP1VUIO-1348 | System User     |  SARIE      |

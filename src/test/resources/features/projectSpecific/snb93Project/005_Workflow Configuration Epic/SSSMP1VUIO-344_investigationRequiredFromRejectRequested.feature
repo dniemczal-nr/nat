@@ -56,6 +56,7 @@ Feature: SSSMP1VUIO-344-Action Investigation Required change status from 'Reject
     Then I assert that following from status: "<AuditFromStatus2>" is present on Alert Audit Log page
     Then I assert that following to status: "<AuditToStatus2>" is present on Alert Audit Log page
     And I assert that following domain: "<Domain2>" is present on Alert Audit Log page
+    Then I am logging out
 
     Examples:
       | users | Action | Reason                           | Comment          | AuditFromStatus | AuditToStatus       | Domain             | Action1        | Action2                | Reason2                          | AuditFromStatus2 | AuditToStatus2      | Domain2            |

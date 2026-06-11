@@ -36,6 +36,7 @@ Feature: SSSMP1VUIO-55-Verify that the domain is in place and corresponds to the
     And I see text: "<TypeSubType>" in : "DOMAIN_CODE"
     Then I go to audit log on WLM alert
     And I assert that following domain: "<TypeSubType>" is present on Alert Audit Log page
+    Then I am logging out
 
     Examples:
 

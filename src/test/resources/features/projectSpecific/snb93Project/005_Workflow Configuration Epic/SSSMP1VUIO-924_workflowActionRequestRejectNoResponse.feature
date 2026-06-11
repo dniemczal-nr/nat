@@ -72,6 +72,7 @@ Feature: SSSMP1VUIO-924-Test Customized Workflow Action Request Reject from No R
     Then I assert that following from status: "<AuditFromStatus>" is present on Alert Audit Log page
     Then I assert that following to status: "<AuditToStatus>" is present on Alert Audit Log page
     And I assert that following domain: "<Domain>" is present on Alert Audit Log page
+    Then I am logging out
 
 
 

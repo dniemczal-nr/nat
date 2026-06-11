@@ -81,6 +81,7 @@ Feature: SSSMP1VUIO-2273 Test final actions Reject + Reject for PS message (PRE_
     And I should see "Open" in the "Response" column
      #Check no second response after alert is Rejected
     Then I confirm there is no second response for remembered unique message id on queue "PS.OUT.1"
+    Then I am logging out
     Examples:
       | users | Action | Comment          | AuditFromStatus  | AuditToStatus | Reason | Domain |
       | admin | Reject | Autotest Comment | Reject Requested | Rejected      | Others | SSU    |
@@ -156,6 +157,7 @@ Feature: SSSMP1VUIO-2273 Test final actions Reject + Reject for PS message (PRE_
     And I save all WLM TF responses on queue "PS.OUT.1"
     And I save all responses to file "testFiles/MxMessages/2273secondResponse.xml.out"
     Then I read the checks from the response file and confirm APPROVED for second <value> tags for unique message Id in file "testFiles/MxMessages/2273secondResponse.xml.out"
+    Then I am logging out
 
     Examples:
       | users | Action | Comment          | AuditFromStatus  | AuditToStatus | Reason | Domain |

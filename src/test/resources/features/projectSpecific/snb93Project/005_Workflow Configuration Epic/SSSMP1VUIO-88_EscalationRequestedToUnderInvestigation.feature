@@ -44,6 +44,7 @@ Feature: SSSMP1VUIO-88-Action Escalation Requested change status from 'Under Inv
     Then I assert that following to status: "<AuditToStatus>" is present on Alert Audit Log page
     Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
     Then I assert that following domain: "<Domain>" is present on Alert Audit Log page
+    Then I am logging out
 
 
     Examples:

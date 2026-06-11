@@ -1,4 +1,4 @@
-#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-610 -Dheadless=false
+bet#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-610 -Dheadless=false
 
 
 
@@ -27,6 +27,7 @@ Feature: SSSMP1VUIO-610-Restrict Compliance user from executing action on non Co
     #Checking Investigator wizard screen
     And I select key action type: "<Action>"
     And I assert that Error message "SNB_Msg1 - You do not have permission to execute the action on this alert" is visible on Alert Details Page
+    Then I am logging out
 
 
     Examples:
@@ -67,6 +68,7 @@ Feature: SSSMP1VUIO-610-Restrict Compliance user from executing action on non Co
     And I assert that Error message "SNB_Msg1 - You do not have permission to execute the action on this alert" is visible on Alert Details Page
     And I select key action type: "Request Information"
     And I assert that Error message "SNB_Msg1 - You do not have permission to execute the action on this alert" is visible on Alert Details Page
+    Then I am logging out
 
 
     Examples:
@@ -115,6 +117,7 @@ Feature: SSSMP1VUIO-610-Restrict Compliance user from executing action on non Co
     #Verify if Compliance Investigator cannot perform anything from Information Requested
     And I select key action type: "No Response"
     And I assert that Error message "SNB_Msg1 - You do not have permission to execute the action on this alert" is visible on Alert Details Page
+    Then I am logging out
 
     Examples:
       | Domain             | Group                                 |
@@ -178,6 +181,7 @@ Feature: SSSMP1VUIO-610-Restrict Compliance user from executing action on non Co
     And I assert that Error message "SNB_Msg1 - You do not have permission to execute the action on this alert" is visible on Alert Details Page
     And I select key action type: "Request Information"
     And I assert that Error message "SNB_Msg1 - You do not have permission to execute the action on this alert" is visible on Alert Details Page
+    Then I am logging out
 
     Examples:
       | Domain             | Group                                 |
@@ -221,6 +225,7 @@ Feature: SSSMP1VUIO-610-Restrict Compliance user from executing action on non Co
     And I assert that Error message "SNB_Msg1 - You do not have permission to execute the action on this alert" is visible on Alert Details Page
     And I select key action type: "Investigation Required"
     And I assert that Error message "SNB_Msg1 - You do not have permission to execute the action on this alert" is visible on Alert Details Page
+    Then I am logging out
 
     Examples:
       | Domain             | Group1                                 |  Action1             |  Group2                                  | Status                  | Action2   |

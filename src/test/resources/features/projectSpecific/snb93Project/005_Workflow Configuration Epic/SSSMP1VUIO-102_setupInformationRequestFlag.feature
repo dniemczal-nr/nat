@@ -63,6 +63,7 @@ Feature: SSSMP1VUIO-102 Setup Information Request Flag
       | Alert ID               | remembered |
       | Information Requested? | No         |
     And I assert that I can not go to Alert Details Page by clicking Alert Identifier
+    Then I am logging out
 
     Examples:
       | users | Action | snbInformationRequestedFlag | Action1             |

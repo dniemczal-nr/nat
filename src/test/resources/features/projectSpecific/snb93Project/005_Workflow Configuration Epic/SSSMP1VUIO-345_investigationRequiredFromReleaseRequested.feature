@@ -58,6 +58,7 @@ Feature: SSSMP1VUIO-345-Action Investigation Required change status from 'Releas
     #User verification
     And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
     And I see value: "System User" in field: "pairRight fieldspan_WLM_AlertDetails_AssignedTo"
+    Then I am logging out
 
     Examples:
       | users | Action                 | Comment          | AuditFromStatus   | AuditToStatus       | Reason                           | Domain             |

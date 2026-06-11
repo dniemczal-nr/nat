@@ -36,6 +36,7 @@ Feature: SSSMP1VUIO-1030-Email body test for SSU alert will have no auto-populat
     And I assert that I can see any element with the following field names and values
       | field        | value |
       | MESSAGE_BODY |       |
+    Then I am logging out
 
     Examples:
       | users |
@@ -93,6 +94,7 @@ Feature: SSSMP1VUIO-1030-Email body test for SSU alert will have no auto-populat
     And I assert that I can see any element with the following field names and values
       | field        | value |
       | MESSAGE_BODY |       |
+    Then I am logging out
 
     Examples:
       | users |

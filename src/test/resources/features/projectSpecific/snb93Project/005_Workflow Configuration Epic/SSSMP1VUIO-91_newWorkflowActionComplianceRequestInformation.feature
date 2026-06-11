@@ -81,6 +81,7 @@ Feature: SSSMP1VUIO-91 New action: Compliance Request Information (From Complian
     #Send Email verification
     When I click element by id: "WLM_AddEmail_EimInttab"
     Then I assert that I can see the element in email preview "From: System UserTo:"
+    Then I am logging out
 
     Examples:
       | users | Action                         | Comment          | AuditFromStatus         | AuditToStatus         | Reason                           | Domain     |

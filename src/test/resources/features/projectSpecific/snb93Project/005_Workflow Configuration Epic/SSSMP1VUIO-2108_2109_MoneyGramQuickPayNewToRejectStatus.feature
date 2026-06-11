@@ -85,6 +85,7 @@ Feature: SSSMP1VUIO-2108_2109_2766 Testing - Workflow - MoneyGram & QuickPay & N
     And I assert that following domain: "AML" is present on Alert Audit Log page
     Then I clear the message queue "QPMG.OUT.2"
     Then I clear the message queue "NUSUK.OUT.2"
+    Then I am logging out
     Examples:
       | users     | username | comment              | name            | dataSource     |
       | admin     | %System% | Test SSSMP1VUIO-2108 | System User     |  QuickPay      |
@@ -180,6 +181,7 @@ Feature: SSSMP1VUIO-2108_2109_2766 Testing - Workflow - MoneyGram & QuickPay & N
     And I assert that following domain: "AML" is present on Alert Audit Log page
     Then I clear the message queue "QPMG.OUT.2"
     Then I clear the message queue "NUSUK.OUT.2"
+    Then I am logging out
     Examples:
       | users     | username | comment              | name            | dataSource    |
       | admin     | %System% | Test SSSMP1VUIO-2108 | System User     |  QuickPay     |
@@ -275,6 +277,7 @@ Feature: SSSMP1VUIO-2108_2109_2766 Testing - Workflow - MoneyGram & QuickPay & N
     And I assert that following domain: "AML" is present on Alert Audit Log page
     Then I clear the message queue "QPMG.OUT.2"
     Then I clear the message queue "NUSUK.OUT.2"
+    Then I am logging out
     Examples:
       | users     | username | comment              | name            | dataSource     |
       | admin     | %System% | Test SSSMP1VUIO-2108 | System User     |  QuickPay      |
@@ -343,6 +346,7 @@ Feature: SSSMP1VUIO-2108_2109_2766 Testing - Workflow - MoneyGram & QuickPay & N
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     Then I clear the message queue "QPMG.OUT.2"
     Then I clear the message queue "NUSUK.OUT.2"
+    Then I am logging out
     Examples:
       | users     | username | comment              | name            | dataSource     |
       | admin     | %System% | Test SSSMP1VUIO-2108 | System User     |  QuickPay      |
@@ -438,6 +442,7 @@ Feature: SSSMP1VUIO-2108_2109_2766 Testing - Workflow - MoneyGram & QuickPay & N
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     Then I clear the message queue "QPMG.OUT.2"
     Then I clear the message queue "NUSUK.OUT.2"
+    Then I am logging out
     Examples:
       | users     | username | comment              | name            | dataSource     |
       | admin     | %System% | Test SSSMP1VUIO-2108 | System User     |  QuickPay      |
@@ -533,6 +538,7 @@ Feature: SSSMP1VUIO-2108_2109_2766 Testing - Workflow - MoneyGram & QuickPay & N
     And I assert that following domain: "Payment Operations" is present on Alert Audit Log page
     Then I clear the message queue "QPMG.OUT.2"
     Then I clear the message queue "NUSUK.OUT.2"
+    Then I am logging out
     Examples:
       | users     | username | comment              | name            | dataSource     |
       | admin     | %System% | Test SSSMP1VUIO-2108 | System User     |  QuickPay      |
@@ -627,6 +633,7 @@ Feature: SSSMP1VUIO-2108_2109_2766 Testing - Workflow - MoneyGram & QuickPay & N
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
     Then I clear the message queue "QPMG.OUT.2"
     Then I clear the message queue "NUSUK.OUT.2"
+    Then I am logging out
     Examples:
       | users     | username | comment              | name            | dataSource     |
       | admin     | %System% | Test SSSMP1VUIO-2108 | System User     |  QuickPay      |
@@ -750,6 +757,7 @@ Feature: SSSMP1VUIO-2108_2109_2766 Testing - Workflow - MoneyGram & QuickPay & N
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
     Then I clear the message queue "QPMG.OUT.2"
     Then I clear the message queue "NUSUK.OUT.2"
+    Then I am logging out
     Examples:
       | users     | username | comment              | name            | dataSource     |
       | admin     | %System% | Test SSSMP1VUIO-2108 | System User     |  QuickPay      |
@@ -873,6 +881,7 @@ Feature: SSSMP1VUIO-2108_2109_2766 Testing - Workflow - MoneyGram & QuickPay & N
     And I assert that following domain: "Compliance" is present on Alert Audit Log page
     Then I clear the message queue "QPMG.OUT.2"
     Then I clear the message queue "NUSUK.OUT.2"
+    Then I am logging out
     Examples:
       | users     | username | comment              | name            | dataSource     |
       | admin     | %System% | Test SSSMP1VUIO-2108 | System User     |  QuickPay      |

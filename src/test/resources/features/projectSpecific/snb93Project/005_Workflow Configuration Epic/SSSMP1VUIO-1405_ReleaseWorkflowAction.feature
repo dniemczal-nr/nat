@@ -57,6 +57,7 @@
      And I click button with label: "Confirm"
      And I assert that Alert status is "Released"
      And I confirm there is no second response on queue "SNB.FROM.NETREVEAL.1"
+     Then I am logging out
 
      Examples:
        | users |
@@ -98,6 +99,7 @@
      And I assert that Alert status is "Released"
      And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
      Then I save the response to file "testFiles/MxMessages/1405secondResponse2.xml.out"
+     Then I am logging out
 
      Examples:
        | users |

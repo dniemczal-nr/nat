@@ -44,6 +44,7 @@ Feature: SSSMP1VUIO-337-The alert status is updated to 'Under Investigation' aft
     Then I assert that following from status: "<AuditFromStatus>" is present on Alert Audit Log page
     Then I assert that following to status: "<AuditToStatus>" is present on Alert Audit Log page
     And I assert that following domain: "<Domain>" is present on Alert Audit Log page
+    Then I am logging out
 
     Examples:
       | users | Action | Status1             | Reason                           | AuditFromStatus | AuditToStatus       | Domain             |
@@ -83,6 +84,7 @@ Feature: SSSMP1VUIO-337-The alert status is updated to 'Under Investigation' aft
     Then I assert that following from status: "<AuditFromStatus>" is present on Alert Audit Log page
     Then I assert that following to status: "<AuditToStatus>" is present on Alert Audit Log page
     And I assert that following domain: "<Domain>" is present on Alert Audit Log page
+    Then I am logging out
 
     Examples:
       | users | Action | Status1             | Reason                    | AuditFromStatus     | AuditToStatus       | Domain             |
