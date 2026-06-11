@@ -53,6 +53,7 @@ Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapp
     And I search and select for "%System User%" user in "AML Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Workflow completion success message is visible on Alert Details Page
+    Then I am logging out
 
     Examples:
       | users |
@@ -81,6 +82,7 @@ Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapp
     And I see value: "Creditor Name" in column: "Beneficiary Name" in row: "1" in section name: "My Alerts"
     And I see value: "CR89370400440532013000" in column: "Beneficiary Account Number" in row: "1" in section name: "My Alerts"
     And I see value: "Open" in column: "Transaction Status" in row: "1" in section name: "My Alerts"
+    Then I am logging out
 
     Examples:
       | users |
@@ -147,6 +149,7 @@ Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapp
     And I filter results by "Realtime Message ID" column with "PACS008_MAPRESULT_1_00109" value
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I see value: "Failed" in column: "Transaction Status" in row: "1" in section name: "Matching Alerts"
+    Then I am logging out
 
     Examples:
       | users |
@@ -207,6 +210,7 @@ Feature: SSSMP1VUIO-765-Ensure Pacs008 matching result fields are added and mapp
     And I filter results by "Realtime Message ID" column with "PACS008_MAPRESULT_1_00109" value
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I see value: "Passed" in column: "Transaction Status" in row: "1" in section name: "Matching Alerts"
+    Then I am logging out
 
     Examples:
       | users |

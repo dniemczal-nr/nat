@@ -124,6 +124,7 @@ Feature: SSSMP1VUIO-2093-Verify User Productivity Command and Control Report
       | sys_cc_report_detailed_view_section_sort3 |
       | sys_cc_report_detailed_view_section_sort4 |
       | sys_cc_report_detailed_view_section_sort5 |
+    Then I am logging out
 
         Examples:
             | users |

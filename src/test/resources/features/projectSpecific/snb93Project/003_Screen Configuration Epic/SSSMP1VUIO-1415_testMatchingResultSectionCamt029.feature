@@ -54,6 +54,7 @@ Feature: SSSMP1VUIO-1415-Ensure Camt 029 details alert in mathcing result sectio
     And I search and select for "%System User%" user in "AML Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Workflow completion success message is visible on Alert Details Page
+    Then I am logging out
 
     Examples:
       | users |
@@ -84,6 +85,7 @@ Feature: SSSMP1VUIO-1415-Ensure Camt 029 details alert in mathcing result sectio
     And I do not see any value in column name: "Beneficiary Account Number" in section: "My Alerts"
     And I see value: "AMLSrCustNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN" in column: "Beneficiary Name" in row: "1" in section name: "My Alerts"
     And I see value: "Open" in column: "Transaction Status" in row: "1" in section name: "My Alerts"
+    Then I am logging out
 
     Examples:
       | users |

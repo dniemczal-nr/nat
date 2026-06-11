@@ -39,6 +39,7 @@ Feature: SSSMP1VUIO-1634-Test to ensure that the fields are autopoulated correct
     And I see value: "" in column: "DATE_ADDED_TO_WATCHLIST" in row: "1" in section name: "Enter Data"
     And I see value: "Asia Pacific" in column: "ORGANISATION" in row: "1" in section name: "Enter Data"
     And I see value: "<SenderID>" in column: "SENDER_ID" in row: "1" in section name: "Enter Data"
+    Then I am logging out
 
     Examples:
       | MessageID                 | RecipientFullName                                                                      | SenderID  |
@@ -71,6 +72,7 @@ Feature: SSSMP1VUIO-1634-Test to ensure that the fields are autopoulated correct
     And I see value: "" in column: "WC_UPDATED" in row: "1" in section name: "Enter Data"
     And I see value: "" in column: "DATE_ADDED_TO_WATCHLIST" in row: "1" in section name: "Enter Data"
     And I see value: "<SenderID>" in column: "SENDER_ID" in row: "1" in section name: "Enter Data"
+    Then I am logging out
 
     Examples:
       | MessageID                 | RecipientFullName                                                                      | SenderID  |

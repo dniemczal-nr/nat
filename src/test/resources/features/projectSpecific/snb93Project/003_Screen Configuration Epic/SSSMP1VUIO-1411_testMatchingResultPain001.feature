@@ -54,6 +54,7 @@ Feature: SSSMP1VUIO-1411-Ensure Pain 001 matching result are added and mapped co
     And I search and select for "%System User%" user in "AML Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Workflow completion success message is visible on Alert Details Page
+    Then I am logging out
 
     Examples:
       | users |
@@ -80,6 +81,7 @@ Feature: SSSMP1VUIO-1411-Ensure Pain 001 matching result are added and mapped co
     And I see value: "DE21500105170123456789" in column: "Remitter Account Number" in row: "1" in section name: "My Alerts"
     And I see value: "AMLSrCustNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN" in column: "Beneficiary Name" in row: "1" in section name: "My Alerts"
     And I see value: "CR89370400440532013000" in column: "Beneficiary Account Number" in row: "1" in section name: "My Alerts"
+    Then I am logging out
 
     Examples:
       | users |

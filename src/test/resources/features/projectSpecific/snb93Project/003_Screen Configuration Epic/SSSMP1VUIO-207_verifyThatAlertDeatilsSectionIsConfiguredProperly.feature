@@ -50,6 +50,7 @@ Feature: SSSMP1VUIO-207-Verify that Alert Details section is configured properly
     And I assert that I cannot see any element with the following texts
       | Case key |
       | Case ID  |
+    Then I am logging out
 
     Examples:
 

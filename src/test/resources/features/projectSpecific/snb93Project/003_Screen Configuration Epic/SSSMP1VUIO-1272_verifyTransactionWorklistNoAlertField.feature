@@ -26,6 +26,7 @@ Feature: SSSMP1VUIO-1272-Verify No of alerts Fields on Transaction worklist scre
       | field               | value                |
       | No. of Alerts       | Alert(s) 1           |
     And I open first Alert on Transaction Worklist Page
+    Then I am logging out
 
     Examples:
       | users |

@@ -33,6 +33,7 @@ Feature: SSSMP1VUIO-361 Ensure Status dropdown on Search alert screens (Group Wo
     And I select value: "Compliance Confirmation" from dropdown list with name: "STATUS_ID"
     And I select value: "Escalation Requested" from dropdown list with name: "STATUS_ID"
     And I select value: "Under Investigation" from dropdown list with name: "STATUS_ID"
+    Then I am logging out
 
     Examples:
       | users |

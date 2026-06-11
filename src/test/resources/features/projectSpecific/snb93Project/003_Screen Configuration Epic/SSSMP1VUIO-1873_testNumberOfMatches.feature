@@ -32,4 +32,5 @@ Feature: SSSMP1VUIO-1873 Receive a SWIFT Message then make a search first on All
     Then I assert that I can see any element with the following texts
       | Number of Matches             |
     #And I see value: "3" in field: "pairRight fieldspan_SNB_WLM_AlertDetails_NumOfMatches"
+    Then I am logging out
 

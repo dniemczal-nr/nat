@@ -61,6 +61,7 @@ Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
     And I assert that Alert status is "Information Requested"
+    Then I am logging out
 
     Examples:
       | users | alerts |
@@ -116,6 +117,7 @@ Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
     And I assert that Alert status is "Information Requested"
+    Then I am logging out
 
     Examples:
       | users | alerts |
@@ -183,6 +185,7 @@ Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-
       | Payment Operations Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "Under Investigation"
+    Then I am logging out
 
 
     Examples:
@@ -238,6 +241,7 @@ Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
     And I assert that Alert status is "Information Requested"
+    Then I am logging out
 
     Examples:
       | users | alerts |

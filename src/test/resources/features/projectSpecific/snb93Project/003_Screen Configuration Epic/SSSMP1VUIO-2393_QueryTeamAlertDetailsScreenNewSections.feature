@@ -27,6 +27,7 @@ Feature: SSSMP1VUIO-2393-Verify Message section in Query Team Alert Details scre
     And I see section with name: "<SectionType>"
     Then I verify CSS class "platformHighlighted" on field "<HitField>" in container "<sectionType>" is not present
     Then I verify CSS class "platformHighlighted" on field "<noHitField>" in container "<sectionType>" is not present
+    Then I am logging out
 
     Examples:
       | DataSource         | SectionType            | svnFile                          | HitField                                                                                                 | noHitField               | sectionType                       |
@@ -56,6 +57,7 @@ Feature: SSSMP1VUIO-2393-Verify Message section in Query Team Alert Details scre
     And I see section with name: "<SectionType>"
     Then I verify CSS class "platformHighlighted" on field "<HitField>" in container "<sectionType>" is not present
     Then I verify CSS class "platformHighlighted" on field "<noHitField>" in container "<sectionType>" is not present
+    Then I am logging out
 
     Examples:
       | DataSource   | SectionType         | svnFile                    | HitField     | noHitField      | sectionType                    |

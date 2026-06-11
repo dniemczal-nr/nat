@@ -68,6 +68,7 @@ Feature: SSSMP1VUIO-1403/1762 SWIFT/SARIE Message verify if required field are g
       | Requester Name                  | <Requester Name>                  |
       | Receiver Name                   | <Receiver Name>                   |
     And I select the first not locked Wlm Alert on the All Alerts Page
+    Then I am logging out
 #
 #
     Examples:
@@ -111,6 +112,7 @@ Feature: SSSMP1VUIO-1403/1762 SWIFT/SARIE Message verify if required field are g
       | Amount                        | <Amount>                   |
       | Currency                      | <Currency>                 |
       | I/O                           | <Direction>                |
+    Then I am logging out
 
     Examples:
       | XML Message                           | Message ID              | Transaction Reference 20 | Transaction Reference 21 | Value Date | Direction | Receiver BIC | Sender BIC | Amount       | Currency | Requester Name | Receiver Name | Requester Account Number      | Receiver Account Number      |
