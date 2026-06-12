@@ -14,6 +14,7 @@ import java.net.http.HttpResponse;
 import java.util.*;
 import java.util.regex.Pattern;
 import java.util.regex.Matcher;
+import java.math.BigInteger;
 
 public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
 
@@ -103,12 +104,30 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         try (BufferedReader reader = new BufferedReader(new FileReader(xmlMessagesFileName))) {
             Map<String, Map<String, String>> responseInfo = new HashMap<>();
             String line;
+            int messageCounter = 0;
             while ((line = reader.readLine()) != null && !line.equals("")) {
+                messageCounter++;
+                System.out.println("[DEBUG][RT][SEND][" + messageCounter + "] payload=" + line);
+
                 String responseBody = sendRequestToProcessRtMessage(line);
+                System.out.println("[DEBUG][RT][RECV][" + messageCounter + "] response=" + responseBody);
+
                 String messageId = testDataHandler.getElementTextFromXmlByXpath(line, "//Message/Id");
-                responseInfo.put(messageId, getRtMessageProcessInfoFromResponseBody(responseBody));
-                scenarioDataContainer.putValue("alertId", getRtMessageAlertIdInfoFromResponseBody(responseBody));
-                System.out.println(getRtMessageProcessInfoFromResponseBody(responseBody));
+                Map<String, String> processInfo = getRtMessageProcessInfoFromResponseBody(responseBody);
+                responseInfo.put(messageId, processInfo);
+
+                String alertId = getRtMessageAlertIdInfoFromResponseBody(responseBody);
+                scenarioDataContainer.putValue("alertId", alertId);
+
+                boolean isResponseProper = responseBody != null
+                        && !responseBody.isBlank()
+                        && processInfo.get("messageResult") != null
+                        && !processInfo.get("messageResult").isBlank();
+
+                System.out.println("[DEBUG][RT][CHECK][" + messageCounter + "] messageId=" + messageId
+                        + ", alertId=" + alertId
+                        + ", messageResult=" + processInfo.get("messageResult")
+                        + ", proper=" + isResponseProper);
             }
             scenarioDataContainer.putMapOfMaps("responseInfo", responseInfo);
             Thread.sleep(200);
@@ -187,71 +206,138 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         }
     }
 
+    private static final Pattern ITERATION_SUFFIX_PATTERN = Pattern.compile("(?<=[_-])\\d+$");
+
     public void modifyXML(String filePath) throws Exception {
-        BufferedReader reader = new BufferedReader(new FileReader(filePath));
-        String line = reader.readLine();
-        reader.close();
+        modifyXML(filePath, true);
+    }
+
+    public void modifyXML(String filePath, boolean softMode) throws Exception {
+        String line;
+        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+            line = reader.readLine();
+        }
 
         if (line == null || line.isEmpty()) {
             return;
         }
 
-        line = line.replace("\\", "\\\\");
-        String tempLine = line;
+        String tempLine = line.replace("\\", "\\\\");
 
-        // 1) <Id>...</Id> : CUST_QA_5033_01 -> CUST_QA_5033_02
-        String idStart = "<Id>";
-        String idEnd = "</Id>";
-        String messageId = findSubstringBetween(tempLine, idStart, idEnd);
-        if (messageId != null) {
-            String updatedMessageId = incrementTrailingNumberAfterSeparator(messageId);
-            tempLine = tempLine.replace(messageId, updatedMessageId);
-            scenarioDataContainer.putValue("messageId", updatedMessageId);
-            System.out.println("Updated messageId: " + updatedMessageId);
+        LinkedHashMap<String, String> presentTagValues = new LinkedHashMap<>();
+        List<String> supportedTags = Arrays.asList(
+                "Id",
+                "CustomerSourceUniqueId",
+                "CustomerSourceRefId",
+                "CustomerSourceUniqueId1",
+                "CustomerSourceUniqueId2",
+                "parentID");
+
+        for (String tag : supportedTags) {
+            String value = findSubstringBetween(tempLine, "<" + tag + ">", "</" + tag + ">");
+            if (value != null) {
+                presentTagValues.put(tag, value);
+            }
         }
 
-        // 2) <CustomerSourceUniqueId>...</CustomerSourceUniqueId>
-        String custStart = "<CustomerSourceUniqueId>";
-        String custEnd = "</CustomerSourceUniqueId>";
-        String customerId = findSubstringBetween(tempLine, custStart, custEnd);
-        if (customerId != null) {
-            String updatedCustomerId = incrementTrailingNumberAfterSeparator(customerId);
-            tempLine = tempLine.replace(customerId, updatedCustomerId);
-            scenarioDataContainer.putValue("customerId", updatedCustomerId);
-            System.out.println("Updated customerId: " + updatedCustomerId);
+        String messageId = presentTagValues.get("Id");
+        if (messageId == null) {
+            if (softMode) {
+                System.out.println("[WARN][modifyXML] Missing required <Id> in file: "
+                        + filePath + ". Skipping update.");
+                return;
+            }
+            throw new IllegalArgumentException("Tag <Id> is required in file: " + filePath);
         }
 
-        // 3) <CustomerSourceRefId>...</CustomerSourceRefId>
-        String refStart = "<CustomerSourceRefId>";
-        String refEnd = "</CustomerSourceRefId>";
-        String customerRefId = findSubstringBetween(tempLine, refStart, refEnd);
-        if (customerRefId != null) {
-            String updatedCustomerRefId = incrementTrailingNumberAfterSeparator(customerRefId);
-            tempLine = tempLine.replace(customerRefId, updatedCustomerRefId);
-            scenarioDataContainer.putValue("customerRefId", updatedCustomerRefId);
-            System.out.println("Updated customerRefId: " + updatedCustomerRefId);
+        String baseIteration = extractTrailingIteration(messageId);
+        if (baseIteration == null) {
+            if (softMode) {
+                System.out.println("[WARN][modifyXML] <Id> has no iteration suffix in file: " + filePath
+                        + ". Value=" + messageId + ". Skipping update.");
+                return;
+            }
+            throw new IllegalArgumentException("Tag <Id> has no iteration suffix after '_' or '-': " + messageId);
+        }
+
+        LinkedHashMap<String, String> tagsToUpdate = new LinkedHashMap<>();
+        for (Map.Entry<String, String> entry : presentTagValues.entrySet()) {
+            String currentIteration = extractTrailingIteration(entry.getValue());
+            if (currentIteration == null) {
+                if (softMode) {
+                    System.out.println("[WARN][modifyXML] Tag <" + entry.getKey()
+                            + "> has no iteration suffix, leaving unchanged. Value=" + entry.getValue());
+                    continue;
+                }
+                throw new IllegalArgumentException("Tag <" + entry.getKey()
+                        + "> has no iteration suffix after '_' or '-': " + entry.getValue());
+            }
+            if (!baseIteration.equals(currentIteration)) {
+                if (softMode) {
+                    System.out.println("[WARN][modifyXML] Iteration mismatch in file " + filePath + ": <Id>="
+                            + baseIteration + ", <" + entry.getKey() + ">=" + currentIteration
+                            + ". Tag will be aligned to next Id iteration.");
+                } else {
+                    throw new IllegalArgumentException("Iteration mismatch in file " + filePath + ": <Id>="
+                            + baseIteration + ", <" + entry.getKey() + ">=" + currentIteration);
+                }
+            }
+
+            tagsToUpdate.put(entry.getKey(), entry.getValue());
+        }
+
+        String nextIteration = incrementIteration(baseIteration);
+        LinkedHashMap<String, String> updatedTagValues = new LinkedHashMap<>();
+
+        for (Map.Entry<String, String> entry : tagsToUpdate.entrySet()) {
+            String updatedValue = replaceTrailingIteration(entry.getValue(), nextIteration);
+            tempLine = tempLine.replace(entry.getValue(), updatedValue);
+            updatedTagValues.put(entry.getKey(), updatedValue);
+            System.out.println("Updated " + entry.getKey() + ": " + updatedValue);
+        }
+
+        if (updatedTagValues.containsKey("Id")) {
+            scenarioDataContainer.putValue("messageId", updatedTagValues.get("Id"));
+        }
+        if (updatedTagValues.containsKey("CustomerSourceUniqueId")) {
+            scenarioDataContainer.putValue("customerId", updatedTagValues.get("CustomerSourceUniqueId"));
+        }
+        if (updatedTagValues.containsKey("CustomerSourceRefId")) {
+            scenarioDataContainer.putValue("customerRefId", updatedTagValues.get("CustomerSourceRefId"));
+        }
+        if (updatedTagValues.containsKey("CustomerSourceUniqueId1")) {
+            scenarioDataContainer.putValue("CustomerSourceUniqueId1", updatedTagValues.get("CustomerSourceUniqueId1"));
+        }
+        if (updatedTagValues.containsKey("CustomerSourceUniqueId2")) {
+            scenarioDataContainer.putValue("CustomerSourceUniqueId2", updatedTagValues.get("CustomerSourceUniqueId2"));
+        }
+        if (updatedTagValues.containsKey("parentID")) {
+            scenarioDataContainer.putValue("parentID", updatedTagValues.get("parentID"));
         }
 
         updateFile(filePath, tempLine);
     }
 
-    private static String incrementTrailingNumberAfterSeparator(String value) {
+    private static String extractTrailingIteration(String value) {
         if (value == null) {
             return null;
         }
 
-        Pattern pattern = Pattern.compile("(?<=_|-)\\d+$");
-        Matcher matcher = pattern.matcher(value);
+        Matcher matcher = ITERATION_SUFFIX_PATTERN.matcher(value);
+        return matcher.find() ? matcher.group() : null;
+    }
 
-        if (!matcher.find()) {
+    private static String replaceTrailingIteration(String value, String newIteration) {
+        if (value == null || newIteration == null) {
             return value;
         }
 
-        String originalNumbers = matcher.group();
-        String updatedNumbers = String.format("%0" + originalNumbers.length() + "d",
-                Integer.parseInt(originalNumbers) + 1);
+        return value.replaceFirst("(?<=[_-])\\d+$", newIteration);
+    }
 
-        return value.replaceFirst("(?<=_|-)\\d+$", updatedNumbers);
+    private static String incrementIteration(String currentIteration) {
+        BigInteger nextNumber = new BigInteger(currentIteration).add(BigInteger.ONE);
+        return String.format("%0" + currentIteration.length() + "d", nextNumber);
     }
 
     public void sendTempXML(String filePath, String tag, String content) throws Exception {
@@ -308,4 +394,3 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         }
     }
 }
-
