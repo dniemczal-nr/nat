@@ -6,7 +6,7 @@ Feature: Verify single action workflow for Retro TM alert
   Background:
     Given I open NetReveal Environment
 
-  @Outline_RtmSingleA
+  @Outline_RtmMassA
   Scenario Outline: Scenario Outline: <Jira Id> Verify Retro Transaction Monitoring alert workflow action "<keyAction>" from status "<fromStatus>" to status "<toStatus>"
     Given I log into NetReveal as "<user>"
     And I am on Main Menu
