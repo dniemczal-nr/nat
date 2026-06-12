@@ -3394,7 +3394,7 @@ public class GroupWorkStepDefs {
         iSelectKeyActionOnAlertDetailsPageForCdd("AMLQ Upload");
         alertDetailsManualPage.uploadOnboardingPdfFile();
         throw new SkipException("Skipping the rest of the steps as file upload functionality is not working in test environment");
-      //  alertDetailsManualPage.clickSave();
+        //  alertDetailsManualPage.clickSave();
     }
 
     @And("I wait for the alert until status become {string} on all alerts search page")
