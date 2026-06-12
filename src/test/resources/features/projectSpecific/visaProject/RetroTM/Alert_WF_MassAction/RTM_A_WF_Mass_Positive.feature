@@ -1,7 +1,7 @@
 #mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@Visa_Regression @Visa_WFA_RTM @Visa_WFA_SINGLE @Visa_RTM @Visa_RTM_Alert_SingleAction @Visa_Workflows
-Feature: Verify single action workflow for Retro TM alert
+@Visa_Regression @Visa_WFA_RTM @Visa_WFA_MASS @Visa_RTM @Visa_RTM_Alert_MassAction @Visa_Workflows
+Feature: Verify mass action workflow for Retro TM alert
 
   Background:
     Given I open NetReveal Environment
