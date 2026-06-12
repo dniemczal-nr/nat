@@ -111,6 +111,7 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
                 System.out.println(getRtMessageProcessInfoFromResponseBody(responseBody));
             }
             scenarioDataContainer.putMapOfMaps("responseInfo", responseInfo);
+            Thread.sleep(200);
         } catch (IOException e) {
             e.printStackTrace();
         }
