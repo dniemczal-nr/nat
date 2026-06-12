@@ -1,12 +1,12 @@
 #mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@Visa_Regression @Visa_WFA_RTM @Visa_WFA_SINGLE @Visa_RTM @Visa_RTM_Alert_SingleAction @Visa_Workflows
+@Visa_Regression @Visa_WFA_RTM @Visa_WFA_SINGLE @Visa_RTM @Visa_RTM_Alert_SingleAction @Visa_Workflows @Visa_RTM_Alert_SingleAction_Negative
 Feature: Verify negative scenarios for single action workflow for Retro TM alert
 
   Background:
     Given I open NetReveal Environment
 
-  @Outline_RtmSingleA
+  @Outline_RtmSingleNegativeA
   Scenario Outline: <Jira Id> Verify Retro Transaction Monitoring alert workflow action "<keyAction>" from status "<fromStatus>" to status "<keyAction>" is not allowed for <user> user
     Given I log into NetReveal as "<user>"
     And I am on Main Menu

@@ -1,6 +1,7 @@
 package com.netreveal.pages.menuItems.groupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.pages.AllAlerts;
 import com.util.DateUtil;
@@ -8,7 +9,13 @@ import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
+import org.testng.asserts.SoftAssert;
 
+import java.time.Duration;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -1289,6 +1296,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         WebElement alertStatus = driver.findElement(By.xpath(xPath));
     }
 
+    public void validateSpecificAlertIdFieldInTable(String xPath) {
+        waits.waitForElementVisibility(By.xpath(xPath), 10);
+        WebElement field = driver.findElement(By.xpath(xPath));
+    }
+
     public void clickMenuToSelectAppropriateMassAction(String Organization, String AlertType) {
         String mAction1id = "";
         String mAction2id = "";
@@ -1304,6 +1316,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         break;
                     case "FRAUD - PAYMENT":
                         mAction2id = "EIM_AlertsSearchResultsVISA_WLM_MassActionWorkflowPFVISA_WLM_B2BC_MassActionWorkflows30_spanicon";
+                        break;
+                    case "B2BC TRANSACTION MONITORING":
+                        mAction2id = "EIM_AlertsSearchResultsVISA_B2BC_TM_MassActionWorkflowVISA_WLM_B2BC_MassActionWorkflows40_spanicon";
                         break;
                     default:
                         logger.info("\"" + AlertType + "\"" + " - NO SUCH ALERT TYPE IMPLEMENTED");
@@ -1696,6 +1711,56 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             driver.navigate().refresh();
             waits.waitForProcessingToFinish(processingTable);
             waits.waitForSeconds((int) (pollIntervalMs / 1000));
+        }
+    }
+
+    public void selectMultipleNonLockedCheckboxes(String noOfAlerts, String Status) {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> alertIds = new ArrayList<>();
+        scenarioDataContainer.putList("rtmAlertIds", alertIds);
+        int numberOfAlerts = Integer.parseInt(noOfAlerts);
+        int selectedAlerts = 0;
+        int rowIndex = 1;
+        List<WebElement> allCheckboxes = driver.findElements(By.xpath("//tr[.//td[contains(@class,'STATUS') and normalize-space(.)='" + Status + "'] and .//td[contains(@class,'ROW_LOCK') and not(img)]]/td[contains(@class,'ALERT_ID')]/preceding-sibling::td[input[@type='checkbox']]"));
+        if (allCheckboxes.size() < numberOfAlerts) {
+            throw new AssertionError("Not enough alerts available in status '" + status + "'. Required: " + numberOfAlerts + ", but found: " + allCheckboxes.size());
+        }
+        while (selectedAlerts < numberOfAlerts) {
+            String checkboxXpath = "(//tr[.//td[contains(@class,'STATUS') and normalize-space(.)='" + Status + "'] and .//td[contains(@class,'ROW_LOCK') and not(img)]]/td[contains(@class,'ALERT_ID')]/preceding-sibling::td[input[@type='checkbox']])[" + rowIndex + "]";
+            String alertIdXpath = "(//tr[.//td[contains(@class,'STATUS') and normalize-space(.)='" + Status + "'] and .//td[contains(@class,'ROW_LOCK') and not(img)]]/td[contains(@class,'ALERT_ID')])[" + rowIndex + "]";
+            if (utils.isElementPresent(By.xpath(checkboxXpath))) {
+                waits.waitForElementToBeClickableAndClick(By.xpath(checkboxXpath));
+                String alertId = driver.findElement(By.xpath(alertIdXpath)).getText();
+                alertIds.add(alertId);
+                selectedAlerts++;
+            }
+            rowIndex++;
+        }
+        System.out.println("rtmAlertIds content: " + scenarioDataContainer.getList("rtmAlertIds"));
+    }
+
+    public void iValidateClosedOnTimestampInGMTOnAllAlerts(String xPath) {
+        String actualClosedOn = driver.findElement(By.xpath(xPath)).getText().trim();
+        String timestamp = actualClosedOn.replace(" GMT+0000", "");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy, HH:mm:ss");
+        ZoneId gmtZone = ZoneId.of("GMT");
+        LocalDateTime actualLocalTime = LocalDateTime.parse(timestamp, formatter);
+        ZonedDateTime actualTimeGMT = actualLocalTime.atZone(gmtZone);
+        ZonedDateTime nowGMT = ZonedDateTime.now(gmtZone);
+        long diffInMinutes = Math.abs(Duration.between(actualTimeGMT, nowGMT).toMinutes());
+        SoftAssert softAssert = new SoftAssert();
+        softAssert.assertTrue(
+                diffInMinutes <= 2,
+                "Closed On time mismatch. Expected GMT now ±2 min, but was: " + timestamp
+        );
+        softAssert.assertAll();
+    }
+
+    public void iValidateAssignedToIsEmpty(String xPath) {
+        WebElement spanElement = driver.findElement(By.xpath(xPath));
+        String assignedTo = spanElement.getText().trim();
+        if (!assignedTo.isEmpty() && !"Assign to me".equals(assignedTo)) {
+            throw new AssertionError("Expected Assigned To to be empty or 'Assign to me', but was: " + assignedTo);
         }
     }
 }
