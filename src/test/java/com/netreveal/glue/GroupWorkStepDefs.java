@@ -20,7 +20,6 @@ import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
 import org.testng.Assert;
-import org.testng.SkipException;
 import org.testng.asserts.SoftAssert;
 
 import java.util.*;
