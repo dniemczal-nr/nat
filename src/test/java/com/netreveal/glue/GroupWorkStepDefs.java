@@ -3393,7 +3393,7 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         iSelectKeyActionOnAlertDetailsPageForCdd("AMLQ Upload");
         alertDetailsManualPage.uploadOnboardingPdfFile();
-        throw new SkipException("Skipping the rest of the steps as file upload functionality is not working in test environment");
+        Assert.assertEquals(false,true);
         //  alertDetailsManualPage.clickSave();
     }
 
