@@ -1,10 +1,10 @@
-@Positive_Scenario @Visa_Regression @WFA_SINGLE @Visa_Workflows @CDD_ONBOARDING_WORKFLOW
+@Positive_Scenario @Visa_Regression @CDD_ONBOARDING_WORKFLOW
 Feature: Verify cdd onboarding alert workflow
 
   Background:
     Given I open NetReveal Environment
 
-  @Outline_Cdd_A
+  @Outline_Cdd_A @122
   Scenario: Verify CDD onboarding alert workflow for Jira cases VSAML-4448, VSAML-4451, and VSAML-4452 using additional data table test cases
     When I log into NetReveal as "test_b2bc_cdd_m_02"
     And I am on Main Menu
@@ -61,6 +61,7 @@ Feature: Verify cdd onboarding alert workflow
       | VGSI AMLQ Review                         | VGSI AMLQ Pending with Client            | Clarifications sent to client                                  |
       | Ready                                    | VGSI AMLQ Review                         | AMLQ Review In Progress                                        |
 
+    @122
   @Outline_Cdd_B
   Scenario: Verify CDD onboarding alert workflow for Jira cases VSAML-4806 and additional data table test cases
     When I log into NetReveal as "test_b2bc_cdd_m_02"
@@ -252,6 +253,3 @@ Feature: Verify cdd onboarding alert workflow
     Then I verify that there is no key action is present for analyst mentioned in dataTable
       | keyAction             |
       | Bank Not AML Approved |
-
-
-

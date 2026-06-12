@@ -15,6 +15,8 @@ import com.netreveal.pages.other.SearchCasePage;
 import com.netreveal.support.*;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.*;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
 import org.testng.Assert;
@@ -22,6 +24,7 @@ import org.testng.asserts.SoftAssert;
 
 import java.util.*;
 import java.util.stream.Collectors;
+
 
 
 import static com.google.common.truth.Truth.assertThat;
@@ -47,6 +50,7 @@ public class GroupWorkStepDefs {
 
     private FintracStrHomePage fintracStrHomePage;
     private CreateAlertStepOnePage createAlertStepOnePage;
+    private final Logger logger = LogManager.getLogger(this);
 
     @When("I assign one of alerts to me on All Alerts screen")
     public void iAssignOneOfAlertsToMeOnAllAlertsScreen() {
@@ -3319,6 +3323,7 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         createAlertStepOnePage.clickOnBoardingSaveButton();
         alertDetailsManualPage.getAlertIdFromMainContent();
+        logger.info("Created CDD onboarding alert with id: {}", ScenarioDataContainer.getInstance().getValue("alertId"));
     }
 
     @When("I select key action {string} on Alert Details Page for cdd alert")
@@ -3342,13 +3347,14 @@ public class GroupWorkStepDefs {
     @When("I perform the different workflow action on cdd alert details page for the following status transition:")
     public void performWorkflowActions(DataTable dataTable) {
         List<Map<String, String>> transitions = dataTable.asMaps(String.class, String.class);
+        logger.info("Alert Id used to perform the workflow actions {}", ScenarioDataContainer.getInstance().getValue("alertId"));
         for (Map<String, String> row : transitions) {
             String fromStatus = row.get("fromStatus");
             String toStatus = row.get("toStatus");
             String isCommentReasonRequired = row.get("commentReasonRequired");
             iSelectKeyActionOnAlertDetailsPageForCdd(toStatus);
             iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreenIfRequired(isCommentReasonRequired,toStatus);
-
+            logger.info("Performed workflow action for status transition from {} to {}", fromStatus, toStatus);
         }
     }
 
@@ -3387,7 +3393,6 @@ public class GroupWorkStepDefs {
         iSelectKeyActionOnAlertDetailsPageForCdd("AMLQ Upload");
         alertDetailsManualPage.uploadOnboardingPdfFile();
         alertDetailsManualPage.clickSave();
-
     }
 
     @And("I wait for the alert until status become {string} on all alerts search page")
