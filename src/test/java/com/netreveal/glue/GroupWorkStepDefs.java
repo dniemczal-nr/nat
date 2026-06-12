@@ -3379,7 +3379,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("I perform the pdf upload action on cdd alert details page for the following status transition:")
-    public void performPdfUploadActions() {
+    public void performPdfUploadActions() throws InterruptedException {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         iSelectKeyActionOnAlertDetailsPageForCdd("AMLQ Upload");
         alertDetailsManualPage.uploadOnboardingPdfFile();

@@ -3679,15 +3679,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return allAuditRows;
     }
 
-    public void uploadOnboardingPdfFile() {
+    public void uploadOnboardingPdfFile() throws InterruptedException {
         String fileName = "VBC_AMLQ_GoodPDF_Editable.pdf";
         String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
         scenarioDataContainer.putValue("OnboardingComment", uniqueText);
-        File file = new File(Config.getOnboardingPDFFilesFolderPath() + File.separator + fileName);
         attachedDocumentComment.sendKeys(uniqueText);
-        WebElement dropArea = driver.findElement(By.xpath("//div[contains(@id,'drag')]"));
-        waits.waitForElementVisibility((By.xpath("//div[contains(@id,'drag')]")));
-        Utils.dropFileInDragAndDropField(file, dropArea, 0, 0);
+        WebElement fileInput = driver.findElement(By.xpath("//input[contains(@id, 'UploadPDF') and @type='file']"));
+        File file = new File("." + File.separator + "testFiles" + File.separator + "onboarding" + File.separator + "VBC_AMLQ_GoodPDF_Editable.pdf");
+        fileInput.sendKeys(file.getAbsolutePath());
+        Thread.sleep(1000);
     }
 
 }
