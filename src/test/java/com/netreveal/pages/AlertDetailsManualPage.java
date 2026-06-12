@@ -3684,6 +3684,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
         scenarioDataContainer.putValue("OnboardingComment", uniqueText);
         attachedDocumentComment.sendKeys(uniqueText);
+        Thread.sleep(1000);
         WebElement fileInput = driver.findElement(By.xpath("//input[contains(@id, 'UploadPDF') and @type='file']"));
         File file = new File("." + File.separator + "testFiles" + File.separator + "onboarding" + File.separator + "VBC_AMLQ_GoodPDF_Editable.pdf");
         fileInput.sendKeys(file.getAbsolutePath());
