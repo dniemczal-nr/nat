@@ -5,9 +5,6 @@
 @REYL_WORKFLOW_CDD_02
 
 Feature: CDD - 002 - Manual Creation of CDD Alert by User
-  TODOS:
-  
-  Ensure existance of retails and customers iwth relevant links!
 
   Background:
     Given I open NetReveal Environment

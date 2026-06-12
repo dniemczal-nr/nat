@@ -109,7 +109,7 @@ public class CddAlertStepDefs {
 
     @When("^I search and select a mandate by role \"([^\"]+)\" in Create Alert Step 3$")
     public void iSearchAndSelectMandateByRoleInStep3(String mandateRole) {
-        Map<String, String> roleIdMap = ScenarioDataContainer.getInstance().getMap("CDD02_BACKGROUND_ROLES");
+        Map<String, String> roleIdMap = ScenarioDataContainer.getInstance().getMap("WF_CDD02_CUSTOMERS");
         String mandateId = roleIdMap.get(mandateRole);
         if (mandateId == null) {
             throw new AssertionError("No mandate ID found in ScenarioDataContainer for role: " + mandateRole);
@@ -130,7 +130,7 @@ public class CddAlertStepDefs {
 
     @When("I select subject with role {string} in Create Alert Step 4")
     public void iSelectSubjectWithRoleInCreateAlertStep4(String customerRole) {
-        Map<String, String> roleIdMap = ScenarioDataContainer.getInstance().getMap("CDD02_BACKGROUND_ROLES");
+        Map<String, String> roleIdMap = ScenarioDataContainer.getInstance().getMap("WF_CDD02_CUSTOMERS");
         String customerId = roleIdMap.get(customerRole);
         createAlertStepFourPage = CreateAlertStepFourPage.initCreateAlertStepFourSubjectCustomerPage();
         createAlertStepFourPage.selectCustomer(customerId);

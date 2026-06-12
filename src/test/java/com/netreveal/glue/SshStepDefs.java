@@ -7,9 +7,13 @@ import com.util.Config;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.testng.Assert;
 
 public class SshStepDefs {
+
+    private static final Logger logger = LogManager.getLogger();
 
     private final Utils utils = new Utils();
     private final RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
@@ -216,13 +220,23 @@ public class SshStepDefs {
     @When("I wait for the acquisition to finish")
     public void iWaitForTheAcquisitionToFinish() {
         String acquisitionPath = Config.getAcquisitionWaitingFolderOnBatchServerPath();
+        logger.debug("Step waitForAcquisitionToFinish called. acquisitionPath='{}'", acquisitionPath);
         String command = """
-                while [ -d "%s" ] && [ "$(ls -A %s)" ]; do
+                elapsed=0
+                timeout=600
+                while [ -d "%s" ] && find "%s" -mindepth 1 -print -quit | grep -q .; do
+                  if [ "$elapsed" -ge "$timeout" ]; then
+                    echo "Timed out waiting for acquisition to finish. Waiting folder: %s"
+                    ls -la "%s" || true
+                    exit 1
+                  fi
                   echo "Waiting for acquisition to finish..."
                   sleep 5
+                  elapsed=$((elapsed + 5))
                 done
                 echo "Acquisition finished."
-                """.formatted(acquisitionPath, acquisitionPath);
-        remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
+                """.formatted(acquisitionPath, acquisitionPath, acquisitionPath, acquisitionPath);
+        String response = remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
+        logger.debug("Step waitForAcquisitionToFinish output: {}", response);
     }
 }

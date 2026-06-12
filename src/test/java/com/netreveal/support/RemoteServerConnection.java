@@ -65,6 +65,9 @@ public class RemoteServerConnection {
 
     public void putFileInRemoteDirectory(String sourceFilePath, String remoteDirectoryPath) {
         try {
+            logger.debug("Uploading file via SFTP. sourceFilePath='{}', remoteDirectoryPath='{}'",
+                    sourceFilePath,
+                    remoteDirectoryPath);
             sftpChannel.cd(remoteDirectoryPath);
             sftpChannel.put(sourceFilePath, remoteDirectoryPath);
             logger.info("Remote Server Connection: {}", "Put file in a remote directory - SUCCESS");
