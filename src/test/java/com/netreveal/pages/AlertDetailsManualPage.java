@@ -3689,18 +3689,49 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
         String uniqueComment = utils.getTextWithUniqueTimestamp(fileName);
         scenarioDataContainer.putValue(onboardingCommentKey, uniqueComment);
+        attachedDocumentComment.clear();
         attachedDocumentComment.sendKeys(uniqueComment);
 
         File pdfFile = new File(Config.getOnboardingPDFFilesFolderPath(), fileName);
-        if (!pdfFile.exists() || !pdfFile.isFile()) {
-            throw new IllegalStateException("Onboarding PDF file not found: " + pdfFile.getAbsolutePath());
+        if (!pdfFile.exists() || !pdfFile.isFile() || !pdfFile.canRead()) {
+            throw new IllegalStateException("Onboarding PDF is not accessible: " + pdfFile.getAbsolutePath());
         }
 
         waits.waitForElementVisibility(dragAreaBy);
         WebElement dropArea = driver.findElement(dragAreaBy);
-        Utils.dropFileInDragAndDropField(pdfFile, dropArea, 0, 0);
-    }
 
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({block:'center',inline:'center'});", dropArea);
+
+        try {
+            waits.waitForElementToBeClickable(dropArea);
+        } catch (Exception ignored) {
+            // keep going, some drag areas are visible but not technically clickable
+        }
+
+        int attempts = 0;
+        RuntimeException lastError = null;
+        while (attempts < 3) {
+            try {
+                Utils.dropFileInDragAndDropField(pdfFile, dropArea, 0, 0);
+                return;
+            } catch (RuntimeException ex) {
+                lastError = ex;
+                attempts++;
+                waits.waitForSeconds(2);
+                driver.navigate().refresh();
+                waits.waitForElementVisibility(dragAreaBy);
+                dropArea = driver.findElement(dragAreaBy);
+                ((JavascriptExecutor) driver).executeScript(
+                        "arguments[0].scrollIntoView({block:'center',inline:'center'});", dropArea);
+            }
+        }
+
+        throw new IllegalStateException(
+                "Failed to drop onboarding PDF in Jenkins after retries. File: " + pdfFile.getAbsolutePath(),
+                lastError
+        );
+    }
 
     public List<String> getAllKeyActionPresent() {
         return allKeyActionButtons.stream().map(WebElement::getText).collect(Collectors.toList());
