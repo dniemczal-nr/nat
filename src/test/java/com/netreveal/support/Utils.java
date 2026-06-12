@@ -181,7 +181,11 @@ public class Utils extends BasePage<Utils> {
         batchIngest(sourcePath, null);
     }
 
-    public void batchIngest(String sourcePath, String targetFileName) {
+    public void batchIngest(List<String> sourcePaths) {
+        if (sourcePaths == null || sourcePaths.isEmpty()) {
+            throw new IllegalArgumentException("At least one source path is required for batch ingestion");
+        }
+
         incrementEndofdayForDefaultOrgunit();
 
         RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
@@ -194,25 +198,8 @@ public class Utils extends BasePage<Utils> {
                     "endofday.txt", Config.getAcquisitionFolderOnBatchServerPath()).trim();
             putVariable("endofday", endofday);
 
-            String resolvedSourcePath = sourcePath.replace("YYYYMMDD", endofday);
-            String resolvedTargetFileName = resolveTargetFileName(resolvedSourcePath, targetFileName, endofday);
-
-            String uploadPath = resolvedSourcePath;
-            boolean isTempCopyCreated = false;
-            String sourceFileName = new File(resolvedSourcePath).getName();
-            if (!sourceFileName.equals(resolvedTargetFileName)) {
-                int sourceLastSlash = resolvedSourcePath.lastIndexOf('/');
-                String sourceDirectory = sourceLastSlash >= 0 ? resolvedSourcePath.substring(0, sourceLastSlash + 1) : "";
-                uploadPath = sourceDirectory + resolvedTargetFileName;
-                new TestDataHandler().copyExplicitFile(resolvedSourcePath, uploadPath);
-                isTempCopyCreated = true;
-            }
-
-            remoteServerConnection.putFileInRemoteDirectory(uploadPath,
-                    Config.getAcquisitionWaitingFolderOnBatchServerPath());
-
-            if (isTempCopyCreated) {
-                boolean ignored = new File(uploadPath).delete();
+            for (String sourcePath : sourcePaths) {
+                uploadFileForBatchIngest(remoteServerConnection, sourcePath, null, endofday);
             }
         } finally {
             try {
@@ -230,6 +217,63 @@ public class Utils extends BasePage<Utils> {
         waitForAcquisitionToFinish();
     }
 
+    public void batchIngest(String sourcePath, String targetFileName) {
+        incrementEndofdayForDefaultOrgunit();
+
+        RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
+        try {
+            remoteServerConnection.setConnection(Config.getBatchServerUserName(), Config.getBatchServerHost(),
+                    Integer.parseInt(Config.getBatchServerPort()), Config.getBatchServerPrivateKeyLocalPath());
+            remoteServerConnection.setSftpChannelConnection();
+
+            String endofday = remoteServerConnection.readFileFromRemoteDirectory(
+                    "endofday.txt", Config.getAcquisitionFolderOnBatchServerPath()).trim();
+            putVariable("endofday", endofday);
+            uploadFileForBatchIngest(remoteServerConnection, sourcePath, targetFileName, endofday);
+        } finally {
+            try {
+                remoteServerConnection.disconnectSftpChannel();
+            } catch (Exception ex) {
+                logger.debug("SFTP channel disconnect skipped", ex);
+            }
+            try {
+                remoteServerConnection.disconnectSession();
+            } catch (Exception ex) {
+                logger.debug("Session disconnect skipped", ex);
+            }
+        }
+
+        waitForAcquisitionToFinish();
+    }
+
+    private void uploadFileForBatchIngest(RemoteServerConnection remoteServerConnection,
+                                          String sourcePath,
+                                          String targetFileName,
+                                          String endofday) {
+        String resolvedSourcePath = sourcePath.replace("YYYYMMDD", endofday);
+        String resolvedTargetFileName = resolveTargetFileName(resolvedSourcePath, targetFileName, endofday);
+
+        String uploadPath = resolvedSourcePath;
+        boolean isTempCopyCreated = false;
+        String sourceFileName = new File(resolvedSourcePath).getName();
+        if (!sourceFileName.equals(resolvedTargetFileName)) {
+            int sourceLastSlash = resolvedSourcePath.lastIndexOf('/');
+            String sourceDirectory = sourceLastSlash >= 0 ? resolvedSourcePath.substring(0, sourceLastSlash + 1) : "";
+            uploadPath = sourceDirectory + resolvedTargetFileName;
+            new TestDataHandler().copyExplicitFile(resolvedSourcePath, uploadPath);
+            isTempCopyCreated = true;
+        }
+
+        remoteServerConnection.putFileInRemoteDirectory(uploadPath,
+                Config.getAcquisitionWaitingFolderOnBatchServerPath());
+
+        if (isTempCopyCreated) {
+            boolean ignored = new File(uploadPath).delete();
+        }
+    }
+    
+    
+
     private String resolveTargetFileName(String resolvedSourcePath, String targetFileName, String endofday) {
         if (targetFileName == null || targetFileName.isBlank()) {
             return new File(resolvedSourcePath).getName();
@@ -237,7 +281,7 @@ public class Utils extends BasePage<Utils> {
         return targetFileName.replace("YYYYMMDD", endofday);
     }
 
-    private void incrementEndofdayForDefaultOrgunit() {
+    void incrementEndofdayForDefaultOrgunit() {
         String command = """
                 filename="endofday.txt"
                 cd /opt/netreveal_batch/data/acquisition

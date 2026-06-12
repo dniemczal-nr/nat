@@ -43,6 +43,11 @@ public class CreateAlertStepOnePage extends CommonNetRevealPage<CreateAlertStepO
         alertDescription.sendKeys(description);
     }
 
+    public boolean isStepOneDisplayed() {
+        waits.waitForElementVisibility(alertDescription);
+        return alertDescription.isDisplayed() && continueButton.isDisplayed();
+    }
+
     public void clickNextPageButton() {
         waits.waitForElementToBeClickableAndClick(continueButton);
     }

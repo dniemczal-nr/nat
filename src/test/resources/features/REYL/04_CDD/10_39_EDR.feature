@@ -36,15 +36,6 @@ Feature: 10 CDD - 39 - Event Driven Alerts (EDR)
   - Establish what happens when there mandate id is not in the database
   - Establish what happens when there is KYC update but no mandate is linked to the customer
   - We can close alerts by alert update feed
-  STEPS TO IMPLEMENT:
-  - PREPARE CUSTOMERS SCRIPT
-  - PREPARE CUSTOMER_CUSTOMER_LINKS SCRIPT
-  - CREATE FEEDS
-  - CREATE EDR FEED DYNAMICALLY IN THE TESTS
-  - IMPLEMENT STEPS
-  - PREPARE EDR UNIT TESTS:
-  - EMPTY
-  - +, -, ++, +-, -- with mandates.
 
   Background:
     Given I open NetReveal Environment

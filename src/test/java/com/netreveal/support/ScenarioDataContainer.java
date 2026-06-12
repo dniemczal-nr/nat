@@ -10,13 +10,11 @@ public class ScenarioDataContainer {
 
     private static final class ThreadScopedData {
         private final Map<String, String> valueContainer = new HashMap<>();
-        private final Map<String, Map<String, Map<String, String>>> mapsContainer = new HashMap<>();
+        private final Map<String, Map<String, String>> mapsContainer = new HashMap<>();
         private final Map<String, List<String>> listContainer = new HashMap<>();
         private List<User> userList = new ArrayList<>();
         private List<Alert> alertList = new ArrayList<>();
         private List<Map<String, String>> listOfMaps = new ArrayList<>();
-        private final Map<String, Map<String, String>> mapOfMaps = new HashMap<>();
-        private final Map<String, Map.Entry<String, String>> mapOfEntries = new HashMap<>();
 
     }
 
@@ -66,6 +64,10 @@ public class ScenarioDataContainer {
     }
 
     public Map<String, Map<String, String>> getMapOfMaps(String mapName) {
+        return threadData.get().mapsContainer;
+    }
+    
+    public Map<String, String> getMap(String mapName) {
         return threadData.get().mapsContainer.get(mapName);
     }
 
