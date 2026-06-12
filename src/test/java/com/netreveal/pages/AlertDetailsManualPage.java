@@ -3683,15 +3683,24 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void uploadOnboardingPdfFile() {
-        String fileName = "VBC_AMLQ_GoodPDF_Editable.pdf";
-        String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
-        scenarioDataContainer.putValue("OnboardingComment", uniqueText);
-        File file = new File(Config.getOnboardingPDFFilesFolderPath() + File.separator + fileName);
-        attachedDocumentComment.sendKeys(uniqueText);
-        WebElement dropArea = driver.findElement(By.xpath("//div[contains(@id,'drag')]"));
-        waits.waitForElementVisibility((By.xpath("//div[contains(@id,'drag')]")));
-        Utils.dropFileInDragAndDropField(file, dropArea, 0, 0);
+        final String fileName = "VBC_AMLQ_GoodPDF_Editable.pdf";
+        final String onboardingCommentKey = "OnboardingComment";
+        final By dragAreaBy = By.xpath("//div[contains(@id,'drag')]");
+
+        String uniqueComment = utils.getTextWithUniqueTimestamp(fileName);
+        scenarioDataContainer.putValue(onboardingCommentKey, uniqueComment);
+        attachedDocumentComment.sendKeys(uniqueComment);
+
+        File pdfFile = new File(Config.getOnboardingPDFFilesFolderPath(), fileName);
+        if (!pdfFile.exists() || !pdfFile.isFile()) {
+            throw new IllegalStateException("Onboarding PDF file not found: " + pdfFile.getAbsolutePath());
+        }
+
+        waits.waitForElementVisibility(dragAreaBy);
+        WebElement dropArea = driver.findElement(dragAreaBy);
+        Utils.dropFileInDragAndDropField(pdfFile, dropArea, 0, 0);
     }
+
 
     public List<String> getAllKeyActionPresent() {
         return allKeyActionButtons.stream().map(WebElement::getText).collect(Collectors.toList());
