@@ -16,12 +16,10 @@ import com.netreveal.support.*;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.*;
 import org.openqa.selenium.*;
+import org.openqa.selenium.NoSuchElementException;
 import org.testng.Assert;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
@@ -573,6 +571,12 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickAddNoteButton();
         allAlertsPage.fillRequiredToAddNoteFields();
         allAlertsPage.clickSaveNote();
+    }
+
+    @When("I sort alerts by Alert Identifier column in descending order on All Alerts Page")
+    public void iSortAlertsByAlertIdentifierColumnInDescendingOrderOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.sortAlertIdentifierColumnDescending();
     }
 
     @Then("^I assert for warning when saving Attach new Notes option without providing any Notes$")
@@ -3462,6 +3466,24 @@ public class GroupWorkStepDefs {
         }
     }
 
+    @When("^I change \"(.*)\" alerts from status \"Ready\" to status \"SAR Not Required\" if pre-requisite is \"(.*)\" and logged in user \"(.*)\"$")
+    public void iChangeAlertStatusFromReadyToSarNotRequired(String noOfAlerts, Boolean preReq, String loggedInUser) {
+        if (preReq) {
+            for (int i = 0; i < Integer.parseInt(noOfAlerts); i++) {
+                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review->SAR Not Required", loggedInUser);
+            }
+        }
+    }
+
+    @When("^I change \"(.*)\" alerts from status \"Ready\" to status \"Activity Appears to be Not Unusual\" if pre-requisite is \"(.*)\" and logged in user \"(.*)\"$")
+    public void iChangeAlertStatusFromReadyToNotUnusual(String noOfAlerts, Boolean preReq, String loggedInUser) {
+        if (preReq) {
+            for (int i = 0; i < Integer.parseInt(noOfAlerts); i++) {
+                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be Not Unusual", loggedInUser);
+            }
+        }
+    }
+
     public void iChangeAlertStatusFromReadyToAnyStatusForRTM(String flow, String loggedInUser) {
         Set<String> authorizedUsers = Set.of("test_b2bc_aml_m_01", "test_b2bc_aml_m_02", "test_b2bc_aml_co_01", "test_b2bc_aml_co_02");
         if (!authorizedUsers.contains(loggedInUser)) {
@@ -3470,7 +3492,7 @@ public class GroupWorkStepDefs {
             stepDefs.iLogIntoNetRevealAs("test_b2bc_aml_m_01");
             stepDefs.iAmOnMainMenu();
             stepDefs.iOpenMenuItem("Group Work->All Alerts");
-            iAmSearchingDefaultAlerts();
+            iFilterB2bcAmlSmAlerts();
         }
         Utils utils = new Utils();
         utils.filterResultsByColumnAndValue("Type/Sub-Type", "AML - Suspicious Activity B2BC");
@@ -3499,8 +3521,51 @@ public class GroupWorkStepDefs {
             stepDefs.iLogIntoNetRevealAs(loggedInUser);
             stepDefs.iAmOnMainMenu();
             stepDefs.iOpenMenuItem("Group Work->All Alerts");
-            iAmSearchingDefaultAlerts();
+            iFilterB2bcAmlSmAlerts();
         }
         allAlertsPage.clearFiltersFromMatchingAlertsTable();
+    }
+
+    @When("^I Select \"(.*)\" non locked alerts with status \"(.*)\" on All Alerts Page$")
+    public void iSelectNNonLockedAlertsOnAllAlertsPage(String noOfAlerts, String status) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectMultipleNonLockedCheckboxes(noOfAlerts, status);
+    }
+
+    @Then("I assert status, closed by, closed on, closing comment and assigned to on All Alerts Page after Mass Action for RTM$")
+    public void iAssertAlertStatusAssignedToClosingCommentAfterMassActionForRtm(DataTable dataTable) {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> alertIds = scenarioDataContainer.getList("rtmAlertIds");
+        Map<String, String> data = dataTable.asMap(String.class, String.class);
+        String status = data.get("Status");
+        String closedBy = data.get("Closed By");
+        String closingComment = data.get("Closing Comment");
+        for (String alertId : alertIds) {
+            Utils utils = new Utils();
+            allAlertsPage.clearFiltersFromMatchingAlertsTable();
+            utils.filterResultsByColumnAndValue("Alert Identifier", alertId);
+            allAlertsPage.validateSpecificAlertIdStatus("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'STATUS') and contains(text(),'" + status + "')]");
+            allAlertsPage.validateSpecificAlertIdFieldInTable("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'CLOSED_BY') and contains(text(),'" + closedBy + "')]");
+            allAlertsPage.validateSpecificAlertIdFieldInTable("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'CLOSING_COMMENT') and contains(text(),'" + closingComment + "')]");
+            allAlertsPage.iValidateClosedOnTimestampInGMTOnAllAlerts("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'CLOSED_ON')]");
+            allAlertsPage.iValidateAssignedToIsEmpty("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'ASSIGNED_TO')]/span");
+            allAlertsPage.clearFiltersFromMatchingAlertsTable();
+        }
+    }
+
+    public void iFilterB2bcAmlSmAlerts() {
+        List<Map<String, String>> list = new ArrayList<>(
+                List.of(
+                        new HashMap<>(Map.of("field", "Type/Sub-Type", "value", "AML - Suspicious Activity B2BC")),
+                        new HashMap<>(Map.of("field", "Organization Unit", "value", "B2BC")),
+                        new HashMap<>(Map.of("field", "Alert Source", "value", "SM"))
+                )
+        );
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAllAlerts(list);
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillWlmViewSearchCriteria(simpleSupport.getAllAlerts(), list);
+        allAlertsPage.collapseSupplementaryAttributesLabel();
+        allAlertsPage.clickSearch();
     }
 }
