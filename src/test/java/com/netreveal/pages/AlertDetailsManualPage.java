@@ -3682,7 +3682,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return allAuditRows;
     }
 
-    public void uploadOnboardingPdfFile() {
+    public void uploadOnboardingPdfFile1() {
         final String fileName = "VBC_AMLQ_GoodPDF_Editable.pdf";
         final String onboardingCommentKey = "OnboardingComment";
         final By dragAreaBy = By.xpath("//div[contains(@id,'drag')]//input[@class='ab-file-upload-multiple']");
@@ -3701,6 +3701,26 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementVisibility(By.cssSelector("ul.ab-drop-field-file-list.selectedFileList li"));
 
     }
+
+    public void uploadOnboardingPdfFile() {
+        final String relativePath = "testFiles/onboarding/VBC_AMLQ_GoodPDF_Editable.pdf";
+        final By dragAreaBy = By.xpath("//div[contains(@id,'drag')]//input[@class='ab-file-upload-multiple']");
+
+        // Build from project root on the executing machine \(\*Jenkins or local\)
+        String projectRoot = System.getProperty("user.dir");
+        File file = new File(projectRoot, relativePath);
+
+        if (!file.exists()) {
+            throw new IllegalArgumentException("Upload file not found: " + file.getAbsolutePath());
+        }
+        String absolutePath = file.getAbsoluteFile().toPath().normalize().toString();
+        waits.waitForElementVisibility(chooseFileButton);
+        chooseFileButton.sendKeys(absolutePath);
+        WebElement dropArea = driver.findElement(dragAreaBy);
+        dropArea.sendKeys(absolutePath);
+        waits.waitForElementVisibility(By.cssSelector("ul.ab-drop-field-file-list.selectedFileList li"));
+    }
+
 
     public List<String> getAllKeyActionPresent() {
         return allKeyActionButtons.stream().map(WebElement::getText).collect(Collectors.toList());

@@ -61,7 +61,6 @@ Feature: Verify cdd onboarding alert workflow
       | VGSI AMLQ Review                         | VGSI AMLQ Pending with Client            | Clarifications sent to client                                  |
       | Ready                                    | VGSI AMLQ Review                         | AMLQ Review In Progress                                        |
 
-    @122
   @Outline_Cdd_B
   Scenario: Verify CDD onboarding alert workflow for Jira cases VSAML-4806 and additional data table test cases
     When I log into NetReveal as "test_b2bc_cdd_m_02"

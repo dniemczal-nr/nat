@@ -11,6 +11,12 @@ public class PdfBusinessIdEditior {
 
     public void editBusinessIDInPDF(String pdfPath, String bicValue) {
         File file = new File(pdfPath);
+        if (!file.exists() || !file.isFile()) {
+            throw new IllegalArgumentException("PDF file not found: " + file.getAbsolutePath());
+        }
+        if (!file.canRead()) {
+            throw new IllegalArgumentException("PDF file is not readable: " + file.getAbsolutePath());
+        }
 
         try (PDDocument document = PDDocument.load(file)) {
             PDAcroForm acroForm = document.getDocumentCatalog().getAcroForm();
@@ -49,7 +55,7 @@ public class PdfBusinessIdEditior {
             document.save(file);
 
         } catch (IOException e) {
-            throw  new RuntimeException("Error processing PDF: " + e.getMessage());
+            throw new RuntimeException("Error processing PDF: " + e.getMessage());
         }
     }
 
