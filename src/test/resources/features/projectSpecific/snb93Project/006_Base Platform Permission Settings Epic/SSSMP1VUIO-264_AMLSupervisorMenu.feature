@@ -100,6 +100,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Menu permissions
     And I open menu item: "My Work->Home"
     And I am on Main Menu
     And I assert that menu item: "My Work->Get Next Alert" "is" available
+    Then I am logging out
     
     Examples:
       | users          |
@@ -158,6 +159,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Menu permissions
     And I assert that menu item: "Command And Control" "is not" available
     And I am on Main Menu
     And I assert that menu item: "Compliance Simulation" "is not" available
+    Then I am logging out
     
     Examples:
       | users          |

@@ -2070,12 +2070,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void selectFirstNotLockedCddAlert() {
         driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
-        driver.manage().timeouts().pageLoadTimeout(5, TimeUnit.SECONDS);
-
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].scrollIntoView(true);", firstAlert);
         waits.waitForElementToBeClickable(firstAlert);
-
         int maxPageTurns = 15;
         int attempts = 0;
         while (!utils.isElementPresent(firstNotLockedAlert) && attempts < maxPageTurns) {
@@ -2088,8 +2085,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
 
         waits.waitForElementToBeClickable(firstNotLockedAlert);
-
         try {
+            Thread.sleep(150);
             String t1 = firstNotLockedAlert.getText();
             Thread.sleep(150);
             String t2 = firstNotLockedAlert.getText();
@@ -2108,8 +2105,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public boolean assertThatFirstAlertStatus(String status) {
-        waits.waitForProcessingToFinish(processingTable);
-        driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
         String firstStatus = firstRowStatus.getText();
         return (firstStatus.equals(status));
     }

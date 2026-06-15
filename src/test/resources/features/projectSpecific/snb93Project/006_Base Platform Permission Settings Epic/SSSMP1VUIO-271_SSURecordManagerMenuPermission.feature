@@ -21,6 +21,7 @@ Feature: SSSMP1VUIO-271-Verify SSU Record Manager user
       | SSU Block Exclusion List | Generic List   |
       | SSU Block List           | Generic List   |
       | SSU Non Dealing List     | Generic List   |
+    Then I am logging out
 
     Examples:
       | user               |
@@ -48,6 +49,7 @@ Feature: SSSMP1VUIO-271-Verify SSU Record Manager user
       | Watchlist Manager->Lists->Worldcheck | False | False |
       | Watchlist Manager->Business Areas    | False | False |
       | Watchlist Manager->Processing        | False | False |
+    Then I am logging out
 
     Examples:
       | users              |

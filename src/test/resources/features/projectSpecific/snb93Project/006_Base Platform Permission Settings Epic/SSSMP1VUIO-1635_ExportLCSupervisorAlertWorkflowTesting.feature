@@ -39,6 +39,7 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
     And I assert that Key Action "Request Release" is not present on Alert Details Page
     And I assert that Key Action "Request Information" is not present on Alert Details Page
     And I assert that Key Action "Request Escalation" is not present on Alert Details Page
+    Then I am logging out
 
     Examples:
       | users                  | Alerts | Domain             | DataSource  |
@@ -96,6 +97,7 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
     And I wait here for: "5" seconds
     And I assert that Key Action "Information Received" is not present on Alert Details Page
     And I assert that Key Action "No Response" is not present on Alert Details Page
+    Then I am logging out
 
     Examples:
       | users                  | Alerts | Domain             | DataSource  |
@@ -164,6 +166,7 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
     And I assert that Key Action "Request Reject" is not present on Alert Details Page
     And I assert that Key Action "Request Release" is not present on Alert Details Page
     And I assert that Key Action "Request Information" is not present on Alert Details Page
+    Then I am logging out
 
     Examples:
       | users                  | Alerts | Domain             | DataSource  |
@@ -217,6 +220,7 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
     And I search and select for "%System%" user in "Export LC Investigator Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     Then I assert that Alert status is "Under Investigation"
+    Then I am logging out
 
     Examples:
       | users                | Action          | Status            | Alerts | Domain    | DataSource |
@@ -268,6 +272,7 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
     And I wait here for: "5" seconds
     #Assert
     And I assert that Key Action "<FinalAction>" is present on Alert Details Page
+    Then I am logging out
 
     Examples:
       | users                  | Action          | Status            | FinalAction   | Alerts | Domain             | DataSource  |
@@ -322,6 +327,7 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
     And I search and select for "%System%" user in "Export LC Investigator Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     Then I assert that Alert status is "Under Investigation"
+    Then I am logging out
 
 
     Examples:
@@ -377,6 +383,7 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
     And I wait here for: "5" seconds
     And I click button with label: "Confirm"
     And I assert that Alert status is "Rejected"
+    Then I am logging out
 
     Examples:
       | users                  | Action         | Status           | Alerts | Domain             | DataSource  |
@@ -429,6 +436,7 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
     And I wait here for: "5" seconds
     And I click button with label: "Confirm"
     And I assert that Alert status is "Released"
+    Then I am logging out
 
     Examples:
       | users                  | Action          | Status            | Domain             | DataSource  |
@@ -481,6 +489,7 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
       | Compliance Investigator Group            | GROUP_ID                         |
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     Then I assert that Alert status is "Compliance Confirmation"
+    Then I am logging out
 
     Examples:
       | users                     | DataSource  |

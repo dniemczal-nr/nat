@@ -80,6 +80,7 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Menu permissions
     And I open menu item: "My Work->Home"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
+    Then I am logging out
     
     
     
@@ -114,6 +115,7 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Menu permissions
       | Services Manager                    | False | False |
       | Command And Control                 | False | False |
       | Compliance Simulation               | False | False |
+    Then I am logging out
     
     Examples:
       | users                   |

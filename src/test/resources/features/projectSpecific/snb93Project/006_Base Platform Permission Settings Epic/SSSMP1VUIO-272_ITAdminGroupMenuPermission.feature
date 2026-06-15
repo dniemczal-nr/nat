@@ -54,6 +54,7 @@ Feature: SSSMP1VUIO-272-Verify IT Admin user
       | WC_SANCTIONS_QUICKPAY  | Group List     |
       | WC_SANCTIONS_SARIE     | Group List     |
       | WC_SANCTIONS_SWIFT     | Group List     |
+    Then I am logging out
     Examples:
 
       | user         |
@@ -120,6 +121,7 @@ Feature: SSSMP1VUIO-272-Verify IT Admin user
       | Workflow Configurator->Import Workflows                 | True | False |
       | Workflow Configurator->Export Workflows                 | True | False |
       | Workflow Configurator->Reload Workflows                 | True | False |
+    Then I am logging out
 
     Examples:
       | user         |
@@ -213,6 +215,7 @@ Feature: SSSMP1VUIO-272-Verify IT Admin user
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker"
     Then I see page with title: "Match Exclusion Rule Checker"
+    Then I am logging out
 
     Examples:
       | users        |
@@ -233,6 +236,7 @@ Feature: SSSMP1VUIO-272-Verify IT Admin user
       | Services Manager                    | False | False |
       | Command And Control                 | False | False |
       | Compliance Simulation               | False | False |
+    Then I am logging out
 
 
     Examples:

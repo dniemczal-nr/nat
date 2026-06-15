@@ -40,6 +40,7 @@ Feature: SSSMP1VUIO-1649-Fraud Supervisor Alert Workflow permissions
     And I assert that Key Action "Request Release" is not present on Alert Details Page
     And I assert that Key Action "Request Information" is not present on Alert Details Page
     And I assert that Key Action "Request Escalation" is not present on Alert Details Page
+    Then I am logging out
 
     Examples:
       | users            | Alerts | Domain | DataSource   | group_name               | investigator_name  |
@@ -97,6 +98,7 @@ Feature: SSSMP1VUIO-1649-Fraud Supervisor Alert Workflow permissions
     And I wait for end of the processing
     And I assert that Key Action "Information Received" is not present on Alert Details Page
     And I assert that Key Action "No Response" is not present on Alert Details Page
+    Then I am logging out
 
     Examples:
       | users            | Alerts | Domain | DataSource   | group_name               | investigator_name  |
@@ -165,6 +167,7 @@ Feature: SSSMP1VUIO-1649-Fraud Supervisor Alert Workflow permissions
     And I assert that Key Action "Request Release" is not present on Alert Details Page
     And I assert that Key Action "Request Information" is not present on Alert Details Page
     And I assert that Key Action "Request Escalation" is not present on Alert Details Page
+    Then I am logging out
 
     Examples:
       | users            | Alerts | Domain | DataSource   | group_name               | investigator_name  |
@@ -211,6 +214,7 @@ Feature: SSSMP1VUIO-1649-Fraud Supervisor Alert Workflow permissions
     And I search and select for "%<investigator_name>%" user in "<group_name>" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     Then I assert that Alert status is "Under Investigation"
+    Then I am logging out
 
     Examples:
       | users            | Action          | Status            | Alerts | Domain | DataSource   | group_name               | supervisor_group_name  | investigator_name  |
@@ -262,6 +266,7 @@ Feature: SSSMP1VUIO-1649-Fraud Supervisor Alert Workflow permissions
     And I wait for end of the processing
     And I click button with label: "Confirm"
     And I assert that Alert status is "Rejected"
+    Then I am logging out
 
     Examples:
       | users            | Action         | Status           | Alerts | Domain | DataSource   | group_name               | supervisor_group_name  | investigator_name  | supervisor_name  |
@@ -313,6 +318,7 @@ Feature: SSSMP1VUIO-1649-Fraud Supervisor Alert Workflow permissions
     And I wait for end of the processing
     And I click button with label: "Confirm"
     And I assert that Alert status is "<FinalStatus>"
+    Then I am logging out
 
     Examples:
       | users            | Action          | Status            | FinalAction | Alerts | Domain | DataSource   | group_name               | supervisor_group_name  | investigator_name  | supervisor_name  | Reason | FinalStatus |

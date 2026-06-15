@@ -98,6 +98,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I assert that Key Action "Compliance Request Release" is not present on Alert Details Page
     And I assert that Key Action "Assign" is not present on Alert Details Page
     And I assert that Key Action "Invalid Escalation" is not present on Alert Details Page
+    Then I am logging out
     
     Examples:
       | DataSource |
@@ -165,6 +166,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I assert that Key Action "Compliance Request Release" is not present on Alert Details Page
     And I assert that Key Action "Assign" is not present on Alert Details Page
     And I assert that Key Action "Invalid Escalation" is not present on Alert Details Page
+    Then I am logging out
     
     Examples:
       | DataSource |
@@ -226,6 +228,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I assert that Key Action "Request Release" is not present on Alert Details Page
     And I assert that Key Action "Request Escalation" is not present on Alert Details Page
     And I assert that Key Action "Assign" is not present on Alert Details Page
+    Then I am logging out
     
     Examples:
       | DataSource |
@@ -287,6 +290,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
     And I assert that Key Action "Request Release" is not present on Alert Details Page
     And I assert that Key Action "Request Escalation" is not present on Alert Details Page
     And I assert that Key Action "Assign" is not present on Alert Details Page
+    Then I am logging out
     
     
     Examples:

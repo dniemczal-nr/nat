@@ -50,6 +50,7 @@ Feature: SSSMP1VUIO-1648 - Fraud Investigator Alert Workflow permissions
     And I assert that Key Action "Compliance Investigation Required" is not present on Alert Details Page
     And I assert that Key Action "Release" is not present on Alert Details Page
     And I assert that Key Action "Reject" is not present on Alert Details Page
+    Then I am logging out
 
     Examples:
       | alerts | users              | GroupName                | GroupName2             | Domain | Action1         | Status2           | DataSource   |
@@ -109,6 +110,7 @@ Feature: SSSMP1VUIO-1648 - Fraud Investigator Alert Workflow permissions
     And I search and select for "%System%" user in "<GroupName3>" group on the Search EIM User Page
     And I assert that Alert status is "<Status4>"
     Then I assert that Workflow completion success message is visible on Alert Details Page
+    Then I am logging out
 
     Examples:
       | alerts | users              | GroupName1               | Domain | ActionFromNoResponse1 | GroupName3             | Status4           | DataSource   |
@@ -171,6 +173,7 @@ Feature: SSSMP1VUIO-1648 - Fraud Investigator Alert Workflow permissions
     And I assert that Alert status is "Information Requested"
     And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
     And I assert that Key Action "Compliance No Response" is not present on Alert Details Page
+    Then I am logging out
 
 
     Examples:
