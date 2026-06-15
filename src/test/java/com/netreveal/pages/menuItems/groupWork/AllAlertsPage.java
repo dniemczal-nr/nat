@@ -2079,16 +2079,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             waits.waitForElementToBeClickableAndClick(nextResultPage);
             attempts++;
         }
-            }
 
         if (!utils.isElementPresent(firstNotLockedAlert)) {
             return;
         }
 
-            try {
         waits.waitForElementToBeClickable(firstNotLockedAlert);
-                Thread.sleep(150);
         try {
+            Thread.sleep(150);
             String t1 = firstNotLockedAlert.getText();
             Thread.sleep(150);
             String t2 = firstNotLockedAlert.getText();
@@ -2098,14 +2096,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         } catch (InterruptedException ignored) {
             Thread.currentThread().interrupt();
         }
-            }
-        } finally {
+
         try {
             firstNotLockedAlert.click();
         } catch (Exception e) {
             executor.executeScript("arguments[0].click();", firstNotLockedAlert);
-        String firstStatus = firstRowStatus.getText();
-        return (firstStatus.equals(status));
+        }
     }
 
     public void fillSearchMainCustomerIdField(String id) {
