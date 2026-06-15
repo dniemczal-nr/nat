@@ -3720,10 +3720,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         String projectRoot = System.getProperty("user.dir");
         String relativePath = ScenarioDataContainer.getInstance().getValue("pdfPath");
         File file = new File(projectRoot, relativePath);
-        if (!file.exists()) {
+
+        if (!file.exists() || !file.isFile()) {
             throw new IllegalArgumentException("Upload file not found: " + file.getAbsolutePath());
         }
-        logger.info("Using PDF file from path: {}", relativePath);
+
+        String absolutePath = file.getAbsolutePath();
+        logger.info("Using PDF file from path: {}", absolutePath);
         WebElement dropArea = driver.findElement(dragAreaBy);
         dropArea.sendKeys(file.getAbsolutePath());
         waits.waitForElementVisibility(By.cssSelector("ul.ab-drop-field-file-list.selectedFileList li"));
