@@ -667,7 +667,7 @@ public class AlertStepDefs {
     @Then("^I validate on alert details - alert status is \"(.*)\", assigned to is \"(.*)\", closed by is \"(.*)\"$")
     public void iValidateOnAlertDetailsAlertStatusIsAssignedToIsClosedByIsClosedOn(String expectedStatus, String expectedAssignedTo, String expectedClosedBy) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.clickOnAlertDetailsTab();
+        //alertDetailsManualPage.clickOnAlertDetailsTab();
         alertDetailsManualPage.clickOnAlertManagementTabPage();
         String actualStatus = alertDetailsManualPage.getAlertStatus();
         String actualAssignedTo = alertDetailsManualPage.getAssignedToUserRTM();
@@ -705,6 +705,11 @@ public class AlertStepDefs {
         String inputPdfPath = "testFiles/onboarding/VBC_AMLQ_GoodPDF_Editable.pdf";
         String uniqueBivValue = DateUtil.getCurrentDateAndTime();
         pdfEditor.editBusinessIDInPDF(inputPdfPath,uniqueBivValue);
+    }
 
+    @When("^I select reason as \"(.*)\" if empty, fill the comment if mandatory and click on save button$")
+    public void iSelectReasonIfEmptyFillTheCommentIfMandatoryAndClickOnSaveButton(String reason) {
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        reasonAndCommentPage.selectReasonIfEmptyFillCommentIfMandatoryAndClickOnSave(reason);
     }
 }
