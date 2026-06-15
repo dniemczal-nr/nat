@@ -281,4 +281,5 @@ Feature: SSSMP1VUIO-990-Make sending email wizard screen as optional in all Requ
     Then I assert that following to status: "Information Requested" is present on Alert Audit Log page
     # Email check
     And I click element by id: "WLM_AddEmail_EimInttab"
-    And I assert that I can see any element with text "no rows found"    Then I am logging out
+    And I assert that I can see any element with text "no rows found"
+    Then I am logging out
