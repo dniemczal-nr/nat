@@ -54,7 +54,7 @@ public class PdfBusinessIdEditior {
                 document.save(copiedPdf.toFile());
             }
             assertFileExists(copiedPdf);
-            System.out.println("Edited PDF saved at: " + copiedPdf);
+            System.out.println("Edited PDF saved at: " + copiedPdf.toAbsolutePath());
             return copiedPdf.toString();
         } catch (IOException e) {
             throw new RuntimeException("Error processing copied PDF: " + e.getMessage(), e);
