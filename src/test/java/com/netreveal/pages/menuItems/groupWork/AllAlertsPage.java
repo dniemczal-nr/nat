@@ -2104,6 +2104,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
+    public boolean assertThatFirstAlertStatus(String status) {
+        String firstStatus = firstRowStatus.getText();
+        return (firstStatus.equals(status));
+    }
+
     public void fillSearchMainCustomerIdField(String id) {
         mainCustomerId.clear();
         mainCustomerId.sendKeys(id);
