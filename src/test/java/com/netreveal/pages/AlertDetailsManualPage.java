@@ -3713,6 +3713,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         if (!file.exists()) {
             throw new IllegalArgumentException("Upload file not found: " + file.getAbsolutePath());
         }
+        waits.waitForElementVisibility(dragAreaBy);
         String absolutePath = file.getAbsoluteFile().toPath().normalize().toString();
         WebElement dropArea = driver.findElement(dragAreaBy);
         dropArea.sendKeys(absolutePath);
