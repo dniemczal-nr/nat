@@ -110,6 +110,10 @@ public class CddAlertStepDefs {
     @When("^I search and select a mandate by role \"([^\"]+)\" in Create Alert Step 3$")
     public void iSearchAndSelectMandateByRoleInStep3(String mandateRole) {
         Map<String, String> roleIdMap = ScenarioDataContainer.getInstance().getMap("WF_CDD02_CUSTOMERS");
+        if (roleIdMap == null || roleIdMap.isEmpty()) {
+            throw new AssertionError("WF_CDD02_CUSTOMERS map is not initialised for this feature. " +
+                    "Ensure CDD 02 background data step was executed.");
+        }
         String mandateId = roleIdMap.get(mandateRole);
         if (mandateId == null) {
             throw new AssertionError("No mandate ID found in ScenarioDataContainer for role: " + mandateRole);
@@ -131,7 +135,14 @@ public class CddAlertStepDefs {
     @When("I select subject with role {string} in Create Alert Step 4")
     public void iSelectSubjectWithRoleInCreateAlertStep4(String customerRole) {
         Map<String, String> roleIdMap = ScenarioDataContainer.getInstance().getMap("WF_CDD02_CUSTOMERS");
+        if (roleIdMap == null || roleIdMap.isEmpty()) {
+            throw new AssertionError("WF_CDD02_CUSTOMERS map is not initialised for this feature. " +
+                    "Ensure CDD 02 background data step was executed.");
+        }
         String customerId = roleIdMap.get(customerRole);
+        if (customerId == null) {
+            throw new AssertionError("No subject customer ID found in ScenarioDataContainer for role: " + customerRole);
+        }
         createAlertStepFourPage = CreateAlertStepFourPage.initCreateAlertStepFourSubjectCustomerPage();
         createAlertStepFourPage.selectCustomer(customerId);
         createAlertStepFourPage.save();

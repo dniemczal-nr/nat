@@ -12,6 +12,7 @@ public class ScenarioDataContainer {
         private final Map<String, String> valueContainer = new HashMap<>();
         private final Map<String, Map<String, String>> mapsContainer = new HashMap<>();
         private final Map<String, List<String>> listContainer = new HashMap<>();
+        private final Map<String, Object> genericContainer = new HashMap<>();
         private List<User> userList = new ArrayList<>();
         private List<Alert> alertList = new ArrayList<>();
         private List<Map<String, String>> listOfMaps = new ArrayList<>();
@@ -81,5 +82,13 @@ public class ScenarioDataContainer {
 
     public void clear() {
         threadData.remove();
+    }
+
+    public void put(String key, Object value) {
+        threadData.get().genericContainer.put(key, value);
+    }
+
+    public Object get(String key) {
+        return threadData.get().genericContainer.get(key);
     }
 }
