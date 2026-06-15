@@ -215,10 +215,21 @@ public class QueryTeamAlertsPage extends CommonNetRevealPage<QueryTeamAlertsPage
                         utils.chooseValueFromSelectDropdown(alertSourceDropDown, value);
                         break;
                     case "Alert ID":
-                        value = value.equals("remembered") ? scenarioDataContainer.getValue("alertId") : value;
+                        if ("remembered".equalsIgnoreCase(value)) {
+                            String remembered = scenarioDataContainer.getValue("alertId");
+                            System.out.println("DEBUG [fillQueryAlertsFields]: 'Alert ID' = remembered ->"
+                                    + " resolved alertId from scenarioDataContainer = [" + remembered + "]"
+                                    + " (length=" + (remembered == null ? "null" : remembered.length()) + ")");
+                            if (remembered == null || remembered.trim().isEmpty()) {
+                                System.err.println("DEBUG [fillQueryAlertsFields]: WARNING - remembered alertId is"
+                                        + " null/empty! The search will run with an empty Alert ID and find nothing.");
+                            }
+                            value = remembered;
+                        }
                         waits.waitForElementVisibility(searchAlertId);
                         searchAlertId.clear();
                         searchAlertId.sendKeys(value);
+                        System.out.println("DEBUG [fillQueryAlertsFields]: typed into Alert ID field = [" + value + "]");
                         break;
                     case "Date From":
                         waits.waitForElementVisibility(dateFrom);

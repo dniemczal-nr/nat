@@ -2069,52 +2069,41 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectFirstNotLockedCddAlert() {
-        try {
-            driver.manage().timeouts().pageLoadTimeout(60, TimeUnit.SECONDS);
-
-            JavascriptExecutor executor = (JavascriptExecutor) driver;
-            executor.executeScript("arguments[0].scrollIntoView(true);", firstAlert);
-            waits.waitForElementToBeClickable(firstAlert);
-
-            int maxPageTurns = 15;
-            int attempts = 0;
-            while (!utils.isElementPresent(firstNotLockedAlert) && attempts < maxPageTurns) {
-                waits.waitForElementToBeClickableAndClick(nextResultPage);
-                attempts++;
+        driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].scrollIntoView(true);", firstAlert);
+        waits.waitForElementToBeClickable(firstAlert);
+        int maxPageTurns = 15;
+        int attempts = 0;
+        while (!utils.isElementPresent(firstNotLockedAlert) && attempts < maxPageTurns) {
+            waits.waitForElementToBeClickableAndClick(nextResultPage);
+            attempts++;
+        }
             }
 
-            if (!utils.isElementPresent(firstNotLockedAlert)) {
-                return;
-            }
-
-            waits.waitForElementToBeClickable(firstNotLockedAlert);
+        if (!utils.isElementPresent(firstNotLockedAlert)) {
+            return;
+        }
 
             try {
-                String t1 = firstNotLockedAlert.getText();
+        waits.waitForElementToBeClickable(firstNotLockedAlert);
                 Thread.sleep(150);
-                String t2 = firstNotLockedAlert.getText();
-                if (!t1.equals(t2)) {
-                    waits.waitForElementToBeClickable(firstNotLockedAlert);
-                }
-            } catch (InterruptedException ignored) {
-                Thread.currentThread().interrupt();
+        try {
+            String t1 = firstNotLockedAlert.getText();
+            Thread.sleep(150);
+            String t2 = firstNotLockedAlert.getText();
+            if (!t1.equals(t2)) {
+                waits.waitForElementToBeClickable(firstNotLockedAlert);
             }
-
-            try {
-                firstNotLockedAlert.click();
-            } catch (Exception e) {
-                executor.executeScript("arguments[0].click();", firstNotLockedAlert);
+        } catch (InterruptedException ignored) {
+            Thread.currentThread().interrupt();
+        }
             }
         } finally {
-            // Restore default timeouts so later steps are not affected.
-            driver.manage().timeouts().pageLoadTimeout(300, TimeUnit.SECONDS);
-            driver.manage().timeouts().implicitlyWait(0, TimeUnit.SECONDS);
-        }
-    }
-
-    public boolean assertThatFirstAlertStatus(String status) {
-        waits.waitForProcessingToFinish(processingTable);
-        driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
+        try {
+            firstNotLockedAlert.click();
+        } catch (Exception e) {
+            executor.executeScript("arguments[0].click();", firstNotLockedAlert);
         String firstStatus = firstRowStatus.getText();
         return (firstStatus.equals(status));
     }

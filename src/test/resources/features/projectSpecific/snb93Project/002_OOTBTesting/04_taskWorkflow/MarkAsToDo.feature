@@ -3,7 +3,7 @@
 
 
 @snb_apps_93
-@Permission-OOTB
+@Permission-OOTBMarkToDo
 @snb_apps_93_2.04.0
 #moving to 003 for time saving
 @snb_apps_93_003

@@ -939,7 +939,22 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                     String value = alertIdentifier.getAttribute("value");
                     return (value != null && !value.trim().isEmpty()) ? value : null;
                 });
+        // DEBUG [getAlertIdFromMainContent]: surround with markers so any hidden
+        // whitespace / newline characters in the remembered Alert ID are visible in the log.
+        System.out.println("DEBUG [getAlertIdFromMainContent]: raw attribute value = [" + alertId + "]"
+                + " (length=" + (alertId == null ? "null" : alertId.length()) + ")");
+        if (alertId != null) {
+            String trimmed = alertId.trim();
+            if (!trimmed.equals(alertId)) {
+                System.out.println("DEBUG [getAlertIdFromMainContent]: WARNING - value contained leading/trailing"
+                        + " whitespace. trimmed = [" + trimmed + "] (length=" + trimmed.length() + ")");
+            }
+            // Store the trimmed value so the subsequent "remembered" search is not broken by stray whitespace.
+            alertId = trimmed;
+        }
         scenarioDataContainer.putValue("alertId", alertId);
+        System.out.println("DEBUG [getAlertIdFromMainContent]: stored alertId = ["
+                + scenarioDataContainer.getValue("alertId") + "]");
     }
 
     public void getMessageIdFromMainContent() {
