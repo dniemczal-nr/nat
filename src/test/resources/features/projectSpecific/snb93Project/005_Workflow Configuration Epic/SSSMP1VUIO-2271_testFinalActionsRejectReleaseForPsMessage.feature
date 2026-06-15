@@ -2,7 +2,7 @@
 
 
 @snb_apps_93
-@snb_apps_93_2.05.0
+@snb_apps_93_2.06.0
 @SSSMP1VUIO-2271
 @snb_apps_93_005
 
