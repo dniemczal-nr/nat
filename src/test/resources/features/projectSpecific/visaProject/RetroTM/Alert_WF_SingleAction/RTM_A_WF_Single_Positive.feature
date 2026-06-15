@@ -118,7 +118,7 @@ Feature: Verify single action workflow for Retro TM alert
       | Organization Unit | <organizationUnit> |
       | Alert Source      | SM                 |
     And I clear filters from Matching Alerts table on All Alerts Page
-    And I change an alert from status "Ready" to status "SAR Required" if pre-requisite is "<preReq>"
+    And I change "1" alerts from status "Ready" to status "SAR Required" if pre-requisite is "<preReq>" and logged in user "<user>"
     And I filter the results by "Status" column with "<fromStatus>" value
     And I Open the first non locked alert with status "<fromStatus>" on All Alerts Page
     When I select key action "<keyAction>" on 'AML - Suspicious Activity B2BC' Alert Details Page
@@ -164,7 +164,7 @@ Feature: Verify single action workflow for Retro TM alert
       | Organization Unit | <organizationUnit> |
       | Alert Source      | SM                 |
     And I clear filters from Matching Alerts table on All Alerts Page
-    And I change an alert from status "Ready" to status "SAR Required" if pre-requisite is "<preReq>"
+    And I change "1" alerts from status "Ready" to status "SAR Required" if pre-requisite is "<preReq>" and logged in user "<user>"
     And I filter the results by "Status" column with "<fromStatus>" value
     And I Open the first non locked alert with status "<fromStatus>" on All Alerts Page
     When I select key action "<keyAction>" on 'AML - Suspicious Activity B2BC' Alert Details Page
