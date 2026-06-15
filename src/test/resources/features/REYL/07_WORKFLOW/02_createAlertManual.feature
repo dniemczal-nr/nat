@@ -10,7 +10,7 @@ Feature: CDD - 002 - Manual Creation of CDD Alert by User
     Given I open NetReveal Environment
 
   Scenario Outline: CDD - 002 - User can manually create a new CDD Alert
-    Given I prepare CDD 02 background data with 1 mandate/customer cohort sets
+    Given I prepare CDD 02 background data with 20 mandate/customer cohort sets
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
