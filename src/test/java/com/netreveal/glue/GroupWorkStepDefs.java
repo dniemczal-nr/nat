@@ -3392,8 +3392,7 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         iSelectKeyActionOnAlertDetailsPageForCdd("AMLQ Upload");
         alertDetailsManualPage.uploadOnboardingPdfFile();
-        Assert.assertEquals(false,true);
-        //  alertDetailsManualPage.clickSave();
+        alertDetailsManualPage.clickSave();
     }
 
     @And("I wait for the alert until status become {string} on all alerts search page")
