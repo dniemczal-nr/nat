@@ -63,8 +63,12 @@ public class PdfBusinessIdEditior {
 
     private Path createCopy(Path sourcePath) {
         try {
-            Path tempDir = Path.of(System.getProperty("java.io.tmpdir"), "selenium-upload");
-            Files.createDirectories(tempDir);
+            String workspace = System.getenv("WORKSPACE");
+            Path baseDir = (workspace != null && !workspace.isBlank())
+                    ? Path.of(workspace, "artifacts", "selenium-upload")
+                    : Path.of(System.getProperty("java.io.tmpdir"), "selenium-upload");
+
+            Files.createDirectories(baseDir);
 
             String originalName = sourcePath.getFileName().toString();
             String baseName = originalName.toLowerCase().endsWith(".pdf")
@@ -72,7 +76,7 @@ public class PdfBusinessIdEditior {
                     : originalName;
 
             String uniqueName = baseName + "-" + System.currentTimeMillis() + "-" + UUID.randomUUID() + ".pdf";
-            Path targetPath = tempDir.resolve(uniqueName);
+            Path targetPath = baseDir.resolve(uniqueName);
 
             Files.copy(sourcePath, targetPath, StandardCopyOption.REPLACE_EXISTING);
             return targetPath;
@@ -80,6 +84,7 @@ public class PdfBusinessIdEditior {
             throw new RuntimeException("Failed to create PDF copy: " + e.getMessage(), e);
         }
     }
+
 
     private String safe(String s) {
         return s == null ? "" : s;
