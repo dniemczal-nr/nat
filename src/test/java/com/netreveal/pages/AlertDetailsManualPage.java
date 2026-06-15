@@ -3715,7 +3715,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
         String absolutePath = file.getAbsoluteFile().toPath().normalize().toString();
         waits.waitForElementVisibility(chooseFileButton);
-        chooseFileButton.sendKeys(absolutePath);
         WebElement dropArea = driver.findElement(dragAreaBy);
         dropArea.sendKeys(absolutePath);
         waits.waitForElementVisibility(By.cssSelector("ul.ab-drop-field-file-list.selectedFileList li"));
