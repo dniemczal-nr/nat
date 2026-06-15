@@ -92,21 +92,21 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         Examples:
             | DataSource | TypeSubType        | GroupName                             |
             | SarieMX    | Payment Operations | Payment Operations Investigator Group |
-#            | SWIFT      | Payment Operations | Payment Operations Investigator Group |
-#            | SARIE      | Payment Operations | Payment Operations Investigator Group |
-#            | MoneyGram  | Payment Operations | Payment Operations Investigator Group |
-#            | SarieMX    | AML                | AML Investigator Group                |
-#            | SWIFT      | AML                | AML Investigator Group                |
-#            | SARIE      | AML                | AML Investigator Group                |
-#            | MoneyGram  | AML                | AML Investigator Group                |
-#            | SarieMX    | Payment Operations | Payment Operations Investigator Group |
-#            | SWIFT      | Payment Operations | Payment Operations Investigator Group |
-#            | SARIE      | Payment Operations | Payment Operations Investigator Group |
-#            | MoneyGram  | Payment Operations | Payment Operations Investigator Group |
-#            | SarieMX    | AML                | AML Investigator Group                |
-#            | SWIFT      | AML                | AML Investigator Group                |
-#            | SARIE      | AML                | AML Investigator Group                |
-#            | MoneyGram  | AML                | AML Investigator Group                |
+            | SWIFT      | Payment Operations | Payment Operations Investigator Group |
+            | SARIE      | Payment Operations | Payment Operations Investigator Group |
+            | MoneyGram  | Payment Operations | Payment Operations Investigator Group |
+            | SarieMX    | AML                | AML Investigator Group                |
+            | SWIFT      | AML                | AML Investigator Group                |
+            | SARIE      | AML                | AML Investigator Group                |
+            | MoneyGram  | AML                | AML Investigator Group                |
+            | SarieMX    | Payment Operations | Payment Operations Investigator Group |
+            | SWIFT      | Payment Operations | Payment Operations Investigator Group |
+            | SARIE      | Payment Operations | Payment Operations Investigator Group |
+            | MoneyGram  | Payment Operations | Payment Operations Investigator Group |
+            | SarieMX    | AML                | AML Investigator Group                |
+            | SWIFT      | AML                | AML Investigator Group                |
+            | SARIE      | AML                | AML Investigator Group                |
+            | MoneyGram  | AML                | AML Investigator Group                |
 
   # Check that the user can use Information Received action at status Information Requested
     Scenario Outline: Non-compliance Alert - Test Information Received from Information Requested
@@ -162,21 +162,21 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         Examples:
             | DataSource | TypeSubType        | GroupName                             |
             | SarieMX    | Payment Operations | Payment Operations Investigator Group |
-#            | SWIFT      | Payment Operations | Payment Operations Investigator Group |
-#            | SARIE      | Payment Operations | Payment Operations Investigator Group |
-#            | MoneyGram  | Payment Operations | Payment Operations Investigator Group |
-#            | SarieMX    | AML                | AML Investigator Group                |
-#            | SWIFT      | AML                | AML Investigator Group                |
-#            | SARIE      | AML                | AML Investigator Group                |
-#            | MoneyGram  | AML                | AML Investigator Group                |
-#            | SarieMX    | Payment Operations | Payment Operations Investigator Group |
-#            | SWIFT      | Payment Operations | Payment Operations Investigator Group |
-#            | SARIE      | Payment Operations | Payment Operations Investigator Group |
-#            | MoneyGram  | Payment Operations | Payment Operations Investigator Group |
-#            | SarieMX    | AML                | AML Investigator Group                |
-#            | SWIFT      | AML                | AML Investigator Group                |
-#            | SARIE      | AML                | AML Investigator Group                |
-#            | MoneyGram  | AML                | AML Investigator Group                |
+            | SWIFT      | Payment Operations | Payment Operations Investigator Group |
+            | SARIE      | Payment Operations | Payment Operations Investigator Group |
+            | MoneyGram  | Payment Operations | Payment Operations Investigator Group |
+            | SarieMX    | AML                | AML Investigator Group                |
+            | SWIFT      | AML                | AML Investigator Group                |
+            | SARIE      | AML                | AML Investigator Group                |
+            | MoneyGram  | AML                | AML Investigator Group                |
+            | SarieMX    | Payment Operations | Payment Operations Investigator Group |
+            | SWIFT      | Payment Operations | Payment Operations Investigator Group |
+            | SARIE      | Payment Operations | Payment Operations Investigator Group |
+            | MoneyGram  | Payment Operations | Payment Operations Investigator Group |
+            | SarieMX    | AML                | AML Investigator Group                |
+            | SWIFT      | AML                | AML Investigator Group                |
+            | SARIE      | AML                | AML Investigator Group                |
+            | MoneyGram  | AML                | AML Investigator Group                |
 
 
     #Testing that user can perform Mass Assign action for Payment Operations Alerts
@@ -223,10 +223,10 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         Examples:
             | alerts | users                                 | GroupName                             | Domain             | DataSource | RtMessage                   |
             | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | SarieMX    | SSSMP1VUIO#SARIEMX#PayOps   |
-#            | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | SWIFT      | SSSMP1VUIO#SWIFTMT#PAYOPS   |
-#            | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | SARIE      | SSSMP1VUIO#SWIFTMT#PAYOPS   |
-#            | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | MoneyGram  | SSSMP1VUIO#MONEYGRAM#PAYOPS |
-#            | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | QuickPay   | SSSMP1VUIO#QUICKPAY         |
+            | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | SWIFT      | SSSMP1VUIO#SWIFTMT#PAYOPS   |
+            | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | SARIE      | SSSMP1VUIO#SWIFTMT#PAYOPS   |
+            | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | MoneyGram  | SSSMP1VUIO#MONEYGRAM#PAYOPS |
+            | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | QuickPay   | SSSMP1VUIO#QUICKPAY         |
 
    # Verify that user can perfrom Request Release and Request Reject from under investigation and No Response
     Scenario Outline: Verify if PayOpsAMLSSU can perform Request Release and Request Reject from Under Investigation and No Response.
@@ -382,10 +382,10 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         Examples:
             | alerts | users                                 | GroupName                             | Domain             | DataSource |
             | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | SarieMX    |
-#            | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | SWIFT      |
-#            | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | SARIE      |
-#            | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | MoneyGram  |
-#            | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | QuickPay   |
+            | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | SWIFT      |
+            | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | SARIE      |
+            | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | MoneyGram  |
+            | W%     | payment_operations_aml_ssu_query_user | Payment Operations Investigator Group | Payment Operations | QuickPay   |
 
   #Verify that user can perform Request Information action from Under Investigation status and No Response
     Scenario Outline: Verify if PayOpsAMLSSU can perform Request Information from Under Investigation and No Response.
@@ -482,10 +482,10 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         Examples:
             | alerts | users                                 | Domain             | GroupName                             | DataSource |
             | W%     | payment_operations_aml_ssu_query_user | Payment Operations | Payment Operations Investigator Group | SarieMX    |
-#            | W%     | payment_operations_aml_ssu_query_user | Payment Operations | Payment Operations Investigator Group | SWIFT      |
-#            | W%     | payment_operations_aml_ssu_query_user | Payment Operations | Payment Operations Investigator Group | SARIE      |
-#            | W%     | payment_operations_aml_ssu_query_user | Payment Operations | Payment Operations Investigator Group | MoneyGram  |
-#            | W%     | payment_operations_aml_ssu_query_user | Payment Operations | Payment Operations Investigator Group | QuickPay   |
+            | W%     | payment_operations_aml_ssu_query_user | Payment Operations | Payment Operations Investigator Group | SWIFT      |
+            | W%     | payment_operations_aml_ssu_query_user | Payment Operations | Payment Operations Investigator Group | SARIE      |
+            | W%     | payment_operations_aml_ssu_query_user | Payment Operations | Payment Operations Investigator Group | MoneyGram  |
+            | W%     | payment_operations_aml_ssu_query_user | Payment Operations | Payment Operations Investigator Group | QuickPay   |
 
   #Check if user can perform Request Escalation from Under Investigation status and No response
     Scenario Outline: Verify if PayOpsAMLSSU can perform Request Escalation from Under Investigation and No Response.
@@ -567,10 +567,10 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         Examples:
             | alerts | users                                 | Domain             | GroupName                             | DataSource |
             | W%     | payment_operations_aml_ssu_query_user | Payment Operations | Payment Operations Investigator Group | SarieMX    |
-#            | W%     | payment_operations_aml_ssu_query_user | Payment Operations | Payment Operations Investigator Group | SWIFT      |
-#            | W%     | payment_operations_aml_ssu_query_user | Payment Operations | Payment Operations Investigator Group | SARIE      |
-#            | W%     | payment_operations_aml_ssu_query_user | Payment Operations | Payment Operations Investigator Group | MoneyGram  |
-#            | W%     | payment_operations_aml_ssu_query_user | Payment Operations | Payment Operations Investigator Group | QuickPay   |
+            | W%     | payment_operations_aml_ssu_query_user | Payment Operations | Payment Operations Investigator Group | SWIFT      |
+            | W%     | payment_operations_aml_ssu_query_user | Payment Operations | Payment Operations Investigator Group | SARIE      |
+            | W%     | payment_operations_aml_ssu_query_user | Payment Operations | Payment Operations Investigator Group | MoneyGram  |
+            | W%     | payment_operations_aml_ssu_query_user | Payment Operations | Payment Operations Investigator Group | QuickPay   |
 
 
    #NEGATIVE TESTS, THINGS THAT THE USER CAN'T DO
@@ -597,7 +597,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         Examples:
             | alerts | users                                 | Domain | DataSource |
             | W%     | payment_operations_aml_ssu_query_user | AML    | SarieMX    |
-#            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      |
+            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      |
 
        #Verify if user can't use the Request Escalation action with No Response Status in AML or SSU Alerts
     Scenario Outline: Verify if PayOpsAMLSSU can't perform Request Escalation action with No Response Status in AML or SSU Alerts
@@ -660,7 +660,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         Examples:
             | alerts | users                                 | Domain | DataSource | GroupName              |
             | W%     | payment_operations_aml_ssu_query_user | AML    | SarieMX    | AML Investigator Group |
-#            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      | SSU Investigator Group |
+            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      | SSU Investigator Group |
 
           #Verify if user can't use the Request Information action with No Response Status in AML or SSU Alerts
     Scenario Outline: Verify if PayOpsAMLSSU can't perform Request Information action with No Response Status in AML or SSU Alerts
@@ -723,7 +723,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         Examples:
             | alerts | users                                 | Domain | DataSource | GroupName              |
             | W%     | payment_operations_aml_ssu_query_user | AML    | SarieMX    | AML Investigator Group |
-#            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      | SSU Investigator Group |
+            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      | SSU Investigator Group |
 
              #Verify if user can't use the Request Reject action with No Response Status in AML or SSU Alerts
     Scenario Outline: Verify if PayOpsAMLSSU can't perform Request Reject action with No Response Status in AML or SSU Alerts
@@ -786,7 +786,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         Examples:
             | alerts | users                                 | Domain | DataSource | GroupName              |
             | W%     | payment_operations_aml_ssu_query_user | AML    | SarieMX    | AML Investigator Group |
-#            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      | SSU Investigator Group |
+            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      | SSU Investigator Group |
 
                  #Verify if user can't use the Request Release action with No Response Status in AML or SSU Alerts
     Scenario Outline: Verify if PayOpsAMLSSU can't perform Request Release action with No Response Status in AML or SSU Alerts
@@ -849,7 +849,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         Examples:
             | alerts | users                                 | Domain | DataSource | GroupName              |
             | W%     | payment_operations_aml_ssu_query_user | AML    | SarieMX    | AML Investigator Group |
-#            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      | SSU Investigator Group |
+            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      | SSU Investigator Group |
 
           #Verify if user can't use the Request Escalation action with Under Investigation Status in AML or SSU Alerts
     Scenario Outline: Verify if PayOpsAMLSSU can't perform Request Escalation action with Under Investigation Status in AML or SSU Alerts
@@ -879,7 +879,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         Examples:
             | alerts | users                                 | Domain | DataSource |
             | W%     | payment_operations_aml_ssu_query_user | AML    | SarieMX    |
-#            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      |
+            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      |
 
           #Verify if user can't use the Request Information action with Under Investigation Status in AML or SSU Alerts
     Scenario Outline: Verify if PayOpsAMLSSU can't perform Request Information action with Under Investigation Status in AML or SSU Alerts
@@ -909,7 +909,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         Examples:
             | alerts | users                                 | Domain | DataSource |
             | W%     | payment_operations_aml_ssu_query_user | AML    | SarieMX    |
-#            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      |
+            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      |
 
              #Verify if user can't use the Request Reject action with Under Investigation Status in AML or SSU Alerts
     Scenario Outline: Verify if PayOpsAMLSSU can't perform Request Reject action with Under Investigation Status in AML or SSU Alerts
@@ -969,7 +969,7 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         Examples:
             | alerts | users                                 | Domain | DataSource |
             | W%     | payment_operations_aml_ssu_query_user | AML    | SarieMX    |
-#            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      |
+            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      |
 
     Scenario Outline: Verify if PayOpsAMLSSU can't perform Mass Assign action to AML/SSU Alerts
         When I log into NetReveal as "admin"
@@ -997,4 +997,4 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         Examples:
             | alerts | users                                 | Domain | DataSource |
             | W%     | payment_operations_aml_ssu_query_user | AML    | SarieMX    |
-#            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      |
+            | W%     | payment_operations_aml_ssu_query_user | SSU    | SWIFT      |

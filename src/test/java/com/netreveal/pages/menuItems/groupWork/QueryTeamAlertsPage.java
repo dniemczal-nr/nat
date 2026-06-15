@@ -870,12 +870,8 @@ public class QueryTeamAlertsPage extends CommonNetRevealPage<QueryTeamAlertsPage
                 );
 
                 // Wait for filter to apply
-                System.out.println("DEBUG: Waiting 2 seconds for filter to apply...");
-                try {
-                    Thread.sleep(2000);
-                } catch (InterruptedException ie) {
-                    Thread.currentThread().interrupt();
-                }
+                System.out.println("DEBUG: Waiting for filter to apply...");
+                waits.waitForProcessingToFinish(processingTable);
 
                 System.out.println("DEBUG: Waiting for table processing...");
                 waits.waitForProcessingToFinish(processingTable);

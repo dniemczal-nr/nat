@@ -480,7 +480,7 @@ public class Utils extends BasePage<Utils> {
                     ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", parentElement);
 
                     new Actions(driver).moveToElement(parentElement).perform();
-                    waits.waitForMilliseconds(500);
+                    waits.waitForMilliseconds(250);
 
                     String[] clickStrategies = {
                       lastElementXpath + "//a[normalize-space()='" + currentItemText + "']",
@@ -516,7 +516,7 @@ public class Utils extends BasePage<Utils> {
                     ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", currentElement);
 
                     new Actions(driver).moveToElement(currentElement).perform();
-                    waits.waitForMilliseconds(300);
+                    waits.waitForMilliseconds(200);
 
                     String nextItemText = menuPath.get(i + 1).trim();
                     lastElementXpath += "//li[.//a[contains(normalize-space(),'" + currentItemText + "')] or .//span[contains(normalize-space(),'" + currentItemText + "')]]";
@@ -798,8 +798,8 @@ public class Utils extends BasePage<Utils> {
         long step1Duration = System.currentTimeMillis() - step1Start;
         logger.info("Step 1 - waitForTableProcessingToFinish took: {} ms", step1Duration);
 
-        waits.waitForMilliseconds(250);
-        logger.info("Step 2 - Additional 250ms settle wait completed");
+        waits.waitForMilliseconds(100);
+        logger.info("Step 2 - Additional settle wait completed");
 
         long step3Start = System.currentTimeMillis();
         executeWithRetry(() -> {
@@ -819,7 +819,7 @@ public class Utils extends BasePage<Utils> {
 
         // Wait a bit for DOM to stabilize after previous filter
         long stabilizeStart = System.currentTimeMillis();
-        waits.waitForMilliseconds(200);
+        waits.waitForMilliseconds(100);
         logger.debug("DOM stabilization wait: {} ms", System.currentTimeMillis() - stabilizeStart);
 
         // Try to find regular input (excluding combobox inputs)
@@ -1020,8 +1020,8 @@ public class Utils extends BasePage<Utils> {
         scrollToElement(inputElement);
         logger.debug("Scroll to element: {} ms", System.currentTimeMillis() - scrollStart);
 
-        waits.waitForMilliseconds(300);
-        logger.debug("Post-scroll wait (300ms): completed");
+        waits.waitForMilliseconds(100);
+        logger.debug("Post-scroll settle wait completed");
 
         long clickStart = System.currentTimeMillis();
         inputElement.click();

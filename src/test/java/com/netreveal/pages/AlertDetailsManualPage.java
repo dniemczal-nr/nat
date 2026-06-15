@@ -930,17 +930,26 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void getAlertIdFromMainContent() {
-        // The Alert ID is rendered almost immediately. We give it a short 2s grace
-        // period to be populated instead of waiting on the processing indicator
-        // (which never appears here and previously wasted ~13s via implicit waits).
         String alertId = new WebDriverWait(driver, 2)
                 .ignoring(StaleElementReferenceException.class)
                 .until(d -> {
                     String value = alertIdentifier.getAttribute("value");
                     return (value != null && !value.trim().isEmpty()) ? value : null;
                 });
-        // DEBUG [getAlertIdFromMainContent]: surround with markers so any hidden
-        // whitespace / newline characters in the remembered Alert ID are visible in the log.
+        try {
+            java.util.List<org.openqa.selenium.WebElement> idInputs =
+                    driver.findElements(org.openqa.selenium.By.xpath("//input[contains(@name,'ALERT_IDENTIFIER')]"));
+            System.out.println("DEBUG [getAlertIdFromMainContent]: matching ALERT_IDENTIFIER inputs count = "
+                    + idInputs.size());
+            for (int i = 0; i < idInputs.size(); i++) {
+                org.openqa.selenium.WebElement el = idInputs.get(i);
+                System.out.println("DEBUG [getAlertIdFromMainContent]:   [" + i + "] value=[" + el.getAttribute("value")
+                        + "] name=[" + el.getAttribute("name") + "] displayed=" + el.isDisplayed());
+            }
+        } catch (Exception diag) {
+            System.out.println("DEBUG [getAlertIdFromMainContent]: could not enumerate ALERT_IDENTIFIER inputs: "
+                    + diag.getMessage());
+        }
         System.out.println("DEBUG [getAlertIdFromMainContent]: raw attribute value = [" + alertId + "]"
                 + " (length=" + (alertId == null ? "null" : alertId.length()) + ")");
         if (alertId != null) {
@@ -949,7 +958,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 System.out.println("DEBUG [getAlertIdFromMainContent]: WARNING - value contained leading/trailing"
                         + " whitespace. trimmed = [" + trimmed + "] (length=" + trimmed.length() + ")");
             }
-            // Store the trimmed value so the subsequent "remembered" search is not broken by stray whitespace.
             alertId = trimmed;
         }
         scenarioDataContainer.putValue("alertId", alertId);
@@ -1724,7 +1732,16 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         String actionButtonXpath = "//div[contains(@id, 'eyAction')]//a[contains(@type,'button')]//"
                 + "span[.='" + actionName + "']";
         By actionButton = By.xpath(actionButtonXpath);
-        return utils.isElementPresent(actionButton);
+        // PERF: this is used mainly for NEGATIVE assertions ("action is NOT present").
+        // findElements() honours the global implicit wait (5s), so each absent-element
+        // check would block for the full timeout. Disable implicit wait just for this
+        // lookup and restore it afterwards to avoid the unnecessary 5s penalty per call.
+        try {
+            driver.manage().timeouts().implicitlyWait(0, java.util.concurrent.TimeUnit.MILLISECONDS);
+            return utils.isElementPresent(actionButton);
+        } finally {
+            driver.manage().timeouts().implicitlyWait(5, java.util.concurrent.TimeUnit.SECONDS);
+        }
     }
 
     public boolean isRememberedCustomerPresent() {

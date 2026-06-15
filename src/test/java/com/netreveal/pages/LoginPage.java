@@ -97,10 +97,20 @@ public class LoginPage extends BasePage<LoginPage> {
     }
 
     private boolean wasLoginSuccessful() {
-        if (!utils.isElementPresent(By.xpath("//div[@role = 'alert']")) && utils.isElementPresent(By.xpath("//img[@title = 'SymphonyAI: NetReveal']"))) {
-            return true;
+        By errorAlert = By.xpath("//div[@role = 'alert']");
+        By successImg = By.xpath("//img[@title = 'SymphonyAI: NetReveal']");
+        try {
+            driver.manage().timeouts().implicitlyWait(0, java.util.concurrent.TimeUnit.MILLISECONDS);
+            try {
+                new org.openqa.selenium.support.ui.WebDriverWait(driver, 10).until(d ->
+                        !d.findElements(successImg).isEmpty() || !d.findElements(errorAlert).isEmpty());
+            } catch (org.openqa.selenium.TimeoutException e) {
+                return false;
+            }
+            return driver.findElements(errorAlert).isEmpty() && !driver.findElements(successImg).isEmpty();
+        } finally {
+            driver.manage().timeouts().implicitlyWait(5, java.util.concurrent.TimeUnit.SECONDS);
         }
-        return false;
     }
 
     public void loginToNetRevealISP(String username, int tries) {
