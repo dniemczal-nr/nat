@@ -11,6 +11,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.UUID;
 
+
 public class PdfBusinessIdEditior {
 
     public String copyAndEditBusinessIDInPDF(String pdfPath, String bicValue) {
@@ -52,7 +53,8 @@ public class PdfBusinessIdEditior {
                 acroForm.refreshAppearances();
                 document.save(copiedPdf.toFile());
             }
-
+            assertFileExists(copiedPdf);
+            System.out.println("Edited PDF saved at: " + copiedPdf);
             return copiedPdf.toString();
         } catch (IOException e) {
             throw new RuntimeException("Error processing copied PDF: " + e.getMessage(), e);
@@ -81,5 +83,11 @@ public class PdfBusinessIdEditior {
 
     private String safe(String s) {
         return s == null ? "" : s;
+    }
+
+    private void assertFileExists(Path outputPath) {
+        if (!Files.exists(outputPath)) {
+            throw new IllegalStateException("PDF was not created: " + outputPath);
+        }
     }
 }
