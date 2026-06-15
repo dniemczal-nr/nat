@@ -2271,6 +2271,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
         scenarioDataContainer.putValue("documentComment", uniqueText);
         File file = new File(Config.getAttachmentsTestFilesFolderPath() + File.separator + fileName);
+        logger.info("File path for entity screening: {}", file.getAbsolutePath());
         attachedDocumentComment.sendKeys(uniqueText);
         WebElement dropArea = driver.findElement(By.xpath("//div[contains(@id,'drag')]"));
         waits.waitForElementVisibility((By.xpath("//div[contains(@id,'drag')]")));
