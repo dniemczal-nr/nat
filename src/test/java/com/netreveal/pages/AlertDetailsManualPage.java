@@ -9,6 +9,10 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -3724,17 +3728,37 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             throw new IllegalArgumentException("Missing value for key: pdfPath");
         }
 
-        File file = new File(pdfPath).getAbsoluteFile();
-        String normalizedPath = file.toPath().toAbsolutePath().normalize().toString();
+        try {
+            Path source = Paths.get(pdfPath).toAbsolutePath().normalize();
+            if (!Files.exists(source) || !Files.isRegularFile(source) || !Files.isReadable(source)) {
+                throw new IllegalArgumentException("Source PDF not found/readable: " + source);
+            }
 
-        if (!file.exists() || !file.isFile() || !file.canRead()) {
-            throw new IllegalArgumentException("Upload file not found/readable: " + normalizedPath);
+            Path uploadDir = Paths.get(System.getProperty("user.dir"), "artifacts", "selenium-upload");
+            Files.createDirectories(uploadDir);
+
+            Path localUploadCopy = uploadDir.resolve(source.getFileName()).normalize();
+            Files.copy(source, localUploadCopy, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+
+            if (!Files.exists(localUploadCopy) || !Files.isRegularFile(localUploadCopy) || !Files.isReadable(localUploadCopy)) {
+                throw new IllegalStateException("Upload copy not available in runtime workspace: " + localUploadCopy);
+            }
+
+            String uploadPath = localUploadCopy.toFile().getCanonicalPath();
+            logger.info("JVM user.dir: {}", System.getProperty("user.dir"));
+            logger.info("Uploading file path: {}", uploadPath);
+
+            if (driver instanceof org.openqa.selenium.remote.RemoteWebDriver) {
+                ((org.openqa.selenium.remote.RemoteWebDriver) driver).setFileDetector(new org.openqa.selenium.remote.LocalFileDetector());
+            }
+
+            WebElement dropArea = driver.findElement(dragAreaBy);
+            dropArea.sendKeys(uploadPath);
+
+            waits.waitForElementVisibility(By.cssSelector("ul.ab-drop-field-file-list.selectedFileList li"));
+        } catch (IOException e) {
+            throw new RuntimeException("Failed preparing upload file", e);
         }
-
-        logger.info("Using PDF file from path: {}", normalizedPath);
-        WebElement dropArea = driver.findElement(dragAreaBy);
-        dropArea.sendKeys(normalizedPath);
-        waits.waitForElementVisibility(By.cssSelector("ul.ab-drop-field-file-list.selectedFileList li"));
     }
 
 
