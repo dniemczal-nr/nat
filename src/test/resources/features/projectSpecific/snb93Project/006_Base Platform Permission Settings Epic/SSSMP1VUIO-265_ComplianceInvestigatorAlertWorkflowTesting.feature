@@ -40,6 +40,7 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
     And I assert that Alert status is "<ExpectedStatus>"
     #Negative test to ensure Release/Reject action is not available for Compliance Investigator
     And I assert that Key Action "<FinalAction>" is not present on Alert Details Page
+    Then I am logging out
     
     Examples:
       | users                   |  Domain                |  Action            | ExpectedStatus        | FinalAction       | DataSource |
@@ -102,6 +103,7 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
     And I assert that Alert status is "<ExpectedStatus>"
     #Negative test to ensure Release/Reject action is not available for Compliance Investigator
     And I assert that Key Action "<FinalAction>" is not present on Alert Details Page
+    Then I am logging out
     
     
     Examples:
@@ -168,6 +170,7 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
     And I assert that Alert status is "Information Requested"
+    Then I am logging out
     
     
     Examples:
@@ -232,6 +235,7 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
     And I assert that Alert status is "<ExpectedStatus>"
     #Negative test to ensure Release/Reject action is not available for Compliance Investigator
     And I assert that Key Action "<FinalAction>" is not present on Alert Details Page
+    Then I am logging out
     
     Examples:
       | users                   | Status                  | Alerts | Domain     | Action                     | ExpectedStatus    | FinalAction | DataSource |
@@ -311,6 +315,7 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "<Status>"
+    Then I am logging out
     
     
     Examples:
@@ -373,6 +378,7 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Under Investigation"
+    Then I am logging out
     
     Examples:
       | users                     | Status                   |  Alerts    |  Domain        | DataSource  |

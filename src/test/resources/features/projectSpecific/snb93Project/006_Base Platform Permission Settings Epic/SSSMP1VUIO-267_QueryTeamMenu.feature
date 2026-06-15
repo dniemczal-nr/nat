@@ -17,6 +17,7 @@ Feature: SSSMP1VUIO-267-Query Team Menu permissions
     And I am on Main Menu
     And I assert that menu item: "Group Work->Query Team Alert Search" "is" available
     And I open menu item: "Group Work->Query Team Alert Search"
+    Then I am logging out
 
     Examples:
       | users      |
@@ -49,6 +50,7 @@ Feature: SSSMP1VUIO-267-Query Team Menu permissions
       | Services Manager                                 | False        | False  |
       | Command And Control                              | False        | False  |
       | Compliance Simulation                            | False        | False  |
+    Then I am logging out
 
     Examples:
       | users      |

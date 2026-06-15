@@ -121,6 +121,7 @@ Feature: SSSMP1VUIO-262-Payment Operations Supervisor Menu permissions
     And I open menu item: "My Work->Home"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
+    Then I am logging out
 
     Examples:
       | users                  |
@@ -151,6 +152,7 @@ Feature: SSSMP1VUIO-262-Payment Operations Supervisor Menu permissions
       | Scenario Manager - IETWLMSP         | False | False |
       | Services Manager                    | False | False |
       | Compliance Simulation               | False | False |
+    Then I am logging out
 
 
     Examples:

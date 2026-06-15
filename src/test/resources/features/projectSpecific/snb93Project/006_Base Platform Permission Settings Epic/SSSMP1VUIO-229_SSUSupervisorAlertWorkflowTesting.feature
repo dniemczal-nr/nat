@@ -39,6 +39,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I assert that Key Action "Request Reject" is not present on Alert Details Page
     And I assert that Key Action "Request Release" is not present on Alert Details Page
     And I assert that Key Action "Request Information" is not present on Alert Details Page
+    Then I am logging out
     
     Examples:
       | users          | Alerts | Domain | DataSource |
@@ -91,6 +92,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I wait for end of the processing
     And I assert that Key Action "Information Received" is not present on Alert Details Page
     And I assert that Key Action "No Response" is not present on Alert Details Page
+    Then I am logging out
     
     Examples:
       | users          | Alerts | Domain | DataSource |
@@ -156,6 +158,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I assert that Key Action "Request Reject" is not present on Alert Details Page
     And I assert that Key Action "Request Release" is not present on Alert Details Page
     And I assert that Key Action "Request Information" is not present on Alert Details Page
+    Then I am logging out
     
     Examples:
       | users          | Alerts | Domain | DataSource |
@@ -208,6 +211,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I search and select for "%SSU Investigator%" user in "SSU Investigator Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     Then I assert that Alert status is "Under Investigation"
+    Then I am logging out
     
     Examples:
       | users          | Action          | Status            | Alerts | Domain | DataSource |
@@ -259,6 +263,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I wait for end of the processing
     #Assert
     And I assert that Key Action "<FinalAction>" is present on Alert Details Page
+    Then I am logging out
     
     Examples:
       | users          | Action          | Status            | FinalAction | Alerts | Domain | DataSource |
@@ -318,6 +323,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I wait for end of the processing
     And I click button with label: "Confirm"
     And I assert that Alert status is "Rejected"
+    Then I am logging out
     
     Examples:
       | users          | Action         | Status           | Alerts | Domain | DataSource |
@@ -375,6 +381,7 @@ Feature: SSSMP1VUIO-229-SSU Supervisor Alert Workflow permissions
     And I wait for end of the processing
     And I click button with label: "Confirm"
     And I assert that Alert status is "<FinalStatus>"
+    Then I am logging out
     
     Examples:
       | users          | Action          | Status            | FinalAction | Alerts | Domain | Reason | FinalStatus | DataSource |

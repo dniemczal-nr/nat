@@ -100,6 +100,7 @@ Feature: SSSML1VUIO-1362-PreScreening Supervisor Menu permissions
     And I open menu item: "My Work->Home"
     And I am on Main Menu
     And I assert that menu item: "My Work->Get Next Alert" "is" available
+    Then I am logging out
 
     Examples:
       | users                   |
@@ -131,6 +132,7 @@ Feature: SSSML1VUIO-1362-PreScreening Supervisor Menu permissions
       | Services Manager                    | False | False |
       | Command And Control                 | False | False |
       | Compliance Simulation               | False | False |
+    Then I am logging out
     Examples:
       | users                   |
       | prescreening_supervisor |

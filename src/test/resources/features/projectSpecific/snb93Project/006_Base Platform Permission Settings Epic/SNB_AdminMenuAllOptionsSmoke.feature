@@ -67,6 +67,7 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
             | Dashboards->Transaction Filtering MIS        | True | False |
             | Dashboards->Transaction Filtering MIS Alerts | True | False |
             | Dashboards->Sanction & PEP MIS Alerts        | True | False |
+      Then I am logging out
 
   # ==========================================================================
   # ADMIN - Administration (all subsections)
@@ -132,6 +133,7 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
             | Administration->Queuing and Routing->Import Configuration  | True | False |
             | Administration->Queuing and Routing->Export Configuration  | True | False |
             | Administration->Queuing and Routing->Reload Configuration  | True | False |
+      Then I am logging out
 
   # ==========================================================================
   # ADMIN - Watchlist Manager + Application Builder + Workflow Configurator
@@ -229,6 +231,7 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
             | Command And Control->Report Builder                                      | True | False |
             | Command And Control->Metric Jobs                                         | True | False |
             | Compliance Simulation->WLM Simulation                                    | True | False |
+      Then I am logging out
 
   # ==========================================================================
   # SNB_IT_ADMIN - specific menu access
@@ -305,6 +308,7 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
             | Services Manager                                        | False | False |
             | Command And Control                                     | False | False |
             | Compliance Simulation                                   | False | False |
+      Then I am logging out
 
   # ==========================================================================
   # NON_SSU_ADMIN - specific menu access
@@ -375,6 +379,7 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
             | Services Manager                                                         | False | False |
             | Command And Control                                                      | False | False |
             | Compliance Simulation                                                    | False | False |
+      Then I am logging out
 
   # ==========================================================================
   # SSU_ADMIN - specific menu access
@@ -430,3 +435,4 @@ Feature: SNB Admin - Consolidated Menu Options Smoke Test
             | Services Manager                                                         | False | False |
             | Command And Control                                                      | False | False |
             | Compliance Simulation                                                    | False | False |
+      Then I am logging out

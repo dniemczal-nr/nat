@@ -120,6 +120,7 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Menu permissions
     And I open menu item: "My Work->Home"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
+    Then I am logging out
 
     Examples:
       | users                |
@@ -151,6 +152,7 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Menu permissions
       | Services Manager                                    | False    | False    |
       | Command And Control                                 | False    | False    |
       | Compliance Simulation                               | False    | False    |
+    Then I am logging out
 
 
     Examples:

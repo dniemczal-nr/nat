@@ -162,6 +162,7 @@ Feature: SSSMP1VUIO-1646-Outgoing Coll Investigator Alert Workflow permissions
     And I assert that Key Action "Compliance Investigation Required" is not present on Alert Details Page
     And I assert that Key Action "Release" is not present on Alert Details Page
     And I assert that Key Action "Investigation Required" is not present on Alert Details Page
+    Then I am logging out
     
     Examples:
       | alerts | users                      | GroupName                        | Domain        | DataSource |
@@ -259,6 +260,7 @@ Feature: SSSMP1VUIO-1646-Outgoing Coll Investigator Alert Workflow permissions
     And I assert that Alert status is "Information Requested"
     And I assert that Key Action "Information Received" is not present on Alert Details Page
     And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
+    Then I am logging out
     
     Examples:
       | alerts | users                      | Domain        | GroupName                        | DataSource |
@@ -339,6 +341,7 @@ Feature: SSSMP1VUIO-1646-Outgoing Coll Investigator Alert Workflow permissions
     And I assert that Alert status is "Escalation Requested"
     And I assert that Key Action "Escalate to Compliance" is not present on Alert Details Page
     And I assert that Key Action "Investigation Required" is not present on Alert Details Page
+    Then I am logging out
     
     
     Examples:

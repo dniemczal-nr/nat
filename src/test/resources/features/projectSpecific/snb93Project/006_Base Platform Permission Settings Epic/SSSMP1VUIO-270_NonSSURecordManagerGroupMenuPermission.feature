@@ -55,6 +55,7 @@ Feature: SSSMP1VUIO-270-Verify Non SSU Record Manager user
       | WC_SANCTIONS_QUICKPAY  | Group List     |
       | WC_SANCTIONS_SARIE     | Group List     |
       | WC_SANCTIONS_SWIFT     | Group List     |
+    Then I am logging out
 
     Examples:
 
@@ -70,6 +71,7 @@ Feature: SSSMP1VUIO-270-Verify Non SSU Record Manager user
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     Then I see page with title: "Worldcheck List Manager"
+    Then I am logging out
 
     Examples:
       | users                  |
@@ -97,6 +99,7 @@ Feature: SSSMP1VUIO-270-Verify Non SSU Record Manager user
       | Watchlist Manager->Business Areas  | False | False |
       | Watchlist Manager->Processing      | False | False |
       | Watchlist Manager->Match Exclusion | False | False |
+    Then I am logging out
 
 
     Examples:

@@ -23,6 +23,7 @@ Feature: SSSMP1VUIO-269-Verify SSU Admin user
     | SSU Block Exclusion List                       |  Generic List           |
     | SSU Block List                                 |  Generic List           |
     | SSU Non Dealing List                           |  Generic List           |
+    Then I am logging out
 
     Examples:
 
@@ -77,6 +78,7 @@ Feature: SSSMP1VUIO-269-Verify SSU Admin user
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker"
     Then I see page with title: "Match Exclusion Rule Checker"
+    Then I am logging out
 
     Examples:
       | users     |
@@ -113,6 +115,7 @@ Feature: SSSMP1VUIO-269-Verify SSU Admin user
       | Watchlist Manager->Lists->Worldcheck  | False | False |
       | Watchlist Manager->Business Areas     | False | False |
       | Watchlist Manager->Processing         | False | False |
+    Then I am logging out
 
 
     Examples:
