@@ -667,7 +667,7 @@ public class AlertStepDefs {
     @Then("^I validate on alert details - alert status is \"(.*)\", assigned to is \"(.*)\", closed by is \"(.*)\"$")
     public void iValidateOnAlertDetailsAlertStatusIsAssignedToIsClosedByIsClosedOn(String expectedStatus, String expectedAssignedTo, String expectedClosedBy) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        //alertDetailsManualPage.clickOnAlertDetailsTab();
+        alertDetailsManualPage.clickOnAlertDetailsTab();
         alertDetailsManualPage.clickOnAlertManagementTabPage();
         String actualStatus = alertDetailsManualPage.getAlertStatus();
         String actualAssignedTo = alertDetailsManualPage.getAssignedToUserRTM();
@@ -701,11 +701,13 @@ public class AlertStepDefs {
 
     @When("I update the customer onboarding PDF file")
     public void iUploadCustomerPDFFile() {
-        PdfBusinessIdEditior pdfEditor = new PdfBusinessIdEditior();;
+        PdfBusinessIdEditior pdfEditor = new PdfBusinessIdEditior();
         String inputPdfPath = "testFiles/onboarding/VBC_AMLQ_GoodPDF_Editable.pdf";
         String uniqueBivValue = DateUtil.getCurrentDateAndTime();
-        pdfEditor.editBusinessIDInPDF(inputPdfPath,uniqueBivValue);
+        String path = pdfEditor.copyAndEditBusinessIDInPDF(inputPdfPath, uniqueBivValue);
+        ScenarioDataContainer.getInstance().putValue("pdfPath", path);
     }
+
 
     @When("^I select reason as \"(.*)\" if empty, fill the comment if mandatory and click on save button$")
     public void iSelectReasonIfEmptyFillTheCommentIfMandatoryAndClickOnSaveButton(String reason) {

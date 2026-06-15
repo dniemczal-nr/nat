@@ -6,32 +6,33 @@ import org.apache.pdfbox.pdmodel.interactive.form.PDField;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.util.UUID;
 
 public class PdfBusinessIdEditior {
 
-    public void editBusinessIDInPDF(String pdfPath, String bicValue) {
-        File file = new File(pdfPath);
-        if (!file.exists() || !file.isFile()) {
-            throw new IllegalArgumentException("PDF file not found: " + file.getAbsolutePath());
+    public String copyAndEditBusinessIDInPDF(String pdfPath, String bicValue) {
+        File source = new File(pdfPath);
+        if (!source.exists() || !source.isFile()) {
+            throw new IllegalArgumentException("PDF file not found: " + source.getAbsolutePath());
         }
-        if (!file.canRead()) {
-            throw new IllegalArgumentException("PDF file is not readable: " + file.getAbsolutePath());
+        if (!source.canRead()) {
+            throw new IllegalArgumentException("PDF file is not readable: " + source.getAbsolutePath());
         }
 
-        try (PDDocument document = PDDocument.load(file)) {
+        Path copiedPdf = createCopy(source.toPath());
+
+        try (PDDocument document = PDDocument.load(copiedPdf.toFile())) {
             PDAcroForm acroForm = document.getDocumentCatalog().getAcroForm();
-            if (acroForm == null) {
-                return;
-            }
-
-            if (acroForm.hasXFA()) {
-                return;
+            if (acroForm == null || acroForm.hasXFA()) {
+                return copiedPdf.toString();
             }
 
             acroForm.setNeedAppearances(true);
 
             PDField bicField = null;
-
             for (PDField f : acroForm.getFieldTree()) {
                 String all = (safe(f.getFullyQualifiedName()) + " "
                         + safe(f.getPartialName()) + " "
@@ -46,16 +47,35 @@ public class PdfBusinessIdEditior {
                 }
             }
 
-            if (bicField == null) {
-                return;
+            if (bicField != null) {
+                bicField.setValue(bicValue);
+                acroForm.refreshAppearances();
+                document.save(copiedPdf.toFile());
             }
 
-            bicField.setValue(bicValue);
-            acroForm.refreshAppearances();
-            document.save(file);
-
+            return copiedPdf.toString();
         } catch (IOException e) {
-            throw new RuntimeException("Error processing PDF: " + e.getMessage());
+            throw new RuntimeException("Error processing copied PDF: " + e.getMessage(), e);
+        }
+    }
+
+    private Path createCopy(Path sourcePath) {
+        try {
+            Path tempDir = Path.of(System.getProperty("java.io.tmpdir"), "selenium-upload");
+            Files.createDirectories(tempDir);
+
+            String originalName = sourcePath.getFileName().toString();
+            String baseName = originalName.toLowerCase().endsWith(".pdf")
+                    ? originalName.substring(0, originalName.length() - 4)
+                    : originalName;
+
+            String uniqueName = baseName + "-" + System.currentTimeMillis() + "-" + UUID.randomUUID() + ".pdf";
+            Path targetPath = tempDir.resolve(uniqueName);
+
+            Files.copy(sourcePath, targetPath, StandardCopyOption.REPLACE_EXISTING);
+            return targetPath;
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to create PDF copy: " + e.getMessage(), e);
         }
     }
 

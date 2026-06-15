@@ -1,5 +1,6 @@
 package com.netreveal.pages;
 
+import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import org.openqa.selenium.*;
@@ -3682,7 +3683,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return allAuditRows;
     }
 
-    public void uploadOnboardingPdfFile() {
+    public void uploadOnboardingPdfFile1() {
         waits.waitForProcessingToFinish(processingTable);
         final String relativePath = "testFiles/onboarding/VBC_AMLQ_GoodPDF_Editable.pdf";
         final String onboardingCommentKey = "OnboardingComment";
@@ -3706,22 +3707,28 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     }
 
-    public void uploadOnboardingPdfFile1() {
-        final String relativePath = "testFiles/onboarding/VBC_AMLQ_GoodPDF_Editable.pdf";
+    public void uploadOnboardingPdfFile() {
+        waits.waitForProcessingToFinish(processingTable);
+        //final String relativePath = "testFiles/onboarding/VBC_AMLQ_GoodPDF_Editable.pdf";
+        final String onboardingCommentKey = "OnboardingComment";
         final By dragAreaBy = By.xpath("//div[contains(@id,'drag')]//input[@class='ab-file-upload-multiple']");
 
-        // Build from project root on the executing machine \(\*Jenkins or local\)
+        String uniqueComment = utils.getTextWithUniqueTimestamp("VBC_AMLQ_GoodPDF_Editable.pdf");
+        scenarioDataContainer.putValue(onboardingCommentKey, uniqueComment);
+        attachedDocumentComment.clear();
+        attachedDocumentComment.sendKeys(uniqueComment);
         String projectRoot = System.getProperty("user.dir");
+        String relativePath = ScenarioDataContainer.getInstance().getValue("pdfPath");
         File file = new File(projectRoot, relativePath);
 
         if (!file.exists()) {
             throw new IllegalArgumentException("Upload file not found: " + file.getAbsolutePath());
         }
 
-        waits.waitForElementVisibility(dragAreaBy);
-        String absolutePath = file.getAbsoluteFile().toPath().normalize().toString();
+
+        logger.info("Using PDF file from path: {}", relativePath);
         WebElement dropArea = driver.findElement(dragAreaBy);
-        dropArea.sendKeys(absolutePath);
+        dropArea.sendKeys(relativePath);
         waits.waitForElementVisibility(By.cssSelector("ul.ab-drop-field-file-list.selectedFileList li"));
     }
 

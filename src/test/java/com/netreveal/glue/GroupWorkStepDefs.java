@@ -3391,7 +3391,6 @@ public class GroupWorkStepDefs {
     public void performPdfUploadActions() throws InterruptedException {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         iSelectKeyActionOnAlertDetailsPageForCdd("AMLQ Upload");
-        Thread.sleep(300000);
         alertDetailsManualPage.uploadOnboardingPdfFile();
         alertDetailsManualPage.clickSave();
     }
