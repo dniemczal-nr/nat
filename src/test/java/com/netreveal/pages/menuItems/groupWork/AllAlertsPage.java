@@ -2069,41 +2069,46 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectFirstNotLockedCddAlert() {
-        driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
-        driver.manage().timeouts().pageLoadTimeout(5, TimeUnit.SECONDS);
-
-        JavascriptExecutor executor = (JavascriptExecutor) driver;
-        executor.executeScript("arguments[0].scrollIntoView(true);", firstAlert);
-        waits.waitForElementToBeClickable(firstAlert);
-
-        int maxPageTurns = 15;
-        int attempts = 0;
-        while (!utils.isElementPresent(firstNotLockedAlert) && attempts < maxPageTurns) {
-            waits.waitForElementToBeClickableAndClick(nextResultPage);
-            attempts++;
-        }
-
-        if (!utils.isElementPresent(firstNotLockedAlert)) {
-            return;
-        }
-
-        waits.waitForElementToBeClickable(firstNotLockedAlert);
-
         try {
-            String t1 = firstNotLockedAlert.getText();
-            Thread.sleep(150);
-            String t2 = firstNotLockedAlert.getText();
-            if (!t1.equals(t2)) {
-                waits.waitForElementToBeClickable(firstNotLockedAlert);
+            driver.manage().timeouts().pageLoadTimeout(60, TimeUnit.SECONDS);
+
+            JavascriptExecutor executor = (JavascriptExecutor) driver;
+            executor.executeScript("arguments[0].scrollIntoView(true);", firstAlert);
+            waits.waitForElementToBeClickable(firstAlert);
+
+            int maxPageTurns = 15;
+            int attempts = 0;
+            while (!utils.isElementPresent(firstNotLockedAlert) && attempts < maxPageTurns) {
+                waits.waitForElementToBeClickableAndClick(nextResultPage);
+                attempts++;
             }
-        } catch (InterruptedException ignored) {
-            Thread.currentThread().interrupt();
-        }
 
-        try {
-            firstNotLockedAlert.click();
-        } catch (Exception e) {
-            executor.executeScript("arguments[0].click();", firstNotLockedAlert);
+            if (!utils.isElementPresent(firstNotLockedAlert)) {
+                return;
+            }
+
+            waits.waitForElementToBeClickable(firstNotLockedAlert);
+
+            try {
+                String t1 = firstNotLockedAlert.getText();
+                Thread.sleep(150);
+                String t2 = firstNotLockedAlert.getText();
+                if (!t1.equals(t2)) {
+                    waits.waitForElementToBeClickable(firstNotLockedAlert);
+                }
+            } catch (InterruptedException ignored) {
+                Thread.currentThread().interrupt();
+            }
+
+            try {
+                firstNotLockedAlert.click();
+            } catch (Exception e) {
+                executor.executeScript("arguments[0].click();", firstNotLockedAlert);
+            }
+        } finally {
+            // Restore default timeouts so later steps are not affected.
+            driver.manage().timeouts().pageLoadTimeout(300, TimeUnit.SECONDS);
+            driver.manage().timeouts().implicitlyWait(0, TimeUnit.SECONDS);
         }
     }
 
