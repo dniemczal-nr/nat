@@ -3714,7 +3714,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             throw new IllegalArgumentException("Upload file not found: " + file.getAbsolutePath());
         }
         String absolutePath = file.getAbsoluteFile().toPath().normalize().toString();
-        waits.waitForElementVisibility(chooseFileButton);
         WebElement dropArea = driver.findElement(dragAreaBy);
         dropArea.sendKeys(absolutePath);
         waits.waitForElementVisibility(By.cssSelector("ul.ab-drop-field-file-list.selectedFileList li"));
