@@ -12,7 +12,7 @@ public class LoginHelper {
                         Config.getUserDataAdminPassword(),2);
                 break;
             default:
-                loginPage.loginToNetReveal(userType, Config.getUserDataDefaultPassword(),2);
+                loginPage.loginToNetReveal(userType, Config.getUserDataDefaultPassword(),3);
                 System.out.println("Enter the user type: [admin, [...]] " + userType);
                 break;
         }

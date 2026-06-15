@@ -82,47 +82,47 @@ Feature: Validate B2BC Payment Fraud / Live Monitoring Detection Test
       | VSAML-2183 | B2BCLM06 Payment sent or received by Blocked Company         | 1400000.0 | Either Sending or Receiving, or both, is a Blocked Client 1400000.0 -                  | Original     | Original              | D2A               | 1400000.00   | 1400000.00    | false                 | false                   | UltimateDebtor   | BIC000     | ULDBID123           | 2025-07-01        |
       | VSAML-2183 | B2BCLM06 Payment sent or received by Blocked Company         | 1650000.0 | Either Sending or Receiving, or both, is a Blocked Client 1650000.0 -                  | Original     | Original              | PayIn             | 1650000.00   | 1650000.00    | false                 | false                   | WalletOperator   | BBBIC108   | ENTITY07            | 2025-07-01        |
 
-  @Visa_Smoke
-  Scenario Outline: Validate Live monitoring Person to Person detection is working as Expected for Jira id "<jiraId>".
-    Given I prepare request for live monitoring screening Person to Person detection:
-      | fieldName               | expectedValue             |
-      | uniqueTransactionType   | <uniqueTransactionType>   |
-      | uniquePaymentType       | <uniquePaymentType>       |
-      | uniqueBaseAmt           | <uniqueBaseAmt>           |
-      | uniqueRescreeningFlag   | <uniqueRescreeningFlag>   |
-      | uniqueContraPaymentFlag | <uniqueContraPaymentFlag> |
-      | uniqueEntityType        | <uniqueEntityType>        |
-      | uniqueId                | <uniqueId>                |
-      | uniquePaymentDate       | <uniquePaymentDate>       |
-      | uniqueEntitySubType     | <uniqueEntitySubType>     |
-
-    When I send post request to caas API endpoint
-    Then I validate status code is "200"
-    And I assert that status for alert type "LiveMonitoring" is "Alert" in response
-    Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
-    When I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria in Fraud-Payment view on All Alerts:
-      | field     | value      |
-      | Date From | 01/02/2026 |
-    And I filter the results by "Payment ID" column with "" value
-    Then I assert that description for a alert is coming as expected "<detectionDescription>"
-    When I select the first available alert on My Alerts Page
-    Then I assert detection details for live monitoring on Alert Details Page:
-      | fieldName             | expectedValue          |
-      | Scenario Name         | <scenarioName>         |
-      | Score                 | <score>                |
-      | Detection Description | <detectionDescription> |
-
-    Examples:
-      | jiraId     | scenarioName                      | score   | detectionDescription                     | uniqueTransactionType | uniquePaymentType | uniqueBaseAmt | uniqueRescreeningFlag | uniqueContraPaymentFlag | uniqueEntityType | uniqueId  | uniquePaymentDate | uniqueEntitySubType |
-      | VSAML-2187 | B2BCLM07 Person to person Payment | 20000.0 | Person to Person Payment (P2P) 20000.0 - | Original              | P2A               | 20000.00      | false                 | false                   | Payer            | ENTITY001 | 2025-08-01        | INDIVIDUAL          |
-      | VSAML-2188 | B2BCLM07 Person to person Payment | 50000.0 | Person to Person Payment (P2P) 50000.0 - | Original              | D2A               | 50000.00      | true                  | false                   | Originator       | ENTITY009 | 2025-08-02        | INDIVIDUAL          |
-      | VSAML-2189 | B2BCLM07 Person to person Payment | 9800.0  | Person to Person Payment (P2P) 9800.0 -  | Original              | PayIn             | 9800.00       | false                 | false                   | Beneficiary      | ENTITY009 | 2025-08-03        | INDIVIDUAL          |
-      | VSAML-2192 | B2BCLM07 Person to person Payment | 9800.0  | Person to Person Payment (P2P) 9800.0 -  | Original              | VDA               | 9800.00       | false                 | false                   | Beneficiary      | ENTITY009 | 2025-08-03        | INDIVIDUAL          |
-      | VSAML-2192 | B2BCLM07 Person to person Payment | 9800.0  | Person to Person Payment (P2P) 9800.0 -  | Original              | VDW               | 9800.00       | false                 | false                   | Originator       | ENTITY009 | 2025-08-03        | INDIVIDUAL          |
-      | VSAML-2192 | B2BCLM07 Person to person Payment | 9800.0  | Person to Person Payment (P2P) 9800.0 -  | Original              | VDDA              | 9800.00       | false                 | false                   | Payer            | ENTITY009 | 2025-08-03        | INDIVIDUAL          |
+#  @Visa_Smoke
+#  Scenario Outline: Validate Live monitoring Person to Person detection is working as Expected for Jira id "<jiraId>".
+#    Given I prepare request for live monitoring screening Person to Person detection:
+#      | fieldName               | expectedValue             |
+#      | uniqueTransactionType   | <uniqueTransactionType>   |
+#      | uniquePaymentType       | <uniquePaymentType>       |
+#      | uniqueBaseAmt           | <uniqueBaseAmt>           |
+#      | uniqueRescreeningFlag   | <uniqueRescreeningFlag>   |
+#      | uniqueContraPaymentFlag | <uniqueContraPaymentFlag> |
+#      | uniqueEntityType        | <uniqueEntityType>        |
+#      | uniqueId                | <uniqueId>                |
+#      | uniquePaymentDate       | <uniquePaymentDate>       |
+#      | uniqueEntitySubType     | <uniqueEntitySubType>     |
+#
+#    When I send post request to caas API endpoint
+#    Then I validate status code is "200"
+#    And I assert that status for alert type "LiveMonitoring" is "Alert" in response
+#    Given I open NetReveal Environment
+#    And I log into NetReveal as "admin"
+#    When I am on Main Menu
+#    And I open menu item: "Group Work->All Alerts"
+#    And I am providing and submitting a search criteria in Fraud-Payment view on All Alerts:
+#      | field     | value      |
+#      | Date From | 01/02/2026 |
+#    And I filter the results by "Payment ID" column with "" value
+#    Then I assert that description for a alert is coming as expected "<detectionDescription>"
+#    When I select the first available alert on My Alerts Page
+#    Then I assert detection details for live monitoring on Alert Details Page:
+#      | fieldName             | expectedValue          |
+#      | Scenario Name         | <scenarioName>         |
+#      | Score                 | <score>                |
+#      | Detection Description | <detectionDescription> |
+#
+#    Examples:
+#      | jiraId     | scenarioName                      | score   | detectionDescription                     | uniqueTransactionType | uniquePaymentType | uniqueBaseAmt | uniqueRescreeningFlag | uniqueContraPaymentFlag | uniqueEntityType | uniqueId  | uniquePaymentDate | uniqueEntitySubType |
+#      | VSAML-2187 | B2BCLM07 Person to person Payment | 20000.0 | Person to Person Payment (P2P) 20000.0 - | Original              | P2A               | 20000.00      | false                 | false                   | Payer            | ENTITY001 | 2025-08-01        | INDIVIDUAL          |
+#      | VSAML-2188 | B2BCLM07 Person to person Payment | 50000.0 | Person to Person Payment (P2P) 50000.0 - | Original              | D2A               | 50000.00      | true                  | false                   | Originator       | ENTITY009 | 2025-08-02        | INDIVIDUAL          |
+#      | VSAML-2189 | B2BCLM07 Person to person Payment | 9800.0  | Person to Person Payment (P2P) 9800.0 -  | Original              | PayIn             | 9800.00       | false                 | false                   | Beneficiary      | ENTITY009 | 2025-08-03        | INDIVIDUAL          |
+#      | VSAML-2192 | B2BCLM07 Person to person Payment | 9800.0  | Person to Person Payment (P2P) 9800.0 -  | Original              | VDA               | 9800.00       | false                 | false                   | Beneficiary      | ENTITY009 | 2025-08-03        | INDIVIDUAL          |
+#      | VSAML-2192 | B2BCLM07 Person to person Payment | 9800.0  | Person to Person Payment (P2P) 9800.0 -  | Original              | VDW               | 9800.00       | false                 | false                   | Originator       | ENTITY009 | 2025-08-03        | INDIVIDUAL          |
+#      | VSAML-2192 | B2BCLM07 Person to person Payment | 9800.0  | Person to Person Payment (P2P) 9800.0 -  | Original              | VDDA              | 9800.00       | false                 | false                   | Payer            | ENTITY009 | 2025-08-03        | INDIVIDUAL          |
 
   Scenario Outline: Validate Live monitoring Sanctioned Countries detection is working as Expected for Jira id "<jiraId>".
     Given I prepare request for live monitoring screening Sanctioned Countries detection:

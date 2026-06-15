@@ -3495,7 +3495,6 @@ public class GroupWorkStepDefs {
             iFilterB2bcAmlSmAlerts();
         }
         Utils utils = new Utils();
-        utils.filterResultsByColumnAndValue("Type/Sub-Type", "AML - Suspicious Activity B2BC");
         utils.filterResultsByColumnAndValue("Status", "Ready");
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.openFirstNotLockedAlertId("Ready");

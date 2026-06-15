@@ -4,8 +4,11 @@ import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class LoginPage extends BasePage<LoginPage> {
 
@@ -77,7 +80,9 @@ public class LoginPage extends BasePage<LoginPage> {
             fillUsernameAndPassword(username, password);
             loginButton.click();
             success = wasLoginSuccessful();
+            System.out.println("was login successful? " + success);
             tries -= 1;
+            System.out.println("remaining login attempts: " + tries);
         }
         if (!success) {
             throw new IllegalStateException("Login Failed");
@@ -85,7 +90,14 @@ public class LoginPage extends BasePage<LoginPage> {
     }
 
     private boolean wasLoginSuccessful() {
-        return !utils.isElementPresent(By.xpath("//div[@role = 'alertdialog']"));
+        // return !utils.isElementPresent(By.xpath("//div[@role = 'alertdialog']"));
+        try {
+            WebDriverWait wait = new WebDriverWait(driver, 3);
+            wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[@role='alertdialog']")));
+            return false; // alert found → login NOT successful
+        } catch (TimeoutException e) {
+            return true; // alert did NOT appear → login successful
+        }
     }
 
     public void loginToNetRevealISP(String username, int tries) {

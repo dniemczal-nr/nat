@@ -29,7 +29,7 @@ Feature: Validate alert is not creating for B2BC Entity Screening Tests detectio
       | VSAML-2467 | John A. Doe J.D.         | US           | ZZ               | 212646        |
       | VSAML-2469 | JAVEDA                   | UL           | RR               | 101           |
       | VSAML-2475 | Cesar K                  | US           | ZZ               | 10000000000   |
-      | VSAML-2476 | XXX                      | XX           | ZZ               | 1345121       |
+      | VSAML-2476 | XXX                      | ZZ           | ZZ               | 1345121       |
       | VSAML-2477 | 13451                    | US           | ZZ               | 13451         |
       | VSAML-2477 | Anthony CE               | US           | ZZ               | 10000000000   |
       | VSAML-2484 | Deneez SooRGUT           | TR           | TR               | 548-91-5411   |
