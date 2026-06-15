@@ -28,7 +28,7 @@ public class PdfBusinessIdEditior {
         try (PDDocument document = PDDocument.load(copiedPdf.toFile())) {
             PDAcroForm acroForm = document.getDocumentCatalog().getAcroForm();
             if (acroForm == null || acroForm.hasXFA()) {
-                return copiedPdf.toString();
+                return copiedPdf.toAbsolutePath().normalize().toString();
             }
 
             acroForm.setNeedAppearances(true);
@@ -55,7 +55,7 @@ public class PdfBusinessIdEditior {
             }
             assertFileExists(copiedPdf);
             System.out.println("Edited PDF saved at: " + copiedPdf.toAbsolutePath());
-            return copiedPdf.toString();
+            return copiedPdf.toAbsolutePath().normalize().toString();
         } catch (IOException e) {
             throw new RuntimeException("Error processing copied PDF: " + e.getMessage(), e);
         }
@@ -76,23 +76,31 @@ public class PdfBusinessIdEditior {
                     : originalName;
 
             String uniqueName = baseName + "-" + System.currentTimeMillis() + "-" + UUID.randomUUID() + ".pdf";
-            Path targetPath = baseDir.resolve(uniqueName);
+            Path targetPath = baseDir.resolve(uniqueName).toAbsolutePath().normalize();
 
             Files.copy(sourcePath, targetPath, StandardCopyOption.REPLACE_EXISTING);
+            assertFileExists(targetPath);
             return targetPath;
         } catch (IOException e) {
             throw new RuntimeException("Failed to create PDF copy: " + e.getMessage(), e);
         }
     }
 
+    private void assertFileExists(Path outputPath) {
+        try {
+            Path p = outputPath.toAbsolutePath().normalize();
+            if (!Files.exists(p) || !Files.isRegularFile(p) || !Files.isReadable(p) || Files.size(p) == 0L) {
+                throw new IllegalStateException("PDF was not created as a readable file: " + p);
+            }
+        } catch (IOException e) {
+            throw new IllegalStateException("Unable to verify created PDF: " + outputPath, e);
+        }
+    }
+
+
 
     private String safe(String s) {
         return s == null ? "" : s;
     }
 
-    private void assertFileExists(Path outputPath) {
-        if (!Files.exists(outputPath)) {
-            throw new IllegalStateException("PDF was not created: " + outputPath);
-        }
-    }
 }

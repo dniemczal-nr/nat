@@ -3710,7 +3710,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void uploadOnboardingPdfFile() {
         waits.waitForProcessingToFinish(processingTable);
-        //final String relativePath = "testFiles/onboarding/VBC_AMLQ_GoodPDF_Editable.pdf";
+
         final String onboardingCommentKey = "OnboardingComment";
         final By dragAreaBy = By.xpath("//div[contains(@id,'drag')]//input[@class='ab-file-upload-multiple']");
 
@@ -3718,19 +3718,25 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         scenarioDataContainer.putValue(onboardingCommentKey, uniqueComment);
         attachedDocumentComment.clear();
         attachedDocumentComment.sendKeys(uniqueComment);
-        String projectRoot = System.getProperty("user.dir");
-        String absolutePath = ScenarioDataContainer.getInstance().getValue("pdfPath");
-        File file = new File(absolutePath);
 
-        if (!file.exists() || !file.isFile()) {
-            throw new IllegalArgumentException("Upload file not found: " + file.getAbsolutePath());
+        String pdfPath = ScenarioDataContainer.getInstance().getValue("pdfPath");
+        if (pdfPath == null || pdfPath.trim().isEmpty()) {
+            throw new IllegalArgumentException("Missing value for key: pdfPath");
         }
 
-        logger.info("Using PDF file from path: {}", absolutePath);
+        File file = new File(pdfPath).getAbsoluteFile();
+        String normalizedPath = file.toPath().toAbsolutePath().normalize().toString();
+
+        if (!file.exists() || !file.isFile() || !file.canRead()) {
+            throw new IllegalArgumentException("Upload file not found/readable: " + normalizedPath);
+        }
+
+        logger.info("Using PDF file from path: {}", normalizedPath);
         WebElement dropArea = driver.findElement(dragAreaBy);
-        dropArea.sendKeys(file.getAbsolutePath());
+        dropArea.sendKeys(normalizedPath);
         waits.waitForElementVisibility(By.cssSelector("ul.ab-drop-field-file-list.selectedFileList li"));
     }
+
 
 
     public List<String> getAllKeyActionPresent() {
