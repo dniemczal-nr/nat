@@ -3423,32 +3423,12 @@ public class GroupWorkStepDefs {
         searchCasePage.selectTheFirstAvailableCase();
     }
 
-    @When("^I change an alert from status \"Ready\" to status \"SAR Required\" if pre-requisite is \"(.*)\"$")
-    public void iChangeAlertStatusFromReadyToSarRequired(Boolean preReq) {
+    @When("^I change \"(.*)\" alerts from status \"Ready\" to status \"SAR Required\" if pre-requisite is \"(.*)\" and logged in user \"(.*)\"$")
+    public void iChangeAlertStatusFromReadyToSarRequired(String noOfAlerts, Boolean preReq, String loggedInUser) {
         if (preReq) {
-            Utils utils = new Utils();
-            utils.filterResultsByColumnAndValue("Status", "Ready");
-            allAlertsPage = AllAlertsPage.initAllAlertsPage();
-            allAlertsPage.openFirstNotLockedAlertId("Ready");
-            alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-            alertDetailsManualPage.selectRTMAlertKeyAction("Review Alert Information");
-            ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
-            reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
-            alertDetailsManualPage.selectRTMAlertKeyAction("Transaction Review");
-            reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
-            alertDetailsManualPage.selectRTMAlertKeyAction("Activity Appears to be Unusual");
-            reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
-            alertDetailsManualPage.selectRTMAlertKeyAction("Chief Compliance Officer Review");
-            reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
-            alertDetailsManualPage.selectRTMAlertKeyAction("SAR Required");
-            reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
-            alertDetailsManualPage.clickOnAlertManagementTabPage();
-            String actualStatus = alertDetailsManualPage.getAlertStatus();
-            if (!actualStatus.equalsIgnoreCase("SAR Required")) {
-                throw new AssertionError("Alert status did not change to SAR Required. Current status: " + actualStatus);
+            for (int i = 0; i < Integer.parseInt(noOfAlerts); i++) {
+                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review->SAR Required", loggedInUser);
             }
-            alertDetailsManualPage.comeBackToAllAlertsPage();
-            allAlertsPage.clearFiltersFromMatchingAlertsTable();
         }
     }
 
@@ -3566,5 +3546,30 @@ public class GroupWorkStepDefs {
         allAlertsPage.fillWlmViewSearchCriteria(simpleSupport.getAllAlerts(), list);
         allAlertsPage.collapseSupplementaryAttributesLabel();
         allAlertsPage.clickSearch();
+    }
+
+    @When("^I click on 'Link to New Case' Mass Action$")
+    public void iClickOnLinkToNewCaseMassAction() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.linkAlertToNewCase();
+    }
+
+    @Then("I assert status, assigned to and closed by & closed on is empty on All Alerts Page after case linking mass action for RTM$")
+    public void iAssertAlertStatusAssignedToAfterCaseLinkedMassActionForRtm(DataTable dataTable) {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> alertIds = scenarioDataContainer.getList("rtmAlertIds");
+        Map<String, String> data = dataTable.asMap(String.class, String.class);
+        String status = data.get("Status");
+        String assignedTo = data.get("Assigned To");
+        for (String alertId : alertIds) {
+            Utils utils = new Utils();
+            allAlertsPage.clearFiltersFromMatchingAlertsTable();
+            utils.filterResultsByColumnAndValue("Alert Identifier", alertId);
+            allAlertsPage.validateSpecificAlertIdStatus("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'STATUS') and contains(text(),'" + status + "')]");
+            allAlertsPage.validateSpecificAlertIdFieldInTable("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'ASSIGNED_TO') and ./span[contains(text(),'" + assignedTo + "')]]");
+            allAlertsPage.iValidateMatchingAlertsFieldIsEmptyForAlert("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'CLOSED_ON')]");
+            allAlertsPage.iValidateMatchingAlertsFieldIsEmptyForAlert("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'CLOSED_BY')]");
+            allAlertsPage.clearFiltersFromMatchingAlertsTable();
+        }
     }
 }

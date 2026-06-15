@@ -171,4 +171,16 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
         Set<String> keyActionsWithActionOnSave = Set.of("Link to New Case", "Link to Existing Case", "Link to Current Case", "Closed", "2nd Level Review");
         return keyActionsWithActionOnSave.contains(keyAction);
     }
+
+    public void selectReasonIfEmptyFillCommentIfMandatoryAndClickOnSave(String reason) {
+        waits.waitForElementVisibility(reasonSelect);
+        String selectedReason = new Select(reasonSelect).getFirstSelectedOption().getText();
+        if (selectedReason == null || selectedReason.trim().isEmpty()) {
+            selectReason(reason);
+        }
+        if (commentField.getAttribute("class").contains("mandatory") && (commentField.getText() == null || commentField.getText().trim().isEmpty())) {
+            writeComment();
+        }
+        saveButton.click();
+    }
 }

@@ -1763,4 +1763,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             throw new AssertionError("Expected Assigned To to be empty or 'Assign to me', but was: " + assignedTo);
         }
     }
+
+    public void iValidateMatchingAlertsFieldIsEmptyForAlert(String xPath) {
+        WebElement spanElement = driver.findElement(By.xpath(xPath));
+        String value = spanElement.getText().trim();
+        if (!value.isEmpty()) {
+            throw new AssertionError("Expected field to be empty, but was: " + value);
+        }
+    }
 }
