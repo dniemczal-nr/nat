@@ -406,6 +406,7 @@ public class Utils extends BasePage<Utils> {
         return "/li[contains(concat(' ', normalize-space(@class), ' '), ' menu-item ')]"
                 + "[./span[normalize-space()='" + label + "']]";
     }
+
     public void callScreen(String menuOption) {
         List<String> menuPath = new ArrayList<>();
         for (String part : menuOption.split("->")) {
