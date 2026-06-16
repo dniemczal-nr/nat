@@ -3688,30 +3688,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return allAuditRows;
     }
 
-    public void uploadOnboardingPdfFile1() {
-        waits.waitForProcessingToFinish(processingTable);
-        final String relativePath = "testFiles/onboarding/VBC_AMLQ_GoodPDF_Editable.pdf";
-        final String onboardingCommentKey = "OnboardingComment";
-        final By dragAreaBy = By.xpath("//div[contains(@id,'drag')]//input[@class='ab-file-upload-multiple']");
-
-        String uniqueComment = utils.getTextWithUniqueTimestamp("VBC_AMLQ_GoodPDF_Editable.pdf");
-        scenarioDataContainer.putValue(onboardingCommentKey, uniqueComment);
-        attachedDocumentComment.clear();
-        attachedDocumentComment.sendKeys(uniqueComment);
-        String projectRoot = System.getProperty("user.dir");
-        File file = new File(projectRoot, relativePath);
-
-        if (!file.exists()) {
-            throw new IllegalArgumentException("Upload file not found: " + file.getAbsolutePath());
-        }
-
-        String absolutePath = file.getAbsoluteFile().toPath().normalize().toString();
-        WebElement dropArea = driver.findElement(dragAreaBy);
-        dropArea.sendKeys(absolutePath);
-        waits.waitForElementVisibility(By.cssSelector("ul.ab-drop-field-file-list.selectedFileList li"));
-
-    }
-
     public void uploadOnboardingPdfFile() {
         waits.waitForProcessingToFinish(processingTable);
 

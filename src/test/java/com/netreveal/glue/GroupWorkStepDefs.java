@@ -3431,32 +3431,12 @@ public class GroupWorkStepDefs {
         searchCasePage.selectTheFirstAvailableCase();
     }
 
-    @When("^I change an alert from status \"Ready\" to status \"SAR Required\" if pre-requisite is \"(.*)\"$")
-    public void iChangeAlertStatusFromReadyToSarRequired(Boolean preReq) {
+    @When("^I change \"(.*)\" alerts from status \"Ready\" to status \"SAR Required\" if pre-requisite is \"(.*)\" and logged in user \"(.*)\"$")
+    public void iChangeAlertStatusFromReadyToSarRequired(String noOfAlerts, Boolean preReq, String loggedInUser) {
         if (preReq) {
-            Utils utils = new Utils();
-            utils.filterResultsByColumnAndValue("Status", "Ready");
-            allAlertsPage = AllAlertsPage.initAllAlertsPage();
-            allAlertsPage.openFirstNotLockedAlertId("Ready");
-            alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-            alertDetailsManualPage.selectRTMAlertKeyAction("Review Alert Information");
-            ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
-            reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
-            alertDetailsManualPage.selectRTMAlertKeyAction("Transaction Review");
-            reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
-            alertDetailsManualPage.selectRTMAlertKeyAction("Activity Appears to be Unusual");
-            reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
-            alertDetailsManualPage.selectRTMAlertKeyAction("Chief Compliance Officer Review");
-            reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
-            alertDetailsManualPage.selectRTMAlertKeyAction("SAR Required");
-            reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
-            alertDetailsManualPage.clickOnAlertManagementTabPage();
-            String actualStatus = alertDetailsManualPage.getAlertStatus();
-            if (!actualStatus.equalsIgnoreCase("SAR Required")) {
-                throw new AssertionError("Alert status did not change to SAR Required. Current status: " + actualStatus);
+            for (int i = 0; i < Integer.parseInt(noOfAlerts); i++) {
+                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review->SAR Required", loggedInUser);
             }
-            alertDetailsManualPage.comeBackToAllAlertsPage();
-            allAlertsPage.clearFiltersFromMatchingAlertsTable();
         }
     }
 
@@ -3503,7 +3483,6 @@ public class GroupWorkStepDefs {
             iFilterB2bcAmlSmAlerts();
         }
         Utils utils = new Utils();
-        utils.filterResultsByColumnAndValue("Type/Sub-Type", "AML - Suspicious Activity B2BC");
         utils.filterResultsByColumnAndValue("Status", "Ready");
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.openFirstNotLockedAlertId("Ready");
