@@ -63,6 +63,7 @@ Feature: SSSMP1VUIO-104-Test Supervisors Permission For Priority Flag. Negative 
     And I click popup field by id: "popup_null__SNB_WLM_AlertDetails_PriorityFlag__SNB_WLM_Priority_Popup"
     And I wait for end of the processing
     And I assert that button with name: "Save" is greyed out
+    And I click CLOSE button
     Then I am logging out
 
     Examples:
