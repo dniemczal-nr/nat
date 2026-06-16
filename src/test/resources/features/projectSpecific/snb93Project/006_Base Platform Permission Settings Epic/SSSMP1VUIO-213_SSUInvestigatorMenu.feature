@@ -6,6 +6,7 @@
 @SSSMP1VUIO-213Menu
 @snb_apps_93_1.3.0
 @snb_apps_93_006
+@2098-test-evidence
 
 Feature: SSSMP1VUIO-213-SSU Investigator Menu permissions
   

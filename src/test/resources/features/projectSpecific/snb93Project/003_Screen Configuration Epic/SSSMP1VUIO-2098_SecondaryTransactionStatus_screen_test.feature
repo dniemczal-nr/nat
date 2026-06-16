@@ -4,6 +4,7 @@
 @snb_apps_93_003
 @SSSMP1VUIO-2098
 @snb_apps_93_2.05.0
+@2098-test-evidence
 
 Feature: SSSMP1VUIO-2098-Transaction Secondary Status screen check
 

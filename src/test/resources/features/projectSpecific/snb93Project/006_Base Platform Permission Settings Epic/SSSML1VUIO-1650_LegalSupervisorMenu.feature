@@ -5,6 +5,7 @@
 @snb_apps_93
 @SSSMP1VUIO-1650
 @snb_apps_93_2.02.0
+@2098-test-evidence
 #@snb_apps_93_006
 
 Feature: SSSMP1VUIO-1650-Legal Supervisor Menu permissions

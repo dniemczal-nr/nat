@@ -7,6 +7,7 @@
 @snb_apps_93_2.4.0
 @snb_apps_93_006
 @smoketesting
+@2098-test-evidence
 
 Feature: SSSMP1VUIO-1648 - Fraud Investigator Menu permissions
 
