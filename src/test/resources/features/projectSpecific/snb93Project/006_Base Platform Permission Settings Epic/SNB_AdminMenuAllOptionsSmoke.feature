@@ -4,6 +4,7 @@
 @SNB_AdminMenuAllOptions
 @snb_apps_93_006
 @smoketesting
+@2098-test-evidence
 
 Feature: SNB Admin - Consolidated Menu Options Smoke Test
     Covers all menu permission tests from:

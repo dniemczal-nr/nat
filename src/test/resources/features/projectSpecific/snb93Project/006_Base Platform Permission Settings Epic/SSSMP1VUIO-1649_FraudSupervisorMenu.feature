@@ -6,6 +6,7 @@
 @SSSMP1VUIO-1649Menu
 @snb_apps_93_2.04.0
 @snb_apps_93_006
+@2098-test-evidence
 #@SanityMenuItems
 
 Feature: SSSMP1VUIO-1649-Fraud Supervisor Menu permissions

@@ -7,6 +7,7 @@
 @snb_apps_93_2.04.0
 @snb_apps_93_006
 @SanityMenuItems
+@2098-test-evidence
 
 
 Feature: SSSMP1VUIO-1647-Legal Investigator Menu permissions

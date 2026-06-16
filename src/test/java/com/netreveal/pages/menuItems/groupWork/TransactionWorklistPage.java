@@ -116,6 +116,74 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         }
     }
 
+    /**
+     * Resets the result-table column filters BEFORE a new filter value is applied.
+     *
+     * <p>Uses the dedicated "Clear Filters" tool button when present (lightweight – it keeps the
+     * selected columns, sort and sizing), falling back to clearing every populated filter input
+     * directly. Either way it always waits for the table to finish re-loading, so the next filter
+     * starts from a clean, fully-rendered state and we never read rows left over from a previous
+     * filter.</p>
+     */
+    private void clearAllColumnFilters() {
+        long startTime = System.currentTimeMillis();
+        boolean cleared = false;
+
+        // Preferred path: click the "Clear Filters" tool button(s). There may be one per worklist
+        // section (Active / All Transactions); click every match (via JS so a button that is
+        // currently hidden inside the tools menu still fires its handler).
+        try {
+            List<WebElement> clearButtons = driver.findElements(
+                    By.xpath("//a[contains(@class,'DTTT_button')][.//span[normalize-space(text())='Clear Filters']]"));
+            for (WebElement btn : clearButtons) {
+                try {
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].click();", btn);
+                    cleared = true;
+                } catch (Exception ignored) {
+                    // try the next candidate / fall back below
+                }
+            }
+            if (cleared) {
+                logger.info("[clearAllColumnFilters] Clicked {} 'Clear Filters' button(s)", clearButtons.size());
+            }
+        } catch (Exception e) {
+            logger.warn("[clearAllColumnFilters] 'Clear Filters' button lookup failed: {}", e.getMessage());
+        }
+
+        // Fallback: clear each populated filter input directly and fire the filter events.
+        if (!cleared) {
+            List<WebElement> filterInputs = driver.findElements(
+                    By.xpath("//input[contains(@id,'filterCell') and string-length(@value) > 0]"));
+            if (!filterInputs.isEmpty()) {
+                logger.info("[clearAllColumnFilters] Clearing {} populated filter input(s) directly", filterInputs.size());
+                for (WebElement input : filterInputs) {
+                    try {
+                        ((JavascriptExecutor) driver).executeScript(
+                                "arguments[0].value='';"
+                                        + "arguments[0].dispatchEvent(new Event('input',{bubbles:true}));"
+                                        + "arguments[0].dispatchEvent(new Event('change',{bubbles:true}));"
+                                        + "arguments[0].dispatchEvent(new KeyboardEvent('keyup',{bubbles:true,key:'Enter',keyCode:13}));"
+                                        + "arguments[0].blur();",
+                                input);
+                    } catch (StaleElementReferenceException ignored) {
+                        // input re-rendered as filters cleared – fine
+                    }
+                }
+                cleared = true;
+            }
+        }
+
+        if (cleared) {
+            // Let the table re-load the full (unfiltered) result set before the next value is typed.
+            waits.waitForProcessingToFinishOptimized(processingTable, 1, 10);
+            logger.info("[clearAllColumnFilters] Filters cleared and table reloaded in {} ms",
+                    System.currentTimeMillis() - startTime);
+        } else {
+            logger.info("[clearAllColumnFilters] No active filters to clear ({} ms)",
+                    System.currentTimeMillis() - startTime);
+        }
+    }
+
     public void applyCriteriaToTransactionWorklist(TransactionWorklist allTransactions, List<Map<String, String>> mapList) {
         final long startTime = System.currentTimeMillis();
         logger.info("[applyCriteriaToTransactionWorklist] Starting, {} criteria to apply", mapList.size());
@@ -178,16 +246,14 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     public void applyFiltersToTransactionWorklist(List<Map<String, String>> mapList) {
         final long startTime = System.currentTimeMillis();
         logger.info("[applyFiltersToTransactionWorklist] Starting, {} filter(s) to apply", mapList.size());
+
+        // Always reset the result-table filters BEFORE entering a new value, so each invocation
+        // starts from a clean, fully-rendered state and never reads results left over from a
+        // previous filter. clearAllColumnFilters() also waits for the table to finish re-loading.
         long resetStart = System.currentTimeMillis();
-        if (isResultViewDirty()) {
-            logger.info("[applyFiltersToTransactionWorklist] Dirty filter state detected – resetting result view");
-            resetResultView();
-            logger.info("[applyFiltersToTransactionWorklist] resetResultView() took {} ms",
-                    System.currentTimeMillis() - resetStart);
-        } else {
-            logger.info("[applyFiltersToTransactionWorklist] Result view is clean – skipping reset (saved {} ms)",
-                    System.currentTimeMillis() - resetStart);
-        }
+        clearAllColumnFilters();
+        logger.info("[applyFiltersToTransactionWorklist] Filters reset before applying new value in {} ms",
+                System.currentTimeMillis() - resetStart);
 
         Utils utils = new Utils();
         WebElement sectionToExpand = driver.findElement(By.xpath(XPATH_SECTION_TO_EXPAND));

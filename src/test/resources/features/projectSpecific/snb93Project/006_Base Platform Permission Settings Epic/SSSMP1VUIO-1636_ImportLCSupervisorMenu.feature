@@ -7,6 +7,7 @@
 @snb_apps_93_2.02.0
 @snb_apps_93_006
 @list_permission_1
+@2098-test-evidence
 
 Feature: SSSMP1VUIO-1636-Import LC Supervisor Menu permissions
   

@@ -7,6 +7,7 @@
 @snb_apps_93_1.7.0
 @snb_apps_93_006
 @list_permission
+@2098-test-evidence
 
 Feature: SSSMP1VUIO-229-SSU Supervisor Menu permissions
   

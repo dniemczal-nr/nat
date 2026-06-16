@@ -7,6 +7,7 @@
 @snb_apps_93_1.8.0
 @snb_apps_93_006
 @list_permission
+@2098-test-evidence
 
 Feature: SSSMP1VUIO-264-AML Supervisor Menu permissions
   
