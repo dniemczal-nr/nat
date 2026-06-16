@@ -17,15 +17,16 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
 
     @MenuItems_VisaB2bcSanctionsManagerUser @Visa_Smoke
     Examples:
-      | user            | page          | title     | isItemAvailable | isStepActive |
-      | test_b2bc_sm_02 | My Work->Home | Home Page | is              | is           |
+      | user            | page                                 | title         | isItemAvailable | isStepActive |
+      | test_b2bc_sm_02 | My Work->Home                        | Home Page     | is              | is           |
+      | test_b2bc_sm_02 | My Work->My Alerts->My Active Alerts | My Alerts     | is              | is           |
+      | test_b2bc_sm_02 | Group Work->All Alerts               | Search Alerts | is              | is           |
 
     @MenuItems_VisaB2bcSanctionsManagerUser
     Examples:
       | user            | page                                                       | title                                    | isItemAvailable | isStepActive |
       | test_b2bc_sm_02 | My Work                                                    |                                          | is              | is not       |
       | test_b2bc_sm_02 | My Work->My Alerts                                         |                                          | is              | is not       |
-      | test_b2bc_sm_02 | My Work->My Alerts->My Active Alerts                       | My Alerts                                | is              | is           |
       | test_b2bc_sm_02 | My Work->My Alerts->Create Alert                           | Create Alert                             | is              | is           |
       | test_b2bc_sm_02 | My Work->Get Next Alert                                    |                                          | is              | is           |
       | test_b2bc_sm_02 | My Work->Get Next TF Alert                                 |                                          | is              | is           |
@@ -49,7 +50,6 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_sm_02 | My Work->My Notifications->Sent Items                      | Notifications - Sent Items               | is              | is           |
       | test_b2bc_sm_02 | My Work->My Notifications->Deleted Items                   | Notifications - Deleted Items            | is              | is           |
       | test_b2bc_sm_02 | Group Work                                                 |                                          | is              | is not       |
-      | test_b2bc_sm_02 | Group Work->All Alerts                                     | Search Alerts                            | is              | is           |
       | test_b2bc_sm_02 | Group Work->All Cases                                      | Search All Cases                         | is              | is           |
       | test_b2bc_sm_02 | Group Work->All Minor Groups                               | Search Minor Groups                      | is              | is           |
       | test_b2bc_sm_02 | Back Office                                                |                                          | is              | is not       |
@@ -75,15 +75,16 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
 
     @MenuItems_VisaB2bcSanctionsAnalystUser @Visa_Smoke
     Examples:
-      | user            | page          | title     | isItemAvailable | isStepActive |
-      | test_b2bc_sa_01 | My Work->Home | Home Page | is              | is           |
+      | user            | page                                 | title         | isItemAvailable | isStepActive |
+      | test_b2bc_sa_01 | My Work->Home                        | Home Page     | is              | is           |
+      | test_b2bc_sa_01 | My Work->My Alerts->My Active Alerts | My Alerts     | is              | is           |
+      | test_b2bc_sa_01 | Group Work->All Alerts               | Search Alerts | is              | is           |
 
     @MenuItems_VisaB2bcSanctionsAnalystUser
     Examples:
       | user            | page                                               | title               | isItemAvailable | isStepActive |
       | test_b2bc_sa_01 | My Work                                            |                     | is              | is           |
       | test_b2bc_sa_01 | My Work->My Alerts                                 |                     | is              | is not       |
-      | test_b2bc_sa_01 | My Work->My Alerts->My Active Alerts               | My Alerts           | is              | is           |
       | test_b2bc_sa_01 | My Work->My Alerts->Create Alert                   | Create Alert        | is              | is           |
       | test_b2bc_sa_01 | My Work->Get Next Alert                            |                     | is              | is           |
       | test_b2bc_sa_01 | My Work->Get Next TF Alert                         |                     | is              | is           |
@@ -96,7 +97,6 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_sa_01 | My Work->My Notifications->Inbox                   | Notifications       | is              | is           |
       | test_b2bc_sa_01 | My Work->My Notifications->Sent Items              | Notifications       | is              | is           |
       | test_b2bc_sa_01 | My Work->My Notifications->Deleted Items           | Notifications       | is              | is           |
-      | test_b2bc_sa_01 | Group Work->All Alerts                             | Search Alerts       | is              | is           |
       | test_b2bc_sa_01 | Group Work->All Cases                              | Search All Cases    | is              | is           |
       | test_b2bc_sa_01 | Back Office                                        |                     | is              | is not       |
       | test_b2bc_sa_01 | Back Office->Subjects                              |                     | is              | is not       |
@@ -143,8 +143,14 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
 
     @MenuItems_VisaB2bcComplianceBusinessAdministratorUser @Visa_Smoke
     Examples:
-      | user             | page                                  | title | isItemAvailable | isStepActive |
-      | test_b2bc_cba_01 | Administration->Authentication->Users | Users | is              | is           |
+      | user             | page                                                  | title                   | isItemAvailable | isStepActive |
+      | test_b2bc_cba_01 | Administration->Authentication->Users                 | Users                   | is              | is           |
+      | test_b2bc_cba_01 | Administration->Authentication->Groups                | Groups                  | is              | is           |
+      | test_b2bc_cba_01 | Watchlist Manager->Lists                              |                         | is              | is not       |
+      | test_b2bc_cba_01 | Watchlist Manager->Administration->Data Source Checks | Detection Check Manager | is              | is           |
+      | test_b2bc_cba_01 | Scenario Manager - PF B2BC->Scenario Manager          | Configurations          | is              | is           |
+      | test_b2bc_cba_01 | Scenario Manager - IETWLMTF->Scenario Manager         | Configurations          | is              | is           |
+      | test_b2bc_cba_01 | Scenario Manager - IETWLMSP->Scenario Manager         | Configurations          | is              | is           |
 
     @MenuItems_VisaB2bcComplianceBusinessAdministratorUser
     Examples:
@@ -152,7 +158,6 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_cba_01 | Administration                                                            |                                                     | is              | is not       |
       | test_b2bc_cba_01 | Administration->Authentication                                            |                                                     | is              | is not       |
       | test_b2bc_cba_01 | Administration->Authentication->Create User                               | Create User                                         | is              | is           |
-      | test_b2bc_cba_01 | Administration->Authentication->Groups                                    | Groups                                              | is              | is           |
       | test_b2bc_cba_01 | Administration->Authentication->Create Group                              | Create Group                                        | is              | is           |
       | test_b2bc_cba_01 | Administration->Authentication->LDAP Servers                              | LDAP Server List                                    | is              | is           |
       | test_b2bc_cba_01 | Administration->Authorisation                                             |                                                     | is              | is not       |
@@ -198,7 +203,6 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_cba_01 | Workflow Configurator->Reload Workflows                                   |                                                     | is              | is           |
       | test_b2bc_cba_01 | Workflow Configurator->Consistency Checking Tools                         | Consistency Checking Tools                          | is              | is           |
       | test_b2bc_cba_01 | Watchlist Manager                                                         |                                                     | is              | is not       |
-      | test_b2bc_cba_01 | Watchlist Manager->Lists                                                  |                                                     | is              | is not       |
       | test_b2bc_cba_01 | Watchlist Manager->Lists->Standard Lists                                  | Standard List Manager                               | is              | is           |
       | test_b2bc_cba_01 | Watchlist Manager->Lists->Worldcheck                                      | Worldcheck List Manager                             | is              | is           |
       | test_b2bc_cba_01 | Watchlist Manager->Lists->DowJones PFA                                    | Dow Jones List Manager                              | is              | is           |
@@ -206,7 +210,6 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_cba_01 | Watchlist Manager->Administration                                         |                                                     | is              | is not       |
       | test_b2bc_cba_01 | Watchlist Manager->Administration->Model Repository                       | Model Repository                                    | is              | is           |
       | test_b2bc_cba_01 | Watchlist Manager->Administration->Data Source Manager                    | DataSource Manager                                  | is              | is           |
-      | test_b2bc_cba_01 | Watchlist Manager->Administration->Data Source Checks                     | Detection Check Manager                             | is              | is           |
       | test_b2bc_cba_01 | Watchlist Manager->Administration->Data Labels                            | Data Label Manager                                  | is              | is           |
       | test_b2bc_cba_01 | Watchlist Manager->Administration->Detection Algorithm Manager            | Detection Algorithm Manager                         | is              | is           |
       | test_b2bc_cba_01 | Watchlist Manager->Administration->Export WLM config                      | Export WLM Configuration                            | is              | is           |
@@ -268,16 +271,13 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users
       | test_b2bc_cba_01 | Scenario Manager - CDD Automated Alert Triage->Scenario Manager           | Configurations                                      | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - CDD Automated Alert Triage->Refresh                    | Refresh Automated Alert Triage configuration        | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - PF B2BC                                                |                                                     | is              | is not       |
-      | test_b2bc_cba_01 | Scenario Manager - PF B2BC->Scenario Manager                              | Configurations                                      | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - PF B2BC->Shared List Manager                           | Fraud - Payment B2BC Configurations                 | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - PF B2BC->Refresh                                       | Refresh Fraud - Payment B2BC Configuration          | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - IETWLMTF                                               |                                                     | is              | is not       |
-      | test_b2bc_cba_01 | Scenario Manager - IETWLMTF->Scenario Manager                             | Configurations                                      | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - IETWLMTF->Shared List Management                       | Transaction Filtering Configurations                | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - IETWLMTF->System Log                                   | System Log                                          | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - IETWLMTF->Bulk Operations                              | SM Bulk Operations - List Operations                | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - IETWLMSP                                               |                                                     | is              | is not       |
-      | test_b2bc_cba_01 | Scenario Manager - IETWLMSP->Scenario Manager                             | Configurations                                      | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - IETWLMSP->Shared List Management                       | Sanctions & PEP Configurations                      | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - IETWLMSP->System Log                                   | System Log                                          | is              | is           |
       | test_b2bc_cba_01 | Scenario Manager - IETWLMSP->Bulk Operations                              | SM Bulk Operations - List Operations                | is              | is           |
