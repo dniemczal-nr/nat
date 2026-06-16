@@ -69,7 +69,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     private WebElement nextPageButton;
 
     @FindAll({
-            @FindBy(xpath = "//td[@class='CHECK_NAME sorting_1']")
+            @FindBy(xpath = "//td[contains(@class, 'CHECK_NAME')]")
     })
     private List<WebElement> allDataSourceCheckNames;
 
@@ -288,7 +288,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     public List<String> getAllDetectionCheckRuleName() {
         List<String> allRuleNames = new ArrayList<>();
         while (true) {
-            waits.waitForElementVisibility(allDataSourceCheckNames.get(0));
+            waits.waitForProcessingToFinish(processingTable);
             allRuleNames.addAll(
                     allDataSourceCheckNames.stream()
                             .map(WebElement::getText)
@@ -301,6 +301,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
             }
             WebElement firstElement = allDataSourceCheckNames.get(0);
             nextPageButton.click();
+            waits.waitForProcessingToFinish(processingTable);
             waits.waitForElementInvisibility(firstElement);
         }
         return allRuleNames;
