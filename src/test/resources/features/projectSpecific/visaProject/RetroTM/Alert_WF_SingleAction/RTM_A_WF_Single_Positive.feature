@@ -188,7 +188,7 @@ Feature: Verify single action workflow for Retro TM alert
       | VSAML-4090 | test_b2bc_aml_m_01 | SAR Required | Link to Current Case | Case Linked | false              | false             | true                  | Go to case details, Get next alert, Stay on this alert | Stay on this alert   | B2BC AML Manager 01 Test |          | false            | AML - Suspicious Activity B2BC | B2BC             | true   | true               | Low    |
 
 
-  @Outline_RtmSingleE
+  @Outline_RtmSingleE @Visa_Smoke
   Scenario: Scenario Outline: VSAML-4802 Verify Retro Transaction Monitoring alert workflow action "Create Alert" to status "Ready"
     Given I log into NetReveal as "test_b2bc_aml_a_01"
     And I am on Main Menu
