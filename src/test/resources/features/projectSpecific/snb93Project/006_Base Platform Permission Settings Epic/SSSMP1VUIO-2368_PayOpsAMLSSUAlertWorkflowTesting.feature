@@ -69,16 +69,19 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
         And I click element by id: "Save"
         And I assert that Alert status is "Information Requested"
-        And I select the Alert Details subpage on the Alert Details page
-        And I get Alert ID from main content on Alert Details Page
         Then I am logging out
    #Log in as payment_operations_aml_ssu_query_user
+   #Reliably find the alert processed by the previous user via its last status instead of a remembered Alert ID
         And I log into NetReveal as "payment_operations_aml_ssu_query_user"
         And I am on Main Menu
         And I open menu item: "Group Work->Query Team Alert Search"
         And I am providing and submitting a search criteria on Query Team Alerts:
-            | field    | value      |
-            | Alert ID | remembered |
+            | field           | value                 |
+            | Date From       | 01/05/2009            |
+            | Active/Inactive | Active                |
+            | Status          | Information Requested |
+        And I filter results by "Data source" column with "<DataSource>" value
+        And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
         And I select the first Wlm Alert on the Query Alerts Search Page
         And I wait for end of the processing
    #Execute No Response Action
@@ -138,16 +141,19 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
         And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
         And I click element by id: "Save"
         And I assert that Alert status is "Information Requested"
-        And I select the Alert Details subpage on the Alert Details page
-        And I get Alert ID from main content on Alert Details Page
         Then I am logging out
    #Log in as payment_operations_aml_ssu_query_user
+   #Reliably find the alert processed by the previous user via its last status instead of a remembered Alert ID
         And I log into NetReveal as "payment_operations_aml_ssu_query_user"
         And I am on Main Menu
         And I open menu item: "Group Work->Query Team Alert Search"
         And I am providing and submitting a search criteria on Query Team Alerts:
-            | field    | value      |
-            | Alert ID | remembered |
+            | field           | value                 |
+            | Date From       | 01/05/2009            |
+            | Active/Inactive | Active                |
+            | Status          | Information Requested |
+        And I filter results by "Data source" column with "<DataSource>" value
+        And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
         And I select the first Wlm Alert on the Query Alerts Search Page
         And I wait for end of the processing
    #Execute Information Received
