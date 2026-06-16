@@ -181,7 +181,12 @@ public class Utils extends BasePage<Utils> {
         batchIngest(sourcePath, null);
     }
 
-    public void batchIngest(String sourcePath, String targetFileName) {
+    public void batchIngest(List<String> sourcePaths) {
+        if (sourcePaths == null || sourcePaths.isEmpty()) {
+            throw new IllegalArgumentException("At least one source path is required for batch ingestion");
+        }
+        logger.debug("batchIngest(list) called with sourcePaths={}", sourcePaths);
+
         incrementEndofdayForDefaultOrgunit();
 
         RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
@@ -193,27 +198,14 @@ public class Utils extends BasePage<Utils> {
             String endofday = remoteServerConnection.readFileFromRemoteDirectory(
                     "endofday.txt", Config.getAcquisitionFolderOnBatchServerPath()).trim();
             putVariable("endofday", endofday);
+            logger.debug("Resolved endofday='{}' for batchIngest(list)", endofday);
 
-            String resolvedSourcePath = sourcePath.replace("YYYYMMDD", endofday);
-            String resolvedTargetFileName = resolveTargetFileName(resolvedSourcePath, targetFileName, endofday);
-
-            String uploadPath = resolvedSourcePath;
-            boolean isTempCopyCreated = false;
-            String sourceFileName = new File(resolvedSourcePath).getName();
-            if (!sourceFileName.equals(resolvedTargetFileName)) {
-                int sourceLastSlash = resolvedSourcePath.lastIndexOf('/');
-                String sourceDirectory = sourceLastSlash >= 0 ? resolvedSourcePath.substring(0, sourceLastSlash + 1) : "";
-                uploadPath = sourceDirectory + resolvedTargetFileName;
-                new TestDataHandler().copyExplicitFile(resolvedSourcePath, uploadPath);
-                isTempCopyCreated = true;
+            List<String> uploadedFileNames = new ArrayList<>();
+            for (String sourcePath : sourcePaths) {
+                uploadedFileNames.add(uploadFileForBatchIngest(remoteServerConnection, sourcePath, null, endofday));
             }
 
-            remoteServerConnection.putFileInRemoteDirectory(uploadPath,
-                    Config.getAcquisitionWaitingFolderOnBatchServerPath());
-
-            if (isTempCopyCreated) {
-                boolean ignored = new File(uploadPath).delete();
-            }
+            waitForAcquisitionToFinish(uploadedFileNames);
         } finally {
             try {
                 remoteServerConnection.disconnectSftpChannel();
@@ -226,9 +218,94 @@ public class Utils extends BasePage<Utils> {
                 logger.debug("Session disconnect skipped", ex);
             }
         }
-
-        waitForAcquisitionToFinish();
     }
+
+    public void batchIngest(String sourcePath, String targetFileName) {
+        logger.debug("batchIngest(single) called with sourcePath='{}', targetFileName='{}'", sourcePath, targetFileName);
+        incrementEndofdayForDefaultOrgunit();
+
+        RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
+        try {
+            remoteServerConnection.setConnection(Config.getBatchServerUserName(), Config.getBatchServerHost(),
+                    Integer.parseInt(Config.getBatchServerPort()), Config.getBatchServerPrivateKeyLocalPath());
+            remoteServerConnection.setSftpChannelConnection();
+
+            String endofday = remoteServerConnection.readFileFromRemoteDirectory(
+                    "endofday.txt", Config.getAcquisitionFolderOnBatchServerPath()).trim();
+            putVariable("endofday", endofday);
+            logger.debug("Resolved endofday='{}' for batchIngest(single)", endofday);
+            String uploadedFileName = uploadFileForBatchIngest(remoteServerConnection, sourcePath, targetFileName, endofday);
+            waitForAcquisitionToFinish(List.of(uploadedFileName));
+        } finally {
+            try {
+                remoteServerConnection.disconnectSftpChannel();
+            } catch (Exception ex) {
+                logger.debug("SFTP channel disconnect skipped", ex);
+            }
+            try {
+                remoteServerConnection.disconnectSession();
+            } catch (Exception ex) {
+                logger.debug("Session disconnect skipped", ex);
+            }
+        }
+    }
+
+    private String uploadFileForBatchIngest(RemoteServerConnection remoteServerConnection,
+                                            String sourcePath,
+                                            String targetFileName,
+                                            String endofday) {
+        String resolvedSourcePath = sourcePath.replace("YYYYMMDD", endofday);
+        String resolvedTargetFileName = resolveTargetFileName(resolvedSourcePath, targetFileName, endofday);
+        logger.debug("Preparing batch upload. sourcePath='{}', resolvedSourcePath='{}', targetFileName='{}', resolvedTargetFileName='{}'",
+                sourcePath,
+                resolvedSourcePath,
+                targetFileName,
+                resolvedTargetFileName);
+
+        boolean isResolvedPathTempCopyCreated = false;
+        File resolvedSourceFile = new File(resolvedSourcePath);
+        if (!resolvedSourceFile.exists()) {
+            File templateSourceFile = new File(sourcePath);
+            if (templateSourceFile.exists() && sourcePath.contains("YYYYMMDD")) {
+                new TestDataHandler().copyExplicitFile(sourcePath, resolvedSourcePath);
+                isResolvedPathTempCopyCreated = true;
+                logger.debug("Created temporary resolved source file from template. template='{}', resolved='{}'",
+                        sourcePath,
+                        resolvedSourcePath);
+            }
+        }
+
+        String uploadPath = resolvedSourcePath;
+        boolean isTempCopyCreated = false;
+        String sourceFileName = new File(resolvedSourcePath).getName();
+        if (!sourceFileName.equals(resolvedTargetFileName)) {
+            int sourceLastSlash = resolvedSourcePath.lastIndexOf('/');
+            String sourceDirectory = sourceLastSlash >= 0 ? resolvedSourcePath.substring(0, sourceLastSlash + 1) : "";
+            uploadPath = sourceDirectory + resolvedTargetFileName;
+            new TestDataHandler().copyExplicitFile(resolvedSourcePath, uploadPath);
+            isTempCopyCreated = true;
+            logger.debug("Created temporary upload file with target name. from='{}', to='{}'", resolvedSourcePath, uploadPath);
+        }
+
+        logger.debug("Uploading file. uploadPath='{}', waitingFolder='{}'",
+                uploadPath,
+                Config.getAcquisitionWaitingFolderOnBatchServerPath());
+        remoteServerConnection.putFileInRemoteDirectory(uploadPath,
+                Config.getAcquisitionWaitingFolderOnBatchServerPath());
+
+        if (isTempCopyCreated) {
+            boolean ignored = new File(uploadPath).delete();
+            logger.debug("Deleted temporary upload file '{}': {}", uploadPath, ignored);
+        }
+        if (isResolvedPathTempCopyCreated) {
+            boolean ignored = new File(resolvedSourcePath).delete();
+            logger.debug("Deleted temporary resolved source file '{}': {}", resolvedSourcePath, ignored);
+        }
+
+        return resolvedTargetFileName;
+    }
+    
+    
 
     private String resolveTargetFileName(String resolvedSourcePath, String targetFileName, String endofday) {
         if (targetFileName == null || targetFileName.isBlank()) {
@@ -237,7 +314,7 @@ public class Utils extends BasePage<Utils> {
         return targetFileName.replace("YYYYMMDD", endofday);
     }
 
-    private void incrementEndofdayForDefaultOrgunit() {
+    void incrementEndofdayForDefaultOrgunit() {
         String command = """
                 filename="endofday.txt"
                 cd /opt/netreveal_batch/data/acquisition
@@ -255,21 +332,54 @@ public class Utils extends BasePage<Utils> {
                 command);
     }
 
-    private void waitForAcquisitionToFinish() {
+    private void waitForAcquisitionToFinish(List<String> expectedFileNames) {
         String acquisitionPath = Config.getAcquisitionWaitingFolderOnBatchServerPath();
+        List<String> filesToWatch = expectedFileNames == null
+                ? List.of()
+                : expectedFileNames.stream()
+                .filter(Objects::nonNull)
+                .filter(name -> !name.isBlank())
+                .distinct()
+                .toList();
+
+        String waitCondition;
+        if (filesToWatch.isEmpty()) {
+            waitCondition = String.format("[ -d \"%s\" ] && find \"%s\" -mindepth 1 -print -quit | grep -q .",
+                    acquisitionPath,
+                    acquisitionPath);
+        } else {
+            String filePresenceCondition = filesToWatch.stream()
+                    .map(fileName -> String.format("[ -e \"%s/%s\" ]", acquisitionPath, fileName))
+                    .collect(Collectors.joining(" || "));
+            waitCondition = String.format("[ -d \"%s\" ] && ( %s )", acquisitionPath, filePresenceCondition);
+        }
+
+        String watchedFilesLabel = filesToWatch.isEmpty() ? "<all files in waiting folder>" : String.join(",", filesToWatch);
+        logger.debug("Waiting for acquisition completion. acquisitionPath='{}', filesToWatch={}", acquisitionPath, filesToWatch);
         String command = """
-                while [ -d "%s" ] && [ "$(ls -A %s)" ]; do
-                  echo "Waiting for acquisition to finish..."
+                elapsed=0
+                timeout=600
+                while %s; do
+                  if [ "$elapsed" -ge "$timeout" ]; then
+                    echo "Timed out waiting for acquisition to finish. Waiting folder: %s"
+                    echo "Watched files: %s"
+                    ls -la "%s" || true
+                    exit 1
+                  fi
+                  echo "Waiting for acquisition to finish... watched files: %s"
                   sleep 5
+                  elapsed=$((elapsed + 5))
                 done
                 echo "Acquisition finished."
-                """.formatted(acquisitionPath, acquisitionPath);
-        new RemoteServerConnection().sendSshCommand(
+                """.formatted(waitCondition, acquisitionPath, watchedFilesLabel, acquisitionPath, watchedFilesLabel);
+        logger.debug("Executing acquisition wait command with timeout=600s and watchedFiles='{}'", watchedFilesLabel);
+        String waitOutput = new RemoteServerConnection().sendSshCommand(
                 Config.getBatchServerUserName(),
                 Config.getBatchServerHost(),
                 Integer.parseInt(Config.getBatchServerPort()),
                 Config.getBatchServerPrivateKeyLocalPath(),
                 command);
+        logger.debug("Acquisition wait command output: {}", waitOutput);
     }
 
     public void goToMainMenuSection() throws InterruptedException {
