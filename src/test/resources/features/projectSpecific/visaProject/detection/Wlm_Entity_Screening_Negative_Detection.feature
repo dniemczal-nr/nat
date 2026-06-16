@@ -17,16 +17,18 @@ Feature: Validate alert is not creating for B2BC Entity Screening Tests detectio
     When I log into NetReveal as "test_b2bc_sm_01"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value           |
-      | Date From     | 01/02/2026      |
       | Type/Sub-Type | Sanctions & PEP |
+      | Source        | Real Time       |
+    And I clear filters from Matching Alerts table on All Alerts Page
     And I filter results by "Payment ID" column with "" value
     Then I assert no alert should be displayed on the alert search page
     Examples:
       | jiraId     | inputName                | inputCountry | inputNationality | inputIdNumber |
       | VSAML-2466 | JAV                      | US           | ZZ               | 212646        |
-      | VSAML-2467 | John A. Doe J.D.         | US           | ZZ               | 212646        |
+      | VSAML-2467 | Am                       | US           | ZZ               | 212646        |
       | VSAML-2469 | JAVEDA                   | UL           | RR               | 101           |
       | VSAML-2475 | Cesar K                  | US           | ZZ               | 10000000000   |
       | VSAML-2476 | XXX                      | ZZ           | ZZ               | 1345121       |

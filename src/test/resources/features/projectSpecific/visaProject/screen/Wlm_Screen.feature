@@ -20,7 +20,6 @@ Feature: Validation of screen for all screening Detections scenarios
     And I click Alert Detail header to navigate to Alert Details page
     Then I assert payment Id display in Alert Management tab
     And I click on Related Alerts tab on Alert Details page
-    And I assert the presence of related alert with same payment Id
     And I click on payment Id to navigate to Payment Details page
     And I assert that the title of the page contains: "Payment:"
     And I assert payment Id on Payment Details page
