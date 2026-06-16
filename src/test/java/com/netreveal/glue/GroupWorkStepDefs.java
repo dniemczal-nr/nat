@@ -3554,6 +3554,18 @@ public class GroupWorkStepDefs {
         allAlertsPage.linkAlertToNewCase();
     }
 
+    @When("^I click on 'Link to Existing Case' Mass Action$")
+    public void iClickOnLinkToExistingCaseMassAction() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.linkAlertToExistingCase();
+    }
+
+    @When("^I click on 'Link to Current Case' Mass Action$")
+    public void iClickOnLinkToCurrentCaseMassAction() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.linkAlertToCurrentCase();
+    }
+
     @Then("I assert status, assigned to and closed by & closed on is empty on All Alerts Page after case linking mass action for RTM$")
     public void iAssertAlertStatusAssignedToAfterCaseLinkedMassActionForRtm(DataTable dataTable) {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
