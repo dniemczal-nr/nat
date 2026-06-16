@@ -15,7 +15,9 @@ import org.openqa.selenium.TakesScreenshot;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Comparator;
 import java.util.logging.Handler;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -32,6 +34,31 @@ public class Addons {
 
     private static String lastOutlineTag = "";
     private static boolean loggingConfigured = false;
+
+
+    private static final String UPLOAD_DIR = System.getProperty("user.dir") + "/artifacts/selenium-upload";
+
+    @After(order = 1000)
+    public void cleanupUploadedFiles(Scenario scenario) {
+        Path root = Paths.get(UPLOAD_DIR);
+        if (!Files.exists(root)) {
+            return;
+        }
+
+        try {
+            Files.walk(root)
+                    .sorted(Comparator.reverseOrder())
+                    .forEach(path -> {
+                        try {
+                            Files.deleteIfExists(path);
+                        } catch (IOException e) {
+                            throw new RuntimeException("Failed deleting: " + path, e);
+                        }
+                    });
+        } catch (IOException e) {
+            throw new RuntimeException("Cleanup failed for scenario: " + scenario.getName(), e);
+        }
+    }
 
     @Before
     public void beforeScenario(Scenario scenario) {
