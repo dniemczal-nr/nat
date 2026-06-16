@@ -15,7 +15,12 @@ import org.openqa.selenium.TakesScreenshot;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Comparator;
+import java.util.logging.Handler;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import static com.frameworkium.core.ui.UITestLifecycle.get;
 import static com.util.Config.getLogoutURL;
@@ -28,11 +33,38 @@ public class Addons {
     private Scenario scenario;
 
     private static String lastOutlineTag = "";
+    private static boolean loggingConfigured = false;
+
+
+    private static final String UPLOAD_DIR = System.getProperty("user.dir") + "/artifacts/selenium-upload";
+
+    @After(order = 1000)
+    public void cleanupUploadedFiles(Scenario scenario) {
+        Path root = Paths.get(UPLOAD_DIR);
+        if (!Files.exists(root)) {
+            return;
+        }
+
+        try {
+            Files.walk(root)
+                    .sorted(Comparator.reverseOrder())
+                    .forEach(path -> {
+                        try {
+                            Files.deleteIfExists(path);
+                        } catch (IOException e) {
+                            throw new RuntimeException("Failed deleting: " + path, e);
+                        }
+                    });
+        } catch (IOException e) {
+            throw new RuntimeException("Cleanup failed for scenario: " + scenario.getName(), e);
+        }
+    }
 
     @Before
     public void beforeScenario(Scenario scenario) {
         // Use a unique tag for each Scenario Outline, e.g., @Outline1, @Outline2, etc.
         // Find a unique tag for the outline
+        configurePdfBoxJulOnce();
         String currentOutlineTag = scenario.getSourceTagNames().stream()
                 .filter(tag -> tag.startsWith("@Outline"))
                 .findFirst()
@@ -41,6 +73,38 @@ public class Addons {
             ScenarioDataContainer.getInstance().clear();
             lastOutlineTag = currentOutlineTag;
         }
+    }
+
+    private static synchronized void configurePdfBoxJulOnce() {
+        if (loggingConfigured) {
+            return;
+        }
+
+        // Target logger
+        Logger agLogger = Logger.getLogger(
+                "org.apache.pdfbox.pdmodel.interactive.form.AppearanceGeneratorHelper");
+        agLogger.setUseParentHandlers(false);
+        agLogger.setLevel(Level.SEVERE);
+        for (Handler h : agLogger.getHandlers()) {
+            h.setLevel(Level.SEVERE);
+        }
+
+        // Whole PDFBox package
+        Logger pdfBoxLogger = Logger.getLogger("org.apache.pdfbox");
+        pdfBoxLogger.setUseParentHandlers(false);
+        pdfBoxLogger.setLevel(Level.SEVERE);
+        for (Handler h : pdfBoxLogger.getHandlers()) {
+            h.setLevel(Level.SEVERE);
+        }
+
+        // Root JUL logger \(important\)
+        Logger root = Logger.getLogger("");
+        root.setLevel(Level.SEVERE);
+        for (Handler h : root.getHandlers()) {
+            h.setLevel(Level.SEVERE);
+        }
+
+        loggingConfigured = true;
     }
 
     @After

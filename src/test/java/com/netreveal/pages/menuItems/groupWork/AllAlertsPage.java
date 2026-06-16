@@ -1695,23 +1695,36 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         final long pollIntervalMs = 10 * 1000L;
         final long endTime = System.currentTimeMillis() + timeoutMs;
 
+        String alertId = driver.findElement(
+                By.xpath("//td[contains(@class,'ALERT_IDENTIFIER')]//a")
+        ).getText();
+        logger.info("Waiting for alert " + alertId + " to reach status: " + expectedStatus);
+        String lastStatus = "";
         while (System.currentTimeMillis() < endTime) {
             String currentStatus = getAlertStatusFromSearchResult();
             String normalized = currentStatus == null ? "" : currentStatus.trim();
+            lastStatus = normalized;
 
             if (expectedStatus.equalsIgnoreCase(normalized)) {
+                logger.info("alert reached to status" + expectedStatus);
                 return;
             }
 
             if ("AMLQ Upload Failed".equalsIgnoreCase(normalized)) {
                 throw new IllegalStateException(
-                        "Alert status is AMLQ Upload Failed, expected status was " + expectedStatus);
-
+                        "Alert " + alertId + " status is AMLQ Upload Failed, expected " + expectedStatus
+                );
             }
+
             driver.navigate().refresh();
             waits.waitForProcessingToFinish(processingTable);
             waits.waitForSeconds((int) (pollIntervalMs / 1000));
         }
+
+        throw new AssertionError(
+                "Timeout waiting for alert " + alertId + " to reach status " + expectedStatus
+                        + ". Last observed status: " + lastStatus
+        );
     }
 
     public void selectMultipleNonLockedCheckboxes(String noOfAlerts, String Status) {

@@ -1,5 +1,6 @@
 package com.netreveal.pages;
 
+import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import org.openqa.selenium.*;
@@ -8,6 +9,10 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -1065,6 +1070,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//a[@title = 'Alert Details']")
     private WebElement alertDetailsTab;
+
+    @FindBy(xpath = "//div[@id='EIM_AlertKeyAction']//div[@class='collapsibleButtonsOuter']//span")
+    private List<WebElement> allKeyActionButtons;
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
@@ -2267,6 +2275,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
         scenarioDataContainer.putValue("documentComment", uniqueText);
         File file = new File(Config.getAttachmentsTestFilesFolderPath() + File.separator + fileName);
+        logger.info("File path for entity screening: {}", file.getAbsolutePath());
         attachedDocumentComment.sendKeys(uniqueText);
         WebElement dropArea = driver.findElement(By.xpath("//div[contains(@id,'drag')]"));
         waits.waitForElementVisibility((By.xpath("//div[contains(@id,'drag')]")));
@@ -3680,14 +3689,58 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void uploadOnboardingPdfFile() {
-        String fileName = "VBC_AMLQ_GoodPDF_Editable.pdf";
-        String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
-        scenarioDataContainer.putValue("OnboardingComment", uniqueText);
-        File file = new File(Config.getOnboardingPDFFilesFolderPath() + File.separator + fileName);
-        attachedDocumentComment.sendKeys(uniqueText);
-        WebElement dropArea = driver.findElement(By.xpath("//div[contains(@id,'drag')]"));
-        waits.waitForElementVisibility((By.xpath("//div[contains(@id,'drag')]")));
-        Utils.dropFileInDragAndDropField(file, dropArea, 0, 0);
+        waits.waitForProcessingToFinish(processingTable);
+
+        final String onboardingCommentKey = "OnboardingComment";
+        final By dragAreaBy = By.xpath("//div[contains(@id,'drag')]//input[@class='ab-file-upload-multiple']");
+
+        String uniqueComment = utils.getTextWithUniqueTimestamp("VBC_AMLQ_GoodPDF_Editable.pdf");
+        scenarioDataContainer.putValue(onboardingCommentKey, uniqueComment);
+        attachedDocumentComment.clear();
+        attachedDocumentComment.sendKeys(uniqueComment);
+
+        String pdfPath = ScenarioDataContainer.getInstance().getValue("pdfPath");
+        if (pdfPath == null || pdfPath.trim().isEmpty()) {
+            throw new IllegalArgumentException("Missing value for key: pdfPath");
+        }
+
+        try {
+            Path source = Paths.get(pdfPath).toAbsolutePath().normalize();
+            if (!Files.exists(source) || !Files.isRegularFile(source) || !Files.isReadable(source)) {
+                throw new IllegalArgumentException("Source PDF not found/readable: " + source);
+            }
+
+            Path uploadDir = Paths.get(System.getProperty("user.dir"), "artifacts", "selenium-upload");
+            Files.createDirectories(uploadDir);
+
+            Path localUploadCopy = uploadDir.resolve(source.getFileName()).normalize();
+            Files.copy(source, localUploadCopy, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+
+            if (!Files.exists(localUploadCopy) || !Files.isRegularFile(localUploadCopy) || !Files.isReadable(localUploadCopy)) {
+                throw new IllegalStateException("Upload copy not available in runtime workspace: " + localUploadCopy);
+            }
+
+            String uploadPath = localUploadCopy.toFile().getCanonicalPath();
+            logger.info("JVM user.dir: {}", System.getProperty("user.dir"));
+            logger.info("Uploading file path: {}", uploadPath);
+
+            if (driver instanceof org.openqa.selenium.remote.RemoteWebDriver) {
+                ((org.openqa.selenium.remote.RemoteWebDriver) driver).setFileDetector(new org.openqa.selenium.remote.LocalFileDetector());
+            }
+
+            WebElement dropArea = driver.findElement(dragAreaBy);
+            dropArea.sendKeys(uploadPath);
+
+            waits.waitForElementVisibility(By.cssSelector("ul.ab-drop-field-file-list.selectedFileList li"));
+        } catch (IOException e) {
+            throw new RuntimeException("Failed preparing upload file", e);
+        }
+    }
+
+
+
+    public List<String> getAllKeyActionPresent() {
+        return allKeyActionButtons.stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
 }
