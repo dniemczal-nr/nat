@@ -667,7 +667,7 @@ public class AlertStepDefs {
     @Then("^I validate on alert details - alert status is \"(.*)\", assigned to is \"(.*)\", closed by is \"(.*)\"$")
     public void iValidateOnAlertDetailsAlertStatusIsAssignedToIsClosedByIsClosedOn(String expectedStatus, String expectedAssignedTo, String expectedClosedBy) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.clickOnAlertDetailsTab();
+       // alertDetailsManualPage.clickOnAlertDetailsTab();
         alertDetailsManualPage.clickOnAlertManagementTabPage();
         String actualStatus = alertDetailsManualPage.getAlertStatus();
         String actualAssignedTo = alertDetailsManualPage.getAssignedToUserRTM();
