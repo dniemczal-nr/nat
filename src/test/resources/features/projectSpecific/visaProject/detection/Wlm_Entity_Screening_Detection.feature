@@ -16,10 +16,11 @@ Feature: Validate Detection for WLM B2BC Entity Screening Tests
     And I log into NetReveal as "test_b2bc_sa_01"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value           |
-      | Date From     | 01/02/2026      |
       | Type/Sub-Type | Sanctions & PEP |
+      | Source        | Real Time       |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value for WLM
     And I select the first available alert on All Alerts Page

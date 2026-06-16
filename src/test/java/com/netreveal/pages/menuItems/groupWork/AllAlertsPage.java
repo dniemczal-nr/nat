@@ -555,6 +555,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         utils.chooseValueFromSelectDropdown(organizationUnitDropDown, value);
                         break;
                     case "Alert Source":
+                    case "Source":
                         waits.waitForElementVisibility(alertSourceDropDown);
                         utils.chooseValueFromSelectDropdown(alertSourceDropDown, value);
                         break;
