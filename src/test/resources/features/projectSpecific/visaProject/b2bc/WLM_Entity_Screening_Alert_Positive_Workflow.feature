@@ -6,7 +6,7 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
   Background:
     Given I open NetReveal Environment
 
-  @Outline_WlmEs1_A
+  @Outline_WlmEs1_A @122
   Scenario Outline: Verify alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
     Given  I created a entity alert using caas api with following details:
       | fieldName        | expectedValue    |
@@ -42,9 +42,9 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
       | VSAML-1585            | test_b2bc_sm_01 | 2nd Level Review        | RFI Raised              | Information Required                                                                              | Close name match and country match | true             | true         |
       | VSAML-1575            | test_b2bc_sm_01 | RFI Raised              | Enhanced Due Diligence  | Match, Enhanced Due Diligence needed                                                              |                                    | false            | false        |
       | VSAML-1588            | test_b2bc_sm_01 | Enhanced Due Diligence  | Under Compliance Review | Compliance Review needed                                                                          |                                    | false            | true         |
-      | VSAML-1584            | test_b2bc_sm_01 | Under Compliance Review | Closed                  | FP-Country & Full Name Mismatch                                                                   | Name match and country mismatch    | false            | false        |
+      | VSAML-1584            | test_b2bc_sm_01 | Under Compliance Review | Closed                  | Closed as false positive due to country and full name mismatch between Party and all Hit Name/s and Alias/es.                                                                   | Name match and country mismatch    | false            | false        |
 
-  @Outline_WlmEs1_B
+  @Outline_WlmEs1_B @122
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
     Given  I created a entity alert using caas api with following details:
       | fieldName        | expectedValue    |
@@ -81,7 +81,7 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
      # | VSAML-1595 | test_b2bc_sm_01 | Entity Rejected         | Reopen -> 2nd Level Review | Additional Investigation Required                                                              |                                    | false            | false        |
      # | VSAML-1594 | test_b2bc_sm_01 | Closed with Issue       | Reopen -> 2nd Level Review | Other                                                                                          |                                    | false            | true         |
 
-  @Outline_WlmEs1_C
+  @Outline_WlmEs1_C @122
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
     Given  I created a entity alert using caas api with following details:
       | fieldName        | expectedValue    |
