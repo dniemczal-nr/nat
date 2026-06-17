@@ -54,7 +54,15 @@ public class Addons {
     public void afterProcess(Scenario scenario) {
         embedScreenshot(scenario);
         isLockedEntityNotificationPresent(scenario);
-        logOutUsingBrowser();
+        try {
+            // optional: skip logout on failed scenario to avoid extra failures/noise
+            if (!scenario.isFailed()) {
+                logOutUsingBrowser();
+            }
+        } catch (Throwable t) {
+            // log only; do not fail scenario in cleanup hook
+            t.printStackTrace();
+        }
     }
 
     public void embedScreenshot(Scenario scenario) {

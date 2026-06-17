@@ -66,17 +66,25 @@ public class LoginPage extends BasePage<LoginPage> {
     public static LoginPage open(String website) {
         LoginPage page = new LoginPage();
         try {
-            page.get(website);
-        } catch (UnhandledAlertException e) {
-            // Alert triggered during load; dismiss it and retry
+            return page.get(website);
+        } catch (org.openqa.selenium.UnhandledAlertException first) {
+            // Best-effort dismiss if alert still exists
             try {
-                page.driver.switchTo().alert().dismiss();
-                page.get(website);
-            } catch (Exception retryFail) {
-                throw new RuntimeException("Failed to open after alert dismissal", retryFail);
+                org.openqa.selenium.WebDriver driver = page.driver;
+                if (driver != null) {
+                    try {
+                        new org.openqa.selenium.support.ui.WebDriverWait(driver, 1)
+                                .until(org.openqa.selenium.support.ui.ExpectedConditions.alertIsPresent());
+                        driver.switchTo().alert().dismiss();
+                    } catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoAlertPresentException ignored) {
+                        // alert already gone
+                    }
+                }
+                return page.get(website); // single retry
+            } catch (Throwable second) {
+                throw new RuntimeException("Open failed after alert-safe retry", second);
             }
         }
-        return page;
     }
 
     public void refreshPage() {
