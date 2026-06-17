@@ -21,7 +21,7 @@ Feature: Validate B2BC Payment Fraud / Live Monitoring Detection Test
     Then I validate status code is "200"
     And I assert that status for alert type "LiveMonitoring" is "Alert" in response
     Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    And I log into NetReveal as "test_b2bc_sm_02"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in Fraud-Payment view on All Alerts:
@@ -141,7 +141,7 @@ Feature: Validate B2BC Payment Fraud / Live Monitoring Detection Test
     Then I validate status code is "200"
     And I assert that status for alert type "LiveMonitoring" is "Alert" in response
     Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    And I log into NetReveal as "test_b2bc_sm_02"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in Fraud-Payment view on All Alerts:
@@ -188,7 +188,7 @@ Feature: Validate B2BC Payment Fraud / Live Monitoring Detection Test
     Then I validate status code is "200"
     And I assert that status for alert type "LiveMonitoring" is "Alert" in response
     Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    And I log into NetReveal as "test_b2bc_sm_02"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in Fraud-Payment view on All Alerts:
