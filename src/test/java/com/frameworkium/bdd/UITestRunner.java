@@ -3,6 +3,12 @@ package com.frameworkium.bdd;
 import io.cucumber.testng.*;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.openqa.selenium.Alert;
+import org.openqa.selenium.NoAlertPresentException;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.TimeoutException;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.ITestResult;
 import org.testng.annotations.*;
 
@@ -56,13 +62,65 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
 
     @AfterMethod(alwaysRun = true)
     public void afterMethod(ITestResult result) {
+        Throwable cleanupError = null;
+
         try {
+            // Keep framework lifecycle hook
             get().afterTestMethod();
-        } catch (Exception ex) {
-            get().getWebDriver().close();
-            get().getWebDriver().quit();
+        } catch (Throwable t) {
+            cleanupError = t;
+            logger.warn("afterTestMethod() failed, forcing driver cleanup", t);
+        } finally {
+            // Always attempt hard cleanup so next scenario starts fresh
+            forceQuitDriverSafely();
+            logResult(result);
+            scenarioName.remove();
         }
-        logResult(result);
+
+        // Optional: rethrow if you want teardown failures visible in reports
+        // if (cleanupError != null) {
+        //     throw new RuntimeException("Cleanup failed in @AfterMethod", cleanupError);
+        // }
+    }
+
+    private void forceQuitDriverSafely() {
+        try {
+            if (get().getWebDriver() == null) {
+                return;
+            }
+        } catch (Throwable ignored) {
+            return;
+        }
+
+        // Best effort: clear modal that can block quit/next commands
+        dismissAlertIfPresent();
+
+        try {
+            get().getWebDriver().quit();
+        } catch (Throwable t) {
+            logger.warn("Driver quit failed during forced cleanup", t);
+        }
+    }
+
+    private void dismissAlertIfPresent() {
+        try {
+            WebDriver driver = get().getWebDriver();
+            if (driver == null) {
+                return;
+            }
+            Alert alert = new WebDriverWait(driver, 1)
+                    .until(ExpectedConditions.alertIsPresent());
+            try {
+                logger.warn("Dismissing unexpected alert in teardown. Text='{}'", alert.getText());
+            } catch (Throwable ignored) {
+                logger.warn("Dismissing unexpected alert in teardown (unable to read text)");
+            }
+            alert.dismiss(); // or accept(), based on app behavior
+        } catch (TimeoutException | NoAlertPresentException ignored) {
+            // no alert
+        } catch (Throwable t) {
+            logger.warn("Failed while handling unexpected alert", t);
+        }
     }
 
     private void logResult(ITestResult result) {
