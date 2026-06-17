@@ -5,6 +5,7 @@
 @Permission-OOTB
 @snb_apps_93_2.04.0
 @snb_apps_93_002
+@addfile
 
 
 Feature:  OOTB - Notes and Files - Add and delete files
