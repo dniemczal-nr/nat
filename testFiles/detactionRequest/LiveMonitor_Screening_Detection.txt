@@ -2,5 +2,5 @@
     "id": "101",
     "type": "VISA_JsonObjectGraph",
     "sequence": "VISA_CaaSRequestProcessor",
-    "data": "{\"messageId\":\"MSGID-uniquePaymentId\",\"refId\":\"REF-101\",\"businessUnit\":\"B2BC\",\"paymentDetails\":{\"paymentId\":\"PAYID-uniquePaymentId\",\"transactionType\":\"Original\",\"paymentType\":\"P2A\",\"paymentDate\":\"2025-08-01\",\"baseAmt\":20000.00,\"transactionCurrency\":\"USD\",\"baseCurrency\":\"USD\",\"rescreeningFlag\":false,\"contraPaymentFlag\":\"false\"},\"entities\":[{\"entityType\":\"Payer\",\"id\":\"ENTITY001\",\"entitySubType\":\"INDIVIDUAL\"}]}"
+    "data": "{\"messageId\":\"MSGID-uniquePaymentId\",\"refId\":\"REF-101\",\"businessUnit\":\"B2BC\",\"paymentDetails\":{\"paymentId\":\"PAYID-uniquePaymentId\",\"transactionType\":\"Original\",\"paymentType\":\"P2A\",\"paymentDate\":\"2025-08-01\",\"baseAmt\":20000.00,\"transactionCurrency\":\"USD\",\"baseCurrency\":\"USD\",\"rescreeningFlag\":false,\"contraPaymentFlag\":\"false\"},\"entities\":[{\"entityType\":\"Payer\",\"id\":\"ENTITY01\",\"entitySubType\":\"INDIVIDUAL\"}]}"
 }
