@@ -5,6 +5,7 @@ import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
 import org.openqa.selenium.By;
 import org.openqa.selenium.TimeoutException;
+import org.openqa.selenium.UnhandledAlertException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -63,7 +64,19 @@ public class LoginPage extends BasePage<LoginPage> {
     }
 
     public static LoginPage open(String website) {
-        return new LoginPage().get(website);
+        LoginPage page = new LoginPage();
+        try {
+            page.get(website);
+        } catch (UnhandledAlertException e) {
+            // Alert triggered during load; dismiss it and retry
+            try {
+                page.driver.switchTo().alert().dismiss();
+                page.get(website);
+            } catch (Exception retryFail) {
+                throw new RuntimeException("Failed to open after alert dismissal", retryFail);
+            }
+        }
+        return page;
     }
 
     public void refreshPage() {
