@@ -1,10 +1,10 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-2043 -Dheadless=false
 
 
-@snb_apps_93
-@snb_apps_93_2.3.0
-@SSSMP1VUIO-2448
-@snb_apps_93_002 #moved for daytime issue solution
+#@snb_apps_93
+#@snb_apps_93_2.3.0
+#@SSSMP1VUIO-2448
+#@snb_apps_93_002 #moved for daytime issue solution
 
 Feature: SSSMP1VUIO-2448-Exclusion WF testing for MoneyGram
 

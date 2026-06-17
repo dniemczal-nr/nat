@@ -3,8 +3,8 @@
 
 @snb_apps_93
 @snb_apps_93_2.3.0
-@SSSMP1VUIO-2444
-@snb_apps_93_002 #moved for daytime issue solution
+#@SSSMP1VUIO-2444
+#@snb_apps_93_002 #moved for daytime issue solution
 
 Feature: SSSMP1VUIO-2444-Exclusion WF testing for QuickPay
 

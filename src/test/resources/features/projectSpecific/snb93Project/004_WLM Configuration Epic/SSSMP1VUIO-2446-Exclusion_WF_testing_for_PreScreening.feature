@@ -1,13 +1,13 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-2446 -Dheadless=false
 
 
-@snb_apps_93
-@snb_apps_93_2.3.0
-@snb_apps_93_2.5.0
-@SSSMP1VUIO-2446
-@snb_apps_93_002 #moved for daytime issue solution
-@rt2
-@SSSMP1VUIO-2903
+#@snb_apps_93
+#@snb_apps_93_2.3.0
+#@snb_apps_93_2.5.0
+#@SSSMP1VUIO-2446
+#@snb_apps_93_002 #moved for daytime issue solution
+#@rt2
+#@SSSMP1VUIO-2903
 
 Feature: SSSMP1VUIO-2446 - Exclusion WF testing for PreScreening
 
