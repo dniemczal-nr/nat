@@ -1,14 +1,21 @@
 package com.netreveal.glue;
 
+import com.netreveal.pages.AlertDetailsManualPage;
+import com.netreveal.pages.MainMenuPage;
+import com.netreveal.pages.ReasonAndCommentPage;
+import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
+import com.netreveal.pages.menuItems.myWork.myCases.CreateCasePage;
 import com.netreveal.pages.other.CaseAuditLogPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.TestDataHandler;
+import com.netreveal.support.Utils;
 import com.util.Config;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.testng.asserts.SoftAssert;
 
 import java.util.List;
 import java.util.Map;
@@ -867,5 +874,79 @@ public class CaseStepDefs {
     public void iAssertThatCaseEditionRecordIsPresentInTheAuditLogOnCaseLogPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.editRecordIsPresent()).isTrue();
+    }
+    
+    @When("^I create a manual case for RTM if \"(.*)\"$")
+    public void iCreateManualCaseForRTM(String isCaseCreationReqd, DataTable dataTable) {
+        if (Boolean.parseBoolean(isCaseCreationReqd)) {
+            MainMenuPage mainMenuPage = MainMenuPage.initMainMenuPage();
+            mainMenuPage.goToMainMenuSection();
+            mainMenuPage.goToPage("My Work->My Cases->Create Case");
+            Map<String, String> data = dataTable.asMap(String.class, String.class);
+            CreateCasePage createCasePage = CreateCasePage.initCreateCasePage();
+            createCasePage.fillCreateCaseRTM(data);
+            AlertDetailsManualPage alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+            alertDetailsManualPage.verifyWorkflowActionCompletion();
+        }
+    }
+
+    @When("I create a case from alert for RTM")
+    public void iCreateCaseFromAlertForRTM(DataTable dataTable) {
+        MainMenuPage mainMenuPage = MainMenuPage.initMainMenuPage();
+        mainMenuPage.goToMainMenuSection();
+        mainMenuPage.goToPage("Group Work->All Alerts");
+        GroupWorkStepDefs groupWorkStepDefs = new GroupWorkStepDefs();
+        groupWorkStepDefs.iFilterB2bcAmlSmAlerts();
+        AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clearFiltersFromMatchingAlertsTable();
+        Utils utils = new Utils();
+        utils.filterResultsByColumnAndValue("Status", "Ready");
+        allAlertsPage.openFirstNotLockedAlertId("Ready");
+        AlertDetailsManualPage alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectRTMAlertKeyAction("Link to New Case");
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        reasonAndCommentPage.selectActionOnSaveIfPresent(Boolean.valueOf("true"), "Go to case details");
+        reasonAndCommentPage.selectReasonIfEmptyFillCommentIfMandatoryAndClickOnSave("Linking as part of a wider investigation");
+        Map<String, String> data = dataTable.asMap(String.class, String.class);
+        CreateCasePage createCasePage = CreateCasePage.initCreateCasePage();
+        createCasePage.fillCreateCaseRTM(data);
+        alertDetailsManualPage.verifyWorkflowActionCompletion();
+    }
+
+    @When("I select key action {string} on 'AML - Suspicious Activity B2BC' Case Details Page")
+    public void iSelectKeyActionOnAmlB2BCCaseDetailsPage(String keyAction) {
+        CaseDetailsPage caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.selectRTMCaseKeyAction(keyAction);
+    }
+
+    @Then("^I validate on case details - case status is \"(.*)\", assigned to is \"(.*)\", closed by is \"(.*)\"$")
+    public void iValidateOnCaseDetailsCaseStatusIsAssignedToIsClosedByIsClosedOn(String expectedStatus, String expectedAssignedTo, String expectedClosedBy) {
+        CaseDetailsPage caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.expandCaseManagementIfCollapsed();
+        String actualStatus = caseDetailsPage.getCaseStatus();
+        String actualAssignedTo = caseDetailsPage.getAssignedToUserRTM();
+        String actualClosedBy = caseDetailsPage.getClosedByUserRTM();
+        SoftAssert softAssert = new SoftAssert();
+        softAssert.assertEquals(actualStatus, expectedStatus, "Mismatched Alert Status. Expected: " + expectedStatus + ", but was: " + actualStatus);
+        softAssert.assertEquals(actualAssignedTo, expectedAssignedTo, "Mismatched Assigned To. Expected: " + expectedAssignedTo + ", but was: " + actualAssignedTo);
+        softAssert.assertEquals(actualClosedBy, expectedClosedBy, "Mismatched Closed By. Expected: " + expectedClosedBy + ", but was: " + actualClosedBy);
+        softAssert.assertAll();
+    }
+
+    @When("I sort the case audit log by date in descending order")
+    public void iSortCaseAuditByDateInDescendingOrder() {
+        caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
+        caseAuditLogPage.sortAuditLogByDateDescending();
+        Utils utils = new Utils();
+        utils.waitForTableProcessingToFinish();
+    }
+
+    @Then("^I assert that below values are present on case audit log row \"(.*)\" if \"(.*)\"$")
+    public void assertCaseAuditFromRow(String rowNum, String isReqd, DataTable dataTable) {
+        if (Boolean.parseBoolean(isReqd)) {
+            caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
+            List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
+            caseAuditLogPage.assertAuditLogRow(rowNum, data);
+        }
     }
 }

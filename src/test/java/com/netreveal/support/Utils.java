@@ -602,6 +602,18 @@ public class Utils extends BasePage<Utils> {
         waitForTableProcessingToFinish();
     }
 
+    public void filterCaseResultsByColumnAndValue(String columnName, String filterValue) {
+        String alertSearchResultsTable = "//table[contains(@id,'CaseSearchResults')]";
+        waits.waitForElementVisibility(By.xpath(alertSearchResultsTable));
+        waitForTableProcessingToFinish();
+        WebElement filter = driver.findElement(By.xpath("//input[@title='" + columnName + "']"));
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].scrollIntoView(true);", filter);
+        filter.clear();
+        filter.sendKeys(filterValue + Keys.ENTER);
+        waitForTableProcessingToFinish();
+    }
+
     public void chooseElementFromTokenizedDropdown(WebElement dropdownElement, String value) {
         waits.waitForElementToBeClickableAndClick(dropdownElement);
         String resultChildPath = "//ul[contains(@class,'result')]/li";
