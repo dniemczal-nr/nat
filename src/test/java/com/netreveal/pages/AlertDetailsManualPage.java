@@ -978,6 +978,24 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         System.out.println("DEBUG [getMessageIdFromMainContent]: stored messageId = [" + scenarioDataContainer.getValue("messageId") + "]");
     }
 
+    public void getTransactionIdFromHeader() {
+        waits.waitForElementVisibility(getHeader());
+        waits.waitForProcessingToFinish(processingTable);
+        String headerText = getHeader().getText().trim();
+        System.out.println("DEBUG [getTransactionIdFromHeader]: header text = [" + headerText + "]");
+        java.util.regex.Matcher matcher =
+                java.util.regex.Pattern.compile("Transaction\\s+(\\d+)").matcher(headerText);
+        if (!matcher.find()) {
+            throw new AssertionError(
+                    "Could not extract Transaction ID from Alert Details header: [" + headerText + "]");
+        }
+        String transactionId = matcher.group(1);
+        scenarioDataContainer.putValue("transactionId", transactionId);
+        scenarioDataContainer.putValue("currentTransactionId", transactionId);
+        System.out.println("DEBUG [getTransactionIdFromHeader]: stored transactionId = ["
+                + scenarioDataContainer.getValue("transactionId") + "]");
+    }
+
     public void comeBackToAllAlertsPage() {
         waits.waitForElementToBeClickableAndClick(backButton);
     }
