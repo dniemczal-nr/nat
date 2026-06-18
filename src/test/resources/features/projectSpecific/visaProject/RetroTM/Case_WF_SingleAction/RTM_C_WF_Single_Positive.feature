@@ -7,7 +7,7 @@ Feature: Verify single action case workflow for Retro TM
     Given I open NetReveal Environment
 
   @Outline_RtmCaseSingleA
-  Scenario Outline: Scenario Outline: <Jira Id> Verify Retro Transaction Monitoring case workflow action "<keyAction>" from status "<fromStatus>" to status "<toStatus>"
+  Scenario Outline: <Jira Id> Verify Retro Transaction Monitoring case workflow action "<keyAction>" from status "<fromStatus>" to status "<toStatus>"
     Given I log into NetReveal as "<user>"
     And I create a manual case for RTM if "<isCaseCreationReqd>"
       | field             | value                         |
