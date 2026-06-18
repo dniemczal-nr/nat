@@ -2817,6 +2817,16 @@ public class GroupWorkStepDefs {
                 .isTrue();
     }
 
+    @Then("^I assert that Transaction Secondary Status for Compliance and Payment Ops Domains is \"(.*)\" on Transaction Secondary Status Page$")
+    public void iAssertThatRememberedTransactionSecondaryStatusForCompliancePaymentOpsDomainsIsOnTransactionSecondaryStatusPage(String expectedStatus) {
+        transactionSecondaryStatusPage = TransactionSecondaryStatusPage.initTransactionSecondaryStatusPage();
+        assertWithMessage("Transaction secondary status (Compliance and Payment Ops Domains) "
+                + "for the remembered transaction did not match")
+                .that(transactionSecondaryStatusPage.isCompOpsStatusPresentForRememberedTransaction(expectedStatus))
+                .isTrue();
+    }
+
+
     @When("^I should see \"(.*)\" in the \"(.*)\" column$")
     public void iShouldSeeValueInColumn(String expectedValue, String columnName) {
         Utils utils = new Utils();
