@@ -18,9 +18,10 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value           |
-      | Date From     | 01/02/2026      |
+      | Source        | Real Time       |
       | Type/Sub-Type | Sanctions & PEP |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
@@ -42,7 +43,7 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
       | VSAML-1585            | test_b2bc_sm_01 | 2nd Level Review        | RFI Raised              | Information Required                                                                              | Close name match and country match | true             | true         |
       | VSAML-1575            | test_b2bc_sm_01 | RFI Raised              | Enhanced Due Diligence  | Match, Enhanced Due Diligence needed                                                              |                                    | false            | false        |
       | VSAML-1588            | test_b2bc_sm_01 | Enhanced Due Diligence  | Under Compliance Review | Compliance Review needed                                                                          |                                    | false            | true         |
-      | VSAML-1584            | test_b2bc_sm_01 | Under Compliance Review | Closed                  | FP-Country & Full Name Mismatch                                                                   | Name match and country mismatch    | false            | false        |
+      | VSAML-1584            | test_b2bc_sm_01 | Under Compliance Review | Closed                  | Closed as false positive due to country and full name mismatch between Party and all Hit Name/s and Alias/es.                                                                   | Name match and country mismatch    | false            | false        |
 
   @Outline_WlmEs1_B
   Scenario Outline: Verify Alert workflow from "<fromStatus>" to "<toStatus>" for jira id "<jiraId>"
@@ -56,9 +57,10 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value           |
-      | Date From     | 01/02/2026      |
+      | Source        | Real Time       |
       | Type/Sub-Type | Sanctions & PEP |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
@@ -93,9 +95,10 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value           |
-      | Date From     | 01/02/2026      |
+      | Source        | Real Time       |
       | Type/Sub-Type | Sanctions & PEP |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
@@ -129,9 +132,10 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value           |
-      | Date From     | 01/02/2026      |
+      | Source        | Real Time       |
       | Type/Sub-Type | Sanctions & PEP |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
@@ -166,9 +170,10 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value           |
-      | Date From     | 01/02/2026      |
+      | Source        | Real Time       |
       | Type/Sub-Type | Sanctions & PEP |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
@@ -202,9 +207,10 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value           |
-      | Date From     | 01/02/2026      |
+      | Source        | Real Time       |
       | Type/Sub-Type | Sanctions & PEP |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
@@ -237,9 +243,10 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value           |
-      | Date From     | 01/02/2026      |
+      | Source        | Real Time       |
       | Type/Sub-Type | Sanctions & PEP |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
@@ -274,9 +281,10 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value           |
-      | Date From     | 01/02/2026      |
+      | Source        | Real Time       |
       | Type/Sub-Type | Sanctions & PEP |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
@@ -310,9 +318,10 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value           |
-      | Date From     | 01/02/2026      |
+      | Source        | Real Time       |
       | Type/Sub-Type | Sanctions & PEP |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
@@ -346,9 +355,10 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value           |
-      | Date From     | 01/02/2026      |
+      | Source        | Real Time       |
       | Type/Sub-Type | Sanctions & PEP |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
@@ -382,9 +392,10 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value           |
-      | Date From     | 01/02/2026      |
+      | Source        | Real Time       |
       | Type/Sub-Type | Sanctions & PEP |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
@@ -417,9 +428,10 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value           |
-      | Date From     | 01/02/2026      |
+      | Source        | Real Time       |
       | Type/Sub-Type | Sanctions & PEP |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
@@ -452,9 +464,10 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value           |
-      | Date From     | 01/02/2026      |
+      | Source        | Real Time       |
       | Type/Sub-Type | Sanctions & PEP |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
@@ -487,9 +500,10 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value           |
-      | Date From     | 01/02/2026      |
+      | Source        | Real Time       |
       | Type/Sub-Type | Sanctions & PEP |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
@@ -522,9 +536,10 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value           |
-      | Date From     | 01/02/2026      |
+      | Source        | Real Time       |
       | Type/Sub-Type | Sanctions & PEP |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
@@ -558,9 +573,10 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value           |
-      | Date From     | 01/02/2026      |
+      | Source        | Real Time       |
       | Type/Sub-Type | Sanctions & PEP |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
