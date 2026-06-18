@@ -1,11 +1,15 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.FluentWait;
+
+import java.time.Duration;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
 
 public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage> {
 
@@ -243,6 +247,36 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//input[contains(@id,'LinkedAs')]")
     private WebElement filterRelatedAsType;
 
+    @FindBy(xpath = "//a[contains(@id, 'NextReviewDate')]")
+    private WebElement nextReviewDate;
+
+    @FindBy(xpath = "//a[text()='CDD Risk']")
+    private WebElement cddRisk;
+
+    @FindBy(xpath = "//div[contains(@id,'screenPopupContainer')]")
+    private WebElement nextReviewDatePopup;
+
+    @FindBy(xpath = "//input[contains(@id,'CDD_NextReviewDatePopUp__CDD_NextReviewDate')]")
+    private WebElement nrDateOnPopup;
+
+    @FindBy(xpath = "//*[contains(@id,'CDD_AuditComment')]")
+    private WebElement auditComment;
+
+    @FindBy(xpath = "//a[contains(@id, 'NextReviewDateSubmit20')]")
+    private WebElement nrdSubmit;
+
+    @FindBy(xpath = "//a[contains(@title,'Alert Identifier: A')][1]")
+    private WebElement selectFirstPeriodicAlert;
+
+    @FindBy(xpath = "//input[contains(@title,'Type/Sub-Type')]")
+    private WebElement selectAlertType;
+
+    @FindBy(xpath = "//a[contains(@data-cspid , 'Summary')]")
+    private WebElement summaryTab;
+
+    @FindBy(xpath = "//table[contains(@id, 'EIM_CustomerAlertsList_interactiveListTable')]//tbody//tr")
+    List<WebElement> alertTableRows;
+
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
     }
@@ -257,6 +291,63 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
                 .build()
                 .perform();
         waits.waitForElementToBeClickableAndClick(arrestDetailsOption);
+    }
+
+    public void navigateToCddRisk() {
+        waits.waitForElementVisibility(cddRisk);
+        cddRisk.click();
+    }
+
+    public void navigateToSummaryTab() {
+        waits.waitForElementVisibility(summaryTab);
+        waits.waitForElementToBeClickableAndClick(summaryTab);
+        //summaryTab.click();
+    }
+
+    public void nextReviewDate() {
+        waits.waitForElementVisibility(nextReviewDate);
+        waits.waitForElementToBeClickableAndClick(nextReviewDate);
+        waits.waitForElementVisibility(nextReviewDatePopup);
+        waits.waitForElementToBeClickableAndClick(nrDateOnPopup);
+        String today = LocalDate.now()
+                .format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+        waits.waitForElementVisibility(nrDateOnPopup);
+        nrDateOnPopup.clear();
+        nrDateOnPopup.sendKeys(today);
+        waits.waitForElementVisibility(auditComment);
+        auditComment.sendKeys("NRD is changed to current date");
+        waits.waitForElementToBeClickableAndClick(nrdSubmit);
+    }
+
+    public void selectAlertType(String alertType)    {
+        waits.waitForElementVisibility(selectAlertType);
+        selectAlertType.sendKeys(alertType);
+    }
+
+    public WebElement waitForTableRow(int timeoutSeconds) {
+        wait = new FluentWait<>(driver)
+                .withTimeout(Duration.ofSeconds(timeoutSeconds))
+                .pollingEvery(Duration.ofSeconds(3))
+                .ignoring(NoSuchElementException.class)
+                .ignoring(StaleElementReferenceException.class);
+        return wait.until(d -> {
+            List<WebElement> rows = alertTableRows; // PageFactory element
+            if (rows.size() > 0 && rows.get(0).isDisplayed()) {
+                return rows.get(0); // return first row
+            } else {
+                driver.navigate().refresh();
+                return null; // keep retrying
+            }
+        });
+    }
+
+    public void verifyTableHasRecords() {
+        try {
+            WebElement firstRow = waitForTableRow(120); // 2 minutes
+            firstRow.findElement(By.xpath(".//td[3]")).click();
+        } catch (TimeoutException e) {
+            throw e;
+        }
     }
 
     public void fillRequiredFields() {
