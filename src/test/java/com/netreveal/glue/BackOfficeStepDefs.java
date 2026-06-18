@@ -1644,20 +1644,20 @@ public class BackOfficeStepDefs {
         customersPage.findCustomerByNameAndType(name, customerType);
     }
 
-    @When("I changed next review date to current date to create periodic review alert")
+    @When("I changed next review date to current date to create periodic review alert on Customer Details Page")
     public void iAmChangingNRDtoCurrentDate() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.navigateToCddRisk();
         customerDetailsPage.nextReviewDate();
     }
 
-    @When("I go to summary tab")
+    @When("I go to summary tab on Customer Details Page")
     public void iAmClickOnSummaryTab() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.navigateToSummaryTab();
     }
 
-    @When("I select alert {string} created for the customer")
+    @When("I select alert {string} created for the customer on Customer Details Page")
     public void iAmselectingPRalert(String alertType) {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.selectAlertType(alertType);

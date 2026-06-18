@@ -277,9 +277,6 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//table[contains(@id, 'EIM_CustomerAlertsList_interactiveListTable')]//tbody//tr")
     List<WebElement> alertTableRows;
 
-
-
-
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
     }
@@ -328,7 +325,6 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public WebElement waitForTableRow(int timeoutSeconds) {
-
         wait = new FluentWait<>(driver)
                 .withTimeout(Duration.ofSeconds(timeoutSeconds))
                 .pollingEvery(Duration.ofSeconds(3))

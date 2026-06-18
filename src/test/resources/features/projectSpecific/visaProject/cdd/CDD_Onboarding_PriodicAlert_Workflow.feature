@@ -1,5 +1,5 @@
 @Positive_Scenario @Visa_Regression @CDD_PERIODIC_REVIEW_ALERT_WORKFLOW @WFA_SINGLE @Visa_Workflows
-Feature: Verify cdd Periodic Review alert workflow
+Feature: Verify CDD Periodic Review alert workflow
 
   Background:
     Given I open NetReveal Environment
@@ -46,6 +46,6 @@ Feature: Verify cdd Periodic Review alert workflow
     And I am searching with customer name "Northwind Commerce Bank, N.A_Automation" and customer with type "Corporate"
     And I get first Customer Name on Customers Page
     And I select the first available Customer on Customers Page
-    When I changed next review date to current date to create periodic review alert
-    And I go to summary tab
-    When I select alert "CDD - Periodic Review" created for the customer
+    When I changed next review date to current date to create periodic review alert on Customer Details Page
+    And I go to summary tab on Customer Details Page
+    When I select alert "CDD - Periodic Review" created for the customer on Customer Details Page
