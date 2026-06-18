@@ -4,7 +4,7 @@ Feature: Verify cdd onboarding alert workflow
   Background:
     Given I open NetReveal Environment
 
-  @Outline_Cdd_A @demo
+  @Outline_Cdd_A
   Scenario: Verify CDD onboarding alert workflow for Jira cases VSAML-4448, VSAML-4451, and VSAML-4452 using additional data table test cases
     When I log into NetReveal as "test_b2bc_cdd_m_02"
     And I am on Main Menu

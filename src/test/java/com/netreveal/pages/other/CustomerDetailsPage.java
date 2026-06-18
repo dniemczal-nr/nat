@@ -320,7 +320,6 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementVisibility(auditComment);
         auditComment.sendKeys("NRD is changed to current date");
         waits.waitForElementToBeClickableAndClick(nrdSubmit);
-        System.out.println("NRD is changed to current date");
     }
 
     public void selectAlertType(String alertType)    {
@@ -337,7 +336,6 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
                 .ignoring(StaleElementReferenceException.class);
         return wait.until(d -> {
             List<WebElement> rows = alertTableRows; // PageFactory element
-            System.out.println("Checking table... Rows found: " + rows.size());
             if (rows.size() > 0 && rows.get(0).isDisplayed()) {
                 return rows.get(0); // return first row
             } else {
@@ -352,7 +350,6 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
             WebElement firstRow = waitForTableRow(120); // 2 minutes
             firstRow.findElement(By.xpath(".//td[3]")).click();
         } catch (TimeoutException e) {
-            System.out.println("No record found within 2 minutes");
             throw e;
         }
     }
