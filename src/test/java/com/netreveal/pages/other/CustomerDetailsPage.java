@@ -7,6 +7,9 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
 public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage> {
 
     public static CustomerDetailsPage initCustomerDetailsPage() {
@@ -243,6 +246,25 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//input[contains(@id,'LinkedAs')]")
     private WebElement filterRelatedAsType;
 
+    @FindBy(xpath = "//a[contains(@id, 'NextReviewDate')]")
+    private WebElement nextReviewDate;
+
+    @FindBy(xpath = "//a[text()='CDD Risk']")
+    private WebElement cddRisk;
+
+    @FindBy(xpath = "//div[contains(@id,'screenPopupContainer')]")
+    private WebElement nextReviewDatePopup;
+
+    @FindBy(xpath = "//input[contains(@id,'CDD_NextReviewDatePopUp__CDD_NextReviewDate')]")
+    private WebElement NRDateOnPopup;
+
+    @FindBy(xpath = "//*[contains(@id,'CDD_AuditComment')]")
+    private WebElement auditComment;
+
+    @FindBy(xpath = "//a[contains(@id, 'NextReviewDateSubmit20')]")
+    private WebElement NRDSubmit;
+
+
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
     }
@@ -257,6 +279,27 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
                 .build()
                 .perform();
         waits.waitForElementToBeClickableAndClick(arrestDetailsOption);
+    }
+
+    public void navigateToCddRisk() {
+        waits.waitForElementVisibility(cddRisk);
+        cddRisk.click();
+    }
+
+    public void nextReviewDate() {
+        waits.waitForElementVisibility(nextReviewDate);
+        waits.waitForElementToBeClickableAndClick(nextReviewDate);
+        waits.waitForElementVisibility(nextReviewDatePopup);
+        waits.waitForElementToBeClickableAndClick(NRDateOnPopup);
+        String today = LocalDate.now()
+                .format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+        waits.waitForElementVisibility(NRDateOnPopup);
+        NRDateOnPopup.clear();
+        NRDateOnPopup.sendKeys(today);
+        waits.waitForElementVisibility(auditComment);
+        auditComment.sendKeys("NRD is changed to current date");
+        waits.waitForElementToBeClickableAndClick(NRDSubmit);
+        System.out.println("NRD is changed to current date");
     }
 
     public void fillRequiredFields() {

@@ -1643,4 +1643,12 @@ public class BackOfficeStepDefs {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.findCustomerByNameAndType(name, customerType);
     }
+
+    @When("user clicks edit next review date")
+    public void iAmChangingNRDtoCurrentDate() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.navigateToCddRisk();
+        customerDetailsPage.nextReviewDate();
+
+    }
 }

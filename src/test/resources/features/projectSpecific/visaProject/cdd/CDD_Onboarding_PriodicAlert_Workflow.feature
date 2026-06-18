@@ -45,6 +45,9 @@ Feature: Verify cdd Periodic Review alert workflow
      And I am searching with customer name "Northwind Commerce Bank, N.A_Automation" and customer with type "Corporate"
      And I get first Customer Name on Customers Page
      And I select the first available Customer on Customers Page
+     When user clicks edit next review date
+
+
 
 
 
