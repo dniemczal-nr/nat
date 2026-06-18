@@ -1,12 +1,18 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-2444 -Dheadless=false
 
 
-#@snb_apps_93
-#@snb_apps_93_2.3.0
-#@SSSMP1VUIO-2444
-#@snb_apps_93_002 #moved for daytime issue solution
+@snb_apps_93
+@snb_apps_93_2.3.0
+@snb_apps_93_2.6.0
+@SSSMP1VUIO-2444
+@SSSMP1VUIO-2852
+@snb_apps_93_002 #moved for daytime issue solution
 
-Feature: SSSMP1VUIO-2444-Exclusion WF testing for QuickPay
+    # THIS FEATURE COVERS TICKETS:
+    # 2444: Exclusion WF testing for QuickPay
+    # 2852: Allow exclusions on closed/released transactions
+
+Feature: SSSMP1VUIO-2444-Exclusion WF testing for QuickPay/SSSMP1VUIO-2852 Allow exclusions on closed/released transactions
 
   Background:
     Given I open NetReveal Environment
@@ -29,10 +35,42 @@ Feature: SSSMP1VUIO-2444-Exclusion WF testing for QuickPay
       | Type/Sub-Type   | <Domain>   |
       | Message ID      | remembered |
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I filter results by "Check Name" column with "<Check Name>" value
-    And I select first matching Alert checkbox on Alert Details Page
+#
+    #Move alert into status Released
+    When I select key action type: "Assign"
+    And I search and select for "%System User%" user in "<Alert Domain Investigator Group>" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    Then I am logging out
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value               |
+      | Date From       | <today>             |
+      | Active/Inactive | Active              |
+      | Status          | Under Investigation |
+      | Data Source     | QuickPay            |
+      | Type/Sub-Type   | <Domain>            |
+      | Message ID      | remembered          |
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    When I select key action type: "Request Release"
+    And I select value: "Others" from dropdown list with name: "REASON_CODE"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I select value: "<Alert Domain Supervisor Group>" from dropdown list with name: "GROUP_ID"
+    And I click button with label: "Search"
+    And I search and select for "%System%" user in "<Alert Domain Supervisor Group>" group on the Search EIM User Page
+    And I assert that Alert status is "Release Requested"
+    And I select key action type: "Release"
+    And I enter value: "Test" to text field with Id: "WLM_SelectReasonAndComment_GetNext__EIM_Comment"
+    And I click radio button with label: "Stay on this alert"
+    And I click button with label: "Save"
+    And I click button with label: "Confirm"
+    And I assert that Alert status is "Released"
 #
     #Perform Exclusion action
+    And I filter results by "Check Name" column with "<Check Name>" value
+    And I select first matching Alert checkbox on Alert Details Page
     And I click button with label: "Exclude"
     And I click button with label: "Next"
     And I enter value: "<Excluded Full Name>" to text field: "<Excluded Name Field>"
@@ -48,8 +86,8 @@ Feature: SSSMP1VUIO-2444-Exclusion WF testing for QuickPay
     #Audit log verification
     And I navigate to "Audit Log" tab on TF Alert Details Page
     Then I assert that following action: "Exclude" is present on Alert Audit Log page
-    Then I assert that following from status: "New" is present on Alert Audit Log page
-    Then I assert that following to status: "New" is present on Alert Audit Log page
+    Then I assert that following from status: "Released" is present on Alert Audit Log page
+    Then I assert that following to status: "Released" is present on Alert Audit Log page
     Then I assert that following reason: "Match added to Exclusion List" is present on Alert Audit Log page
     Then I am logging out
     Then I confirm the indexing of "<Exclusion List>" is finished
@@ -83,5 +121,5 @@ Feature: SSSMP1VUIO-2444-Exclusion WF testing for QuickPay
 
 
     Examples:
-      | XML SOAP Message                             | Domain             | users                  | Name                                        | Check Name                             | Exclusion List                          | Excluded WatchList Entry ID | Excluded Sender ID    | Excluded Name Field | Excluded Full Name                                                                                   |
-      | QUICKPAY_AML_EXCLUSION_TESTDATA_SOAP.xml     | AML                | aml_supervisor         | SNB AML Supervisor Test                     | RecipientFullName_AMLMonitoringList_na | AML Monitoring Exclusion List-QuickPay  | AMLQPEXIDIIIIIIIIIII        | AMLQPEXIDIIIIIIIIIII1 | NAME                | AMLQPEXCustAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA |
+      | XML SOAP Message                             | Domain             | users                  | Name         | Alert Domain Investigator Group | Alert Domain Supervisor Group | Check Name                             | Exclusion List                          | Excluded WatchList Entry ID | Excluded Sender ID    | Excluded Name Field | Excluded Full Name                                                                                   |
+      | QUICKPAY_AML_EXCLUSION_TESTDATA_SOAP.xml     | AML                | aml_supervisor         | System User  | AML Investigator Group          | AML Supervisor Group          | RecipientFullName_AMLMonitoringList_na | AML Monitoring Exclusion List-QuickPay  | AMLQPEXIDIIIIIIIIIII        | AMLQPEXIDIIIIIIIIIII1 | NAME                | AMLQPEXCustAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA |
