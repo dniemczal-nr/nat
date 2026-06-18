@@ -26,7 +26,7 @@ Feature: Verify single action case workflow for Retro TM
     And I verify the mandate for comment is "<isCommentMandatory>" and reason is "<isReasonMandatory>"
     And I validate reason is not empty, fill the comment if mandatory and click on save button
     Then I validate workflow action completion message is displayed
-    Then I validate on case details - case status is "<toStatus>", assigned to is "<assignedTo>", closed by is "<closedBy>"
+    And I validate on case details - case status is "<toStatus>", assigned to is "<assignedTo>", closed by is "<closedBy>"
     And I validate Closed On timestamp in GMT if "<validateClosedOn>" is true
     When I click on Audit button on Case Details Page
     And I sort the case audit log by date in descending order
