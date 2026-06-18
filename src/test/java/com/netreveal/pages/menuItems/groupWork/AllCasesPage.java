@@ -176,6 +176,12 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//div//tbody//td[@class=' SOURCE_PAYM_NUM']")
     private List<WebElement> paymentIds;
 
+    @FindBy(xpath = "//input[contains(@id, 'CreatedDate__FROM')]")
+    private WebElement createdBetweenFromInput;
+
+    @FindBy(xpath = "//button[@data-handler='today']")
+    private WebElement todayButton;
+
     public void openSupplementaryAttributesSection() {
         supplementaryAttributesLabel.click();
     }
@@ -619,5 +625,15 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
                     + "following-sibling::span[contains(text(),'" + text + "')]]";
             driver.findElement(By.xpath(collapsed)).click();
         }
+    }
+
+    public void selectCasesCreatedBetweenFromToday() {
+        waits.waitForElementToBeClickableAndClick(createdBetweenFromInput);
+        waits.waitForElementToBeClickableAndClick(todayButton);
+    }
+
+    public void openFirstNotLockedCaseWithStatus(String status) {
+        String path = "(//tr[.//td[contains(@class,'STATUS') and normalize-space(.)='" + status + "'] and .//td[contains(@class,'ROW_LOCK') and not(img)]]/td[contains(@class,'CASE_NAME')]/a)[1]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 }

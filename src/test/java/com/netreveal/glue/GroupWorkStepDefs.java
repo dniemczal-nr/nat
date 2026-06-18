@@ -77,6 +77,13 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickSearch();
     }
 
+    @When("I am searching for all cases created today")
+    public void iAmSearchingAllTodayCases() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.selectCasesCreatedBetweenFromToday();
+        allCasesPage.clickSearch();
+    }
+
     @Then("^I see at least: \"(.*)\" rows in All Alerts section$")
     public void iSeeAtLeastRowsInAllAlertsSection(String rowNumber) {
         assertThat(allAlertsPage.getListOfAlertsSearchResults().size()).isAtLeast(Integer.parseInt(rowNumber));
@@ -458,6 +465,16 @@ public class GroupWorkStepDefs {
             utils.filterResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("paymentId"));
         } else {
             utils.filterResultsByColumnAndValue(columnName, filterValue);
+        }
+    }
+
+    @When("^I filter case results by \"(.*)\" column with \"(.*)\" value$")
+    public void iFilterCaseResultsByColumnWithValue(String columnName, String filterValue) {
+        Utils utils = new Utils();
+        if (columnName.equals("Case Name") && filterValue.isEmpty()) {
+            utils.filterCaseResultsByColumnAndValue(columnName, scenarioDataContainer.getValue("newCaseName"));
+        } else {
+            utils.filterCaseResultsByColumnAndValue(columnName, filterValue);
         }
     }
 
@@ -2375,6 +2392,12 @@ public class GroupWorkStepDefs {
     public void iOpenTheFirstNonLockedAlertOnAllAlertsPage(String status) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.openFirstNotLockedAlertId(status);
+    }
+
+    @When("^I Open the first non locked case with status \"(.*)\" on All Cases Page$")
+    public void iOpenTheFirstNonLockedCaseOnAllCasesPage(String status) {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.openFirstNotLockedCaseWithStatus(status);
     }
 
     @When("I select key action {string} on Case Details Page")

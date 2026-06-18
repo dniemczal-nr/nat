@@ -1,9 +1,11 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.Utils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.testng.asserts.SoftAssert;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -26,6 +28,9 @@ public class CaseAuditLogPage extends CommonNetRevealPage<CaseAuditLogPage> {
 
     @FindBy(xpath = "//table[contains(@id,'CaseAuditLog_Results')]")
     private WebElement caseAuditLogResults;
+
+    @FindBy(xpath = "//th[contains(@class,'ACTION_DATE')]")
+    private WebElement dateSortFilterButton;
 
     public void searchTodayDateFromDateFromField() {
         waits.waitForElementToBeClickableAndClick(dateFromField);
@@ -69,5 +74,55 @@ public class CaseAuditLogPage extends CommonNetRevealPage<CaseAuditLogPage> {
             listOfMaps.add(map);
         }
         return listOfMaps;
+    }
+
+    public void sortAuditLogByDateDescending() {
+        Utils utils = new Utils();
+        utils.waitForTableProcessingToFinish();
+        waits.waitForElementVisibility(dateSortFilterButton);
+        String sortState = dateSortFilterButton.getAttribute("aria-sort");
+        if ("ascending".equals(sortState)) {
+            dateSortFilterButton.click();
+            sortState = dateSortFilterButton.getAttribute("aria-sort");
+        }
+        if (!"descending".equals(sortState)) {
+            dateSortFilterButton.click();
+            sortState = dateSortFilterButton.getAttribute("aria-sort");
+            if (!"descending".equals(sortState)) {
+                throw new AssertionError("Failed to sort audit log by date descending. Current state: " + sortState);
+            }
+        }
+    }
+
+    public void assertAuditLogRow(String row, List<Map<String, String>> data) {
+        String rowXpath = "//table[contains(@id, 'AuditLog')]/tbody/tr[" + row + "]";
+        WebElement rowLoc = driver.findElement(By.xpath(rowXpath));
+        SoftAssert softAssert = new SoftAssert();
+        for (Map<String, String> entry : data) {
+            String fieldName = entry.get("fieldName");
+            String expectedValue = entry.get("expectedValue");
+            String actualValue = getCellValue(rowLoc, fieldName);
+            softAssert.assertEquals(actualValue, expectedValue, "Mismatched " + fieldName + ". Expected: " + expectedValue + ", but was: " + actualValue);
+        }
+        softAssert.assertAll();
+    }
+
+    private String getCellValue(WebElement row, String fieldName) {
+        switch (fieldName) {
+            case "From Status":
+                return row.findElement(By.xpath(".//td[contains(@class, 'FROM_STATUS')]")).getText().trim();
+            case "To Status":
+                return row.findElement(By.xpath(".//td[contains(@class, 'TO_STATUS')]")).getText().trim();
+            case "Action":
+                return row.findElement(By.xpath(".//td[contains(@class, 'ACTION_RESOURCE')]")).getText().trim();
+            case "Comment":
+                return row.findElement(By.xpath(".//td[contains(@class, 'COMMENT')]")).getText().trim();
+            case "Performed By":
+                return row.findElement(By.xpath(".//td[contains(@class, 'PERFORMED_BY')]")).getText().trim();
+            case "Reason":
+                return row.findElement(By.xpath(".//td[contains(@class, 'REASON')]")).getText().trim();
+            default:
+                throw new IllegalArgumentException("Unknown field: " + fieldName);
+        }
     }
 }

@@ -7,7 +7,7 @@ Feature: Verify single action workflow for Retro TM alert
     Given I open NetReveal Environment
 
   @Outline_RtmSingleA
-  Scenario Outline: Scenario Outline: <Jira Id> Verify Retro Transaction Monitoring alert workflow action "<keyAction>" from status "<fromStatus>" to status "<toStatus>"
+  Scenario Outline: <Jira Id> Verify Retro Transaction Monitoring alert workflow action "<keyAction>" from status "<fromStatus>" to status "<toStatus>"
     Given I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -108,7 +108,7 @@ Feature: Verify single action workflow for Retro TM alert
 
 
   @Outline_RtmSingleC
-  Scenario Outline: Scenario Outline: <Jira Id> Verify Retro Transaction Monitoring alert workflow action "<keyAction>" from status "<fromStatus>" to status "<toStatus>"
+  Scenario Outline: <Jira Id> Verify Retro Transaction Monitoring alert workflow action "<keyAction>" from status "<fromStatus>" to status "<toStatus>"
     Given I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -144,7 +144,7 @@ Feature: Verify single action workflow for Retro TM alert
 
 
   @Outline_RtmSingleD
-  Scenario Outline: Scenario Outline: <Jira Id> Verify Retro Transaction Monitoring alert workflow action "<keyAction>" from status "<fromStatus>" to status "<toStatus>"
+  Scenario Outline: <Jira Id> Verify Retro Transaction Monitoring alert workflow action "<keyAction>" from status "<fromStatus>" to status "<toStatus>"
     Given I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
@@ -189,7 +189,7 @@ Feature: Verify single action workflow for Retro TM alert
 
 
   @Outline_RtmSingleE @Visa_Smoke
-  Scenario: Scenario Outline: VSAML-4802 Verify Retro Transaction Monitoring alert workflow action "Create Alert" to status "Ready"
+  Scenario: VSAML-4802 Verify Retro Transaction Monitoring alert workflow action "Create Alert" to status "Ready"
     Given I log into NetReveal as "test_b2bc_aml_a_01"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"

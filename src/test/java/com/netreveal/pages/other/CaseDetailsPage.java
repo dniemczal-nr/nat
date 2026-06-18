@@ -549,6 +549,21 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//td[contains(@class, 'filterCell')]//input[contains(@title,'ID')]")
     private WebElement idFilterOfCustomersView;
 
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Review Case Information')]")
+    private WebElement reviewCaseInformationKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Transaction Review')]")
+    private WebElement transactionReviewKeyActionButton;
+
+    @FindBy(xpath = "//span[contains(@class,'AssignedTo') and contains(@class,'Right')]")
+    private WebElement assignedToUserRTM;
+
+    @FindBy(xpath = "//span[contains(@class,'ClosedBy') and contains(@class,'Right')]")
+    private WebElement closedByRTM;
+
+    @FindBy(xpath = "//span[contains(@class,'ClosedOn') and contains(@class,'Right')]")
+    private WebElement closedOnRTM;
+
     public boolean verifyCaseCreatedSuccessfully() {
         String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
         return successLabel.getText().matches(successLabelCorrect);
@@ -2143,6 +2158,50 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 }
             }
         }
+    }
+
+    public void selectRTMCaseKeyAction(String action) {
+        waits.waitForElementVisibility(anyKeyActionButton);
+        Actions actionLinkNewCase = new Actions(driver);
+        actionLinkNewCase.moveToElement(anyKeyActionButton).perform();
+        switch (action) {
+            case "Review Case Information":
+                keyAction(reviewCaseInformationKeyActionButton);
+                break;
+            case "Transaction Review":
+                keyAction(transactionReviewKeyActionButton);
+                break;
+            default:
+                System.out.println("Action not found");
+                break;
+        }
+    }
+
+    public String getCaseStatus() {
+        waits.waitForElementVisibility(keyActionText);
+        return keyActionText.getText().substring(0, keyActionText.getText().indexOf(":"));
+    }
+
+    public void expandCaseManagementIfCollapsed() {
+        if (caseManagementLabel.getAttribute("class").contains("collapsed")) {
+            JavascriptExecutor js = (JavascriptExecutor) driver;
+            js.executeScript("arguments[0].click();", caseManagementLabel);
+            waits.waitForElementVisibility(assignedToUserRTM);
+        }
+    }
+
+    public String getAssignedToUserRTM() {
+        waits.waitForElementVisibility(assignedToUserRTM);
+        return assignedToUserRTM.getText().trim();
+    }
+
+    public String getClosedByUserRTM() {
+        waits.waitForElementVisibility(closedByRTM);
+        return closedByRTM.getText().trim();
+    }
+
+    public String getClosedOnRTM() {
+        return closedOnRTM.getText().trim();
     }
 }
 
