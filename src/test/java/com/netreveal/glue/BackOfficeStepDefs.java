@@ -822,6 +822,8 @@ public class BackOfficeStepDefs {
     public void iGetFirstAvailableTransactionsIdOnTransactionsPage() {
         transactionsPage = TransactionsPage.initTransactionsPage();
         transactionsPage.getFirstAvailableTransactionId();
+        System.out.println("DEBUG [iGetFirstAvailableTransactionsIdOnTransactionsPage]: stored 'transactionId' = ["
+                + scenarioDataContainer.getValue("transactionId") + "]");
     }
 
     @When("^I link Transaction to new Alert on Transactions Page \\(mass action\\)$")

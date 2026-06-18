@@ -56,6 +56,12 @@ public class AlertStepDefs {
         assertThat(allAlertsPage.isAlertIdentifierClickable()).isFalse();
     }
 
+    @When("^I get Transaction ID from Alert Details Page$")
+    public void iGetTransactionIdFromAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.getTransactionIdFromHeader();
+    }
+
     @When("^I open AML Alerts Tab on Alert Details Page$")
     public void iOpenAmlAlertsTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
