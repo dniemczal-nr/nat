@@ -1639,16 +1639,28 @@ public class BackOfficeStepDefs {
     }
 
     @When("I am searching with customer name {string} and customer with type {string}")
-    public void iAmSearchingWithCustomerNameAndCustomerWithType(String name,String customerType) {
+    public void iAmSearchingWithCustomerNameAndCustomerWithType(String name, String customerType) {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.findCustomerByNameAndType(name, customerType);
     }
 
-    @When("user clicks edit next review date")
+    @When("I changed next review date to current date to create periodic review alert")
     public void iAmChangingNRDtoCurrentDate() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.navigateToCddRisk();
         customerDetailsPage.nextReviewDate();
+    }
 
+    @When("I go to summary tab")
+    public void iAmClickOnSummaryTab() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.navigateToSummaryTab();
+    }
+
+    @When("I select alert {string} created for the customer")
+    public void iAmselectingPRalert(String alertType) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.selectAlertType(alertType);
+        customerDetailsPage.verifyTableHasRecords();
     }
 }
