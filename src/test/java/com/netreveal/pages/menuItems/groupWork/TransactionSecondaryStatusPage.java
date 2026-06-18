@@ -227,6 +227,15 @@ public class TransactionSecondaryStatusPage extends CommonNetRevealPage<Transact
         return expectedStatus.equals(compOps) || expectedStatus.equals(other);
     }
 
+    public boolean isCompOpsStatusPresentForRememberedTransaction(String expectedStatus) {
+        waitForListToFinishProcessing();
+        String compOps = findRowForRememberedTransaction()
+                .findElement(By.xpath(XPATH_CELL_COMP_OPS)).getText().trim();
+        System.out.println("DEBUG [isCompOpsStatusPresentForRememberedTransaction]: COMP_OPS=["
+                + compOps + "], expected=[" + expectedStatus + "]");
+        return expectedStatus.equals(compOps);
+    }
+
     private String findStatusCellForRememberedTransaction(String cellXpath) {
         waitForListToFinishProcessing();
         return findRowForRememberedTransaction().findElement(By.xpath(cellXpath)).getText().trim();
