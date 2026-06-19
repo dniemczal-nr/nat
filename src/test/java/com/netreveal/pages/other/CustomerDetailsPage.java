@@ -41,7 +41,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//span[contains(@class,'CDD')]//textarea[contains(@id,'Rescore')]")
     private WebElement cddRescoringCommentFiled;
 
-    @FindBy(xpath = "//span[contains(@class,'ManualRiskAdjustments_Comment ')]//textarea[contains(@id,'Risk')]")
+    @FindBy(xpath = "//span[contains(@class,'ManualRiskAdjustments_Comment')]//textarea[contains(@id,'Risk')]")
     private WebElement cddRiskAdjustmentCommentFiled;
 
     @FindBy(xpath = "//span[contains(@class, 'CDD')]//select[contains(@id,'REASON')]")
@@ -286,20 +286,23 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//select[@id='VISA_B2BC_ManualRiskAdjustments_Reasons_tokenised_dropdown_VISA_B2BC_ManualRiskAdjustments_AdjustRisk_select_tokenised']")
     private WebElement adjustReasonDropdown;
 
-    @FindBy(xpath = "//input[@value='Start typing to filter options']")
+    @FindBy(xpath = "//ul[@class='chosen-choices']//li[@class='search-field']//input[@value='Start typing to filter options']")
     private WebElement adjustReasonTextBox;
 
     @FindBy(xpath = "//input[@value='ab-icon ab-icon-refresh']")
     private WebElement refreshButton;
 
-    @FindBy(xpath = "//td[@class='ALERT_IDENTIFIER sorting_1']")
+    @FindBy(xpath = "//td[contains(@class,'ALERT_IDENTIFIER')]")
     private WebElement alertLink;
 
     @FindBy(xpath = "EIM_CustomerAlertsList_interactiveListTable_EIM_AlertTypeSubTypeCode_filterCell_0")
     private WebElement typeSubtypeDropdownButton;
 
-    @FindBy(xpath = "//td[@class='ALERT_IDENTIFIER sorting_1']//a[contains(text(),'CDDRT')]")
+    @FindBy(xpath = "//td[contains(@class,'ALERT_IDENTIFIER')]//a[contains(text(),'CDDRT')]")
     private List<WebElement> allCddRiskLevelChangeAlert;
+
+    @FindBy(xpath = "//td[contains(@class,'ALERT_IDENTIFIER')]//a[contains(text(),'CDDRT')]")
+    private List<WebElement> allCddPeriodicReviewAlert;
 
 
     public void accessAssociatedInformationTab() {
@@ -350,6 +353,10 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void clickOnCddRiskLevelChangeAlert()    {
+        waits.waitForElementToBeClickableAndClick(allCddRiskLevelChangeAlert.get(0));
+    }
+
+    public void clickOnCddPeriodicReviewAlert()    {
         waits.waitForElementToBeClickableAndClick(allCddRiskLevelChangeAlert.get(0));
     }
 
