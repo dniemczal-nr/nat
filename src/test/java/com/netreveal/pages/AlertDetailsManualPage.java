@@ -3244,6 +3244,16 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(alertManagementTabPage);
     }
 
+    public void clickOnAlertManagementTabPageIfAvailable() {
+        try {
+            waits.waitForElementToBeClickableAndClick(alertManagementTabPage);
+        } catch (org.openqa.selenium.NoSuchElementException
+                 | org.openqa.selenium.TimeoutException
+                 | org.openqa.selenium.StaleElementReferenceException e) {
+            // Alert Management tab is not available for manual alerts- continue execution
+        }
+    }
+
     public void clickOnLinkedCase() {
         waits.waitForElementToBeClickable(linkedCase);
         linkedCase.click();
@@ -3654,32 +3664,24 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void expandPeopleAndDatesIfCollapsed() {
         if (peopleAndDatesSection.getAttribute("class").contains("collapsed")) {
-            try {
-                peopleAndDatesSection.click();
-                waits.waitForElementVisibility(assignedToUserRTM);
-            } catch (Exception e) {
-                if (peopleAndDatesSection.getAttribute("class").contains("collapsed")) {
-                    peopleAndDatesSection.click();
-                    waits.waitForElementVisibility(assignedToUserRTM);
-                }
-            }
+            JavascriptExecutor js = (JavascriptExecutor) driver;
+            js.executeScript("arguments[0].click();", peopleAndDatesSection);
+            waits.waitForElementVisibility(assignedToUserRTM);
         }
     }
 
     public String getAssignedToUserRTM() {
-        expandPeopleAndDatesIfCollapsed();
         waits.waitForElementVisibility(assignedToUserRTM);
         return assignedToUserRTM.getText().trim();
     }
 
     public String getClosedByUserRTM() {
-        expandPeopleAndDatesIfCollapsed();
         waits.waitForElementVisibility(closedByRTM);
         return closedByRTM.getText().trim();
     }
 
     public String getClosedOnRTM() {
-        expandPeopleAndDatesIfCollapsed();
+        waits.waitForElementVisibility(closedOnRTM);
         return closedOnRTM.getText().trim();
     }
 

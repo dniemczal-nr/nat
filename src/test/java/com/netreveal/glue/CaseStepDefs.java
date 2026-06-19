@@ -896,7 +896,7 @@ public class CaseStepDefs {
         mainMenuPage.goToMainMenuSection();
         mainMenuPage.goToPage("Group Work->All Alerts");
         GroupWorkStepDefs groupWorkStepDefs = new GroupWorkStepDefs();
-        groupWorkStepDefs.iFilterB2bcAmlSmAlerts();
+        groupWorkStepDefs.iFilterB2bcAmlSmAlerts("MANUAL");
         AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.clearFiltersFromMatchingAlertsTable();
         Utils utils = new Utils();
