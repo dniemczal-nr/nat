@@ -21,9 +21,7 @@ Feature: Verify cdd onboarding alert workflow
     When I log into NetReveal as "test_b2bc_cdd_m_02"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria on All Alerts:
-      | field     | value      |
-      | Date From | 01/02/2026 |
+    And I am searching for all alerts created today
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Alert Identifier" column with "" value
     And I wait for the alert until status become "Screening and Scoring Completed" on all alerts search page
@@ -77,9 +75,7 @@ Feature: Verify cdd onboarding alert workflow
     When I log into NetReveal as "test_b2bc_cdd_m_02"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria on All Alerts:
-      | field     | value      |
-      | Date From | 01/02/2026 |
+    And I am searching for all alerts created today
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Alert Identifier" column with "" value
     And I wait for the alert until status become "Screening and Scoring Completed" on all alerts search page
@@ -116,9 +112,7 @@ Feature: Verify cdd onboarding alert workflow
     When I log into NetReveal as "test_b2bc_cdd_m_02"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria on All Alerts:
-      | field     | value      |
-      | Date From | 01/02/2026 |
+    And I am searching for all alerts created today
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Alert Identifier" column with "" value
     And I wait for the alert until status become "Screening and Scoring Completed" on all alerts search page
@@ -162,9 +156,7 @@ Feature: Verify cdd onboarding alert workflow
     When I log into NetReveal as "test_b2bc_cdd_m_02"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria on All Alerts:
-      | field     | value      |
-      | Date From | 01/02/2026 |
+    And I am searching for all alerts created today
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Alert Identifier" column with "" value
     And I wait for the alert until status become "Screening and Scoring Completed" on all alerts search page
@@ -206,9 +198,7 @@ Feature: Verify cdd onboarding alert workflow
     When I log into NetReveal as "test_b2bc_cdd_a_02"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria on All Alerts:
-      | field     | value      |
-      | Date From | 01/02/2026 |
+    And I am searching for all alerts created today
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Alert Identifier" column with "" value
     And I wait for the alert until status become "Screening and Scoring Completed" on all alerts search page

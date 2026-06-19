@@ -1,6 +1,7 @@
 package com.netreveal.pages.menuItems.myWork.myCases;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.pages.CreateCase;
 import org.openqa.selenium.ElementClickInterceptedException;
 import org.openqa.selenium.WebElement;
@@ -125,8 +126,10 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         waits.waitForElementVisibility(name);
         String caseName = data.get("Case Name Prefix");
         String uniqueId = UUID.randomUUID().toString().replace("-", "").substring(0, 5);
-        name.sendKeys(caseName + "-" + uniqueId);
-        description.sendKeys(caseName + "-" + uniqueId);
+        String newCaseName = caseName + "-" + uniqueId;
+        ScenarioDataContainer.getInstance().putValue("newCaseName", newCaseName);
+        name.sendKeys(newCaseName);
+        description.sendKeys(newCaseName);
         String typeSubType = data.get("Type/Sub-Type");
         utils.chooseValueFromSelectDropdownIfNotSelected(domainType, typeSubType);
         String orgUnitValue = data.get("Organization Unit");
