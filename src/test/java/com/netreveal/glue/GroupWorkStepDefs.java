@@ -3502,7 +3502,7 @@ public class GroupWorkStepDefs {
             stepDefs.iLogIntoNetRevealAs("test_b2bc_aml_m_01");
             stepDefs.iAmOnMainMenu();
             stepDefs.iOpenMenuItem("Group Work->All Alerts");
-            iFilterB2bcAmlSmAlerts();
+            iFilterB2bcAmlSmAlerts("MANUAL");
         }
         Utils utils = new Utils();
         utils.filterResultsByColumnAndValue("Status", "Ready");
@@ -3517,7 +3517,7 @@ public class GroupWorkStepDefs {
             reasonAndCommentPage.selectActionOnSaveIfPresent(isActionOnSavePresent, "Stay on this alert");
             reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
         }
-        alertDetailsManualPage.clickOnAlertManagementTabPage();
+        alertDetailsManualPage.clickOnAlertManagementTabPageIfAvailable();
         String actualStatus = alertDetailsManualPage.getAlertStatus();
         String toStatus = keyActions[keyActions.length - 1].trim();
         if (!actualStatus.equalsIgnoreCase(toStatus)) {
@@ -3530,7 +3530,7 @@ public class GroupWorkStepDefs {
             stepDefs.iLogIntoNetRevealAs(loggedInUser);
             stepDefs.iAmOnMainMenu();
             stepDefs.iOpenMenuItem("Group Work->All Alerts");
-            iFilterB2bcAmlSmAlerts();
+            iFilterB2bcAmlSmAlerts("MANUAL");
         }
         allAlertsPage.clearFiltersFromMatchingAlertsTable();
     }
@@ -3562,12 +3562,12 @@ public class GroupWorkStepDefs {
         }
     }
 
-    public void iFilterB2bcAmlSmAlerts() {
+    public void iFilterB2bcAmlSmAlerts(String source) {
         List<Map<String, String>> list = new ArrayList<>(
                 List.of(
                         new HashMap<>(Map.of("field", "Type/Sub-Type", "value", "AML - Suspicious Activity B2BC")),
                         new HashMap<>(Map.of("field", "Organization Unit", "value", "B2BC")),
-                        new HashMap<>(Map.of("field", "Alert Source", "value", "SM"))
+                        new HashMap<>(Map.of("field", "Alert Source", "value", source))
                 )
         );
         simpleSupport = new SimpleSupport();
