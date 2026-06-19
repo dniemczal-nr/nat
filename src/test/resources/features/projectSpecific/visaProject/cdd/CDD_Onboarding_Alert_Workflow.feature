@@ -300,11 +300,11 @@ Feature: Verify cdd onboarding alert workflow
       | fromStatus                | toStatus                  | reason                            |
       | Pending Approval          | Closed                    | Change In Risk Score Approved     |
       | Alert Review In Progress  | Pending Approval          | Sent to CCO/Delegate for Approval |
-      | Pending Approval          | Alert Review In Progress  | For Analyst rework          |
+      | Pending Approval          | Alert Review In Progress  | For Analyst rework                |
       | 2nd Level Review Required | Pending Approval          | Sent to CCO/Delegate for Approval |
-      | RFI Raised                | 2nd Level Review Required | For 2nd Level Review         |
+      | RFI Raised                | 2nd Level Review Required | For 2nd Level Review              |
       | 2nd Level Review Required | RFI Raised                | RFI Required                      |
-      | Alert Review In Progress  | 2nd Level Review Required | For 2nd Level Review         |
+      | Alert Review In Progress  | 2nd Level Review Required | For 2nd Level Review              |
       | RFI Raised                | Alert Review In Progress  | Alert Review in Progress          |
       | Alert Review In Progress  | RFI Raised                | RFI Required                      |
       | 2nd Level Review Required | Alert Review In Progress  | Alert Review in Progress          |
