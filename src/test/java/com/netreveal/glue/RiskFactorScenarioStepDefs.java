@@ -1,6 +1,5 @@
 package com.netreveal.glue;
 
-import com.google.common.truth.Truth;
 import com.netreveal.support.DatabaseDataHandler;
 import com.netreveal.support.RiskFactorScenarioState;
 import com.netreveal.support.FileReaderSupport;
@@ -45,7 +44,12 @@ public class RiskFactorScenarioStepDefs {
         List<Map<String, String>> rows = dataTable.asMaps(String.class, String.class);
         DatabaseDataHandler db = DatabaseDataHandler.initDatabaseDataHandler();
 
-        for (Map<String, String> row : rows) {
+        int total = rows.size();
+        int passed = 0;
+        StringBuilder failures = new StringBuilder();
+
+        for (int i = 0; i < rows.size(); i++) {
+            Map<String, String> row = rows.get(i);
             String customerId = row.get("customerId");
             String riskFactorName = row.get("riskFactorName");
             String expectedContribution = row.get("expectedContribution");
@@ -58,11 +62,38 @@ public class RiskFactorScenarioStepDefs {
 
             String actualContribution = db.executeSelectStatementAndGetSpecificColumn(query, "CONTRIBUTION");
 
-            assertThat(actualContribution).contains(expectedContribution);
+            boolean ok = actualContribution != null
+                    && !actualContribution.isBlank()
+                    && actualContribution.contains(expectedContribution);
+
+            if (ok) {
+                passed++;
+            } else {
+                if (!failures.isEmpty()) {
+                    failures.append("\n");
+                }
+                failures.append(String.format(
+                        "Row %d FAILED: customerId='%s', riskFactorName='%s', expected='%s', actual='%s', query=\"%s\"",
+                        i + 1,
+                        customerId,
+                        riskFactorName,
+                        expectedContribution,
+                        actualContribution,
+                        query
+                ));
+            }
+        }
+
+        if (!failures.isEmpty()) {
+            String summary = String.format("Summary: %d/%d rows passed; %d failed.", passed, total, total - passed);
+            String message = summary + "\nFailures:\n" + failures;
+            throw new AssertionError(message);
+        } else {
+            assertThat(passed).isEqualTo(total);
         }
     }
 
-    @Given("I build and store customer msg \"{string}\"")
+    @Given("^I build and store customer msg \"(.*)\"$")
     public void iBuildAndStoreCustomerMsg(String templateKey) {
         // Resolve envelope/payload paths from templateKey: templateKey is the payload file name.
         String envelopePath = "./testFiles/IFS-RT/example/example.json";
@@ -129,13 +160,29 @@ public class RiskFactorScenarioStepDefs {
             String actualContribution = db.executeSelectStatementAndGetSpecificColumn(query, "CONTRIBUTION");
 
             if (actualContribution != null && !actualContribution.isBlank()) {
-                assertThat(actualContribution).contains(expectedContribution);
+                boolean ok = actualContribution.contains(expectedContribution);
+                if (!ok) {
+                    String message = String.format(
+                            "CDD contribution mismatch within 1 minute: customerId='%s', riskFactorName='%s', expected='%s', actual='%s', query=\"%s\"",
+                            customerId,
+                            riskFactorName,
+                            expectedContribution,
+                            actualContribution,
+                            query
+                    );
+                    throw new AssertionError(message);
+                }
                 return;
             }
 
             if (System.currentTimeMillis() - start > timeoutMillis) {
-                throw new AssertionError("No contribution found for customer " + customerId +
-                        " and factor '" + riskFactorName + "' within 1 minute");
+                throw new AssertionError(String.format(
+                        "No contribution found for customer '%s' and factor '%s' within 1 minute. ExpectedContribution='%s', lastQuery=\"%s\"",
+                        customerId,
+                        riskFactorName,
+                        expectedContribution,
+                        query
+                ));
             }
 
             waits.waitForMilliseconds((int) intervalMillis);

@@ -34,6 +34,9 @@ class BatchFeed:
         :param new_value: The new value to set for the field
         :return: 
         """
+        if new_value is None:
+            new_value = ""
+        new_value = str(new_value)
         for key, value in self.filespec.items():
             if value == field_name:
                 index = int(key) - 1  # Convert to zero-based index

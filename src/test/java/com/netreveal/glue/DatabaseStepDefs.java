@@ -24,6 +24,7 @@ public class DatabaseStepDefs {
 
     @When("I save the current timestamp from the database")
     public void iSaveTheCurrentTimestampFromTheDatabase() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         CommonDataHolder.getInstance().setCurrentTimestmap(databaseDataHandler.getCurrentDatabaseTimestamp());
     }
 
