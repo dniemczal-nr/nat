@@ -1669,11 +1669,15 @@ public class BackOfficeStepDefs {
         customerDetailsPage.clickOnCddRiskLevelChangeAlert();
     }
 
+    @When("I select the cdd periodic review alert created for the customer on Customer Details Page")
+    public void iSelectCddPeriodicReviewAlertCreatedFromCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.clickOnCddRiskLevelChangeAlert();
+    }
+
     @When("I select first available alert on Customer Details Page")
     public void iSelectFirstAvailableAlert() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.clickOnAlertIdLink();
-
     }
-
 }
