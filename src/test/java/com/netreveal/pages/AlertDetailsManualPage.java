@@ -129,6 +129,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
+    @FindBy(xpath = "//span[contains(@id,'Submit')][contains(text(),'Submit')]")
+    private WebElement submitTxnButton;
+
     @FindBy(xpath = "//div[contains(@id, 'MatchResult')]//a[contains(@title,'Outcome')]")
     private WebElement outcomeButtonInAllMatchesTab;
 
@@ -317,6 +320,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
     private WebElement firstAlertEntitiesRow;
 
+    @FindBy(xpath = "(//tr[contains(@class,'odd')])[1]")
+    private WebElement firstTransactionEntitiesRow;
+
+    @FindBy(xpath = "(//tr[contains(@class,'odd')])[1]")
+    private WebElement firstCustomerEntitiesRow;
+
     @FindBy(xpath = "//span[contains(@id,'LinkCardToAlert')]/img")
     private WebElement linkCardToAlertArrow;
 
@@ -390,11 +399,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//td[contains(@class,'ASSOCIATED_PARTY_NAME')][not(preceding-sibling::td/img[@alt='Row locked'])]/a)[1]")
     private WebElement firstAssociatedParty;
 
-    @FindBy(xpath = "(//td[contains(@class,'UNLINK')][not(preceding-sibling::td/img[@alt='Row locked'])])[1]/a/img")
+    @FindBy(xpath = "(//tr[not(.//img[contains(@alt,'locked')])]//td[contains(@class,'UNLINK')]//a/img)[1]")
     private WebElement firstUnlinkButton;
 
     @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_NAME')]/a)[1]")
     private WebElement firstCustomerName;
+
+    @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_NAME')]/a)[1]")
+    private WebElement firstCustomerNameRow;
 
     @FindBy(xpath = "(//td[contains(@class,'LINK_TYPE')])[1]")
     private WebElement firstLinkedType;
@@ -1232,6 +1244,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(searchButton);
     }
 
+    public void clickTxnSubmitButton() {
+        waits.waitForElementToBeClickableAndClick(submitTxnButton);
+    }
+
     public void clickOutcomeInAllMatchesTab() {
         waits.waitForElementToBeClickableAndClick(outcomeButtonInAllMatchesTab);
     }
@@ -1849,6 +1865,60 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
+    public boolean isLinkedCustomerPresent() {
+        waits.waitForElementVisibility(customersSection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            return false;
+        }
+
+        String rememberedCustomerName = scenarioDataContainer.getValue("customerName");
+        String normalizedExpected = normalizeCustomerNameForComparison(rememberedCustomerName);
+        if (normalizedExpected.isEmpty()) {
+            return false;
+        }
+
+        By customerLinksBy = By.xpath("//td[contains(@class,'CUSTOMER_NAME')]/a");
+        try {
+            waits.waitForElementVisibility(customerLinksBy, 10);
+        } catch (TimeoutException ignored) {
+            return false;
+        }
+
+        List<WebElement> customerLinks = driver.findElements(customerLinksBy);
+        if (customerLinks.isEmpty()) {
+            return false;
+        }
+        for (WebElement customerLink : customerLinks) {
+            if (isCustomerNameMatch(normalizedExpected, customerLink.getText())) {
+                return true;
+            }
+            if (isCustomerNameMatch(normalizedExpected, customerLink.getAttribute("title"))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean isCustomerNameMatch(String normalizedExpected, String rawCandidate) {
+        String normalizedCandidate = normalizeCustomerNameForComparison(rawCandidate);
+        if (normalizedCandidate.isEmpty()) {
+            return false;
+        }
+        return normalizedCandidate.equals(normalizedExpected)
+                || normalizedCandidate.contains(normalizedExpected)
+                || normalizedExpected.contains(normalizedCandidate);
+    }
+
+    private String normalizeCustomerNameForComparison(String value) {
+        if (value == null) {
+            return "";
+        }
+        return value.replace('\u00A0', ' ')
+                .replaceAll("\\s+", " ")
+                .trim()
+                .toLowerCase();
+    }
+
     public void selectRememberedCustomer() {
         String path = "//td[contains(@class,' CUSTOMER_NAME')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("customerName") + "')]";
@@ -1983,7 +2053,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         } else {
             String path = "//td[contains(@class,'SOURCE_TXN_NUM')]/a[contains(text(),'"
                     + scenarioDataContainer.getValue("transactionId") + "')]";
-            waits.waitForElementVisibility(firstAlertEntitiesRow);
+            waits.waitForElementVisibility(firstTransactionEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }
     }
@@ -2011,6 +2081,39 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void getFirstTransactionId() {
         scenarioDataContainer.putValue("transactionId", firstAvailableTransactionId.getText());
+    }
+
+    public void linkTransactionToCurrentAlertUsingWildcardAndDate(String wildcardSearch, String transactionDateBetween) {
+        waits.waitForElementToBeClickableAndClick(linkAnotherTransactionToAlertButton);
+        waits.waitForElementVisibility(noRecordsFoundLabel);
+        searchTransactionId.clear();
+        searchTransactionId.sendKeys(wildcardSearch);
+        fillTransactionDateBetweenIfPresent(transactionDateBetween);
+        clickTxnSubmitButton();
+        chooseFirstCheckbox();
+        getFirstTransactionId();
+        waits.waitForElementToBeClickableAndClick(linkTransactionToCurrentAlertIcon);
+    }
+
+    private void fillTransactionDateBetweenIfPresent(String transactionDateBetween) {
+        if (transactionDateBetween == null || transactionDateBetween.trim().isEmpty()) {
+            return;
+        }
+        By byLabel = By.xpath("//label[normalize-space()='Transaction Date Between']/following::input[1]");
+        WebElement dateInput = null;
+        if (!driver.findElements(byLabel).isEmpty()) {
+            dateInput = driver.findElements(byLabel).get(0);
+        }
+
+        if (dateInput == null) {
+            return;
+        }
+
+        waits.waitForElementToBeClickable(dateInput);
+        dateInput.clear();
+        dateInput.sendKeys(transactionDateBetween);
+        dateInput.sendKeys(Keys.ESCAPE);
+
     }
 
     public void clickLinkEmployeeButton() {
@@ -2124,7 +2227,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void getFirstAvailableCustomerNameInCustomersTab() {
-        waits.waitForElementVisibility(firstAlertEntitiesRow);
+        waits.waitForElementVisibility(firstCustomerEntitiesRow);
         scenarioDataContainer.putValue("customerName", firstCustomerName.getText());
     }
 
@@ -3445,7 +3548,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void selectValueFromCheckNameDropDown(String checkName) {
         waits.waitForElementToBeClickableAndClick(checkNameTextBox);
-        checkNameTextBox.sendKeys(checkName,Keys.ENTER);
+        checkNameTextBox.sendKeys(checkName, Keys.ENTER);
         checkNameTextBox.click();
     }
 
@@ -3517,7 +3620,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                     if (concatenatedText.length() > 0) {
                         concatenatedText.append(" ");
                     }
-                    fullText = String.valueOf(concatenatedText.append(oneMatch.getText().replaceAll("\\s+", " ").replaceAll("\r?\n"," ").trim()));
+                    fullText = String.valueOf(concatenatedText.append(oneMatch.getText().replaceAll("\\s+", " ").replaceAll("\r?\n", " ").trim()));
                     String normalized = Normalizer.normalize(fullText, Normalizer.Form.NFD);
                     fullText = normalized.replaceAll("[\\.…]+$", "").replaceAll("\\p{M}", "");
                 }
@@ -3526,7 +3629,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                     if (concatenatedText.length() > 0) {
                         concatenatedText.append(" ");
                     }
-                    fullText = String.valueOf(concatenatedText.append(element.getText().replaceAll("\\s+", " ").replaceAll("\r?\n"," ").trim()));
+                    fullText = String.valueOf(concatenatedText.append(element.getText().replaceAll("\\s+", " ").replaceAll("\r?\n", " ").trim()));
                     String normalized = Normalizer.normalize(fullText, Normalizer.Form.NFD);
                     fullText = normalized.replaceAll("[\\.…]+$", "").replaceAll("\\p{M}", "");
                 }
@@ -3560,7 +3663,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public String getHeaderValueForTab(String tabName, String headerName) {
-        String modifiedTagName = headerName.trim().toUpperCase().replace(" ","_");
+        String modifiedTagName = headerName.trim().toUpperCase().replace(" ", "_");
         String path = "//div[@class='ab-list-wrapper']//th/div[contains(text(),'" + headerName + "')]//ancestor::thead//following-sibling::tbody//tr[@class='odd']//td[contains(@class,'" + modifiedTagName + "')]";
         waits.waitForElementVisibility(By.xpath(path));
         WebElement value = driver.findElement(By.xpath(path));
@@ -3736,7 +3839,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             throw new RuntimeException("Failed preparing upload file", e);
         }
     }
-
 
 
     public List<String> getAllKeyActionPresent() {
