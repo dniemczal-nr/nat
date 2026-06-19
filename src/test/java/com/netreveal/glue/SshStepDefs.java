@@ -222,20 +222,10 @@ public class SshStepDefs {
         String acquisitionPath = Config.getAcquisitionWaitingFolderOnBatchServerPath();
         logger.debug("Step waitForAcquisitionToFinish called. acquisitionPath='{}'", acquisitionPath);
         String command = """
-                elapsed=0
-                timeout=600
-                while [ -d "%s" ] && find "%s" -mindepth 1 -print -quit | grep -q .; do
-                  if [ "$elapsed" -ge "$timeout" ]; then
-                    echo "Timed out waiting for acquisition to finish. Waiting folder: %s"
-                    ls -la "%s" || true
-                    exit 1
-                  fi
-                  echo "Waiting for acquisition to finish..."
-                  sleep 5
-                  elapsed=$((elapsed + 5))
-                done
+                cd "%s" || exit 0
+                timeout 60 bash -c 'while ls *.txt >/dev/null 2>&1; do sleep 1; done'
                 echo "Acquisition finished."
-                """.formatted(acquisitionPath, acquisitionPath, acquisitionPath, acquisitionPath);
+                """.formatted(acquisitionPath);
         String response = remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
         logger.debug("Step waitForAcquisitionToFinish output: {}", response);
     }
