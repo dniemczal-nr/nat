@@ -75,7 +75,7 @@ Feature: Verify single action workflow for Retro TM alert
       | VSAML-4086 | test_b2bc_aml_a_01  | SAR Required                       | Link to New Case                   | Case Linked                        | false              | false             | true                  | Go to case details, Get next alert, Stay on this alert | Stay on this alert   | B2BC AML Analyst 01 Test            | B2BC AML Analyst 01 Test            |                          | false            | AML - Suspicious Activity B2BC | B2BC             | Medium | true               | false               | true         | Change alert status to Case Linked | Linking alert, User Comment: |
 
 
-  @Outline_RtmSingleF @Amit_123
+  @Outline_RtmSingleF
   Scenario Outline: <Jira Id> Verify Retro Transaction Monitoring alert workflow action "<keyAction>" from status "<fromStatus>" to status "<toStatus>"
     Given I log into NetReveal as "<user>"
     And I am on Main Menu
