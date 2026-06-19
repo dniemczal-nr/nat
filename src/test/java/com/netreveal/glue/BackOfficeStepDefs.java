@@ -1664,7 +1664,7 @@ public class BackOfficeStepDefs {
     }
 
     @When("I select the cdd risk level change alert created for the customer on Customer Details Page")
-    public void iSelectCddAlertCreatedFromCustomerDetailsPage() {
+    public void iSelectCddAlertRiskLevelCreatedFromCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.clickOnCddRiskLevelChangeAlert();
     }
