@@ -939,7 +939,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Closed')]")
     private WebElement closedActionButton;
 
-    @FindBy(xpath = "//span[@id='VISA_B2BC_CDD_CA_Alert_Closed(PendingApproval)_spanicon']")
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[text()='Closed']")
     private WebElement cddClosedActionButton;
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Under Compliance Review')]")
@@ -950,6 +950,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Closed - Issue')]")
     private WebElement cddClosedIssueKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'2nd Review Required')]")
+    private WebElement secondReviewRequired;
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Entity Rejected')]")
     private WebElement entityRejectedKeyActionButton;
@@ -1026,6 +1029,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[text()='Alert Review']")
     private WebElement alertReviewKeyActionButton;
 
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[text()='Alert Review in progress']")
+    private WebElement alertReviewInProgressKeyActionButton;
+
     @FindBy(xpath = "//table[@id='EIM_AuditLog_Results_interactiveListTable']//tbody//tr")
     private List<WebElement> allAuditRows;
 
@@ -1073,6 +1079,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//div[@id='EIM_AlertKeyAction']//div[@class='collapsibleButtonsOuter']//span")
     private List<WebElement> allKeyActionButtons;
+
+    @FindBy(xpath = "//input[@name='SUBJECT_SRC_REF_ID']//parent::b//span")
+    private WebElement customerId;
+
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
@@ -2868,6 +2878,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "Alert Review":
                 keyAction(alertReviewKeyActionButton);
                 break;
+            case "Alert Review In Progress":
+                keyAction(alertReviewInProgressKeyActionButton);
+                break;
             case "2nd Level Review":
                 keyAction(secondLevelReviewActionButton);
                 break;
@@ -2885,6 +2898,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
             case "Closed-Issue":
                 keyAction(cddClosedIssueKeyActionButton);
+                break;
+            case "2nd Review Required":
+                keyAction(secondReviewRequired);
+                break;
+            case "RFI Raised":
+                keyAction(rfiRaisedKeyActionButton);
                 break;
             default:
                 throw new RuntimeException("Action not found" + action);
@@ -3726,8 +3745,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             logger.info("JVM user.dir: {}", System.getProperty("user.dir"));
             logger.info("Uploading file path: {}", uploadPath);
 
-            if (driver instanceof org.openqa.selenium.remote.RemoteWebDriver) {
-                ((org.openqa.selenium.remote.RemoteWebDriver) driver).setFileDetector(new org.openqa.selenium.remote.LocalFileDetector());
+            // Set file detector only for true remote sessions (Grid/Selenoid), not local ChromeDriver
+            if (driver instanceof org.openqa.selenium.remote.RemoteWebDriver
+                    && !(driver instanceof org.openqa.selenium.chrome.ChromeDriver)) {
+                ((org.openqa.selenium.remote.RemoteWebDriver) driver)
+                        .setFileDetector(new org.openqa.selenium.remote.LocalFileDetector());
             }
 
             WebElement dropArea = driver.findElement(dragAreaBy);
@@ -3739,10 +3761,16 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
-
-
     public List<String> getAllKeyActionPresent() {
         return allKeyActionButtons.stream().map(WebElement::getText).collect(Collectors.toList());
+    }
+
+    public String getCustomerIdFromAlertDetailsPage() {
+        return customerId.getText();
+    }
+
+    public void clickOnCustomerIdOnAlertDetailsPage() {
+        customerId.click();
     }
 
 }
