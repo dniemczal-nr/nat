@@ -111,8 +111,8 @@ Feature: Verify single action workflow for Retro TM alert
 
     @Visa_KnownIssue @VSAML-5623
     Examples:
-      | Jira Id    | user               | fromStatus  | keyAction | toStatus | isCommentMandatory | isReasonMandatory | isActionOnSavePresent | availableActions | selectedActionOnSave | assignedTo               |  closedBy | validateClosedOn | typeSubType                    | organizationUnit |
-      | VSAML-4091 | test_b2bc_aml_a_01 | Case Linked | Unlink    | Ready    | false              | false             | false                 |                  |                      | B2BC AML Analyst 01 Test |           | false            | AML - Suspicious Activity B2BC | B2BC             |
+      | Jira Id    | user               | fromStatus  | keyAction | toStatus | isCommentMandatory | isReasonMandatory | isActionOnSavePresent | availableActions | selectedActionOnSave | assignedTo               | closedBy | validateClosedOn | typeSubType                    | organizationUnit |
+      | VSAML-4091 | test_b2bc_aml_a_01 | Case Linked | Unlink    | Ready    | false              | false             | false                 |                  |                      | B2BC AML Analyst 01 Test |          | false            | AML - Suspicious Activity B2BC | B2BC             |
 
 
   @Outline_RtmSingleB
@@ -197,7 +197,7 @@ Feature: Verify single action workflow for Retro TM alert
       | Action       | <keyAction>                        |
       | Performed By | <assignedTo>                       |
       | Comment      | Change alert status to Case Linked |
-    Then I assert that below values are present on alert audit log row "2" if "true"
+    And I assert that below values are present on alert audit log row "2" if "true"
       | fieldName    | expectedValue                |
       | From Status  | <fromStatus>                 |
       | To Status    | <fromStatus>                 |
@@ -214,9 +214,16 @@ Feature: Verify single action workflow for Retro TM alert
   @Outline_RtmSingleD
   Scenario Outline: <Jira Id> Verify Retro Transaction Monitoring alert workflow action "<keyAction>" from status "<fromStatus>" to status "<toStatus>"
     Given I log into NetReveal as "<user>"
+    And I create a manual alert for RTM if "true"
+      | field             | value              |
+      | Type/Sub-Type     | <typeSubType>      |
+      | Description       | Manual Alert       |
+      | Organization Unit | <organizationUnit> |
+      | Score             | 100                |
+      | Due Date          | default            |
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
-    And I create a new RTM case with following data if "<isCaseCreationReqd>" and save:
+    And I create a new RTM case with following data if "true" and save:
       | field             | value                         |
       | Case Name Prefix  | ManualCase                    |
       | Type/Sub-Type     | <typeSubType>                 |
@@ -230,30 +237,39 @@ Feature: Verify single action workflow for Retro TM alert
       | field             | value              |
       | Type/Sub-Type     | <typeSubType>      |
       | Organization Unit | <organizationUnit> |
-      | Alert Source      | SM                 |
+      | Alert Source      | MANUAL             |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I change "1" alerts from status "Ready" to status "SAR Required" if pre-requisite is "<preReq>" and logged in user "<user>"
     And I filter the results by "Status" column with "<fromStatus>" value
     And I Open the first non locked alert with status "<fromStatus>" on All Alerts Page
     When I select key action "<keyAction>" on 'AML - Suspicious Activity B2BC' Alert Details Page
-    And I verify the mandate for comment is "<isCommentMandatory>" and reason is "<isReasonMandatory>"
-    And I verify that 'Action on Save' is "<isActionOnSavePresent>", validate available actions "<availableActions>" and select "<selectedActionOnSave>"
+    And I verify the mandate for comment is "false" and reason is "false"
+    And I verify that 'Action on Save' is "true", validate available actions "Go to case details, Get next alert, Stay on this alert" and select "Stay on this alert"
     And I validate reason is not empty, fill the comment if mandatory and click on save button
     Then I validate workflow action completion message is displayed
-    Then I validate on alert details - alert status is "<toStatus>", assigned to is "<assignedTo>", closed by is "<closedBy>"
-    And I validate Closed On timestamp in GMT if "<validateClosedOn>" is true
+    Then I validate on alert details - alert status is "<toStatus>", assigned to is "<assignedTo>", closed by is ""
+    And I validate Closed On timestamp in GMT if "false" is true
     And I click on Audit button on Alert Details Page
     And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
-    Then I assert that below fields value are present on Alert Audit Log page
-      | fieldName   | expectedValue |
-      | From Status | <fromStatus>  |
-      | To Status   | <toStatus>    |
-      | Action      | <keyAction>   |
+    Then I assert that below values are present on alert audit log row "1" if "true"
+      | fieldName    | expectedValue                      |
+      | From Status  | <fromStatus>                       |
+      | To Status    | <toStatus>                         |
+      | Action       | <keyAction>                        |
+      | Performed By | <assignedTo>                       |
+      | Comment      | Change alert status to Case Linked |
+    And I assert that below values are present on alert audit log row "2" if "true"
+      | fieldName    | expectedValue                |
+      | From Status  | <fromStatus>                 |
+      | To Status    | <fromStatus>                 |
+      | Action       | <keyAction>                  |
+      | Performed By | <assignedTo>                 |
+      | Comment      | Linking alert, User Comment: |
 
     Examples:
-      | Jira Id    | user               | fromStatus   | keyAction            | toStatus    | isCommentMandatory | isReasonMandatory | isActionOnSavePresent | availableActions                                       | selectedActionOnSave | assignedTo               | closedBy | validateClosedOn | typeSubType                    | organizationUnit | preReq | isCaseCreationReqd | risk   |
-      | VSAML-4089 | test_b2bc_aml_a_01 | Ready        | Link to Current Case | Case Linked | false              | false             | true                  | Go to case details, Get next alert, Stay on this alert | Stay on this alert   | B2BC AML Analyst 01 Test |          | false            | AML - Suspicious Activity B2BC | B2BC             | false  | true               | Medium |
-      | VSAML-4090 | test_b2bc_aml_m_01 | SAR Required | Link to Current Case | Case Linked | false              | false             | true                  | Go to case details, Get next alert, Stay on this alert | Stay on this alert   | B2BC AML Manager 01 Test |          | false            | AML - Suspicious Activity B2BC | B2BC             | true   | true               | Low    |
+      | Jira Id    | user               | fromStatus   | keyAction            | toStatus    | assignedTo               | typeSubType                    | organizationUnit | preReq | risk   |
+      | VSAML-4089 | test_b2bc_aml_a_01 | Ready        | Link to Current Case | Case Linked | B2BC AML Analyst 01 Test | AML - Suspicious Activity B2BC | B2BC             | false  | Medium |
+      | VSAML-4090 | test_b2bc_aml_m_01 | SAR Required | Link to Current Case | Case Linked | B2BC AML Manager 01 Test | AML - Suspicious Activity B2BC | B2BC             | true   | Low    |
 
 
   @Outline_RtmSingleE @Visa_Smoke
