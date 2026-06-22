@@ -84,6 +84,18 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//input[contains(@id,'SNB_WLM_MyAlertsSearch__SNB_WLM_Unique_Message_Reference')]")
     private WebElement uniqueMessageReferenceInput;
 
+    @FindBy(xpath = "//input[contains(@id,'SNB_WLM_MyAlertsSearch__SNB_WLM_CustomerIdSearch')]")
+    private WebElement customerIdInput;
+
+    @FindBy(xpath = "//input[contains(@id,'SNB_WLM_MyAlertsSearch__SNB_WLM_ReceiverID')]")
+    private WebElement receiverIdInput;
+
+    @FindBy(xpath = "//input[contains(@id,'SNB_WLM_MyAlertsSearch__SNB_WLM_TransactionCode')]")
+    private WebElement transactionCodeInput;
+
+    @FindBy(xpath = "//input[contains(@id,'SNB_WLM_MyAlertsSearch__SNB_WLM_TransactionType')]")
+    private WebElement transactionTypeInput;
+
 
 
 
@@ -1115,6 +1127,10 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         fieldActions.put("Value Date", v -> setTextField(valueDate, v));
         fieldActions.put("Priority?", v -> utils.chooseValueFromSelectDropdown(priorityField, v));
         fieldActions.put("BPS Flag", v -> utils.chooseValueFromSelectDropdown(bpsFlag, v));
+        fieldActions.put("Customer ID", v -> setTextField(customerIdInput, v));
+        fieldActions.put("Receiver ID", v -> setTextField(receiverIdInput, v));
+        fieldActions.put("Transaction Code", v -> setTextField(transactionCodeInput, v));
+        fieldActions.put("Transaction Type", v -> setTextField(transactionTypeInput, v));
 
         for (Map.Entry<String, String> entry : criteria.entrySet()) {
             String field = entry.getKey();
