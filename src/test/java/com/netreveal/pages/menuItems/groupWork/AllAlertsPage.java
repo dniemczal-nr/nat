@@ -395,6 +395,21 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[@id='SNB_WLM_AlertsSearch__SNB_WLM_Unique_Message_Reference']")
     private WebElement uniqueMessageReferenceInput;
 
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__WLM_AlertsSearch_SubjectID')]")
+    private WebElement mainCustomerIdInput;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_CustomerIdSearch')]")
+    private WebElement customerIdInput;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_ReceiverID')]")
+    private WebElement receiverIdInput;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_TransactionCode')]")
+    private WebElement transactionCodeInput;
+
+    @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_TransactionType')]")
+    private WebElement transactionTypeInput;
+
     @FindBy(xpath = "//input[contains(@id, 'SNB_WLM_AlertsSearch__SNB_WLM_Receiver_Account')]")
     private WebElement receiverAccountNumberIban;
 
@@ -893,6 +908,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         fieldActions.put("Transaction Message ID", v -> setTextField(transactionMessageIdInput, v));
         fieldActions.put("Transaction End to End ID", v -> setTextField(transactionEndToEndIdInput, v));
         fieldActions.put("Transaction Instruction ID", v -> setTextField(transactionInstructionIdInput, v));
+        fieldActions.put("Customer ID", v -> setTextField(customerIdInput, v));
+        fieldActions.put("Main Customer ID", v -> setTextField(mainCustomerIdInput, v));
+        fieldActions.put("Receiver ID", v -> setTextField(receiverIdInput, v));
+        fieldActions.put("Transaction Code", v -> setTextField(transactionCodeInput, v));
+        fieldActions.put("Transaction Type", v -> setTextField(transactionTypeInput, v));
 
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
