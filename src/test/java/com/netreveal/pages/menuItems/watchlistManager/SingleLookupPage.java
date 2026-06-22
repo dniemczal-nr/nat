@@ -30,7 +30,7 @@ public class SingleLookupPage extends CommonNetRevealPage<SingleLookupPage> {
     @FindBy(xpath = "//div[contains(@class, 'dialog ui-corner')]")
     private WebElement listOfAlertsPopup;
 
-    @FindBy(xpath = "//select[contains(@id, 'SingleLookup_DataSources__DS')]")
+    @FindBy(xpath = "//select[contains(@id, 'SingleLookup_DataSources_SORTABLE__DS')]")
     private WebElement dataSourceDropdown;
 
     @FindBy(xpath = "//a[@id = 'Change']")
