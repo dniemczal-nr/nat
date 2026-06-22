@@ -8,12 +8,13 @@ Feature: 91 Single Lookup Screen Feature
     Given I open NetReveal Environment
 
   @91-3
-  @Positive
-  @SingleLookup
+    @Positive
+    @SingleLookup
   Scenario Outline: Verify that detection checks where alerts are generated and displayed at the top
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Single Lookup"
+    And I change Processing Group to "<Processing Group>" on Single Lookup screen
     And I change Data Source to "<Data Source>" on Single Lookup screen
     And I enter following values to datasource fields on Single Lookup screen: "<Fields:Values>"
     And I process values with storing alerts on Single Lookup screen
@@ -28,8 +29,8 @@ Feature: 91 Single Lookup Screen Feature
     @Sanity95_WLM
     @Sanity95
     Examples:
-      | Data Source | Fields:Values                                                |
-      | SWIFT_MX    | organisation:Nordea Bank Denmark,creditor_name:ROBERT MUGABE |
+      | Processing Group     | Data Source | Fields:Values                                                |
+      | WLM Processing Group | SWIFT_MX    | organisation:Nordea Bank Denmark,creditor_name:ROBERT MUGABE |
 
     @EBE000320-2883
     Examples:

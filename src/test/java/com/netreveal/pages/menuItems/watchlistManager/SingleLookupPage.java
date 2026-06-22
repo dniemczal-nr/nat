@@ -33,6 +33,9 @@ public class SingleLookupPage extends CommonNetRevealPage<SingleLookupPage> {
     @FindBy(xpath = "//select[contains(@id, 'SingleLookup_DataSources_SORTABLE__DS')]")
     private WebElement dataSourceDropdown;
 
+    @FindBy(xpath = "//select[contains(@id, 'SingleLookup_DataSources_SORTABLE__PG')]")
+    private WebElement processingGroupDropdown;
+
     @FindBy(xpath = "//a[@id = 'Change']")
     private WebElement changeButton;
 
@@ -85,6 +88,11 @@ public class SingleLookupPage extends CommonNetRevealPage<SingleLookupPage> {
         waits.waitForElementToBeClickable(dataSourceDropdown);
         utils.selectElementByVisibleText(dataSourceDropdown, dataSourceName);
         waits.waitForElementToBeClickableAndClick(changeDataSourceButton);
+    }
+
+    public void changeProcessingGroupTo(String dataSourceName) {
+        waits.waitForElementToBeClickable(processingGroupDropdown);
+        utils.selectElementByVisibleText(processingGroupDropdown, dataSourceName);
     }
 
     public void insertValuesIntoDataSourceFields(String dataSourceField, String fieldValue) {

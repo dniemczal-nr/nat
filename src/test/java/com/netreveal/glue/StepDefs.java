@@ -4788,6 +4788,13 @@ public class StepDefs {
         singleLookupPage.changeDataSourceTo(dataSource);
     }
 
+
+    @When("^I change Processing Group to \"(.*)\" on Single Lookup screen$")
+    public void iChangeProcessingGroupToOnSingleLookupScreen(String processingGroup) {
+        singleLookupPage = SingleLookupPage.initSingleLookupPage();
+        singleLookupPage.changeProcessingGroupTo(processingGroup);
+    }
+
     @When("^I provide following values to Datasource fields section on Single Lookup screen$")
     public void iProvideFollowingValuesToDatasourceFieldsSectionOnSingleLookupScreen(DataTable dataTable) {
         Map<String, String> dataSourceFields = dataTable.asMap(String.class, String.class);
