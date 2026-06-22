@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@Visa_Regression @Visa_WFA_EIM @Visa_WFA_SINGLE @Visa_EIM @Visa_EIM_Alert_SingleAction @Visa_Workflows
+@Visa_Regression @Visa_WFA_EIM @Visa_WFA_SINGLE @Visa_EIM @Visa_EIM_Alert_SingleAction @Visa_Workflows @RunThis
 Feature: Verify single action workflow for EIM alert
 
   Background:
@@ -15,7 +15,7 @@ Feature: Verify single action workflow for EIM alert
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
       | field             | value              |
-      | Date From         | 01/05/2026         |
+      | Date From         | 01/02/2014         |
       | Type/Sub-Type     | <typeSubType>      |
       | Organization Unit | <organizationUnit> |
       | Alert Source      | SM                 |
@@ -24,7 +24,6 @@ Feature: Verify single action workflow for EIM alert
     Examples:
       | Jira Id    | fromStatus | typeSubType                    | organizationUnit |
       | VSAML-4740 | Ready      | AML - Suspicious Activity B2BC | B2BC             |
-
 
   @Outline_EIMSingleK
   Scenario Outline: <Jira Id> Verify user can assign AML B2BC alert from Key Actions using wildcard user search
@@ -35,10 +34,10 @@ Feature: Verify single action workflow for EIM alert
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
       | field             | value              |
-      | Date From         | 01/06/2026         |
+      | Date From         | TODAY              |
       | Type/Sub-Type     | <typeSubType>      |
       | Organization Unit | <organizationUnit> |
-      | Alert Source      | SM                 |
+      | Alert Source      | MANUAL             |
     And I filter the results by "Status" column with "<fromStatus>" value
     And I select the first available alert on All Alerts Page
     When I select key action "Assign" on 'AML - Suspicious Activity B2BC' Alert Details Page
@@ -59,10 +58,10 @@ Feature: Verify single action workflow for EIM alert
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
       | field             | value              |
-      | Date From         | 01/05/2026         |
+      | Date From         | TODAY              |
       | Type/Sub-Type     | <typeSubType>      |
       | Organization Unit | <organizationUnit> |
-      | Alert Source      | SM                 |
+      | Alert Source      | MANUAL             |
     And I filter the results by "Status" column with "<fromStatus>" value
     And I select the first available alert on All Alerts Page
     And I Navigate to content tab and then to attached files subtab on Alert Details Page
@@ -82,14 +81,15 @@ Feature: Verify single action workflow for EIM alert
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
       | field             | value              |
-      | Date From         | 01/05/2026         |
+      | Date From         | TODAY              |
       | Type/Sub-Type     | <typeSubType>      |
       | Organization Unit | <organizationUnit> |
-      | Alert Source      | SM                 |
+      | Alert Source      | MANUAL             |
     And I filter the results by "Status" column with "<fromStatus>" value
     And I select the first available alert on All Alerts Page
     And I Navigate to content tab and then to attached files subtab on Alert Details Page
     And I delete first attached document using trash icon on Alert Details Page
+    Then I assert that remembered document is deleted on Alert Details Page
 
     Examples:
       | Jira Id    | user               | fromStatus | typeSubType                    | organizationUnit |
@@ -104,10 +104,10 @@ Feature: Verify single action workflow for EIM alert
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
       | field             | value              |
-      | Date From         | 01/06/2026         |
+      | Date From         | TODAY              |
       | Type/Sub-Type     | <typeSubType>      |
       | Organization Unit | <organizationUnit> |
-      | Alert Source      | SM                 |
+      | Alert Source      | MANUAL             |
     And I filter the results by "Status" column with "<fromStatus>" value
     And I select the first available alert on All Alerts Page
     And I navigate to "Subjects" tab on Alert Details Page
@@ -127,10 +127,10 @@ Feature: Verify single action workflow for EIM alert
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
       | field             | value              |
-      | Date From         | 01/05/2026         |
+      | Date From         | TODAY              |
       | Type/Sub-Type     | <typeSubType>      |
       | Organization Unit | <organizationUnit> |
-      | Alert Source      | SM                 |
+      | Alert Source      | MANUAL             |
     And I filter the results by "Status" column with "<fromStatus>" value
     And I select the first available alert on All Alerts Page
     And I navigate to "Subjects" tab on Alert Details Page
@@ -152,10 +152,10 @@ Feature: Verify single action workflow for EIM alert
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
       | field             | value              |
-      | Date From         | 01/05/2026         |
+      | Date From         | TODAY              |
       | Type/Sub-Type     | <typeSubType>      |
       | Organization Unit | <organizationUnit> |
-      | Alert Source      | SM                 |
+      | Alert Source      | MANUAL             |
     And I filter the results by "Status" column with "<fromStatus>" value
     And I select the first available alert on All Alerts Page
     And I navigate to "Entities" tab on Alert Details Page
@@ -180,10 +180,10 @@ Feature: Verify single action workflow for EIM alert
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
       | field             | value              |
-      | Date From         | 01/05/2026         |
+      | Date From         | TODAY              |
       | Type/Sub-Type     | <typeSubType>      |
       | Organization Unit | <organizationUnit> |
-      | Alert Source      | SM                 |
+      | Alert Source      | MANUAL             |
     And I filter the results by "Status" column with "<fromStatus>" value
     And I select the first available alert on All Alerts Page
     And I navigate to "Entities" tab on Alert Details Page
@@ -209,10 +209,10 @@ Feature: Verify single action workflow for EIM alert
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
       | field             | value              |
-      | Date From         | 01/05/2026         |
+      | Date From         | TODAY              |
       | Type/Sub-Type     | <typeSubType>      |
       | Organization Unit | <organizationUnit> |
-      | Alert Source      | SM                 |
+      | Alert Source      | MANUAL             |
     And I filter the results by "Status" column with "<fromStatus>" value
     And I select the first available alert on All Alerts Page
     And I navigate to "Entities" tab on Alert Details Page
@@ -233,10 +233,10 @@ Feature: Verify single action workflow for EIM alert
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
       | field             | value              |
-      | Date From         | 01/05/2026         |
+      | Date From         | TODAY              |
       | Type/Sub-Type     | <typeSubType>      |
       | Organization Unit | <organizationUnit> |
-      | Alert Source      | SM                 |
+      | Alert Source      | MANUAL             |
     And I filter the results by "Status" column with "<fromStatus>" value
     And I select the first available alert on All Alerts Page
     And I navigate to "Entities" tab on Alert Details Page
@@ -258,10 +258,10 @@ Feature: Verify single action workflow for EIM alert
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
       | field             | value              |
-      | Date From         | 01/05/2026         |
+      | Date From         | TODAY              |
       | Type/Sub-Type     | <typeSubType>      |
       | Organization Unit | <organizationUnit> |
-      | Alert Source      | SM                 |
+      | Alert Source      | MANUAL             |
     And I filter the results by "Status" column with "<fromStatus>" value
     And I select the first available alert on All Alerts Page
     And I navigate to "Content" tab on Alert Details Page

@@ -3845,4 +3845,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return allKeyActionButtons.stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
+    public void clickOnAlertManagementTabPageIfAvailable() {
+        try {
+            waits.waitForElementToBeClickableAndClick(alertManagementTabPage);
+        } catch (org.openqa.selenium.NoSuchElementException
+                 | org.openqa.selenium.TimeoutException
+                 | org.openqa.selenium.StaleElementReferenceException e) {
+            // Alert Management tab is not available for manual alerts- continue execution
+        }
+    }
+
 }
