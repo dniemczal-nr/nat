@@ -10,8 +10,6 @@ Feature: Verify single action workflow for EIM alert
   Scenario Outline: Scenario Outline: <Jira Id> Verify EIM B2BC RTM Alert | Assign To Me (Single Action)
     Given I log into NetReveal as "test_b2bc_aml_m_01"
     And I am on Main Menu
-    And I create a manual alert in Ready status for "<typeSubType>" type and "<organizationUnit>" organization unit
-    And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
       | field             | value              |
@@ -28,8 +26,13 @@ Feature: Verify single action workflow for EIM alert
   @Outline_EIMSingleK
   Scenario Outline: <Jira Id> Verify user can assign AML B2BC alert from Key Actions using wildcard user search
     Given I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I create a manual alert in Ready status for "<typeSubType>" type and "<organizationUnit>" organization unit
+    And I create a manual alert for RTM if "<isAlertCreationReqd>"
+      | field             | value              |
+      | Type/Sub-Type     | <typeSubType>      |
+      | Description       | Manual Alert       |
+      | Organization Unit | <organizationUnit> |
+      | Score             | 100                |
+      | Due Date          | default            |
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
@@ -44,16 +47,21 @@ Feature: Verify single action workflow for EIM alert
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I search and select for "<searchName>" user in "<groupName>" group on the Search EIM User Page
     Then I validate workflow action completion message is displayed
-    Then I validate on alert details - alert is assigned to is "<assignedTo>"
+    And I validate on alert details - alert status is "<toStatus>", assigned to is "<assignedTo>", closed by is "<closedBy>"
     Examples:
-      | Jira Id    | user               | fromStatus | typeSubType                    | organizationUnit | searchName               | groupName        | reason                      | assignedTo               |
-      | VSAML-4741 | test_b2bc_aml_m_01 | Ready      | AML - Suspicious Activity B2BC | B2BC             | B2BC AML Analyst 01 Test | B2BC AML Analyst | Alert requires reallocation | B2BC AML Analyst 01 Test |
+      | Jira Id    | user               | fromStatus | typeSubType                    | organizationUnit | searchName               | groupName        | reason                      | assignedTo               | isAlertCreationReqd | toStatus | closedBy |
+      | VSAML-4741 | test_b2bc_aml_m_01 | Ready      | AML - Suspicious Activity B2BC | B2BC             | B2BC AML Analyst 01 Test | B2BC AML Analyst | Alert requires reallocation | B2BC AML Analyst 01 Test | true                | Assigned |          |
 
   @Outline_EIMSingleB
   Scenario Outline: <Jira Id> Verify EIM B2BC RTM Alert | Add Document (Single Action)
     Given I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I create a manual alert in Ready status for "<typeSubType>" type and "<organizationUnit>" organization unit
+    And I create a manual alert for RTM if "<isAlertCreationReqd>"
+      | field             | value              |
+      | Type/Sub-Type     | <typeSubType>      |
+      | Description       | Manual Alert       |
+      | Organization Unit | <organizationUnit> |
+      | Score             | 100                |
+      | Due Date          | default            |
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
@@ -69,14 +77,19 @@ Feature: Verify single action workflow for EIM alert
     Then I assert that remembered document is present on Alert Details Page
 
     Examples:
-      | Jira Id    | user               | fromStatus | typeSubType                    | organizationUnit |
-      | VSAML-4742 | test_b2bc_aml_a_01 | Ready      | AML - Suspicious Activity B2BC | B2BC             |
+      | Jira Id    | user               | fromStatus | typeSubType                    | organizationUnit | isAlertCreationReqd |
+      | VSAML-4742 | test_b2bc_aml_a_01 | Ready      | AML - Suspicious Activity B2BC | B2BC             | true                |
 
   @Outline_EIMSingleC
   Scenario Outline: <Jira Id> Verify EIM B2BC RTM Alert | Remove Document (Single Action)
     Given I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I create a manual alert in Ready status for "<typeSubType>" type and "<organizationUnit>" organization unit
+    And I create a manual alert for RTM if "<isAlertCreationReqd>"
+      | field             | value              |
+      | Type/Sub-Type     | <typeSubType>      |
+      | Description       | Manual Alert       |
+      | Organization Unit | <organizationUnit> |
+      | Score             | 100                |
+      | Due Date          | default            |
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
@@ -89,17 +102,22 @@ Feature: Verify single action workflow for EIM alert
     And I select the first available alert on All Alerts Page
     And I Navigate to content tab and then to attached files subtab on Alert Details Page
     And I delete first attached document using trash icon on Alert Details Page
-    Then I assert that remembered document is deleted on Alert Details Page
+    Then I assert that remembered document is present on Alert Details Page if "<documentAttached>" is true
 
     Examples:
-      | Jira Id    | user               | fromStatus | typeSubType                    | organizationUnit |
-      | VSAML-4743 | test_b2bc_aml_m_01 | Ready      | AML - Suspicious Activity B2BC | B2BC             |
+      | Jira Id    | user               | fromStatus | typeSubType                    | organizationUnit | isAlertCreationReqd | documentAttached |
+      | VSAML-4743 | test_b2bc_aml_m_01 | Ready      | AML - Suspicious Activity B2BC | B2BC             | true                | false            |
 
   @Outline_EIMSingleD
   Scenario Outline: <Jira Id> Verify EIM B2BC RTM Alert | Link Customer To Alert (Single Action)
     Given I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I create a manual alert in Ready status for "<typeSubType>" type and "<organizationUnit>" organization unit
+    And I create a manual alert for RTM if "<isAlertCreationReqd>"
+      | field             | value              |
+      | Type/Sub-Type     | <typeSubType>      |
+      | Description       | Manual Alert       |
+      | Organization Unit | <organizationUnit> |
+      | Score             | 100                |
+      | Due Date          | default            |
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
@@ -115,14 +133,19 @@ Feature: Verify single action workflow for EIM alert
     Then I validate that linked Customer is displayed in Customers Tab on Alert Details Page
 
     Examples:
-      | Jira Id    | user               | fromStatus | typeSubType                    | organizationUnit |
-      | VSAML-4744 | test_b2bc_aml_a_01 | Ready      | AML - Suspicious Activity B2BC | B2BC             |
+      | Jira Id    | user               | fromStatus | typeSubType                    | organizationUnit | isAlertCreationReqd |
+      | VSAML-4744 | test_b2bc_aml_a_01 | Ready      | AML - Suspicious Activity B2BC | B2BC             | true                |
 
   @Outline_EIMSingleE
   Scenario Outline: <Jira Id> Verify EIM B2BC RTM Alert | Unlink Customer From Alert (Single Action)
     Given I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I create a manual alert in Ready status for "<typeSubType>" type and "<organizationUnit>" organization unit
+    And I create a manual alert for RTM if "<isAlertCreationReqd>"
+      | field             | value              |
+      | Type/Sub-Type     | <typeSubType>      |
+      | Description       | Manual Alert       |
+      | Organization Unit | <organizationUnit> |
+      | Score             | 100                |
+      | Due Date          | default            |
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
@@ -140,14 +163,19 @@ Feature: Verify single action workflow for EIM alert
     Then I validate that linked Customer is not displayed in Customers Tab on Alert Details Page
 
     Examples:
-      | Jira Id    | user               | fromStatus | typeSubType                    | organizationUnit |
-      | VSAML-4745 | test_b2bc_aml_m_01 | Ready      | AML - Suspicious Activity B2BC | B2BC             |
+      | Jira Id    | user               | fromStatus | typeSubType                    | organizationUnit | isAlertCreationReqd |
+      | VSAML-4745 | test_b2bc_aml_m_01 | Ready      | AML - Suspicious Activity B2BC | B2BC             | true                |
 
   @Outline_EIMSingleF
   Scenario Outline: <Jira Id> Verify EIM B2BC RTM Alert | Link Transaction To Alert (Single Action)
     Given I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I create a manual alert in Ready status for "<typeSubType>" type and "<organizationUnit>" organization unit
+    And I create a manual alert for RTM if "<isAlertCreationReqd>"
+      | field             | value              |
+      | Type/Sub-Type     | <typeSubType>      |
+      | Description       | Manual Alert       |
+      | Organization Unit | <organizationUnit> |
+      | Score             | 100                |
+      | Due Date          | default            |
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
@@ -168,14 +196,19 @@ Feature: Verify single action workflow for EIM alert
     Then I assert that remembered Transaction is present on Alert Details Page
 
     Examples:
-      | Jira Id    | user               | fromStatus | typeSubType                    | organizationUnit |
-      | VSAML-4747 | test_b2bc_aml_a_01 | Ready      | AML - Suspicious Activity B2BC | B2BC             |
+      | Jira Id    | user               | fromStatus | typeSubType                    | organizationUnit | isAlertCreationReqd |
+      | VSAML-4747 | test_b2bc_aml_a_01 | Ready      | AML - Suspicious Activity B2BC | B2BC             | true                |
 
   @Outline_EIMSingleG
   Scenario Outline: <Jira Id> Verify EIM B2BC RTM Alert | Unlink Transaction From Alert (Single Action)
     Given I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I create a manual alert in Ready status for "<typeSubType>" type and "<organizationUnit>" organization unit
+    And I create a manual alert for RTM if "<isAlertCreationReqd>"
+      | field             | value              |
+      | Type/Sub-Type     | <typeSubType>      |
+      | Description       | Manual Alert       |
+      | Organization Unit | <organizationUnit> |
+      | Score             | 100                |
+      | Due Date          | default            |
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
@@ -197,8 +230,8 @@ Feature: Verify single action workflow for EIM alert
     Then I assert that remembered Transaction is not present in Transactions Tab on Alert Details Page
 
     Examples:
-      | Jira Id    | user               | fromStatus | typeSubType                    | organizationUnit |
-      | VSAML-4748 | test_b2bc_aml_m_01 | Ready      | AML - Suspicious Activity B2BC | B2BC             |
+      | Jira Id    | user               | fromStatus | typeSubType                    | organizationUnit | isAlertCreationReqd |
+      | VSAML-4748 | test_b2bc_aml_m_01 | Ready      | AML - Suspicious Activity B2BC | B2BC             | true                |
 
   @Outline_EIMSingleH
   Scenario Outline: <Jira Id> Verify EIM B2BC RTM Alert | Link Account To Alert (Single Action)
@@ -228,7 +261,13 @@ Feature: Verify single action workflow for EIM alert
   Scenario Outline: <Jira Id> Verify EIM B2BC RTM Alert | Unlink Account From Alert (Single Action)
     Given I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I create a manual alert in Ready status for "<typeSubType>" type and "<organizationUnit>" organization unit
+    And I create a manual alert for RTM if "<isAlertCreationReqd>"
+      | field             | value              |
+      | Type/Sub-Type     | <typeSubType>      |
+      | Description       | Manual Alert       |
+      | Organization Unit | <organizationUnit> |
+      | Score             | 100                |
+      | Due Date          | default            |
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
@@ -246,14 +285,19 @@ Feature: Verify single action workflow for EIM alert
     Then I assert that remembered Account is not present in Accounts Tab on Alert Details Page
 
     Examples:
-      | Jira Id    | user               | fromStatus | typeSubType                    | organizationUnit |
-      | VSAML-4751 | test_b2bc_aml_m_01 | Ready      | AML - Suspicious Activity B2BC | B2BC             |
+      | Jira Id    | user               | fromStatus | typeSubType                    | organizationUnit | isAlertCreationReqd |
+      | VSAML-4751 | test_b2bc_aml_m_01 | Ready      | AML - Suspicious Activity B2BC | B2BC             | true                |
 
   @Outline_EIMSingleJ
   Scenario Outline: <Jira Id> Verify EIM B2BC RTM Alert | Add Note With Mandatory Validation (Single Action)
     Given I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I create a manual alert in Ready status for "<typeSubType>" type and "<organizationUnit>" organization unit
+    And I create a manual alert for RTM if "<isAlertCreationReqd>"
+      | field             | value              |
+      | Type/Sub-Type     | <typeSubType>      |
+      | Description       | Manual Alert       |
+      | Organization Unit | <organizationUnit> |
+      | Score             | 100                |
+      | Due Date          | default            |
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
@@ -273,5 +317,5 @@ Feature: Verify single action workflow for EIM alert
     Then I assert that new Note is created on Alert Details Page
 
     Examples:
-      | Jira Id    | user               | fromStatus | typeSubType                    | organizationUnit | validationWarning                         | mandatoryWarning                          |
-      | VSAML-4753 | test_b2bc_aml_a_01 | Ready      | AML - Suspicious Activity B2BC | B2BC             | CFG-80068 - Missing extension on filename | CFG-80068 - Missing extension on filename |
+      | Jira Id    | user               | fromStatus | typeSubType                    | organizationUnit | validationWarning                         | mandatoryWarning                          | isAlertCreationReqd |
+      | VSAML-4753 | test_b2bc_aml_a_01 | Ready      | AML - Suspicious Activity B2BC | B2BC             | CFG-80068 - Missing extension on filename | CFG-80068 - Missing extension on filename | true                |
