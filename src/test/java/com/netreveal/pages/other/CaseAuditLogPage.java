@@ -101,6 +101,9 @@ public class CaseAuditLogPage extends CommonNetRevealPage<CaseAuditLogPage> {
         for (Map<String, String> entry : data) {
             String fieldName = entry.get("fieldName");
             String expectedValue = entry.get("expectedValue");
+            if (expectedValue == null || expectedValue.equalsIgnoreCase("null")) {
+                expectedValue = "";
+            }
             String actualValue = getCellValue(rowLoc, fieldName);
             softAssert.assertEquals(actualValue, expectedValue, "Mismatched " + fieldName + ". Expected: " + expectedValue + ", but was: " + actualValue);
         }

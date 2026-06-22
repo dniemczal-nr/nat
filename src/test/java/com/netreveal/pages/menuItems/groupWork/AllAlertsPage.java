@@ -1690,7 +1690,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void openFirstNotLockedAlertId(String status) {
         String path = "(//tr[.//td[contains(@class,'STATUS') and normalize-space(.)='" + status + "'] and .//td[contains(@class,'ROW_LOCK') and not(img)]]/td[contains(@class,'ALERT_ID')]/a)[1]";
-        System.out.println(path);
+        // System.out.println(path);
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
