@@ -83,7 +83,7 @@ Feature: 141 CSS Workflow Sanity actions
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    When I switch to CSS Watchlist Manager view on All Alerts page
+    And I switch All Alerts screen view to "CSS Watchlist Manager"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
       | Alert ID               | WCB%            |
@@ -136,7 +136,7 @@ Feature: 141 CSS Workflow Sanity actions
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    When I switch to CSS Watchlist Manager view on All Alerts page
+    And I switch All Alerts screen view to "CSS Watchlist Manager"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
       | Alert ID               | WCB%            |
@@ -232,7 +232,7 @@ Feature: 141 CSS Workflow Sanity actions
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    When I switch to CSS Watchlist Manager view on All Alerts page
+    And I switch All Alerts screen view to "CSS Watchlist Manager"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
       | Created Between (From) | 01/01/2023      |
@@ -284,7 +284,7 @@ Feature: 141 CSS Workflow Sanity actions
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    When I switch to CSS Watchlist Manager view on All Alerts page
+    And I switch All Alerts screen view to "CSS Watchlist Manager"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
       | Created Between (From) | 01/01/2023      |
@@ -336,7 +336,7 @@ Feature: 141 CSS Workflow Sanity actions
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    When I switch to CSS Watchlist Manager view on All Alerts page
+    And I switch All Alerts screen view to "CSS Watchlist Manager"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
       | Created Between (From) | 01/01/2023      |
