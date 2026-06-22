@@ -80,6 +80,7 @@ Background:
         Then I assert that the alert workflow status is "L1 Review Requested" on the WLM SEPA RT Alert Details screen
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
+        And I switch All Alerts screen view to "Watch List Manager"
         And I provide and submit a search criteria on All Alerts screen:
             | field                  | value                  |
             | Created Between (From) | 01/01/2018             |
