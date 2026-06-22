@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@Visa_Regression @Visa_WFA_EIM @Visa_WFA_SINGLE @Visa_EIM @Visa_EIM_Alert_SingleAction @Visa_Workflows @RunThis
+@Visa_Regression @Visa_WFA_EIM @Visa_WFA_SINGLE @Visa_EIM @Visa_EIM_Alert_SingleAction @Visa_Workflow
 Feature: Verify single action workflow for EIM alert
 
   Background:
@@ -49,8 +49,8 @@ Feature: Verify single action workflow for EIM alert
     Then I validate workflow action completion message is displayed
     And I validate on alert details - alert status is "<toStatus>", assigned to is "<assignedTo>", closed by is "<closedBy>"
     Examples:
-      | Jira Id    | user               | fromStatus | typeSubType                    | organizationUnit | searchName               | groupName        | reason                      | assignedTo               | isAlertCreationReqd | toStatus | closedBy |
-      | VSAML-4741 | test_b2bc_aml_m_01 | Ready      | AML - Suspicious Activity B2BC | B2BC             | B2BC AML Analyst 01 Test | B2BC AML Analyst | Alert requires reallocation | B2BC AML Analyst 01 Test | true                | Assigned |          |
+      | Jira Id    | user               | fromStatus | toStatus | typeSubType                    | organizationUnit | searchName               | groupName        | reason                      | assignedTo               | isAlertCreationReqd | toStatus | closedBy |
+      | VSAML-4741 | test_b2bc_aml_m_01 | Ready      | Ready    | AML - Suspicious Activity B2BC | B2BC             | B2BC AML Analyst 01 Test | B2BC AML Analyst | Alert requires reallocation | B2BC AML Analyst 01 Test | true                | Assigned |          |
 
   @Outline_EIMSingleB
   Scenario Outline: <Jira Id> Verify EIM B2BC RTM Alert | Add Document (Single Action)
