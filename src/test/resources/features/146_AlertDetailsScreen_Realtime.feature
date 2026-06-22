@@ -87,7 +87,6 @@ Background:
             | Alert Source           | Real Time              |
             | Type/Sub-Type          | Filtering Transactions |
             | Organization Unit      | <Org Unit>             |
-            | Check Reason           | <Check Reason>         |
             | Active/Inactive        | Active                 |
             | Status                 | <Status Before>        |
             | Message ID no prefix   | <Message ID>           |
