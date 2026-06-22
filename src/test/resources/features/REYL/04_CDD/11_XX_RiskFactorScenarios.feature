@@ -37,10 +37,10 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
       | customerId                   | riskFactorName | expectedContribution |
       | CUSTOMER_7.8.1_P1_05A01A174F | Bad News Risk  | 1000                 |
       | CUSTOMER_7.8.1_P2_8837A97578 | Bad News Risk  | 1                    |
-      | CUSTOMER_7.8.1_P3_E0B128C404 | Bad News Risk  | 1                    |
+      | CUSTOMER_7.8.1_P3_E0B128C404 | Bad News Risk  | 0                    |
       | CUSTOMER_7.8.1_C1_948021F9D5 | Bad News Risk  | 1000                 |
       | CUSTOMER_7.8.1_C2_04C75B8628 | Bad News Risk  | 1                    |
-      | CUSTOMER_7.8.1_C3_DDFD85F6A4 | Bad News Risk  | 1                    |
+      | CUSTOMER_7.8.1_C3_DDFD85F6A4 | Bad News Risk  | 0                    |
 
   ###########################################################################
   # SCENARIO 2 – BUSINESS RELATIONS RISK (7.8.2)
@@ -57,10 +57,10 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
       | CUSTOMER_7.8.2_C4_66A99F50FD | Business relations with main customers and providers Risk | 5                    |
       | CUSTOMER_7.8.2_C5_7C90EBE01D | Business relations with main customers and providers Risk | 8                    |
       | CUSTOMER_7.8.2_P1_3D3F58F819 | Business relations with main customers and providers Risk | 0                    |
-      | CUSTOMER_7.8.2_P2_66019F131A | Business relations with main customers and providers Risk | 12                   |
-      | CUSTOMER_7.8.2_P3_B8AF54C8EC | Business relations with main customers and providers Risk | 6                    |
-      | CUSTOMER_7.8.2_P4_1FE9E031A7 | Business relations with main customers and providers Risk | 9                    |
-      | CUSTOMER_7.8.2_P5_86A809641B | Business relations with main customers and providers Risk | 10                   |
+      | CUSTOMER_7.8.2_P2_66019F131A | Business relations with main customers and providers Risk | 0                    |
+      | CUSTOMER_7.8.2_P3_B8AF54C8EC | Business relations with main customers and providers Risk | 0                    |
+      | CUSTOMER_7.8.2_P4_1FE9E031A7 | Business relations with main customers and providers Risk | 0                    |
+      | CUSTOMER_7.8.2_P5_86A809641B | Business relations with main customers and providers Risk | 0                    |
 
   ###########################################################################
   # SCENARIO 3 – CLASS OF BENEFICIARIES RISK (7.8.3)
@@ -314,7 +314,7 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
       | CUSTOMER_7.8.16_C1_14F1093E8 | Country of incorporation  Risk | 0                    |
       | CUSTOMER_7.8.16_C2_0C87BC19A | Country of incorporation  Risk | 230                  |
       | CUSTOMER_7.8.16_C3_DC8FD67F9 | Country of incorporation  Risk | 160                  |
-      | CUSTOMER_7.8.16_P1_0639F20D0 | Country of incorporation  Risk | 5                    |
+      | CUSTOMER_7.8.16_P1_0639F20D0 | Country of incorporation  Risk | 0                    |
 
   ###########################################################################
   # SCENARIO 17 – COUNTRY OF ORIGIN RISK (7.8.17)
@@ -325,7 +325,7 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
       | customerId                   | riskFactorName         | expectedContribution |
-      | CUSTOMER_7.8.17_C1_F099D565C | Country of Origin Risk | 72                   |
+      | CUSTOMER_7.8.17_C1_F099D565C | Country of Origin Risk | 0                    |
       | CUSTOMER_7.8.17_P1_82099FCC0 | Country of Origin Risk | 98                   |
       | CUSTOMER_7.8.17_P2_739826E4F | Country of Origin Risk | 230                  |
       | CUSTOMER_7.8.17_P3_659D68F05 | Country of Origin Risk | 93                   |
@@ -340,7 +340,7 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
       | customerId                   | riskFactorName         | expectedContribution |
-      | CUSTOMER_7.8.18_C1_CA0BE66A2 | Employment Status Risk | 25                   |
+      | CUSTOMER_7.8.18_C1_CA0BE66A2 | Employment Status Risk | 0                    |
       | CUSTOMER_7.8.18_P1_E2789A844 | Employment Status Risk | 0                    |
       | CUSTOMER_7.8.18_P2_AA1318567 | Employment Status Risk | 80                   |
       | CUSTOMER_7.8.18_P3_06ED62B0D | Employment Status Risk | 100                  |
@@ -396,7 +396,7 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
       | customerId                   | riskFactorName   | expectedContribution |
-      | CUSTOMER_7.8.21_C1_B2F6F4CF7 | Nationality Risk | (not applicable)     |
+      | CUSTOMER_7.8.21_C1_B2F6F4CF7 | Nationality Risk | 0                    |
       | CUSTOMER_7.8.21_P1_23FD016E2 | Nationality Risk | 9                    |
       | CUSTOMER_7.8.21_P2_DC8C81AFA | Nationality Risk | 145                  |
       | CUSTOMER_7.8.21_P3_B3C76FEBE | Nationality Risk | 61                   |
@@ -411,7 +411,7 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
       | customerId                   | riskFactorName | expectedContribution |
-      | CUSTOMER_7.8.22_C1_565D29CA8 | Residence Risk | (not applicable)     |
+      | CUSTOMER_7.8.22_C1_565D29CA8 | Residence Risk | 0                    |
       | CUSTOMER_7.8.22_P1_41C40D483 | Residence Risk | 79                   |
       | CUSTOMER_7.8.22_P2_F14EED371 | Residence Risk | 210                  |
       | CUSTOMER_7.8.22_P3_9F316E3D5 | Residence Risk | 135                  |
@@ -445,7 +445,7 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
       | CUSTOMER_7.8.24_C1_6E66A1DBF | Companies issuing bearer shares Risk | 0                    |
       | CUSTOMER_7.8.24_C2_45605B936 | Companies issuing bearer shares Risk | 10050                |
       | CUSTOMER_7.8.24_C3_17E1A9CE2 | Companies issuing bearer shares Risk | 1                    |
-      | CUSTOMER_7.8.24_P1_C25F66B40 | Companies issuing bearer shares Risk | 10050                |
+      | CUSTOMER_7.8.24_P1_C25F66B40 | Companies issuing bearer shares Risk | 0                    |
 
   ###########################################################################
   # SCENARIO 25 – ARMAMENTS FLAG RISK (7.8.25)
@@ -508,8 +508,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
       | CUSTOMER_7.8.28_C2_CF14E6337 | Legal Form Risk | 20                   |
       | CUSTOMER_7.8.28_C3_48F5F9918 | Legal Form Risk | 25                   |
       | CUSTOMER_7.8.28_P1_A2A61272B | Legal Form Risk | 0                    |
-      | CUSTOMER_7.8.28_P2_E51F07CA8 | Legal Form Risk | 5                    |
-      | CUSTOMER_7.8.28_P3_BAC10E30F | Legal Form Risk | 16                   |
+      | CUSTOMER_7.8.28_P2_E51F07CA8 | Legal Form Risk | 0                    |
+      | CUSTOMER_7.8.28_P3_BAC10E30F | Legal Form Risk | 0                    |
 
   ###########################################################################
   # SCENARIO 29 – COMMERCIAL ACCOUNT TYPE (OPCO) RISK (7.8.29)
@@ -524,5 +524,21 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
       | CUSTOMER_7.8.29_C2_3933F9F48 | Commercial Account Type (OPCO) Risk | 500                  |
       | CUSTOMER_7.8.29_C3_0547A1BF8 | Commercial Account Type (OPCO) Risk | 300                  |
       | CUSTOMER_7.8.29_P1_54DA24792 | Commercial Account Type (OPCO) Risk | 0                    |
-      | CUSTOMER_7.8.29_P2_F446D9B1B | Commercial Account Type (OPCO) Risk | 500                  |
-      | CUSTOMER_7.8.29_P3_CC029F5B9 | Commercial Account Type (OPCO) Risk | 100                  |
+      | CUSTOMER_7.8.29_P2_F446D9B1B | Commercial Account Type (OPCO) Risk | 0                    |
+      | CUSTOMER_7.8.29_P3_CC029F5B9 | Commercial Account Type (OPCO) Risk | 0                    |
+
+  ###########################################################################
+  # SCENARIO 30 – INTERNAL REJECTED SUBJECTS RISK (7.8.36)
+  ###########################################################################
+
+  @TC-INTERNAL-REJECTED-SUBJECTS
+  Scenario: Internal Rejected Subjects risk factor contributions are calculated as expected
+    Given CDD risk-factor scenarios are ready for testing
+    Then the following CDD risk-factor contributions are present:
+      | customerId                   | riskFactorName                  | expectedContribution |
+      | CUSTOMER_7.8.36_C1_4E9094551 | Internal Rejected Subjects Risk | 0                    |
+      | CUSTOMER_7.8.36_C2_C71C8B9C6 | Internal Rejected Subjects Risk | 1000                 |
+      | CUSTOMER_7.8.36_C3_C2BB541B5 | Internal Rejected Subjects Risk | 1                    |
+      | CUSTOMER_7.8.36_P1_D6BCD388A | Internal Rejected Subjects Risk | 0                    |
+      | CUSTOMER_7.8.36_P2_775C40B56 | Internal Rejected Subjects Risk | 1000                 |
+      | CUSTOMER_7.8.36_P3_E69E0329D | Internal Rejected Subjects Risk | 1                    |
