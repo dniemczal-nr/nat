@@ -96,9 +96,6 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//input[contains(@id,'SNB_WLM_MyAlertsSearch__SNB_WLM_TransactionType')]")
     private WebElement transactionTypeInput;
 
-
-
-
     @FindBy(xpath = "//input[contains(@name,'CREATION_TIMESTAMP_FROM')]")
     private WebElement createdBetweenFrom;
 
