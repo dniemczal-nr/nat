@@ -97,13 +97,13 @@ public class SingleLookupPage extends CommonNetRevealPage<SingleLookupPage> {
 
     public void selectNotToStoreAlertsAndPerform() {
         waits.waitForElementToBeClickableAndClick(dataSourceFieldsSection.findElement(By.xpath(
-                "//input[@name='storeAlert'][@value='FALSE']")));
+                "//label[@for='sys_section_storeAlert_rb_1']")));
         waits.waitForElementToBeClickableAndClick(performButton);
     }
 
     public void selectToStoreAlertsAndPerform() {
         waits.waitForElementToBeClickableAndClick(dataSourceFieldsSection.findElement(By.xpath(
-                "//input[@name='storeAlert'][@value='TRUE']")));
+                "//label[@for='sys_section_storeAlert_rb_0']")));
         waits.waitForElementToBeClickableAndClick(performButton);
     }
 
