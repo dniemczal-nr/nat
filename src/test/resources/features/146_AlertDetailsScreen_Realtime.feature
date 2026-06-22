@@ -82,6 +82,11 @@ Background:
         And I open menu item: "Group Work->All Alerts"
         And I provide and submit a search criteria on All Alerts screen:
             | field                  | value                  |
+            | Created Between (From) | 01/01/2018             |
+            | Alert Source           | Real Time              |
+            | Type/Sub-Type          | Filtering Transactions |
+            | Organization Unit      | <Org Unit>             |
+            | Active/Inactive        | Active                 |
             | Status                 | <Status Before>        |
         And I open the first not locked not confirmed alert from the search results list on All Alerts screen
         And I provide outcome "<Outcome>" for all matches
