@@ -5,7 +5,7 @@
 @146
 @Realtime
 
-Feature: 20 Alert Details Screen
+Feature: 146 Alert Details Screen
 
 Background:
     Given I open NetReveal Environment
@@ -16,7 +16,7 @@ Background:
         @Workflows
         @Positive
         @ActionAddNote
-    Scenario Outline: 20-15 Verify that logged user with <User Role> role can Add Note to an alert
+    Scenario Outline: 146-15 Verify that logged user with <User Role> role can Add Note to an alert
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -66,7 +66,7 @@ Background:
         @EBE000320-1617
         @EBE000320-2269
 
-    Scenario Outline: 20-27 Verify that a user with the <User Role> role can perform the Escalate action on level 1 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+    Scenario Outline: 146-27 Verify that a user with the <User Role> role can perform the Escalate action on level 1 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -123,7 +123,7 @@ Background:
         @EBE000320-1823
         @EBE000320-1618
         @EBE000320-2269
-    Scenario Outline: 20-28 Verify that a user with the <User Role> role can perform the Escalate action on level 2 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+    Scenario Outline: 146-28 Verify that a user with the <User Role> role can perform the Escalate action on level 2 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -302,7 +302,7 @@ Background:
         @EBE000320-1823
         @EBE000320-1619
         @EBE000320-2269
-    Scenario Outline: 20-31 Verify that a user with the <User Role> role can perform the Request Review action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+    Scenario Outline: 146-31 Verify that a user with the <User Role> role can perform the Request Review action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -384,7 +384,7 @@ Background:
         @EBE000320-1823
         @EBE000320-1617
         @EBE000320-2269
-    Scenario Outline: 20-32 Verify that a user with the <User Role> role can perform the Release action on level 1 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+    Scenario Outline: 146-32 Verify that a user with the <User Role> role can perform the Release action on level 1 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -441,7 +441,7 @@ Background:
         @EBE000320-1823
         @EBE000320-1618
         @EBE000320-2269
-    Scenario Outline: 20-33 Verify that a user with the <User Role> role can perform the Release action on level 2 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+    Scenario Outline: 146-33 Verify that a user with the <User Role> role can perform the Release action on level 2 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -502,7 +502,7 @@ Background:
         @EBE000320-1823
         @EBE000320-1619
         @EBE000320-2269
-    Scenario Outline: 20-34 Verify that a user with the <User Role> role can perform the Release action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+    Scenario Outline: 146-34 Verify that a user with the <User Role> role can perform the Release action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -575,7 +575,7 @@ Background:
         @EBE000320-1823
         @EBE000320-1618
         @EBE000320-2269
-    Scenario Outline: 20-35 Verify that a user with the <User Role> role can perform the Request Transaction Information action on level 2 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+    Scenario Outline: 146-35 Verify that a user with the <User Role> role can perform the Request Transaction Information action on level 2 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -637,7 +637,7 @@ Background:
         @EBE000320-1823
         @EBE000320-1619
         @EBE000320-2269
-    Scenario Outline: 20-36 Verify that a user with the <User Role> role can perform the Request Transaction Information action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+    Scenario Outline: 146-36 Verify that a user with the <User Role> role can perform the Request Transaction Information action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -722,7 +722,7 @@ Background:
         @EBE000320-1823
         @EBE000320-1618
         @EBE000320-2269
-    Scenario Outline: 20-37 Verify that a user with the <User Role> role can perform the Info Received action on level 2 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+    Scenario Outline: 146-37 Verify that a user with the <User Role> role can perform the Info Received action on level 2 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -772,7 +772,7 @@ Background:
         @EBE000320-1823
         @EBE000320-1619
         @EBE000320-2269
-    Scenario Outline: 20-38 Verify that a user with the <User Role> role can perform the Info Received action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+    Scenario Outline: 146-38 Verify that a user with the <User Role> role can perform the Info Received action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -833,7 +833,7 @@ Background:
         @EBE000320-1823
         @EBE000320-1619
         @EBE000320-2269
-    Scenario Outline: 20-39 Verify that a user with the <User Role> role can perform the Request Advice action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+    Scenario Outline: 146-39 Verify that a user with the <User Role> role can perform the Request Advice action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -925,7 +925,7 @@ Background:
         @EBE000320-1823
         @EBE000320-1619
         @EBE000320-2269
-    Scenario Outline: 20-40 Verify that a user with the <User Role> role can perform the Advice Received action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+    Scenario Outline: 146-40 Verify that a user with the <User Role> role can perform the Advice Received action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -986,7 +986,7 @@ Background:
         @EBE000320-1823
         @EBE000320-1619
         @EBE000320-2269
-    Scenario Outline: 20-41 Verify that a user with the <User Role> role can perform the Cancel action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+    Scenario Outline: 146-41 Verify that a user with the <User Role> role can perform the Cancel action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -1059,7 +1059,7 @@ Background:
         @EBE000320-1823
         @EBE000320-1619
         @EBE000320-2269
-    Scenario Outline: 20-42 Verify that a user with the <User Role> role can perform the Freeze action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+    Scenario Outline: 146-42 Verify that a user with the <User Role> role can perform the Freeze action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -1122,7 +1122,7 @@ Background:
         @EBE000320-1823
         @EBE000320-1619
         @EBE000320-2269
-    Scenario Outline: 20-43 Verify that a user with the <User Role> role can perform the Seize action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+    Scenario Outline: 146-43 Verify that a user with the <User Role> role can perform the Seize action on level 3 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -1183,7 +1183,7 @@ Background:
         @NotChangingStatus
         @EBE000320-1823
         @EBE000320-1617
-    Scenario Outline: 20-44 Verify that a user with the <User Role> role cannot perform the <Action> action from the <Status Before> status on level 1 (4-eyes: <4-eyes>)
+    Scenario Outline: 146-44 Verify that a user with the <User Role> role cannot perform the <Action> action from the <Status Before> status on level 1 (4-eyes: <4-eyes>)
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -1229,7 +1229,7 @@ Background:
         @NotChangingStatus
         @EBE000320-1823
         @EBE000320-1618
-    Scenario Outline: 20-45 Verify that a user with the <User Role> role cannot perform the <Action> action from the <Status Before> status on level 2 (4-eyes: <4-eyes>)
+    Scenario Outline: 146-45 Verify that a user with the <User Role> role cannot perform the <Action> action from the <Status Before> status on level 2 (4-eyes: <4-eyes>)
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -1283,7 +1283,7 @@ Background:
         @NotChangingStatus
         @EBE000320-1823
         @EBE000320-1619
-    Scenario Outline: 20-46 Verify that a user with the <User Role> role cannot perform the <Action> action from the <Status Before> status on level 3 (4-eyes: <4-eyes>)
+    Scenario Outline: 146-46 Verify that a user with the <User Role> role cannot perform the <Action> action from the <Status Before> status on level 3 (4-eyes: <4-eyes>)
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -1381,7 +1381,7 @@ Background:
         @ConfirmReview
         @AuditLog
         @EBE000320-2269
-    Scenario Outline: 20-63 Verify that performing the Confirm Review action creates an entry in the Audit Log (status: <Status>, match: <Match Type>)
+    Scenario Outline: 146-63 Verify that performing the Confirm Review action creates an entry in the Audit Log (status: <Status>, match: <Match Type>)
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -1433,7 +1433,7 @@ Background:
         @Positive
         @ChangingStatus
         @EBE000320-1620
-    Scenario Outline: 20-69 Verify that a user with the <User Role> role can perform the <Action> action on WLM alerts (<Status Before> -> <Status After>, <Detection Check>)
+    Scenario Outline: 146-69 Verify that a user with the <User Role> role can perform the <Action> action on WLM alerts (<Status Before> -> <Status After>, <Detection Check>)
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -1472,7 +1472,7 @@ Background:
         @WLM
         @Sepa
         @EBE000320-2511
-    Scenario Outline: 20-85 Verify that matches present in alert details but they are suppressed:
+    Scenario Outline: 146-85 Verify that matches present in alert details but they are suppressed:
         When I log into NetReveal as "admin"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -1543,7 +1543,7 @@ Background:
         @WLM
         @Sepa
         @EBE000320-2511
-    Scenario Outline: 20-86 Verify that matches present in alert details and are not suppressed:
+    Scenario Outline: 146-86 Verify that matches present in alert details and are not suppressed:
         When I log into NetReveal as "admin"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -1618,7 +1618,7 @@ Background:
         @Sepa
         @EBE000320-2511
         @EBE000320-3252
-    Scenario Outline: 20-87 Verify that audit log is properly populated for suppressed matches
+    Scenario Outline: 146-87 Verify that audit log is properly populated for suppressed matches
         When I log into NetReveal as "admin"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -1646,7 +1646,7 @@ Background:
         @Sepa
         @Screens
         @Positive
-    Scenario Outline: 20-90 Verify that user with <User Role> role is able to confirm review for all matches
+    Scenario Outline: 146-90 Verify that user with <User Role> role is able to confirm review for all matches
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -1683,7 +1683,7 @@ Background:
         @WLM
         @SWIFT
         @ChangingStatus
-    Scenario Outline: 20-115 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match>, org unit: <Org Unit>, 4-eyes: <4-eyes>)
+    Scenario Outline: 146-115 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match>, org unit: <Org Unit>, 4-eyes: <4-eyes>)
         When I log into NetReveal as "<User>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -1771,7 +1771,7 @@ Background:
         @WLM
         @SWIFT
         @ChangingStatus
-    Scenario Outline: 20-116 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match>, org unit: <Org Unit>, 4-eyes: <4-eyes>)
+    Scenario Outline: 146-116 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match>, org unit: <Org Unit>, 4-eyes: <4-eyes>)
         When I log into NetReveal as "<User>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -1818,7 +1818,7 @@ Background:
         @WLM
         @SWIFT
         @ChangingStatus
-    Scenario Outline: 20-117 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match>, org unit: <Org Unit>, 4-eyes: <4-eyes>)
+    Scenario Outline: 146-117 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match>, org unit: <Org Unit>, 4-eyes: <4-eyes>)
         When I log into NetReveal as "<User>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -1862,7 +1862,7 @@ Background:
         @WLM
         @SWIFT
         @ChangingStatus
-    Scenario Outline: 20-118 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match>,org unit: <Org Unit>, 4-eyes: <4-eyes>)
+    Scenario Outline: 146-118 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match>,org unit: <Org Unit>, 4-eyes: <4-eyes>)
         When I log into NetReveal as "<User>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -1900,7 +1900,7 @@ Background:
         @WLM
         @SWIFT
         @ChangingStatus
-    Scenario Outline: 20-119 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match>, org unit: <Org Unit>, 4-eyes: <4-eyes>)
+    Scenario Outline: 146-119 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match>, org unit: <Org Unit>, 4-eyes: <4-eyes>)
         When I log into NetReveal as "<User>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -1941,7 +1941,7 @@ Background:
         @WLM
         @SWIFT
         @ChangingStatus
-    Scenario Outline: 20-120 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match>, org unit: <Org Unit>, 4-eyes: <4-eyes>)
+    Scenario Outline: 146-120 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match>, org unit: <Org Unit>, 4-eyes: <4-eyes>)
         When I log into NetReveal as "<User>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -2008,7 +2008,7 @@ Background:
         @WLM
         @SWIFT
         @ChangingStatus
-    Scenario Outline: 20-121 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match>, org unit: <Org Unit>, 4-eyes: <4-eyes>)
+    Scenario Outline: 146-121 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match>, org unit: <Org Unit>, 4-eyes: <4-eyes>)
         When I log into NetReveal as "<User>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -2053,7 +2053,7 @@ Background:
         @WLM
         @SWIFT
         @ActionUnavailable
-    Scenario Outline: 20-122 Verify that "<User>" user cannot perform "<Action>" action from "<Status Before>" status on WLM SWIFT <Source> Alert Details screen (org unit: <Org Unit>, 4-eyes: <4-eyes>)
+    Scenario Outline: 146-122 Verify that "<User>" user cannot perform "<Action>" action from "<Status Before>" status on WLM SWIFT <Source> Alert Details screen (org unit: <Org Unit>, 4-eyes: <4-eyes>)
         When I log into NetReveal as "<User>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -2127,7 +2127,7 @@ Background:
         @WLM
         @SWIFT
         @AutomatedEscalation
-    Scenario Outline: 20-123 Verify that Automated Escalation works for WLM SWIFT <Source> alerts (org unit: <Organization Unit>, match: <Match>)
+    Scenario Outline: 146-123 Verify that Automated Escalation works for WLM SWIFT <Source> alerts (org unit: <Organization Unit>, match: <Match>)
         When I log into NetReveal as "<User>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -2164,7 +2164,7 @@ Background:
         @WLM
         @SWIFT
         @CPL
-    Scenario Outline: 20-124 Verify that "<User>" user can request adding transaction to CPL through "<Action>" workflow action on WLM SWIFT <Source> Alert Details screen
+    Scenario Outline: 146-124 Verify that "<User>" user can request adding transaction to CPL through "<Action>" workflow action on WLM SWIFT <Source> Alert Details screen
         When I log into NetReveal as "<User>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -2210,7 +2210,7 @@ Background:
         @WLM
         @SWIFT
         @CPL
-    Scenario Outline: 20-125 Verify that "<User>" user cannot request adding transaction to CPL through "<Action>" workflow action on WLM SWIFT <Source> Alert Details screen
+    Scenario Outline: 146-125 Verify that "<User>" user cannot request adding transaction to CPL through "<Action>" workflow action on WLM SWIFT <Source> Alert Details screen
         When I log into NetReveal as "<User>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -2246,7 +2246,7 @@ Background:
         @SWIFT
         @Outcomes
         @EBE000320-4315
-    Scenario Outline: 20-126 Verify that all required match outcomes are present in "Outcome" dropdown on WLM SWIFT <Source> Alert Details screen (status: <Status>)
+    Scenario Outline: 146-126 Verify that all required match outcomes are present in "Outcome" dropdown on WLM SWIFT <Source> Alert Details screen (status: <Status>)
         When I log into NetReveal as "L1 TSS Investigator NO group"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -2293,7 +2293,7 @@ Background:
         @SWIFT
         @Outcomes
         @EBE000320-4315
-    Scenario Outline: 20-127 Verify that all required match outcomes are present in "Outcome" dropdown on WLM SWIFT <Source> Alert Details screen (status: <Status>)
+    Scenario Outline: 146-127 Verify that all required match outcomes are present in "Outcome" dropdown on WLM SWIFT <Source> Alert Details screen (status: <Status>)
         When I log into NetReveal as "L2 TSS Investigator NO group"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -2329,7 +2329,7 @@ Background:
         @SWIFT
         @Outcomes
         @EBE000320-4315
-    Scenario Outline: 20-128 Verify that all required Sanctions match outcomes are present in "Outcome" dropdown on WLM SWIFT Real Time Alert Details screen (status: <Status>)
+    Scenario Outline: 146-128 Verify that all required Sanctions match outcomes are present in "Outcome" dropdown on WLM SWIFT Real Time Alert Details screen (status: <Status>)
         When I log into NetReveal as "L3 TSS Sanction Investigator NO group"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -2382,7 +2382,7 @@ Background:
         @SWIFT
         @Outcomes
         @EBE000320-4315
-    Scenario Outline: 20-130 Verify that all required Fraud match outcomes are present in "Outcome" dropdown on WLM SWIFT Real Time Alert Details screen (status: <Status>)
+    Scenario Outline: 146-130 Verify that all required Fraud match outcomes are present in "Outcome" dropdown on WLM SWIFT Real Time Alert Details screen (status: <Status>)
         When I log into NetReveal as "L3 TSS Fraud Investigator NO group"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -2424,7 +2424,7 @@ Background:
         @Workflows
         @Negative
         @ChangingStatus
-    Scenario Outline: 20-132 Verify that a user <User> can not perform the Confirm Review action on level 3 alerts on opposite type of matches
+    Scenario Outline: 146-132 Verify that a user <User> can not perform the Confirm Review action on level 3 alerts on opposite type of matches
         When I log into NetReveal as "<User>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"

@@ -32,7 +32,7 @@ Feature: 141 CSS Workflow Sanity actions
     And I switch All Alerts screen view to "CSS Watchlist Manager"
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
-      | Alert ID               | WSB%            |
+      | Alert ID               | WCB%            |
       | Created Between (From) | 01/01/2023      |
       | Alert Source           | Batch           |
       | Type/Sub-Type          | Sanctions & PEP |
@@ -86,7 +86,7 @@ Feature: 141 CSS Workflow Sanity actions
     When I switch to CSS Watchlist Manager view on All Alerts page
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
-      | Alert ID               | WSB%            |
+      | Alert ID               | WCB%            |
       | Created Between (From) | 01/01/2023      |
       | Alert Source           | Batch           |
       | Type/Sub-Type          | Sanctions & PEP |
@@ -139,7 +139,7 @@ Feature: 141 CSS Workflow Sanity actions
     When I switch to CSS Watchlist Manager view on All Alerts page
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
-      | Alert ID               | WSB%            |
+      | Alert ID               | WCB%            |
       | Created Between (From) | 01/01/2023      |
       | Alert Source           | Batch           |
       | Type/Sub-Type          | Sanctions & PEP |
