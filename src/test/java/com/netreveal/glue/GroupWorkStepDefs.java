@@ -2,9 +2,11 @@ package com.netreveal.glue;
 
 import com.netreveal.ErrorMessages;
 import com.netreveal.pages.AlertDetailsManualPage;
+import com.netreveal.pages.MainMenuPage;
 import com.netreveal.pages.ReasonAndCommentPage;
 import com.netreveal.pages.alert.CreateAlertStepOnePage;
 import com.netreveal.pages.menuItems.groupWork.*;
+import com.netreveal.pages.menuItems.myWork.myAlerts.CreateAlertPage;
 import com.netreveal.pages.menuItems.myWork.myCases.CreateCasePage;
 import com.netreveal.pages.menuItems.myWork.myNotifications.InboxPage;
 import com.netreveal.pages.other.CaseDetailsPage;
@@ -12,6 +14,7 @@ import com.netreveal.pages.other.DisclosureDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
 import com.netreveal.pages.other.SearchCasePage;
 import com.netreveal.support.*;
+import com.netreveal.support.pages.CreateAlert;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.*;
 import org.apache.logging.log4j.LogManager;
@@ -23,7 +26,6 @@ import org.testng.asserts.SoftAssert;
 
 import java.util.*;
 import java.util.stream.Collectors;
-
 
 
 import static com.google.common.truth.Truth.assertThat;
@@ -187,7 +189,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("I am providing and submitting a search criteria in on All Alerts with view type {string}")
-    public void iAmProvidingAndSubmittingASearchCriteriaInViewTypeOnAllAlerts(String viewType,DataTable dataTable) {
+    public void iAmProvidingAndSubmittingASearchCriteriaInViewTypeOnAllAlerts(String viewType, DataTable dataTable) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.changeSearchView(viewType);
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
@@ -1141,6 +1143,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.navigateToSpecifiedTabInContentTab(tabName);
     }
 
+    @And("I Navigate to content tab and then to attached files subtab on Alert Details Page")
+    public void iNavigateToContentTabAndThenToAttachedFilesSubtabOnAlertDetailsPage() {
+        iNavigateToTabOnAlertDetailsPage("Content");
+        iNavigateToTabInContentTabOnAlertDetailsPage("Attached Files");
+    }
+
     @When("^I add a note on Alert Details Page$")
     public void iAddANoteOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1613,6 +1621,18 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isRememberedCustomerPresent()).isTrue();
     }
 
+    @Then("I validate that linked Customer is displayed in Customers Tab on Alert Details Page")
+    public void iValidateThatLinkedCustomerIsDisplayedInCustomersTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isLinkedCustomerPresent()).isTrue();
+    }
+
+    @Then("I validate that linked Customer is not displayed in Customers Tab on Alert Details Page")
+    public void iValidateThatLinkedCustomerIsNotDisplayedInCustomersTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isLinkedCustomerPresent()).isFalse();
+    }
+
     @When("^I select remembered Customer on Alert Details Page$")
     public void iSelectRememberedCustomerOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1710,6 +1730,24 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.getFirstTransactionId();
         alertDetailsManualPage.clickLinkTransactionToCurrentAlertIcon();
     }
+
+    @When("^I link Transaction To current Alert in Transactions tab on Alert Details Page using transaction date$")
+    public void iLinkTransactionToCurrentAlertInTransactionsTabOnAlertDetailsPageUsingTransactionDate(DataTable dataTable) {
+        String transactionDateBetween = "";
+        List<Map<String, String>> rows = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> row : rows) {
+            if ("Transaction Date Between".equalsIgnoreCase(row.get("field"))) {
+                String value = row.get("value");
+                if (value != null) {
+                    transactionDateBetween = value;
+                }
+                break;
+            }
+        }
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.linkTransactionToCurrentAlertUsingWildcardAndDate("%TXN%", transactionDateBetween);
+    }
+
 
     @When("^I link Employee to Alert in Employee Section on Alert Details Page$")
     public void iLinkEmployeeToAlertInEmployeeSectionOnAlertDetailsPage() {
@@ -2009,6 +2047,13 @@ public class GroupWorkStepDefs {
         }
     }
 
+    @Then("I assert that removed document is not present on Alert Details Page if {string} is false")
+    public void iAssertThatRemovedDocumentIsNotPresentOnAlertDetailsPage(String isDocumentAttach) {
+        if (isDocumentAttach.equalsIgnoreCase("false")) {
+            iAssertThatRememberedDocumentIsPresentOnAlertDetailsPage();
+        }
+    }
+
     @When("^I assign case to user \"(.*)\" \\(mass action\\) with reason \"(.*)\" on All Cases Page$")
     public void iAssignCaseToUserMassActionWithReasonOnAllCasesPage(String user, String reason) throws InterruptedException {
         allCasesPage = AllCasesPage.initAllCasesPage();
@@ -2303,6 +2348,29 @@ public class GroupWorkStepDefs {
     public void iAssertThatAlertIsCreatedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
+    }
+
+    @When("^I create a manual alert in Ready status for \"(.*)\" type and \"(.*)\" organization unit$")
+    public void iCreateManualAlertInReadyStatusForTypeAndOrganizationUnit(String typeSubType, String organizationUnit) {
+        createManualReadyAlert(typeSubType, organizationUnit);
+        iAssertThatAlertIsCreatedOnAlertDetailsPage();
+        iAssertThatAlertStatusIsOnAlertDetailsPage("Ready");
+    }
+
+    private void createManualReadyAlert(String typeSubType, String organizationUnit) {
+        MainMenuPage mainMenuPage = MainMenuPage.initMainMenuPage();
+        mainMenuPage.goToPage("My Work->My Alerts->Create Alert");
+
+        CreateAlert createAlert = new CreateAlert();
+        createAlert.setValues("Type/Sub-Type", typeSubType);
+        createAlert.setValues("Description", "Manual Alert");
+        createAlert.setValues("Organization Unit", organizationUnit);
+        createAlert.setValues("Score", "100");
+        createAlert.setValues("Due Date", "default");
+
+        CreateAlertPage createAlertPage = CreateAlertPage.initCreateAlertPage();
+        createAlertPage.fillCreateAlertFirstFields(createAlert);
+        createAlertPage.fillCreateAlertSecondFields(createAlert);
     }
 
     @Then("^I assert that Alert status is \"(.*)\" on Alert Details Page$")
@@ -2850,6 +2918,12 @@ public class GroupWorkStepDefs {
         allAlertsPage.selectAssignToMeLink();
     }
 
+    @When("I assign first not locked alert to me using hyperlink on All Alerts Page")
+    public void iAssignFirstNotLockedAlertToMeUsingHyperlinkOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.assignFirstNotLockedAlertToMeUsingHyperlink();
+    }
+
     @Then("I assert that I am on the {string} screen on All Alerts Page")
     public void iAssertThatIAmOnTheScreenOnAllAlertsPage(String viewName) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -3355,7 +3429,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("I fill the comment, reason and hit save on {string} and Comment screen if comment and Reason required {string}")
-    public void iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreenIfRequired(String isRequired,String toStatus) {
+    public void iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreenIfRequired(String isRequired, String toStatus) {
         ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
         if (isRequired.equals("true")) {
             reasonAndCommentPage.writeComment().submitWorkflow();
@@ -3393,9 +3467,9 @@ public class GroupWorkStepDefs {
             String actualFromStatus = cells.get(5).getText();
             String actualToStatus = cells.get(6).getText();
             String actualReason = cells.get(7).getText();
-            sf.assertEquals(expected.get(0), actualFromStatus,"Workflow audit mismatch at row " + (i + 1) + "field: fromStatus");
-            sf.assertEquals(expected.get(1), actualToStatus,"Workflow audit mismatch at row " + (i + 1) + "field: toStatus");
-            sf.assertEquals(expected.get(2), actualReason,"Workflow audit mismatch at row " + (i + 1) + "field: reason");
+            sf.assertEquals(expected.get(0), actualFromStatus, "Workflow audit mismatch at row " + (i + 1) + "field: fromStatus");
+            sf.assertEquals(expected.get(1), actualToStatus, "Workflow audit mismatch at row " + (i + 1) + "field: toStatus");
+            sf.assertEquals(expected.get(2), actualReason, "Workflow audit mismatch at row " + (i + 1) + "field: reason");
 
         }
         sf.assertAll();

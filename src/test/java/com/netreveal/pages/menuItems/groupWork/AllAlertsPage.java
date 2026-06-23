@@ -12,6 +12,7 @@ import org.openqa.selenium.support.ui.Select;
 import org.testng.asserts.SoftAssert;
 
 import java.time.Duration;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
@@ -536,7 +537,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     case "Date From":
                         waits.waitForElementVisibility(dateFrom);
                         dateFrom.clear();
-                        dateFrom.sendKeys(allAlerts.getDateFrom());
+                        dateFrom.sendKeys(resolveDynamicDateValue(allAlerts.getDateFrom()));
                         break;
                     case "Active/Inactive":
                         waits.waitForElementVisibility(activeFlag);
@@ -584,7 +585,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     case "Date From":
                         waits.waitForElementVisibility(dateFrom);
                         dateFrom.clear();
-                        dateFrom.sendKeys(allAlerts.getDateFrom());
+                        dateFrom.sendKeys(resolveDynamicDateValue(allAlerts.getDateFrom()));
                         break;
                     case "Active/Inactive":
                         waits.waitForElementVisibility(activeFlag);
@@ -646,6 +647,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 }
             }
         }
+    }
+
+    private String resolveDynamicDateValue(String value) {
+        if (value != null && "TODAY".equalsIgnoreCase(value.trim())) {
+            return LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+        }
+        return value;
     }
 
     public void expandAllSearchFilters() {

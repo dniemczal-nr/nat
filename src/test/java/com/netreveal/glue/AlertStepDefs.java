@@ -19,6 +19,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.apache.logging.log4j.*;
 import org.testng.asserts.SoftAssert;
+
 import java.time.LocalDateTime;
 import java.time.ZonedDateTime;
 import java.time.ZoneId;
@@ -432,8 +433,8 @@ public class AlertStepDefs {
     public void iAssertThatFollowingActionIsPresentOnAlertAuditLogPage(String action) {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
         assertThat(alertAuditLogPage.getLastAction().contains(action)
-                   || alertAuditLogPage.getSecondLastAction().contains(action)
-                   || alertAuditLogPage.getThirdLastAction().contains(action)).isTrue();
+                || alertAuditLogPage.getSecondLastAction().contains(action)
+                || alertAuditLogPage.getThirdLastAction().contains(action)).isTrue();
     }
 
     @Then("I select key action \\{string} on Alert Details Page")
@@ -688,6 +689,18 @@ public class AlertStepDefs {
         softAssert.assertEquals(actualClosedBy, expectedClosedBy, "Mismatched Closed By. Expected: " + expectedClosedBy + ", but was: " + actualClosedBy);
         softAssert.assertAll();
     }
+
+    @Then("^I validate on alert details - alert is assigned to is \"(.*)\"")
+    public void iValidateOnAlertDetailsAlertStatusIsAssignedTo(String expectedAssignedTo) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        // alertDetailsManualPage.clickOnAlertDetailsTab();
+        alertDetailsManualPage.clickOnAlertManagementTabPageIfAvailable();
+        String actualAssignedTo = alertDetailsManualPage.getAssignedToUserRTM();
+        SoftAssert softAssert = new SoftAssert();
+        softAssert.assertEquals(actualAssignedTo, expectedAssignedTo, "Mismatched Assigned To. Expected: " + expectedAssignedTo + ", but was: " + actualAssignedTo);
+        softAssert.assertAll();
+    }
+
 
     @Then("^I validate Closed On timestamp in GMT if \"(.*)\" is true$")
     public void iValidateClosedOnTimestampInGMT(Boolean isClosedOnValidationRequired) {
