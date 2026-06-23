@@ -26,10 +26,8 @@ import org.testng.asserts.SoftAssert;
 import java.util.*;
 import java.util.stream.Collectors;
 
-
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
-
 
 public class GroupWorkStepDefs {
     private AlertDetailsManualPage alertDetailsManualPage;
