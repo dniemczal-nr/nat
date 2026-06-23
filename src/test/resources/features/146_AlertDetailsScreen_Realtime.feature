@@ -89,6 +89,8 @@ Background:
             | Organization Unit      | <Org Unit>             |
             | Active/Inactive        | Active                 |
             | Status                 | <Status Before>        |
+        And I filter results by "Number of Matches From" column with "1" value
+        And I filter results by "Number of Matches To" column with "1" value
         And I open the first not locked not confirmed alert from the search results list on All Alerts screen
         And I provide outcome "<Outcome>" for all matches
         And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
