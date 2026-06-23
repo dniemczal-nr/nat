@@ -11,6 +11,7 @@ Feature: 04 CDD - 06_41 - Manual CDD-ODD alert creation with mandate and subject
   Background:
     Given I open NetReveal Environment
 
+  @TC-021
   Scenario Outline: Manual CDD-ODD alert creation enforces mandate and subject selection for specific customers across org units
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -37,6 +38,7 @@ Feature: 04 CDD - 06_41 - Manual CDD-ODD alert creation with mandate and subject
       | admin | MANUAL CDD ODD ALERT 41 | Procurement Swiss | 1     | default | G41M33AAAAAAAAAAAAAAAAAAAA | G41S133BBBBBBBBBBBBBBBBBBB |
       | admin | MANUAL CDD ODD ALERT 41 | Procurement Dubai | 1     | default | G41M66AAAAAAAAAAAAAAAAAAAA | G41S166BBBBBBBBBBBBBBBBBBB |
 
+  @TC-022
   Scenario Outline: Risk level to consider is set when mandate-based alert is created and only increases on new mandate alert
     Given I log into NetReveal as "<user>"
     And an active CDD alert exists for mandate "<mandateCustomerId>"
@@ -63,6 +65,7 @@ Feature: 04 CDD - 06_41 - Manual CDD-ODD alert creation with mandate and subject
       | user  | mandateCustomerId          |
       | admin | G41M11AAAAAAAAAAAAAAAAAAAA |
 
+  @TC-023
   Scenario Outline: Selected subjects are automatically linked to alert during creation
     When I log into NetReveal as "<user>"
     And I am on Main Menu

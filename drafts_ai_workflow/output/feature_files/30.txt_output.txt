@@ -1,0 +1,106 @@
+#mvn clean verify -Dcucumber.filter.tags="REYL_ODD_WORKFLOW and REYL_CDD_WORKFLOW and REYL_WORKFLOW_CDD_30" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_WORKFLOW_CDD_30
+
+Feature: CDD - 030 - Close CDD Alert from QA Review status (Close action from QA)
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: CDD - 030 - QA user can Close the CDD Alert from QA Review (CDD) status with required reason and comment
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value           |
+      | Created Between/From | 01/01/2020      |
+      | Active/Inactive      | Active          |
+      | Type/Sub-Type        | CDD - ODD       |
+      | Status               | QA Review (CDD) |
+    And I select the first not locked alert on All Alerts Page
+    When I select key action "Close" on CDD Alert Details Page
+    Then I add and save comment and select reason on the Reason and Comment page staying on the current Alert:
+      | Reason                | Comment                      |
+      | Investigation complete| QA Closure completed comment |
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    When I select Audit button on the CDD Alert Details screen
+    Then I assert that Audit log contains the following data on the Alert Details Page:
+      | Action | Status Before   | Status After            | Reason                | Comment                           |
+      | Close  | QA Review (CDD) | Closed - Accepted       | Investigation complete| QA Closure completed comment      |
+    # TODO Coverage for "Closed – Accepted with condition" and "Closed - Rejected" status needs specifics on how status is chosen
+
+    Examples:
+      | user                      |
+      | cdd_qa_dubai_user_1       |
+      | cdd_qa_switzerland_user_1 |
+      | admin                     |
+
+  Scenario Outline: CDD - 030 - User cannot Close the CDD Alert from QA Review (CDD) status if not having permission
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value           |
+      | Created Between/From | 01/01/2020      |
+      | Active/Inactive      | Active          |
+      | Type/Sub-Type        | CDD - ODD       |
+      | Status               | QA Review (CDD) |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Close" action is absent or not clickable
+
+    Examples:
+      | user                           |
+      | cdd_afc_analyst_dubai_user_1   |
+      | cdd_afc_analyst_switzerland_user_1 |
+      | wlm_afc_analyst_dubai_user_1   |
+      | wlm_afc_analyst_switzerland_user_1 |
+      | afc_governance_user_1          |
+      | cdd_afc_manager_dubai_user_1   |
+      | cdd_afc_manager_switzerland_user_1 |
+      | cdd_cc_dubai_user_1            |
+      | cdd_cc_switzerland_user_1      |
+      | wlm_afc_manager_dubai_user_1   |
+      | wlm_afc_manager_switzerland_user_1 |
+      | wlm_cc_dubai_user_1            |
+      | wlm_cc_switzerland_user_1      |
+      | wlm_hr_dubai_user_1            |
+      | wlm_hr_switzerland_user_1      |
+      | wlm_procurement_dubai_user_1   |
+      | wlm_procurement_switzerland_user_1 |
+
+  Scenario Outline: CDD - 030 - User must provide reason and comment to Close the CDD Alert from QA Review (CDD) status
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value           |
+      | Created Between/From | 01/01/2020      |
+      | Active/Inactive      | Active          |
+      | Type/Sub-Type        | CDD - ODD       |
+      | Status               | QA Review (CDD) |
+    And I select the first not locked alert on All Alerts Page
+    When I select key action "Close" on CDD Alert Details Page
+    Then I try to save without selecting a reason or entering a comment on the Reason and Comment page
+    Then I assert that required field validation message is visible for Reason and Comment
+
+    Examples:
+      | user                      |
+      | cdd_qa_dubai_user_1       |
+      | cdd_qa_switzerland_user_1 |
+      | admin                     |
+
+# Assumptions / TODOs
+- Only "cdd_qa_dubai_user_1", "cdd_qa_switzerland_user_1", and "admin" have permission to Close in this status, based on permissions table for Action 30.
+- The action "Close" performed from "QA Review (CDD)" can result in one of three statuses: Closed - Accepted, Closed – Accepted with condition, Closed - Rejected. Feature covers only "Closed - Accepted" due to lack of selection screen documentation.
+- Two reasons are available: "Investigation complete", "Other" per workflow doc. Only one covered due to space.
+- Required comment is enforced, as doc says “Displays screen to associate a reason and audit comment”.
+- If action selection between multiple target statuses is required, step pattern/tables for others may be needed.
+- Audit log with comment and reason asserted as described in workflow.
+- Users in negative permission scenario are based on excluded roles from permissions table for "Close (from QA)".
+- # TODO: Confirm exact reason for Closed – Accepted with condition and Closed – Rejected scenarios if they require coverage.
+- # TODO: Confirm whether actual field names and menu navigation are accurate for the environment.

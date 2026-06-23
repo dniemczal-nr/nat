@@ -1,0 +1,83 @@
+#mvn clean verify -Dcucumber.filter.tags="@REYL_ODD_WORKFLOW and @REYL_CDD_WORKFLOW and @REYL_WORKFLOW_CDD_02" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_WORKFLOW_CDD_02
+
+Feature: CDD - 002 - Manual Creation of CDD Alert by User
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: CDD - 002 - User can manually create a new CDD Alert
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    When I select "Create New Alert" button
+    Then I am on Create Alert Step 1 screen
+    When I provide mandatory fields in Create Alert Step 1:
+      | field        | value       |
+      | Type/Sub-Type| CDD-ODD     |
+      # TODO add other required fields if needed
+    And I continue to Create Alert Step 2
+    When I provide mandatory fields in Create Alert Step 2
+    And I continue to Create Alert Step 3
+    When I search and select a mandate with customer_category "RETAIL" in Create Alert Step 3
+    And I continue to Create Alert Step 4
+    When I select at least one subject linked to the mandate with AML Relevant Role and set "To be Reviewed" to "Y" in Create Alert Step 4
+    And I provide Reason as "<reason>"
+    And I save the alert
+    Then I assert that Alert Details screen is displayed
+    And I assert that alert status is "Under Investigation"
+    And I assert that selected mandate is linked as Main Customer
+    And I assert that for each subject selected "To_Be_Reviewed" is "Y"
+    And I assert that "Risk_level_to_consider" field is set from mandate risk level
+
+    Examples:
+      | user                                   | reason              |
+      | admin                                  | Money Laundering    |
+      | admin                                  | Other               |
+      | cdd_afc_analyst_dubai_user_1           | Money Laundering    |
+      | cdd_afc_analyst_dubai_user_1           | Other               |
+      | cdd_afc_analyst_switzerland_user_1     | Money Laundering    |
+      | cdd_afc_analyst_switzerland_user_1     | Other               |
+      | cdd_afc_manager_dubai_user_1           | Money Laundering    |
+      | cdd_afc_manager_dubai_user_1           | Other               |
+      | cdd_afc_manager_switzerland_user_1     | Money Laundering    |
+      | cdd_afc_manager_switzerland_user_1     | Other               |
+      | cdd_cc_dubai_user_1                    | Money Laundering    |
+      | cdd_cc_dubai_user_1                    | Other               |
+      | cdd_cc_switzerland_user_1              | Money Laundering    |
+      | cdd_cc_switzerland_user_1              | Other               |
+
+  Scenario Outline: CDD - 002 - User cannot manually create a new CDD Alert
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    Then I assert that "Create New Alert" button is absent or not clickable
+
+    Examples:
+      | user                                 |
+      | afc_governance_user_1                |
+      | cdd_qa_dubai_user_1                  |
+      | cdd_qa_switzerland_user_1            |
+      | wlm_afc_analyst_dubai_user_1         |
+      | wlm_afc_analyst_switzerland_user_1   |
+      | wlm_afc_manager_dubai_user_1         |
+      | wlm_afc_manager_switzerland_user_1   |
+      | wlm_cc_dubai_user_1                  |
+      | wlm_cc_switzerland_user_1            |
+      | wlm_hr_dubai_user_1                  |
+      | wlm_hr_switzerland_user_1            |
+      | wlm_procurement_dubai_user_1         |
+      | wlm_procurement_switzerland_user_1   |
+
+# Assumptions / TODOs
+- Risk_level_to_consider assertion is based on documentation; update/check step/field name.
+- Reasons Money Laundering, Other used as per documentation.
+- Only users with 'Y' for Create Alert (Manual) in permissions matrix can create alert (all others are negative).
+- Steps for each Create Alert step use comments for required fields; specifics may need refinement.
+- No explicit audit log scenario as documentation does not mention audit for this action.
+- Menu structure and button wording ("Create New Alert") assumed standard; confirm in UI.
+- Usernames taken from the provided user list.
+- No UI for mass action since Create Alert Manual is not a Mass Action per documentation.
+- Steps for mandate/subject selection are described generically; refine if more specific steps exist.
+- If more mandatory fields exist for Create Alert steps 1/2, update accordingly.

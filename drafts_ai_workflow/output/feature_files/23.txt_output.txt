@@ -1,0 +1,147 @@
+#mvn clean verify -Dcucumber.filter.tags="@REYL_WORKFLOW_CDD_23" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_WORKFLOW_CDD_23
+
+Feature: CDD - 023 - Customer - Close Reject the CDD Alert with Pending CAC Approval status and High Risk Level
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: CDD - 023 - User can Close Reject the CDD Alert with Pending CAC Approval status and High Risk Level
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                   | value                   |
+      | Created Between/From    | 01/01/2020              |
+      | Active/Inactive         | Active                  |
+      | Type/Sub-Type           | CDD - ODD               |
+      | Status                  | Pending CAC approval    |
+      | Risk level to consider  | High                    |
+    And I select the first not locked alert on All Alerts Page
+    When I select key action "Close Reject" on CDD Alert Details Page
+    And I confirm the action on the confirmation step
+    And I fill the reason and required comments for Close Reject on the Reason and Comment page:
+      | Reason         | <reason>                   |
+      | Comment        | <comment>                  |
+      | CAC Decision   | <cac_decision_comment>     |
+      | CAC Approval Date | <approval_date>         |
+      | Get Next/Stay On | Stay on Alert            |
+      # TODO: Implement field population for connected classic customers with AML Relevant Role as required by UI
+    And I save the changes on the Reason and Comment page staying on the current Alert
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that alert status is "Closed - Rejected" on Alert Details Page
+    When I select Audit button on the CDD Alert Details screen
+    Then I assert that Audit log contains the following data on the Alert Details Page:
+      | Action       | Status Before          | Status After        | Reason         | Comments                                       |
+      | Close Reject | Pending CAC approval   | Closed - Rejected   | <reason>       | <comment>; <cac_decision_comment>              |
+    # TODO: Validation of customer-level audit log entries: "Added to CDDRejectedCustomer list"
+    # TODO: Validation of mandate status update and audit log as per spec
+
+    Examples:
+      | user                                | reason                        | comment        | cac_decision_comment | approval_date |
+      | cdd_afc_analyst_dubai_user_1        | Insufficient Client Identification | Test comment   | Test CAC decision    | 01/07/2024    |
+      | cdd_afc_analyst_switzerland_user_1  | Hit on PEP List               | Test comment   | Test CAC decision    | 01/07/2024    |
+      | cdd_afc_manager_dubai_user_1        | Source of Funds Not Identified| Test comment   | Test CAC decision    | 01/07/2024    |
+      | cdd_afc_manager_switzerland_user_1  | Suspicion                     | Test comment   | Test CAC decision    | 01/07/2024    |
+      | admin                               | Terrorism                     | Test comment   | Test CAC decision    | 01/07/2024    |
+
+  Scenario Outline: CDD - 023 - User cannot Close Reject when Due Diligence is not performed on linked classic customers
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                   | value                        |
+      | Created Between/From    | 01/01/2020                   |
+      | Active/Inactive         | Active                       |
+      | Type/Sub-Type           | CDD - ODD                    |
+      | Status                  | Pending CAC approval         |
+      | Risk level to consider  | High                         |
+      | To be Reviewed          | Y                            |
+    And I select the first not locked alert on All Alerts Page
+    When I select key action "Close Reject" on CDD Alert Details Page
+    Then I assert that warning message is visible:
+      | text                                                        |
+      | Action cannot be performed - The Due Diligence is not performed on subject [Customer ID] for which the “To be Reviewed” flag is set to Y |
+    # TODO: Implement assertion that action cannot proceed further
+
+    Examples:
+      | user                                |
+      | cdd_afc_analyst_dubai_user_1        |
+      | cdd_afc_analyst_switzerland_user_1  |
+      | cdd_afc_manager_dubai_user_1        |
+      | cdd_afc_manager_switzerland_user_1  |
+      | admin                               |
+
+  Scenario Outline: CDD - 023 - User cannot Close Reject the CDD Alert if status is not "Pending CAC approval" or Risk Level is not High
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                   | value                     |
+      | Created Between/From    | 01/01/2020                |
+      | Active/Inactive         | Active                    |
+      | Type/Sub-Type           | CDD - ODD                 |
+      | Status                  | <status>                  |
+      | Risk level to consider  | <risk_level>              |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Close Reject" action is absent or not clickable
+
+    Examples:
+      | user                                | status                | risk_level |
+      | cdd_afc_analyst_dubai_user_1        | Pending CAC approval  | Medium     |
+      | cdd_afc_analyst_switzerland_user_1  | Pending CAC approval  | Low        |
+      | cdd_afc_manager_dubai_user_1        | Recommend to Reject   | High       |
+      | cdd_afc_manager_switzerland_user_1  | Closed - Accepted     | High       |
+      | admin                               | QA Review             | High       |
+
+  Scenario Outline: CDD - 023 - User without permission cannot see or use Close Reject action from Pending CAC approval
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                   | value                   |
+      | Created Between/From    | 01/01/2020              |
+      | Active/Inactive         | Active                  |
+      | Type/Sub-Type           | CDD - ODD               |
+      | Status                  | Pending CAC approval    |
+      | Risk level to consider  | High                    |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Close Reject" action is absent or not clickable
+
+    Examples:
+      | user                              |
+      | wlm_afc_analyst_dubai_user_1      |
+      | wlm_afc_analyst_switzerland_user_1|
+      | afc_governance_user_1             |
+      | cdd_cc_dubai_user_1               |
+      | cdd_cc_switzerland_user_1         |
+      | cdd_qa_dubai_user_1               |
+      | cdd_qa_switzerland_user_1         |
+      | wlm_afc_manager_dubai_user_1      |
+      | wlm_afc_manager_switzerland_user_1|
+      | wlm_cc_dubai_user_1               |
+      | wlm_cc_switzerland_user_1         |
+      | wlm_hr_dubai_user_1               |
+      | wlm_hr_switzerland_user_1         |
+      | wlm_procurement_dubai_user_1      |
+      | wlm_procurement_switzerland_user_1|
+
+# Assumptions / TODOs
+- Reason and Comment fields for "Close Reject" action are required and available as indicated in the documentation.
+- "CAC Decision (Conditions if any)" and "CAC Approval Date" field names are based on documentation wording; actual implementation may differ.
+- Customer selection for classic customers with AML Relevant Role is included as a TODO pending step library support.
+- Audit log expectations are asserted per main alert. Customer-level and mandate-level audit log validation is marked as TODO.
+- "Get Next Alert" and "Stay on Alert" radio are represented by including a choice; actual behaviour for navigation is not validated.
+- "To be Reviewed" field is assumed searchable for negative scenario; actual availability on UI must be confirmed.
+- Only users with "Y" for "Close Reject" in Pending CAC approval status, i.e. cdd_afc_analyst_* and cdd_afc_manager_* and admin, are permitted. All other users are negative.
+- Using "comment" and "CAC Decision" fields in audit log as per spec; actual field concatenation or separation to be verified.
+- Actual connected party selection interaction remains to be defined.
+- Mandate status updates and messaging to originating apps are not directly verifiable in UI and left as TODO.
+- If real step definitions differ from current, those should be implemented or mapped accordingly.

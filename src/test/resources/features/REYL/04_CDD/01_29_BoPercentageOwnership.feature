@@ -8,6 +8,7 @@ Feature: 02 Bo Percentage Ownership tests
   Background:
     Given I open NetReveal Environment
 
+  @TC-007
   Scenario: I verify the customer link types relevant for KYC
     When I verify that the following customer link types are present in lookup table
       | name                                              | range_min | range_max |
@@ -51,6 +52,7 @@ Feature: 02 Bo Percentage Ownership tests
   # P2E C15 in scope, C16 not in scope, Link type Investor, 101% ownership -> Only C15 in scope as range 0-100% does not include 101%
   # P2F C17 in scope, C18 not in scope, Link type Investor, 100% ownership, to_timestamp different than default -> Only C15 in scope as relationship terminated
 
+  @TC-008
   Scenario Outline: I verify that the given customers with "<linkType>" are visible in the inScope view
     Given I stop odd processing
     When I insert a customer customer link with given type and percentage ownership

@@ -1,0 +1,4 @@
+#	Status Before the Action	Action	Status After the Action	Action Description	Mass Action	Key Action	Reasons
+31.		All active statuses	•	Assign to me (Single Action - Key Action)	•	All active statuses	Assign an alert to the user that is logged on. 
+1.	User clicks the Assign to me button in the Key actions section on the Alert Details screen
+Alert is assigned to the user that is logged on	N	Y	•	Alert Ready For Treatment

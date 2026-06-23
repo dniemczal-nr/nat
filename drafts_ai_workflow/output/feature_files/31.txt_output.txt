@@ -1,0 +1,75 @@
+#mvn clean verify -Dcucumber.filter.tags="REYL_ODD_WORKFLOW and REYL_CDD_WORKFLOW and REYL_WORKFLOW_CDD_31" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_WORKFLOW_CDD_31
+
+Feature: CDD - 031 - Assign to Me (Key Action) - User assigns an alert to themselves
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: CDD - 031 - User can assign an active CDD alert to themselves using "Assign to me" (Key Action)
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value         |
+      | Active/Inactive      | Active        |
+      | Type/Sub-Type        | CDD - ODD     |
+    And I select the first not locked alert on All Alerts Page
+    When I select key action "Assign to me" on CDD Alert Details Page
+    Then I assert that the alert is assigned to the currently logged in user
+    # Documentation does not specify post-status change, so status assertion is omitted
+    # Documentation does not specify workflow completion message
+    # TODO confirm if audit log must be asserted
+
+    Examples:
+      | user                               |
+      | cdd_afc_analyst_dubai_user_1       |
+      | cdd_afc_analyst_switzerland_user_1 |
+      | cdd_afc_manager_dubai_user_1       |
+      | cdd_afc_manager_switzerland_user_1 |
+      | cdd_cc_dubai_user_1                |
+      | cdd_cc_switzerland_user_1          |
+      | admin                              |
+
+  Scenario Outline: CDD - 031 - User cannot assign an active CDD alert to themselves if lacking permission using "Assign to me" (Key Action)
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value         |
+      | Active/Inactive      | Active        |
+      | Type/Sub-Type        | CDD - ODD     |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Assign to me" action is absent or not clickable
+
+    Examples:
+      | user                                |
+      | wlm_afc_analyst_dubai_user_1        |
+      | wlm_afc_analyst_switzerland_user_1  |
+      | afc_governance_user_1               |
+      | cdd_qa_dubai_user_1                 |
+      | cdd_qa_switzerland_user_1           |
+      | wlm_afc_manager_dubai_user_1        |
+      | wlm_afc_manager_switzerland_user_1  |
+      | wlm_cc_dubai_user_1                 |
+      | wlm_cc_switzerland_user_1           |
+      | wlm_hr_dubai_user_1                 |
+      | wlm_hr_switzerland_user_1           |
+      | wlm_procurement_dubai_user_1        |
+      | wlm_procurement_switzerland_user_1  |
+
+# Assumptions / TODOs
+- The "Assign to me" (Key Action) is available only for users with permission as per the provided permission matrix.
+- "Assign to me" can be performed on any active alert, regardless of status, per workflow documentation.
+- Alert assignment updates the owner of the alert to the currently logged-in user, but does not change the status.
+- No reason or comment is required for this action, as not indicated by documentation.
+- No workflow completion banner or message is documented, so no assertion step included.
+- Audit log assertion is not included due to lack of documentation; add if future specs require.
+- The examples assume one scenario for users who should have the permission and one for those who should not; adjust if more granular role mapping is revealed.
+- OrgUnit filters and domain are not specified for this workflow, so not included in search criteria.
+- Status assertion omitted as action does not change alert status per documentation.

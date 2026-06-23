@@ -1,0 +1,134 @@
+```
+#mvn clean verify -Dcucumber.filter.tags="REYL_ODD_WORKFLOW and REYL_CDD_WORKFLOW and REYL_WORKFLOW_CDD_24" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_WORKFLOW_CDD_24
+
+Feature: CDD - 024 - Request for Manager Authorization when alert is AFC - Under Investigation and Risk Level is Medium-High or High
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: CDD - 024 - User can Request for Manager Authorization when Risk Level is Medium-High or High and Due Diligence complete
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value                |
+      | Org Unit             | <org unit>           |
+      | Status               | AFC - Under Investigation |
+      | Risk Level To Consider | <risk level>        |
+      | Active/Inactive      | Active               |
+    And I select the first not locked alert on All Alerts Page
+    When I select key action "Request for Manager Authorization" on CDD Alert Details Page
+    Then I enter all mandatory fields on Reason and Comment page:
+      | field                | value                                   |
+      | Reason               | <reason>                                |
+      | Comment              | Requesting manager authorization         |
+      | Additional comment   | Please review for approval.              |
+      | Stay on this Alert   | true                                    |
+    And I save the Reason and Comment
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    Then I assert that the Alert status is set to "Pending Manager Authorization" on Alert Details Page
+    When I select Audit button on the CDD Alert Details screen
+    Then I assert that Audit log contains the following data on the Alert Details Page:
+      | Action                        | Status Before                | Status After                    | Comment                                  |
+      | Request for Manager Authorization | AFC - Under Investigation | Pending Manager Authorization   | Requesting manager authorization Please review for approval. |
+
+    Examples:
+      | user                             | org unit     | risk level    | reason                                    |
+      | admin                            | Switzerland  | Medium-High   | Request Authorization to Accept            |
+      | admin                            | Dubai        | High          | Request Authorization to Accept with Condition |
+      | cdd_afc_analyst_switzerland_user_1 | Switzerland | High          | Request Authorization to Reject            |
+      | cdd_afc_analyst_dubai_user_1     | Dubai        | Medium-High   | Request Authorization to Accept            |
+
+  Scenario Outline: CDD - 024 - User cannot Request for Manager Authorization when Risk Level is not Medium-High or High
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value                        |
+      | Org Unit             | <org unit>                   |
+      | Status               | AFC - Under Investigation    |
+      | Risk Level To Consider | Low                        |
+      | Active/Inactive      | Active                       |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Request for Manager Authorization" action is absent or not clickable
+
+    Examples:
+      | user                               | org unit      |
+      | admin                              | Switzerland   |
+      | cdd_afc_analyst_switzerland_user_1 | Switzerland   |
+      | cdd_afc_analyst_dubai_user_1       | Dubai         |
+
+  Scenario Outline: CDD - 024 - User cannot Request for Manager Authorization when Due Diligence is not complete
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value                      |
+      | Org Unit             | <org unit>                 |
+      | Status               | AFC - Under Investigation  |
+      | Risk Level To Consider | <risk level>              |
+      | Active/Inactive      | Active                     |
+    And I select the first not locked alert on All Alerts Page with Due Diligence not complete
+    When I select key action "Request for Manager Authorization" on CDD Alert Details Page
+    Then I assert that a warning message is visible: "Action cannot be performed - The Due Diligence is not performed on subject [Customer ID] for which the 'To be Reviewed' flag is set to Y"
+
+    Examples:
+      | user                               | org unit      | risk level    |
+      | admin                              | Switzerland   | High          |
+      | cdd_afc_analyst_switzerland_user_1 | Switzerland   | High          |
+      | cdd_afc_analyst_dubai_user_1       | Dubai         | Medium-High   |
+
+  Scenario Outline: CDD - 024 - Only AFC Analysts and Managers can see Request for Manager Authorization action
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value                 |
+      | Org Unit             | Switzerland           |
+      | Status               | AFC - Under Investigation |
+      | Risk Level To Consider | High                |
+      | Active/Inactive      | Active                |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Request for Manager Authorization" action is absent or not clickable
+
+    Examples:
+      | user                            |
+      | wlm_afc_analyst_dubai_user_1    |
+      | wlm_afc_analyst_switzerland_user_1 |
+      | afc_governance_user_1           |
+      | cdd_afc_manager_dubai_user_1    |
+      | cdd_afc_manager_switzerland_user_1 |
+      | cdd_cc_dubai_user_1             |
+      | cdd_cc_switzerland_user_1       |
+      | cdd_qa_dubai_user_1             |
+      | cdd_qa_switzerland_user_1       |
+      | wlm_afc_manager_dubai_user_1    |
+      | wlm_afc_manager_switzerland_user_1 |
+      | wlm_cc_dubai_user_1             |
+      | wlm_cc_switzerland_user_1       |
+      | wlm_hr_dubai_user_1             |
+      | wlm_hr_switzerland_user_1       |
+      | wlm_procurement_dubai_user_1    |
+      | wlm_procurement_switzerland_user_1 |
+
+# Assumptions / TODOs
+- "Request for Manager Authorization" is a key action as per documentation.
+- "Reason" options used are based on those listed in documentation, simple representative values provided.
+- "Risk Level To Consider" field corresponds to alert_header.Risk_level_to_consider from documentation.
+- "Due Diligence complete" selection is performed via choosing an alert in desired test data context – UI selection for this is presumed available.
+- Warning/error text for incomplete due diligence is based on documentation and included as an assertion.
+- AFC Analyst and AFC Manager (i.e., cdd_afc_analyst_{ou}_user_1 and cdd_afc_manager_{ou}_user_1 and admin) have positive access, rest do not.
+- Example user lists include at least one user from each supported org unit/role.
+- Only users with permission per the permission matrix see/execute the action ("Request for Manager Authorization").
+- Email notification is not asserted in UI.
+- Exact navigation/menu item names, field IDs, etc., to be aligned with actual system implementation.
+- # TODO: Confirm availability of automation steps to pick alert with specific Due Diligence status.
+```

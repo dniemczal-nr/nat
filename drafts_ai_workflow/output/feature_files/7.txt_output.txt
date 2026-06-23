@@ -1,0 +1,76 @@
+#mvn clean verify -Dcucumber.filter.tags="REYL_WORKFLOW_CDD_07" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_WORKFLOW_CDD_07
+
+Feature: CDD - 007 - Edit Alert updates due date/details and audit log
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: CDD - 007 - User can edit an alert and save changes, updating audit log
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value      |
+      | Active/Inactive      | Active     |
+    And I select the first not locked alert on All Alerts Page
+    When I select key action "Edit Alert" on CDD Alert Details Page
+    And I update the Due Date field on the Alert Details screen to "31/12/2024"
+    And I click the Save button on Alert Details Page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    When I select Audit button on the CDD Alert Details screen
+    Then I assert that Audit log contains the following data on the Alert Details Page:
+      | Action     | Status Before | Status After | Reason           |
+      | Edit Alert | <status>      | <status>     | Update Required  |
+
+    Examples:
+      | user                                         | status  |
+      | admin                                        | <any active status>    |
+      | cdd_afc_analyst_dubai_user_1                 | <any active status>    |
+      | cdd_afc_analyst_switzerland_user_1           | <any active status>    |
+      | cdd_afc_manager_dubai_user_1                 | <any active status>    |
+      | cdd_afc_manager_switzerland_user_1           | <any active status>    |
+      | cdd_cc_dubai_user_1                          | <any active status>    |
+      | cdd_cc_switzerland_user_1                    | <any active status>    |
+
+  Scenario Outline: CDD - 007 - User without permissions cannot edit the alert
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field           | value  |
+      | Active/Inactive | Active |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Edit Alert" action is absent or not clickable
+
+    Examples:
+      | user                                |
+      | wlm_afc_analyst_dubai_user_1        |
+      | wlm_afc_analyst_switzerland_user_1  |
+      | afc_governance_user_1               |
+      | cdd_qa_dubai_user_1                 |
+      | cdd_qa_switzerland_user_1           |
+      | wlm_afc_manager_dubai_user_1        |
+      | wlm_afc_manager_switzerland_user_1  |
+      | wlm_cc_dubai_user_1                 |
+      | wlm_cc_switzerland_user_1           |
+      | wlm_hr_dubai_user_1                 |
+      | wlm_hr_switzerland_user_1           |
+      | wlm_procurement_dubai_user_1        |
+      | wlm_procurement_switzerland_user_1  |
+
+  # Assumptions / TODOs
+  - "Edit Alert" is assumed as a key action and present as a button or menu item on the Alert Details screen.
+  - Due Date is assumed to be editable as a sample field; actual editable fields may vary.
+  - Status before and after the edit remain the same; "<status>" is a placeholder for automation to substitute with the actual alert status.
+  - "Update Required" is the reason text as stated in the documentation.
+  - Users mapped to permission matrix as per documentation: only AFC Analyst, AFC Manager, CC KYC, and admin can edit alerts; all others should not be able to.
+  - There are no mandatory comment or reason validations enforced by UI, so none are tested.
+  - The audit log should record "Edit Alert" with a comment/field as shown; actual implementation may vary.
+  - If audit steps or UI selectors differ, refer to step definition implementation.
+  - # TODO: Confirm precise audit log field content and mapping for "<status>" and displayed action naming.

@@ -1,10 +1,304 @@
-You have the information about message format and the data present on the infolist. Besides that You will find organization units below. Please analyze the check below and provide the list of test cases in your answer. Focus on all conditions except for exclusion (all that make sense). Also don't bother with creating threshhold testing on algorithms, because they have additional conditions tested elswhere. Answer with the list only: it should contain test case name (check name + P/N + number), like this:
-Envelope test names in curly brackets
+You are an expert QA automation engineer working with NetReveal UI automation in Cucumber/Gherkin.
+
+Your task is to generate a COMPLETE `.feature` file for the workflow described in the documentation I will paste below.
+
+## Goal
+Produce a feature file in a style consistent with the example I provide, using existing or clearly reusable step wording where possible, and WITHOUT inventing unnecessary or unsupported UI steps.
+
+## Primary Objective
+Generate a high-quality Gherkin feature file that:
+- follows the structure and tone of the example feature file,
+- covers the documented workflow logic,
+- includes realistic positive/negative/permission scenarios where justified by the documentation,
+- avoids hallucinating steps, fields, buttons, screens, reasons, statuses, or permissions that are not explicitly supported by the documentation or clearly inferable from the example style,
+- is ready for refinement by an automation engineer.
+- includes postivie and negative scenarios for permission checks 
+
+---
+
+## INPUTS YOU WILL RECEIVE
+
+### 1) Example feature file style
+Use the following example as the primary reference for:
+- tag structure,
+- wording style,
+- scenario naming,
+- formatting,
+- step style,
+- permission scenario patterns,
+- assertions style,
+- comments style if helpful.
+- All field/values are needed in order to have a good match on the screen.
+
 ```
-	1. {10_0_1_P_01} – Alias=Jane, Name=Enoch,Delta_record_flag=Y,organization=12345678
-	2. {10_0_1_P_02} – Aliast=Gnome,Name=Hubert,Delta…
+#mvn clean verify -Dcucumber.filter.tags="11_CloseRejectToReject" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_WORKFLOW_CDD
+
+Feature: CDD - 011 - Customer - Close Reject the CDD Alert with Recommended To Reject status
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: CDD - 011 - User can Close Reject the CDD Alert with Recommended To Reject status
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value               |
+      | Created Between/From | 01/01/2020          |
+      | Active/Inactive      | Active              |
+      | Type/Sub-Type        | CDD - ODD           |
+      | Status               | Recommend to Reject |
+    And I select the first not locked alert on All Alerts Page
+    When I select key action "Close Reject" on CDD Alert Details Page
+    Then I add and save comment on the Reason and Comment page staying on the current Alert
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    When I select Audit button on the CDD Alert Details screen
+    Then I assert that Audit log contains the following data on the Alert Details Page:
+      | Action       | Status Before       | Status After      | Reason          |
+      | Close Reject | Recommend to Reject | Closed - Rejected | Hit on PEP list |
+
+    Examples:
+      | user  |
+      | admin |
+    
+  Scenario Outline: CDD - 011 - User cannot Close Reject the CDD Alert with Recommended To Reject status
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value               |
+      | Created Between/From | 01/01/2020          |
+      | Active/Inactive      | Active              |
+      | Type/Sub-Type        | CDD - ODD           |
+      | Status               | Recommend to Reject |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Close Reject" action is absent or not clickable
+
+    Examples:
+      | user  |
+      | admin |
 ```
-<organization> tag should correspond to orgunit list attached below. Based on that, given labels are triggered in a check (isp-ho orgunit label for example)
-Do not go outside of this specific check. All of checks will be provided in separate prompts, therefore don't invent anything else. So for example: for head_office orgunit use orgunit like 0306900000
-So explicitly state what organization code into organization tag. If You want orgunit_isp_head_office to be true You must use organization code with HO Perimiter check from the table!
-It is crucial that You put each test description in a single line like in the example.
+### 2) Workflow documentation
+I will paste the workflow specification / documentation at the end of the prompt.
+This is the source of truth for:
+- workflow transitions,
+- available actions,
+- statuses,
+- reasons,
+- mandatory comments,
+- permission expectations,
+- preconditions,
+- postconditions,
+- audit / system behaviour.
+
+---
+
+## HARD RULES (VERY IMPORTANT)
+
+### 1. Do NOT invent test logic
+Only generate scenarios that are supported by the documentation.
+If the documentation does not mention a permission matrix, do not manufacture permission scenarios.
+If the documentation does not mention reasons, do not add reasons.
+If the documentation does not mention comments, do not add comment validation steps.
+
+### 2. Do NOT invent UI step names unnecessarily
+Prefer:
+- reusing step phrasing from the example feature file,
+- adapting existing step patterns conservatively.
+
+If an exact automation step is not safely derivable from the example, do one of the following:
+- use a clearly marked placeholder comment, e.g. `# TODO exact existing step definition needed`
+- or use a neutral, minimal step phrasing that does not pretend unsupported implementation details exist.
+
+Do NOT create elaborate fictional UI interactions.
+
+### 3. Keep implementation assumptions minimal
+Do not assume:
+- exact menu paths,
+- exact field names,
+- exact reason codes,
+- exact outcome codes,
+- exact user names,
+- exact organisation units,
+unless they are explicitly present in the supplied example or documentation.
+
+### 4. Prefer business logic coverage over UI theatre
+Focus on:
+- workflow transition correctness,
+- action availability,
+- mandatory reason/comment validation,
+- resulting status,
+- audit log expectations,
+- “last updated by” checks,
+- permission coverage,
+- negative scenarios,
+only when supported.
+
+### 5. Be explicit about uncertainty
+If something is unclear from the documentation:
+- do NOT fabricate,
+- instead add a concise comment in the feature file, such as:
+  - `# TODO confirm exact user role`
+  - `# TODO confirm existing step definition for this action`
+  - `# Documentation does not specify whether audit log must be asserted`
+
+### 6. Keep the output directly usable
+Output only:
+- the final feature file,
+- followed by a short “Assumptions / TODOs” section.
+
+Do NOT output essays, explanations, or chain-of-thought.
+
+---
+
+## EXPECTED OUTPUT FORMAT
+
+Return the result in this structure:
+
+1. Optional top comment with mvn execution line (only if meaningful from the example style)
+2. Tags
+3. `Feature: ...`
+4. `Background:`
+5. Scenarios and/or Scenario Outlines
+6. `Examples:` blocks if needed
+7. Short section at the end:
+   - `# Assumptions / TODOs`
+   - bullet style comments
+
+---
+
+## GENERATION APPROACH
+
+When generating the feature file, follow this process:
+
+### A. Identify workflow scope
+From the documentation, determine:
+- source status/state,
+- target status/state,
+- triggering action,
+- required reason/comment,
+- expected system effect,
+- permission constraints,
+- audit expectations.
+
+### B. Decide what scenarios are justified
+Include only scenarios that are justified by the documentation, such as:
+- happy path,
+- mandatory reason validation,
+- mandatory comment validation,
+- negative action availability,
+- permission positive,
+- permission negative,
+- audit verification,
+- system-user update verification,
+- state transition verification.
+
+### C. Reuse scenario architecture from the example
+If applicable, mirror the example pattern:
+- admin / permissionless happy path,
+- sufficient permissions case,
+- insufficient permissions case,
+- workflow completion message assertion,
+- audit log assertions,
+- status assertions.
+
+But only include these if the documentation supports them.
+
+### D. Use cautious, reusable step phrasing
+Prefer steps similar to the example, such as:
+- logging in,
+- opening alerts,
+- changing search view,
+- providing search criteria,
+- selecting alert,
+- selecting action,
+- filling comment/reason,
+- saving,
+- asserting status,
+- asserting audit log,
+- asserting workflow completion message.
+
+### E. Do not overcomplicate
+If the workflow can be validated with fewer steps, keep it lean.
+Do not add steps just to mimic the sample if they are not needed.
+
+### F. Users to use
+Below is the list of users to consider for permission testing, use them all. If you don't know who should have permission,
+then include admin in positive and put everyone else in negative, but if you can infer anything from the documentation, do so.:
+    cdd_afc_analyst_dubai_user_1
+    cdd_afc_analyst_switzerland_user_1
+    wlm_afc_analyst_dubai_user_1
+    wlm_afc_analyst_switzerland_user_1
+    admin
+    afc_governance_user_1
+    cdd_afc_manager_dubai_user_1
+    cdd_afc_manager_switzerland_user_1
+    cdd_cc_dubai_user_1
+    cdd_cc_switzerland_user_1
+    cdd_qa_dubai_user_1
+    cdd_qa_switzerland_user_1
+    wlm_afc_manager_dubai_user_1
+    wlm_afc_manager_switzerland_user_1
+    wlm_cc_dubai_user_1
+    wlm_cc_switzerland_user_1
+    wlm_hr_dubai_user_1
+    wlm_hr_switzerland_user_1
+    wlm_procurement_dubai_user_1
+    wlm_procurement_switzerland_user_1
+
+G. Tags
+Use tags – @REYL_ODD_WORKFLOW and @REYL_CDD_WORKFLOW for all of them. Also add tag @REYL_WORKFLOW_CDD_xx 
+where xx is the number of the specification for this workflow, so like 01, 02, etc. This will help to easily select all scenarios for this workflow or a specific one.
+
+H. Base platform
+Assume the orgunit is 
+      | OrgUnit Code | Org Unit name     |
+      | 11           | Switzerland       |
+      | 44           | Dubai             |
+      | 22           | HR Swiss          |
+      | 55           | HR Dubai          |
+      | 33           | Procurement Swiss |
+      | 66           | Procurement Dubai |
+      
+      Domain is ODD (parse also from the example, in the future we will add CDD)
+      Status must be active unless you're working on inactive status (blocked/closed,released)
+      
+
+---
+
+## STYLE RULES
+
+- Use consistent, professional feature/scenario names.
+- Keep scenario names descriptive and business-focused.
+- Keep Gherkin readable and realistic for UI automation.
+- Use `Scenario Outline` only where parameterisation truly helps.
+- Use data tables where consistent with the example.
+- Preserve the tone and conventions of the sample feature file.
+- Include comments sparingly and only where helpful.
+- Do not generate duplicate scenarios with no added coverage.
+
+---
+
+## OUTPUT QUALITY CHECK BEFORE FINALISING
+
+Before producing the final feature file, internally verify:
+1. Every scenario maps to a documented rule.
+2. No reason / status / permission / UI detail was invented without evidence.
+3. Steps are as close as possible to the sample style.
+4. The output is complete enough to serve as a QA automation draft.
+5. Any ambiguity is flagged in comments rather than fabricated.
+
+---
+
+## FINAL INSTRUCTION
+
+Now generate the feature file based strictly on:
+- the example feature file style,
+- and the workflow documentation.
+
+If documentation is incomplete, produce the safest useful draft possible and mark missing pieces with concise `TODO` comments instead of inventing details.
+``

@@ -1,0 +1,9 @@
+#	Status Before the Action	Action	Status After the Action	Action Description	Mass Action	Key Action	Reasons
+28.		•	Closed -  Accepted
+•	Closed - Accepted with condition
+•	Closed - Rejected	•	QA Review 	•	QA Review (CDD)	Accessed from Alert Detail Screen to open Manually:
+1.	Displays screen to associate a reason and audit comment
+2.	Updates the Alert status to QA Review
+3.	Sets its QA flag to true. 
+
+NOTE: Only alerts which did not go through the QA process already can be moved to QA. Once QA has been done on the alert the workflow button should NOT be visible anymore.	N	Y	•	QA Manual

@@ -1,0 +1,128 @@
+#mvn clean verify -Dcucumber.filter.tags="13_AFCAnalysis" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_WORKFLOW_CDD_13
+
+Feature: CDD - 013 - AFC Analysis Action from Recommend to Accept/Accept with conditions/Reject
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: CDD - 013 - User can perform "AFC Analysis" on eligible CDD Alert and move to AFC - Under Investigation
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value                                      |
+      | Created Between/From | 01/01/2020                                 |
+      | Active/Inactive      | Active                                     |
+      | Type/Sub-Type        | CDD - ODD                                  |
+      | Status               | <source_status>                            |
+    And I select the first not locked alert on All Alerts Page
+    When I select key action "AFC Analysis" on CDD Alert Details Page
+    Then I add reason and comments on the Reason and Comment page staying on the current Alert:
+      | field                | value                                      |
+      | Reason               | Alert Ready for Treatment by AFC           |
+      | Comment              | AFC Analyst initial analysis commenced     |
+      | Additional comment   | Initial findings logged                    |
+    And I press "Stay on this Alert"
+    And I save and complete the "AFC Analysis" action
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    Then I assert that the CDD Alert status is "AFC - Under Investigation" on Alert Details Page
+    When I select Audit button on the CDD Alert Details screen
+    Then I assert that Audit log contains the following data on the Alert Details Page:
+      | Action        | Status Before              | Status After               | Reason                                | Comment                                 |
+      | AFC Analysis  | <source_status>            | AFC - Under Investigation  | Alert Ready for Treatment by AFC       | AFC Analyst initial analysis commenced   |
+
+    Examples:
+      | user                            | source_status                    |
+      | cdd_afc_analyst_dubai_user_1    | Recommend to Accept              |
+      | cdd_afc_analyst_switzerland_user_1 | Recommend to Accept           |
+      | cdd_afc_analyst_dubai_user_1    | Recommend to Accept with conditions |
+      | cdd_afc_analyst_switzerland_user_1 | Recommend to Accept with conditions |
+      | cdd_afc_analyst_dubai_user_1    | Recommend to Reject              |
+      | cdd_afc_analyst_switzerland_user_1 | Recommend to Reject           |
+      | cdd_afc_manager_dubai_user_1    | Recommend to Accept              |
+      | cdd_afc_manager_switzerland_user_1 | Recommend to Accept           |
+      | cdd_afc_manager_dubai_user_1    | Recommend to Accept with conditions |
+      | cdd_afc_manager_switzerland_user_1 | Recommend to Accept with conditions |
+      | cdd_afc_manager_dubai_user_1    | Recommend to Reject              |
+      | cdd_afc_manager_switzerland_user_1 | Recommend to Reject           |
+      | admin                           | Recommend to Accept              |
+      | admin                           | Recommend to Accept with conditions |
+      | admin                           | Recommend to Reject              |
+
+  Scenario Outline: CDD - 013 - User without AFC Analyst or Manager permissions cannot perform "AFC Analysis"
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value                    |
+      | Created Between/From | 01/01/2020               |
+      | Active/Inactive      | Active                   |
+      | Type/Sub-Type        | CDD - ODD                |
+      | Status               | <source_status>          |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "AFC Analysis" action is absent or not clickable
+
+    Examples:
+      | user                                  | source_status                       |
+      | wlm_afc_analyst_dubai_user_1          | Recommend to Accept                 |
+      | wlm_afc_analyst_switzerland_user_1    | Recommend to Accept                 |
+      | afc_governance_user_1                 | Recommend to Accept                 |
+      | cdd_cc_dubai_user_1                   | Recommend to Accept                 |
+      | cdd_cc_switzerland_user_1             | Recommend to Accept                 |
+      | cdd_qa_dubai_user_1                   | Recommend to Accept                 |
+      | cdd_qa_switzerland_user_1             | Recommend to Accept                 |
+      | wlm_afc_manager_dubai_user_1          | Recommend to Accept                 |
+      | wlm_afc_manager_switzerland_user_1    | Recommend to Accept                 |
+      | wlm_cc_dubai_user_1                   | Recommend to Accept                 |
+      | wlm_cc_switzerland_user_1             | Recommend to Accept                 |
+      | wlm_hr_dubai_user_1                   | Recommend to Accept                 |
+      | wlm_hr_switzerland_user_1             | Recommend to Accept                 |
+      | wlm_procurement_dubai_user_1          | Recommend to Accept                 |
+      | wlm_procurement_switzerland_user_1    | Recommend to Accept                 |
+      | wlm_afc_analyst_dubai_user_1          | Recommend to Accept with conditions |
+      | wlm_afc_analyst_switzerland_user_1    | Recommend to Accept with conditions |
+      | afc_governance_user_1                 | Recommend to Accept with conditions |
+      | cdd_cc_dubai_user_1                   | Recommend to Accept with conditions |
+      | cdd_cc_switzerland_user_1             | Recommend to Accept with conditions |
+      | cdd_qa_dubai_user_1                   | Recommend to Accept with conditions |
+      | cdd_qa_switzerland_user_1             | Recommend to Accept with conditions |
+      | wlm_afc_manager_dubai_user_1          | Recommend to Accept with conditions |
+      | wlm_afc_manager_switzerland_user_1    | Recommend to Accept with conditions |
+      | wlm_cc_dubai_user_1                   | Recommend to Accept with conditions |
+      | wlm_cc_switzerland_user_1             | Recommend to Accept with conditions |
+      | wlm_hr_dubai_user_1                   | Recommend to Accept with conditions |
+      | wlm_hr_switzerland_user_1             | Recommend to Accept with conditions |
+      | wlm_procurement_dubai_user_1          | Recommend to Accept with conditions |
+      | wlm_procurement_switzerland_user_1    | Recommend to Accept with conditions |
+      | wlm_afc_analyst_dubai_user_1          | Recommend to Reject                |
+      | wlm_afc_analyst_switzerland_user_1    | Recommend to Reject                |
+      | afc_governance_user_1                 | Recommend to Reject                |
+      | cdd_cc_dubai_user_1                   | Recommend to Reject                |
+      | cdd_cc_switzerland_user_1             | Recommend to Reject                |
+      | cdd_qa_dubai_user_1                   | Recommend to Reject                |
+      | cdd_qa_switzerland_user_1             | Recommend to Reject                |
+      | wlm_afc_manager_dubai_user_1          | Recommend to Reject                |
+      | wlm_afc_manager_switzerland_user_1    | Recommend to Reject                |
+      | wlm_cc_dubai_user_1                   | Recommend to Reject                |
+      | wlm_cc_switzerland_user_1             | Recommend to Reject                |
+      | wlm_hr_dubai_user_1                   | Recommend to Reject                |
+      | wlm_hr_switzerland_user_1             | Recommend to Reject                |
+      | wlm_procurement_dubai_user_1          | Recommend to Reject                |
+      | wlm_procurement_switzerland_user_1    | Recommend to Reject                |
+
+  # Assumptions / TODOs
+  # - Only AFC Analyst, AFC Manager, and admin users are permitted for "AFC Analysis" based on permissions matrix.
+  # - The screen asks for Reason ("Alert Ready for Treatment by AFC"), Comment (mandatory), and Additional Comment (optional); both comment fields filled for positive scenario.
+  # - No negative (validation error) scenarios included as documentation does not require reason and comments to be validated individually.
+  # - "Stay on this Alert" radio button, and specific fields assumed present per workflow documentation.
+  # - Audit log is checked, asserting provided Reason and Comment as per documentation.
+  # - Status transition and workflow completion success message asserted as per NetReveal conventions.
+  # - User/OrgUnit/Domain matches sample and documentation context.
+  # - If a step wording is not exactly matched in existing test pack, review at implementation phase.
+  # - Source statuses for "AFC Analysis" are strictly: "Recommend to Accept", "Recommend to Accept with conditions", "Recommend to Reject".

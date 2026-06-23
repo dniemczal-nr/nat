@@ -1,0 +1,342 @@
+{
+  "date": "YYYYMMDD",
+  "feature": "ISPREYLGEP-35",
+  "amlRelevantLinkTypes": [
+    "INVESTOR"
+  ],
+  "nonAmlRelevantLinkTypes": [
+    "DEMENTOR"
+  ],
+  "cases": {
+    "L01_EARLIER_TO_MANDATE_PROPAGATION": {
+      "pre": {
+        "customer1Key": "CUSTOMER_EARLIER_NRD_ID",
+        "customer1Id": "E935878CFE33F0489752A7EA60",
+        "customer2Key": "MANDATE_PROPAGATION_ID",
+        "customer2Id": "6297C6EB6E1A230F2DA464E4C1",
+        "linkType": "INVESTOR",
+        "percentageOwnership": "70",
+        "ultimateBeneficialOwnerFlag": "N",
+        "fromTimestamp": "19000101000000",
+        "toTimestamp": "99991231000000",
+        "parentId": "-1",
+        "parentLinkType": "",
+        "parentPercentageOwnership": ""
+      },
+      "post": {
+        "customer1Key": "CUSTOMER_EARLIER_NRD_ID",
+        "customer1Id": "E935878CFE33F0489752A7EA60",
+        "customer2Key": "MANDATE_PROPAGATION_ID",
+        "customer2Id": "6297C6EB6E1A230F2DA464E4C1",
+        "linkType": "INVESTOR",
+        "percentageOwnership": "70",
+        "ultimateBeneficialOwnerFlag": "N",
+        "fromTimestamp": "19000101000000",
+        "toTimestamp": "99991231000000",
+        "parentId": "-1",
+        "parentLinkType": "",
+        "parentPercentageOwnership": ""
+      }
+    },
+    "L02_LATER_TO_MANDATE_NO_CHANGE": {
+      "pre": {
+        "customer1Key": "CUSTOMER_LATER_NRD_ID",
+        "customer1Id": "EEB0B7F9B0177DC3F0309D265D",
+        "customer2Key": "MANDATE_NO_CHANGE_ID",
+        "customer2Id": "DB952FD2965D3796E286AA9E27",
+        "linkType": "INVESTOR",
+        "percentageOwnership": "65",
+        "ultimateBeneficialOwnerFlag": "N",
+        "fromTimestamp": "19000101000000",
+        "toTimestamp": "99991231000000",
+        "parentId": "-1",
+        "parentLinkType": "",
+        "parentPercentageOwnership": ""
+      },
+      "post": {
+        "customer1Key": "CUSTOMER_LATER_NRD_ID",
+        "customer1Id": "EEB0B7F9B0177DC3F0309D265D",
+        "customer2Key": "MANDATE_NO_CHANGE_ID",
+        "customer2Id": "DB952FD2965D3796E286AA9E27",
+        "linkType": "INVESTOR",
+        "percentageOwnership": "65",
+        "ultimateBeneficialOwnerFlag": "N",
+        "fromTimestamp": "19000101000000",
+        "toTimestamp": "99991231000000",
+        "parentId": "-1",
+        "parentLinkType": "",
+        "parentPercentageOwnership": ""
+      }
+    },
+    "L03_MULTI_A_TO_MANDATE": {
+      "pre": {
+        "customer1Key": "CUSTOMER_A_ID",
+        "customer1Id": "C2C5E9923720E63BB537F66B70",
+        "customer2Key": "MANDATE_MULTI_LINKS_ID",
+        "customer2Id": "9A670A895A3A2FEB501847E9A4",
+        "linkType": "INVESTOR",
+        "percentageOwnership": "25",
+        "ultimateBeneficialOwnerFlag": "N",
+        "fromTimestamp": "19000101000000",
+        "toTimestamp": "99991231000000",
+        "parentId": "-1",
+        "parentLinkType": "",
+        "parentPercentageOwnership": ""
+      },
+      "post": {
+        "customer1Key": "CUSTOMER_A_ID",
+        "customer1Id": "C2C5E9923720E63BB537F66B70",
+        "customer2Key": "MANDATE_MULTI_LINKS_ID",
+        "customer2Id": "9A670A895A3A2FEB501847E9A4",
+        "linkType": "INVESTOR",
+        "percentageOwnership": "25",
+        "ultimateBeneficialOwnerFlag": "N",
+        "fromTimestamp": "19000101000000",
+        "toTimestamp": "99991231000000",
+        "parentId": "-1",
+        "parentLinkType": "",
+        "parentPercentageOwnership": ""
+      }
+    },
+    "L04_MULTI_B_TO_MANDATE": {
+      "pre": {
+        "customer1Key": "CUSTOMER_B_ID",
+        "customer1Id": "FB208E900C1147E2EE4FEAD100",
+        "customer2Key": "MANDATE_MULTI_LINKS_ID",
+        "customer2Id": "9A670A895A3A2FEB501847E9A4",
+        "linkType": "INVESTOR",
+        "percentageOwnership": "40",
+        "ultimateBeneficialOwnerFlag": "N",
+        "fromTimestamp": "19000101000000",
+        "toTimestamp": "99991231000000",
+        "parentId": "-1",
+        "parentLinkType": "",
+        "parentPercentageOwnership": ""
+      },
+      "post": {
+        "customer1Key": "CUSTOMER_B_ID",
+        "customer1Id": "FB208E900C1147E2EE4FEAD100",
+        "customer2Key": "MANDATE_MULTI_LINKS_ID",
+        "customer2Id": "9A670A895A3A2FEB501847E9A4",
+        "linkType": "INVESTOR",
+        "percentageOwnership": "40",
+        "ultimateBeneficialOwnerFlag": "N",
+        "fromTimestamp": "19000101000000",
+        "toTimestamp": "99991231000000",
+        "parentId": "-1",
+        "parentLinkType": "",
+        "parentPercentageOwnership": ""
+      }
+    },
+    "L05_MULTI_C_TO_MANDATE": {
+      "pre": {
+        "customer1Key": "CUSTOMER_C_ID",
+        "customer1Id": "2C43DC72CD30B80743205C2963",
+        "customer2Key": "MANDATE_MULTI_LINKS_ID",
+        "customer2Id": "9A670A895A3A2FEB501847E9A4",
+        "linkType": "INVESTOR",
+        "percentageOwnership": "15",
+        "ultimateBeneficialOwnerFlag": "N",
+        "fromTimestamp": "19000101000000",
+        "toTimestamp": "99991231000000",
+        "parentId": "-1",
+        "parentLinkType": "",
+        "parentPercentageOwnership": ""
+      },
+      "post": {
+        "customer1Key": "CUSTOMER_C_ID",
+        "customer1Id": "2C43DC72CD30B80743205C2963",
+        "customer2Key": "MANDATE_MULTI_LINKS_ID",
+        "customer2Id": "9A670A895A3A2FEB501847E9A4",
+        "linkType": "INVESTOR",
+        "percentageOwnership": "15",
+        "ultimateBeneficialOwnerFlag": "N",
+        "fromTimestamp": "19000101000000",
+        "toTimestamp": "99991231000000",
+        "parentId": "-1",
+        "parentLinkType": "",
+        "parentPercentageOwnership": ""
+      }
+    },
+    "L06_NON_AML_TO_MANDATE": {
+      "pre": {
+        "customer1Key": "CUSTOMER_NON_AML_ID",
+        "customer1Id": "95DFD3AF5AF59D6FEAACBFF61E",
+        "customer2Key": "MANDATE_NON_AML_ID",
+        "customer2Id": "D979573EF8BDB23F4F4EA244D2",
+        "linkType": "DEMENTOR",
+        "percentageOwnership": "80",
+        "ultimateBeneficialOwnerFlag": "N",
+        "fromTimestamp": "19000101000000",
+        "toTimestamp": "99991231000000",
+        "parentId": "-1",
+        "parentLinkType": "",
+        "parentPercentageOwnership": ""
+      },
+      "post": {
+        "customer1Key": "CUSTOMER_NON_AML_ID",
+        "customer1Id": "95DFD3AF5AF59D6FEAACBFF61E",
+        "customer2Key": "MANDATE_NON_AML_ID",
+        "customer2Id": "D979573EF8BDB23F4F4EA244D2",
+        "linkType": "DEMENTOR",
+        "percentageOwnership": "80",
+        "ultimateBeneficialOwnerFlag": "N",
+        "fromTimestamp": "19000101000000",
+        "toTimestamp": "99991231000000",
+        "parentId": "-1",
+        "parentLinkType": "",
+        "parentPercentageOwnership": ""
+      }
+    },
+    "L07_CUSTOMER_BASE_TO_HOP1": {
+      "pre": {
+        "customer1Key": "CUSTOMER_BASE_ID",
+        "customer1Id": "D7BD4999AF68526780FC78B246",
+        "customer2Key": "MANDATE_HOP1_ID",
+        "customer2Id": "23EECA9F4FDFC36B40A92FB2EC",
+        "linkType": "INVESTOR",
+        "percentageOwnership": "60",
+        "ultimateBeneficialOwnerFlag": "N",
+        "fromTimestamp": "19000101000000",
+        "toTimestamp": "99991231000000",
+        "parentId": "-1",
+        "parentLinkType": "",
+        "parentPercentageOwnership": ""
+      },
+      "post": {
+        "customer1Key": "CUSTOMER_BASE_ID",
+        "customer1Id": "D7BD4999AF68526780FC78B246",
+        "customer2Key": "MANDATE_HOP1_ID",
+        "customer2Id": "23EECA9F4FDFC36B40A92FB2EC",
+        "linkType": "INVESTOR",
+        "percentageOwnership": "60",
+        "ultimateBeneficialOwnerFlag": "N",
+        "fromTimestamp": "19000101000000",
+        "toTimestamp": "99991231000000",
+        "parentId": "-1",
+        "parentLinkType": "",
+        "parentPercentageOwnership": ""
+      }
+    },
+    "L08_MANDATE_SOURCE_TO_TARGET": {
+      "pre": {
+        "customer1Key": "MANDATE_SOURCE_ID",
+        "customer1Id": "5FDC021C6075B6730E57FF6B55",
+        "customer2Key": "MANDATE_TARGET_ID",
+        "customer2Id": "CDAFD44F17F227F2A578653855",
+        "linkType": "INVESTOR",
+        "percentageOwnership": "60",
+        "ultimateBeneficialOwnerFlag": "N",
+        "fromTimestamp": "19000101000000",
+        "toTimestamp": "99991231000000",
+        "parentId": "-1",
+        "parentLinkType": "",
+        "parentPercentageOwnership": ""
+      },
+      "post": {
+        "customer1Key": "MANDATE_SOURCE_ID",
+        "customer1Id": "5FDC021C6075B6730E57FF6B55",
+        "customer2Key": "MANDATE_TARGET_ID",
+        "customer2Id": "CDAFD44F17F227F2A578653855",
+        "linkType": "INVESTOR",
+        "percentageOwnership": "60",
+        "ultimateBeneficialOwnerFlag": "N",
+        "fromTimestamp": "19000101000000",
+        "toTimestamp": "99991231000000",
+        "parentId": "-1",
+        "parentLinkType": "",
+        "parentPercentageOwnership": ""
+      }
+    },
+    "L09_MANDATE_HOP1_TO_HOP2": {
+      "pre": {
+        "customer1Key": "MANDATE_HOP1_ID",
+        "customer1Id": "23EECA9F4FDFC36B40A92FB2EC",
+        "customer2Key": "MANDATE_HOP2_ID",
+        "customer2Id": "F8880D3C85302CD3596D2AF928",
+        "linkType": "INVESTOR",
+        "percentageOwnership": "60",
+        "ultimateBeneficialOwnerFlag": "N",
+        "fromTimestamp": "19000101000000",
+        "toTimestamp": "99991231000000",
+        "parentId": "-1",
+        "parentLinkType": "",
+        "parentPercentageOwnership": ""
+      },
+      "post": {
+        "customer1Key": "MANDATE_HOP1_ID",
+        "customer1Id": "23EECA9F4FDFC36B40A92FB2EC",
+        "customer2Key": "MANDATE_HOP2_ID",
+        "customer2Id": "F8880D3C85302CD3596D2AF928",
+        "linkType": "INVESTOR",
+        "percentageOwnership": "60",
+        "ultimateBeneficialOwnerFlag": "N",
+        "fromTimestamp": "19000101000000",
+        "toTimestamp": "99991231000000",
+        "parentId": "-1",
+        "parentLinkType": "",
+        "parentPercentageOwnership": ""
+      }
+    },
+    "L10_MANUAL_ADJ_TO_MANDATE": {
+      "pre": {
+        "customer1Key": "CUSTOMER_MANUAL_ADJ_ID",
+        "customer1Id": "F2D2800FA06DD4A4E4EA169501",
+        "customer2Key": "MANDATE_ADJ_ID",
+        "customer2Id": "4FDFFC39BFC319DF16309B23A1",
+        "linkType": "INVESTOR",
+        "percentageOwnership": "55",
+        "ultimateBeneficialOwnerFlag": "N",
+        "fromTimestamp": "19000101000000",
+        "toTimestamp": "99991231000000",
+        "parentId": "-1",
+        "parentLinkType": "",
+        "parentPercentageOwnership": ""
+      },
+      "post": {
+        "customer1Key": "CUSTOMER_MANUAL_ADJ_ID",
+        "customer1Id": "F2D2800FA06DD4A4E4EA169501",
+        "customer2Key": "MANDATE_ADJ_ID",
+        "customer2Id": "4FDFFC39BFC319DF16309B23A1",
+        "linkType": "INVESTOR",
+        "percentageOwnership": "55",
+        "ultimateBeneficialOwnerFlag": "N",
+        "fromTimestamp": "19000101000000",
+        "toTimestamp": "99991231000000",
+        "parentId": "-1",
+        "parentLinkType": "",
+        "parentPercentageOwnership": ""
+      }
+    },
+    "L11_IFS_TO_MANDATE": {
+      "pre": {
+        "customer1Key": "CUSTOMER_IFS_ID",
+        "customer1Id": "C05517882A73A5F1B4AB1B2459",
+        "customer2Key": "MANDATE_IFS_ID",
+        "customer2Id": "DE87F474061F1E7E026EDF45AF",
+        "linkType": "INVESTOR",
+        "percentageOwnership": "55",
+        "ultimateBeneficialOwnerFlag": "N",
+        "fromTimestamp": "19000101000000",
+        "toTimestamp": "99991231000000",
+        "parentId": "-1",
+        "parentLinkType": "",
+        "parentPercentageOwnership": ""
+      },
+      "post": {
+        "customer1Key": "CUSTOMER_IFS_ID",
+        "customer1Id": "C05517882A73A5F1B4AB1B2459",
+        "customer2Key": "MANDATE_IFS_ID",
+        "customer2Id": "DE87F474061F1E7E026EDF45AF",
+        "linkType": "INVESTOR",
+        "percentageOwnership": "55",
+        "ultimateBeneficialOwnerFlag": "N",
+        "fromTimestamp": "19000101000000",
+        "toTimestamp": "99991231000000",
+        "parentId": "-1",
+        "parentLinkType": "",
+        "parentPercentageOwnership": ""
+      }
+    }
+  }
+}

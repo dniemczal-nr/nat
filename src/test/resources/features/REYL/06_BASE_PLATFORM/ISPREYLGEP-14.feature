@@ -7,6 +7,7 @@ Feature: Test the user groups configuration
     Given I open NetReveal Environment
 
   @ISPREYLGEP-14
+  @TC-055
   Scenario: Verify existence of required user groups
     Then I verify the following user groups exist
       | Group                         |
@@ -34,6 +35,7 @@ Feature: Test the user groups configuration
 
   @ISPREYLGEP-14
   @ISPREYLGEP-72
+  @TC-056
   Scenario: Verify user groups configuration
     Then I verify the user groups configuration
       | Group                         | Role                    | Domain    | Organization Unit | Email |
@@ -61,12 +63,14 @@ Feature: Test the user groups configuration
       | Mail Central File Dubai       |                         |           |                   |       |
 
   @ISPREYLGEP-18
+  @TC-057
   Scenario: Verify existence of required user groups
     Then I verify the following user groups exist
       | Group            |
       | IT Administrator |
 
   @ISPREYLGEP-18
+  @TC-058
   Scenario: Verify user groups configuration
     Then I verify the user groups configuration
       | Group            | Role             | Domain    | Organization Unit | Email |

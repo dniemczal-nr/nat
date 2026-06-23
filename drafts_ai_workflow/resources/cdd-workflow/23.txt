@@ -1,0 +1,34 @@
+#	Status Before the Action	Action	Status After the Action	Action Description	Mass Action	Key Action	Reasons
+23.		•	Pending CAC approval	•	Close Reject
+	•	Closed - Rejected 	Rejects the customer and closes the alert.
+ Finalizes the alert investigation and changes customer status accordingly (see customer workflow).
+
+Action is available from  “Pending CAC approval” only if alert_header.Risk_level_to_consider is equal to “High”.
+Checks if the Due Diligence is performed on all classic customers linked to the alert, in case not performed the alert cannot be closed and a warning message will be provided (Action cannot be performed - The Due Diligence is not performed on subject [Customer ID] for which the “To be Reviewed” flag is set to Y
+
+1.	Shows first step asking for a confirmation of the action.
+2.	Shows screen with a reason, two comment textboxes (comment + CAC Decision (Conditions if any)) and Get Next Alert and Stay on this Alert radio buttons to determine the target screen after the action is executed.
+An additional field will be displayed to force user to set a CAC approval date.
+3.	A list of the classic customers (customer_category=”Connected Party”) with AML Relevant Role as described on DEL-05 linked to the alert is also displayed allowing user to select some of them.
+On action validation, these customer_id will be stored in the CDDRejectedCustomer list/table if not already existing.
+An audit log entry will be added on customer level (“Added to CDDRejectedCustomer list”).
+4.	Updates the alert status to Closed - Rejected 
+5.	Updates the mandate status to Rejected (prevent any scoring process and Alert generation) and logs an audit record in the mandate action log. Next Review Date for this mandate is set for sysdate 
+6.	For onboarding alerts only, sends the final investigation results message to the originating application
+7.	Update NRD date of the linked classic customers that have been reviewed since the alert creation date (REYL_CUSTOMER_INFO.LAST_REVIEW_BY USER >=alert_header.ww_creation_timestamp), to set alert closure date + Review Period related to risk level.
+8.	Basing on all the classic customers linked to the current alert, check NRD for all the mandates linked to them, to ensure mandate’s NRD reflects the most recent NRD of all customers linked to them
+9.	If the user selects the:
+	Get Next Alert radio button, the user is navigated to the next alert pulled from a queue that the user is subscribed to
+	Stay on Alert radio button, the user is navigated back to the current alert
+
+Audit Log:
+A "Close Reject" entry is added to the audit log. Its comment is populated with text set in first Comment field, and with second text set in a dedicated comment field	N	Y	•	Insufficient Client Identification 
+•	Hit on PEP List 
+•	Hit on Internal List 
+•	Source of Funds Not Identified 
+•	NCCT 
+•	Suspicion 
+•	Opaque 
+•	Terrorism 
+•	Other 
+•	Exit Recommended

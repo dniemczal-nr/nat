@@ -1,0 +1,178 @@
+#mvn clean verify -Dcucumber.filter.tags="@REYL_ODD_WORKFLOW and @REYL_CDD_WORKFLOW and @REYL_WORKFLOW_CDD_21" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_WORKFLOW_CDD_21
+
+Feature: CDD - 021 - Close Reject action transitions AFC - Under Investigation alert with Low or Medium-Low risk to Closed - Rejected
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: CDD - 021 - AFC Analyst or Manager can Close Reject an alert in "AFC - Under Investigation" with Low or Medium-Low risk level
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                      | value                  |
+      | Created Between/From       | 01/01/2020             |
+      | Active/Inactive            | Active                 |
+      | Type/Sub-Type              | CDD - ODD              |
+      | Status                     | AFC - Under Investigation |
+      | Risk Level To Consider     | Low                    |
+    And I select the first not locked alert on All Alerts Page
+    When I select key action "Close Reject" on CDD Alert Details Page
+    Then I am prompted for confirmation
+    When I confirm the action
+    Then I am presented with Reason and two Comment fields, and selection of linked classic customers
+    When I provide the following on the Reason and Comment page and save:
+      | Reason      | Comment example           | Additional comment example |
+      | <reason>    | Automated test comment    | Additional test comment    |
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    When I select Audit button on the CDD Alert Details screen
+    Then I assert that Audit log contains the following data on the Alert Details Page:
+      | Action       | Status Before           | Status After        | Reason      | Comment             | Additional comment      |
+      | Close Reject | AFC - Under Investigation | Closed - Rejected | <reason>    | Automated test comment | Additional test comment |
+
+    Examples:
+      | user                                        | reason                       |
+      | cdd_afc_analyst_dubai_user_1                | Hit on PEP List              |
+      | cdd_afc_analyst_switzerland_user_1          | Suspicion                    |
+      | cdd_afc_manager_dubai_user_1                | Insufficient Client Identification |
+      | cdd_afc_manager_switzerland_user_1          | Source of Funds Not Identified |
+      | admin                                       | Exit Recommended             |
+
+  Scenario Outline: CDD - 021 - User cannot Close Reject an alert in "AFC - Under Investigation" if alert risk is not Low or Medium-Low
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                      | value                  |
+      | Created Between/From       | 01/01/2020             |
+      | Active/Inactive            | Active                 |
+      | Type/Sub-Type              | CDD - ODD              |
+      | Status                     | AFC - Under Investigation |
+      | Risk Level To Consider     | High                   |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Close Reject" action is absent or not clickable
+
+    Examples:
+      | user                                        |
+      | cdd_afc_analyst_dubai_user_1                |
+      | cdd_afc_analyst_switzerland_user_1          |
+      | cdd_afc_manager_dubai_user_1                |
+      | cdd_afc_manager_switzerland_user_1          |
+      | admin                                       |
+      | afc_governance_user_1                       |
+      | cdd_cc_dubai_user_1                         |
+      | cdd_cc_switzerland_user_1                   |
+      | cdd_qa_dubai_user_1                         |
+      | cdd_qa_switzerland_user_1                   |
+      | wlm_afc_analyst_dubai_user_1                |
+      | wlm_afc_analyst_switzerland_user_1          |
+      | wlm_afc_manager_dubai_user_1                |
+      | wlm_afc_manager_switzerland_user_1          |
+      | wlm_cc_dubai_user_1                         |
+      | wlm_cc_switzerland_user_1                   |
+      | wlm_hr_dubai_user_1                         |
+      | wlm_hr_switzerland_user_1                   |
+      | wlm_procurement_dubai_user_1                |
+      | wlm_procurement_switzerland_user_1          |
+
+  Scenario Outline: CDD - 021 - User cannot Close Reject an alert in "AFC - Under Investigation" if Due Diligence is not performed for all classic customers
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                      | value                  |
+      | Created Between/From       | 01/01/2020             |
+      | Active/Inactive            | Active                 |
+      | Type/Sub-Type              | CDD - ODD              |
+      | Status                     | AFC - Under Investigation |
+      | Risk Level To Consider     | Low                    |
+      # Data setup must ensure at least one linked customer has Due Diligence incomplete
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Close Reject" action displays error message: "Action cannot be performed - The Due Diligence is not performed on subject [Customer ID] for which the “To be Reviewed” flag is set to Y"
+
+    Examples:
+      | user                                        |
+      | cdd_afc_analyst_dubai_user_1                |
+      | cdd_afc_analyst_switzerland_user_1          |
+      | cdd_afc_manager_dubai_user_1                |
+      | cdd_afc_manager_switzerland_user_1          |
+      | admin                                       |
+
+  Scenario Outline: CDD - 021 - User with insufficient permissions cannot Close Reject an alert in "AFC - Under Investigation"
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                      | value                  |
+      | Created Between/From       | 01/01/2020             |
+      | Active/Inactive            | Active                 |
+      | Type/Sub-Type              | CDD - ODD              |
+      | Status                     | AFC - Under Investigation |
+      | Risk Level To Consider     | Low                    |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Close Reject" action is absent or not clickable
+
+    Examples:
+      | user                                        |
+      | afc_governance_user_1                       |
+      | cdd_cc_dubai_user_1                         |
+      | cdd_cc_switzerland_user_1                   |
+      | cdd_qa_dubai_user_1                         |
+      | cdd_qa_switzerland_user_1                   |
+      | wlm_afc_analyst_dubai_user_1                |
+      | wlm_afc_analyst_switzerland_user_1          |
+      | wlm_afc_manager_dubai_user_1                |
+      | wlm_afc_manager_switzerland_user_1          |
+      | wlm_cc_dubai_user_1                         |
+      | wlm_cc_switzerland_user_1                   |
+      | wlm_hr_dubai_user_1                         |
+      | wlm_hr_switzerland_user_1                   |
+      | wlm_procurement_dubai_user_1                |
+      | wlm_procurement_switzerland_user_1          |
+
+  Scenario Outline: CDD - 021 - Reason and both comment fields must be provided when performing Close Reject
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                      | value                  |
+      | Created Between/From       | 01/01/2020             |
+      | Active/Inactive            | Active                 |
+      | Type/Sub-Type              | CDD - ODD              |
+      | Status                     | AFC - Under Investigation |
+      | Risk Level To Consider     | Low                    |
+    And I select the first not locked alert on All Alerts Page
+    When I select key action "Close Reject" on CDD Alert Details Page
+    Then I am prompted for confirmation
+    When I confirm the action
+    Then I am presented with Reason and two Comment fields, and selection of linked classic customers
+    When I attempt to save Close Reject without mandatory Reason or either comment field
+    Then I assert that validation error message is displayed and action is not completed
+
+    Examples:
+      | user                                        |
+      | cdd_afc_analyst_dubai_user_1                |
+      | cdd_afc_manager_dubai_user_1                |
+
+# Assumptions / TODOs
+- Actionable only if risk_level_to_consider is "Low" or "Medium-Low" (only "Low" shown in test data for brevity).
+- Only AFC Analyst, AFC Manager, and admin have permission for Close Reject as per documentation.
+- Risk Level field present as "Risk Level To Consider" in search criteria.
+- Reason and two Comment fields are mandatory as per documentation.
+- "Key action" step and UI component names reused from example file; adjust if actual application step definitions differ.
+- "Risk Level To Consider: Medium-Low" not shown for brevity but should be covered similarly.
+- Negative tests on permissions include all users without explicit Close Reject rights in documentation.
+- Validation on Due Diligence and customer selection is assumed based on documentation, but possible additional business logic may be required.
+- All Reason values listed in documentation are valid and may need their own test parametrisation.
+- Audit log checks presence of both comment fields—update step if actual application audits comment fields differently.
+- # TODO any field/screen labels that differ should be checked against the real UI
+- # TODO verify if additional system UI outcomes (mandate status, next review date, NRD sync, etc.) need UI-level validation

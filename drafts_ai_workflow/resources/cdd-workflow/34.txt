@@ -1,0 +1,10 @@
+#	Status Before the Action	Action	Status After the Action	Action Description	Mass Action	Key Action	Reasons
+34.		•	All active statuses	•	Assign (Mass Action) 
+	•	All active statuses	Assign an alert to a particular user. 
+1.	 User selects one or more alerts and clicks the Assign button on the toolbar in any list of Alerts (on any non-workflow screen) 
+2.	 Search User screen appears to the user that allows a user to be selected to whom the alert will be assigned 
+3.	 Navigates to Select Reason and Audit Comment screen 
+4.	 User selects a reason and adds a comment 
+5.	Alert is assigned to the selected user on the submission of the screen	Y	N	•	Alert Ready For Treatment 
+•	Reassign in Absence 
+•	Other 

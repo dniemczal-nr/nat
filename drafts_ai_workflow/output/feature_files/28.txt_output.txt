@@ -1,0 +1,150 @@
+#mvn clean verify -Dcucumber.filter.tags="REYL_CDD_WORKFLOW_28" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_WORKFLOW_CDD_28
+
+Feature: CDD - 028 - Manually send Alert to QA Review via QA Review (CDD) action
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: CDD - 028 - User can manually send Alert with Closed status to QA Review via QA Review (CDD) action
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value                         |
+      | Created Between/From | 01/01/2020                    |
+      | Active/Inactive      | Active                        |
+      | Type/Sub-Type        | CDD - ODD                     |
+      | Status               | <closed_status>               |
+    And I select the first not locked alert on All Alerts Page
+    When I select key action "QA Review (CDD)" on CDD Alert Details Page
+    Then I add and save comment on the Reason and Comment page staying on the current Alert
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    Then I assert that Alert status is "QA Review" on Alert Details Page
+    When I select Audit button on the CDD Alert Details screen
+    Then I assert that Audit log contains the following data on the Alert Details Page:
+      | Action         | Status Before           | Status After   | Reason     |
+      | QA Review (CDD)| <closed_status>        | QA Review      | QA Manual  |
+    # Assert QA flag is set to true
+    Then I assert that QA flag is true on Alert Details Page
+
+    Examples:
+      | user                        | closed_status                |
+      | cdd_qa_dubai_user_1         | Closed - Accepted            |
+      | cdd_qa_dubai_user_1         | Closed - Accepted with condition |
+      | cdd_qa_dubai_user_1         | Closed - Rejected            |
+      | cdd_qa_switzerland_user_1   | Closed - Accepted            |
+      | cdd_qa_switzerland_user_1   | Closed - Accepted with condition |
+      | cdd_qa_switzerland_user_1   | Closed - Rejected            |
+      | admin                       | Closed - Accepted            |
+      | admin                       | Closed - Accepted with condition |
+      | admin                       | Closed - Rejected            |
+
+  Scenario Outline: CDD - 028 - User cannot see QA Review (CDD) key action for Closed Alerts if not permitted
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value                         |
+      | Created Between/From | 01/01/2020                    |
+      | Active/Inactive      | Active                        |
+      | Type/Sub-Type        | CDD - ODD                     |
+      | Status               | <closed_status>               |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "QA Review (CDD)" action is absent or not clickable
+
+    Examples:
+      | user                                 | closed_status                |
+      | cdd_afc_analyst_dubai_user_1         | Closed - Accepted            |
+      | cdd_afc_analyst_dubai_user_1         | Closed - Accepted with condition |
+      | cdd_afc_analyst_dubai_user_1         | Closed - Rejected            |
+      | cdd_afc_analyst_switzerland_user_1   | Closed - Accepted            |
+      | cdd_afc_analyst_switzerland_user_1   | Closed - Accepted with condition |
+      | cdd_afc_analyst_switzerland_user_1   | Closed - Rejected            |
+      | afc_governance_user_1                | Closed - Accepted            |
+      | afc_governance_user_1                | Closed - Accepted with condition |
+      | afc_governance_user_1                | Closed - Rejected            |
+      | cdd_afc_manager_dubai_user_1         | Closed - Accepted            |
+      | cdd_afc_manager_dubai_user_1         | Closed - Accepted with condition |
+      | cdd_afc_manager_dubai_user_1         | Closed - Rejected            |
+      | cdd_afc_manager_switzerland_user_1   | Closed - Accepted            |
+      | cdd_afc_manager_switzerland_user_1   | Closed - Accepted with condition |
+      | cdd_afc_manager_switzerland_user_1   | Closed - Rejected            |
+      | cdd_cc_dubai_user_1                  | Closed - Accepted            |
+      | cdd_cc_dubai_user_1                  | Closed - Accepted with condition |
+      | cdd_cc_dubai_user_1                  | Closed - Rejected            |
+      | cdd_cc_switzerland_user_1            | Closed - Accepted            |
+      | cdd_cc_switzerland_user_1            | Closed - Accepted with condition |
+      | cdd_cc_switzerland_user_1            | Closed - Rejected            |
+      | wlm_afc_analyst_dubai_user_1         | Closed - Accepted            |
+      | wlm_afc_analyst_dubai_user_1         | Closed - Accepted with condition |
+      | wlm_afc_analyst_dubai_user_1         | Closed - Rejected            |
+      | wlm_afc_analyst_switzerland_user_1   | Closed - Accepted            |
+      | wlm_afc_analyst_switzerland_user_1   | Closed - Accepted with condition |
+      | wlm_afc_analyst_switzerland_user_1   | Closed - Rejected            |
+      | wlm_afc_manager_dubai_user_1         | Closed - Accepted            |
+      | wlm_afc_manager_dubai_user_1         | Closed - Accepted with condition |
+      | wlm_afc_manager_dubai_user_1         | Closed - Rejected            |
+      | wlm_afc_manager_switzerland_user_1   | Closed - Accepted            |
+      | wlm_afc_manager_switzerland_user_1   | Closed - Accepted with condition |
+      | wlm_afc_manager_switzerland_user_1   | Closed - Rejected            |
+      | wlm_cc_dubai_user_1                  | Closed - Accepted            |
+      | wlm_cc_dubai_user_1                  | Closed - Accepted with condition |
+      | wlm_cc_dubai_user_1                  | Closed - Rejected            |
+      | wlm_cc_switzerland_user_1            | Closed - Accepted            |
+      | wlm_cc_switzerland_user_1            | Closed - Accepted with condition |
+      | wlm_cc_switzerland_user_1            | Closed - Rejected            |
+      | wlm_hr_dubai_user_1                  | Closed - Accepted            |
+      | wlm_hr_dubai_user_1                  | Closed - Accepted with condition |
+      | wlm_hr_dubai_user_1                  | Closed - Rejected            |
+      | wlm_hr_switzerland_user_1            | Closed - Accepted            |
+      | wlm_hr_switzerland_user_1            | Closed - Accepted with condition |
+      | wlm_hr_switzerland_user_1            | Closed - Rejected            |
+      | wlm_procurement_dubai_user_1         | Closed - Accepted            |
+      | wlm_procurement_dubai_user_1         | Closed - Accepted with condition |
+      | wlm_procurement_dubai_user_1         | Closed - Rejected            |
+      | wlm_procurement_switzerland_user_1   | Closed - Accepted            |
+      | wlm_procurement_switzerland_user_1   | Closed - Accepted with condition |
+      | wlm_procurement_switzerland_user_1   | Closed - Rejected            |
+
+  Scenario Outline: CDD - 028 - QA Review (CDD) key action must not be available if Alert already had QA process
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value                           |
+      | Created Between/From | 01/01/2020                      |
+      | Active/Inactive      | Active                          |
+      | Type/Sub-Type        | CDD - ODD                       |
+      | Status               | <closed_status>                 |
+      # TODO: Ensure alert selected already has QA flag true or QA status history
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "QA Review (CDD)" action is absent or not clickable
+
+    Examples:
+      | user                      | closed_status                |
+      | cdd_qa_dubai_user_1       | Closed - Accepted            |
+      | cdd_qa_dubai_user_1       | Closed - Accepted with condition |
+      | cdd_qa_dubai_user_1       | Closed - Rejected            |
+      | cdd_qa_switzerland_user_1 | Closed - Accepted            |
+      | cdd_qa_switzerland_user_1 | Closed - Accepted with condition |
+      | cdd_qa_switzerland_user_1 | Closed - Rejected            |
+      | admin                     | Closed - Accepted            |
+      | admin                     | Closed - Accepted with condition |
+      | admin                     | Closed - Rejected            |
+
+# Assumptions / TODOs
+- QA Review (CDD) key action is available only to QA users and admin; explicitly mapped from role matrix: CDD QA and admin only.
+- Reason required is "QA Manual" as per documentation; free text comment also expected based on UI pattern, but not confirmed in documentation.
+- The QA flag assertion step currently relies on a step definition for checking a QA flag on the Alert Details Page.
+- As per documentation, the action is only possible if the alert has never undergone QA; scenario 3 covers this.
+- Statuses covered: "Closed - Accepted", "Closed - Accepted with condition", "Closed - Rejected".
+- For scenario 3, method to ensure alert already "QA’d" is not defined; marking with TODO for data prep.
+- If any existing step definition is missing (e.g. QA flag check), automation engineer may need to implement or adapt.
+- Only positive and negative action availability/permission scenarios included, per documentation and sample style; no further field or UI-level negative testing otherwise specified.

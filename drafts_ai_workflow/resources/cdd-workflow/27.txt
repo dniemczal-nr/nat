@@ -1,0 +1,11 @@
+#	Status Before the Action	Action	Status After the Action	Action Description	Mass Action	Key Action	Reasons
+27.		•	Closed - Accepted
+•	Closed - Accepted with condition
+•	Closed - Rejected	•	QA Review 	•	QA Review (CDD)	An automated action that:
+1.	Polls for CDD Alerts that have status “Closed - Accepted” /  “Closed – Accepted with condition/“Closed - Rejected”” and whose QA flag is false. 
+By default action reopens a percentage of Alerts for Quality Assurance process, can be changed by setting parameter to different value.
+Sets their QA flag to true. This is a technical flag meaning that once an alert has gone through QA you cannot move it a second time to QA because of a visibility condition.
+
+Changes Alert status to QA Review. Changes Last Updated By field to ‘System’.
+NOTE: See chapter 2.1 for more details.
+Y	N	•	QA Automatic

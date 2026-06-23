@@ -1,0 +1,4 @@
+#	Status Before the Action	Action	Status After the Action	Action Description	Mass Action	Key Action	Reasons
+35.		•	All active statuses	•	Close - Massive Closure
+	•	Closed – Massive Closure	Technical action, triggered following the ingestion of UPDATE_ALERT specific IFS, where REYL can precise CDD alert IDs that have to be moved to ‘Closed – Massive closure’.
+If alert is already in a closed status, or if domain of the alert is <>CDD (or WLM) then record will not be considered	N	N	•	Massive closure 

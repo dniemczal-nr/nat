@@ -1,144 +1,370 @@
-import requests
-import time
+import argparse
+import glob
+import importlib
 import json
+import os
+import re
+import time
+from pathlib import Path
+from typing import Any
 
-def query_workbench(payload):
-    """Query the API with retries and error handling."""
-    base_url = ""
-    api_key = ""
-    model = "gpt4-advanced"
+import requests
 
+try:
+    YAML_LIB = importlib.import_module("yaml")
+except ModuleNotFoundError:
+    YAML_LIB = None
+
+
+def read_text(path: Path, encoding: str = "utf-8") -> str:
+    return path.read_text(encoding=encoding)
+
+
+def ensure_dir(path: Path) -> None:
+    path.mkdir(parents=True, exist_ok=True)
+
+
+def resolve_path(base_dir: Path, configured_path: str) -> Path:
+    candidate = Path(configured_path)
+    if candidate.is_absolute():
+        return candidate
+    return (base_dir / candidate).resolve()
+
+
+def load_yaml_file(path: Path) -> dict[str, Any]:
+    if YAML_LIB is None:
+        raise RuntimeError("Missing dependency 'PyYAML'. Install requirements.txt first.")
+    loaded = YAML_LIB.safe_load(path.read_text(encoding="utf-8"))
+    return loaded or {}
+
+
+def merge_api_config(config: dict[str, Any], base_dir: Path) -> dict[str, Any]:
+    raw_api_cfg = config.get("api") or {}
+    if not isinstance(raw_api_cfg, dict):
+        raise ValueError("Workflow 'api' section must be a mapping when present.")
+    api_cfg = dict(raw_api_cfg)
+    config_file = config.get("api_config_file") or api_cfg.get("config_file")
+    if not config_file:
+        config["api"] = api_cfg
+        return api_cfg
+
+    api_file_path = resolve_path(base_dir, config_file)
+    file_cfg = load_yaml_file(api_file_path)
+    if "api" in file_cfg:
+        file_api = file_cfg["api"]
+        if isinstance(file_api, dict):
+            file_cfg = file_api
+        else:
+            file_cfg = {}
+
+    if not isinstance(file_cfg, dict):
+        raise ValueError(f"API config file must contain a mapping: {api_file_path}")
+    
+    # Values in the workflow file win over file defaults when both are present.
+    merged = {**file_cfg, **api_cfg}
+    config["api"] = merged
+    return merged
+
+
+def iter_files(base_dir: Path, patterns: list[str]) -> list[Path]:
+    paths: list[Path] = []
+    for pattern in patterns:
+        if any(token in pattern for token in ["*", "?", "["]):
+            expanded = glob.glob(str(base_dir / pattern))
+            paths.extend(Path(item).resolve() for item in expanded)
+        else:
+            paths.append(resolve_path(base_dir, pattern))
+    return sorted(dict.fromkeys(paths))
+
+
+def stream_chat_completion(
+    endpoint_url: str,
+    api_key: str,
+    model: str,
+    question: str,
+    timeout_seconds: int,
+) -> str:
     headers = {
         "Content-Type": "application/json",
-        "api-key": api_key
     }
+    if api_key:
+        headers["api-key"] = api_key
 
-    data = {
+    payload = {
         "model": model,
-        "messages": [
-            {"role": "user", "content": payload["question"]}
-        ],
-        "stream": True  # Enable streaming, as expected
+        "messages": [{"role": "user", "content": question}],
+        "stream": True,
     }
 
-    response = requests.post(f"{base_url}/chat/completions", headers=headers, json=data, stream=True)
+    response = requests.post(
+        endpoint_url,
+        headers=headers,
+        json=payload,
+        stream=True,
+        timeout=timeout_seconds,
+    )
+    response.raise_for_status()
 
-    if response.status_code == 200:
-        full_response = ""
-
-        for line in response.iter_lines():
-            if line:  # Ensure the line is not empty
-                try:
-                    json_data = line.decode("utf-8").strip()
-                    if json_data.startswith("data: "):
-                        json_data = json_data[len("data: "):]
-                        chunk_data = json.loads(json_data)
-
-                        if 'choices' in chunk_data:
-                            for choice in chunk_data['choices']:
-                                if 'delta' in choice and 'content' in choice['delta']:
-                                    full_response += choice['delta']['content']
-                except json.JSONDecodeError:
-                    pass
-    else:
-        pass
-
+    full_response = ""
+    for line in response.iter_lines():
+        if not line:
+            continue
+        raw = line.decode("utf-8").strip()
+        if not raw.startswith("data: "):
+            continue
+        chunk = raw[len("data: ") :]
+        if chunk == "[DONE]":
+            break
+        try:
+            chunk_data = json.loads(chunk)
+        except json.JSONDecodeError:
+            continue
+        for choice in chunk_data.get("choices", []):
+            delta = choice.get("delta", {})
+            if "content" in delta:
+                full_response += delta["content"]
     return full_response
 
-def query(api_url, payload):
-    """Send a POST request to the provided API with the given payload."""
-    try:
-        response = requests.post(api_url, json=payload)
-        response.raise_for_status()
-        return response.json()
-    except requests.exceptions.RequestException as e:
-        print(f"Error querying API: {e}")
-        return {}
 
-def extract_text(message):
-    """Extract and nicely format the 'text' content from API response."""
-    text_response = message.get('text', '')
-    if not text_response:
-        return message
+def build_question(
+    parts: list[dict[str, Any]],
+    base_dir: Path,
+    context: dict[str, str],
+    encoding: str,
+) -> str:
+    rendered: list[str] = []
+    for part in parts:
+        if "text" in part:
+            rendered.append(part["text"])
+        elif "file" in part:
+            rendered.append(read_text(resolve_path(base_dir, part["file"]), encoding=encoding))
+        elif "context" in part:
+            rendered.append(context.get(part["context"], ""))
+        else:
+            raise ValueError(f"Unknown prompt part: {part}")
+    return "".join(rendered)
 
-    # Convert markdown to plain text for readability
-    formatted_text = (
-        text_response
-        .replace('**', '') # Remove markdown bold
-        .replace('  \n', '\n') # Normalize line breaks
-        .strip()
+
+def save_output(output: str, save_cfg: dict[str, Any], base_dir: Path, context: dict[str, str]) -> Path:
+    output_dir = resolve_path(base_dir, save_cfg.get("output_dir", "./output"))
+    ensure_dir(output_dir)
+
+    mode = save_cfg.get("mode", "template")
+    if mode == "per_input":
+        filename = f"{context['input_file_name']}{save_cfg.get('suffix', '_output.txt')}"
+    elif mode == "template":
+        template = save_cfg["template"]
+        filename = template.format(**context)
+    else:
+        raise ValueError(f"Unsupported save mode: {mode}")
+
+    target = output_dir / filename
+    target.write_text(output, encoding=save_cfg.get("encoding", "utf-8"))
+    return target
+
+
+def save_debug(
+    question: str,
+    context: dict[str, str],
+    base_dir: Path,
+    output_dir: Path,
+) -> Path:
+    """Save debug information about the request payload and context."""
+    ensure_dir(output_dir)
+    
+    # Build debug filename based on input
+    input_file_name = context.get("input_file_name", context.get("source_output_file", "unknown"))
+    if "/" in input_file_name:
+        input_file_name = Path(input_file_name).name
+    debug_filename = f"{Path(input_file_name).stem}.debug"
+    
+    debug_file = output_dir / debug_filename
+    
+    # Build debug content
+    debug_content = "=== DEBUG INFO ===\n"
+    debug_content += f"Timestamp: {time.strftime('%Y-%m-%d %H:%M:%S')}\n"
+    debug_content += "\n=== CONTEXT ===\n"
+    for key, value in sorted(context.items()):
+        # Truncate long values for readability
+        if len(str(value)) > 500:
+            debug_content += f"{key}: {str(value)[:500]}...\n"
+        else:
+            debug_content += f"{key}: {value}\n"
+    debug_content += "\n=== QUESTION/PAYLOAD ===\n"
+    debug_content += question
+    debug_content += "\n"
+    
+    debug_file.write_text(debug_content, encoding="utf-8")
+    return debug_file
+
+
+def execute_with_retry(
+    endpoint_url: str,
+    api_key: str,
+    model: str,
+    question: str,
+    max_retries: int,
+    retry_delay: int,
+    timeout_seconds: int,
+) -> str:
+    last_error: Exception | None = None
+    for attempt in range(1, max_retries + 1):
+        try:
+            return stream_chat_completion(endpoint_url, api_key, model, question, timeout_seconds)
+        except Exception as exc:  # noqa: BLE001
+            last_error = exc
+            if attempt < max_retries:
+                print(f"Request failed (attempt {attempt}/{max_retries}): {exc}")
+                print(f"Retrying in {retry_delay} seconds...")
+                time.sleep(retry_delay)
+    raise RuntimeError(f"Request failed after {max_retries} attempts: {last_error}")
+
+
+def process_step(
+    step: dict[str, Any],
+    config: dict[str, Any],
+    base_dir: Path,
+    step_outputs: dict[str, list[Path]],
+    debug: bool = False,
+) -> list[Path]:
+    defaults = config.get("defaults", {})
+    api_cfg = config["api"]
+
+    endpoint_url = api_cfg.get("endpoint_url")
+    if not endpoint_url:
+        base_url = api_cfg.get("base_url", "").rstrip("/")
+        endpoint_path = api_cfg.get("endpoint_path", "/chat/completions")
+        endpoint_url = f"{base_url}{endpoint_path}"
+    if not endpoint_url:
+        raise ValueError("API endpoint is empty. Set api.endpoint_url or api.base_url in config.")
+
+    api_key = api_cfg.get("api_key", "")
+    if not api_key:
+        api_key = os.getenv(api_cfg.get("api_key_env", ""), "")
+    model = step.get("model", api_cfg.get("model", "gpt-4"))
+    timeout_seconds = int(step.get("timeout_seconds", defaults.get("timeout_seconds", 120)))
+    max_retries = int(step.get("max_retries", defaults.get("max_retries", 3)))
+    retry_delay = int(step.get("retry_delay_seconds", defaults.get("retry_delay_seconds", 10)))
+    encoding = step.get("encoding", defaults.get("encoding", "utf-8"))
+
+    iterate = step["iterate"]
+    generated_outputs: list[Path] = []
+    
+    # Determine debug output directory
+    debug_output_dir = None
+    if debug:
+        output_dir = resolve_path(base_dir, step["save"].get("output_dir", "./output"))
+        debug_output_dir = output_dir.parent / f"{output_dir.name}_debug"
+
+    if iterate["type"] == "files":
+        files = iter_files(base_dir, iterate.get("files", []))
+        for source_file in files:
+            source_text = read_text(source_file, encoding=encoding)
+            context = {
+                "input_file": str(source_file),
+                "input_file_name": source_file.name,
+                "input_stem": source_file.stem,
+                "input_content": source_text,
+            }
+            question = build_question(step["prompt_parts"], base_dir, context, encoding)
+            
+            if debug:
+                debug_file = save_debug(question, context, base_dir, debug_output_dir)
+                print(f"[{step['id']}] wrote debug to {debug_file}")
+            
+            output = execute_with_retry(
+                endpoint_url,
+                api_key,
+                model,
+                question,
+                max_retries,
+                retry_delay,
+                timeout_seconds,
+            )
+            saved = save_output(output, step["save"], base_dir, context)
+            generated_outputs.append(saved)
+            print(f"[{step['id']}] wrote {saved}")
+
+    elif iterate["type"] == "lines":
+        from_step = iterate["from_step"]
+        source_outputs = step_outputs.get(from_step, [])
+        regex = iterate.get("extract_regex")
+        compiled = re.compile(regex) if regex else None
+
+        for source_file in source_outputs:
+            for raw_line in read_text(source_file, encoding=encoding).splitlines():
+                line = raw_line.strip()
+                if not line:
+                    continue
+
+                match = compiled.search(line) if compiled else None
+                if compiled and not match:
+                    continue
+
+                context = {
+                    "source_output_file": str(source_file),
+                    "line": line,
+                    "match": match.group(0) if match else "",
+                }
+                if match:
+                    for idx, value in enumerate(match.groups(), start=1):
+                        context[f"match_{idx}"] = value
+
+                question = build_question(step["prompt_parts"], base_dir, context, encoding)
+                
+                if debug:
+                    debug_file = save_debug(question, context, base_dir, debug_output_dir)
+                    print(f"[{step['id']}] wrote debug to {debug_file}")
+                
+                output = execute_with_retry(
+                    endpoint_url,
+                    api_key,
+                    model,
+                    question,
+                    max_retries,
+                    retry_delay,
+                    timeout_seconds,
+                )
+                saved = save_output(output, step["save"], base_dir, context)
+                generated_outputs.append(saved)
+                print(f"[{step['id']}] wrote {saved}")
+    else:
+        raise ValueError(f"Unsupported iterate type: {iterate['type']}")
+
+    return generated_outputs
+
+
+def run_workflow(config_path: Path, debug: bool = False) -> None:
+    if YAML_LIB is None:
+        raise RuntimeError("Missing dependency 'PyYAML'. Install requirements.txt first.")
+    config = load_yaml_file(config_path)
+    base_dir = config_path.parent
+    merge_api_config(config, base_dir)
+
+    if "api" not in config:
+        raise ValueError("Missing 'api' section in workflow config.")
+
+    step_outputs: dict[str, list[Path]] = {}
+    for step in config.get("steps", []):
+        outputs = process_step(step, config, base_dir, step_outputs, debug=debug)
+        step_outputs[step["id"]] = outputs
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Run YAML-driven AI prompt workflow")
+    parser.add_argument(
+        "--config",
+        default="workflow.example.yaml",
+        help="Path to workflow YAML file (default: workflow.example.yaml)",
     )
-    return formatted_text
-
-custom_prompt_01 = open("resources/common_resources/custom_prompt_01.txt", "r").read()
-custom_prompt_02 = open("resources/common_resources/custom_prompt_02.txt", "r").read()
-eu_frozen_list = open("resources/common_resources/eu_frozen_list.txt", "r").read()
-exemplar_messages = open("resources/common_resources/exemplar_messages.xml", "r").read()
-orgunit_codes = open("resources/common_resources/orgunit_codes.txt", "r").read()
-
-API_URL = "http://aiassistant.ispds.fs.caws.local:3000/api/v1/prediction/19aa0735-9a4c-4920-800e-ccf0ec7c6f4f"
-MAX_RETRIES = 5
-RETRY_DELAY = 30  # seconds
-
-check_list = [
-    "resources/checks/14_9_1_delta.txt",
-    "resources/checks/14_9_1_full.txt",
-    "resources/checks/14_9_10_delta.txt",
-    "resources/checks/14_9_10_full.txt",
-    "resources/checks/14_9_2_delta.txt",
-    "resources/checks/14_9_2_full.txt",
-    "resources/checks/14_9_3_delta.txt",
-    "resources/checks/14_9_3_full.txt",
-    "resources/checks/14_9_4_delta.txt",
-    "resources/checks/14_9_4_full.txt",
-    "resources/checks/14_9_5_delta.txt",
-    "resources/checks/14_9_5_full.txt",
-    "resources/checks/14_9_6_delta.txt",
-    "resources/checks/14_9_6_full.txt",
-    "resources/checks/14_9_7_delta.txt",
-    "resources/checks/14_9_7_full.txt",
-    "resources/checks/14_9_8_delta.txt",
-    "resources/checks/14_9_8_full.txt",
-    "resources/checks/14_9_9_delta.txt",
-    "resources/checks/14_9_9_full.txt",
-]
-
-check_output_list = [check + "_output.txt" for check in check_list]
-
-for check in check_list:
-    with open(check, "r") as file:
-        content = file.read()
-        question = custom_prompt_01 + "\n\n" + content + "\n\n"
-        question += eu_frozen_list + "\n\n" + exemplar_messages + "\n\n" + orgunit_codes + "\n\n"
-        payload = {"question": question}
-        output = query_workbench(payload)
-        with open(check + "_output.txt", "w") as output_file:
-            output_file.write(output)
+    parser.add_argument(
+        "--debug",
+        action="store_true",
+        help="Enable debug mode: dump request payload and context to .debug files",
+    )
+    return parser.parse_args()
 
 
-for output_file in check_output_list:
-    with open(output_file, "r") as file:
-        for line in file:
-            if "{" in line and "}" in line:
-                test_name = line[line.find("{")+1:line.find("}")]
-                question = custom_prompt_02
-                question += f"\n\nTest name: {test_name}\n\n"
-                question += line.strip() + "\n\n"
-                question += eu_frozen_list + "\n\n" + exemplar_messages + "\n\n" + orgunit_codes + "\n\n"
-                payload = {"question": question}
-                print(payload)
-
-                for attempt in range(MAX_RETRIES):
-                    try:
-                        output = query_workbench(payload)
-
-                        with open(test_name + "_output.txt", "w") as test_output_file:
-                            test_output_file.write(output)
-                        break  # Exit the retry loop if successful
-                    except Exception as e:
-                        print(f"Error processing test {test_name} on attempt {attempt + 1}: {e}")
-                        if attempt < MAX_RETRIES - 1:
-                            print(f"Retrying in {RETRY_DELAY} seconds...")
-                            time.sleep(RETRY_DELAY)
-                        else:
-                            print(f"Failed to process test {test_name} after {MAX_RETRIES} attempts.")
+if __name__ == "__main__":
+    args = parse_args()
+    run_workflow(resolve_path(Path.cwd(), args.config), debug=args.debug)

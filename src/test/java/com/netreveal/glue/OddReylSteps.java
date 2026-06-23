@@ -14,6 +14,8 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.function.Function;
 
 public class OddReylSteps {
@@ -21,6 +23,22 @@ public class OddReylSteps {
     private final OddProcessingSupport oddProcessingSupport = new OddProcessingSupport();
     private String customer1;
     private String customer2;
+    private static final Map<String, Integer> REVIEW_DAYS_BY_RISK_LEVEL = Map.of(
+            "LOW",         2555,
+            "MEDIUM-LOW",  1460,
+            "MEDIUM-HIGH",  730,
+            "HIGH",         365
+    );
+
+    private int getReviewDaysForRiskLevel(String riskLevelName) {
+        String normalizedRiskLevel = riskLevelName.trim().toUpperCase(Locale.ROOT).replace('_', '-');
+        Integer reviewDays = REVIEW_DAYS_BY_RISK_LEVEL.get(normalizedRiskLevel);
+        if (reviewDays == null) {
+            throw new AssertionError("Unsupported risk level '%s'. Supported values: %s"
+                    .formatted(riskLevelName, REVIEW_DAYS_BY_RISK_LEVEL.keySet()));
+        }
+        return reviewDays;
+    }
 
     @When("I verify that customers with category {string}, status {string} are scored")
     public void iVerifyThatCustomersWithCategoryStatusAreScored(String category, String status) {
@@ -277,7 +295,7 @@ public class OddReylSteps {
             String expectedRiskScore = row.get("expectedRiskScore");
 
             try (ResultSet resultSet =
-                         DatabaseDataHandler.initDatabaseDataHandler().executeQueryAndGetResultSet(queryTemplate.formatted(customerId));) {
+                         DatabaseDataHandler.initDatabaseDataHandler().executeQueryAndGetResultSet(queryTemplate.formatted(customerId))) {
 
                 if (resultSet == null || !resultSet.next()) {
                     throw new AssertionError("No data found for customer_id=%s".formatted(customerId));
@@ -330,11 +348,36 @@ public class OddReylSteps {
     public void iUpdateNextReviewDateToPastForCustomer(String customerId) {
         String query = """
                 UPDATE CUSTOMER_DYNAMIC
-                SET NEXT_REVIEW_DATE = CURRENT_DATE - 1
+                SET REVIEW_DUE_TIMESTAMP = CURRENT_TIMESTAMP - INTERVAL '1' DAY
                 WHERE CUSTOMER_ID = '%s'
                 """.formatted(customerId);
         DatabaseDataHandler.initDatabaseDataHandler().executeUpdateStatementAndCommit(query);
-        logger.info("Updated NEXT_REVIEW_DATE to yesterday for customer {}", customerId);
+        logger.info("Updated REVIEW_DUE_TIMESTAMP to yesterday for customer {}", customerId);
+    }
+
+    @Then("customer {string} has NRD based on risk level {string}")
+    public void customerHasNrdBasedOnRiskLevel(String customerId, String riskLevelName) {
+        iVerifyCustomerHasNrdDaysFromNow(customerId, getReviewDaysForRiskLevel(riskLevelName));
+    }
+
+    @Then("customer {string} has NRD {int} days from now")
+    public void iVerifyCustomerHasNrdDaysFromNow(String customerId, int expectedDays) {
+        String query = """
+                SELECT TRUNC(REVIEW_DUE_TIMESTAMP) - TRUNC(CURRENT_TIMESTAMP) AS DAYS_TO_REVIEW
+                FROM CUSTOMER_DYNAMIC
+                WHERE CUSTOMER_ID = '%s'
+                """.formatted(customerId);
+
+        String rawDays = DatabaseDataHandler.initDatabaseDataHandler()
+                .executeSelectStatementAndGetSpecificColumn(query, "DAYS_TO_REVIEW");
+
+        int actualDays = (int) Math.round(Double.parseDouble(rawDays));
+        if (actualDays != expectedDays) {
+            throw new AssertionError("Unexpected NRD for customer %s: expected %d days from now, but got %d days"
+                    .formatted(customerId, expectedDays, actualDays));
+        }
+
+        logger.info("Customer {} has REVIEW_DUE_TIMESTAMP at {} days from now as expected", customerId, expectedDays);
     }
 
     @Then("I verify the to be reviewed flag column is present in customer_dynamic")
@@ -351,6 +394,94 @@ public class OddReylSteps {
             throw new AssertionError("Column TO_BE_REVIEWED_FLAG was not found in CUSTOMER_DYNAMIC table");
         }
         logger.info("Column TO_BE_REVIEWED_FLAG is present in CUSTOMER_DYNAMIC table");
+    }
+
+    @Then("I verify the column {string} exists as a timestamp in table {string}")
+    public void iVerifyTheColumnExistsAsATimestampInTable(String columnName, String tableName) {
+        String normalizedColumnName = columnName.trim().toUpperCase(Locale.ROOT);
+        String normalizedTableName = tableName.trim().toUpperCase(Locale.ROOT);
+
+        if (!normalizedColumnName.matches("[A-Z0-9_]+") || !normalizedTableName.matches("[A-Z0-9_]+")) {
+            throw new AssertionError("Only simple Oracle identifiers are supported for table/column verification. "
+                                     + "Received table='%s', column='%s'"
+                    .formatted(tableName, columnName));
+        }
+
+        String query = """
+                SELECT COUNT(1) AS COLUMN_COUNT
+                FROM ALL_TAB_COLUMNS
+                WHERE TABLE_NAME = '%s'
+                AND COLUMN_NAME = '%s'
+                AND DATA_TYPE = 'TIMESTAMP'
+                """.formatted(normalizedTableName, normalizedColumnName);
+
+        int count = Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
+                .executeSelectStatementAndGetSpecificColumn(query, "COLUMN_COUNT"));
+
+        if (count == 0) {
+            throw new AssertionError("Column %s was not found as TIMESTAMP in table %s"
+                    .formatted(normalizedColumnName, normalizedTableName));
+        }
+
+        logger.info("Column {} exists as TIMESTAMP in table {}", normalizedColumnName, normalizedTableName);
+    }
+
+    @Then("I verify the column {string} does not exist in table {string}")
+    public void iVerifyTheColumnDoesNotExistInTable(String columnName, String tableName) {
+        String normalizedColumnName = columnName.trim().toUpperCase(Locale.ROOT);
+        String normalizedTableName = tableName.trim().toUpperCase(Locale.ROOT);
+
+        if (!normalizedColumnName.matches("[A-Z0-9_]+") || !normalizedTableName.matches("[A-Z0-9_]+")) {
+            throw new AssertionError("Only simple Oracle identifiers are supported for table/column verification. "
+                                     + "Received table='%s', column='%s'"
+                    .formatted(tableName, columnName));
+        }
+
+        String query = """
+                SELECT COUNT(1) AS COLUMN_COUNT
+                FROM ALL_TAB_COLUMNS
+                WHERE TABLE_NAME = '%s'
+                AND COLUMN_NAME = '%s'
+                """.formatted(normalizedTableName, normalizedColumnName);
+
+        int count = Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
+                .executeSelectStatementAndGetSpecificColumn(query, "COLUMN_COUNT"));
+
+        if (count > 0) {
+            throw new AssertionError("Column %s unexpectedly exists in table %s"
+                    .formatted(normalizedColumnName, normalizedTableName));
+        }
+
+        logger.info("Column {} does not exist in table {} as expected", normalizedColumnName, normalizedTableName);
+    }
+
+    @Then("I verify the column {string} exists in table {string}")
+    public void iVerifyTheColumnExistsInTable(String columnName, String tableName) {
+        String normalizedColumnName = columnName.trim().toUpperCase(Locale.ROOT);
+        String normalizedTableName = tableName.trim().toUpperCase(Locale.ROOT);
+
+        if (!normalizedColumnName.matches("[A-Z0-9_]+") || !normalizedTableName.matches("[A-Z0-9_]+")) {
+            throw new AssertionError("Only simple Oracle identifiers are supported for table/column verification. "
+                                     + "Received table='%s', column='%s'"
+                    .formatted(tableName, columnName));
+        }
+
+        String query = """
+                SELECT COUNT(1) AS COLUMN_COUNT
+                FROM ALL_TAB_COLUMNS
+                WHERE TABLE_NAME = '%s'
+                AND COLUMN_NAME = '%s'
+                """.formatted(normalizedTableName, normalizedColumnName);
+
+        int count = Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
+                .executeSelectStatementAndGetSpecificColumn(query, "COLUMN_COUNT"));
+
+        if (count == 0) {
+            throw new AssertionError("Column %s was not found in table %s"
+                    .formatted(normalizedColumnName, normalizedTableName));
+        }
+
+        logger.info("Column {} exists in table {}", normalizedColumnName, normalizedTableName);
     }
 
     @Then("I verify the to be reviewed flag is {string} for customer {string}")
@@ -388,13 +519,13 @@ public class OddReylSteps {
                 SET WW_STATUS_ACTIVE_FLAG = 'N',
                     WW_STATUS_CODE = (
                         SELECT CODE FROM WORKFLOW_STATUSES
-                        WHERE CODE LIKE 'S_CDD%CLOSE%'
+                        WHERE CODE LIKE 'S_CDD%%CLOSE%%'
                         AND DELETED = 'N'
                         AND ROWNUM = 1
                     ),
                     WW_STATUS_ID = (
                         SELECT ID FROM WORKFLOW_STATUSES
-                        WHERE CODE LIKE 'S_CDD%CLOSE%'
+                        WHERE CODE LIKE 'S_CDD%%CLOSE%%'
                         AND DELETED = 'N'
                         AND ROWNUM = 1
                     )
@@ -547,5 +678,118 @@ public class OddReylSteps {
                 throw new AssertionError("Failed while verifying CDD alert count for customer_id=%s".formatted(customerId), e);
             }
         });
+    }
+
+    @When("I that the customer {string} has NRD set to {string} days from today based on their risk level")
+    public void iThatTheCustomerHasNRDSetToDaysFromTodayBasedOnTheirRiskLevel(String customerId, String expectedDays) {
+        iVerifyCustomerHasNrdDaysFromNow(customerId, Integer.parseInt(expectedDays));
+    }
+
+    @Given("I update the customer with ID {string} to have NRD set to {string} days from today")
+    public void iUpdateTheCustomerWithIdToHaveNrdSetToDaysFromToday(String customerId, String daysFromToday) {
+        int days = Integer.parseInt(daysFromToday);
+        String query = """
+                UPDATE CUSTOMER_DYNAMIC
+                SET REVIEW_DUE_TIMESTAMP = CURRENT_TIMESTAMP + INTERVAL '%d' DAY
+                WHERE CUSTOMER_ID = '%s'
+                """.formatted(days, customerId);
+        DatabaseDataHandler.initDatabaseDataHandler().executeUpdateStatementAndCommit(query);
+        logger.info("Updated REVIEW_DUE_TIMESTAMP to {} days from today for customer {}", days, customerId);
+    }
+
+    @Given("I fetch and store active alert identifier for the customer {string}")
+    public void iFetchAndStoreActiveAlertIdentifierForTheCustomer(String customerId) {
+        String query = """
+                SELECT ALERT_IDENTIFIER
+                FROM ALERT_HEADER
+                WHERE CUSTOMER_ID = '%s'
+                AND WW_DOMAIN_CODE = 'CDD'
+                AND WW_STATUS_ACTIVE_FLAG = 'Y'
+                ORDER BY ALERT_ID DESC
+                FETCH FIRST 1 ROW ONLY
+                """.formatted(customerId);
+        String alertIdentifier = DatabaseDataHandler.initDatabaseDataHandler()
+                .executeSelectStatementAndGetSpecificColumn(query, "ALERT_IDENTIFIER");
+        if (alertIdentifier == null || alertIdentifier.equals("0")) {
+            throw new AssertionError("No active CDD alert found for customer '%s'".formatted(customerId));
+        }
+        CommonDataHolder.getInstance().setCurrentAlertId(alertIdentifier);
+        logger.info("Fetched and stored active CDD alert identifier '{}' for customer {}", alertIdentifier, customerId);
+    }
+
+    @When("The customer {string} has open alert")
+    public void theCustomerHasOpenAlert(String customerId) {
+        int openAlertCount = getOpenAlertCount(customerId);
+        if (openAlertCount == 0) {
+            throw new AssertionError("Expected at least one open alert for customer '%s', but found none."
+                    .formatted(customerId));
+        }
+        logger.info("Customer {} has {} open alert(s) as expected.", customerId, openAlertCount);
+    }
+
+    @When("The customer {string} has open alert in {word}")
+    public void theCustomerHasOpenAlertInDomain(String customerId, String domainCode) {
+        String normalizedDomainCode = normalizeAndValidateDomainCode(domainCode);
+        int openAlertCount = getOpenAlertCountByDomain(customerId, normalizedDomainCode);
+        if (openAlertCount == 0) {
+            throw new AssertionError("Expected at least one open %s alert for customer '%s', but found none."
+                    .formatted(normalizedDomainCode, customerId));
+        }
+        logger.info("Customer {} has {} open {} alert(s) as expected.", customerId, openAlertCount, normalizedDomainCode);
+    }
+
+    @When("The customer {string} has no alerts")
+    @When("The customer {string} has no open alert")
+    public void theCustomerHasNoAlerts(String customerId) {
+        int openAlertCount = getOpenAlertCount(customerId);
+        if (openAlertCount > 0) {
+            throw new AssertionError("Expected no open alerts for customer '%s', but found %d."
+                    .formatted(customerId, openAlertCount));
+        }
+        logger.info("Customer {} has no open alerts as expected.", customerId);
+    }
+
+    @When("The customer {string} has no alerts in {word}")
+    @When("The customer {string} has no open alert in {word}")
+    public void theCustomerHasNoAlertsInDomain(String customerId, String domainCode) {
+        String normalizedDomainCode = normalizeAndValidateDomainCode(domainCode);
+        int openAlertCount = getOpenAlertCountByDomain(customerId, normalizedDomainCode);
+        if (openAlertCount > 0) {
+            throw new AssertionError("Expected no open %s alerts for customer '%s', but found %d."
+                    .formatted(normalizedDomainCode, customerId, openAlertCount));
+        }
+        logger.info("Customer {} has no open {} alerts as expected.", customerId, normalizedDomainCode);
+    }
+
+    private int getOpenAlertCountByDomain(String customerId, String domainCode) {
+        String query = """
+                SELECT COUNT(1) AS OPEN_ALERT_COUNT
+                FROM ALERT_HEADER
+                WHERE CUSTOMER_ID = '%s'
+                AND WW_DOMAIN_CODE = '%s'
+                AND WW_STATUS_ACTIVE_FLAG = 'Y'
+                """.formatted(customerId, domainCode);
+        return Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
+                .executeSelectStatementAndGetSpecificColumn(query, "OPEN_ALERT_COUNT"));
+    }
+
+    private int getOpenAlertCount(String customerId) {
+        String query = """
+                SELECT COUNT(1) AS OPEN_ALERT_COUNT
+                FROM ALERT_HEADER
+                WHERE CUSTOMER_ID = '%s'
+                AND WW_STATUS_ACTIVE_FLAG = 'Y'
+                """.formatted(customerId);
+        return Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
+                .executeSelectStatementAndGetSpecificColumn(query, "OPEN_ALERT_COUNT"));
+    }
+
+    private String normalizeAndValidateDomainCode(String domainCode) {
+        String normalizedDomainCode = domainCode == null ? "" : domainCode.trim().toUpperCase();
+        if (!normalizedDomainCode.matches("[A-Z_]{2,20}")) {
+            throw new AssertionError("Invalid domain code '%s'. Expected an uppercase code like CDD, ODD, or CDD_TL."
+                    .formatted(domainCode));
+        }
+        return normalizedDomainCode;
     }
 }

@@ -1,0 +1,114 @@
+#mvn clean verify -Dcucumber.filter.tags="@REYL_WORKFLOW_CDD_20" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_WORKFLOW_CDD_20
+
+Feature: CDD - 020 - Customer - Close Accept with Condition from Pending CAC Approval with High Risk and all Due Diligence completed
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: CDD - 020 - User can Close Accept with condition a CDD Alert in Pending CAC Approval with High Risk and all Due Diligence completed
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                           | value                  |
+      | Created Between/From            | 01/01/2020             |
+      | Active/Inactive                 | Active                 |
+      | Type/Sub-Type                   | CDD - ODD              |
+      | Status                          | Pending CAC Approval   |
+      | Risk Level to Consider          | High                   |
+    And I select the first not locked alert on All Alerts Page
+    When I select key action "Close Accept with condition" on CDD Alert Details Page
+    Then I confirm Close Accept with condition action
+    And I provide and submit on the Reason and Comment page:
+      | field                    | value                      |
+      | Reason                   | After Opening              |
+      | Review Date Change       | No change                  |
+      | Target after execution   | Stay on this Alert         |
+      | Conditions               | Customer must meet X       |
+      | Comment                  | Accepting with condition   |
+      | CAC Approval Date        | 01/01/2023                 |
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    # Optionally assert mandate status, customer removal from CDDRejectedCustomer, NRD update, or message to originating application if UI shows evidence
+    When I select Audit button on the CDD Alert Details screen
+    Then I assert that Audit log contains the following data on the Alert Details Page:
+      | Action                        | Status Before           | Status After                 | Reason          | Comment                           |
+      | Close Accept with condition   | Pending CAC Approval    | Closed - Accepted with condition | After Opening   | Customer must meet X\nComment: Accepting with condition |
+
+    Examples:
+      | user                         |
+      | admin                        |
+      | cdd_afc_manager_dubai_user_1 |
+      | cdd_afc_manager_switzerland_user_1 |
+
+  Scenario Outline: CDD - 020 - User cannot Close Accept with condition a CDD Alert if Due Diligence is not completed
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                           | value                  |
+      | Created Between/From            | 01/01/2020             |
+      | Active/Inactive                 | Active                 |
+      | Type/Sub-Type                   | CDD - ODD              |
+      | Status                          | Pending CAC Approval   |
+      | Risk Level to Consider          | High                   |
+    And I select the first alert where Due Diligence is not performed for at least one linked customer
+    Then I assert that "Close Accept with condition" action is present but not executable
+    And I assert that warning message is displayed:
+      """
+      Action cannot be performed - The Due Diligence is not performed on subject [Customer ID] for which the “To be Reviewed” flag is set to Y
+      """
+
+    Examples:
+      | user                         |
+      | admin                        |
+      | cdd_afc_manager_dubai_user_1 |
+      | cdd_afc_manager_switzerland_user_1 |
+
+  Scenario Outline: CDD - 020 - User cannot see or execute Close Accept with condition action for Pending CAC Approval unless permitted
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                           | value                  |
+      | Created Between/From            | 01/01/2020             |
+      | Active/Inactive                 | Active                 |
+      | Type/Sub-Type                   | CDD - ODD              |
+      | Status                          | Pending CAC Approval   |
+      | Risk Level to Consider          | High                   |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Close Accept with condition" action is absent or not clickable
+
+    Examples:
+      | user                                |
+      | cdd_afc_analyst_dubai_user_1        |
+      | cdd_afc_analyst_switzerland_user_1  |
+      | wlm_afc_analyst_dubai_user_1        |
+      | wlm_afc_analyst_switzerland_user_1  |
+      | afc_governance_user_1               |
+      | cdd_cc_dubai_user_1                 |
+      | cdd_cc_switzerland_user_1           |
+      | cdd_qa_dubai_user_1                 |
+      | cdd_qa_switzerland_user_1           |
+      | wlm_afc_manager_dubai_user_1        |
+      | wlm_afc_manager_switzerland_user_1  |
+      | wlm_cc_dubai_user_1                 |
+      | wlm_cc_switzerland_user_1           |
+      | wlm_hr_dubai_user_1                 |
+      | wlm_hr_switzerland_user_1           |
+      | wlm_procurement_dubai_user_1        |
+      | wlm_procurement_switzerland_user_1  |
+
+# Assumptions / TODOs
+- Assumption: Only admin and "CDD AFC Manager" (dubai/switzerland) have access to Close Accept with condition in this status, per permission table.
+- Assumption: "Reason" field and list values are derived from documentation; if exact values are different on screen, these must be mapped.
+- Assumption: CAC Approval Date is enforced/required per workflow doc; field name may differ.
+- Assumption: Step for warning message on due diligence failure is available; replace with concrete step if step definition exists.
+- TODO: Confirm if additional audit log fields are displayed in UI or only backend.
+- TODO: If any step names differ in step definitions, align as needed.

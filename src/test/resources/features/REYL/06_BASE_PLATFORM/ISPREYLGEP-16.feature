@@ -5,6 +5,7 @@
 
 Feature: 04 Base platform - 04 - Menu item accessibility for CDD Roles
 
+  @TC-059
   Scenario: A test for asserting that the admin can access all of the screens
     When I open NetReveal Environment
     When I log into NetReveal as "admin"
@@ -205,6 +206,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for CDD Roles
       | Compliance Simulation->WLM Simulation                                    | TRUE  | False |
 
 
+  @TC-060
   Scenario: A test for asserting that the CDD CC Switzerland can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "cdd_cc_switzerland_user_1"
@@ -405,6 +407,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for CDD Roles
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
 
+  @TC-061
   Scenario: A test for asserting that the CDD CC Dubai can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "cdd_cc_dubai_user_1"
@@ -605,6 +608,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for CDD Roles
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
 
+  @TC-062
   Scenario: A test for asserting that the CDD AFC Analyst Switzerland can access all of the expected screens
     When I open NetReveal Environment
     And I log into NetReveal as "cdd_afc_analyst_switzerland_user_1"
@@ -804,6 +808,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for CDD Roles
       | Compliance Simulation                                                    | False | True  |
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
+  @TC-063
   Scenario: A test for asserting that the CDD AFC Analyst Dubai can access all of the expected screens
     When I open NetReveal Environment
     And I log into NetReveal as "cdd_afc_analyst_dubai_user_1"
@@ -1004,6 +1009,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for CDD Roles
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
 
+  @TC-064
   Scenario: A test for asserting that the CDD AFC Manager Switzerland can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "cdd_afc_manager_switzerland_user_1"
@@ -1204,6 +1210,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for CDD Roles
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
 
+  @TC-065
   Scenario: A test for asserting that the CDD AFC Manager Dubai can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "cdd_afc_manager_dubai_user_1"
@@ -1404,6 +1411,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for CDD Roles
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
 
+  @TC-066
   Scenario: A test for asserting that the CDD QA Switzerland can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "cdd_qa_switzerland_user_1"
@@ -1604,6 +1612,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for CDD Roles
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
 
+  @TC-067
   Scenario: A test for asserting that the CDD QA Dubai can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "cdd_qa_dubai_user_1"
@@ -1804,6 +1813,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for CDD Roles
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
 
+  @TC-068
   Scenario: A test for asserting that the AFC Governance can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "afc_governance_user_1"
@@ -2004,6 +2014,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for CDD Roles
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
 
+  @TC-069
   Scenario: A test for asserting that the WLM HR Switzerland can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "wlm_hr_switzerland_user_1"
@@ -2204,6 +2215,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for CDD Roles
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
 
+  @TC-070
   Scenario: A test for asserting that the WLM HR Dubai can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "wlm_hr_dubai_user_1"
@@ -2404,6 +2416,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for CDD Roles
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
 
+  @TC-071
   Scenario: A test for asserting that the WLM Procurement Switzerland can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "wlm_procurement_switzerland_user_1"
@@ -2604,6 +2617,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for CDD Roles
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
 
+  @TC-072
   Scenario: A test for asserting that the WLM Procurement Dubai can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "wlm_procurement_dubai_user_1"
@@ -2804,6 +2818,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for CDD Roles
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
 
+  @TC-073
   Scenario: A test for asserting that the WLM CC Switzerland can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "wlm_cc_switzerland_user_1"
@@ -3004,6 +3019,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for CDD Roles
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
 
+  @TC-074
   Scenario: A test for asserting that the WLM CC Dubai can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "wlm_cc_dubai_user_1"
@@ -3204,6 +3220,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for CDD Roles
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
 
+  @TC-075
   Scenario: A test for asserting that the WLM AFC Analyst Switzerland can access all of the expected screens
     When I open NetReveal Environment
     And I log into NetReveal as "wlm_afc_analyst_switzerland_user_1"
@@ -3403,6 +3420,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for CDD Roles
       | Compliance Simulation                                                    | False | True  |
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
+  @TC-076
   Scenario: A test for asserting that the WLM AFC Analyst Dubai can access all of the expected screens
     When I open NetReveal Environment
     And I log into NetReveal as "wlm_afc_analyst_dubai_user_1"
@@ -3603,6 +3621,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for CDD Roles
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
 
+  @TC-077
   Scenario: A test for asserting that the WLM AFC Manager Switzerland can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "wlm_afc_manager_switzerland_user_1"
@@ -3803,6 +3822,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for CDD Roles
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
 
+  @TC-078
   Scenario: A test for asserting that the WLM AFC Manager Dubai can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "wlm_afc_manager_dubai_user_1"

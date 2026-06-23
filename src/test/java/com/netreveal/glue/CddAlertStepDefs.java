@@ -1,10 +1,13 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.AlertDetailsManualPage;
+import com.netreveal.pages.alert.CreateAlertStepFourPage;
 import com.netreveal.pages.alert.CreateAlertStepOnePage;
+import com.netreveal.pages.alert.CreateAlertStepThreeMandatePage;
 import com.netreveal.pages.alert.CreateAlertStepTwoPage;
+import com.netreveal.support.CddAlertWorkflowHelper;
 import com.netreveal.support.DatabaseDataHandler;
-import com.netreveal.support.Utils;
+import com.netreveal.support.ScenarioDataContainer;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -20,9 +23,13 @@ import static com.google.common.truth.Truth.assertThat;
 
 public class CddAlertStepDefs {
     private static final Logger logger = LogManager.getLogger();
-    private final Utils utils = new Utils();
+    private static final String DEFAULT_ALERT_SCORE = "1";
+    private static final String DEFAULT_CREATE_ALERT_DESCRIPTION_PREFIX = "MANUAL ODD ALERT";
+    private final CddAlertWorkflowHelper cddAlertWorkflowHelper = new CddAlertWorkflowHelper();
 
     private CreateAlertStepOnePage createAlertStepOnePage;
+    private CreateAlertStepFourPage createAlertStepFourPage;
+    private CreateAlertStepThreeMandatePage createAlertStepThreeMandatePage;
     private CreateAlertStepTwoPage createAlertStepTwoPage;
     private AlertDetailsManualPage alertDetailsManualPage;
 
@@ -31,26 +38,64 @@ public class CddAlertStepDefs {
     private String alertIdentifier;
     private List<String> selectedSubjectCustomerIds = new ArrayList<>();
 
+    @Then("^I am on Create Alert Step 1 screen$")
+    public void iAmOnCreateAlertStep1Screen() {
+        createAlertStepOnePage = CreateAlertStepOnePage.initCreateAlertStepOnePage();
+        assertThat(createAlertStepOnePage.isStepOneDisplayed()).isTrue();
+    }
+
+    @When("^I provide mandatory fields in Create Alert Step 1:$")
+    public void iProvideMandatoryFieldsInCreateAlertStep1(DataTable dataTable) {
+        selectedSubjectCustomerIds.clear();
+        Map<String, String> fields = cddAlertWorkflowHelper.toFieldMap(dataTable);
+        String typeSubType = fields.get("Type/Sub-Type");
+        String description = cddAlertWorkflowHelper.firstNonBlank(fields.get("Description"),
+                cddAlertWorkflowHelper.buildDefaultCreateAlertDescription(DEFAULT_CREATE_ALERT_DESCRIPTION_PREFIX));
+        String orgUnit = cddAlertWorkflowHelper.firstNonBlank(fields.get("Organization Unit"), fields.get("Org Unit"));
+        createAlertStepOnePage = cddAlertWorkflowHelper.fillCreateAlertStep1(typeSubType, description, orgUnit);
+        logger.info("Provided mandatory Create Alert step 1 fields: Type={}, Description={}, OrgUnit={}", typeSubType,
+                description, orgUnit);
+    }
+
+    @When("^I continue to Create Alert Step 2$")
+    public void iContinueToCreateAlertStep2() {
+        createAlertStepOnePage = CreateAlertStepOnePage.initCreateAlertStepOnePage();
+        createAlertStepOnePage.clickNextPageButton();
+        logger.info("Continued from Create Alert step 1 to step 2");
+    }
+
     @When("^I complete Create Alert step 1 with Type/Sub-Type \"(.*)\", description \"(.*)\" and org unit \"(.*)\"$")
     public void iCompleteCreateAlertStep1(String typeSubType, String description, String orgUnit) {
         selectedSubjectCustomerIds.clear();
-        createAlertStepOnePage = CreateAlertStepOnePage.initCreateAlertStepOnePage();
-        createAlertStepOnePage.fillAlertDescription(description);
-        createAlertStepOnePage.selectType(typeSubType);
-        createAlertStepOnePage.selectOrgUnit(orgUnit);
+        createAlertStepOnePage = cddAlertWorkflowHelper.fillCreateAlertStep1(typeSubType, description, orgUnit);
         createAlertStepOnePage.clickNextPageButton();
         logger.info("Completed Create Alert step 1: Type={}, Description={}, OrgUnit={}", typeSubType, description,
                 orgUnit);
     }
 
+    @When("^I provide mandatory fields in Create Alert Step 2$")
+    public void iProvideMandatoryFieldsInCreateAlertStep2() {
+        CddAlertWorkflowHelper.CreateAlertStepTwoData stepTwoData = cddAlertWorkflowHelper
+                .fillCreateAlertStep2(DEFAULT_ALERT_SCORE, "default");
+        createAlertStepTwoPage = stepTwoData.page();
+        logger.info("Provided mandatory Create Alert step 2 fields: Score={}, DueDate={}", DEFAULT_ALERT_SCORE,
+                stepTwoData.actualDueDate());
+    }
+
+    @When("^I continue to Create Alert Step 3$")
+    public void iContinueToCreateAlertStep3() {
+        createAlertStepTwoPage = CreateAlertStepTwoPage.initCreateAlertStepTwoPage();
+        createAlertStepTwoPage.clickNextPageButton();
+        logger.info("Continued from Create Alert step 2 to step 3");
+    }
+
     @Then("^I continue to Create Alert step 2 and provide score \"(.*)\" and due date \"(.*)\"$")
     public void iCompleteCreateAlertStep2(String score, String dueDate) {
-        createAlertStepTwoPage = CreateAlertStepTwoPage.initCreateAlertStepTwoPage();
-        createAlertStepTwoPage.fillScore(score);
-        String actualDueDate = dueDate.equals("default") ? utils.getSampleDueDate() : dueDate;
-        createAlertStepTwoPage.fillDueDate(actualDueDate);
+        CddAlertWorkflowHelper.CreateAlertStepTwoData stepTwoData = cddAlertWorkflowHelper
+                .fillCreateAlertStep2(score, dueDate);
+        createAlertStepTwoPage = stepTwoData.page();
         createAlertStepTwoPage.clickNextPageButton();
-        logger.info("Completed Create Alert step 2: Score={}, DueDate={}", score, actualDueDate);
+        logger.info("Completed Create Alert step 2: Score={}, DueDate={}", score, stepTwoData.actualDueDate());
     }
 
     @Then("^I search and select mandate customer \"(.*)\" with customer_category \"(.*)\" on Create Alert step 3$")
@@ -62,6 +107,23 @@ public class CddAlertStepDefs {
         logger.info("Selected mandate customer {} on Create Alert step 3", mandateCustomerId);
     }
 
+    @When("^I search and select a mandate by role \"([^\"]+)\" in Create Alert Step 3$")
+    public void iSearchAndSelectMandateByRoleInStep3(String mandateRole) {
+        Map<String, String> roleIdMap = ScenarioDataContainer.getInstance().getMap("WF_CDD02_CUSTOMERS");
+        if (roleIdMap == null || roleIdMap.isEmpty()) {
+            throw new AssertionError("WF_CDD02_CUSTOMERS map is not initialised for this feature. " +
+                    "Ensure CDD 02 background data step was executed.");
+        }
+        String mandateId = roleIdMap.get(mandateRole);
+        if (mandateId == null) {
+            throw new AssertionError("No mandate ID found in ScenarioDataContainer for role: " + mandateRole);
+        }
+        createAlertStepThreeMandatePage = CreateAlertStepThreeMandatePage.initCreateAlertStepThreeMandatePage();
+        createAlertStepThreeMandatePage.searchAndSelectMandate(mandateId);
+        this.mandateCustomerId = mandateId;
+        logger.info("Selected mandate {} for role {} on Create Alert Step 3", mandateId, mandateRole);
+    }
+
     @Then("^I search and select linked subject customer \"(.*)\" with AML relevant role on Create Alert step 4$")
     public void iSearchAndSelectSubjectCustomerOnStep4(String subjectCustomerId) {
         createAlertStepOnePage = CreateAlertStepOnePage.initCreateAlertStepOnePage();
@@ -70,7 +132,24 @@ public class CddAlertStepDefs {
         logger.info("Selected subject customer {} on Create Alert step 4", subjectCustomerId);
     }
 
+    @When("I select subject with role {string} in Create Alert Step 4")
+    public void iSelectSubjectWithRoleInCreateAlertStep4(String customerRole) {
+        Map<String, String> roleIdMap = ScenarioDataContainer.getInstance().getMap("WF_CDD02_CUSTOMERS");
+        if (roleIdMap == null || roleIdMap.isEmpty()) {
+            throw new AssertionError("WF_CDD02_CUSTOMERS map is not initialised for this feature. " +
+                    "Ensure CDD 02 background data step was executed.");
+        }
+        String customerId = roleIdMap.get(customerRole);
+        if (customerId == null) {
+            throw new AssertionError("No subject customer ID found in ScenarioDataContainer for role: " + customerRole);
+        }
+        createAlertStepFourPage = CreateAlertStepFourPage.initCreateAlertStepFourSubjectCustomerPage();
+        createAlertStepFourPage.selectCustomer(customerId);
+        createAlertStepFourPage.save();
+    }
+
     @When("^I save the new manual alert$")
+    @When("^I save the alert$")
     public void iSaveTheNewManualAlert() {
         createAlertStepTwoPage = CreateAlertStepTwoPage.initCreateAlertStepTwoPage();
         createAlertStepTwoPage.clickNextPageButton();
@@ -78,6 +157,7 @@ public class CddAlertStepDefs {
     }
 
     @Then("^I am navigated to Manual Alert Details screen$")
+    @Then("^I assert that Alert Details screen is displayed$")
     public void iAmNavigatedToManualAlertDetailsScreen() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
@@ -86,18 +166,12 @@ public class CddAlertStepDefs {
 
     @Then("^customer \"(.*)\" is linked to the alert automatically as main customer$")
     public void iAssertMandateIsLinkedAsMainCustomer(String mandateCustomerId) {
-        String query = """
-                SELECT COUNT(1) AS MAIN_COUNT
-                FROM ALERT_ENTITY_LINK ael
-                WHERE ael.ALERT_ID = (
-                    SELECT MAX(ah.ALERT_ID) FROM ALERT_HEADER ah
-                )
-                AND ael.ENTITY_ID = '%s'
-                AND ael.IS_MAIN_FLAG = 'Y'
-                """.formatted(mandateCustomerId);
-        String mainCount = DatabaseDataHandler.initDatabaseDataHandler()
-                .executeSelectStatementAndGetSpecificColumn(query, "MAIN_COUNT");
-        assertThat(Integer.parseInt(mainCount)).isGreaterThan(0);
+        cddAlertWorkflowHelper.assertMandateIsLinkedAsMainCustomer(mandateCustomerId);
+    }
+
+    @Then("^I assert that selected mandate is linked as Main Customer$")
+    public void iAssertSelectedMandateIsLinkedAsMainCustomer() {
+        cddAlertWorkflowHelper.assertMandateIsLinkedAsMainCustomer(mandateCustomerId);
     }
 
     @Then("^all customers linked to mandate \"(.*)\" are linked to the alert$")
@@ -120,6 +194,7 @@ public class CddAlertStepDefs {
     }
 
     @Then("^only selected subjects have \"To_Be_Reviewed\" flag set to \"Y\"$")
+    @Then("^I assert that for each subject selected \"To_Be_Reviewed\" is \"Y\"$")
     public void iAssertOnlySelectedSubjectsHaveToBeReviewedFlag() {
         String subjectsIn = selectedSubjectCustomerIds.stream()
                 .map(s -> "'" + s + "'")
@@ -139,21 +214,13 @@ public class CddAlertStepDefs {
     }
 
     @Then("^field \"ALERT_HEADER.RISK_LEVEL_TO_CONSIDER\" is populated with current mandate risk level$")
+    @Then("^I assert that \"Risk_level_to_consider\" field is set from mandate risk level$")
     public void iAssertRiskLevelToConsiderIsPopulated() {
-        String query = """
-                SELECT RISK_LEVEL_TO_CONSIDER
-                FROM ALERT_HEADER ah
-                WHERE ah.ALERT_ID = (
-                    SELECT MAX(alert_id) FROM ALERT_HEADER
-                )
-                """;
-        String riskLevel = DatabaseDataHandler.initDatabaseDataHandler()
-                .executeSelectStatementAndGetSpecificColumn(query, "RISK_LEVEL_TO_CONSIDER");
-        assertThat(riskLevel).isNotNull();
-        this.initialRiskLevel = riskLevel;
+        this.initialRiskLevel = cddAlertWorkflowHelper.assertRiskLevelToConsiderMatchesMandateRisk(mandateCustomerId);
     }
 
     @Then("^alert status is \"(.*)\"$")
+    @Then("^I assert that alert status is \"(.*)\"$")
     public void iAssertAlertStatusIs(String expectedStatus) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isThereStatus(expectedStatus)).isTrue();
@@ -211,6 +278,7 @@ public class CddAlertStepDefs {
                 .executeSelectStatementAndGetSpecificColumn(query, "RISK_LEVEL_TO_CONSIDER");
         assertThat(currentRiskLevel).isEqualTo(expectedRiskLevel);
     }
+
     @Then("^\"ALERT_HEADER.RISK_LEVEL_TO_CONSIDER\" is updated to the new risk level$")
     public void iAssertRiskLevelIsUpdatedToNewValue() {
         String query = """
@@ -287,9 +355,4 @@ public class CddAlertStepDefs {
                 .executeSelectStatementAndGetSpecificColumn(query, "RISK_LEVEL_TO_CONSIDER");
         assertThat(actual).isEqualTo(expectedRiskLevel);
     }
-
-//    @Then("^\"ALERT_HEADER.RISK_LEVEL_TO_CONSIDER\" is equal to the \"(.*)\" risk level$")
-//    public void iAssertRiskLevelToConsiderEquals(String expectedRiskLevel) {
-//        theAlertStoresRiskLevelToConsider(expectedRiskLevel);
-//    }
 }

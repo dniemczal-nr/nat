@@ -9,7 +9,7 @@ import io.cucumber.java.en.When;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import java.util.ArrayList;
+import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -21,8 +21,12 @@ public class DatabaseStepDefs {
     private ScenarioDataContainer scenarioDataContainer;
     private DatabaseDataHandler databaseDataHandler;
     private TestDataHandler testDataHandler;
-    private ArrayList<String> entityKeyNumList;
-    private ArrayList<String> statusCodes;
+
+    @When("I save the current timestamp from the database")
+    public void iSaveTheCurrentTimestampFromTheDatabase() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        CommonDataHolder.getInstance().setCurrentTimestmap(databaseDataHandler.getCurrentDatabaseTimestamp());
+    }
 
     @Given("I get and store NetReveal users data from DB")
     public void iGetAndStoreNetRevealUsersDataFromDb() {
@@ -62,7 +66,7 @@ public class DatabaseStepDefs {
     }
 
     @When("I get from DB and store list of alerts that have been generated on date of last QA build"
-            + " from CUSTOMERS file {string}")
+          + " from CUSTOMERS file {string}")
     public void iGetFromDbAndStoreListOfAlertsThatHaveBeenGeneratedOnFromCustomersFile() {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         testDataHandler = new TestDataHandler();
@@ -133,8 +137,10 @@ public class DatabaseStepDefs {
         }
     }
 
-    @Then("^I wait to have number of deleted delta signals increased by \"([^\"]*)\" than stored for \"([^\"]*)\" seconds$")
-    public void iWaitToHaveIncreasedNumberOfDeletedDeltaScreeningSignalsThanStoredForSeconds(String numberOfSignals, String sSeconds) throws Exception {
+    @Then("^I wait to have number of deleted delta signals increased by \"([^\"]*)\" than stored for \"([^\"]*)\" " +
+          "seconds$")
+    public void iWaitToHaveIncreasedNumberOfDeletedDeltaScreeningSignalsThanStoredForSeconds(String numberOfSignals,
+                                                                                             String sSeconds) throws Exception {
         Waits waits = new Waits();
         int seconds = Integer.parseInt(sSeconds);
         String query = """
@@ -145,20 +151,23 @@ public class DatabaseStepDefs {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         final int previousSignals = CommonDataHolder.getInstance().getNumberOfSignals();
         final int signalsIncrement = Integer.parseInt(numberOfSignals);
-        int signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
+        int signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"
+        ));
         boolean isFinished = signals == previousSignals + signalsIncrement;
         for (int i = 0; i < seconds && !isFinished; i += 30) {
             waits.waitForSeconds("30");
             databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler(); // This part is getting re-initialized
             // Because the database connection is closed after each query
-            signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
+            signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"
+            ));
             isFinished = signals == previousSignals + signalsIncrement;
         }
         if (isFinished) {
             logger.info("The WLM delta signals have been deleted.");
             logger.info("Number of signals: " + signalsIncrement);
         } else {
-            logger.warn("The WLM delta signals have not been deleted, or something went wrong. Marking the feature as failed");
+            logger.warn("The WLM delta signals have not been deleted, or something went wrong. Marking the feature as" +
+                        " failed");
             throw new Exception("Number of deleted WLM calendar signals has not increased.");
         }
     }
@@ -450,8 +459,132 @@ public class DatabaseStepDefs {
         CommonDataHolder.getInstance().setOrgunits(orgunitHashSet);
     }
 
-    @When("I save the current timestamp from the database")
-    public void iSaveTheCurrentTimestampFromTheDatabase() {
-        CommonDataHolder.getInstance().setCurrentTimestmap(databaseDataHandler.getCurrentDatabaseTimestamp());
+    @Then("^I assert that \"(.*)\" has value \"(.*)\" in column \"(.*)\" in CUSTOMERS table$")
+    public void iAssertThatColumnContainValueCustomers(String customer, String value, String column) {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = String.format("SELECT %s FROM CUSTOMERS WHERE CUSTOMER_ID like '%s%%'", column, customer);
+        System.out.println(query);
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, column);
+        assertThat(result).contains(value);
     }
+
+    @Then("^I assert that \"(.*)\" has value \"(.*)\" in column \"(.*)\" in ACCOUNTS table$")
+    public void iAssertThatColumnContainValueAccounts(String account, String value, String column) {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = String.format("SELECT %s FROM ACCOUNTS WHERE ACCOUNT_ID like '%s%%'", column, account);
+        System.out.println(query);
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, column);
+        if ("SYSDATE".equalsIgnoreCase(value)) {
+            String datePart = result.substring(0, 10);
+            LocalDate dbDate = LocalDate.parse(datePart);
+            LocalDate today = LocalDate.now();
+            if (!dbDate.equals(today)) {
+                throw new AssertionError(
+                        String.format(
+                                "Expected %s to be today's date (%s) but was %s", column, today, dbDate));
+            }
+        } else if ("EMPTY".equalsIgnoreCase(value)) {
+            if (result != null && !result.trim().isEmpty()) {
+                throw new AssertionError(
+                        String.format("Expected %s to be empty but was '%s'", column, result));
+            }
+        } else {
+            assertThat(result).contains(value);
+        }
+    }
+
+    @Then("^I assert that record with \"(.*)\" in column \"(.*)\" has value \"(.*)\" in column \"(.*)\" in \"(.*)\" " +
+          "table$")
+    public void iAssertThatColumnContainValueInTable(String keyValue, String keyColumn, String expectedValue,
+                                                     String column, String table) {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = String.format("SELECT %s FROM %s WHERE %s like '%s%%'", column, table, keyColumn, keyValue);
+        System.out.println(query);
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, column);
+        if ("SYSDATE".equalsIgnoreCase(expectedValue)) {
+            if (result == null || result.trim().isEmpty()) {
+                throw new AssertionError(String.format("Expected %s to have SYSDATE but was null/empty", column));
+            }
+            String datePart = result.substring(0, 10);
+            LocalDate dbDate = LocalDate.parse(datePart);
+            LocalDate today = LocalDate.now();
+            if (!dbDate.equals(today)) {
+                throw new AssertionError(
+                        String.format("Expected %s to be today's date (%s) but was %s", column, today, dbDate)
+                );
+            }
+        } else if ("EMPTY".equalsIgnoreCase(expectedValue)) {
+            if (result != null && !result.trim().isEmpty()) {
+                throw new AssertionError(
+                        String.format("Expected %s to be empty but was '%s'", column, result));
+            }
+        } else {
+            assertThat(result).contains(expectedValue);
+        }
+    }
+
+    @Given("^The \"(.*)\" is present in \"(.*)\" column in  \"(.*)\" table")
+    public void theValueIsPresentInTable(String value, String column, String table) throws Exception {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = String.format("select count(1) as valueCount from %s where %s like '%s%%'", table, column,
+                value);
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "valueCount");
+        System.out.println(query);
+        if (!result.equalsIgnoreCase("1")) {
+            throw new Exception(
+                    String.format(
+                            "Expected exactly 1 record for value '%s' in column '%s' in table '%s', but got %s",
+                            value, column, table, result));
+        }
+
+    }
+
+    @Given("^The \"(.*)\" is not present in \"(.*)\" column in \"(.*)\" table$")
+    public void theRecordIsNotPresentInAnyTable(String keyValue, String keyColumn, String table) throws Exception {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = String.format("select count(1) as valueCount from %s where %s like '%s%%'", table, keyColumn,
+                keyValue);
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "valueCount");
+        System.out.println(query);
+        if (!result.equalsIgnoreCase("0")) {
+            throw (new Exception("Value exist in db!"));
+        }
+    }
+
+    // -----------------------------------------------------------------------
+    // GEP-69 – fingerprint coverage (logic lives in Gep69FingerprintSupport)
+    // -----------------------------------------------------------------------
+
+    private final Gep69FingerprintSupport gep69 = new Gep69FingerprintSupport();
+
+    @When("I remember GEP-69 fingerprint state for cases")
+    public void iRememberGep69FingerprintStateForCases(List<String> caseKeys) {
+        gep69.rememberStateForCases(caseKeys);
+    }
+
+    @When("I remember all GEP-69 negative case fingerprint states")
+    public void iRememberAllGep69NegativeCaseFingerprintStates() {
+        gep69.rememberAllNegativeStates();
+    }
+
+    @When("I remember all GEP-69 positive case fingerprint states")
+    public void iRememberAllGep69PositiveCaseFingerprintStates() {
+        gep69.rememberAllPositiveStates();
+    }
+
+    @Then("GEP-69 positive cases have updated fingerprint, rescore flag and timestamp")
+    public void gep69PositiveCasesHaveUpdatedFingerprintRescoreFlagAndTimestamp(List<String> caseKeys) {
+        gep69.assertPositiveCases(caseKeys, CommonDataHolder.getInstance().getCurrentTimestmap());
+    }
+
+    @Then("all GEP-69 positive cases have updated fingerprint, rescore flag and timestamp")
+    public void allGep69PositiveCasesHaveUpdatedFingerprintRescoreFlagAndTimestamp() {
+        gep69.assertAllPositiveCases(CommonDataHolder.getInstance().getCurrentTimestmap());
+    }
+
+    @Then("all GEP-69 negative cases keep fingerprint and rescore markers unchanged")
+    public void allGep69NegativeCasesKeepFingerprintAndRescoreMarkersUnchanged() {
+        gep69.assertAllNegativeCases(CommonDataHolder.getInstance().getCurrentTimestmap());
+    }
+
 }

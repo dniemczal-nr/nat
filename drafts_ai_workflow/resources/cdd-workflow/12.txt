@@ -1,0 +1,24 @@
+#	Status Before the Action	Action	Status After the Action	Action Description	Mass Action	Key Action	Reasons
+12.		•	CC - Under Investigation	•	Recommend to Reject 
+	•	Recommend to Reject 	Recommendation to reject, to be further treated by supervisor.
+Checks if the Due Diligence is performed on all classic customers linked to the alert, in case not performed the action cannot be done and a warning message will be provided (Action cannot be performed - The Due Diligence is not performed on subject [Customer ID] for which the “To be Reviewed” flag is set to Y
+ 
+1.	Passes the alert on to the supervisor level for final decision 
+2.	Shows a screen with a reason, two comment textboxes (Comment and Additional comment) and Get Next Alert and Stay on this Alert radio buttons 
+3.	 Updates the alert status to Recommend to Reject:
+	Get Next Alert radio button is selected, the user is navigated to the next alert pulled from a queue that the user is subscribed to
+	Stay on Alert radio button is selected, the user is navigated back to the current alert after the workflow action is executed
+4.	Clears alert assignment
+5.	An email is automatically sent to mail address set in the groups “CDD AFC Analyst/Manager Switzerland” or “CDD AFC Analyst/Manager Dubai” depending on the OU of the alert.
+See 5.1 for email content (notification #4)
+Audit Log:
+A "Recommend to Reject" entry is added to the audit log. Its comment is populated with text set in first Comment field, and with second text set in a dedicated field	N	Y	•	Insufficient Client Identification 
+•	Hit on PEP List 
+•	Hit on internal List 
+•	Source of Funds Not Identified 
+•	NCCT 
+•	Suspicion 
+•	Opaque 
+•	Terrorism 
+•	Other 
+•	Exit Recommended

@@ -1,0 +1,106 @@
+#mvn clean verify -Dcucumber.filter.tags="REYL_ODD_WORKFLOW and REYL_CDD_WORKFLOW and REYL_WORKFLOW_CDD_11" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_WORKFLOW_CDD_11
+
+Feature: CDD - 011 - Recommend to Accept with Condition from CC - Under Investigation Status
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: CDD - 011 - User can Recommend to Accept with condition for CDD Alert in CC - Under Investigation status when Due Diligence is performed
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value                           |
+      | Active/Inactive      | Active                          |
+      | Type/Sub-Type        | CDD - ODD                       |
+      | Status               | CC - Under Investigation        |
+    And I select the first not locked alert on All Alerts Page
+    And I verify that Due Diligence is performed on all linked classic customers for the selected alert
+    When I select key action "Recommend to Accept with condition" on CDD Alert Details Page
+    Then I add and save values on the Reason and Comment page staying on the current Alert:
+      | field                | value                  |
+      | Reason               | Maintain Relationship with condition |
+      | Conditions           | Condition text         |
+      | Additional comment   | Additional comment     |
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    When I select Audit button on the CDD Alert Details screen
+    Then I assert that Audit log contains the following data on the Alert Details Page:
+      | Action                         | Status Before                | Status After                         | Reason                                 | Comment                                                     |
+      | Recommend to Accept with condition | CC - Under Investigation      | Recommend to Accept with condition   | Maintain Relationship with condition   | Condition text
+Comment: Additional comment |
+    # TODO: Confirm exact labels used in the Reason and Comment page
+
+    Examples:
+      | user                              |
+      | admin                             |
+      | cdd_afc_analyst_dubai_user_1      |
+      | cdd_afc_analyst_switzerland_user_1|
+      | cdd_afc_manager_dubai_user_1      |
+      | cdd_afc_manager_switzerland_user_1|
+
+  Scenario Outline: CDD - 011 - User cannot Recommend to Accept with condition when Due Diligence is missing for a linked customer
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value                           |
+      | Active/Inactive      | Active                          |
+      | Type/Sub-Type        | CDD - ODD                       |
+      | Status               | CC - Under Investigation        |
+    And I select the first not locked alert on All Alerts Page where at least one linked classic customer has "To be Reviewed" flag set to Y
+    When I select key action "Recommend to Accept with condition" on CDD Alert Details Page
+    Then I assert that error message "Action cannot be performed - The Due Diligence is not performed on subject [Customer ID] for which the “To be Reviewed” flag is set to Y" is displayed
+
+    Examples:
+      | user                              |
+      | admin                             |
+      | cdd_afc_analyst_dubai_user_1      |
+      | cdd_afc_analyst_switzerland_user_1|
+      | cdd_afc_manager_dubai_user_1      |
+      | cdd_afc_manager_switzerland_user_1|
+
+  Scenario Outline: CDD - 011 - User without permission cannot Recommend to Accept with condition
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value                    |
+      | Active/Inactive      | Active                   |
+      | Type/Sub-Type        | CDD - ODD                |
+      | Status               | CC - Under Investigation |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Recommend to Accept with condition" action is absent or not clickable
+
+    Examples:
+      | user                              |
+      | wlm_afc_analyst_dubai_user_1      |
+      | wlm_afc_analyst_switzerland_user_1|
+      | afc_governance_user_1             |
+      | cdd_cc_dubai_user_1               |
+      | cdd_cc_switzerland_user_1         |
+      | cdd_qa_dubai_user_1               |
+      | cdd_qa_switzerland_user_1         |
+      | wlm_afc_manager_dubai_user_1      |
+      | wlm_afc_manager_switzerland_user_1|
+      | wlm_cc_dubai_user_1               |
+      | wlm_cc_switzerland_user_1         |
+      | wlm_hr_dubai_user_1               |
+      | wlm_hr_switzerland_user_1         |
+      | wlm_procurement_dubai_user_1      |
+      | wlm_procurement_switzerland_user_1|
+
+# Assumptions / TODOs
+- The "Reason" field value "Maintain Relationship with condition" is used per the documentation for this workflow.
+- The "Conditions" and "Additional comment" fields are filled as part of the action and are concatenated into audit log with correct formatting as per documentation.
+- Only users with AFC Analyst or AFC Manager or admin have permission to execute this action, per the permission matrix.
+- The actual UI step for verifying Due Diligence is present may require a matching custom step, noted as a common workflow assertion.
+- Email notification behaviour is out of scope for this feature test due to lack of UI confirmation.
+- Labels and UI elements for certain fields (e.g., Reason/comment page) may require confirmation.
+- Audit log assertions match the documentation but the actual UI implementation of the audit view might vary and needs to be confirmed.

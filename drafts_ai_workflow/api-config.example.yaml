@@ -1,0 +1,14 @@
+# Commit this file as a template.
+# Copy to api-config.local.yaml and fill real values there.
+endpoint_url: ""
+# If endpoint_url is empty, base_url + endpoint_path are used.
+base_url: "https://your-endpoint-host"
+endpoint_path: "/chat/completions"
+model: "gpt4-advanced"
+
+# Prefer api_key_env if you do not want keys in files.
+api_key_env: "WORKBENCH_API_KEY"
+
+# Optional direct key (intended for local ignored config only).
+api_key: ""
+

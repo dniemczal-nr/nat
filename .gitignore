@@ -109,3 +109,8 @@ src/test/resources/features/branch_FR_IMI_CIB/05_workflows/02_TransactionFilteri
 /testFiles/mxpaths/swift_mx_messages/pacs008_2840.xml
 /testFiles/ispt3/sanity/watchlists_IMICIB/ISP WC test
 /plans/
+drafts_ai_workflow/api-config.local.yaml
+.github
+/opencode.json
+/specifications/md/DEL5.md
+/specifications/pdf/DEL5.pdf

@@ -7,6 +7,7 @@ Feature: Test the roles configuration
     Given I open NetReveal Environment
 
   @ISPREYLGEP-13
+  @TC-053
   Scenario: Roles verification
     Then I verify the roles configured
       | Role Name               |
@@ -31,6 +32,7 @@ Feature: Test the roles configuration
       | AFC Governance          |
 
   @ISPREYLGEP-17
+  @TC-054
   Scenario: IT Administrator role verification
     Then I verify the roles configured
       | Role Name        |

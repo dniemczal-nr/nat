@@ -7,6 +7,7 @@ Feature: Test the domains configuration
   Background:
     Given I open NetReveal Environment
 
+  @TC-079
   Scenario: Orgunit verification
     Then I verify the domains configured
       | Domain Name               |
@@ -17,6 +18,7 @@ Feature: Test the domains configuration
       | WLM                       |
       | Sanctions & PEP           |
 
+  @TC-080
   Scenario: I verify the domain hierarchy
     When I read the domain hierarchy
     Then I verify the domain hierarchy contains

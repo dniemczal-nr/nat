@@ -1,0 +1,124 @@
+#mvn clean verify -Dcucumber.filter.tags="17_CloseAcceptToClosedAccepted" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_WORKFLOW_CDD_17
+
+Feature: CDD - 017 - Customer - Close Accept the CDD Alert from Pending CAC Approval to Closed - Accepted
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: CDD - 017 - User can Close Accept the CDD Alert from Pending CAC Approval to Closed - Accepted
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value                    |
+      | Created Between/From | 01/01/2020               |
+      | Active/Inactive      | Active                   |
+      | Type/Sub-Type        | CDD - ODD                |
+      | Status               | Pending CAC Approval     |
+      | Risk Level           | High                     |
+    And I select the first not locked alert on All Alerts Page
+    When I select key action "Close Accept" on CDD Alert Details Page
+    Then I confirm the action on the confirmation step
+    When I am providing all mandatory fields on the Close Accept screen:
+      | field                              | value                        |
+      | Reason                             | <reason>                     |
+      | Review Date                        | <review date>                |
+      | Review Date Option                 | <review_date_option>         |
+      | Target After Action                | <target_after_action>        |
+      | Comment                            | <comment>                    |
+      | CAC Decision (Conditions if any)   | <cac_decision_comment>       |
+      | CAC Approval Date                  | <cac_approval_date>          |
+    And I save the action on the Close Accept screen
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "Closed - Accepted"
+    When I select Audit button on the CDD Alert Details screen
+    Then I assert that Audit log contains the following data on the Alert Details Page:
+      | Action       | Status Before           | Status After       | Reason        | Comment                 | CAC Decision (Conditions if any) |
+      | Close Accept | Pending CAC Approval    | Closed - Accepted  | <reason>      | <comment>               | <cac_decision_comment>           |
+
+    # Additional assertions for customer status, mandate audit, or NRD update can be added when automated step definitions exist.
+    # TODO confirm user is redirected to correct alert per "Get Next Alert"/"Stay on Alert" option
+
+    Examples:
+      | user                                | reason                     | review date | review_date_option | target_after_action  | comment        | cac_decision_comment | cac_approval_date |
+      | admin                               | Irrelevant Alert           | 12/12/2024  | No Change          | Stay on this Alert   | Accepting case | No conditions        | 12/12/2024        |
+      | cdd_afc_manager_dubai_user_1         | No Match                   | 13/12/2024  | Refresh            | Get Next Alert       | Accepting case | Conditions set       | 13/12/2024        |
+      | cdd_afc_manager_switzerland_user_1   | Source Of Funds Identified | 14/12/2024  | No Change          | Stay on this Alert   | SoF checked    | No conditions        | 14/12/2024        |
+      | cdd_afc_analyst_dubai_user_1         | Client Identified          | 15/12/2024  | Refresh            | Get Next Alert       | All valid      | Special terms        | 15/12/2024        |
+      | cdd_afc_analyst_switzerland_user_1   | Economic Justification     | 16/12/2024  | No Change          | Stay on this Alert   | Justified      | No conditions        | 16/12/2024        |
+
+  Scenario Outline: CDD - 017 - User cannot Close Accept CDD Alert from Pending CAC Approval due to missing Due Diligence on linked customer
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value                    |
+      | Created Between/From | 01/01/2020               |
+      | Active/Inactive      | Active                   |
+      | Type/Sub-Type        | CDD - ODD                |
+      | Status               | Pending CAC Approval     |
+      | Risk Level           | High                     |
+    And I select the first not locked alert on All Alerts Page that has a linked customer where Due Diligence is not performed and “To be Reviewed” flag is "Y"
+    When I select key action "Close Accept" on CDD Alert Details Page
+    Then I confirm the action on the confirmation step
+    Then I assert that warning message is displayed:
+      """
+      Action cannot be performed - The Due Diligence is not performed on subject [Customer ID] for which the “To be Reviewed” flag is set to Y
+      """
+
+    Examples:
+      | user                                |
+      | admin                               |
+      | cdd_afc_manager_dubai_user_1        |
+      | cdd_afc_manager_switzerland_user_1  |
+      | cdd_afc_analyst_dubai_user_1        |
+      | cdd_afc_analyst_switzerland_user_1  |
+
+  Scenario Outline: CDD - 017 - User cannot Close Accept CDD Alert from Pending CAC Approval (action not available)
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value                    |
+      | Created Between/From | 01/01/2020               |
+      | Active/Inactive      | Active                   |
+      | Type/Sub-Type        | CDD - ODD                |
+      | Status               | Pending CAC Approval     |
+      | Risk Level           | High                     |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "Close Accept" action is absent or not clickable
+
+    Examples:
+      | user                           |
+      | afc_governance_user_1          |
+      | cdd_cc_dubai_user_1            |
+      | cdd_cc_switzerland_user_1      |
+      | cdd_qa_dubai_user_1            |
+      | cdd_qa_switzerland_user_1      |
+      | wlm_afc_analyst_dubai_user_1   |
+      | wlm_afc_analyst_switzerland_user_1 |
+      | wlm_afc_manager_dubai_user_1   |
+      | wlm_afc_manager_switzerland_user_1 |
+      | wlm_cc_dubai_user_1            |
+      | wlm_cc_switzerland_user_1      |
+      | wlm_hr_dubai_user_1            |
+      | wlm_hr_switzerland_user_1      |
+      | wlm_procurement_dubai_user_1   |
+      | wlm_procurement_switzerland_user_1 |
+
+# Assumptions / TODOs
+- Reason, review date, CAC approval date, both comment fields and review date radio are mandatory per documented UI.
+- Field names for radio options (review date handling, action redirect) use working names—step definition alignment needed.
+- Alert selection filtered for "Risk Level: High" per documentation for Close Accept eligibility.
+- Step for checking DD on linked customers assumes ability to select appropriate eligible/ineligible alert.
+- Permissions mapped as per documentation—only cdd_afc_manager_*, cdd_afc_analyst_*, admin can see/perform Close Accept here.
+- Audit log assertion format is an example—update field matchers as per implementation.
+- Additional business-side checks (customer status, mandate audit log, NRD logic) are TODO for future step definitions.
+- No reason codes or status values were invented beyond those in documentation.

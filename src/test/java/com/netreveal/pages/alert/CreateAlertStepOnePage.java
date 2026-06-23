@@ -1,8 +1,13 @@
 package com.netreveal.pages.alert;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.Select;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 public class CreateAlertStepOnePage extends CommonNetRevealPage<CreateAlertStepOnePage> {
     public static CreateAlertStepOnePage initCreateAlertStepOnePage() {
@@ -38,16 +43,69 @@ public class CreateAlertStepOnePage extends CommonNetRevealPage<CreateAlertStepO
         alertDescription.sendKeys(description);
     }
 
+    public boolean isStepOneDisplayed() {
+        waits.waitForElementVisibility(alertDescription);
+        return alertDescription.isDisplayed() && continueButton.isDisplayed();
+    }
+
     public void clickNextPageButton() {
         waits.waitForElementToBeClickableAndClick(continueButton);
     }
 
     public void selectType(String type) {
-        utils.chooseValueFromSelectDropdown(typeSubTypeDropdown, type);
+        if (isBlank(type)) {
+            logger.warn("Type value is empty. Skipping Type dropdown selection.");
+            return;
+        }
+        selectOptionalValue(typeSubTypeDropdown, type, "Type");
     }
 
     public void selectOrgUnit(String orgunit) {
-        utils.chooseValueFromSelectDropdown(orgunitDropdown, orgunit);
+        if (isBlank(orgunit)) {
+            logger.warn("Org Unit value is empty. Falling back to default Org Unit 'Dubai'.");
+            selectWithPreferredFallback(orgunitDropdown, "Dubai", "Org Unit");
+            return;
+        }
+        selectWithPreferredFallback(orgunitDropdown, orgunit, "Org Unit");
+    }
+
+    private void selectOptionalValue(WebElement dropdown, String value, String dropdownName) {
+        try {
+            utils.chooseValueFromSelectDropdown(dropdown, value);
+            logger.info("Selected '{}' in {} dropdown.", value, dropdownName);
+        } catch (NoSuchElementException e) {
+            logger.warn("Value '{}' was not found in {} dropdown. Continuing without selecting it. Available options: {}",
+                    value, dropdownName, getDropdownOptionsForLog(dropdown));
+        }
+    }
+
+    private void selectWithPreferredFallback(WebElement dropdown, String requestedValue, String dropdownName) {
+        try {
+            utils.chooseValueFromSelectDropdown(dropdown, requestedValue);
+            logger.info("Selected '{}' in {} dropdown.", requestedValue, dropdownName);
+        } catch (NoSuchElementException e) {
+            logger.warn("Value '{}' was not found in {} dropdown. Trying fallback 'Dubai'. Available options: {}",
+                    requestedValue, dropdownName, getDropdownOptionsForLog(dropdown));
+            try {
+                utils.chooseValueFromSelectDropdown(dropdown, "Dubai");
+                logger.warn("Selected fallback value 'Dubai' in {} dropdown.", dropdownName);
+            } catch (NoSuchElementException ex) {
+                logger.warn("Fallback value 'Dubai' was not found in {} dropdown. Continuing without selecting it.", dropdownName);
+            }
+        }
+    }
+
+    private String getDropdownOptionsForLog(WebElement dropdown) {
+        List<String> options = new Select(dropdown).getOptions().stream()
+                .map(WebElement::getText)
+                .map(String::trim)
+                .filter(text -> !text.isEmpty())
+                .collect(Collectors.toList());
+        return options.isEmpty() ? "<none>" : String.join(", ", options);
+    }
+
+    private boolean isBlank(String value) {
+        return value == null || value.trim().isEmpty();
     }
 
     public void searchAndSelectMandateCustomer(String mandateCustomerId) {

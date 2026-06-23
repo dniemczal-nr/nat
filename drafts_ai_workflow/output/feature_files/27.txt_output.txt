@@ -1,0 +1,81 @@
+#mvn clean verify -Dcucumber.filter.tags="@REYL_CDD_WORKFLOW_27" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_CDD_WORKFLOW_27
+
+Feature: CDD - 027 - Alerts set for QA Review automatically after closing
+
+  Background:
+    Given I open NetReveal Environment
+
+  # This scenario tests that alerts in final closed statuses are automatically moved to QA Review status by the system.
+
+  Scenario: CDD - 027 - System automatically moves eligible closed CDD Alerts to QA Review
+    # Preconditions: There exists a CDD Alert with the following properties:
+    # - Status is one of: Closed - Accepted / Closed - Accepted with condition / Closed - Rejected
+    # - QA flag is false
+    # (These may need to be set up by test data setup mechanism or prior scenario.)
+    When the system QA Automatic action runs
+    Then the eligible CDD Alert is updated as follows:
+      | field                | value        |
+      | Status               | QA Review    |
+      | QA flag              | true         |
+      | Last Updated By      | System       |
+    # TODO confirm audit log entry should be asserted here
+
+  # Negative scenario: CDD Alerts already in QA process should not be moved again.
+  Scenario: CDD - 027 - System does not move CDD Alerts that already passed QA Review
+    # Preconditions: There exists a CDD Alert with
+    # - Status is one of: Closed - Accepted / Closed - Accepted with condition / Closed - Rejected
+    # - QA flag is true
+    When the system QA Automatic action runs
+    Then the CDD Alert is not moved to QA Review
+    And the CDD Alert's status and QA flag remain unchanged
+
+  # Permission scenario: No manual action or menu action is available for users (since this is a purely automated action).
+  Scenario Outline: CDD - 027 - No user can manually trigger QA Review action in UI
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value           |
+      | Created Between/From | 01/01/2020      |
+      | Active/Inactive      | Active          |
+      | Type/Sub-Type        | CDD - ODD       |
+      | Status               | Closed - Accepted |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "QA Review" action is absent or not clickable
+
+    Examples:
+      | user                                 |
+      | cdd_afc_analyst_dubai_user_1         |
+      | cdd_afc_analyst_switzerland_user_1   |
+      | wlm_afc_analyst_dubai_user_1         |
+      | wlm_afc_analyst_switzerland_user_1   |
+      | admin                                |
+      | afc_governance_user_1                |
+      | cdd_afc_manager_dubai_user_1         |
+      | cdd_afc_manager_switzerland_user_1   |
+      | cdd_cc_dubai_user_1                  |
+      | cdd_cc_switzerland_user_1            |
+      | cdd_qa_dubai_user_1                  |
+      | cdd_qa_switzerland_user_1            |
+      | wlm_afc_manager_dubai_user_1         |
+      | wlm_afc_manager_switzerland_user_1   |
+      | wlm_cc_dubai_user_1                  |
+      | wlm_cc_switzerland_user_1            |
+      | wlm_hr_dubai_user_1                  |
+      | wlm_hr_switzerland_user_1            |
+      | wlm_procurement_dubai_user_1         |
+      | wlm_procurement_switzerland_user_1   |
+
+# Assumptions / TODOs
+# - All scenarios for this feature are covered, as this is an automated (system-only) action.
+# - There is no manual "QA Review" action available to any user in the UI, per permissions and workflow documentation.
+# - Alerts should be prepped in test data setup for closed status and QA flag as described in comments.
+# - Audit log assertion is not specified in documentation; placeholder TODO present if required.
+# - No reasons/comments are involved in this automated transition.
+# - "Type/Sub-Type" is set as "CDD - ODD" by analogy to the sample; adjust if the actual environment differs.
+# - "QA flag" as a terminology may be represented differently in the UI/database; implementation detail TBD.

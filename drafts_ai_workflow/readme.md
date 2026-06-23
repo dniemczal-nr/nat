@@ -1,39 +1,83 @@
-Test Data Generator Assistant
-Overview
-This project is a proof of concept for a test data generator assistant, designed to enhance test and test data generation using agentic AI. The solution aims to generate comprehensive tests with sufficient test data by leveraging exemplar messages, datasource information, and custom prompts.
+# Test Data Generator Assistant (YAML Workflow)
 
-Project Structure
-The project is organized into several components:
+## Overview
 
-Master Script: A shell script that orchestrates the execution of the underlying Python scripts.
-Python Scripts: Perform the data generation tasks based on the project specifications.
-Resources: Contains exemplar messages, datasource information, and custom prompts.
-Output Directory: Stores the generated test messages and documentation for each check.
-Requirements
-Shell environment to execute master scripts.
-Python 3.x to run the underlying Python scripts.
-Access to GenAI endpoint for data generation.
-Setup
-Clone the repository: bash git clone <repository-url> cd test-data-generator-assistant
+This folder contains a YAML-driven workflow runner for AI prompt orchestration.
+Instead of hardcoding prompt order and output rules in Python, you define them in
+`workflow.example.yaml` (or your own YAML file).
 
-Install requirements: Ensure you have Python 3.x installed and set up any necessary dependencies by running: bash pip install -r requirements.txt
+The runner supports:
+- selecting which files to process
+- composing prompts from file snippets + dynamic context
+- extracting values from previous step outputs (for chaining)
+- retrying API calls
+- saving outputs with template-based naming
 
-Configure Environment: Ensure access to the necessary GenAI endpoint and set up any required environment variables.
+## Files
 
-Usage
-Prepare Resources:
+- `api-prompter-poc.py`: workflow runner entrypoint
+- `workflow.example.yaml`: example config equivalent to the old PoC flow
+- `api-config.example.yaml`: committable API settings template
+- `api-config.local.yaml`: local API settings file (gitignored)
+- `resources/common_resources/*`: shared prompt attachments
+- `resources/checks/*`: check files used as inputs
 
-Place the exemplar messages and datasource information in ./resources/common_resources/.
-Ensure the specification is parsed to .txt format.
-Execute the Master Script: Run the master shell script to start the test data generation process: bash ./run.sh This script executes the sequence of Python scripts which process data and generate tests.
+## Install
 
-Check Output:
+```bash
+python3 -m pip install -r requirements.txt
+```
 
-Navigate to the ./output/ directory to find individual directories for each check.
-Each directory contains:
-Generated test messages (test data files).
-A markdown file describing the test cases.
-A record of expected screenings on the watchlist.
-Customization
-Modify the prompt/information in ./resources/common_resources/ to tailor the data generation prompts according to specific requirements.
-Update Python scripts to adjust specifications, checks, or logic as needed.
+## Configure
+
+1. Copy `workflow.example.yaml` to your own config file (for example `workflow.yaml`).
+2. Copy `api-config.example.yaml` to `api-config.local.yaml` and fill your values.
+3. In your workflow YAML, point `api_config_file` to `api-config.local.yaml`.
+4. Optionally set per-workflow overrides in `api`.
+
+You can provide credentials in either way:
+- `api_key_env` (recommended) and export env var value
+- `api_key` directly in `api-config.local.yaml`
+
+Example:
+
+```bash
+export WORKBENCH_API_KEY="<your-key>"
+```
+
+## Run
+
+```bash
+python3 api-prompter-poc.py --config workflow.example.yaml
+```
+
+## YAML model (quick reference)
+
+- `api_config_file`: optional path to external YAML with endpoint/model/key settings
+- `api`: optional inline overrides (values here override external file values)
+- `defaults`: retries, delays, timeout, encoding
+- `steps`: ordered workflow stages
+  - `iterate.type: files`: loop through listed files/globs
+  - `iterate.type: lines`: loop through lines from previous step outputs
+  - `iterate.extract_regex`: optional regex capture for line processing
+  - `prompt_parts`: mix of:
+	- `file: path`
+	- `text: "..."`
+	- `context: key` (for dynamic values)
+  - `save`:
+	- `mode: per_input` with `suffix`, or
+	- `mode: template` with `template` (example: `{match_1}_output.txt`)
+
+## Context keys available in templates/prompts
+
+For `iterate.type: files`:
+- `input_file`
+- `input_file_name`
+- `input_stem`
+- `input_content`
+
+For `iterate.type: lines`:
+- `source_output_file`
+- `line`
+- `match`
+- `match_1`, `match_2`, ... (capture groups from `extract_regex`)

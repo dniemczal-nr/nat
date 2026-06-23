@@ -679,7 +679,50 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isThereStatus(String status) {
         waits.waitForProcessingToFinish(processingTable);
-        return alertStatus.getText().contains(status);
+        String actualStatus = "";
+        try {
+            actualStatus = alertStatus.getText();
+        } catch (Exception ex) {
+            logger.warn("Could not read alert status element on Manual Alert Details page.", ex);
+        }
+
+        String parsedActualStatus = extractStatusFromKeyActionsHeader(actualStatus);
+        String normalizedExpectedStatus = normalizeStatusForComparison(status);
+        String normalizedActualStatus = normalizeStatusForComparison(parsedActualStatus);
+        boolean statusMatched = !normalizedActualStatus.isEmpty()
+                && normalizedActualStatus.equals(normalizedExpectedStatus);
+        if (!statusMatched) {
+            String successText = "<not visible>";
+            String warningText = "<not visible>";
+            try {
+                successText = successLabel.getText();
+            } catch (Exception ignored) {
+            }
+            try {
+                warningText = warning.getText();
+            } catch (Exception ignored) {
+            }
+            logger.warn("Manual alert status mismatch. Expected='{}' (normalized='{}'), actualHeader='{}', parsedStatus='{}' " +
+                            "(normalized='{}'). SuccessLabel='{}'. Warning='{}'.",
+                    status, normalizedExpectedStatus, actualStatus, parsedActualStatus, normalizedActualStatus, successText, warningText);
+        }
+        return statusMatched;
+    }
+
+    private String extractStatusFromKeyActionsHeader(String headerText) {
+        if (headerText == null) {
+            return "";
+        }
+        String[] parts = headerText.split(":", 2);
+        return parts[0].trim();
+    }
+
+    private String normalizeStatusForComparison(String statusText) {
+        if (statusText == null) {
+            return "";
+        }
+        String normalized = statusText.trim();
+        return normalized.toLowerCase();
     }
 
     public String getAlertIdFromMainContent() {

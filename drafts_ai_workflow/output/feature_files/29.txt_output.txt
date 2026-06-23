@@ -1,0 +1,106 @@
+#mvn clean verify -Dcucumber.filter.tags="REYL_CDD_WORKFLOW_29" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@REYL_ODD_WORKFLOW
+@REYL_CDD_WORKFLOW
+@REYL_WORKFLOW_CDD_29
+
+Feature: CDD - 029 - Move Closed CDD Alert to QA Review with "QA Review (CDD)" action
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: CDD - 029 - User can move a Closed CDD Alert to QA Review using "QA Review (CDD)" key action
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value                          |
+      | Created Between/From | 01/01/2020                     |
+      | Active/Inactive      | Active                         |
+      | Type/Sub-Type        | CDD - ODD                      |
+      | Status               | Closed - Accepted              |
+    And I select the first not locked alert on All Alerts Page
+    When I select key action "QA Review (CDD)" on CDD Alert Details Page
+    Then I add and save comment on the Reason and Comment page staying on the current Alert
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    When I select Audit button on the CDD Alert Details screen
+    # Documentation does not specify audit fields; verify at least the transition and action exist
+    Then I assert that Audit log contains an entry with:
+      | Action         | Status Before        | Status After   |
+      | QA Review (CDD) | Closed - Accepted   | QA Review      |
+    # TODO confirm if QA flag should be asserted in UI
+
+    Examples:
+      | user                          |
+      | cdd_qa_dubai_user_1           |
+      | cdd_qa_switzerland_user_1     |
+      | admin                         |
+
+  Scenario Outline: CDD - 029 - User cannot see "QA Review (CDD)" key action for Closed CDD Alerts ineligible for QA Review
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    # Searching for an alert that already had QA done would require a flag, which is not specified.
+    # For negative scenario, assume all non-permitted users.
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value                          |
+      | Created Between/From | 01/01/2020                     |
+      | Active/Inactive      | Active                         |
+      | Type/Sub-Type        | CDD - ODD                      |
+      | Status               | Closed - Accepted              |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "QA Review (CDD)" action is absent or not clickable
+
+    Examples:
+      | user                             |
+      | cdd_afc_analyst_dubai_user_1     |
+      | cdd_afc_analyst_switzerland_user_1|
+      | wlm_afc_analyst_dubai_user_1     |
+      | wlm_afc_analyst_switzerland_user_1|
+      | afc_governance_user_1            |
+      | cdd_afc_manager_dubai_user_1     |
+      | cdd_afc_manager_switzerland_user_1|
+      | cdd_cc_dubai_user_1              |
+      | cdd_cc_switzerland_user_1        |
+      | wlm_afc_manager_dubai_user_1     |
+      | wlm_afc_manager_switzerland_user_1|
+      | wlm_cc_dubai_user_1              |
+      | wlm_cc_switzerland_user_1        |
+      | wlm_hr_dubai_user_1              |
+      | wlm_hr_switzerland_user_1        |
+      | wlm_procurement_dubai_user_1     |
+      | wlm_procurement_switzerland_user_1|
+
+  Scenario Outline: CDD - 029 - "QA Review (CDD)" action is not available after QA Review has already been performed on alert
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    # TODO: Identify field/value to search for alerts with QA Review already performed
+    # The negative is that after QA flag or status is set, the action is not available
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value                          |
+      | Created Between/From | 01/01/2020                     |
+      | Active/Inactive      | Active                         |
+      | Type/Sub-Type        | CDD - ODD                      |
+      | Status               | QA Review                      |
+    And I select the first not locked alert on All Alerts Page
+    Then I assert that "QA Review (CDD)" action is absent or not clickable
+
+    Examples:
+      | user                        |
+      | cdd_qa_dubai_user_1         |
+      | cdd_qa_switzerland_user_1   |
+      | admin                       |
+
+# Assumptions / TODOs
+- Only users in the CDD QA role and admin have permission per the matrix; all others negative.
+- Reason/comment is collected, following the sample pattern; exact field values unspecified by docs.
+- 'QA flag' postcondition is mentioned but there are no UI steps for its verification; step commented.
+- Audit log fields are partially assumed; documentation does not specify exact audit schema.
+- Statuses, action names, and transitions are from documentation. Alert selection logic follows the example.
+- Negative scenarios cover both lack of role and post-QA-action (cannot QA twice).
+- TODO: Confirm if audit log contents/fields must be further asserted.
+- TODO: Confirm searchable/filterable field(s) to locate already-QAd alerts directly.
