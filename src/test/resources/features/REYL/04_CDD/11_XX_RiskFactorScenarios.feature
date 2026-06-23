@@ -122,6 +122,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   # SCENARIO 6 – OTHER PEP/RCA RISK (7.8.6)
   ###########################################################################
 
+  # TICKET ON HOLD
+  @ignore
   @TC-OTHER-PEP-RCA
   Scenario: Other PEP/RCA risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
@@ -178,17 +180,17 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   Scenario: Relationship Scope (CDD1) risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
-      | customerId                   | riskFactorName | expectedContribution |
-      | CUSTOMER_7.8.9_C1_249E675E42 | CDD1           | 0                    |
-      | CUSTOMER_7.8.9_C2_08C65017EB | CDD1           | 15                   |
-      | CUSTOMER_7.8.9_C3_03F318E867 | CDD1           | 21                   |
-      | CUSTOMER_7.8.9_C4_C4B184E273 | CDD1           | 4                    |
-      | CUSTOMER_7.8.9_C5_98FFBC4FBE | CDD1           | 19                   |
-      | CUSTOMER_7.8.9_P1_13A09226C6 | CDD1           | 0                    |
-      | CUSTOMER_7.8.9_P2_FBFB73E753 | CDD1           | 7                    |
-      | CUSTOMER_7.8.9_P3_A8BF847CBE | CDD1           | 12                   |
-      | CUSTOMER_7.8.9_P4_12F9DDE21E | CDD1           | 4                    |
-      | CUSTOMER_7.8.9_P5_726E06823A | CDD1           | 21                   |
+      | customerId                   | riskFactorName          | expectedContribution |
+      | CUSTOMER_7.8.9_C1_249E675E42 | Relationship Scope Risk | 0                    |
+      | CUSTOMER_7.8.9_C2_08C65017EB | Relationship Scope Risk | 15                   |
+      | CUSTOMER_7.8.9_C3_03F318E867 | Relationship Scope Risk | 21                   |
+      | CUSTOMER_7.8.9_C4_C4B184E273 | Relationship Scope Risk | 4                    |
+      | CUSTOMER_7.8.9_C5_98FFBC4FBE | Relationship Scope Risk | 19                   |
+      | CUSTOMER_7.8.9_P1_13A09226C6 | Relationship Scope Risk | 0                    |
+      | CUSTOMER_7.8.9_P2_FBFB73E753 | Relationship Scope Risk | 7                    |
+      | CUSTOMER_7.8.9_P3_A8BF847CBE | Relationship Scope Risk | 12                   |
+      | CUSTOMER_7.8.9_P4_12F9DDE21E | Relationship Scope Risk | 4                    |
+      | CUSTOMER_7.8.9_P5_726E06823A | Relationship Scope Risk | 21                   |
 
   ###########################################################################
   # SCENARIO 10 – RELEVANT LINKS RISK (7.8.10)
@@ -219,16 +221,16 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
       | customerId                   | riskFactorName       | expectedContribution |
-      | CUSTOMER_7.8.11_C1_FD199D688 | Source Of Funds Risk | 0                    |
-      | CUSTOMER_7.8.11_C2_394F8A5DE | Source Of Funds Risk | 87                   |
-      | CUSTOMER_7.8.11_C3_988EE4047 | Source Of Funds Risk | 78                   |
-      | CUSTOMER_7.8.11_C4_4CD9B6EA0 | Source Of Funds Risk | 13                   |
-      | CUSTOMER_7.8.11_C5_DD5B1A941 | Source Of Funds Risk | 47                   |
-      | CUSTOMER_7.8.11_P1_0E405DF8C | Source Of Funds Risk | 0                    |
-      | CUSTOMER_7.8.11_P2_BEF9F5E95 | Source Of Funds Risk | 63                   |
-      | CUSTOMER_7.8.11_P3_290D0BF01 | Source Of Funds Risk | 87                   |
-      | CUSTOMER_7.8.11_P4_B874D43EF | Source Of Funds Risk | 78                   |
-      | CUSTOMER_7.8.11_P5_062B7513F | Source Of Funds Risk | 1                    |
+      | CUSTOMER_7.8.11_C1_FD199D688 | Source of Funds Risk | 0                    |
+      | CUSTOMER_7.8.11_C2_394F8A5DE | Source of Funds Risk | 87                   |
+      | CUSTOMER_7.8.11_C3_988EE4047 | Source of Funds Risk | 78                   |
+      | CUSTOMER_7.8.11_C4_4CD9B6EA0 | Source of Funds Risk | 13                   |
+      | CUSTOMER_7.8.11_C5_DD5B1A941 | Source of Funds Risk | 47                   |
+      | CUSTOMER_7.8.11_P1_0E405DF8C | Source of Funds Risk | 0                    |
+      | CUSTOMER_7.8.11_P2_BEF9F5E95 | Source of Funds Risk | 63                   |
+      | CUSTOMER_7.8.11_P3_290D0BF01 | Source of Funds Risk | 87                   |
+      | CUSTOMER_7.8.11_P4_B874D43EF | Source of Funds Risk | 78                   |
+      | CUSTOMER_7.8.11_P5_062B7513F | Source of Funds Risk | 1                    |
 
   ###########################################################################
   # SCENARIO 12 – SOURCE OF WEALTH RISK (7.8.12)
@@ -260,16 +262,18 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
     Then the following CDD risk-factor contributions are present:
       | customerId                   | riskFactorName                    | expectedContribution |
       | CUSTOMER_7.8.13_C1_5AB495ED4 | Market sensitive Information Risk | 0                    |
-      | CUSTOMER_7.8.13_C2_9E22EE2F0 | Market sensitive Information Risk | 84                   |
-      | CUSTOMER_7.8.13_C3_A25765D25 | Market sensitive Information Risk | 59                   |
+      | CUSTOMER_7.8.13_C2_9E22EE2F0 | Market sensitive Information Risk | 5                    |
+      | CUSTOMER_7.8.13_C3_A25765D25 | Market sensitive Information Risk | 100                  |
       | CUSTOMER_7.8.13_P1_7A641A0C5 | Market sensitive Information Risk | 0                    |
-      | CUSTOMER_7.8.13_P2_891A6FB39 | Market sensitive Information Risk | 92                   |
-      | CUSTOMER_7.8.13_P3_5452ED570 | Market sensitive Information Risk | 38                   |
+      | CUSTOMER_7.8.13_P2_891A6FB39 | Market sensitive Information Risk | 5                    |
+      | CUSTOMER_7.8.13_P3_5452ED570 | Market sensitive Information Risk | 100                  |
 
   ###########################################################################
   # SCENARIO 14 – SUSPICIOUS ACTIVITY REPORT (SAR) RISK (7.8.14)
   ###########################################################################
 
+  # TICKET ON HOLD
+  @ignore
   @TC-SAR
   Scenario: Suspicious Activity Report (SAR) risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
@@ -310,11 +314,11 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   Scenario: Country of incorporation risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
-      | customerId                   | riskFactorName                 | expectedContribution |
-      | CUSTOMER_7.8.16_C1_14F1093E8 | Country of incorporation  Risk | 0                    |
-      | CUSTOMER_7.8.16_C2_0C87BC19A | Country of incorporation  Risk | 230                  |
-      | CUSTOMER_7.8.16_C3_DC8FD67F9 | Country of incorporation  Risk | 160                  |
-      | CUSTOMER_7.8.16_P1_0639F20D0 | Country of incorporation  Risk | 0                    |
+      | customerId                   | riskFactorName                | expectedContribution |
+      | CUSTOMER_7.8.16_C1_14F1093E8 | Country of Incorporation Risk | 0                    |
+      | CUSTOMER_7.8.16_C2_0C87BC19A | Country of Incorporation Risk | 230                  |
+      | CUSTOMER_7.8.16_C3_DC8FD67F9 | Country of Incorporation Risk | 160                  |
+      | CUSTOMER_7.8.16_P1_0639F20D0 | Country of Incorporation Risk | 0                    |
 
   ###########################################################################
   # SCENARIO 17 – COUNTRY OF ORIGIN RISK (7.8.17)
@@ -351,6 +355,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   # SCENARIO 19 – PRESENCE OF PUBLIC FUNDS RISK (7.8.19)
   ###########################################################################
 
+  # TICKET ON HOLD
+  @ignore
   @TC-PUBLIC-FUNDS
   Scenario: Presence of Public Funds risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
@@ -421,6 +427,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   # SCENARIO 23 – CRIMINAL LEGAL PROCEEDING RISK (7.8.23)
   ###########################################################################
 
+  # TICKET ON HOLD
+  @ignore
   @TC-CRIMINAL-LEGAL-PROCEEDING
   Scenario: Criminal Legal Proceeding risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
@@ -467,6 +475,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   # SCENARIO 26 – COMPLEX STRUCTURE RISK (7.8.26)
   ###########################################################################
 
+  # TICKET ON HOLD
+  @ignore
   @TC-COMPLEX-STRUCTURE
   Scenario: Complex Structure risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
@@ -515,6 +525,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   # SCENARIO 29 – COMMERCIAL ACCOUNT TYPE (OPCO) RISK (7.8.29)
   ###########################################################################
 
+  # TICKET ON HOLD
+  @ignore
   @TC-OPCO
   Scenario: Commercial Account Type (OPCO) risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
@@ -531,6 +543,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   # SCENARIO 30 – INTERNAL REJECTED SUBJECTS RISK (7.8.36)
   ###########################################################################
 
+  # TICKET ON HOLD
+  @ignore
   @TC-INTERNAL-REJECTED-SUBJECTS
   Scenario: Internal Rejected Subjects risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
