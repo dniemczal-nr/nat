@@ -3682,11 +3682,26 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void expandPeopleAndDatesIfCollapsed() {
-        if (peopleAndDatesSection.getAttribute("class").contains("collapsed")) {
-            JavascriptExecutor js = (JavascriptExecutor) driver;
-            js.executeScript("arguments[0].click();", peopleAndDatesSection);
-            waits.waitForElementVisibility(assignedToUserRTM);
+        Actions actions = new Actions(driver);
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        for (int i = 0; i < 3; i++) {
+            try {
+                if (peopleAndDatesSection.getAttribute("class").contains("collapsed")) {
+                    actions.moveToElement(peopleAndDatesSection).click().build().perform();
+                }
+                waits.waitForElementVisibility(assignedToUserRTM, 5);
+                return;
+            } catch (Exception e) {
+                try {
+                    js.executeScript("arguments[0].click();", peopleAndDatesSection);
+                } catch (Exception ignored) { }
+                try {
+                    waits.waitForElementVisibility(assignedToUserRTM, 5);
+                    return;
+                } catch (Exception ignored) { }
+            }
         }
+        throw new RuntimeException("Failed to expand People & Dates section after 3 attempts");
     }
 
     public String getAssignedToUserRTM() {
