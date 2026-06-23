@@ -102,7 +102,7 @@ Feature: Verify single action workflow for EIM alert
     And I select the first available alert on All Alerts Page
     And I Navigate to content tab and then to attached files subtab on Alert Details Page
     And I delete first attached document using trash icon on Alert Details Page
-    Then I assert that remembered document is present on Alert Details Page if "<documentAttached>" is true
+    Then I assert that removed document is not present on Alert Details Page if "<documentAttached>" is false
 
     Examples:
       | Jira Id    | user               | fromStatus | typeSubType                    | organizationUnit | isAlertCreationReqd | documentAttached |

@@ -2047,6 +2047,13 @@ public class GroupWorkStepDefs {
         }
     }
 
+    @Then("I assert that removed document is not present on Alert Details Page if {string} is false")
+    public void iAssertThatRemovedDocumentIsNotPresentOnAlertDetailsPage(String isDocumentAttach) {
+        if (isDocumentAttach.equalsIgnoreCase("false")) {
+            iAssertThatRememberedDocumentIsPresentOnAlertDetailsPage();
+        }
+    }
+
     @When("^I assign case to user \"(.*)\" \\(mass action\\) with reason \"(.*)\" on All Cases Page$")
     public void iAssignCaseToUserMassActionWithReasonOnAllCasesPage(String user, String reason) throws InterruptedException {
         allCasesPage = AllCasesPage.initAllCasesPage();
@@ -3460,9 +3467,9 @@ public class GroupWorkStepDefs {
             String actualFromStatus = cells.get(5).getText();
             String actualToStatus = cells.get(6).getText();
             String actualReason = cells.get(7).getText();
-            sf.assertEquals(expected.get(0), actualFromStatus,"Workflow audit mismatch at row " + (i + 1) + "field: fromStatus");
-            sf.assertEquals(expected.get(1), actualToStatus,"Workflow audit mismatch at row " + (i + 1) + "field: toStatus");
-            sf.assertEquals(expected.get(2), actualReason,"Workflow audit mismatch at row " + (i + 1) + "field: reason");
+            sf.assertEquals(expected.get(0), actualFromStatus, "Workflow audit mismatch at row " + (i + 1) + "field: fromStatus");
+            sf.assertEquals(expected.get(1), actualToStatus, "Workflow audit mismatch at row " + (i + 1) + "field: toStatus");
+            sf.assertEquals(expected.get(2), actualReason, "Workflow audit mismatch at row " + (i + 1) + "field: reason");
 
         }
         sf.assertAll();

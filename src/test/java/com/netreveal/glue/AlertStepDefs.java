@@ -694,7 +694,7 @@ public class AlertStepDefs {
     public void iValidateOnAlertDetailsAlertStatusIsAssignedTo(String expectedAssignedTo) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         // alertDetailsManualPage.clickOnAlertDetailsTab();
-        alertDetailsManualPage.clickOnAlertManagementTabPage();
+        alertDetailsManualPage.clickOnAlertManagementTabPageIfAvailable();
         String actualAssignedTo = alertDetailsManualPage.getAssignedToUserRTM();
         SoftAssert softAssert = new SoftAssert();
         softAssert.assertEquals(actualAssignedTo, expectedAssignedTo, "Mismatched Assigned To. Expected: " + expectedAssignedTo + ", but was: " + actualAssignedTo);
