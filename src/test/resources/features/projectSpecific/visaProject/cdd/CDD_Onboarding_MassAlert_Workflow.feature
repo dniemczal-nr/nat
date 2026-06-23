@@ -11,11 +11,12 @@ Feature: Verify CDD onboarding mass alert workflow
     And I open menu item: "Group Work->B2BC Initiate Onboarding"
     And I create "2" CDD onboarding alerts
     And I logout
-    When I log into NetReveal as "test_b2bc_cdd_m_02"
+    And I log into NetReveal as "test_b2bc_cdd_m_02"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    When I am searching for all alerts created today
+    And I am searching for all alerts created today
     And I clear filters from Matching Alerts table on All Alerts Page
+    And I filter a alert by alertType "CDD - Customer Acceptance B2BC" on All Alert Page
     And I Select "2" non locked alerts with status "<fromStatus>" on All Alerts Page
     And I click on 'Assign' Mass Action
     And I search and select for "B2BC CDD Manager 01 Test" user in "B2BC CDD Manager" group on the Search EIM User Page if user assigned is required "true"
