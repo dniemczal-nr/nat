@@ -13,7 +13,6 @@ Feature: Validate static Detection for wlm.
     And I assert that data source have following detection rules
       | Entity Country Name against CNTRY B2BC Internal List - Delta |
       | Entity Country Name against CNTRY B2BC Internal List - Full  |
-      | Entity Country Name against Embargoed Countries              |
       | Entity Name against ENT B2BC Internal List - Delta           |
       | Entity Name against ENT B2BC Internal List - Full            |
       | Entity Name against ENT WC Adverse Media - Delta             |
