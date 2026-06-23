@@ -1823,5 +1823,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void filterAlertsByType(String alertType) {
         waits.waitForElementVisibility(alertTypeFilter);
         alertTypeFilter.sendKeys(alertType);
+        alertTypeFilter.sendKeys(Keys.ENTER);
     }
 }
