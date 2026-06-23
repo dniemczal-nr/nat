@@ -13,9 +13,10 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I log into NetReveal as "<user>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value                 |
-      | Date From     | 01/02/2026            |
+      | Source        | Real Time             |
       | Type/Sub-Type | Transaction Filtering |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
@@ -47,9 +48,10 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I log into NetReveal as "<user>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value                 |
-      | Date From     | 01/02/2026            |
+      | Source        | Real Time             |
       | Type/Sub-Type | Transaction Filtering |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
@@ -77,9 +79,10 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I log into NetReveal as "<user>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value                 |
-      | Date From     | 01/02/2026            |
+      | Source        | Real Time             |
       | Type/Sub-Type | Transaction Filtering |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
@@ -107,9 +110,10 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I log into NetReveal as "<user>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value                 |
-      | Date From     | 01/02/2026            |
+      | Source        | Real Time             |
       | Type/Sub-Type | Transaction Filtering |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
@@ -140,9 +144,10 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I log into NetReveal as "<user>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value                 |
-      | Date From     | 01/02/2026            |
+      | Source        | Real Time             |
       | Type/Sub-Type | Transaction Filtering |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
@@ -171,9 +176,10 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I log into NetReveal as "<user>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value                 |
-      | Date From     | 01/02/2026            |
+      | Source        | Real Time             |
       | Type/Sub-Type | Transaction Filtering |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
@@ -204,9 +210,10 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I log into NetReveal as "<user>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value                 |
-      | Date From     | 01/02/2026            |
+      | Source        | Real Time             |
       | Type/Sub-Type | Transaction Filtering |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
@@ -235,9 +242,10 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I log into NetReveal as "<user>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value                 |
-      | Date From     | 01/02/2026            |
+      | Source        | Real Time             |
       | Type/Sub-Type | Transaction Filtering |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
@@ -266,9 +274,10 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I log into NetReveal as "<user>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value                 |
-      | Date From     | 01/02/2026            |
+      | Source        | Real Time             |
       | Type/Sub-Type | Transaction Filtering |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
@@ -297,9 +306,10 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I log into NetReveal as "<user>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value                 |
-      | Date From     | 01/02/2026            |
+      | Source        | Real Time             |
       | Type/Sub-Type | Transaction Filtering |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
@@ -327,9 +337,10 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I log into NetReveal as "<user>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value                 |
-      | Date From     | 01/02/2026            |
+      | Source        | Real Time             |
       | Type/Sub-Type | Transaction Filtering |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
@@ -357,9 +368,10 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I log into NetReveal as "<user>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value                 |
-      | Date From     | 01/02/2026            |
+      | Source        | Real Time             |
       | Type/Sub-Type | Transaction Filtering |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value
@@ -388,9 +400,10 @@ Feature: Verify WLM Payment Screening Alert workflows
     And I log into NetReveal as "<user>"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field         | value                 |
-      | Date From     | 01/02/2026            |
+      | Source        | Real Time             |
       | Type/Sub-Type | Transaction Filtering |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Payment ID" column with "" value

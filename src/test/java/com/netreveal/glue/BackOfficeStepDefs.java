@@ -141,8 +141,7 @@ public class BackOfficeStepDefs {
     @When("I adjust the CDD Risk level for Customer with {string} reason on Customer Details Page")
     public void iAdjustTheCddRiskLevelForCustomerWithReasonOnCustomerDetailsPage(String reason) {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
-        customerDetailsPage.adjustCustomerCddRiskWithReason(reason);
-        customerDetailsPage.waitForActionSuccess();
+        customerDetailsPage.adjustCustomerCddRiskWithReasonForVisa(reason);
     }
 
     @When("^I navigate to \"(.*)\" tab on Account Details Page$")
@@ -1657,4 +1656,28 @@ public class BackOfficeStepDefs {
         customerDetailsPage.navigateToSummaryTab();
     }
 
+    @When("I select alert {string} created for the customer on Customer Details Page")
+    public void iAmselectingPRalert(String alertType) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.selectAlertType(alertType);
+        customerDetailsPage.verifyTableHasRecords();
+    }
+
+    @When("I select the cdd risk level change alert created for the customer on Customer Details Page")
+    public void iSelectCddAlertRiskLevelCreatedFromCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.clickOnCddRiskLevelChangeAlert();
+    }
+
+    @When("I select the cdd periodic review alert created for the customer on Customer Details Page")
+    public void iSelectCddPeriodicReviewAlertCreatedFromCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.clickOnCddRiskLevelChangeAlert();
+    }
+
+    @When("I select first available alert on Customer Details Page")
+    public void iSelectFirstAvailableAlert() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.clickOnAlertIdLink();
+    }
 }

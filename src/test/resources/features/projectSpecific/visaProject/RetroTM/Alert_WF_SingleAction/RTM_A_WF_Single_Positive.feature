@@ -7,15 +7,22 @@ Feature: Verify single action workflow for Retro TM alert
     Given I open NetReveal Environment
 
   @Outline_RtmSingleA
-  Scenario Outline: Scenario Outline: <Jira Id> Verify Retro Transaction Monitoring alert workflow action "<keyAction>" from status "<fromStatus>" to status "<toStatus>"
+  Scenario Outline: <Jira Id> Verify Retro Transaction Monitoring alert workflow action "<keyAction>" from status "<fromStatus>" to status "<toStatus>"
     Given I log into NetReveal as "<user>"
+    And I create a manual alert for RTM if "<isAlertCreationReqd>"
+      | field             | value              |
+      | Type/Sub-Type     | <typeSubType>      |
+      | Description       | Manual Alert       |
+      | Organization Unit | <organizationUnit> |
+      | Score             | 100                |
+      | Due Date          | default            |
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
       | field             | value              |
       | Type/Sub-Type     | <typeSubType>      |
       | Organization Unit | <organizationUnit> |
-      | Alert Source      | SM                 |
+      | Alert Source      | MANUAL             |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Status" column with "<fromStatus>" value
     And I Open the first non locked alert with status "<fromStatus>" on All Alerts Page
@@ -31,37 +38,81 @@ Feature: Verify single action workflow for Retro TM alert
       | Risk              | <risk>                        |
       | Case Reason       | Further Investigation on Case |
     Then I validate workflow action completion message is displayed
-    Then I validate on alert details - alert status is "<toStatus>", assigned to is "<assignedTo>", closed by is "<closedBy>"
+    And I validate on alert details - alert status is "<toStatus>", assigned to is "<assignedTo>", closed by is "<closedBy>"
     And I validate Closed On timestamp in GMT if "<validateClosedOn>" is true
-    And I click on Audit button on Alert Details Page
+    When I click on Audit button on Alert Details Page
     And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
-    Then I assert that below fields value are present on Alert Audit Log page
-      | fieldName   | expectedValue |
-      | From Status | <fromStatus>  |
-      | To Status   | <toStatus>    |
-      | Action      | <keyAction>   |
+    Then I assert that below values are present on alert audit log row "1" if "true"
+      | fieldName    | expectedValue   |
+      | From Status  | <fromStatus>    |
+      | To Status    | <toStatus>      |
+      | Action       | <keyAction>     |
+      | Performed By | <performedBy>   |
+      | Comment      | <auditComment1> |
+    Then I assert that below values are present on alert audit log row "2" if "<ifAudit2Reqd>"
+      | fieldName    | expectedValue   |
+      | From Status  | <fromStatus>    |
+      | To Status    | <fromStatus>    |
+      | Action       | <keyAction>     |
+      | Performed By | <performedBy>   |
+      | Comment      | <auditComment2> |
 
     Examples:
-      | Jira Id    | user                | fromStatus                         | keyAction                          | toStatus                           | isCommentMandatory | isReasonMandatory | isActionOnSavePresent | availableActions                                       | selectedActionOnSave | assignedTo                          | closedBy                 | validateClosedOn | typeSubType                    | organizationUnit | risk   | isCaseCreationReqd |
-      | VSAML-4085 | test_b2bc_aml_a_01  | Ready                              | Link to New Case                   | Case Linked                        | false              | false             | true                  | Go to case details, Get next alert, Stay on this alert | Stay on this alert   | B2BC AML Analyst 01 Test            |                          | false            | AML - Suspicious Activity B2BC | B2BC             | High   | true               |
-      | VSAML-4084 | test_b2bc_aml_a_01  | Ready                              | Review Alert Information           | Review Alert Information           | false              | false             | false                 |                                                        |                      | B2BC AML Analyst 01 Test            |                          | false            | AML - Suspicious Activity B2BC | B2BC             |        | false              |
-      | VSAML-4704 | test_b2bc_aml_a_01  | Review Alert Information           | Transaction Review                 | Transaction Review                 | false              | false             | false                 |                                                        |                      | B2BC AML Analyst 01 Test            |                          | false            | AML - Suspicious Activity B2BC | B2BC             |        | false              |
-      | VSAML-4702 | test_b2bc_aml_a_01  | Transaction Review                 | RFI Raised                         | RFI Raised                         | false              | false             | false                 |                                                        |                      | B2BC AML Analyst 01 Test            |                          | false            | AML - Suspicious Activity B2BC | B2BC             |        | false              |
-      | VSAML-4705 | test_b2bc_aml_a_01  | RFI Raised                         | Transaction Review                 | Transaction Review                 | false              | false             | false                 |                                                        |                      | B2BC AML Analyst 01 Test            |                          | false            | AML - Suspicious Activity B2BC | B2BC             |        | false              |
-      | VSAML-4703 | test_b2bc_aml_a_01  | Transaction Review                 | 2nd Level Review                   | 2nd Level Review                   | false              | false             | true                  | Get next alert, Stay on this alert                     | Stay on this alert   |                                     |                          | false            | AML - Suspicious Activity B2BC | B2BC             |        | false              |
-      | VSAML-4105 | test_b2bc_aml_m_01  | 2nd Level Review                   | RFI Raised                         | RFI Raised                         | false              | false             | false                 |                                                        |                      | B2BC AML Manager 01 Test            |                          | false            | AML - Suspicious Activity B2BC | B2BC             |        | false              |
-      | VSAML-4098 | test_b2bc_aml_a_01  | RFI Raised                         | Activity Appears to be Not Unusual | Activity Appears to be Not Unusual | false              | false             | false                 |                                                        |                      | B2BC AML Analyst 01 Test            |                          | false            | AML - Suspicious Activity B2BC | B2BC             |        | false              |
-      | VSAML-4099 | test_b2bc_aml_a_01  | Activity Appears to be Not Unusual | Closed                             | Closed                             | true               | true              | true                  | Get next alert, Stay on this alert                     | Stay on this alert   |                                     | B2BC AML Analyst 01 Test | true             | AML - Suspicious Activity B2BC | B2BC             |        | false              |
-      | VSAML-4126 | test_b2bc_aml_a_01  | Closed                             | Reopen                             | Transaction Review                 | false              | false             | false                 |                                                        |                      | B2BC AML Analyst 01 Test            |                          | false            | AML - Suspicious Activity B2BC | B2BC             |        | false              |
-      | VSAML-4710 | test_b2bc_aml_a_01  | Transaction Review                 | Activity Appears to be Unusual     | Activity appears to be Unusual     | false              | false             | false                 |                                                        |                      | B2BC AML Analyst 01 Test            |                          | false            | AML - Suspicious Activity B2BC | B2BC             |        | false              |
-      | VSAML-4111 | test_b2bc_aml_m_01  | Activity appears to be Unusual     | Chief Compliance Officer Review    | Chief Compliance Officer Review    | false              | false             | false                 |                                                        |                      |                                     |                          | false            | AML - Suspicious Activity B2BC | B2BC             |        | false              |
-      | VSAML-4113 | test_b2bc_aml_co_01 | Chief Compliance Officer Review    | SAR Required                       | SAR Required                       | false              | false             | false                 |                                                        |                      | B2BC AML Compliance Officer 01 Test |                          | false            | AML - Suspicious Activity B2BC | B2BC             |        | false              |
-      | VSAML-4086 | test_b2bc_aml_a_01  | SAR Required                       | Link to New Case                   | Case Linked                        | false              | false             | true                  | Go to case details, Get next alert, Stay on this alert | Stay on this alert   | B2BC AML Analyst 01 Test            |                          | false            | AML - Suspicious Activity B2BC | B2BC             | Medium | true               |
+      | Jira Id    | user                | fromStatus                         | keyAction                          | toStatus                           | isCommentMandatory | isReasonMandatory | isActionOnSavePresent | availableActions                                       | selectedActionOnSave | assignedTo                          | performedBy                         | closedBy                 | validateClosedOn | typeSubType                    | organizationUnit | risk   | isCaseCreationReqd | isAlertCreationReqd | ifAudit2Reqd | auditComment1                      | auditComment2                |
+      | VSAML-4085 | test_b2bc_aml_a_01  | Ready                              | Link to New Case                   | Case Linked                        | false              | false             | true                  | Go to case details, Get next alert, Stay on this alert | Stay on this alert   | B2BC AML Analyst 01 Test            | B2BC AML Analyst 01 Test            |                          | false            | AML - Suspicious Activity B2BC | B2BC             | High   | true               | true                | true         | Change alert status to Case Linked | Linking alert, User Comment: |
+      | VSAML-4084 | test_b2bc_aml_a_01  | Ready                              | Review Alert Information           | Review Alert Information           | false              | false             | false                 |                                                        |                      | B2BC AML Analyst 01 Test            | B2BC AML Analyst 01 Test            |                          | false            | AML - Suspicious Activity B2BC | B2BC             |        | false              | true                | false        |                                    |                              |
+      | VSAML-4704 | test_b2bc_aml_a_01  | Review Alert Information           | Transaction Review                 | Transaction Review                 | false              | false             | false                 |                                                        |                      | B2BC AML Analyst 01 Test            | B2BC AML Analyst 01 Test            |                          | false            | AML - Suspicious Activity B2BC | B2BC             |        | false              | false               | false        |                                    |                              |
+      | VSAML-4702 | test_b2bc_aml_a_01  | Transaction Review                 | RFI Raised                         | RFI Raised                         | false              | false             | false                 |                                                        |                      | B2BC AML Analyst 01 Test            | B2BC AML Analyst 01 Test            |                          | false            | AML - Suspicious Activity B2BC | B2BC             |        | false              | false               | false        |                                    |                              |
+      | VSAML-4705 | test_b2bc_aml_a_01  | RFI Raised                         | Transaction Review                 | Transaction Review                 | false              | false             | false                 |                                                        |                      | B2BC AML Analyst 01 Test            | B2BC AML Analyst 01 Test            |                          | false            | AML - Suspicious Activity B2BC | B2BC             |        | false              | false               | false        |                                    |                              |
+      | VSAML-4703 | test_b2bc_aml_a_01  | Transaction Review                 | 2nd Level Review                   | 2nd Level Review                   | false              | false             | true                  | Get next alert, Stay on this alert                     | Stay on this alert   |                                     | B2BC AML Analyst 01 Test            |                          | false            | AML - Suspicious Activity B2BC | B2BC             |        | false              | false               | false        |                                    |                              |
+      | VSAML-4105 | test_b2bc_aml_m_01  | 2nd Level Review                   | RFI Raised                         | RFI Raised                         | false              | false             | false                 |                                                        |                      | B2BC AML Manager 01 Test            | B2BC AML Manager 01 Test            |                          | false            | AML - Suspicious Activity B2BC | B2BC             |        | false              | false               | false        |                                    |                              |
+      | VSAML-4098 | test_b2bc_aml_a_01  | RFI Raised                         | Activity Appears to be Not Unusual | Activity Appears to be Not Unusual | false              | false             | false                 |                                                        |                      | B2BC AML Analyst 01 Test            | B2BC AML Analyst 01 Test            |                          | false            | AML - Suspicious Activity B2BC | B2BC             |        | false              | false               | false        |                                    |                              |
+      | VSAML-4099 | test_b2bc_aml_a_01  | Activity Appears to be Not Unusual | Closed                             | Closed                             | true               | true              | true                  | Get next alert, Stay on this alert                     | Stay on this alert   |                                     | B2BC AML Analyst 01 Test            | B2BC AML Analyst 01 Test | true             | AML - Suspicious Activity B2BC | B2BC             |        | false              | false               | false        | Test comment                       |                              |
+      | VSAML-4126 | test_b2bc_aml_a_01  | Closed                             | Reopen                             | Transaction Review                 | false              | false             | false                 |                                                        |                      | B2BC AML Analyst 01 Test            | B2BC AML Analyst 01 Test            |                          | false            | AML - Suspicious Activity B2BC | B2BC             |        | false              | false               | false        |                                    |                              |
+      | VSAML-4710 | test_b2bc_aml_a_01  | Transaction Review                 | Activity Appears to be Unusual     | Activity appears to be Unusual     | false              | false             | false                 |                                                        |                      | B2BC AML Analyst 01 Test            | B2BC AML Analyst 01 Test            |                          | false            | AML - Suspicious Activity B2BC | B2BC             |        | false              | false               | false        |                                    |                              |
+      | VSAML-4111 | test_b2bc_aml_m_01  | Activity appears to be Unusual     | Chief Compliance Officer Review    | Chief Compliance Officer Review    | false              | false             | false                 |                                                        |                      |                                     | B2BC AML Manager 01 Test            |                          | false            | AML - Suspicious Activity B2BC | B2BC             |        | false              | false               | false        |                                    |                              |
+      | VSAML-4113 | test_b2bc_aml_co_01 | Chief Compliance Officer Review    | SAR Required                       | SAR Required                       | false              | false             | false                 |                                                        |                      | B2BC AML Compliance Officer 01 Test | B2BC AML Compliance Officer 01 Test |                          | false            | AML - Suspicious Activity B2BC | B2BC             |        | false              | false               | false        |                                    |                              |
+      | VSAML-4086 | test_b2bc_aml_a_01  | SAR Required                       | Link to New Case                   | Case Linked                        | false              | false             | true                  | Go to case details, Get next alert, Stay on this alert | Stay on this alert   | B2BC AML Analyst 01 Test            | B2BC AML Analyst 01 Test            |                          | false            | AML - Suspicious Activity B2BC | B2BC             | Medium | true               | false               | true         | Change alert status to Case Linked | Linking alert, User Comment: |
+
+
+  @Outline_RtmSingleF
+  Scenario Outline: <Jira Id> Verify Retro Transaction Monitoring alert workflow action "<keyAction>" from status "<fromStatus>" to status "<toStatus>"
+    Given I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
+      | field             | value              |
+      | Type/Sub-Type     | <typeSubType>      |
+      | Organization Unit | <organizationUnit> |
+    And I clear filters from Matching Alerts table on All Alerts Page
+    And I filter the results by "Status" column with "<fromStatus>" value
+    And I Open the first non locked alert with status "<fromStatus>" on All Alerts Page
+    When I select key action "<keyAction>" on 'AML - Suspicious Activity B2BC' Alert Details Page
+    And I verify the mandate for comment is "<isCommentMandatory>" and reason is "<isReasonMandatory>"
+    And I verify that 'Action on Save' is "<isActionOnSavePresent>", validate available actions "<availableActions>" and select "<selectedActionOnSave>"
+    And I validate reason is not empty, fill the comment if mandatory and click on save button
+    Then I validate workflow action completion message is displayed
+    And I validate on alert details - alert status is "<toStatus>", assigned to is "<assignedTo>", closed by is "<closedBy>"
+    And I validate Closed On timestamp in GMT if "<validateClosedOn>" is true
+    When I click on Audit button on Alert Details Page
+    And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
+    Then I assert that below values are present on alert audit log row "1" if "true"
+      | fieldName    | expectedValue |
+      | From Status  | <toStatus>    |
+      | To Status    | <toStatus>    |
+      | Action       | <keyAction>   |
+      | Performed By | <assignedTo>  |
+    Then I assert that below values are present on alert audit log row "2" if "true"
+      | fieldName    | expectedValue |
+      | From Status  | <fromStatus>  |
+      | To Status    | <toStatus>    |
+      | Action       | <keyAction>   |
+      | Performed By | <assignedTo>  |
 
     @Visa_KnownIssue @VSAML-5623
     Examples:
-      | Jira Id    | user               | fromStatus  | keyAction | toStatus | isCommentMandatory | isReasonMandatory | isActionOnSavePresent | availableActions | selectedActionOnSave | assignedTo               | closedBy | validateClosedOn | typeSubType                    | organizationUnit | risk | isCaseCreationReqd |
-      | VSAML-4091 | test_b2bc_aml_a_01 | Case Linked | Unlink    | Ready    | false              | false             | false                 |                  |                      | B2BC AML Analyst 01 Test |          | false            | AML - Suspicious Activity B2BC | B2BC             |      | false              |
+      | Jira Id    | user               | fromStatus  | keyAction | toStatus | isCommentMandatory | isReasonMandatory | isActionOnSavePresent | availableActions | selectedActionOnSave | assignedTo               | closedBy | validateClosedOn | typeSubType                    | organizationUnit |
+      | VSAML-4091 | test_b2bc_aml_a_01 | Case Linked | Unlink    | Ready    | false              | false             | false                 |                  |                      | B2BC AML Analyst 01 Test |          | false            | AML - Suspicious Activity B2BC | B2BC             |
 
 
   @Outline_RtmSingleB
@@ -82,6 +133,7 @@ Feature: Verify single action workflow for Retro TM alert
     And I verify that 'Action on Save' is "<isActionOnSavePresent>", validate available actions "<availableActions>" and select "<selectedActionOnSave>"
     And I validate reason is not empty, fill the comment if mandatory and click on save button
     Then I validate workflow action completion message is displayed
+    When I click on Alert Management Tab
     Then I validate on alert details - alert status is "<toStatus>", assigned to is "<assignedTo>", closed by is "<closedBy>"
     And I validate Closed On timestamp in GMT if "<validateClosedOn>" is true
     And I click on Audit button on Alert Details Page
@@ -108,47 +160,70 @@ Feature: Verify single action workflow for Retro TM alert
 
 
   @Outline_RtmSingleC
-  Scenario Outline: Scenario Outline: <Jira Id> Verify Retro Transaction Monitoring alert workflow action "<keyAction>" from status "<fromStatus>" to status "<toStatus>"
+  Scenario Outline: <Jira Id> Verify Retro Transaction Monitoring alert workflow action "<keyAction>" from status "<fromStatus>" to status "<toStatus>"
     Given I log into NetReveal as "<user>"
+    And I create a manual alert for RTM if "true"
+      | field             | value              |
+      | Type/Sub-Type     | <typeSubType>      |
+      | Description       | Manual Alert       |
+      | Organization Unit | <organizationUnit> |
+      | Score             | 100                |
+      | Due Date          | default            |
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
       | field             | value              |
       | Type/Sub-Type     | <typeSubType>      |
       | Organization Unit | <organizationUnit> |
-      | Alert Source      | SM                 |
+      | Alert Source      | MANUAL             |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I change "1" alerts from status "Ready" to status "SAR Required" if pre-requisite is "<preReq>" and logged in user "<user>"
     And I filter the results by "Status" column with "<fromStatus>" value
     And I Open the first non locked alert with status "<fromStatus>" on All Alerts Page
     When I select key action "<keyAction>" on 'AML - Suspicious Activity B2BC' Alert Details Page
     And I select the first available case on Search Cases Page for org-unit "<organizationUnit>"
-    And I verify the mandate for comment is "<isCommentMandatory>" and reason is "<isReasonMandatory>"
-    And I verify that 'Action on Save' is "<isActionOnSavePresent>", validate available actions "<availableActions>" and select "<selectedActionOnSave>"
+    And I verify the mandate for comment is "false" and reason is "false"
+    And I verify that 'Action on Save' is "true", validate available actions "Go to case details, Get next alert, Stay on this alert" and select "Stay on this alert"
     And I validate reason is not empty, fill the comment if mandatory and click on save button
     Then I validate workflow action completion message is displayed
-    Then I validate on alert details - alert status is "<toStatus>", assigned to is "<assignedTo>", closed by is "<closedBy>"
-    And I validate Closed On timestamp in GMT if "<validateClosedOn>" is true
-    And I click on Audit button on Alert Details Page
+    And I validate on alert details - alert status is "<toStatus>", assigned to is "<assignedTo>", closed by is ""
+    And I validate Closed On timestamp in GMT if "false" is true
+    When I click on Audit button on Alert Details Page
     And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
-    Then I assert that below fields value are present on Alert Audit Log page
-      | fieldName   | expectedValue |
-      | From Status | <fromStatus>  |
-      | To Status   | <toStatus>    |
-      | Action      | <keyAction>   |
+    Then I assert that below values are present on alert audit log row "1" if "true"
+      | fieldName    | expectedValue                      |
+      | From Status  | <fromStatus>                       |
+      | To Status    | <toStatus>                         |
+      | Action       | <keyAction>                        |
+      | Performed By | <assignedTo>                       |
+      | Comment      | Change alert status to Case Linked |
+    And I assert that below values are present on alert audit log row "2" if "true"
+      | fieldName    | expectedValue                |
+      | From Status  | <fromStatus>                 |
+      | To Status    | <fromStatus>                 |
+      | Action       | <keyAction>                  |
+      | Performed By | <assignedTo>                 |
+      | Comment      | Linking alert, User Comment: |
 
     Examples:
-      | Jira Id    | user               | fromStatus   | keyAction             | toStatus    | isCommentMandatory | isReasonMandatory | isActionOnSavePresent | availableActions                                       | selectedActionOnSave | assignedTo               | closedBy | validateClosedOn | typeSubType                    | organizationUnit | preReq |
-      | VSAML-4087 | test_b2bc_aml_a_01 | Ready        | Link to Existing Case | Case Linked | false              | false             | true                  | Go to case details, Get next alert, Stay on this alert | Stay on this alert   | B2BC AML Analyst 01 Test |          | false            | AML - Suspicious Activity B2BC | B2BC             | false  |
-      | VSAML-4088 | test_b2bc_aml_m_01 | SAR Required | Link to Existing Case | Case Linked | false              | false             | true                  | Go to case details, Get next alert, Stay on this alert | Stay on this alert   | B2BC AML Manager 01 Test |          | false            | AML - Suspicious Activity B2BC | B2BC             | true   |
+      | Jira Id    | user               | fromStatus   | keyAction             | toStatus    | assignedTo               | typeSubType                    | organizationUnit | preReq |
+      | VSAML-4087 | test_b2bc_aml_a_01 | Ready        | Link to Existing Case | Case Linked | B2BC AML Analyst 01 Test | AML - Suspicious Activity B2BC | B2BC             | false  |
+      | VSAML-4088 | test_b2bc_aml_m_01 | SAR Required | Link to Existing Case | Case Linked | B2BC AML Manager 01 Test | AML - Suspicious Activity B2BC | B2BC             | true   |
 
 
   @Outline_RtmSingleD
-  Scenario Outline: Scenario Outline: <Jira Id> Verify Retro Transaction Monitoring alert workflow action "<keyAction>" from status "<fromStatus>" to status "<toStatus>"
+  Scenario Outline: <Jira Id> Verify Retro Transaction Monitoring alert workflow action "<keyAction>" from status "<fromStatus>" to status "<toStatus>"
     Given I log into NetReveal as "<user>"
+    And I create a manual alert for RTM if "true"
+      | field             | value              |
+      | Type/Sub-Type     | <typeSubType>      |
+      | Description       | Manual Alert       |
+      | Organization Unit | <organizationUnit> |
+      | Score             | 100                |
+      | Due Date          | default            |
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
-    And I create a new RTM case with following data if "<isCaseCreationReqd>" and save:
+    And I create a new RTM case with following data if "true" and save:
       | field             | value                         |
       | Case Name Prefix  | ManualCase                    |
       | Type/Sub-Type     | <typeSubType>                 |
@@ -162,34 +237,43 @@ Feature: Verify single action workflow for Retro TM alert
       | field             | value              |
       | Type/Sub-Type     | <typeSubType>      |
       | Organization Unit | <organizationUnit> |
-      | Alert Source      | SM                 |
+      | Alert Source      | MANUAL             |
     And I clear filters from Matching Alerts table on All Alerts Page
     And I change "1" alerts from status "Ready" to status "SAR Required" if pre-requisite is "<preReq>" and logged in user "<user>"
     And I filter the results by "Status" column with "<fromStatus>" value
     And I Open the first non locked alert with status "<fromStatus>" on All Alerts Page
     When I select key action "<keyAction>" on 'AML - Suspicious Activity B2BC' Alert Details Page
-    And I verify the mandate for comment is "<isCommentMandatory>" and reason is "<isReasonMandatory>"
-    And I verify that 'Action on Save' is "<isActionOnSavePresent>", validate available actions "<availableActions>" and select "<selectedActionOnSave>"
+    And I verify the mandate for comment is "false" and reason is "false"
+    And I verify that 'Action on Save' is "true", validate available actions "Go to case details, Get next alert, Stay on this alert" and select "Stay on this alert"
     And I validate reason is not empty, fill the comment if mandatory and click on save button
     Then I validate workflow action completion message is displayed
-    Then I validate on alert details - alert status is "<toStatus>", assigned to is "<assignedTo>", closed by is "<closedBy>"
-    And I validate Closed On timestamp in GMT if "<validateClosedOn>" is true
+    Then I validate on alert details - alert status is "<toStatus>", assigned to is "<assignedTo>", closed by is ""
+    And I validate Closed On timestamp in GMT if "false" is true
     And I click on Audit button on Alert Details Page
     And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
-    Then I assert that below fields value are present on Alert Audit Log page
-      | fieldName   | expectedValue |
-      | From Status | <fromStatus>  |
-      | To Status   | <toStatus>    |
-      | Action      | <keyAction>   |
+    Then I assert that below values are present on alert audit log row "1" if "true"
+      | fieldName    | expectedValue                      |
+      | From Status  | <fromStatus>                       |
+      | To Status    | <toStatus>                         |
+      | Action       | <keyAction>                        |
+      | Performed By | <assignedTo>                       |
+      | Comment      | Change alert status to Case Linked |
+    And I assert that below values are present on alert audit log row "2" if "true"
+      | fieldName    | expectedValue                |
+      | From Status  | <fromStatus>                 |
+      | To Status    | <fromStatus>                 |
+      | Action       | <keyAction>                  |
+      | Performed By | <assignedTo>                 |
+      | Comment      | Linking alert, User Comment: |
 
     Examples:
-      | Jira Id    | user               | fromStatus   | keyAction            | toStatus    | isCommentMandatory | isReasonMandatory | isActionOnSavePresent | availableActions                                       | selectedActionOnSave | assignedTo               | closedBy | validateClosedOn | typeSubType                    | organizationUnit | preReq | isCaseCreationReqd | risk   |
-      | VSAML-4089 | test_b2bc_aml_a_01 | Ready        | Link to Current Case | Case Linked | false              | false             | true                  | Go to case details, Get next alert, Stay on this alert | Stay on this alert   | B2BC AML Analyst 01 Test |          | false            | AML - Suspicious Activity B2BC | B2BC             | false  | true               | Medium |
-      | VSAML-4090 | test_b2bc_aml_m_01 | SAR Required | Link to Current Case | Case Linked | false              | false             | true                  | Go to case details, Get next alert, Stay on this alert | Stay on this alert   | B2BC AML Manager 01 Test |          | false            | AML - Suspicious Activity B2BC | B2BC             | true   | true               | Low    |
+      | Jira Id    | user               | fromStatus   | keyAction            | toStatus    | assignedTo               | typeSubType                    | organizationUnit | preReq | risk   |
+      | VSAML-4089 | test_b2bc_aml_a_01 | Ready        | Link to Current Case | Case Linked | B2BC AML Analyst 01 Test | AML - Suspicious Activity B2BC | B2BC             | false  | Medium |
+      | VSAML-4090 | test_b2bc_aml_m_01 | SAR Required | Link to Current Case | Case Linked | B2BC AML Manager 01 Test | AML - Suspicious Activity B2BC | B2BC             | true   | Low    |
 
 
   @Outline_RtmSingleE @Visa_Smoke
-  Scenario: Scenario Outline: VSAML-4802 Verify Retro Transaction Monitoring alert workflow action "Create Alert" to status "Ready"
+  Scenario: VSAML-4802 Verify Retro Transaction Monitoring alert workflow action "Create Alert" to status "Ready"
     Given I log into NetReveal as "test_b2bc_aml_a_01"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"

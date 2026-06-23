@@ -1,16 +1,17 @@
 package com.netreveal.glue;
 
 import com.netreveal.ErrorMessages;
-import com.netreveal.enums.CddKeyActionReason;
 import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.MainMenuPage;
 import com.netreveal.pages.ReasonAndCommentPage;
 import com.netreveal.pages.alert.CreateAlertStepOnePage;
 import com.netreveal.pages.menuItems.groupWork.*;
+import com.netreveal.pages.menuItems.myWork.myAlerts.CreateAlertPage;
 import com.netreveal.pages.menuItems.myWork.myCases.CreateCasePage;
 import com.netreveal.pages.menuItems.myWork.myNotifications.InboxPage;
 import com.netreveal.pages.other.*;
 import com.netreveal.support.*;
+import com.netreveal.support.pages.CreateAlert;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.*;
 import org.apache.logging.log4j.LogManager;
@@ -22,7 +23,6 @@ import org.testng.asserts.SoftAssert;
 
 import java.util.*;
 import java.util.stream.Collectors;
-
 
 
 import static com.google.common.truth.Truth.assertThat;
@@ -3350,15 +3350,13 @@ public class GroupWorkStepDefs {
     }
 
     @When("I fill the comment, reason and hit save on {string} and Comment screen if comment and Reason required {string}")
-    public void iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreenIfRequired(String isRequired,String toStatus) {
+    public void iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreenIfRequired(String isRequired, String toStatus) {
         ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
         if (isRequired.equals("true")) {
-            String reason = CddKeyActionReason.reasonForAction(toStatus);
-            reasonAndCommentPage.selectReason(reason).writeComment().submitWorkflow();
+            reasonAndCommentPage.writeComment().submitWorkflow();
         } else {
             reasonAndCommentPage.submitWorkflow();
         }
-
     }
 
     @When("I perform the different workflow action on cdd alert details page for the following status transition:")
@@ -3381,6 +3379,7 @@ public class GroupWorkStepDefs {
         List<List<String>> expectedRows = dataTable.asLists(String.class);
         expectedRows = expectedRows.subList(1, expectedRows.size());
         List<WebElement> tableRows = alertDetailsManualPage.getAuditRows();
+        SoftAssert sf = new SoftAssert();
 
         for (int i = 0; i < expectedRows.size(); i++) {
             List<String> expected = expectedRows.get(i);
@@ -3389,11 +3388,12 @@ public class GroupWorkStepDefs {
             String actualFromStatus = cells.get(5).getText();
             String actualToStatus = cells.get(6).getText();
             String actualReason = cells.get(7).getText();
+            sf.assertEquals(expected.get(0), actualFromStatus, "Workflow audit mismatch at row " + (i + 1) + "field: fromStatus");
+            sf.assertEquals(expected.get(1), actualToStatus, "Workflow audit mismatch at row " + (i + 1) + "field: toStatus");
+            sf.assertEquals(expected.get(2), actualReason, "Workflow audit mismatch at row " + (i + 1) + "field: reason");
 
-            assertEquals(expected.get(0), actualFromStatus);
-            assertEquals(expected.get(1), actualToStatus);
-            assertEquals(expected.get(2), actualReason);
         }
+        sf.assertAll();
 
     }
 
@@ -3497,7 +3497,7 @@ public class GroupWorkStepDefs {
             stepDefs.iLogIntoNetRevealAs("test_b2bc_aml_m_01");
             stepDefs.iAmOnMainMenu();
             stepDefs.iOpenMenuItem("Group Work->All Alerts");
-            iFilterB2bcAmlSmAlerts();
+            iFilterB2bcAmlSmAlerts("MANUAL");
         }
         Utils utils = new Utils();
         utils.filterResultsByColumnAndValue("Status", "Ready");
@@ -3512,7 +3512,7 @@ public class GroupWorkStepDefs {
             reasonAndCommentPage.selectActionOnSaveIfPresent(isActionOnSavePresent, "Stay on this alert");
             reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
         }
-        alertDetailsManualPage.clickOnAlertManagementTabPage();
+        alertDetailsManualPage.clickOnAlertManagementTabPageIfAvailable();
         String actualStatus = alertDetailsManualPage.getAlertStatus();
         String toStatus = keyActions[keyActions.length - 1].trim();
         if (!actualStatus.equalsIgnoreCase(toStatus)) {
@@ -3525,7 +3525,7 @@ public class GroupWorkStepDefs {
             stepDefs.iLogIntoNetRevealAs(loggedInUser);
             stepDefs.iAmOnMainMenu();
             stepDefs.iOpenMenuItem("Group Work->All Alerts");
-            iFilterB2bcAmlSmAlerts();
+            iFilterB2bcAmlSmAlerts("MANUAL");
         }
         allAlertsPage.clearFiltersFromMatchingAlertsTable();
     }
@@ -3557,12 +3557,12 @@ public class GroupWorkStepDefs {
         }
     }
 
-    public void iFilterB2bcAmlSmAlerts() {
+    public void iFilterB2bcAmlSmAlerts(String source) {
         List<Map<String, String>> list = new ArrayList<>(
                 List.of(
                         new HashMap<>(Map.of("field", "Type/Sub-Type", "value", "AML - Suspicious Activity B2BC")),
                         new HashMap<>(Map.of("field", "Organization Unit", "value", "B2BC")),
-                        new HashMap<>(Map.of("field", "Alert Source", "value", "SM"))
+                        new HashMap<>(Map.of("field", "Alert Source", "value", source))
                 )
         );
         simpleSupport = new SimpleSupport();
@@ -3632,6 +3632,19 @@ public class GroupWorkStepDefs {
             allAlertsPage.clearFiltersFromMatchingAlertsTable();
         }
     }
+
+    @When("I store the customer id from alert details page for later use")
+    public void storeCustomerId() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        ScenarioDataContainer.getInstance().putValue("customerId", alertDetailsManualPage.getCustomerIdFromAlertDetailsPage());
+    }
+
+    @When("I click on CustomerId link on Alert Details Page")
+    public void clickOnCustomerIdLink() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOnCustomerIdOnAlertDetailsPage();
+    }
+
 
     @Then("I verify that alert is assign to the {string} on alert list page")
     public void iVerifyThatAlertIsAssignToTheOnAlertListPage(String user) {

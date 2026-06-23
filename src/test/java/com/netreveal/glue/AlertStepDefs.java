@@ -7,15 +7,19 @@ import com.netreveal.pages.alert.CreateAlertStepOnePage;
 import com.netreveal.pages.alert.CreateAlertStepTwoPage;
 import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
+import com.netreveal.pages.menuItems.myWork.myAlerts.CreateAlertPage;
 import com.netreveal.pages.other.AlertAuditLogPage;
+import com.netreveal.pages.other.CaseAuditLogPage;
 import com.netreveal.support.*;
 import com.netreveal.support.helperRecords.EntityB2BCListCheckDetails;
 import com.util.DateUtil;
 import com.util.PdfBusinessIdEditior;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.apache.logging.log4j.*;
 import org.testng.asserts.SoftAssert;
+
 import java.time.LocalDateTime;
 import java.time.ZonedDateTime;
 import java.time.ZoneId;
@@ -429,8 +433,8 @@ public class AlertStepDefs {
     public void iAssertThatFollowingActionIsPresentOnAlertAuditLogPage(String action) {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
         assertThat(alertAuditLogPage.getLastAction().contains(action)
-                   || alertAuditLogPage.getSecondLastAction().contains(action)
-                   || alertAuditLogPage.getThirdLastAction().contains(action)).isTrue();
+                || alertAuditLogPage.getSecondLastAction().contains(action)
+                || alertAuditLogPage.getThirdLastAction().contains(action)).isTrue();
     }
 
     @Then("I select key action \\{string} on Alert Details Page")
@@ -664,11 +668,18 @@ public class AlertStepDefs {
         alertDetailsManualPage.verifyWorkflowActionCompletion();
     }
 
-    @Then("^I validate on alert details - alert status is \"(.*)\", assigned to is \"(.*)\", closed by is \"(.*)\"$")
-    public void iValidateOnAlertDetailsAlertStatusIsAssignedToIsClosedByIsClosedOn(String expectedStatus, String expectedAssignedTo, String expectedClosedBy) {
+    @When("I click on Alert Management Tab")
+    public void iclickOnAlertManagementTab() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         // alertDetailsManualPage.clickOnAlertDetailsTab();
         alertDetailsManualPage.clickOnAlertManagementTabPage();
+    }
+
+    @Then("^I validate on alert details - alert status is \"(.*)\", assigned to is \"(.*)\", closed by is \"(.*)\"$")
+    public void iValidateOnAlertDetailsAlertStatusIsAssignedToIsClosedByIsClosedOn(String expectedStatus, String expectedAssignedTo, String expectedClosedBy) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOnAlertManagementTabPageIfAvailable();
+        alertDetailsManualPage.expandPeopleAndDatesIfCollapsed();
         String actualStatus = alertDetailsManualPage.getAlertStatus();
         String actualAssignedTo = alertDetailsManualPage.getAssignedToUserRTM();
         String actualClosedBy = alertDetailsManualPage.getClosedByUserRTM();
@@ -678,6 +689,18 @@ public class AlertStepDefs {
         softAssert.assertEquals(actualClosedBy, expectedClosedBy, "Mismatched Closed By. Expected: " + expectedClosedBy + ", but was: " + actualClosedBy);
         softAssert.assertAll();
     }
+
+    @Then("^I validate on alert details - alert is assigned to is \"(.*)\"")
+    public void iValidateOnAlertDetailsAlertStatusIsAssignedTo(String expectedAssignedTo) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        // alertDetailsManualPage.clickOnAlertDetailsTab();
+        alertDetailsManualPage.clickOnAlertManagementTabPageIfAvailable();
+        String actualAssignedTo = alertDetailsManualPage.getAssignedToUserRTM();
+        SoftAssert softAssert = new SoftAssert();
+        softAssert.assertEquals(actualAssignedTo, expectedAssignedTo, "Mismatched Assigned To. Expected: " + expectedAssignedTo + ", but was: " + actualAssignedTo);
+        softAssert.assertAll();
+    }
+
 
     @Then("^I validate Closed On timestamp in GMT if \"(.*)\" is true$")
     public void iValidateClosedOnTimestampInGMT(Boolean isClosedOnValidationRequired) {
@@ -708,10 +731,37 @@ public class AlertStepDefs {
         ScenarioDataContainer.getInstance().putValue("pdfPath", path);
     }
 
-
     @When("^I select reason as \"(.*)\" if empty, fill the comment if mandatory and click on save button$")
     public void iSelectReasonIfEmptyFillTheCommentIfMandatoryAndClickOnSaveButton(String reason) {
         ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
         reasonAndCommentPage.selectReasonIfEmptyFillCommentIfMandatoryAndClickOnSave(reason);
+    }
+
+    @When("^I create a manual alert for RTM if \"(.*)\"$")
+    public void iCreateManualAlertForRTM(String isAlertCreationReqd, DataTable dataTable) {
+        if (Boolean.parseBoolean(isAlertCreationReqd)) {
+            MainMenuPage mainMenuPage = MainMenuPage.initMainMenuPage();
+            mainMenuPage.goToMainMenuSection();
+            mainMenuPage.goToPage("My Work->My Alerts->Create Alert");
+            Map<String, String> data = dataTable.asMap(String.class, String.class);
+            List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+            SimpleSupport simpleSupport = new SimpleSupport();
+            simpleSupport.setCreateAlert(list);
+            CreateAlertPage createAlertPage = CreateAlertPage.initCreateAlertPage();
+            createAlertPage.fillCreateAlertFirstFields(simpleSupport.getCreateAlert());
+            createAlertPage.fillCreateAlertSecondFields(simpleSupport.getCreateAlert());
+            AlertDetailsManualPage alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+            alertDetailsManualPage.verifyWorkflowActionCompletion();
+            assertThat(alertDetailsManualPage.isCorrectStatusPresent("Ready")).isTrue();
+        }
+    }
+
+    @Then("^I assert that below values are present on alert audit log row \"(.*)\" if \"(.*)\"$")
+    public void assertAlertAuditFromRow(String rowNum, String isReqd, DataTable dataTable) {
+        if (Boolean.parseBoolean(isReqd)) {
+            CaseAuditLogPage caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
+            List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
+            caseAuditLogPage.assertAuditLogRow(rowNum, data);
+        }
     }
 }

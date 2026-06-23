@@ -44,6 +44,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span")
     private WebElement anyKeyActionButton;
 
+    @FindBy(xpath = "//div[@id='EIM_CaseKeyAction']//div[contains(@class, 'collapsibleButtons')]/a")
+    private WebElement anyRTMKeyActionButton;
+
     @FindBy(xpath = "//input[contains(@class,'filter') and contains(@title,'Name')]")
     private WebElement caseNameFilterInputInRelatedCasesView;
 
@@ -533,8 +536,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//input[contains(@name,'DUE_DATE')]")
     private WebElement caseDueDate;
 
-    @FindBy(xpath = "//img[contains(@alt,'Audit')]")
+    @FindBy(xpath = "//a[contains(@id, 'CaseAuditLog')]")
     private WebElement auditButton;
+
+    @FindBy(xpath = "//a[contains(@id, 'CaseAuditLog_Resultstab')]")
+    private WebElement auditLogResults;
 
     @FindBy(xpath = "//span[label[contains(text(),'Priority')]]"
             + "/following-sibling::span/span[contains(@class,'text-field')]")
@@ -548,6 +554,30 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(xpath = "//td[contains(@class, 'filterCell')]//input[contains(@title,'ID')]")
     private WebElement idFilterOfCustomersView;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Review Case Information')]")
+    private WebElement reviewCaseInformationKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Transaction Review')]")
+    private WebElement transactionReviewKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'RFI Raised')]")
+    private WebElement rfiRaisedKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'2nd Level Review')]")
+    private WebElement secondLevelReviewKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Activity Appears to be Not Unusual')]")
+    private WebElement activityNotUnsualKeyActionButton;
+
+    @FindBy(xpath = "//span[contains(@class,'AssignedTo') and contains(@class,'Right')]")
+    private WebElement assignedToUserRTM;
+
+    @FindBy(xpath = "//span[contains(@class,'ClosedBy') and contains(@class,'Right')]")
+    private WebElement closedByRTM;
+
+    @FindBy(xpath = "//span[contains(@class,'ClosedOn') and contains(@class,'Right')]")
+    private WebElement closedOnRTM;
 
     public boolean verifyCaseCreatedSuccessfully() {
         String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
@@ -2007,6 +2037,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void clickAuditButton() {
         waits.waitForElementToBeClickableAndClick(auditButton);
+        waits.waitForElementVisibility(auditLogResults);
     }
 
     public void iWaitRefreshAndCheckStatus(String statusName) {
@@ -2143,6 +2174,59 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 }
             }
         }
+    }
+
+    public void selectRTMCaseKeyAction(String action) {
+        waits.waitForElementVisibility(anyRTMKeyActionButton);
+        Actions actionLinkNewCase = new Actions(driver);
+        actionLinkNewCase.moveToElement(anyRTMKeyActionButton).perform();
+        switch (action) {
+            case "Review Case Information":
+                keyAction(reviewCaseInformationKeyActionButton);
+                break;
+            case "Transaction Review":
+                keyAction(transactionReviewKeyActionButton);
+                break;
+            case "RFI Raised":
+                keyAction(rfiRaisedKeyActionButton);
+                break;
+            case "2nd Level Review":
+                keyAction(secondLevelReviewKeyActionButton);
+                break;
+            case "Activity Appears to be Not Unusual":
+                keyAction(activityNotUnsualKeyActionButton);
+                break;
+            default:
+                System.out.println("Action not found");
+                break;
+        }
+    }
+
+    public String getCaseStatus() {
+        waits.waitForElementVisibility(keyActionText);
+        return keyActionText.getText().substring(0, keyActionText.getText().indexOf(":"));
+    }
+
+    public void expandCaseManagementIfCollapsed() {
+        if (caseManagementLabel.getAttribute("class").contains("collapsed")) {
+            JavascriptExecutor js = (JavascriptExecutor) driver;
+            js.executeScript("arguments[0].click();", caseManagementLabel);
+            waits.waitForElementVisibility(assignedToUserRTM);
+        }
+    }
+
+    public String getAssignedToUserRTM() {
+        waits.waitForElementVisibility(assignedToUserRTM);
+        return assignedToUserRTM.getText().trim();
+    }
+
+    public String getClosedByUserRTM() {
+        waits.waitForElementVisibility(closedByRTM);
+        return closedByRTM.getText().trim();
+    }
+
+    public String getClosedOnRTM() {
+        return closedOnRTM.getText().trim();
     }
 }
 
