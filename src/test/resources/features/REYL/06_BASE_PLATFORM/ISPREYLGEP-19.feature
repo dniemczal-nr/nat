@@ -1,13 +1,13 @@
-#mvn clean verify -Dcucumber.filter.tags=@ISPREYLGEP-19 -Dbrowser=chrome -Dapplication.environment=QA3 -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@ISPREYLGEP-19 -Dbrowser=chrome -Dapplication.environment=DEV3 -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 # [Base Platform] Link permissions to IT Administrator Role, https://netreveal.atlassian.net/browse/ISPREYLGEP-19
-@ISPREYLGEP-13
+@ISPREYLGEP-19
 @REYL_BASE_PLATFORM
 
 Feature: 04 Base platform - 05 - Menu item accessibility for Administration Roles
 
   Scenario: A test for asserting that the admin can access all of the screens
     When I open NetReveal Environment
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "it_administrator"
     And I am on Main Menu
     And I fetch and store all of the menu items available
     Then I compare the actual menu items with expected

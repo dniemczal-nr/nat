@@ -288,8 +288,8 @@ public class CddAlertStepDefs {
         assertThat(actual).isEqualTo(expectedRiskLevel);
     }
 
-    @Then("^\"ALERT_HEADER.RISK_LEVEL_TO_CONSIDER\" is equal to the \"(.*)\" risk level$")
-    public void iAssertRiskLevelToConsiderEquals(String expectedRiskLevel) {
-        theAlertStoresRiskLevelToConsider(expectedRiskLevel);
-    }
+//    @Then("^\"ALERT_HEADER.RISK_LEVEL_TO_CONSIDER\" is equal to the \"(.*)\" risk level$")
+//    public void iAssertRiskLevelToConsiderEquals(String expectedRiskLevel) {
+//        theAlertStoresRiskLevelToConsider(expectedRiskLevel);
+//    }
 }

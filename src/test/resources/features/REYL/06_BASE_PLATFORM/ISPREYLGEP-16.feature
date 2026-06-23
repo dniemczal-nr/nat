@@ -1,6 +1,6 @@
-#mvn clean verify -Dcucumber.filter.tags=@ISPREYLGEP-16 -Dbrowser=chrome -Dapplication.environment=QA3 -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@ISPREYLGEP-16 -Dbrowser=chrome -Dapplication.environment=DEV3 -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 # [Base Platform] Assign permissions to the roles, https://netreveal.atlassian.net/browse/ISPREYLGEP-16
-@ISPREYLGEP-13
+@ISPREYLGEP-16
 @REYL_BASE_PLATFORM
 
 Feature: 04 Base platform - 04 - Menu item accessibility for CDD Roles
