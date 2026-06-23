@@ -5,6 +5,7 @@ import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.pages.AllAlerts;
 import com.util.DateUtil;
+import org.junit.Assert;
 import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
@@ -252,6 +253,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[contains(@id,'LinkToExistingCase')]")
     private WebElement linkAlertToExistingCaseButton;
 
+    @FindBy(xpath = "//span[contains(@id,'EIM_AssignAlert')]")
+    private WebElement assignButton;
+
     @FindBy(xpath = "//input[contains(@id,'SearchCases_CaseIdentifier')]")
     private WebElement searchCaseId;
 
@@ -418,6 +422,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//td[@class=' STATUS']")
     private WebElement status;
+
+    @FindBy(xpath = "//input[contains(@title,'Type/Sub-Type')]")
+    private WebElement alertTypeFilter;
 
     public boolean isTableEmpty() {
         try {
@@ -982,6 +989,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void chooseLinkAlertToExistingCaseIcon() {
         waits.waitForElementToBeClickableAndClick(linkAlertToExistingCaseButton);
+    }
+
+    public void clickOnAssignSelectedAlerts() {
+        waits.waitForElementToBeClickableAndClick(assignButton);
     }
 
     public boolean isCorrectIconPresent(String iconType) {
@@ -1784,5 +1795,31 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         if (!value.isEmpty()) {
             throw new AssertionError("Expected field to be empty, but was: " + value);
         }
+    }
+
+    public void verifyAlertsAssignedToUser(String user) {
+
+        List<String> alertIds = scenarioDataContainer.getList("rtmAlertIds");
+        for (String alertId : alertIds) {
+            clickClearButtonToClearSearchCriteria();
+            waits.waitForElementVisibility(searchAlertId);
+            System.out.println("rtmAlertId: " + alertId);
+            searchAlertId.sendKeys(alertId);
+            searchButton.click();
+
+            String assignedToXpath = "//tr[.//td[contains(@class,'ALERT_IDENTIFIER') and normalize-space(.)='" + alertId + "']]/td[contains(@class,'ALERT_ID')]/following-sibling::td[contains(@class, 'ASSIGNED_TO')]";
+            System.out.println("rtmAlertId: " + alertId);
+
+            waits.waitForElementVisibility(By.xpath(assignedToXpath));
+            String assignedTo = driver.findElement(By.xpath(assignedToXpath)).getText();
+            System.out.println("assignedTo " + assignedTo);
+            System.out.println("User " + user);
+            Assert.assertEquals(assignedTo, user);
+        }
+    }
+
+    public void filterAlertsByType(String alertType) {
+        waits.waitForElementVisibility(alertTypeFilter);
+        alertTypeFilter.sendKeys(alertType);
     }
 }

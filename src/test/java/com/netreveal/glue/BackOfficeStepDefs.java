@@ -1657,10 +1657,4 @@ public class BackOfficeStepDefs {
         customerDetailsPage.navigateToSummaryTab();
     }
 
-    @When("I select alert {string} created for the customer on Customer Details Page")
-    public void iAmselectingPRalert(String alertType) {
-        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
-        customerDetailsPage.selectAlertType(alertType);
-        customerDetailsPage.verifyTableHasRecords();
-    }
 }

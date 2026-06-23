@@ -3,15 +3,13 @@ package com.netreveal.glue;
 import com.netreveal.ErrorMessages;
 import com.netreveal.enums.CddKeyActionReason;
 import com.netreveal.pages.AlertDetailsManualPage;
+import com.netreveal.pages.MainMenuPage;
 import com.netreveal.pages.ReasonAndCommentPage;
 import com.netreveal.pages.alert.CreateAlertStepOnePage;
 import com.netreveal.pages.menuItems.groupWork.*;
 import com.netreveal.pages.menuItems.myWork.myCases.CreateCasePage;
 import com.netreveal.pages.menuItems.myWork.myNotifications.InboxPage;
-import com.netreveal.pages.other.CaseDetailsPage;
-import com.netreveal.pages.other.DisclosureDetailsPage;
-import com.netreveal.pages.other.MinorGroupDetailsPage;
-import com.netreveal.pages.other.SearchCasePage;
+import com.netreveal.pages.other.*;
 import com.netreveal.support.*;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.*;
@@ -47,6 +45,7 @@ public class GroupWorkStepDefs {
     private StepDefs stepDefs;
     private CreateCasePage createCasePage;
     private SearchCasePage searchCasePage;
+    private MainMenuPage mainMenuPage;
 
     private FintracStrHomePage fintracStrHomePage;
     private CreateAlertStepOnePage createAlertStepOnePage;
@@ -3317,6 +3316,11 @@ public class GroupWorkStepDefs {
         allAlertsPage.clearFiltersFromMatchingAlertsTable();
     }
 
+    @And("I filter a alert by alertType {string} on All Alert Page")
+    public void iFilterAAlertOnAllAlertPage(String alertType) {
+        allAlertsPage.filterAlertsByType(alertType);
+    }
+
     @Then("I create cdd onboarding alert")
     public void iCreateCDDOnboardingAlert() {
         createAlertStepOnePage = CreateAlertStepOnePage.initCreateAlertStepOnePage();
@@ -3324,6 +3328,19 @@ public class GroupWorkStepDefs {
         createAlertStepOnePage.clickOnBoardingSaveButton();
         alertDetailsManualPage.getAlertIdFromMainContent();
         logger.info("Created CDD onboarding alert with id: {}", ScenarioDataContainer.getInstance().getValue("alertId"));
+    }
+
+    @Then("I create {string} CDD onboarding alerts")
+    public void iCreateMultipleAlerts(String count) {
+        List<String> alertIds = new ArrayList<>();
+        for (int i = 0; i < Integer.parseInt(count); i++) {
+            iCreateCDDOnboardingAlert();
+            alertIds.add(ScenarioDataContainer.getInstance().getValue("alertId"));
+            logger.info("Created alert IDs: {}", alertIds);
+            mainMenuPage = MainMenuPage.initMainMenuPage();
+            mainMenuPage.goToMainMenuSection();
+            mainMenuPage.goToPage("Group Work->B2BC Initiate Onboarding");
+        }
     }
 
     @When("I select key action {string} on Alert Details Page for cdd alert")
@@ -3585,6 +3602,12 @@ public class GroupWorkStepDefs {
         allAlertsPage.linkAlertToExistingCase();
     }
 
+    @When("^I click on 'Assign' Mass Action$")
+    public void iClickOnAssignActionForSelectAlerts() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickOnAssignSelectedAlerts();
+    }
+
     @When("^I click on 'Link to Current Case' Mass Action$")
     public void iClickOnLinkToCurrentCaseMassAction() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -3608,5 +3631,11 @@ public class GroupWorkStepDefs {
             allAlertsPage.iValidateMatchingAlertsFieldIsEmptyForAlert("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'CLOSED_BY')]");
             allAlertsPage.clearFiltersFromMatchingAlertsTable();
         }
+    }
+
+    @Then("I verify that alert is assign to the {string} on alert list page")
+    public void iVerifyThatAlertIsAssignToTheOnAlertListPage(String user) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.verifyAlertsAssignedToUser(user);
     }
 }
