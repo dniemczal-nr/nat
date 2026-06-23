@@ -829,6 +829,12 @@ public class BackOfficeStepDefs {
         transactionsPage.selectFirstCheckbox();
     }
 
+    @When("^I select (.*) available Transactions checkboxes on Transactions Page for current alert link$")
+    public void iSelectAvailableTransactionsCheckboxesOnTransactionsPageForCurrentAlertLink(String transactionCount) {
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        transactionsPage.selectAvailableTransactionCheckboxesAndRememberIds(Integer.parseInt(transactionCount));
+    }
+
     @When("^I get first available Transactions Id on Transactions Page$")
     public void iGetFirstAvailableTransactionsIdOnTransactionsPage() {
         transactionsPage = TransactionsPage.initTransactionsPage();
@@ -888,6 +894,12 @@ public class BackOfficeStepDefs {
 
     @When("^I link Transaction to current Alert on Transaction Details Page \\(Mass Action\\)$")
     public void iLinkTransactionToCurrentAlertOnTransactionDetailsPageMassAction() {
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        transactionsPage.clickLinkCardToCurrentAlertIcon();
+    }
+
+    @When("^I link selected Transactions to current Alert on Transactions Page mass action$")
+    public void iLinkSelectedTransactionsToCurrentAlertOnTransactionsPageMassAction() {
         transactionsPage = TransactionsPage.initTransactionsPage();
         transactionsPage.clickLinkCardToCurrentAlertIcon();
     }
