@@ -1807,7 +1807,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void verifyAlertsAssignedToUser(String user) {
-
         List<String> alertIds = scenarioDataContainer.getList("rtmAlertIds");
         for (String alertId : alertIds) {
             clickClearButtonToClearSearchCriteria();
@@ -1815,7 +1814,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             searchAlertId.sendKeys(alertId);
             searchButton.click();
             String assignedToXpath = "//tr[.//td[contains(@class,'ALERT_IDENTIFIER') and normalize-space(.)='" + alertId + "']]/td[contains(@class,'ALERT_ID')]/following-sibling::td[contains(@class, 'ASSIGNED_TO')]";
-
             waits.waitForElementVisibility(By.xpath(assignedToXpath));
             String assignedTo = driver.findElement(By.xpath(assignedToXpath)).getText();
             Assert.assertEquals(assignedTo, user);
