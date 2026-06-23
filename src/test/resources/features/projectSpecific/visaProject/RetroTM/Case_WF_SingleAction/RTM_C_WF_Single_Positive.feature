@@ -30,14 +30,21 @@ Feature: Verify single action case workflow for Retro TM
     And I validate Closed On timestamp in GMT if "<validateClosedOn>" is true
     When I click on Audit button on Case Details Page
     And I sort the case audit log by date in descending order
-    Then I assert that below values are present on case audit log row "1" if "<isAuditRow1Reqd>"
+    Then I assert that below values are present on case audit log row "1" if "true"
       | fieldName    | expectedValue |
       | From Status  | <fromStatus>  |
       | To Status    | <toStatus>    |
       | Action       | <keyAction>   |
-      | Performed By | <assignedTo>  |
+      | Performed By | <performedBy> |
 
     Examples:
-      | Jira Id    | user               | fromStatus              | keyAction               | toStatus                | isCommentMandatory | isReasonMandatory | isAuditRow1Reqd | assignedTo               | closedBy | validateClosedOn | typeSubType                    | organizationUnit | risk   | isCaseCreationReqd |
-      | VSAML-4221 | test_b2bc_aml_a_01 | Ready                   | Review Case Information | Review Case Information | false              | false             | true            | B2BC AML Analyst 01 Test |          | false            | AML - Suspicious Activity B2BC | B2BC             | High   | true               |
-      | VSAML-4222 | test_b2bc_aml_a_01 | Review Case Information | Transaction Review      | Transaction Review      | false              | false             | true            | B2BC AML Analyst 01 Test |          | false            | AML - Suspicious Activity B2BC | B2BC             | Medium | false              |
+      | Jira Id    | user               | fromStatus              | keyAction                          | toStatus                           | isCommentMandatory | isReasonMandatory | assignedTo               | performedBy              | closedBy | validateClosedOn | typeSubType                    | organizationUnit | risk | isCaseCreationReqd |
+      | VSAML-4221 | test_b2bc_aml_a_01 | Ready                   | Review Case Information            | Review Case Information            | false              | false             | B2BC AML Analyst 01 Test | B2BC AML Analyst 01 Test |          | false            | AML - Suspicious Activity B2BC | B2BC             | High | true               |
+      | VSAML-4222 | test_b2bc_aml_a_01 | Review Case Information | Transaction Review                 | Transaction Review                 | false              | false             | B2BC AML Analyst 01 Test | B2BC AML Analyst 01 Test |          | false            | AML - Suspicious Activity B2BC | B2BC             |      | false              |
+      | VSAML-4223 | test_b2bc_aml_a_01 | Transaction Review      | RFI Raised                         | RFI Raised                         | false              | false             | B2BC AML Analyst 01 Test | B2BC AML Analyst 01 Test |          | false            | AML - Suspicious Activity B2BC | B2BC             |      | false              |
+      | VSAML-4234 | test_b2bc_aml_a_01 | RFI Raised              | 2nd Level Review                   | 2nd Level Review                   | false              | false             |                          | B2BC AML Analyst 01 Test |          | false            | AML - Suspicious Activity B2BC | B2BC             |      | false              |
+      | VSAML-4230 | test_b2bc_aml_m_01 | 2nd Level Review        | RFI Raised                         | RFI Raised                         | false              | false             | B2BC AML Manager 01 Test | B2BC AML Manager 01 Test |          | false            | AML - Suspicious Activity B2BC | B2BC             |      | false              |
+      | VSAML-4592 | test_b2bc_aml_a_01 | RFI Raised              | Transaction Review                 | Transaction Review                 | false              | false             | B2BC AML Analyst 01 Test | B2BC AML Analyst 01 Test |          | false            | AML - Suspicious Activity B2BC | B2BC             |      | false              |
+      | VSAML-4226 | test_b2bc_aml_a_01 | Transaction Review      | 2nd Level Review                   | 2nd Level Review                   | false              | false             |                          | B2BC AML Analyst 01 Test |          | false            | AML - Suspicious Activity B2BC | B2BC             |      | false              |
+      | VSAML-4593 | test_b2bc_aml_m_01 | 2nd Level Review        | Transaction Review                 | Transaction Review                 | false              | false             | B2BC AML Manager 01 Test | B2BC AML Manager 01 Test |          | false            | AML - Suspicious Activity B2BC | B2BC             |      | false              |
+      | VSAML-4224 | test_b2bc_aml_a_01 | Transaction Review      | Activity Appears to be Not Unusual | Activity Appears to be Not Unusual | false              | false             | B2BC AML Analyst 01 Test | B2BC AML Analyst 01 Test |          | false            | AML - Suspicious Activity B2BC | B2BC             |      | false              |

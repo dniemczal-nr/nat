@@ -1735,6 +1735,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         int numberOfAlerts = Integer.parseInt(noOfAlerts);
         int selectedAlerts = 0;
         int rowIndex = 1;
+        utils.waitForTableProcessingToFinish();
         List<WebElement> allCheckboxes = driver.findElements(By.xpath("//tr[.//td[contains(@class,'STATUS') and normalize-space(.)='" + Status + "'] and .//td[contains(@class,'ROW_LOCK') and not(img)]]/td[contains(@class,'ALERT_ID')]/preceding-sibling::td[input[@type='checkbox']]"));
         if (allCheckboxes.size() < numberOfAlerts) {
             throw new AssertionError("Not enough alerts available in status '" + status + "'. Required: " + numberOfAlerts + ", but found: " + allCheckboxes.size());
