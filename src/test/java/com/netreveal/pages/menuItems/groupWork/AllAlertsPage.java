@@ -1812,17 +1812,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         for (String alertId : alertIds) {
             clickClearButtonToClearSearchCriteria();
             waits.waitForElementVisibility(searchAlertId);
-            System.out.println("rtmAlertId: " + alertId);
             searchAlertId.sendKeys(alertId);
             searchButton.click();
-
             String assignedToXpath = "//tr[.//td[contains(@class,'ALERT_IDENTIFIER') and normalize-space(.)='" + alertId + "']]/td[contains(@class,'ALERT_ID')]/following-sibling::td[contains(@class, 'ASSIGNED_TO')]";
-            System.out.println("rtmAlertId: " + alertId);
 
             waits.waitForElementVisibility(By.xpath(assignedToXpath));
             String assignedTo = driver.findElement(By.xpath(assignedToXpath)).getText();
-            System.out.println("assignedTo " + assignedTo);
-            System.out.println("User " + user);
             Assert.assertEquals(assignedTo, user);
         }
     }

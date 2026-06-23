@@ -23,8 +23,6 @@ import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
 import org.testng.Assert;
 import org.testng.asserts.SoftAssert;
-import com.netreveal.pages.other.*;
-
 import java.util.*;
 import java.util.stream.Collectors;
 

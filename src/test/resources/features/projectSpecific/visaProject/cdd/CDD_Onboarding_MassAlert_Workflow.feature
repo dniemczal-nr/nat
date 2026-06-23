@@ -10,7 +10,7 @@ Feature: Verify CDD onboarding mass alert workflow
     And I am on Main Menu
     And I open menu item: "Group Work->B2BC Initiate Onboarding"
     And I create "2" CDD onboarding alerts
-    Then I logout
+    And I logout
     When I log into NetReveal as "test_b2bc_cdd_m_02"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
