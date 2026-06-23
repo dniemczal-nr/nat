@@ -23,14 +23,11 @@ import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
 import org.testng.Assert;
 import org.testng.asserts.SoftAssert;
-
 import java.util.*;
 import java.util.stream.Collectors;
 
-
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
-
 
 public class GroupWorkStepDefs {
     private AlertDetailsManualPage alertDetailsManualPage;
@@ -48,6 +45,7 @@ public class GroupWorkStepDefs {
     private StepDefs stepDefs;
     private CreateCasePage createCasePage;
     private SearchCasePage searchCasePage;
+    private MainMenuPage mainMenuPage;
 
     private FintracStrHomePage fintracStrHomePage;
     private CreateAlertStepOnePage createAlertStepOnePage;
@@ -3718,4 +3716,33 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickOnCustomerIdOnAlertDetailsPage();
     }
 
+    @And("I filter a alert by alertType {string} on All Alert Page")
+    public void iFilterAAlertOnAllAlertPage(String alertType) {
+        allAlertsPage.filterAlertsByType(alertType);
+    }
+
+    @Then("I create {string} CDD onboarding alerts")
+    public void iCreateMultipleAlerts(String count) {
+        List<String> alertIds = new ArrayList<>();
+        for (int i = 0; i < Integer.parseInt(count); i++) {
+            iCreateCDDOnboardingAlert();
+            alertIds.add(ScenarioDataContainer.getInstance().getValue("alertId"));
+            logger.info("Created alert IDs: {}", alertIds);
+            mainMenuPage = MainMenuPage.initMainMenuPage();
+            mainMenuPage.goToMainMenuSection();
+            mainMenuPage.goToPage("Group Work->B2BC Initiate Onboarding");
+        }
+    }
+
+    @When("^I click on 'Assign' Mass Action$")
+    public void iClickOnAssignActionForSelectAlerts() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickOnAssignSelectedAlerts();
+    }
+
+    @Then("I verify that alert is assign to the {string} on alert list page")
+    public void iVerifyThatAlertIsAssignToTheOnAlertListPage(String user) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.verifyAlertsAssignedToUser(user);
+    }
 }
