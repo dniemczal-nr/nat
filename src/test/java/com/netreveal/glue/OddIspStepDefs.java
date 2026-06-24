@@ -29,6 +29,7 @@ public class OddIspStepDefs {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String query = String.format("select count(1) as customerCount from customers where customer_id like '%s\\_%%' ESCAPE '\\'", customer);
         String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customerCount");
+        System.out.println(query);
         if (!result.equalsIgnoreCase("1")) {
             throw (new Exception("Customer not in db, or id not unique"));
         }
