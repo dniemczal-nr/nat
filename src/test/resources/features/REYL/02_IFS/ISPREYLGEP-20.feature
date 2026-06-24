@@ -12,7 +12,7 @@ Feature: Customers meeting details validation
   @TC-038
   Scenario Outline: Verify meeting details for customer
     Given The "<customer_id>" is present in Customers table
-    Then I assert that "<customer_id>" has value "<column>" in column "<value>" in CUSTOMERS table
+    Then I assert that "<customer_id>" has value "<value>" in column "<column>" in CUSTOMERS table
 
 
     Examples:
