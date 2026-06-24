@@ -3,8 +3,12 @@ package com.netreveal.pages.menuItems.backOffice.subjects;
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     public static CustomersPage initCustomersPage() {
@@ -278,6 +282,33 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     public void chooseFirstCustomerCheckbox() {
         waits.waitForElementToBeClickable(firstCheckboxButton);
         firstCheckboxButton.click();
+    }
+
+    public void selectAvailableCustomerCheckboxesAndRememberDetails(int customerCount) {
+        waits.waitForElementToBeClickable(firstCheckboxButton);
+        List<WebElement> customerNames = driver.findElements(By.xpath("//td[contains(@class,'CUSTOMER_NAME')]/a"));
+        List<WebElement> customerIds = driver.findElements(By.xpath("//td[contains(@class,'CUSTOMER_SOURCE_REF_ID')]"));
+        List<WebElement> customerCheckboxes = driver.findElements(By.xpath("//td[contains(@class,'check')]"
+                + "[not(following-sibling::td/img[@alt='Row locked'])]/label"));
+
+        int availableCustomersCount = Math.min(customerNames.size(), customerCheckboxes.size());
+        if (availableCustomersCount < customerCount || customerIds.size() < customerCount) {
+            throw new NoSuchElementException("Expected at least " + customerCount
+                    + " customers available for current alert link mass action, but found "
+                    + Math.min(availableCustomersCount, customerIds.size()));
+        }
+
+        List<String> selectedCustomerNames = new ArrayList<>();
+        List<String> selectedCustomerIds = new ArrayList<>();
+        for (int i = 0; i < customerCount; i++) {
+            selectedCustomerNames.add(customerNames.get(i).getText().trim());
+            selectedCustomerIds.add(customerIds.get(i).getText().trim());
+            waits.waitForElementToBeClickableAndClick(customerCheckboxes.get(i));
+        }
+        scenarioDataContainer.putList("customerNames", selectedCustomerNames);
+        scenarioDataContainer.putList("customerIds", selectedCustomerIds);
+        scenarioDataContainer.putValue("customerName", selectedCustomerNames.get(0));
+        scenarioDataContainer.putValue("customerId", selectedCustomerIds.get(0));
     }
 
     public void clickLinkCustomerToNewAlertIcon() {

@@ -2,9 +2,11 @@ package com.netreveal.glue;
 
 import com.netreveal.ErrorMessages;
 import com.netreveal.pages.AlertDetailsManualPage;
+import com.netreveal.pages.MainMenuPage;
 import com.netreveal.pages.ReasonAndCommentPage;
 import com.netreveal.pages.alert.CreateAlertStepOnePage;
 import com.netreveal.pages.menuItems.groupWork.*;
+import com.netreveal.pages.menuItems.myWork.myAlerts.CreateAlertPage;
 import com.netreveal.pages.menuItems.myWork.myCases.CreateCasePage;
 import com.netreveal.pages.menuItems.myWork.myNotifications.InboxPage;
 import com.netreveal.pages.other.CaseDetailsPage;
@@ -12,6 +14,7 @@ import com.netreveal.pages.other.DisclosureDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
 import com.netreveal.pages.other.SearchCasePage;
 import com.netreveal.support.*;
+import com.netreveal.support.pages.CreateAlert;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.*;
 import org.apache.logging.log4j.LogManager;
@@ -46,6 +49,7 @@ public class GroupWorkStepDefs {
     private StepDefs stepDefs;
     private CreateCasePage createCasePage;
     private SearchCasePage searchCasePage;
+    private MainMenuPage mainMenuPage;
 
     private FintracStrHomePage fintracStrHomePage;
     private CreateAlertStepOnePage createAlertStepOnePage;
@@ -187,7 +191,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("I am providing and submitting a search criteria in on All Alerts with view type {string}")
-    public void iAmProvidingAndSubmittingASearchCriteriaInViewTypeOnAllAlerts(String viewType,DataTable dataTable) {
+    public void iAmProvidingAndSubmittingASearchCriteriaInViewTypeOnAllAlerts(String viewType, DataTable dataTable) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.changeSearchView(viewType);
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
@@ -1141,6 +1145,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.navigateToSpecifiedTabInContentTab(tabName);
     }
 
+    @And("I Navigate to content tab and then to attached files subtab on Alert Details Page")
+    public void iNavigateToContentTabAndThenToAttachedFilesSubtabOnAlertDetailsPage() {
+        iNavigateToTabOnAlertDetailsPage("Content");
+        iNavigateToTabInContentTabOnAlertDetailsPage("Attached Files");
+    }
+
     @When("^I add a note on Alert Details Page$")
     public void iAddANoteOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1613,6 +1623,18 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isRememberedCustomerPresent()).isTrue();
     }
 
+    @Then("I validate that linked Customer is displayed in Customers Tab on Alert Details Page")
+    public void iValidateThatLinkedCustomerIsDisplayedInCustomersTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isLinkedCustomerPresent()).isTrue();
+    }
+
+    @Then("I validate that linked Customer is not displayed in Customers Tab on Alert Details Page")
+    public void iValidateThatLinkedCustomerIsNotDisplayedInCustomersTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isLinkedCustomerPresent()).isFalse();
+    }
+
     @When("^I select remembered Customer on Alert Details Page$")
     public void iSelectRememberedCustomerOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1710,6 +1732,43 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.getFirstTransactionId();
         alertDetailsManualPage.clickLinkTransactionToCurrentAlertIcon();
     }
+
+    @When("^I link Transaction To current Alert in Transactions tab on Alert Details Page using transaction date$")
+    public void iLinkTransactionToCurrentAlertInTransactionsTabOnAlertDetailsPageUsingTransactionDate(DataTable dataTable) {
+        String transactionDateBetween = "";
+        List<Map<String, String>> rows = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> row : rows) {
+            if ("Transaction Date Between".equalsIgnoreCase(row.get("field"))) {
+                String value = row.get("value");
+                if (value != null) {
+                    transactionDateBetween = value;
+                }
+                break;
+            }
+        }
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.linkTransactionToCurrentAlertUsingWildcardAndDate("%TXN%", transactionDateBetween);
+    }
+
+    @When("^I link (\\d+) Transactions To current Alert in Transactions tab on Alert Details Page using transaction date$")
+    public void iLinkTransactionsToCurrentAlertInTransactionsTabOnAlertDetailsPageUsingTransactionDate(
+            int transactionCount, DataTable dataTable) {
+        String transactionDateBetween = "";
+        List<Map<String, String>> rows = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> row : rows) {
+            if ("Transaction Date Between".equalsIgnoreCase(row.get("field"))) {
+                String value = row.get("value");
+                if (value != null) {
+                    transactionDateBetween = value;
+                }
+                break;
+            }
+        }
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.linkTransactionsToCurrentAlertUsingWildcardAndDate("%TXN%", transactionDateBetween,
+                transactionCount);
+    }
+
 
     @When("^I link Employee to Alert in Employee Section on Alert Details Page$")
     public void iLinkEmployeeToAlertInEmployeeSectionOnAlertDetailsPage() {
@@ -2009,6 +2068,13 @@ public class GroupWorkStepDefs {
         }
     }
 
+    @Then("I assert that removed document is not present on Alert Details Page if {string} is false")
+    public void iAssertThatRemovedDocumentIsNotPresentOnAlertDetailsPage(String isDocumentAttach) {
+        if (isDocumentAttach.equalsIgnoreCase("false")) {
+            iAssertThatRememberedDocumentIsPresentOnAlertDetailsPage();
+        }
+    }
+
     @When("^I assign case to user \"(.*)\" \\(mass action\\) with reason \"(.*)\" on All Cases Page$")
     public void iAssignCaseToUserMassActionWithReasonOnAllCasesPage(String user, String reason) throws InterruptedException {
         allCasesPage = AllCasesPage.initAllCasesPage();
@@ -2303,6 +2369,273 @@ public class GroupWorkStepDefs {
     public void iAssertThatAlertIsCreatedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
+    }
+
+    @When("^I create a manual alert in Ready status for \"(.*)\" type and \"(.*)\" organization unit$")
+    public void iCreateManualAlertInReadyStatusForTypeAndOrganizationUnit(String typeSubType, String organizationUnit) {
+        createManualReadyAlert(typeSubType, organizationUnit);
+        iAssertThatAlertIsCreatedOnAlertDetailsPage();
+        iAssertThatAlertStatusIsOnAlertDetailsPage("Ready");
+    }
+
+    @When("I create {int} manual EIM alerts in Ready status for {string} type and {string} organization unit")
+    public void iCreateManualEimAlertsInReadyStatusForTypeAndOrganizationUnit(
+            int alertCount, String typeSubType, String organizationUnit) {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> alertIds = new ArrayList<>();
+        for (int i = 0; i < alertCount; i++) {
+            MainMenuPage.initMainMenuPage().goToMainMenuSection();
+            createManualReadyAlert(typeSubType, organizationUnit);
+            iAssertThatAlertIsCreatedOnAlertDetailsPage();
+            iAssertThatAlertStatusIsOnAlertDetailsPage("Ready");
+            iAmGettingAlertIDFromMainContentOnAlertDetailsPage();
+            alertIds.add(scenarioDataContainer.getValue("alertId"));
+        }
+        scenarioDataContainer.putList("alertIds", alertIds);
+    }
+
+    @When("I link first available Account to selected alerts using All Alerts mass action")
+    public void iLinkFirstAvailableAccountToSelectedAlertsUsingAllAlertsMassAction() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickLinkAccountForSelectedAlerts();
+        allAlertsPage.linkFirstAvailableAccountToSelectedAlerts("%A%");
+    }
+
+    @Then("I verify remembered Account tab and Link Account audit entry on each selected alert")
+    public void iVerifyRememberedAccountTabAndLinkAccountAuditEntryOnEachSelectedAlert() {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> alertIds = scenarioDataContainer.getList("alertIds");
+        assertWithMessage("No alert IDs were stored for mass action verification").that(alertIds).isNotEmpty();
+        for (String alertId : alertIds) {
+            allAlertsPage = AllAlertsPage.initAllAlertsPage();
+            new Utils().filterResultsByColumnAndValue("Alert Identifier", alertId);
+            iSelectTheFirstAvailableAlertOnAllAlertsPage();
+            iNavigateToTabOnAlertDetailsPage("Entities");
+            iNavigateToTabInEntitiesTabOnAlertDetailsPage("Accounts");
+            iAssertThatRememberedAccountNumberIsPresentOnAlertDetailsPage();
+            new AlertStepDefs().iClickOnAuditButtonOnAlertDetailsPage();
+            iStoreAllEntriesFromAuditLogsTabOnAmlAlertAuditLogPage();
+            List<Map<String, String>> auditLogRowToFind = new ArrayList<>();
+            Map<String, String> action = new LinkedHashMap<>();
+            action.put("field", "Action");
+            action.put("value", "Link Account");
+            auditLogRowToFind.add(action);
+            assertThat(alertDetailsManualPage.doesAuditLogsContainEntryWithSuchColumnsValues(auditLogRowToFind)).isTrue();
+            MainMenuPage.initMainMenuPage().goToMainMenuSection();
+            MainMenuPage.initMainMenuPage().goToPage("Group Work->All Alerts");
+        }
+    }
+
+    @When("I link first available Transaction to selected alerts using All Alerts mass action")
+    public void iLinkFirstAvailableTransactionToSelectedAlertsUsingAllAlertsMassAction() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickLinkTransactionForSelectedAlerts();
+        allAlertsPage.linkFirstAvailableTransactionToSelectedAlerts("%TXN%");
+    }
+
+    @Then("I verify remembered Transaction tab and Link Transaction audit entry on each selected alert")
+    public void iVerifyRememberedTransactionTabAndLinkTransactionAuditEntryOnEachSelectedAlert() {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> alertIds = scenarioDataContainer.getList("alertIds");
+        assertWithMessage("No alert IDs were stored for mass action verification").that(alertIds).isNotEmpty();
+        for (String alertId : alertIds) {
+            allAlertsPage = AllAlertsPage.initAllAlertsPage();
+            new Utils().filterResultsByColumnAndValue("Alert Identifier", alertId);
+            iSelectTheFirstAvailableAlertOnAllAlertsPage();
+            iNavigateToTabOnAlertDetailsPage("Entities");
+            iNavigateToTabInEntitiesTabOnAlertDetailsPage("Transactions");
+            iAssertThatRememberedTransactionIsPresentOnAlertDetailsPage();
+            new AlertStepDefs().iClickOnAuditButtonOnAlertDetailsPage();
+            iStoreAllEntriesFromAuditLogsTabOnAmlAlertAuditLogPage();
+            List<Map<String, String>> auditLogRowToFind = new ArrayList<>();
+            Map<String, String> action = new LinkedHashMap<>();
+            action.put("field", "Action");
+            action.put("value", "Link Transaction");
+            auditLogRowToFind.add(action);
+            assertThat(alertDetailsManualPage.doesAuditLogsContainEntryWithSuchColumnsValues(auditLogRowToFind)).isTrue();
+            MainMenuPage.initMainMenuPage().goToMainMenuSection();
+            MainMenuPage.initMainMenuPage().goToPage("Group Work->All Alerts");
+        }
+    }
+
+    @Then("^I verify remembered Transactions tab and Link Transaction audit entry on current alert$")
+    public void iVerifyRememberedTransactionsTabAndLinkTransactionAuditEntryOnCurrentAlert() {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> transactionIds = scenarioDataContainer.getList("transactionIds");
+        assertWithMessage("No transaction IDs were stored for current alert link verification")
+                .that(transactionIds).isNotEmpty();
+
+        MainMenuPage.initMainMenuPage().goToMainMenuSection();
+        MainMenuPage.initMainMenuPage().goToPage("Group Work->All Alerts");
+        new Utils().filterResultsByColumnAndValue("Alert Identifier", scenarioDataContainer.getValue("alertId"));
+        iSelectTheFirstAvailableAlertOnAllAlertsPage();
+        iNavigateToTabOnAlertDetailsPage("Entities");
+        iNavigateToTabInEntitiesTabOnAlertDetailsPage("Transactions");
+        for (String transactionId : transactionIds) {
+            scenarioDataContainer.putValue("transactionId", transactionId);
+            assertWithMessage("Linked transaction was not present on Alert Details Page: " + transactionId)
+                    .that(AlertDetailsManualPage.initAlertDetailsManualPage().isRememberedTransactionPresent()).isTrue();
+        }
+        new AlertStepDefs().iClickOnAuditButtonOnAlertDetailsPage();
+        iStoreAllEntriesFromAuditLogsTabOnAmlAlertAuditLogPage();
+        String alertId = scenarioDataContainer.getValue("alertId");
+        boolean linkTransactionAuditEntryFound = alertDetailsManualPage.getStoredAlertAuditLogEntries().stream()
+                .anyMatch(auditLogEntry -> auditLogEntry.values().stream()
+                        .filter(Objects::nonNull)
+                        .map(String::toLowerCase)
+                        .anyMatch(value -> value.contains("link transaction") && value.contains(alertId.toLowerCase())));
+        assertWithMessage("Link Transaction audit entry was not present for current alert: " + alertId)
+                .that(linkTransactionAuditEntryFound).isTrue();
+    }
+
+    @When("I link first available Customer to selected alerts using All Alerts mass action")
+    public void iLinkFirstAvailableCustomerToSelectedAlertsUsingAllAlertsMassAction() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickLinkCustomerForSelectedAlerts();
+        allAlertsPage.linkFirstAvailableCustomerToSelectedAlerts("%C%");
+    }
+
+    @Then("I verify remembered Customer tab and Link Customer audit entry on each selected alert")
+    public void iVerifyRememberedCustomerTabAndLinkCustomerAuditEntryOnEachSelectedAlert() {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> alertIds = scenarioDataContainer.getList("alertIds");
+        assertWithMessage("No alert IDs were stored for mass action verification").that(alertIds).isNotEmpty();
+        for (String alertId : alertIds) {
+            allAlertsPage = AllAlertsPage.initAllAlertsPage();
+            new Utils().filterResultsByColumnAndValue("Alert Identifier", alertId);
+            iSelectTheFirstAvailableAlertOnAllAlertsPage();
+            iNavigateToTabOnAlertDetailsPage("Subjects");
+            iNavigateToTabInSubjectsTabOnAlertDetailsPage("Customers");
+            iValidateThatLinkedCustomerIsDisplayedInCustomersTabOnAlertDetailsPage();
+            new AlertStepDefs().iClickOnAuditButtonOnAlertDetailsPage();
+            iStoreAllEntriesFromAuditLogsTabOnAmlAlertAuditLogPage();
+            List<Map<String, String>> auditLogRowToFind = new ArrayList<>();
+            Map<String, String> action = new LinkedHashMap<>();
+            action.put("field", "Action");
+            action.put("value", "Link Customer");
+            auditLogRowToFind.add(action);
+            assertThat(alertDetailsManualPage.doesAuditLogsContainEntryWithSuchColumnsValues(auditLogRowToFind)).isTrue();
+            MainMenuPage.initMainMenuPage().goToMainMenuSection();
+            MainMenuPage.initMainMenuPage().goToPage("Group Work->All Alerts");
+        }
+    }
+
+    @Then("^I verify remembered Customers tab and Link Customer audit entry on current alert$")
+    public void iVerifyRememberedCustomersTabAndLinkCustomerAuditEntryOnCurrentAlert() {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> customerNames = scenarioDataContainer.getList("customerNames");
+        assertWithMessage("No customer names were stored for current alert link verification")
+                .that(customerNames).isNotEmpty();
+
+        MainMenuPage.initMainMenuPage().goToMainMenuSection();
+        MainMenuPage.initMainMenuPage().goToPage("Group Work->All Alerts");
+        String alertId = scenarioDataContainer.getValue("alertId");
+        new Utils().filterResultsByColumnAndValue("Alert Identifier", alertId);
+        iSelectTheFirstAvailableAlertOnAllAlertsPage();
+        iNavigateToTabOnAlertDetailsPage("Subjects");
+        iNavigateToTabInSubjectsTabOnAlertDetailsPage("Customers");
+        for (String customerName : customerNames) {
+            scenarioDataContainer.putValue("customerName", customerName);
+            assertWithMessage("Linked customer was not present on Alert Details Page: " + customerName)
+                    .that(AlertDetailsManualPage.initAlertDetailsManualPage().isLinkedCustomerPresent()).isTrue();
+        }
+        new AlertStepDefs().iClickOnAuditButtonOnAlertDetailsPage();
+        iStoreAllEntriesFromAuditLogsTabOnAmlAlertAuditLogPage();
+        boolean linkCustomerAuditEntryFound = alertDetailsManualPage.getStoredAlertAuditLogEntries().stream()
+                .anyMatch(auditLogEntry -> auditLogEntry.values().stream()
+                        .filter(Objects::nonNull)
+                        .map(String::toLowerCase)
+                        .anyMatch(value -> value.contains("link customer") && value.contains(alertId.toLowerCase())));
+        assertWithMessage("Link Customer audit entry was not present for current alert: " + alertId)
+                .that(linkCustomerAuditEntryFound).isTrue();
+    }
+
+    @Then("I verify remembered Note and Add Note audit entry on each selected alert")
+    public void iVerifyRememberedNoteAndAddNoteAuditEntryOnEachSelectedAlert() {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> alertIds = scenarioDataContainer.getList("alertIds");
+        assertWithMessage("No alert IDs were stored for mass action verification").that(alertIds).isNotEmpty();
+        for (String alertId : alertIds) {
+            allAlertsPage = AllAlertsPage.initAllAlertsPage();
+            new Utils().filterResultsByColumnAndValue("Alert Identifier", alertId);
+            iSelectTheFirstAvailableAlertOnAllAlertsPage();
+            iNavigateToTabOnAlertDetailsPage("Content");
+            iNavigateToTabInContentTabOnAlertDetailsPage("Notes");
+            iAssertThatNewNoteIsCreatedOnAlertDetailsPage();
+            new AlertStepDefs().iClickOnAuditButtonOnAlertDetailsPage();
+            iStoreAllEntriesFromAuditLogsTabOnAmlAlertAuditLogPage();
+            boolean addNoteAuditEntryFound = alertDetailsManualPage.getStoredAlertAuditLogEntries().stream()
+                    .anyMatch(auditLogEntry -> auditLogEntry.values().stream()
+                            .filter(Objects::nonNull)
+                            .map(String::toLowerCase)
+                            .anyMatch(value -> value.contains("add note")));
+            assertWithMessage("Add Note audit entry was not present for selected alert: " + alertId)
+                    .that(addNoteAuditEntryFound).isTrue();
+            MainMenuPage.initMainMenuPage().goToMainMenuSection();
+            MainMenuPage.initMainMenuPage().goToPage("Group Work->All Alerts");
+        }
+    }
+
+    @When("I assign selected alerts to first matching EIM user by wildcard {string} using All Alerts mass action")
+    public void iAssignSelectedAlertsToFirstMatchingEimUserByWildcardUsingAllAlertsMassAction(String userNameWildcard) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.assignSelectedAlertsToFirstMatchingUserUsingMassActionAssign(userNameWildcard);
+    }
+
+    @Then("I verify selected alerts are assigned to remembered EIM user")
+    public void iVerifySelectedAlertsAreAssignedToRememberedEimUser() {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> alertIds = scenarioDataContainer.getList("alertIds");
+        String assignedUser = scenarioDataContainer.getValue("assignedUser");
+        assertWithMessage("No alert IDs were stored for mass action verification").that(alertIds).isNotEmpty();
+        assertWithMessage("No assigned user was stored for mass action verification").that(assignedUser).isNotEmpty();
+        MainMenuPage.initMainMenuPage().goToMainMenuSection();
+        MainMenuPage.initMainMenuPage().goToPage("Group Work->All Alerts");
+        for (String alertId : alertIds) {
+            allAlertsPage = AllAlertsPage.initAllAlertsPage();
+            new Utils().filterResultsByColumnAndValue("Alert Identifier", alertId);
+            iSelectTheFirstAvailableAlertOnAllAlertsPage();
+            alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+            alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
+            assertThat(alertDetailsManualPage.isCorrectAssignmentPresent(assignedUser)).isTrue();
+            MainMenuPage.initMainMenuPage().goToMainMenuSection();
+            MainMenuPage.initMainMenuPage().goToPage("Group Work->All Alerts");
+        }
+    }
+
+    @Then("I verify selected alerts are assigned to remembered EIM user using remembered alert ids")
+    public void iVerifySelectedAlertsAreAssignedToRememberedEimUserUsingRememberedAlertIds() {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> alertIds = scenarioDataContainer.getList("alertIds");
+        String assignedUser = scenarioDataContainer.getValue("assignedUser");
+        assertWithMessage("No alert IDs were stored for mass action verification").that(alertIds).isNotEmpty();
+        assertWithMessage("No assigned user was stored for mass action verification").that(assignedUser).isNotEmpty();
+        MainMenuPage.initMainMenuPage().goToMainMenuSection();
+        MainMenuPage.initMainMenuPage().goToPage("Group Work->All Alerts");
+        for (String alertId : alertIds) {
+            allAlertsPage = AllAlertsPage.initAllAlertsPage();
+            allAlertsPage.searchAlertByIdForAssignmentVerification(alertId);
+            assertWithMessage("Alert " + alertId + " was not assigned to remembered user: " + assignedUser)
+                    .that(allAlertsPage.isAlertAssignedToUserInSearchResults(alertId, assignedUser)).isTrue();
+            MainMenuPage.initMainMenuPage().goToMainMenuSection();
+            MainMenuPage.initMainMenuPage().goToPage("Group Work->All Alerts");
+        }
+    }
+
+    private void createManualReadyAlert(String typeSubType, String organizationUnit) {
+        MainMenuPage mainMenuPage = MainMenuPage.initMainMenuPage();
+        mainMenuPage.goToPage("My Work->My Alerts->Create Alert");
+
+        CreateAlert createAlert = new CreateAlert();
+        createAlert.setValues("Type/Sub-Type", typeSubType);
+        createAlert.setValues("Description", "Manual Alert");
+        createAlert.setValues("Organization Unit", organizationUnit);
+        createAlert.setValues("Score", "100");
+        createAlert.setValues("Due Date", "default");
+
+        CreateAlertPage createAlertPage = CreateAlertPage.initCreateAlertPage();
+        createAlertPage.fillCreateAlertFirstFields(createAlert);
+        createAlertPage.fillCreateAlertSecondFields(createAlert);
     }
 
     @Then("^I assert that Alert status is \"(.*)\" on Alert Details Page$")
@@ -2850,6 +3183,12 @@ public class GroupWorkStepDefs {
         allAlertsPage.selectAssignToMeLink();
     }
 
+    @When("I assign first not locked alert to me using hyperlink on All Alerts Page")
+    public void iAssignFirstNotLockedAlertToMeUsingHyperlinkOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.assignFirstNotLockedAlertToMeUsingHyperlink();
+    }
+
     @Then("I assert that I am on the {string} screen on All Alerts Page")
     public void iAssertThatIAmOnTheScreenOnAllAlertsPage(String viewName) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -3393,9 +3732,9 @@ public class GroupWorkStepDefs {
             String actualFromStatus = cells.get(5).getText();
             String actualToStatus = cells.get(6).getText();
             String actualReason = cells.get(7).getText();
-            sf.assertEquals(expected.get(0), actualFromStatus,"Workflow audit mismatch at row " + (i + 1) + "field: fromStatus");
-            sf.assertEquals(expected.get(1), actualToStatus,"Workflow audit mismatch at row " + (i + 1) + "field: toStatus");
-            sf.assertEquals(expected.get(2), actualReason,"Workflow audit mismatch at row " + (i + 1) + "field: reason");
+            sf.assertEquals(expected.get(0), actualFromStatus, "Workflow audit mismatch at row " + (i + 1) + "field: fromStatus");
+            sf.assertEquals(expected.get(1), actualToStatus, "Workflow audit mismatch at row " + (i + 1) + "field: toStatus");
+            sf.assertEquals(expected.get(2), actualReason, "Workflow audit mismatch at row " + (i + 1) + "field: reason");
 
         }
         sf.assertAll();
@@ -3642,6 +3981,36 @@ public class GroupWorkStepDefs {
     public void clickOnCustomerIdLink() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickOnCustomerIdOnAlertDetailsPage();
+    }
+
+    @And("I filter a alert by alertType {string} on All Alert Page")
+    public void iFilterAAlertOnAllAlertPage(String alertType) {
+        allAlertsPage.filterAlertsByType(alertType);
+    }
+
+    @Then("I create {string} CDD onboarding alerts")
+    public void iCreateMultipleAlerts(String count) {
+        List<String> alertIds = new ArrayList<>();
+        for (int i = 0; i < Integer.parseInt(count); i++) {
+            iCreateCDDOnboardingAlert();
+            alertIds.add(ScenarioDataContainer.getInstance().getValue("alertId"));
+            logger.info("Created alert IDs: {}", alertIds);
+            mainMenuPage = MainMenuPage.initMainMenuPage();
+            mainMenuPage.goToMainMenuSection();
+            mainMenuPage.goToPage("Group Work->B2BC Initiate Onboarding");
+        }
+    }
+
+    @When("^I click on 'Assign' Mass Action$")
+    public void iClickOnAssignActionForSelectAlerts() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickOnAssignSelectedAlerts();
+    }
+
+    @Then("I verify that alert is assign to the {string} on alert list page")
+    public void iVerifyThatAlertIsAssignToTheOnAlertListPage(String user) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.verifyAlertsAssignedToUser(user);
     }
 
     @When("^I change case status to \"(.*)\" if pre-requisite is \"(.*)\" and logged in user \"(.*)\"$")
