@@ -1017,4 +1017,9 @@ public class Utils extends BasePage<Utils> {
             dropdown.selectByVisibleText(value);
         }
     }
+
+    public void clickUsingActionsForElement(WebElement element) {
+        Actions actions = new Actions(driver);
+        actions.moveToElement(element).click().build().perform();
+    }
 }
