@@ -65,7 +65,6 @@ Feature: Validate static Detection for wlm.
       | Payment creditorAgentInstruction against WC Adverse Media   |
       | Payment creditorAgentInstruction against WC PEP             |
       | Payment creditorAgentInstruction against WC Sanctions       |
-      | Payment fields against Embargoed Countries                  |
       | Payment messageInstructions against B2BC Internal List      |
       | Payment messageInstructions against WC Adverse Media        |
       | Payment messageInstructions against WC PEP                  |

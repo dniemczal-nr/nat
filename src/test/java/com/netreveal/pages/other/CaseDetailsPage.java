@@ -570,6 +570,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Activity Appears to be Not Unusual')]")
     private WebElement activityNotUnsualKeyActionButton;
 
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Closed')]")
+    private WebElement closedKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Reopen')]")
+    private WebElement reopenRtmKeyActionButton;
+
     @FindBy(xpath = "//span[contains(@class,'AssignedTo') and contains(@class,'Right')]")
     private WebElement assignedToUserRTM;
 
@@ -2195,6 +2201,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 break;
             case "Activity Appears to be Not Unusual":
                 keyAction(activityNotUnsualKeyActionButton);
+                break;
+            case "Closed":
+                keyAction(closedKeyActionButton);
+                break;
+            case "Reopen":
+                keyAction(reopenRtmKeyActionButton);
                 break;
             default:
                 System.out.println("Action not found");
