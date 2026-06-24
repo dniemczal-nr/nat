@@ -338,6 +338,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'LinkTransactionToAlert')]/img")
     private WebElement linkAnotherTransactionToAlertButton;
 
+    @FindBy(xpath = "//span[contains(@id,'LinkTransactionsToCurrentAlert')]/img")
+    private WebElement linkTransactionsToCurrentAlertButton;
+
     @FindBy(xpath = "(//input[contains(@id,'TransactionsSearch')])[1]")
     private WebElement searchTransactionId;
 
@@ -2103,6 +2106,42 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         chooseFirstCheckbox();
         getFirstTransactionId();
         waits.waitForElementToBeClickableAndClick(linkTransactionToCurrentAlertIcon);
+    }
+
+    public void linkTransactionsToCurrentAlertUsingWildcardAndDate(String wildcardSearch, String transactionDateBetween,
+                                                                   int transactionCount) {
+        if (transactionCount < 1) {
+            throw new IllegalArgumentException("Transaction count must be greater than zero: " + transactionCount);
+        }
+        waits.waitForElementToBeClickableAndClick(linkTransactionToCurrentAlertIcon);
+        waits.waitForElementVisibility(noRecordsFoundLabel);
+        searchTransactionId.clear();
+        searchTransactionId.sendKeys(wildcardSearch);
+        fillTransactionDateBetweenIfPresent(transactionDateBetween);
+        clickTxnSubmitButton();
+        selectAvailableTransactionsAndRememberIds(transactionCount);
+        waits.waitForElementToBeClickableAndClick(linkTransactionToCurrentAlertIcon);
+    }
+
+    private void selectAvailableTransactionsAndRememberIds(int transactionCount) {
+        waits.waitForElementToBeClickable(firstCheckboxButton);
+        List<WebElement> transactionIds = driver.findElements(By.xpath("//td[contains(@class,'SOURCE_TXN_NUM')]/a"));
+        List<WebElement> transactionCheckboxes = driver.findElements(By.xpath("//td[contains(@class,'check')]"
+                + "/label[contains(@class,'checkbox')]"));
+
+        if (transactionIds.size() < transactionCount || transactionCheckboxes.size() < transactionCount) {
+            throw new NoSuchElementException("Expected at least " + transactionCount
+                    + " transactions available for current alert link, but found "
+                    + Math.min(transactionIds.size(), transactionCheckboxes.size()));
+        }
+
+        List<String> selectedTransactionIds = new ArrayList<>();
+        for (int i = 0; i < transactionCount; i++) {
+            selectedTransactionIds.add(transactionIds.get(i).getText().trim());
+            waits.waitForElementToBeClickableAndClick(transactionCheckboxes.get(i));
+        }
+        scenarioDataContainer.putList("transactionIds", selectedTransactionIds);
+        scenarioDataContainer.putValue("transactionId", selectedTransactionIds.get(0));
     }
 
     private void fillTransactionDateBetweenIfPresent(String transactionDateBetween) {

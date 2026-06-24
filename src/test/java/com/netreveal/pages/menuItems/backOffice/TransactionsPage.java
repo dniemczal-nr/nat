@@ -3,8 +3,12 @@ package com.netreveal.pages.menuItems.backOffice;
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
 
@@ -93,6 +97,27 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     public void selectFirstCheckbox() {
         waits.waitForElementToBeClickable(firstAvailableCheckbox);
         firstAvailableCheckbox.click();
+    }
+
+    public void selectAvailableTransactionCheckboxesAndRememberIds(int transactionCount) {
+        waits.waitForElementToBeClickable(firstAvailableCheckbox);
+        List<WebElement> transactionIds = driver.findElements(By.xpath("//td[contains(@class,'TXN_NUM')]/a"));
+        List<WebElement> transactionCheckboxes = driver.findElements(By.xpath("//td[contains(@class,'check')]/label"));
+
+        if (transactionIds.size() < transactionCount || transactionCheckboxes.size() < transactionCount) {
+            throw new NoSuchElementException("Expected at least " + transactionCount
+                    + " transactions available for current alert link mass action, but found "
+                    + Math.min(transactionIds.size(), transactionCheckboxes.size()));
+        }
+
+        List<String> selectedTransactionIds = new ArrayList<>();
+        for (int i = 0; i < transactionCount; i++) {
+            selectedTransactionIds.add(transactionIds.get(i).getText().trim());
+            waits.waitForElementToBeClickable(transactionCheckboxes.get(i));
+            transactionCheckboxes.get(i).click();
+        }
+        scenarioDataContainer.putList("transactionIds", selectedTransactionIds);
+        scenarioDataContainer.putValue("transactionId", selectedTransactionIds.get(0));
     }
 
     public void getFirstAvailableTransactionId() {
