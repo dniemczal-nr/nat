@@ -3644,4 +3644,61 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickOnCustomerIdOnAlertDetailsPage();
     }
 
+    @When("^I change case status to \"(.*)\" if pre-requisite is \"(.*)\" and logged in user \"(.*)\"$")
+    public void iChangeCaseStatusToAny(String toStatus, Boolean preReq, String loggedInUser) {
+        if (preReq) {
+            iChangeCaseStatusFromReadyToAnyStatusForRTM(toStatus, loggedInUser);
+        }
+    }
+
+    public void iChangeCaseStatusFromReadyToAnyStatusForRTM(String toStatus, String loggedInUser) {
+        Set<String> authorizedUsers = Set.of("test_b2bc_aml_m_01", "test_b2bc_aml_m_02", "test_b2bc_aml_co_01", "test_b2bc_aml_co_02");
+        if (!authorizedUsers.contains(loggedInUser)) {
+            stepDefs = new StepDefs();
+            stepDefs.iLogOut();
+            stepDefs.iLogIntoNetRevealAs("test_b2bc_aml_m_01");
+            stepDefs.iAmOnMainMenu();
+            stepDefs.iOpenMenuItem("Group Work->All Cases");
+            iAmSearchingAllTodayCases();
+        }
+        Utils utils = new Utils();
+        utils.filterCaseResultsByColumnAndValue("Status", "Ready");
+        iOpenTheFirstNonLockedCaseOnAllCasesPage("Ready");
+        String flow = getFlowForCaseStatus(toStatus);
+        String[] keyActions = flow.split("->");
+        CaseDetailsPage caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        for (String keyAction : keyActions) {
+            caseDetailsPage.selectRTMCaseKeyAction(keyAction);
+            reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
+        }
+        String actualStatus = caseDetailsPage.getCaseStatus();
+        if (!actualStatus.equalsIgnoreCase(toStatus)) {
+            throw new AssertionError("Case status did not change to " + toStatus + " . Current status: " + actualStatus);
+        }
+        caseDetailsPage.comeBackToAllCasesPage();
+        if (!authorizedUsers.contains(loggedInUser)) {
+            stepDefs = new StepDefs();
+            stepDefs.iLogOut();
+            stepDefs.iLogIntoNetRevealAs(loggedInUser);
+            stepDefs.iAmOnMainMenu();
+            stepDefs.iOpenMenuItem("Group Work->All Cases");
+            iAmSearchingAllTodayCases();
+        }
+        AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clearFiltersFromMatchingAlertsTable();
+    }
+
+    public String getFlowForCaseStatus(String toStatus) {
+        switch (toStatus) {
+            case "Transaction Review":
+                return "Review Case Information->Transaction Review";
+            case "Chief Compliance Officer Review":
+                return "Review Case Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review";
+            case "RFI Raised":
+                return "Review Case Information->Transaction Review->RFI Raised";
+            default:
+                throw new IllegalArgumentException("flow for case status: " + toStatus + " is not present");
+        }
+    }
 }
