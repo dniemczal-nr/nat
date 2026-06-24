@@ -3682,12 +3682,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void expandPeopleAndDatesIfCollapsed() {
-        Actions actions = new Actions(driver);
         JavascriptExecutor js = (JavascriptExecutor) driver;
         for (int i = 0; i < 3; i++) {
             try {
                 if (peopleAndDatesSection.getAttribute("class").contains("collapsed")) {
-                    actions.moveToElement(peopleAndDatesSection).click().build().perform();
+                    utils.clickUsingActionsForElement(peopleAndDatesSection);
                 }
                 waits.waitForElementVisibility(assignedToUserRTM, 5);
                 return;
