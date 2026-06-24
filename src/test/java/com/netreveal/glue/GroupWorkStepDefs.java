@@ -27,11 +27,8 @@ import org.testng.asserts.SoftAssert;
 import java.util.*;
 import java.util.stream.Collectors;
 
-
-
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
-
 
 public class GroupWorkStepDefs {
     private AlertDetailsManualPage alertDetailsManualPage;
@@ -3694,7 +3691,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("I fill the comment, reason and hit save on {string} and Comment screen if comment and Reason required {string}")
-    public void iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreenIfRequired(String isRequired,String toStatus) {
+    public void iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreenIfRequired(String isRequired, String toStatus) {
         ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
         if (isRequired.equals("true")) {
             reasonAndCommentPage.writeComment().submitWorkflow();
