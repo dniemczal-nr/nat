@@ -1,12 +1,9 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-764 -Dheadless=false
 
-
-
 @snb_apps_93
 @SSSMP1VUIO-1418
 @snb_apps_93_2.06.0
 @snb_apps_93_003
-@myalertsanity
 
 
 Feature: SSSMP1VUIO-1418-Ensure search criteria are added and mapped correctly for PreScreening Alerts
