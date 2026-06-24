@@ -11,7 +11,7 @@ Feature: Customers meeting details validation
 
   @TC-038
   Scenario Outline: Verify meeting details for customer
-    Given The "<customer_id>" is present in Customers table
+    Given The "<customer_id>" is present in Customers table ESCAPE
     Then I assert that "<customer_id>" has value "<value>" in column "<column>" in CUSTOMERS table
 
 
