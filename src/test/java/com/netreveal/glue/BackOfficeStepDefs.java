@@ -712,6 +712,18 @@ public class BackOfficeStepDefs {
         customersPage.clickLinkCustomerToCurrentAlertIcon();
     }
 
+    @When("^I select (\\d+) available Customer checkboxes on Customers Page for current alert link$")
+    public void iSelectAvailableCustomerCheckboxesOnCustomersPageForCurrentAlertLink(int customerCount) {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.selectAvailableCustomerCheckboxesAndRememberDetails(customerCount);
+    }
+
+    @When("^I link selected Customers to current Alert on Customers Page mass action$")
+    public void iLinkSelectedCustomersToCurrentAlertOnCustomersPageMassAction() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.clickLinkCustomerToCurrentAlertIcon();
+    }
+
     @When("^I get first Account Id on Accounts Page$")
     public void iGetFirstAccountIdOnAccountsPage() {
         accountsPage = AccountsPage.initAccountsPage();

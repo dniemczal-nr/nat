@@ -937,6 +937,65 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
     }
 
+    public void searchAlertByIdAcrossAllAssignmentStatuses(String alertId) {
+        waits.waitForElementVisibility(searchAlertId);
+        searchAlertId.clear();
+        searchAlertId.sendKeys(alertId);
+        waits.waitForElementToBeClickableAndClick(allRadioButton);
+        clickSearch();
+        resetResultView();
+    }
+
+    public void searchAlertByIdForAssignmentVerification(String alertId) {
+        waits.waitForProcessingToFinish(processingTable);
+        if (utils.isElementPresent(clearButton)) {
+            waits.waitForElementToBeClickableAndClick(clearButton);
+            waits.waitForProcessingToFinish(processingTable);
+        }
+        waits.waitForElementVisibility(searchAlertId);
+        searchAlertId.clear();
+        searchAlertId.sendKeys(alertId);
+        clickSearch();
+        resetResultView();
+    }
+
+    public boolean isAlertAssignedToUserInSearchResults(String alertId, String user) {
+        String rowXpath = "//tr[.//td[contains(@class,'ALERT_IDENTIFIER')]//*[normalize-space()="
+                + xpathLiteral(alertId) + "]]";
+        String assignedToXpath = rowXpath + "//td[contains(@class,'ASSIGNED_TO')]"
+                + "[contains(normalize-space(.), " + xpathLiteral(user) + ")]";
+        waits.waitForProcessingToFinish(processingTable);
+        return utils.isElementPresent(By.xpath(assignedToXpath));
+    }
+
+    private String xpathLiteral(String value) {
+        if (!value.contains("'")) {
+            return "'" + value + "'";
+        }
+        if (!value.contains("\"")) {
+            return "\"" + value + "\"";
+        }
+        return "concat('" + value.replace("'", "', \"'\", '") + "')";
+    }
+
+    public boolean isAlertIdentifierPresent(String alertId) {
+        String alertLinkXpath = "//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a"
+                + "[normalize-space()='" + alertId + "']";
+        waits.waitForProcessingToFinish(processingTable);
+        return utils.isElementPresent(By.xpath(alertLinkXpath));
+    }
+
+    public void selectAlertByIdentifier(String alertId) {
+        String alertLinkXpath = "//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a"
+                + "[normalize-space()='" + alertId + "']";
+        By alertLink = By.xpath(alertLinkXpath);
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementToBeClickable(alertLink, 10);
+        WebElement alert = driver.findElement(alertLink);
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", alert);
+        waits.waitForElementToBeClickableAndClick(alert);
+    }
+
     public void clickOnFirstAvailableAlert() {
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", firstClickAlert);
         waits.waitForElementToBeClickableAndClick(firstClickAlert);
