@@ -28,7 +28,7 @@ Feature: Verify Mass action workflow for EIM alert
 #      | VSAML-4757 | test_b2bc_aml_m_01 | 2          | Ready      | AML - Suspicious Activity B2BC | B2BC             |
 
   @Outline_EIMMassLinkTransaction
-  Scenario Outline: <Jira Id> Verify EIM B2BC RTM Alert | Link Transaction To Multiple Alerts (Mass Action)
+  Scenario Outline: <Jira Id> Verify EIM B2BC RTM Alert | Link Multiple Transactions To an Alerts (Mass Action)
     Given I log into NetReveal as "<user>"
     And I create <alertCount> manual EIM alerts in Ready status for "<typeSubType>" type and "<organizationUnit>" organization unit
     When I am on Main Menu
@@ -75,7 +75,7 @@ Feature: Verify Mass action workflow for EIM alert
       | VSAML-4755 | test_b2bc_aml_a_01 | 2          | Ready      | AML - Suspicious Activity B2BC | B2BC             |
 
   @Outline_EIMMassLinkCustomer
-  Scenario Outline: <Jira Id> Verify EIM B2BC RTM Alert | Link Customer To Multiple Alerts (Mass Action)
+  Scenario Outline: <Jira Id> Verify EIM B2BC RTM Alert | Link Multiple Customers To an Alerts (Mass Action)
     Given I log into NetReveal as "<user>"
     And I create <alertCount> manual EIM alerts in Ready status for "<typeSubType>" type and "<organizationUnit>" organization unit
     When I am on Main Menu
