@@ -17,7 +17,8 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     private static final String XPATH_MESSAGE_ID_FILTER = "//input[contains(@id,'_interactiveListTable_WLM_SelectedTransactions_MessageID_filterCell_0')]";
     private static final String XPATH_MESSAGE_ID_FILTER_ANY = "//input[contains(@id,'_MessageID_filterCell_0')]";
     private static final String XPATH_COLUMN_CHECKBOX_TEMPLATE = "//span[text()='%s']/preceding-sibling::input";
-    private static final String XPATH_COLUMN_LABEL_TEMPLATE = "//div[text()=\"%s\"]";
+    private static final String XPATH_COLUMN_LABEL_TEMPLATE =
+            "//div[contains(@class,'DataTables_sort_wrapper')][normalize-space(text())=\"%s\"]";
     private static final String XPATH_NO_OF_ALERTS_FIRST = "(//td[contains(@class,'NO_OF_ALERTS')]/a)[1]";
     private static final String XPATH_NO_OF_ALERTS_BY_INDEX = "(//td[contains(@class,'NO_OF_ALERTS')]/a)[%d]";
     private static final String XPATH_ALERT_IDENTIFIER_BY_INDEX = "(//td[contains(@class,'ALERT_IDENTIFIER')]/a)[%d]";
@@ -264,6 +265,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
             sectionToExpand.click();
         }
 
+        String appliedMessageId = null;
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
@@ -275,6 +277,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
                         String idToInsert = value.equals("remembered") ? resolveNumericMessageId() : value;
                         logger.info("[applyFiltersToTransactionWorklist] using Message Id = [{}]", idToInsert);
                         insertValueIntoVisibleMessageIdField(idToInsert);
+                        appliedMessageId = idToInsert;
                         break;
                     default:
                         utils.filterResultsByColumnAndValue(field, value);
@@ -286,7 +289,14 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         }
 
         long waitStart = System.currentTimeMillis();
-        waitForFilterResultsToAppear();
+        if (appliedMessageId != null) {
+            // Hardened wait: do not just wait for "some" row – wait until the grid has fully
+            // settled into its filtered state (every visible row carries the filtered Message Id),
+            // so the subsequent row-1 read cannot pick up a stale, pre-filter transaction.
+            waitForMessageIdFilterApplied(appliedMessageId);
+        } else {
+            waitForFilterResultsToAppear();
+        }
         logger.info("[applyFiltersToTransactionWorklist] Verified filter results appeared in {} ms",
                 System.currentTimeMillis() - waitStart);
 
@@ -404,6 +414,17 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         }
     }
 
+    private boolean isColumnVisibleWithWait(String column, int seconds) {
+        String columnPath = String.format(XPATH_COLUMN_LABEL_TEMPLATE, column);
+        try {
+            new WebDriverWait(driver, seconds)
+                    .until(ExpectedConditions.visibilityOfElementLocated(By.xpath(columnPath)));
+            return true;
+        } catch (TimeoutException e) {
+            return false;
+        }
+    }
+
     public void selectColumnToBeInvisible(String column) {
         WebDriverWait wait = new WebDriverWait(driver, 10);
         String checkboxPath = String.format(XPATH_COLUMN_CHECKBOX_TEMPLATE, column);
@@ -422,8 +443,8 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     public void selectColumnToBeVisible(String column) {
         final long startTime = System.currentTimeMillis();
 
-        // Quick exit if column already visible
-        if (isColumnVisible(column)) {
+        waits.waitForProcessingToFinishOptimized(processingTable, 1, 10);
+        if (isColumnVisibleWithWait(column, 5)) {
             logger.info("[selectColumnToBeVisible] Column '{}' already visible", column);
             return;
         }
@@ -898,6 +919,91 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
         logger.info("[waitForFilterResultsToAppear] Filter results verification completed in {} ms",
                 System.currentTimeMillis() - startTime);
+    }
+
+    private void waitForMessageIdFilterApplied(String expectedMessageId) {
+        final long startTime = System.currentTimeMillis();
+        final int maxWaitSeconds = 15;
+        logger.info("[waitForMessageIdFilterApplied] Waiting until all visible rows carry Message Id = [{}]",
+                expectedMessageId);
+
+        // Ensure any table processing overlay has cleared before inspecting the rows.
+        waits.waitForProcessingToFinishOptimized(processingTable, 1, maxWaitSeconds);
+
+        final String allTable = "SNB_WLM_TransactionWorklist_SelectedTransactions_interactiveListTable";
+        final String activeTable = "SNB_WLM_TransactionWorklist_SelectedActiveTransactions_interactiveListTable";
+        // The "Message Id" column is rendered with the TRANSACTION_GROUP_ID css class in both sections.
+        final String msgIdCellsXPath =
+                "//table[@id='" + allTable + "']//tbody/tr/td[contains(@class,'TRANSACTION_GROUP_ID')]"
+                        + " | //table[@id='" + activeTable + "']//tbody/tr/td[contains(@class,'TRANSACTION_GROUP_ID')]";
+
+        WebDriverWait wait = new WebDriverWait(driver, maxWaitSeconds, 250);
+        try {
+            wait.until(d -> {
+                try {
+                    List<WebElement> cells = d.findElements(By.xpath(msgIdCellsXPath));
+                    boolean sawDisplayedRow = false;
+                    for (WebElement cell : cells) {
+                        boolean displayed;
+                        try {
+                            displayed = cell.isDisplayed();
+                        } catch (StaleElementReferenceException se) {
+                            return false; // DOM is mutating – re-poll
+                        }
+                        if (!displayed) {
+                            continue; // ignore rows in a collapsed/hidden section
+                        }
+                        sawDisplayedRow = true;
+                        if (!expectedMessageId.equals(cell.getText().trim())) {
+                            return false; // a stale / non-matching row is still rendered
+                        }
+                    }
+                    // Success only when at least one row is shown AND every visible row matches.
+                    return sawDisplayedRow;
+                } catch (StaleElementReferenceException se) {
+                    return false;
+                }
+            });
+        } catch (TimeoutException e) {
+            String actual = collectVisibleMessageIds(msgIdCellsXPath);
+            throw new AssertionError(
+                    "Message Id filter did not settle within " + maxWaitSeconds + "s. Expected the grid to show only"
+                            + " rows with Message Id [" + expectedMessageId + "] but it showed: [" + actual + "]", e);
+        }
+
+        try {
+            Thread.sleep(200);
+        } catch (InterruptedException ie) {
+            Thread.currentThread().interrupt();
+        }
+        String afterSettle = collectVisibleMessageIds(msgIdCellsXPath);
+        for (String id : afterSettle.split(",\\s*")) {
+            if (!id.isEmpty() && !expectedMessageId.equals(id.trim())) {
+                throw new AssertionError(
+                        "Message Id filter state was not stable. Expected only [" + expectedMessageId
+                                + "] but grid showed: [" + afterSettle + "]");
+            }
+        }
+        logger.info("[waitForMessageIdFilterApplied] Filter settled and verified in {} ms",
+                System.currentTimeMillis() - startTime);
+    }
+
+    private String collectVisibleMessageIds(String msgIdCellsXPath) {
+        try {
+            List<WebElement> cells = driver.findElements(By.xpath(msgIdCellsXPath));
+            java.util.List<String> ids = new java.util.ArrayList<>();
+            for (WebElement cell : cells) {
+                try {
+                    if (cell.isDisplayed()) {
+                        ids.add(cell.getText().trim());
+                    }
+                } catch (Exception ignored) {
+                }
+            }
+            return String.join(", ", ids);
+        } catch (Exception e) {
+            return "<unavailable>";
+        }
     }
 
     public void verifyValueInColumnAndRow(String expectedValue, String columnName, int rowNumber, String sectionName) {
