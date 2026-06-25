@@ -4039,17 +4039,21 @@ public class GroupWorkStepDefs {
 
     @Then("I verify alert appears with correct Org Unit, Domain, Status")
     public void verifyAlertDetails(DataTable dataTable) {
+        SoftAssert softAssert = new SoftAssert();
         String alertId = ScenarioDataContainer.getInstance().getValue("alertId");
         Map<String, String> expected = dataTable.asMap(String.class, String.class);
         Map<String, String> actual =
                 allAlertsPage.getAlertRowDetails(alertId);
-        Assert.assertEquals(actual.get("organizationUnit").trim(),
+        softAssert.assertEquals(actual.get("organizationUnit").trim(),
                 expected.get("OrganizationUnit"));
-
-        Assert.assertEquals(actual.get("domain").trim(),
-                expected.get("TypeSubType").trim());
-
-        Assert.assertEquals(actual.get("status").trim(),
-                expected.get("Status").trim());
+        softAssert.assertEquals(
+                actual.get("domain").trim(),
+                expected.get("TypeSubType").trim(),
+                "Domain mismatch");
+        softAssert.assertEquals(
+                actual.get("status").trim(),
+                expected.get("Status").trim(),
+                "Status mismatch");
+        softAssert.assertAll();
     }
 }
