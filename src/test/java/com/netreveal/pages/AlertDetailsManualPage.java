@@ -990,9 +990,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Screening Alerts Clearing')]")
     private WebElement screeningAlertKeyAction;
 
-    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Transaction Review')]")
-    private WebElement transactionReviewKeyAction;
-
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'2nd Level Review Required')]")
     private WebElement secondLevelReviewRequiredKeyActionButton;
 
@@ -3060,7 +3057,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 keyAction(screeningAlertKeyAction);
                 break;
             case "Transaction Review":
-                keyAction(transactionReviewKeyAction);
+                keyAction(transactionReviewKeyActionButton);
                 break;
             case "2nd Level Review Required":
                 keyAction(secondLevelReviewRequiredKeyActionButton);
