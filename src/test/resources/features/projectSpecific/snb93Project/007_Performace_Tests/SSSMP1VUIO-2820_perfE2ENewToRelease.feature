@@ -13,7 +13,7 @@ Feature: New To Release Workflow Action TC for Performance Testing
         When I log into NetReveal as "admin"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
-        And I execute New To Release workflow 100 times with:
+        And I execute New To Release workflow 10000 times with:
             | Alert Domain       | Alert Domain Investigator Group       | Alert Domain Supervisor Group       | dataSource |
             | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SarieMX    |
         Then I am logging out
