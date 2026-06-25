@@ -2156,14 +2156,16 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 }
             }
 
-            // Click the chosen alert
-            executor.executeScript("arguments[0].scrollIntoView(true);", alertLinkToClick);
-            waits.waitForElementToBeClickable(alertLinkToClick);
-            try {
-                alertLinkToClick.click();
-            } catch (Exception e) {
-                executor.executeScript("arguments[0].click();", alertLinkToClick);
-            }
+            // Click the chosen alert using a fresh By-locator built from the alertId.
+            // Do NOT use alertLinkToClick (the WebElement reference obtained during row scanning)
+            // because after the column-filter re-render the element may be stale, causing
+            // waitForElementToBeClickable(WebElement) to burn the full 10-second timeout
+            // retrying StaleElementReferenceExceptions before giving up.
+            By freshAlertLocator = By.xpath(
+                    "//td[contains(@class,'ALERT_IDENTIFIER')]//a[normalize-space()='" + alertId + "']");
+            executor.executeScript("arguments[0].scrollIntoView(true);",
+                    driver.findElement(freshAlertLocator));
+            waits.waitForElementToBeClickableAndClick(freshAlertLocator);
 
             if (!isAlertLockedAfterOpen()) {
                 return; // Successfully opened an unlocked alert
