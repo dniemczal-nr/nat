@@ -3745,4 +3745,47 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.verifyAlertsAssignedToUser(user);
     }
+
+    @Then("{string} menu visibility should be {string}")
+    public void menuVisibilityShouldBe(String menuItem, String visibility) {
+
+        mainMenuPage = MainMenuPage.initMainMenuPage();
+        boolean isPresent = mainMenuPage.isMenuVisible(menuItem);
+        if ("visible".equalsIgnoreCase(visibility)) {
+            Assert.assertTrue(isPresent,
+                    menuItem + " should be visible but is NOT");
+        } else {
+            Assert.assertFalse(isPresent,
+                    menuItem + " should NOT be visible but is");
+        }
+    }
+
+    @When("I search alert by stored Alert ID")
+    public void searchAlertByStoredId() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        String storedAlertId = ScenarioDataContainer.getInstance().getValue("alertId");
+        allAlertsPage.searchAlertById(storedAlertId);
+        String actualAlertId = allAlertsPage.returnFirstAlertId();
+        Assert.assertEquals(
+                actualAlertId,
+                storedAlertId,
+                "Alert ID mismatch! Expected vs Actual do not match"
+        );
+    }
+
+    @Then("I verify alert appears with correct Org Unit, Domain, Status")
+    public void verifyAlertDetails(DataTable dataTable) {
+        String alertId = ScenarioDataContainer.getInstance().getValue("alertId");
+        Map<String, String> expected = dataTable.asMap(String.class, String.class);
+        Map<String, String> actual =
+                allAlertsPage.getAlertRowDetails(alertId);
+        Assert.assertEquals(actual.get("organizationUnit").trim(),
+                expected.get("OrganizationUnit"));
+
+        Assert.assertEquals(actual.get("domain").trim(),
+                expected.get("TypeSubType").trim());
+
+        Assert.assertEquals(actual.get("status").trim(),
+                expected.get("Status").trim());
+    }
 }

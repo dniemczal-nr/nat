@@ -19,6 +19,7 @@ import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
@@ -1825,4 +1826,23 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         alertTypeFilter.sendKeys(alertType);
         alertTypeFilter.sendKeys(Keys.ENTER);
     }
+
+    public void searchAlertById(String alertId) {
+        waits.waitForElementVisibility(searchAlertId);
+        searchAlertId.clear();
+        searchAlertId.sendKeys(alertId);
+        clickSearch();
+    }
+
+    public Map<String, String> getAlertRowDetails(String alertId) {
+        WebElement row = driver.findElement(By.xpath("//tr[.//td[contains(@class,'ALERT_IDENTIFIER')]//a[contains(text(), '" + alertId + "')]]"));
+        Map<String, String> rowData = new HashMap<>();
+        rowData.put("domain", row.findElement(By.xpath(".//td[contains(@class, 'DOMAIN_CODE')]")).getText());
+        rowData.put("organizationUnit",  row.findElement(By.xpath(".//td[contains(@class, 'ORGUNIT')]")).getText());
+        rowData.put("status",  row.findElement(By.xpath(".//td[contains(@class, ' STATUS')]")).getText());
+        return rowData;
+    }
+
+
+
 }
