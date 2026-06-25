@@ -4009,4 +4009,45 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.verifyAlertsAssignedToUser(user);
     }
+
+    @When("^I change case status to \"(.*)\" if pre-requisite is \"(.*)\" and logged in user \"(.*)\"$")
+    public void iChangeCaseStatusToIfPreRequisiteIsAndLoggedInUser(String toStatus, Boolean preReq, String loggedInUser) {
+        if (preReq) {
+            Set<String> authorizedUsers = Set.of("test_b2bc_aml_m_01", "test_b2bc_aml_m_02", "test_b2bc_aml_co_01", "test_b2bc_aml_co_02");
+            if (!authorizedUsers.contains(loggedInUser)) {
+                stepDefs = new StepDefs();
+                stepDefs.iLogOut();
+                stepDefs.iLogIntoNetRevealAs("test_b2bc_aml_m_01");
+                stepDefs.iAmOnMainMenu();
+                stepDefs.iOpenMenuItem("Group Work->All Cases");
+                iAmSearchingAllTodayCases();
+            }
+            Utils utils = new Utils();
+            utils.filterCaseResultsByColumnAndValue("Status", "Ready");
+            iOpenTheFirstNonLockedCaseOnAllCasesPage("Ready");
+            CaseDetailsPage caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+            String flow = caseDetailsPage.getFlowForCaseStatus(toStatus);
+            String[] keyActions = flow.split("->");
+            ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+            for (String keyAction : keyActions) {
+                caseDetailsPage.selectRTMCaseKeyAction(keyAction);
+                reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
+            }
+            String actualStatus = caseDetailsPage.getCaseStatus();
+            if (!actualStatus.equalsIgnoreCase(toStatus)) {
+                throw new AssertionError("Case status did not change to " + toStatus + " . Current status: " + actualStatus);
+            }
+            caseDetailsPage.comeBackToAllCasesPage();
+            if (!authorizedUsers.contains(loggedInUser)) {
+                stepDefs = new StepDefs();
+                stepDefs.iLogOut();
+                stepDefs.iLogIntoNetRevealAs(loggedInUser);
+                stepDefs.iAmOnMainMenu();
+                stepDefs.iOpenMenuItem("Group Work->All Cases");
+                iAmSearchingAllTodayCases();
+            }
+            AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
+            allAlertsPage.clearFiltersFromMatchingAlertsTable();
+        }
+    }
 }
