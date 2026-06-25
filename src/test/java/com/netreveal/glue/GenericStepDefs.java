@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.*;
 import com.netreveal.support.glue.Generic;
 import io.cucumber.datatable.DataTable;
@@ -2634,5 +2635,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         Actions action = new Actions(driver);
         action.doubleClick(driver.findElement(By.id(elementId))).perform();
         iWaitForProcessingEnd();
+    }
+
+    @When("^I click back button present on the Page$")
+    public void iClickBackButtonPresentOnThePage() {
+        CommonNetRevealPage commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.clickBackButton();
     }
 }
