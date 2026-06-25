@@ -1,6 +1,5 @@
 #mvn clean verify -Dcucumber.filter.tags=@REYL_CDD -Dbrowser=chrome -Dapplication.environment=QA3 -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 @REYL_CDD
-@ISPREYLGEP-XX
 @REYL-CDD-RISK-FACTORS
 @REYL-CDD-RISK-FACTORS-BATCH
 Feature: 11 CDD - XX - Risk factor scenarios (REYL)
@@ -30,7 +29,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   # SCENARIO 1 – BAD NEWS RISK (7.8.1)
   ###########################################################################
 
-  @TC-BAD-NEWS
+  @TC-096
+  @ISPREYLGEP-46
   Scenario: Bad News risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
@@ -46,7 +46,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   # SCENARIO 2 – BUSINESS RELATIONS RISK (7.8.2)
   ###########################################################################
 
-  @TC-BUSINESS-RELATIONS
+  @TC-097
+  @ISPREYLGEP-47
   Scenario: Business relations with main customers and providers risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
@@ -66,7 +67,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   # SCENARIO 3 – CLASS OF BENEFICIARIES RISK (7.8.3)
   ###########################################################################
 
-  @TC-CLASS-OF-BENEFICIARIES
+  @TC-098
+  @ISPREYLGEP-48
   Scenario: Class of beneficiaries risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
@@ -86,7 +88,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   # SCENARIO 4 – MAIN PLACE OF BUSINESS RISK (7.8.4)
   ###########################################################################
 
-  @TC-MAIN-PLACE-OF-BUSINESS
+  @TC-099
+  @ISPREYLGEP-49
   Scenario: Main place of Business risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
@@ -106,7 +109,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   # SCENARIO 5 – PEP SELF DECLARATION RISK (7.8.5)
   ###########################################################################
 
-  @TC-PEP-SELF_DECLARATION
+  @TC-100
+  @ISPREYLGEP-50
   Scenario: PEP Self Declaration risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
@@ -140,7 +144,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   # SCENARIO 7 – RCA STATUS RISK (7.8.7)
   ###########################################################################
 
-  @TC-RCA-STATUS
+  @TC-131
+  @ISPREYLGEP-78
   Scenario: RCA Status risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
@@ -156,7 +161,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   # SCENARIO 8 – RELATIONSHIP NATURE RISK (7.8.8)
   ###########################################################################
 
-  @TC-RELATIONSHIP-NATURE
+  @TC-102
+  @ISPREYLGEP-52
   Scenario: Relationship Nature risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
@@ -176,7 +182,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   # SCENARIO 9 – RELATIONSHIP SCOPE (CDD1) RISK (7.8.9)
   ###########################################################################
 
-  @TC-RELATIONSHIP-SCOPE
+  @TC-103
+  @ISPREYLGEP-53
   Scenario: Relationship Scope (CDD1) risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
@@ -196,7 +203,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   # SCENARIO 10 – RELEVANT LINKS RISK (7.8.10)
   ###########################################################################
 
-  @TC-RELEVANT-LINKS
+  @TC-104
+  @ISPREYLGEP-54
   Scenario: Relevant Links risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
@@ -216,7 +224,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   # SCENARIO 11 – SOURCE OF FUNDS RISK (7.8.11)
   ###########################################################################
 
-  @TC-SOURCE-OF-FUNDS
+  @TC-132
+  @ISPREYLGEP-79
   Scenario: Source Of Funds risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
@@ -236,7 +245,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   # SCENARIO 12 – SOURCE OF WEALTH RISK (7.8.12)
   ###########################################################################
 
-  @TC-SOURCE-OF-WEALTH
+  @TC-105
+  @ISPREYLGEP-55
   Scenario: Source Of Wealth risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
@@ -256,7 +266,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   # SCENARIO 13 – MARKET SENSITIVE INFORMATION RISK (7.8.13)
   ###########################################################################
 
-  @TC-MARKET-SENSITIVE-INFO
+  @TC-106
+  @ISPREYLGEP-56
   Scenario: Market sensitive Information risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
@@ -290,7 +301,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   # SCENARIO 15 – NUMBER OF SAFE-DEPOSIT BOXES RISK (7.8.15)
   ###########################################################################
 
-  @TC-NO-SAFE-DEPOSIT-BOXES
+  @TC-108
+  @ISPREYLGEP-58
   Scenario: Number of safe-deposit boxes risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
@@ -310,7 +322,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   # SCENARIO 16 – COUNTRY OF INCORPORATION RISK (7.8.16)
   ###########################################################################
 
-  @TC-COUNTRY-OF-INCORPORATION
+  @TC-109
+  @ISPREYLGEP-59
   Scenario: Country of incorporation risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
@@ -324,7 +337,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   # SCENARIO 17 – COUNTRY OF ORIGIN RISK (7.8.17)
   ###########################################################################
 
-  @TC-COUNTRY-OF-ORIGIN
+  @TC-125
+  @ISPREYLGEP-76
   Scenario: Country of Origin risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
@@ -339,7 +353,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   # SCENARIO 18 – EMPLOYMENT STATUS RISK (7.8.18)
   ###########################################################################
 
-  @TC-EMPLOYMENT-STATUS
+  @TC-126
+  @ISPREYLGEP-77
   Scenario: Employment Status risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
@@ -377,7 +392,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   # SCENARIO 20 – LINKS TO HIGH-RISK SECTORS RISK (7.8.20)
   ###########################################################################
 
-  @TC-HIGH-RISK-SECTORS
+  @TC-111
+  @ISPREYLGEP-61
   Scenario: Links to high-risk sectors risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
@@ -397,7 +413,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   # SCENARIO 21 – NATIONALITY RISK (7.8.21)
   ###########################################################################
 
-  @TC-NATIONALITY
+  @TC-133
+  @ISPREYLGEP-80
   Scenario: Nationality risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
@@ -412,7 +429,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   # SCENARIO 22 – RESIDENCE RISK (7.8.22)
   ###########################################################################
 
-  @TC-RESIDENCE
+  @TC-134
+  @ISPREYLGEP-81
   Scenario: Residence risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
@@ -445,7 +463,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   # SCENARIO 24 – COMPANIES ISSUING BEARER SHARES RISK (7.8.24)
   ###########################################################################
 
-  @TC-BEARER-SHARES
+  @TC-113
+  @ISPREYLGEP-63
   Scenario: Companies issuing bearer shares risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
@@ -459,7 +478,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   # SCENARIO 25 – ARMAMENTS FLAG RISK (7.8.25)
   ###########################################################################
 
-  @TC-ARMAMENTS-FLAG
+  @TC-114
+  @ISPREYLGEP-64
   Scenario: Armaments Flag risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
@@ -493,7 +513,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   # SCENARIO 27 – CONTACT WITH CUSTOMER RISK (7.8.27)
   ###########################################################################
 
-  @TC-CONTACT-WITH-CUSTOMER
+  @TC-136
+  @ISPREYLGEP-83
   Scenario: Contact With Customer risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
@@ -509,7 +530,8 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   # SCENARIO 28 – LEGAL FORM RISK (7.8.28)
   ###########################################################################
 
-  @TC-LEGAL-FORM
+  @TC-115
+  @ISPREYLGEP-65
   Scenario: Legal Form risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
