@@ -8,10 +8,13 @@ import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -2106,14 +2109,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             return;
         }
 
-        // Keep track of alert IDs that appeared unlocked in the list but were actually
-        // locked when opened (race condition). This prevents re-clicking the same alert.
         Set<String> triedAlertIds = new HashSet<>();
         int lockRetryCounter = 0;
         final int maxLockRetries = 10;
 
         while (lockRetryCounter < maxLockRetries) {
-            // Scan table rows and find the first unlocked alert not yet tried
             List<WebElement> rows = driver.findElements(
                     By.xpath("//table[contains(@id,'AlertsSearchResults')]//tbody/tr[td]"));
 
@@ -2156,21 +2156,21 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 }
             }
 
-            // Click the chosen alert
-            executor.executeScript("arguments[0].scrollIntoView(true);", alertLinkToClick);
-            waits.waitForElementToBeClickable(alertLinkToClick);
-            try {
-                alertLinkToClick.click();
-            } catch (Exception e) {
-                executor.executeScript("arguments[0].click();", alertLinkToClick);
-            }
+            // Click the chosen alert using a fresh By-locator built from the alertId.
+            // Do NOT use alertLinkToClick (the WebElement reference obtained during row scanning)
+            // because after the column-filter re-render the element may be stale, causing
+            // waitForElementToBeClickable(WebElement) to burn the full 10-second timeout
+            // retrying StaleElementReferenceExceptions before giving up.
+            By freshAlertLocator = By.xpath(
+                    "//td[contains(@class,'ALERT_IDENTIFIER')]//a[normalize-space()='" + alertId + "']");
+            executor.executeScript("arguments[0].scrollIntoView(true);",
+                    driver.findElement(freshAlertLocator));
+            waits.waitForElementToBeClickableAndClick(freshAlertLocator);
 
-            // Check for entity-locked notification (race condition: alert locked between list scan and open)
-            if (!isEntityLockedNotificationPresent()) {
+            if (!isAlertLockedAfterOpen()) {
                 return; // Successfully opened an unlocked alert
             }
 
-            // Alert was locked — remember its ID and go back to try the next one
             log.warn("[selectFirstNotLockedCddAlert] Alert {} is locked after opening (attempt {}), trying next",
                     alertId, lockRetryCounter + 1);
             if (alertId != null) {
@@ -2181,6 +2181,32 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             lockRetryCounter++;
         }
         log.error("[selectFirstNotLockedCddAlert] Could not find an unlocked alert after {} attempts", maxLockRetries);
+    }
+
+    private boolean isAlertLockedAfterOpen() {
+        By lockNotification = By.xpath(
+                "//div[contains(@class,'notification warning')]//p[contains(text(),'locked')]"
+                + " | //div[contains(@class,'notification warning')]//p[contains(text(),'in use by other')]"
+                + " | //div[contains(@class,'ab-notification')]//p[contains(.,'CFG-80017')]");
+        By pageHeader = By.xpath("//h1");
+
+        // Temporarily disable implicit wait so WebDriverWait controls timing exclusively
+        driver.manage().timeouts().implicitlyWait(0, TimeUnit.SECONDS);
+        try {
+            new WebDriverWait(driver, 15).until(
+                    ExpectedConditions.or(
+                            ExpectedConditions.presenceOfElementLocated(lockNotification),
+                            ExpectedConditions.presenceOfElementLocated(pageHeader)));
+        } catch (TimeoutException ignored) {
+            // Neither appeared within 15 s — treat as not locked, let the test continue
+            log.warn("[isAlertLockedAfterOpen] Timed out waiting for lock notification or page header");
+        }
+        // IMPORTANT: check findElements while implicit wait is still 0 — otherwise
+        // driver.findElements() waits the full implicit-wait period (5 s) when the
+        // lock notification is absent, adding unnecessary delay on every normal open.
+        boolean locked = !driver.findElements(lockNotification).isEmpty();
+        driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
+        return locked;
     }
 
     public boolean assertThatFirstAlertStatus(String status) {
