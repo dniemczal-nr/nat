@@ -2200,10 +2200,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         } catch (TimeoutException ignored) {
             // Neither appeared within 15 s — treat as not locked, let the test continue
             log.warn("[isAlertLockedAfterOpen] Timed out waiting for lock notification or page header");
-        } finally {
-            driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
         }
-        return !driver.findElements(lockNotification).isEmpty();
+        // IMPORTANT: check findElements while implicit wait is still 0 — otherwise
+        // driver.findElements() waits the full implicit-wait period (5 s) when the
+        // lock notification is absent, adding unnecessary delay on every normal open.
+        boolean locked = !driver.findElements(lockNotification).isEmpty();
+        driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
+        return locked;
     }
 
     public boolean assertThatFirstAlertStatus(String status) {

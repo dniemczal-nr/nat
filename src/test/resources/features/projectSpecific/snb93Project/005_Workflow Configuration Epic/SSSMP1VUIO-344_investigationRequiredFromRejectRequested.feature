@@ -24,7 +24,6 @@ Feature: SSSMP1VUIO-344-Action Investigation Required change status from 'Reject
       | Status          | New        |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
       #MAKING ASSIGN ACTION ON ALERT
     And I select key action type: "Assign"
     And I see following values in dropdown field
