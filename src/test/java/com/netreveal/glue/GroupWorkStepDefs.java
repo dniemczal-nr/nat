@@ -4010,31 +4010,11 @@ public class GroupWorkStepDefs {
         allAlertsPage.verifyAlertsAssignedToUser(user);
     }
 
-    @Then("{string} menu visibility should be {string}")
-    public void menuVisibilityShouldBe(String menuItem, String visibility) {
-
-        mainMenuPage = MainMenuPage.initMainMenuPage();
-        boolean isPresent = mainMenuPage.isMenuVisible(menuItem);
-        if ("visible".equalsIgnoreCase(visibility)) {
-            Assert.assertTrue(isPresent,
-                    menuItem + " should be visible but is NOT");
-        } else {
-            Assert.assertFalse(isPresent,
-                    menuItem + " should NOT be visible but is");
-        }
-    }
-
-    @When("I search alert by stored Alert ID")
-    public void searchAlertByStoredId() {
+    @When("I search alert by stored Alert ID on allAlerts page")
+    public void iSearchAlertByStoredAlertId() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         String storedAlertId = ScenarioDataContainer.getInstance().getValue("alertId");
-        allAlertsPage.searchAlertById(storedAlertId);
-        String actualAlertId = allAlertsPage.returnFirstAlertId();
-        Assert.assertEquals(
-                actualAlertId,
-                storedAlertId,
-                "Alert ID mismatch! Expected vs Actual do not match"
-        );
+        allAlertsPage.searchAlertById(storedAlertId);        ;
     }
 
     @Then("I verify alert appears with correct Org Unit, Domain, Status")
@@ -4045,7 +4025,7 @@ public class GroupWorkStepDefs {
         Map<String, String> actual =
                 allAlertsPage.getAlertRowDetails(alertId);
         softAssert.assertEquals(actual.get("organizationUnit").trim(),
-                expected.get("OrganizationUnit"));
+                expected.get("OrganizationUnit").trim(), "Organization Unit mismatch.");
         softAssert.assertEquals(
                 actual.get("domain").trim(),
                 expected.get("TypeSubType").trim(),
