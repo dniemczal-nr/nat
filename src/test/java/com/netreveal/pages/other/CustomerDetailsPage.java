@@ -338,7 +338,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementToBeClickableAndClick(nextReviewDate);
         waits.waitForElementVisibility(nextReviewDatePopup);
         waits.waitForElementToBeClickableAndClick(nrDateOnPopup);
-        waits.waitForElementToBeClickable(todayDateButton);
+        waits.waitForElementToBeClickableAndClick(todayDateButton);
         waits.waitForElementVisibility(auditComment);
         auditComment.sendKeys("NRD is changed to current date");
         waits.waitForElementToBeClickableAndClick(nrdSubmit);
