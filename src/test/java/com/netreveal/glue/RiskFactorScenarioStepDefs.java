@@ -57,7 +57,7 @@ public class RiskFactorScenarioStepDefs {
             String query = String.format(
                     "SELECT CONTRIB.CONTRIBUTION AS CONTRIBUTION FROM CDD_CUSTOMER_SCORE_CONTRIB CONTRIB " +
                             "LEFT JOIN CDD_CUSTOMER_SCORE SCORE ON CONTRIB.SCORE_ID = SCORE.ID " +
-                            "WHERE CUSTOMER_ID = '%s' AND CHECK_NAME = '%s'",
+                            "WHERE CUSTOMER_ID = '%s' AND UPPER(CHECK_NAME) = UPPER('%s')",
                     customerId, riskFactorName);
 
             String actualContribution = db.executeSelectStatementAndGetSpecificColumn(query, "CONTRIBUTION");
@@ -154,7 +154,7 @@ public class RiskFactorScenarioStepDefs {
             String query = String.format(
                     "SELECT CONTRIB.CONTRIBUTION AS CONTRIBUTION FROM CDD_CUSTOMER_SCORE_CONTRIB CONTRIB " +
                             "LEFT JOIN CDD_CUSTOMER_SCORE SCORE ON CONTRIB.SCORE_ID = SCORE.ID " +
-                            "WHERE CUSTOMER_ID = '%s' AND CHECK_NAME = '%s'",
+                            "WHERE CUSTOMER_ID = '%s' AND UPPER(CHECK_NAME) = UPPER('%s')",
                     customerId, riskFactorName);
 
             String actualContribution = db.executeSelectStatementAndGetSpecificColumn(query, "CONTRIBUTION");
