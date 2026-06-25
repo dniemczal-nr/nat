@@ -60,16 +60,16 @@ Feature: Verify CDD Periodic Review alert workflow
     And I perform the different workflow action on cdd alert details page for the following status transition:
       | fromStatus                 | toStatus                  | commentReasonRequired | jiraId     |
       | AMLQ Validation Successful | Screening Alerts Clearing | false                 | VSAML-4955 |
-      | Screening Alerts Clearing  | Transaction Review        | false                 | jiraId     |
+      | Screening Alerts Clearing  | Transaction Review        | false                 | VSAML-4612 |
       | Transaction Review         | 2nd Level Review Required | false                 | VSAML-4605 |
-      | 2nd Level Review Required  | Transaction Review        | false                 | jiraId     |
+      | 2nd Level Review Required  | Transaction Review        | false                 | VSAML-4613 |
       | Transaction Review         | RFI Raised                | false                 | VSAML-4921 |
       | RFI Raised                 | Transaction Review        | false                 | VSAML-4922 |
-      | Transaction Review         | Pending Approval          | false                 | jiraId     |
-      | Pending Approval           | Transaction Review        | false                 | jiraId     |
-      | Transaction Review         | RFI Raised                | false                 | jiraId     |
-      | RFI Raised                 | 2nd Level Review Required | false                 | jiraId     |
-      | 2nd Level Review Required  | Transaction Review        | false                 | jiraId     |
+      | Transaction Review         | Pending Approval          | false                 | VSAML-4606 |
+      | Pending Approval           | Transaction Review        | false                 | VSAML-4614 |
+      | Transaction Review         | RFI Raised                | false                 | VSAML-4921 |
+      | RFI Raised                 | 2nd Level Review Required | false                 | VSAML-5002 |
+      | 2nd Level Review Required  | Transaction Review        | false                 | VSAML-4613 |
       | Transaction Review         | Pending Approval          | false                 | VSAML-4606 |
       | Pending Approval           | Closed                    | true                  | VSAML-4608 |
     And I click on Audit button on Alert Details Page
