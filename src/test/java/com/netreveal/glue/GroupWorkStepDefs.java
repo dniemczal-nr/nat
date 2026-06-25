@@ -4011,7 +4011,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I change case status to \"(.*)\" if pre-requisite is \"(.*)\" and logged in user \"(.*)\"$")
-    public void iChangeCaseStatusToAny(String toStatus, Boolean preReq, String loggedInUser) {
+    public void iChangeCaseStatusToAnyIfPrereq(String toStatus, Boolean preReq, String loggedInUser) {
         if (preReq) {
             Set<String> authorizedUsers = Set.of("test_b2bc_aml_m_01", "test_b2bc_aml_m_02", "test_b2bc_aml_co_01", "test_b2bc_aml_co_02");
             if (!authorizedUsers.contains(loggedInUser)) {
