@@ -2268,5 +2268,18 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void comeBackToAllCasesPage() {
         waits.waitForElementToBeClickableAndClick(backButton);
     }
+
+    public String getFlowForCaseStatus(String toStatus) {
+        switch (toStatus) {
+            case "Transaction Review":
+                return "Review Case Information->Transaction Review";
+            case "Chief Compliance Officer Review":
+                return "Review Case Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review";
+            case "RFI Raised":
+                return "Review Case Information->Transaction Review->RFI Raised";
+            default:
+                throw new IllegalArgumentException("flow for case status: " + toStatus + " is not present");
+        }
+    }
 }
 
