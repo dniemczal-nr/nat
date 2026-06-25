@@ -1,11 +1,11 @@
-#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-63 -Dheadless=false
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-2899 -Dheadless=false
 
 @snb_apps_93
 @snb_apps_93_2.6.0
 @snb_apps_93_003
-@SSSMP1VUIO-2745
+@SSSMP1VUIO-2899
 
-Feature: SSSMP1VUIO-2745-Verify BPS Alerts (status from New-to-Reject)
+Feature: SSSMP1VUIO-2899-MVP Create e2e NAT TC (status from New-to-Reject) for BPS message (SARIE-MX-BPS sequence) for alerts.
 
   Background:
     Given I open NetReveal Environment
