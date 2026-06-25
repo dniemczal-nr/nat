@@ -113,7 +113,6 @@ Feature: Verify single action case workflow for Retro TM
     Then I validate workflow action completion message is displayed
     When I click back button present on the Page
     And I validate on case details - case status is "<toStatus>", assigned to is "<assignedTo>", closed by is "<closedBy>"
-    And I validate Closed On timestamp in GMT if "false" is true
     When I click on Audit button on Case Details Page
     And I sort the case audit log by date in descending order
     Then I assert that below values are present on case audit log row "1" if "true"
