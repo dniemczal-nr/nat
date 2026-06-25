@@ -582,6 +582,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'SAR Not Required')]")
     private WebElement sarNotRequiredKeyActionButton;
 
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Create FinCEN Disclosure')]")
+    private WebElement createFincenDisclosureKeyActionButton;
+
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Closed')]")
     private WebElement closedKeyActionButton;
 
@@ -2232,6 +2235,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             case "SAR Not Required":
                 keyAction(sarNotRequiredKeyActionButton);
                 break;
+            case "Create FinCEN Disclosure":
+                keyAction(createFincenDisclosureKeyActionButton);
+                break;
             default:
                 System.out.println("Action not found");
                 break;
@@ -2277,6 +2283,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 return "Review Case Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review";
             case "RFI Raised":
                 return "Review Case Information->Transaction Review->RFI Raised";
+            case "SAR Required":
+                return "Review Case Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review->SAR Required";
             default:
                 throw new IllegalArgumentException("flow for case status: " + toStatus + " is not present");
         }
