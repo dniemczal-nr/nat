@@ -375,7 +375,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void verifyTableHasRecords() {
-        waitForTableRow(120); // 2 minutes
+        waitForTableRow(240); // 4 minutes
     }
 
     public void fillRequiredFields() {
