@@ -15,8 +15,10 @@ import org.openqa.selenium.support.ui.Select;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 //import java.util.Map;
@@ -2091,37 +2093,94 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void selectFirstNotLockedCddAlert() {
         driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
         JavascriptExecutor executor = (JavascriptExecutor) driver;
-        executor.executeScript("arguments[0].scrollIntoView(true);", firstAlert);
-        waits.waitForElementToBeClickable(firstAlert);
-        int maxPageTurns = 15;
-        int attempts = 0;
-        while (!utils.isElementPresent(firstNotLockedAlert) && attempts < maxPageTurns) {
-            waits.waitForElementToBeClickableAndClick(nextResultPage);
-            attempts++;
-        }
 
+        // Navigate to a page with at least one unlocked alert visible in the list
+        int pageTurns = 0;
+        final int maxPageTurns = 15;
+        while (!utils.isElementPresent(firstNotLockedAlert) && pageTurns < maxPageTurns) {
+            waits.waitForElementToBeClickableAndClick(nextResultPage);
+            pageTurns++;
+        }
         if (!utils.isElementPresent(firstNotLockedAlert)) {
+            log.error("[selectFirstNotLockedCddAlert] No unlocked alert found in the list after {} page turns", maxPageTurns);
             return;
         }
 
-        waits.waitForElementToBeClickable(firstNotLockedAlert);
-        try {
-            Thread.sleep(150);
-            String t1 = firstNotLockedAlert.getText();
-            Thread.sleep(150);
-            String t2 = firstNotLockedAlert.getText();
-            if (!t1.equals(t2)) {
-                waits.waitForElementToBeClickable(firstNotLockedAlert);
-            }
-        } catch (InterruptedException ignored) {
-            Thread.currentThread().interrupt();
-        }
+        // Keep track of alert IDs that appeared unlocked in the list but were actually
+        // locked when opened (race condition). This prevents re-clicking the same alert.
+        Set<String> triedAlertIds = new HashSet<>();
+        int lockRetryCounter = 0;
+        final int maxLockRetries = 10;
 
-        try {
-            firstNotLockedAlert.click();
-        } catch (Exception e) {
-            executor.executeScript("arguments[0].click();", firstNotLockedAlert);
+        while (lockRetryCounter < maxLockRetries) {
+            // Scan table rows and find the first unlocked alert not yet tried
+            List<WebElement> rows = driver.findElements(
+                    By.xpath("//table[contains(@id,'AlertsSearchResults')]//tbody/tr[td]"));
+
+            WebElement alertLinkToClick = null;
+            String alertId = null;
+
+            for (WebElement row : rows) {
+                // Skip rows with a lock icon
+                boolean locked = !row.findElements(
+                        By.xpath(".//td[contains(@class,'ROW_LOCK')]//img")).isEmpty();
+                if (locked) {
+                    continue;
+                }
+                List<WebElement> idLinks = row.findElements(
+                        By.xpath(".//td[contains(@class,'ALERT_IDENTIFIER')]//a"));
+                if (idLinks.isEmpty()) {
+                    continue;
+                }
+                String candidateId = idLinks.get(0).getText().trim();
+                if (triedAlertIds.contains(candidateId)) {
+                    log.info("[selectFirstNotLockedCddAlert] Skipping already-tried alert: {}", candidateId);
+                    continue;
+                }
+                alertLinkToClick = idLinks.get(0);
+                alertId = candidateId;
+                break;
+            }
+
+            if (alertLinkToClick == null) {
+                // All unlocked alerts on this page were already tried — go to next page
+                if (utils.isElementPresent(nextResultPage)) {
+                    log.info("[selectFirstNotLockedCddAlert] All candidates on page tried, going to next page");
+                    waits.waitForElementToBeClickableAndClick(nextResultPage);
+                    waits.waitForProcessingToFinish(processingTable);
+                    lockRetryCounter++;
+                    continue;
+                } else {
+                    log.error("[selectFirstNotLockedCddAlert] No untried unlocked alerts found after {} attempts", lockRetryCounter);
+                    return;
+                }
+            }
+
+            // Click the chosen alert
+            executor.executeScript("arguments[0].scrollIntoView(true);", alertLinkToClick);
+            waits.waitForElementToBeClickable(alertLinkToClick);
+            try {
+                alertLinkToClick.click();
+            } catch (Exception e) {
+                executor.executeScript("arguments[0].click();", alertLinkToClick);
+            }
+
+            // Check for entity-locked notification (race condition: alert locked between list scan and open)
+            if (!isEntityLockedNotificationPresent()) {
+                return; // Successfully opened an unlocked alert
+            }
+
+            // Alert was locked — remember its ID and go back to try the next one
+            log.warn("[selectFirstNotLockedCddAlert] Alert {} is locked after opening (attempt {}), trying next",
+                    alertId, lockRetryCounter + 1);
+            if (alertId != null) {
+                triedAlertIds.add(alertId);
+            }
+            clickBackButton();
+            waits.waitForProcessingToFinish(processingTable);
+            lockRetryCounter++;
         }
+        log.error("[selectFirstNotLockedCddAlert] Could not find an unlocked alert after {} attempts", maxLockRetries);
     }
 
     public boolean assertThatFirstAlertStatus(String status) {
