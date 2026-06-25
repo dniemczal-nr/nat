@@ -17,7 +17,8 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     private static final String XPATH_MESSAGE_ID_FILTER = "//input[contains(@id,'_interactiveListTable_WLM_SelectedTransactions_MessageID_filterCell_0')]";
     private static final String XPATH_MESSAGE_ID_FILTER_ANY = "//input[contains(@id,'_MessageID_filterCell_0')]";
     private static final String XPATH_COLUMN_CHECKBOX_TEMPLATE = "//span[text()='%s']/preceding-sibling::input";
-    private static final String XPATH_COLUMN_LABEL_TEMPLATE = "//div[text()=\"%s\"]";
+    private static final String XPATH_COLUMN_LABEL_TEMPLATE =
+            "//div[contains(@class,'DataTables_sort_wrapper')][normalize-space(text())=\"%s\"]";
     private static final String XPATH_NO_OF_ALERTS_FIRST = "(//td[contains(@class,'NO_OF_ALERTS')]/a)[1]";
     private static final String XPATH_NO_OF_ALERTS_BY_INDEX = "(//td[contains(@class,'NO_OF_ALERTS')]/a)[%d]";
     private static final String XPATH_ALERT_IDENTIFIER_BY_INDEX = "(//td[contains(@class,'ALERT_IDENTIFIER')]/a)[%d]";
@@ -264,6 +265,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
             sectionToExpand.click();
         }
 
+        String appliedMessageId = null;
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
@@ -275,6 +277,7 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
                         String idToInsert = value.equals("remembered") ? resolveNumericMessageId() : value;
                         logger.info("[applyFiltersToTransactionWorklist] using Message Id = [{}]", idToInsert);
                         insertValueIntoVisibleMessageIdField(idToInsert);
+                        appliedMessageId = idToInsert;
                         break;
                     default:
                         utils.filterResultsByColumnAndValue(field, value);
@@ -287,6 +290,9 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
 
         long waitStart = System.currentTimeMillis();
         waitForFilterResultsToAppear();
+        if (appliedMessageId != null) {
+            logger.info("[applyFiltersToTransactionWorklist] Message Id filter applied = [{}]", appliedMessageId);
+        }
         logger.info("[applyFiltersToTransactionWorklist] Verified filter results appeared in {} ms",
                 System.currentTimeMillis() - waitStart);
 
@@ -404,6 +410,17 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
         }
     }
 
+    private boolean isColumnVisibleWithWait(String column, int seconds) {
+        String columnPath = String.format(XPATH_COLUMN_LABEL_TEMPLATE, column);
+        try {
+            new WebDriverWait(driver, seconds)
+                    .until(ExpectedConditions.visibilityOfElementLocated(By.xpath(columnPath)));
+            return true;
+        } catch (TimeoutException e) {
+            return false;
+        }
+    }
+
     public void selectColumnToBeInvisible(String column) {
         WebDriverWait wait = new WebDriverWait(driver, 10);
         String checkboxPath = String.format(XPATH_COLUMN_CHECKBOX_TEMPLATE, column);
@@ -422,8 +439,8 @@ public class TransactionWorklistPage extends CommonNetRevealPage<TransactionWork
     public void selectColumnToBeVisible(String column) {
         final long startTime = System.currentTimeMillis();
 
-        // Quick exit if column already visible
-        if (isColumnVisible(column)) {
+        waits.waitForProcessingToFinishOptimized(processingTable, 1, 10);
+        if (isColumnVisibleWithWait(column, 5)) {
             logger.info("[selectColumnToBeVisible] Column '{}' already visible", column);
             return;
         }

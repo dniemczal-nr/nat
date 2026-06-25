@@ -34,6 +34,7 @@ public class GroupWorkStepDefs {
     private Utils utils;
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private TransactionWorklistPage transactionWorklistPage;
+    private TransactionSecondaryStatusPage transactionSecondaryStatusPage;
     private GenericStepDefs genericStepDefs;
 
     @When("I assign one of alerts to me on All Alerts screen")
@@ -2795,6 +2796,36 @@ public class GroupWorkStepDefs {
         TransactionWorklistPage transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         transactionWorklistPage.getFirstAvailableTransactionId();
     }
+
+    @When("^I search remembered transaction ID on Transaction Secondary Status Page$")
+    public void iSearchRememberedTransactionIdOnTransactionSecondaryStatusPage() {
+        transactionSecondaryStatusPage = TransactionSecondaryStatusPage.initTransactionSecondaryStatusPage();
+        transactionSecondaryStatusPage.searchByRememberedTransactionId();
+    }
+
+    @When("^I open first Active Transaction on Transaction Secondary Status Page$")
+    public void iOpenFirstActiveTransactionOnTransactionSecondaryStatusPage() {
+        transactionSecondaryStatusPage = TransactionSecondaryStatusPage.initTransactionSecondaryStatusPage();
+        transactionSecondaryStatusPage.openFirstAssociatedAlerts();
+    }
+
+    @Then("^I assert that remembered transaction secondary status is \"(.*)\" on Transaction Secondary Status Page$")
+    public void iAssertThatRememberedTransactionSecondaryStatusIsOnTransactionSecondaryStatusPage(String expectedStatus) {
+        transactionSecondaryStatusPage = TransactionSecondaryStatusPage.initTransactionSecondaryStatusPage();
+        assertWithMessage("Transaction secondary status for the remembered transaction did not match")
+                .that(transactionSecondaryStatusPage.isStatusPresentForRememberedTransaction(expectedStatus))
+                .isTrue();
+    }
+
+    @Then("^I assert that Transaction Secondary Status for Compliance and Payment Ops Domains is \"(.*)\" on Transaction Secondary Status Page$")
+    public void iAssertThatRememberedTransactionSecondaryStatusForCompliancePaymentOpsDomainsIsOnTransactionSecondaryStatusPage(String expectedStatus) {
+        transactionSecondaryStatusPage = TransactionSecondaryStatusPage.initTransactionSecondaryStatusPage();
+        assertWithMessage("Transaction secondary status (Compliance and Payment Ops Domains) "
+                + "for the remembered transaction did not match")
+                .that(transactionSecondaryStatusPage.isCompOpsStatusPresentForRememberedTransaction(expectedStatus))
+                .isTrue();
+    }
+
 
     @When("^I should see \"(.*)\" in the \"(.*)\" column$")
     public void iShouldSeeValueInColumn(String expectedValue, String columnName) {
