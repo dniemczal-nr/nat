@@ -75,3 +75,5 @@ config.ps1
 *_updated.xlsx
 sample_triage*.xlsx
 
+/chromedriver_automation.bat
+/chromedriver_automation.py
