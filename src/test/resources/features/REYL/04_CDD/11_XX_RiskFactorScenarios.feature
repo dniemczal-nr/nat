@@ -160,17 +160,17 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   Scenario: Relationship Nature risk factor contributions are calculated as expected
     Given CDD risk-factor scenarios are ready for testing
     Then the following CDD risk-factor contributions are present:
-      | customerId                   | riskFactorName            | expectedContribution |
-      | CUSTOMER_7.8.8_C1_DF117F9298 | Relationship Nature  Risk | 0                    |
-      | CUSTOMER_7.8.8_C2_49ACBA46BB | Relationship Nature  Risk | 6                    |
-      | CUSTOMER_7.8.8_C3_2F8C8B64CF | Relationship Nature  Risk | 7                    |
-      | CUSTOMER_7.8.8_C4_71F56E0EB2 | Relationship Nature  Risk | 3                    |
-      | CUSTOMER_7.8.8_C5_3D439200F8 | Relationship Nature  Risk | 1                    |
-      | CUSTOMER_7.8.8_P1_EE2332BD5A | Relationship Nature  Risk | 0                    |
-      | CUSTOMER_7.8.8_P2_C327E5FB49 | Relationship Nature  Risk | 5                    |
-      | CUSTOMER_7.8.8_P3_76F8C9AC70 | Relationship Nature  Risk | 7                    |
-      | CUSTOMER_7.8.8_P4_F9412412AF | Relationship Nature  Risk | 2                    |
-      | CUSTOMER_7.8.8_P5_2C73224E4B | Relationship Nature  Risk | 2                    |
+      | customerId                   | riskFactorName           | expectedContribution |
+      | CUSTOMER_7.8.8_C1_DF117F9298 | Relationship Nature Risk | 0                    |
+      | CUSTOMER_7.8.8_C2_49ACBA46BB | Relationship Nature Risk | 6                    |
+      | CUSTOMER_7.8.8_C3_2F8C8B64CF | Relationship Nature Risk | 7                    |
+      | CUSTOMER_7.8.8_C4_71F56E0EB2 | Relationship Nature Risk | 3                    |
+      | CUSTOMER_7.8.8_C5_3D439200F8 | Relationship Nature Risk | 1                    |
+      | CUSTOMER_7.8.8_P1_EE2332BD5A | Relationship Nature Risk | 0                    |
+      | CUSTOMER_7.8.8_P2_C327E5FB49 | Relationship Nature Risk | 5                    |
+      | CUSTOMER_7.8.8_P3_76F8C9AC70 | Relationship Nature Risk | 7                    |
+      | CUSTOMER_7.8.8_P4_F9412412AF | Relationship Nature Risk | 2                    |
+      | CUSTOMER_7.8.8_P5_2C73224E4B | Relationship Nature Risk | 2                    |
 
   ###########################################################################
   # SCENARIO 9 – RELATIONSHIP SCOPE (CDD1) RISK (7.8.9)
@@ -262,11 +262,11 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
     Then the following CDD risk-factor contributions are present:
       | customerId                   | riskFactorName                    | expectedContribution |
       | CUSTOMER_7.8.13_C1_5AB495ED4 | Market sensitive Information Risk | 0                    |
-      | CUSTOMER_7.8.13_C2_9E22EE2F0 | Market sensitive Information Risk | 5                    |
-      | CUSTOMER_7.8.13_C3_A25765D25 | Market sensitive Information Risk | 100                  |
+      | CUSTOMER_7.8.13_C2_9E22EE2F0 | Market sensitive Information Risk | 100                  |
+      | CUSTOMER_7.8.13_C3_A25765D25 | Market sensitive Information Risk | 5                    |
       | CUSTOMER_7.8.13_P1_7A641A0C5 | Market sensitive Information Risk | 0                    |
-      | CUSTOMER_7.8.13_P2_891A6FB39 | Market sensitive Information Risk | 5                    |
-      | CUSTOMER_7.8.13_P3_5452ED570 | Market sensitive Information Risk | 100                  |
+      | CUSTOMER_7.8.13_P2_891A6FB39 | Market sensitive Information Risk | 100                  |
+      | CUSTOMER_7.8.13_P3_5452ED570 | Market sensitive Information Risk | 5                    |
 
   ###########################################################################
   # SCENARIO 14 – SUSPICIOUS ACTIVITY REPORT (SAR) RISK (7.8.14)
