@@ -2109,14 +2109,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             return;
         }
 
-        // Keep track of alert IDs that appeared unlocked in the list but were actually
-        // locked when opened (race condition). This prevents re-clicking the same alert.
         Set<String> triedAlertIds = new HashSet<>();
         int lockRetryCounter = 0;
         final int maxLockRetries = 10;
 
         while (lockRetryCounter < maxLockRetries) {
-            // Scan table rows and find the first unlocked alert not yet tried
             List<WebElement> rows = driver.findElements(
                     By.xpath("//table[contains(@id,'AlertsSearchResults')]//tbody/tr[td]"));
 
@@ -2168,14 +2165,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 executor.executeScript("arguments[0].click();", alertLinkToClick);
             }
 
-            // Fast lock check: waits for EITHER the lock notification OR the alert details
-            // page header — whichever appears first. This avoids the 10+5s delay of
-            // isEntityLockedNotificationPresent() when the alert opens normally.
             if (!isAlertLockedAfterOpen()) {
                 return; // Successfully opened an unlocked alert
             }
 
-            // Alert was locked — remember its ID and go back to try the next one
             log.warn("[selectFirstNotLockedCddAlert] Alert {} is locked after opening (attempt {}), trying next",
                     alertId, lockRetryCounter + 1);
             if (alertId != null) {
@@ -2188,19 +2181,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         log.error("[selectFirstNotLockedCddAlert] Could not find an unlocked alert after {} attempts", maxLockRetries);
     }
 
-    /**
-     * Fast check whether the alert that was just opened is locked by another user.
-     * <p>
-     * Instead of using the slow {@code isEntityLockedNotificationPresent()} (which calls
-     * {@code waitForProcessingToFinish} — up to 10 s — and then an implicit-wait element
-     * probe — up to 5 s), this method races two conditions with a single WebDriverWait:
-     * <ul>
-     *   <li>Lock notification present → alert IS locked, returns {@code true}</li>
-     *   <li>Alert details page header present → page loaded normally, returns {@code false}</li>
-     * </ul>
-     * Because the page header always loads quickly, the happy path (no lock) returns almost
-     * immediately instead of burning 15-30 seconds.
-     */
     private boolean isAlertLockedAfterOpen() {
         By lockNotification = By.xpath(
                 "//div[contains(@class,'notification warning')]//p[contains(text(),'locked')]"
