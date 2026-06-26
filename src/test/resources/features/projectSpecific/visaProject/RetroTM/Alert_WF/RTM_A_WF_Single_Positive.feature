@@ -326,3 +326,28 @@ Feature: Verify single action workflow for Retro TM alert
       | Action       | Closed                   |
       | Performed By | B2BC AML Manager 01 Test |
       | Comment      | Test comment             |
+
+
+  @Outline_RtmSingleH
+  Scenario: VSAML-4711 Verify Retro Transaction Monitoring alert workflow from status "Linked Closed" to status "Case Linked"
+    Given I log into NetReveal as "test_b2bc_aml_m_01"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I filter case results by "Status" column with "Closed" value
+    And I filter case results by "Case Name" column with "CaseWithAlert" value
+    When I Open the first non locked case with status "Closed" on All Cases Page
+    Then I assert that first current linked alert has status "Linked Closed" on Case Details Page
+    When I select key action "Reopen" on 'AML - Suspicious Activity B2BC' Case Details Page
+    And I validate reason is not empty, fill the comment if mandatory and click on save button
+    Then I validate workflow action completion message is displayed
+    And I assert that first current linked alert has status "Case Linked" on Case Details Page
+    When I click on first current linked alert on case details page
+    Then I validate on alert details - alert status is "Case Linked", assigned to is "B2BC AML Manager 01 Test", closed by is ""
+    When I click on Audit button on Alert Details Page
+    And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
+    Then I assert that below values are present on alert audit log row "1" if "true"
+      | fieldName    | expectedValue            |
+      | From Status  | Linked Closed            |
+      | To Status    | Case Linked              |
+      | Action       | Reopen                   |
+      | Performed By | B2BC AML Manager 01 Test |

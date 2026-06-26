@@ -28,3 +28,34 @@ Feature: Verify negative scenarios for single action workflow for Retro TM alert
       | VSAML-4707 | test_b2bc_aml_a_01 | 2nd Level Review                | Transaction Review | AML - Suspicious Activity B2BC | B2BC             | false  |
       | VSAML-4114 | test_b2bc_aml_a_01 | Chief Compliance Officer Review | SAR Required       | AML - Suspicious Activity B2BC | B2BC             | true  |
       | VSAML-4117 | test_b2bc_aml_a_01 | Chief Compliance Officer Review | SAR Not Required   | AML - Suspicious Activity B2BC | B2BC             | false  |
+
+
+  @Outline_RtmSingleNegativeB
+  Scenario: VSAML-4092 Verify Alert Action Unlink should not be visible if Linked case is in closed status
+    Given I log into NetReveal as "test_b2bc_aml_m_01"
+    And I create a manual alert for RTM if "true"
+      | field             | value                          |
+      | Type/Sub-Type     | AML - Suspicious Activity B2BC |
+      | Description       | Manual Alert                   |
+      | Organization Unit | B2BC                           |
+      | Score             | 100                            |
+      | Due Date          | default                        |
+    When I select key action "Link to New Case" on 'AML - Suspicious Activity B2BC' Alert Details Page
+    And If "true" I select action on save as "Stay on this alert"
+    And I validate reason is not empty, fill the comment if mandatory and click on save button
+    And I create a new RTM case with following data if "true" and save:
+      | field             | value                          |
+      | Case Name Prefix  | CaseWithAlert                  |
+      | Type/Sub-Type     | AML - Suspicious Activity B2BC |
+      | Organization Unit | B2BC                           |
+      | Risk              | High                           |
+      | Case Reason       | Further Investigation on Case  |
+    Then I validate workflow action completion message is displayed
+    And I assert that Key Action "Unlink" is present on Alert Details Page
+    And I validate on alert details - alert status is "Case Linked", assigned to is "B2BC AML Manager 01 Test", closed by is ""
+    When I click on case name in alert details
+    Then I assert that Case status is "Ready" on Case Details Page
+    When I change opened case status to "Closed"
+    Then I assert that first current linked alert has status "Linked Closed" on Case Details Page
+    When I click on first current linked alert on case details page
+    Then I assert that Key Action "Unlink" is not present on Alert Details Page
