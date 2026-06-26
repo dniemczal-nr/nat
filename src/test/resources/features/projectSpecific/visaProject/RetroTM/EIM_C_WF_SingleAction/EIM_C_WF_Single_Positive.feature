@@ -101,7 +101,6 @@ Feature: Verify single action workflow for EIM case
     And I filter case results by "Status" column with "<caseStatus>" value
     And I Open the first non locked case with status "<caseStatus>" on All Cases Page
     And I navigate to "Subjects" tab on Case Details Page
-    And I navigate to "Customers" tab on Case Details Page
     And I link Customer To current Case by clicking person icon in Subjects tab on Case Details Page
     And I navigate to "Customers" Tab in Subjects Tab on Case Details Page
     Then I assert that remembered Customer is present on Case Details Page
