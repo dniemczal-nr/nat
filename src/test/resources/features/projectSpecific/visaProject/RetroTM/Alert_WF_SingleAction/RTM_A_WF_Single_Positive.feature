@@ -333,7 +333,6 @@ Feature: Verify single action workflow for Retro TM alert
     Given I log into NetReveal as "test_b2bc_aml_m_01"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
-    And I am searching for all cases created today
     And I filter case results by "Status" column with "Closed" value
     And I filter case results by "Case Name" column with "CaseWithAlert" value
     When I Open the first non locked case with status "Closed" on All Cases Page
