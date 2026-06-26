@@ -3508,6 +3508,17 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(firstUserFromList);
     }
 
+    public void searchForUserByWildcardAndRememberFirstMatch(String userWildcard) {
+        waits.waitForElementToBeClickableAndClick(searchEimUserInput);
+        searchEimUserInput.clear();
+        searchEimUserInput.sendKeys(userWildcard);
+        waits.waitForElementToBeClickableAndClick(searchEimUserButton);
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementVisibility(firstUserFromList);
+        scenarioDataContainer.putValue("assignedUser", firstUserFromList.getText().trim());
+        waits.waitForElementToBeClickableAndClick(firstUserFromList);
+    }
+
     public void searchForUserAndGroupToAssignTo(String user, String group) {
         waits.waitForElementToBeClickableAndClick(searchEimUserInput);
         searchEimUserInput.clear();

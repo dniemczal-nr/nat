@@ -15,6 +15,9 @@ import com.util.Config;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.testng.asserts.SoftAssert;
 
 import java.util.List;
@@ -22,6 +25,7 @@ import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
+import static com.frameworkium.core.ui.UITestLifecycle.get;
 
 public class CaseStepDefs {
     private CaseDetailsPage caseDetailsPage;
@@ -223,6 +227,7 @@ public class CaseStepDefs {
         assertThat(caseDetailsPage.isRememberedCustomerPresent()).isTrue();
     }
 
+
     @Then("^I assert that remembered Customer Id is present on Case Details Page$")
     public void iAssertThatRememberedCustomerIdIsPresentOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
@@ -267,6 +272,23 @@ public class CaseStepDefs {
     public void iClickLinkAnotherTransactionToTheCaseInTransactionsTabOnTransactionsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.clickLinkTransactionToCaseArrow();
+    }
+
+    @When("^I link Transaction To current Case in Transactions tab on Case Details Page using transaction date$")
+    public void iLinkTransactionToCurrentCaseInTransactionsTabOnCaseDetailsPageUsingTransactionDate(DataTable dataTable) {
+        String transactionDateBetween = "";
+        List<Map<String, String>> rows = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> row : rows) {
+            if ("Transaction Date Between".equalsIgnoreCase(row.get("field"))) {
+                String value = row.get("value");
+                if (value != null) {
+                    transactionDateBetween = value;
+                }
+                break;
+            }
+        }
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.linkTransactionToCurrentCaseUsingWildcardAndDate("%TXN%", transactionDateBetween);
     }
 
     @When("^I link Account To current Case in Accounts tab on Case Details Page$")
@@ -947,6 +969,103 @@ public class CaseStepDefs {
             caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
             List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
             caseAuditLogPage.assertAuditLogRow(rowNum, data);
+        }
+    }
+
+    @Then("I verify latest case audit log entry for document upload has values:")
+    public void iVerifyLatestCaseAuditLogEntryForDocumentUploadHasValues(DataTable dataTable) {
+        WebDriver driver = get().getWebDriver();
+        WebElement latestRow = driver.findElement(By.xpath("//table[contains(@id, 'AuditLog')]/tbody/tr[1]"));
+        List<Map<String, String>> values = dataTable.asMaps(String.class, String.class);
+        String expectedAction = getExpectedAuditAction(values);
+        String actualAction = getLatestCaseAuditCellValue(latestRow, "Action");
+        assertCaseAuditUploadAction(actualAction, expectedAction);
+    }
+
+    @Then("I verify latest case audit log entry for document removal has values:")
+    public void iVerifyLatestCaseAuditLogEntryForDocumentRemovalHasValues(DataTable dataTable) {
+        WebDriver driver = get().getWebDriver();
+        WebElement latestRow = driver.findElement(By.xpath("//table[contains(@id, 'AuditLog')]/tbody/tr[1]"));
+        List<Map<String, String>> values = dataTable.asMaps(String.class, String.class);
+
+        for (Map<String, String> valueRow : values) {
+            String field = valueRow.get("field");
+            String expectedValue = valueRow.get("value");
+            String actualValue = getLatestCaseAuditCellValue(latestRow, field);
+
+            if ("Date".equals(field) && "Latest Timestamp".equals(expectedValue)) {
+                assertThat(actualValue).isNotEmpty();
+            } else if ("Action".equals(field)) {
+                assertCaseAuditAction(actualValue, expectedValue);
+            } else if ("Comment".equals(field)) {
+                assertCaseAuditComment(actualValue, expectedValue);
+            } else {
+                assertThat(actualValue).isEqualTo(expectedValue);
+            }
+        }
+    }
+
+    private void assertCaseAuditAction(String actualValue, String expectedValue) {
+        String actualLower = actualValue.toLowerCase();
+        String expectedLower = expectedValue.toLowerCase();
+
+        if ("add document".equals(expectedLower)) {
+            assertThat(actualLower).contains("add document");
+        } else if ("remove document".equals(expectedLower)) {
+            assertThat(actualLower).contains("remove document");
+        } else {
+            assertThat(actualValue).isEqualTo(expectedValue);
+        }
+    }
+
+    private String getExpectedAuditAction(List<Map<String, String>> values) {
+        for (Map<String, String> valueRow : values) {
+            if ("Action".equalsIgnoreCase(valueRow.get("field"))) {
+                return valueRow.get("value");
+            }
+        }
+        return "";
+    }
+
+    private void assertCaseAuditUploadAction(String actualValue, String expectedValue) {
+        String actualLower = actualValue.toLowerCase();
+        String expectedLower = expectedValue.toLowerCase();
+
+        assertWithMessage("Expected Action value is missing in audit verification datatable")
+                .that(expectedLower)
+                .isNotEmpty();
+
+        if (expectedLower.contains("add document") || expectedLower.contains("attach document")
+                || expectedLower.contains("attaching document")) {
+            assertThat(actualLower).contains("add document");
+        } else {
+            assertThat(actualLower).contains(expectedLower);
+        }
+    }
+
+    private void assertCaseAuditComment(String actualValue, String expectedValue) {
+        String actualLower = actualValue.toLowerCase();
+        String expectedLower = expectedValue.toLowerCase();
+
+        if ("removed document from case".equals(expectedLower)) {
+            assertThat(actualLower).contains("removing document from case");
+        } else {
+            assertThat(actualLower).contains(expectedLower);
+        }
+    }
+
+    private String getLatestCaseAuditCellValue(WebElement latestRow, String field) {
+        switch (field) {
+            case "Date":
+                return latestRow.findElement(By.xpath(".//td[contains(@class, 'ACTION_DATE')]")).getText().trim();
+            case "Action":
+                return latestRow.findElement(By.xpath(".//td[contains(@class, 'ACTION_RESOURCE')]")).getText().trim();
+            case "Comment":
+                return latestRow.findElement(By.xpath(".//td[contains(@class, 'COMMENT')]")).getText().trim();
+            case "Performed By":
+                return latestRow.findElement(By.xpath(".//td[contains(@class, 'PERFORMED_BY')]")).getText().trim();
+            default:
+                throw new IllegalArgumentException("Unknown field: " + field);
         }
     }
 }

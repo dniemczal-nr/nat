@@ -1626,6 +1626,8 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isLinkedCustomerPresent()).isTrue();
     }
 
+
+
     @Then("I validate that linked Customer is not displayed in Customers Tab on Alert Details Page")
     public void iValidateThatLinkedCustomerIsNotDisplayedInCustomersTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -2098,6 +2100,15 @@ public class GroupWorkStepDefs {
     public void iAssertThatCaseStatusIsAssignedToOnCaseDetailsPage(String user) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isCaseAssignToUser(user)).isTrue();
+    }
+
+    @Then("I verify Assigned To field is populated with remembered selected user on Case Details Page")
+    public void iVerifyAssignedToFieldIsPopulatedWithRememberedSelectedUserOnCaseDetailsPage() {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        String assignedUser = scenarioDataContainer.getValue("assignedUser");
+        assertWithMessage("No assigned user was remembered from Search EIM User Page").that(assignedUser).isNotEmpty();
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isCaseAssignToUser(assignedUser)).isTrue();
     }
 
     @When("^I navigate to \"(.*)\" Tab in Content Tab on Case Details Page$")
@@ -3244,6 +3255,12 @@ public class GroupWorkStepDefs {
         if (assignedTo != null && !assignedTo.trim().isEmpty()) {
             iSearchAndSelectForUserInGroupOnTheSearchEimUserPage(user, group);
         }
+    }
+
+    @When("I search by wildcard {string} and select any matching user on Search EIM User Page")
+    public void iSearchByWildcardAndSelectAnyMatchingUserOnSearchEimUserPage(String userWildcard) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.searchForUserByWildcardAndRememberFirstMatch(userWildcard);
     }
 
     @When("I add and save comment on the Reason and Comment page")
