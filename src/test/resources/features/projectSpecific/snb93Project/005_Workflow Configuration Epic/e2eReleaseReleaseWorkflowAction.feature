@@ -18,6 +18,7 @@
   # 2291: MVP Create e2e NAT TC 2nd resp for SwiftMT msg (SWIFT-PE-IN-SNB sequence) for transactions with multiple alerts (Release + Release Use Case)
   # 2748: MVP Create e2e NAT TC (Release + Release Use Case) 2nd resp for Neo Indonesia  message (NEO_PAYMENT_HUB_NUSUK sequence) for transactions with multiple alerts
 
+@DomainSanity
 Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the same transaction
 
   Background:
@@ -35,7 +36,7 @@ Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the s
       | Status          | New        |
       | Date From       | 01/05/2009 |
       | Message ID      | remembered |
-    And I filter results by "Type/Sub-Type" column with "<1st Alert Domain>" value
+      | Type/Sub-Type   | <1st Alert Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     #MAKING ASSIGN ACTION ON ALERT
     When I select key action type: "Assign"
@@ -77,7 +78,7 @@ Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the s
       | Status          | New        |
       | Date From       | 01/05/2009 |
       | Message ID      | remembered |
-    And I filter results by "Type/Sub-Type" column with "<2nd Alert Domain>" value
+      | Type/Sub-Type   | <2nd Alert Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     #MAKING ASSIGN ACTION ON ALERT
     When I select key action type: "Assign"
@@ -151,7 +152,7 @@ Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the s
       | Status          | New        |
       | Date From       | 01/05/2009 |
       | Message ID      | remembered |
-    And I filter results by "Type/Sub-Type" column with "<1st Alert Domain>" value
+      | Type/Sub-Type   | <1st Alert Domain> |
     And I wait for end of the processing
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I clear the message queue "<2nd Response Queue>"
@@ -199,7 +200,7 @@ Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the s
       | Status          | New        |
       | Date From       | 01/05/2009 |
       | Message ID      | remembered |
-    And I filter results by "Type/Sub-Type" column with "<2nd Alert Domain>" value
+      | Type/Sub-Type   | <2nd Alert Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
    #MAKING ASSIGN ACTION ON ALERT
     And I select key action type: "Assign"

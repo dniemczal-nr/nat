@@ -7,6 +7,7 @@
  @SSSMP1VUIO-1115
  @snb_apps_93_005
 
+ @DomainSanity
  Feature: SSSMP1VUIO-1115 New action Release: From Release Requested to Released
 
    Background:
@@ -23,7 +24,7 @@
        | Active/Inactive | Active     |
        | Status          | New        |
        | Data Source     | SarieMX            |
-     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+       | Type/Sub-Type   | Payment Operations |
 #     And I filter results by "Data source" column with "SarieMX" value
      Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute Assign action
@@ -78,7 +79,7 @@
        | Active/Inactive | Active |
        | Status          | New    |
        | Data Source     | GenericTransaction |
-     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+       | Type/Sub-Type   | Payment Operations |
      And I filter results by "Realtime Message ID" column with "<realtimeMessageId>" value
      And I select the first not locked Wlm Alert on the All Alerts Page
     # MAKING ASSIGN ACTION ON ALERT

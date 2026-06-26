@@ -6,6 +6,7 @@
 @snb_apps_93_1.3.0
 @snb_apps_93_005
 
+@DomainSanity
 Feature: SSSMP1VUIO-990-Make sending email wizard screen as optional in all Request Information actions
 
   Background:
@@ -21,7 +22,7 @@ Feature: SSSMP1VUIO-990-Make sending email wizard screen as optional in all Requ
       | Alert ID        | %W%        |
       | Active/Inactive | Active     |
       | Status          | New        |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+      | Type/Sub-Type   | Payment Operations |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
   #Execute Assign action
@@ -60,7 +61,7 @@ Feature: SSSMP1VUIO-990-Make sending email wizard screen as optional in all Requ
       | Alert ID        | %W%        |
       | Active/Inactive | Active     |
       | Status          | New        |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+      | Type/Sub-Type   | Payment Operations |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
   #Execute Assign action
@@ -99,7 +100,7 @@ Feature: SSSMP1VUIO-990-Make sending email wizard screen as optional in all Requ
       | Alert ID        | %W%        |
       | Active/Inactive | Active     |
       | Status          | New        |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+      | Type/Sub-Type   | Payment Operations |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
   #Execute Assign action
@@ -147,7 +148,7 @@ Feature: SSSMP1VUIO-990-Make sending email wizard screen as optional in all Requ
       | Alert ID        | %W%        |
       | Active/Inactive | Active     |
       | Status          | New        |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+      | Type/Sub-Type   | Payment Operations |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
   #Execute Assign action
@@ -196,7 +197,7 @@ Feature: SSSMP1VUIO-990-Make sending email wizard screen as optional in all Requ
       | Alert ID        | %W%        |
       | Active/Inactive | Active     |
       | Status          | New        |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+      | Type/Sub-Type   | Payment Operations |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
   #Execute Assign action
@@ -245,7 +246,7 @@ Feature: SSSMP1VUIO-990-Make sending email wizard screen as optional in all Requ
       | Alert ID        | %W%        |
       | Active/Inactive | Active     |
       | Status          | New        |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+      | Type/Sub-Type   | Payment Operations |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
   #Execute Assign action

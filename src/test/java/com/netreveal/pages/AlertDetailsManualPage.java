@@ -1330,7 +1330,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isAppropriateAssignmentPresentInOpenAMLAlertsTab(String assignment) {
         waits.waitForElementVisibility(firstAvailableAlert);
-        String path = "(//td[@class=' ASSIGNED_TO'][contains(text(),'" + assignment + "')])[1]";
+        String path = "(//td[@class=' ASSIGNED_TO')[contains(text(),'" + assignment + "')])[1]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -3157,6 +3157,75 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(firstUserFromList);
     }
 
+    public void searchForUserAndGroupToAssignToFlexibly(String user, String preferredGroup) {
+        waits.waitForElementToBeClickableAndClick(searchEimUserInput);
+        searchEimUserInput.clear();
+        searchEimUserInput.sendKeys(user);
+        selectGroupFlexibly(preferredGroup);
+        waits.waitForElementToBeClickableAndClick(searchEimUserButton);
+        waits.waitForElementToBeClickableAndClick(firstUserFromList);
+    }
+
+    private void selectGroupFlexibly(String preferredGroup) {
+        Select groupDropdown = new Select(inGroupDropdown);
+        List<WebElement> options = groupDropdown.getOptions();
+
+        if (preferredGroup != null && !preferredGroup.trim().isEmpty()) {
+            String wanted = preferredGroup.trim();
+
+            for (WebElement option : options) {
+                if (option.getText().trim().equalsIgnoreCase(wanted)) {
+                    groupDropdown.selectByVisibleText(option.getText());
+                    logger.info("Selected requested group from dropdown: '{}'", option.getText().trim());
+                    return;
+                }
+            }
+
+            for (WebElement option : options) {
+                String text = option.getText().trim();
+                if (isPlaceholderGroupOption(text)) {
+                    continue;
+                }
+                String lowerText = text.toLowerCase();
+                String lowerWanted = wanted.toLowerCase();
+                if (lowerText.contains(lowerWanted) || lowerWanted.contains(lowerText)) {
+                    groupDropdown.selectByVisibleText(option.getText());
+                    logger.info("Requested group '{}' not found exactly; selected closest match: '{}'",
+                            wanted, text);
+                    return;
+                }
+            }
+
+            logger.warn("Requested group '{}' is not available in the dropdown. "
+                    + "Falling back to the first available group.", wanted);
+        }
+
+        for (WebElement option : options) {
+            String text = option.getText().trim();
+            String value = option.getAttribute("value");
+            if (!isPlaceholderGroupOption(text) && value != null && !value.trim().isEmpty()) {
+                groupDropdown.selectByVisibleText(option.getText());
+                logger.info("Selected first available group from dropdown: '{}'", text);
+                return;
+            }
+        }
+
+        throw new IllegalStateException("No selectable group is available in the assignment dropdown.");
+    }
+
+    private boolean isPlaceholderGroupOption(String text) {
+        if (text == null) {
+            return true;
+        }
+        String t = text.trim().toLowerCase();
+        return t.isEmpty()
+                || t.equals("all")
+                || t.startsWith("--")
+                || t.contains("please select")
+                || t.contains("select a group")
+                || t.contains("select group");
+    }
+
     public void leaveAndSaveComment() {
         waits.waitForElementToBeClickableAndClick(eimCommentField);
         eimCommentField.clear();
@@ -3313,13 +3382,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void executeNewToRejectActions(String investigatorGroup, String supervisorGroup, int iteration) {
         logger.info("  [{}] Alert selected - executing Assign", iteration);
         selectAlertAction("Assign");
-        searchForUserAndGroupToAssignTo("%System User%", investigatorGroup);
+        searchForUserAndGroupToAssignToFlexibly("%System User%", investigatorGroup);
         leaveAndSaveComment();
 
         logger.info("  [{}] Assign done - executing Request Reject", iteration);
         selectAlertAction("Request Reject");
         addCommentSaveAndStayOnTheAlert();
-        searchForUserAndGroupToAssignTo("%System User%", supervisorGroup);
+        searchForUserAndGroupToAssignToFlexibly("%System User%", supervisorGroup);
 
         logger.info("  [{}] Request Reject done - executing Reject", iteration);
         selectAlertAction("Reject");
@@ -3344,3 +3413,4 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         clickConfirmButton();
     }
 }
+

@@ -19,6 +19,7 @@
   #SNB 8: Workflow for Payment Operations SWIFT MT & SARIE MT (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Release Requested > Released)
   #SNB 9: Workflow for Payment Operations SWIFT MT & SARIE MT (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance No Response) > Release Requested > Released)
 
+@DomainSanity
 Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Released status
 
   Background:
@@ -41,7 +42,7 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
       | Alert ID                 | %W%           |
       | Unique Message Reference | SMT#1332#1356 |
       | Data Source              | <dataSource>  |
-    And I filter results by "Type/Sub-Type" column with "AML" value
+      | Type/Sub-Type            | AML           |
     And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute ASSIGN ACTION (New > Under Investigation)
@@ -103,7 +104,7 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
       | Alert ID                 | %W%           |
       | Unique Message Reference | SMT#1332#1356 |
       | Data Source              | <dataSource>  |
-    And I filter results by "Type/Sub-Type" column with "AML" value
+      | Type/Sub-Type            | AML           |
     And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute ASSIGN ACTION (New > Under Investigation)
@@ -192,7 +193,7 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
       | Alert ID                 | %W%           |
       | Unique Message Reference | SMT#1332#1356 |
       | Data Source              | <dataSource>  |
-    And I filter results by "Type/Sub-Type" column with "AML" value
+      | Type/Sub-Type            | AML           |
     And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute ASSIGN ACTION (New > Under Investigation)
@@ -281,7 +282,7 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
       | Alert ID                 | %W%           |
       | Unique Message Reference | SMT#1332#1356 |
       | Data Source              | <dataSource>  |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+      | Type/Sub-Type            | Payment Operations |
     And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
       #Execute ASSIGN ACTION (New > Under Investigation)
@@ -345,7 +346,7 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
       | Alert ID                 | %W%           |
       | Unique Message Reference | SMT#1332#1356 |
       | Data Source              | <dataSource>  |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+      | Type/Sub-Type            | Payment Operations |
     And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
         #Execute ASSIGN ACTION (New > Under Investigation)
@@ -434,7 +435,7 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
       | Alert ID                 | %W%           |
       | Unique Message Reference | SMT#1332#1356 |
       | Data Source              | <dataSource>  |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+      | Type/Sub-Type            | Payment Operations |
     And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute ASSIGN ACTION (New > Under Investigation)
@@ -523,7 +524,7 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
       | Alert ID                 | %W%           |
       | Unique Message Reference | SMT#1332#1356 |
       | Data Source              | <dataSource>  |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+      | Type/Sub-Type            | Payment Operations |
     And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute ASSIGN ACTION (New > Under Investigation)
@@ -611,7 +612,7 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
       | Alert ID                 | %W%           |
       | Unique Message Reference | SMT#1332#1356 |
       | Data Source              | <dataSource>  |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+      | Type/Sub-Type            | Payment Operations |
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
         #Execute ASSIGN ACTION (New > Under Investigation)
@@ -724,7 +725,7 @@ Feature: SSSMP1VUIO-1332_1356 Testing - Workflow - SWIFT MT & SARIE MT New to Re
       | Alert ID                 | %W%           |
       | Unique Message Reference | SMT#1332#1356 |
       | Data Source              | <dataSource>  |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+      | Type/Sub-Type            | Payment Operations |
     And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
         #Execute ASSIGN ACTION (New > Under Investigation)
