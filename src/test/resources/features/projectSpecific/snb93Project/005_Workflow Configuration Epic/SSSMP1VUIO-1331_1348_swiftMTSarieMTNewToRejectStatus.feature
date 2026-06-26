@@ -127,8 +127,9 @@ Feature: SSSMP1VUIO-1331_1348 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see only following values in dropdown field
-      | VALUE            | DROPDOWN FIELD NAME |
-      | Query Team Group | GROUP_ID            |
+      | VALUE                                         | DROPDOWN FIELD NAME |
+      | Query Team Group                              | GROUP_ID            |
+      | Payment Operations, AML, SSU Query Team Group | GROUP_ID            |
     And I search and select for "<username>" user in "Query Team Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Information Requested"
@@ -220,8 +221,9 @@ Feature: SSSMP1VUIO-1331_1348 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     Then I see only following values in dropdown field
-      | VALUE            | DROPDOWN FIELD NAME |
-      | Query Team Group | GROUP_ID            |
+      | VALUE                                         | DROPDOWN FIELD NAME |
+      | Query Team Group                              | GROUP_ID            |
+      | Payment Operations, AML, SSU Query Team Group | GROUP_ID            |
     When I search and select for "<username>" user in "Query Team Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Information Requested"
@@ -379,8 +381,9 @@ Feature: SSSMP1VUIO-1331_1348 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     Then I see only following values in dropdown field
-      | VALUE            | DROPDOWN FIELD NAME |
-      | Query Team Group | GROUP_ID            |
+      | VALUE                                         | DROPDOWN FIELD NAME |
+      | Query Team Group                              | GROUP_ID            |
+      | Payment Operations, AML, SSU Query Team Group | GROUP_ID            |
     When I search and select for "<username>" user in "Query Team Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Information Requested"
@@ -472,8 +475,9 @@ Feature: SSSMP1VUIO-1331_1348 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     Then I see only following values in dropdown field
-      | VALUE            | DROPDOWN FIELD NAME |
-      | Query Team Group | GROUP_ID            |
+      | VALUE                                         | DROPDOWN FIELD NAME |
+      | Query Team Group                              | GROUP_ID            |
+      | Payment Operations, AML, SSU Query Team Group | GROUP_ID            |
     When I search and select for "<username>" user in "Query Team Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Information Requested"
@@ -685,8 +689,9 @@ Feature: SSSMP1VUIO-1331_1348 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     Then I see only following values in dropdown field
-      | VALUE            | DROPDOWN FIELD NAME |
-      | Query Team Group | GROUP_ID            |
+      | VALUE                                         | DROPDOWN FIELD NAME |
+      | Query Team Group                              | GROUP_ID            |
+      | Payment Operations, AML, SSU Query Team Group | GROUP_ID            |
     When I search and select for "<username>" user in "Query Team Group" group on the Search EIM User Page
     And I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Information Requested"
@@ -806,8 +811,9 @@ Feature: SSSMP1VUIO-1331_1348 Testing - Workflow - SWIFT MT & SARIE MT New to Re
     And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     Then I see only following values in dropdown field
-      | VALUE            | DROPDOWN FIELD NAME |
-      | Query Team Group | GROUP_ID            |
+      | VALUE                                         | DROPDOWN FIELD NAME |
+      | Query Team Group                              | GROUP_ID            |
+      | Payment Operations, AML, SSU Query Team Group | GROUP_ID            |
     When I search and select for "<username>" user in "Query Team Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Information Requested"
