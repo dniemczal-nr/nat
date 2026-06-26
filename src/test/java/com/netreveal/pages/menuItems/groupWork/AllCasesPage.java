@@ -1,6 +1,7 @@
 package com.netreveal.pages.menuItems.groupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.pages.AllCases;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NotFoundException;
@@ -8,6 +9,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -181,6 +183,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     @FindBy(xpath = "//button[@data-handler='today']")
     private WebElement todayButton;
+
+    @FindBy(xpath = "//a[@title='Closed']")
+    private WebElement closedMassAction;
 
     public void openSupplementaryAttributesSection() {
         supplementaryAttributesLabel.click();
@@ -635,5 +640,29 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public void openFirstNotLockedCaseWithStatus(String status) {
         String path = "(//tr[.//td[contains(@class,'STATUS') and normalize-space(.)='" + status + "'] and .//td[contains(@class,'ROW_LOCK') and not(img)]]/td[contains(@class,'CASE_NAME')]/a)[1]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void selectMultipleNonLockedCaseCheckboxes(String noOfCases, String status) {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> caseNames = new ArrayList<>();
+        scenarioDataContainer.putList("rtmCaseNames", caseNames);
+        int numberOfCases = Integer.parseInt(noOfCases);
+        utils.waitForTableProcessingToFinish();
+        List<WebElement> allCheckboxes = driver.findElements(By.xpath("//tr[.//td[contains(@class,'STATUS') and normalize-space(.)='" + status + "'] and .//td[contains(@class,'ROW_LOCK') and not(img)]]/td[contains(@class,'CASE_NAME')]/preceding-sibling::td[input[@type='checkbox']]"));
+        if (allCheckboxes.size() < numberOfCases) {
+            throw new AssertionError("Not enough cases available in status '" + status + "'. Required: " + numberOfCases + ", but found: " + allCheckboxes.size());
+        }
+        for (int rowIndex = 1; rowIndex <= numberOfCases; rowIndex++) {
+            String checkboxXpath = "(//tr[.//td[contains(@class,'STATUS') and normalize-space(.)='" + status + "'] and .//td[contains(@class,'ROW_LOCK') and not(img)]]/td[contains(@class,'CASE_NAME')]/preceding-sibling::td[input[@type='checkbox']])[" + rowIndex + "]";
+            String caseNameXpath = "(//tr[.//td[contains(@class,'STATUS') and normalize-space(.)='" + status + "'] and .//td[contains(@class,'ROW_LOCK') and not(img)]]/td[contains(@class,'CASE_NAME')])[" + rowIndex + "]";
+            waits.waitForElementToBeClickableAndClick(By.xpath(checkboxXpath));
+            String caseName = driver.findElement(By.xpath(caseNameXpath)).getText();
+            caseNames.add(caseName);
+        }
+        System.out.println("rtmCaseNames content: " + scenarioDataContainer.getList("rtmCaseNames"));
+    }
+
+    public void iClickOnClosedMassAction() {
+        waits.waitForElementToBeClickableAndClick(closedMassAction);
     }
 }

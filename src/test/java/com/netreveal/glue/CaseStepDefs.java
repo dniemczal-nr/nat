@@ -896,6 +896,13 @@ public class CaseStepDefs {
         }
     }
 
+    @When("^I create \"(.*)\" manual cases for RTM")
+    public void iCreateManualCasesForRTM(String noOfCases, DataTable dataTable) {
+        for (int i = 0; i < Integer.parseInt(noOfCases); i++) {
+            iCreateManualCaseForRTM("true", dataTable);
+        }
+    }
+
     @When("I create a case from alert for RTM")
     public void iCreateCaseFromAlertForRTM(DataTable dataTable) {
         MainMenuPage mainMenuPage = MainMenuPage.initMainMenuPage();
