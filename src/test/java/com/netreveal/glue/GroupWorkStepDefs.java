@@ -7,7 +7,10 @@ import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.NetRevealDatabase;
+import com.netreveal.support.SvnClient;
 import com.netreveal.support.Utils;
+import com.util.Config;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -36,6 +39,8 @@ public class GroupWorkStepDefs {
     private TransactionWorklistPage transactionWorklistPage;
     private TransactionSecondaryStatusPage transactionSecondaryStatusPage;
     private GenericStepDefs genericStepDefs;
+    private final SvnClient svnClient = new SvnClient();
+    private final NetRevealDatabase netRevealDatabase = NetRevealDatabase.getInstance();
 
     @When("I assign one of alerts to me on All Alerts screen")
     public void iAssignOneOfAlertsToMeOnAllAlertsScreen() {
@@ -2852,6 +2857,120 @@ public class GroupWorkStepDefs {
                 alertDetailsManualPage.comeBackToAllAlertsPage();
             }
         }
+    }
+
+    @When("I execute New To Reject workflow {int} times for the stored Alert Identifiers")
+    public void iExecuteNewToRejectWorkflowForStoredAlertIdentifiers(int times) {
+        runNewToRejectForStoredAlertIdentifiers(times);
+    }
+
+    @When("I execute New To Reject workflow for all the stored Alert Identifiers")
+    public void iExecuteNewToRejectWorkflowForAllStoredAlertIdentifiers() {
+        // 0 (or any non-positive value) means: process every stored Alert Identifier.
+        runNewToRejectForStoredAlertIdentifiers(0);
+    }
+
+    private void runNewToRejectForStoredAlertIdentifiers(int times) {
+        List<String> alertIdentifiers = scenarioDataContainer.getList("alertIdentifiers");
+        if (alertIdentifiers == null || alertIdentifiers.isEmpty()) {
+            throw new IllegalStateException("No stored Alert Identifiers found. "
+                    + "Run the 'I execute SQL query from file ... and store the Alert Identifiers' step first.");
+        }
+
+        int available = alertIdentifiers.size();
+        // times <= 0 means "process all available alerts" (effectively unlimited).
+        int total = (times <= 0) ? available : Math.min(times, available);
+        if (times > available) {
+            logger.warn("Requested {} executions but only {} Alert Identifiers are available. "
+                    + "Processing all {} available alerts.", times, available, available);
+        }
+
+        for (int i = 0; i < total; i++) {
+            String alertId = alertIdentifiers.get(i);
+            logger.info("New To Reject workflow - Alert Identifier '{}' ({}/{})", alertId, i + 1, total);
+
+            List<Map<String, String>> criteria = AllAlertsPage.buildRejectSearchCriteriaByAlertId(alertId);
+            alertDetailsManualPage = AllAlertsPage.findUnlockedNewAlert(criteria, i == 0, i + 1);
+            // Groups are auto-selected per alert domain / key action (first available group in the dropdown).
+            alertDetailsManualPage.executeNewToRejectActions(null, null, i + 1);
+
+            logger.info("New To Reject workflow - Alert Identifier '{}' ({}/{}) PASSED", alertId, i + 1, total);
+            if (i < total - 1) {
+                alertDetailsManualPage.comeBackToAllAlertsPage();
+            }
+        }
+    }
+
+    @When("I execute SQL query from file {string} from SVN and run New To Reject workflow looping {int} times")
+    public void iLoopSqlQueryAndNewToRejectWorkflow(String fileName, int maxLoops) {
+        int batch = 0;
+        int totalProcessed = 0;
+        List<String> previousBatch = null;
+
+        // maxLoops <= 0 means: keep looping until the query returns no more alerts (whole pool).
+        while (maxLoops <= 0 || batch < maxLoops) {
+            batch++;
+            List<String> alertIdentifiers = fetchAlertIdentifiersFromSqlFile(fileName);
+
+            if (alertIdentifiers.isEmpty()) {
+                logger.info("Loop finished: query '{}' returned no more alerts after {} batch(es), "
+                        + "{} alert(s) processed in total.", fileName, batch - 1, totalProcessed);
+                break;
+            }
+
+            // Safety guard: if the query keeps returning exactly the same alerts, the workflow is not
+            // moving them out of the result set - stop to avoid an infinite loop.
+            if (alertIdentifiers.equals(previousBatch)) {
+                logger.warn("Loop stopped: query '{}' returned the same {} alert(s) as the previous batch, "
+                        + "which means no progress was made. Processed {} alert(s) in total.",
+                        fileName, alertIdentifiers.size(), totalProcessed);
+                break;
+            }
+            previousBatch = alertIdentifiers;
+
+            logger.info("Batch {}{}: fetched {} Alert Identifier(s) from '{}'",
+                    batch, (maxLoops > 0 ? "/" + maxLoops : ""), alertIdentifiers.size(), fileName);
+
+            for (int i = 0; i < alertIdentifiers.size(); i++) {
+                String alertId = alertIdentifiers.get(i);
+                totalProcessed++;
+                logger.info("Batch {} - New To Reject workflow for Alert Identifier '{}' "
+                        + "({}/{} in this batch, {} total)",
+                        batch, alertId, i + 1, alertIdentifiers.size(), totalProcessed);
+
+                List<Map<String, String>> criteria = AllAlertsPage.buildRejectSearchCriteriaByAlertId(alertId);
+                alertDetailsManualPage = AllAlertsPage.findUnlockedNewAlert(criteria, i == 0, totalProcessed);
+                // Groups are auto-selected per alert domain / key action (first available group in the dropdown).
+                alertDetailsManualPage.executeNewToRejectActions(null, null, totalProcessed);
+                // Always return to All Alerts so the next search (or the next query batch) starts cleanly.
+                alertDetailsManualPage.comeBackToAllAlertsPage();
+            }
+        }
+    }
+
+    private List<String> fetchAlertIdentifiersFromSqlFile(String fileName) {
+        String sqlQuery = svnClient.getFileContentFromSvnRepository(Config.getSvnSqlFilesDirectory(), fileName);
+        if (sqlQuery == null || sqlQuery.trim().isEmpty()) {
+            throw new IllegalArgumentException("SQL file '" + fileName
+                    + "' is empty or null. Please provide a valid SELECT query.");
+        }
+
+        // Oracle JDBC executeQuery() does not accept a trailing semicolon (ORA-00933),
+        // so strip any trailing semicolons / whitespace before running the query.
+        sqlQuery = sqlQuery.trim();
+        while (sqlQuery.endsWith(";")) {
+            sqlQuery = sqlQuery.substring(0, sqlQuery.length() - 1).trim();
+        }
+
+        netRevealDatabase.loadQueryResultSet(sqlQuery);
+        List<String> alertIdentifiers = netRevealDatabase.getSingleColumnValuesFromResultSet("ALERT_IDENTIFIER");
+        if (alertIdentifiers == null) {
+            return new java.util.ArrayList<>();
+        }
+
+        // Keep the latest batch available for any subsequent step that relies on the stored list.
+        scenarioDataContainer.putList("alertIdentifiers", alertIdentifiers);
+        return alertIdentifiers;
     }
 
     @When("I execute New To Release workflow {int} times with:")

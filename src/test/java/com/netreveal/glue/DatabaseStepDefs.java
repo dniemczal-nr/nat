@@ -285,6 +285,33 @@ public class DatabaseStepDefs {
         }
     }
 
+    @When("I execute SQL query from file {string} from SVN and store the Alert Identifiers")
+    public void iExecuteSqlQueryFromSvnFileAndStoreAlertIdentifiers(String fileName) {
+        String sqlQuery = svnClient.getFileContentFromSvnRepository(
+                Config.getSvnSqlFilesDirectory(), fileName
+        );
+
+        if (sqlQuery == null || sqlQuery.trim().isEmpty()) {
+            throw new IllegalArgumentException("SQL file '" + fileName + "' is empty or null. Please provide a valid SQL query.");
+        }
+
+        if (!isSelectQuery(sqlQuery)) {
+            throw new IllegalArgumentException("This step requires a SELECT query returning the ALERT_IDENTIFIER column.");
+        }
+
+        netRevealDatabase.loadQueryResultSet(sqlQuery);
+        List<String> alertIdentifiers = netRevealDatabase.getSingleColumnValuesFromResultSet("ALERT_IDENTIFIER");
+
+        if (alertIdentifiers == null || alertIdentifiers.isEmpty()) {
+            throw new IllegalStateException("Query from file '" + fileName
+                    + "' did not return any ALERT_IDENTIFIER values.");
+        }
+
+        scenarioDataContainer.putList("alertIdentifiers", alertIdentifiers);
+        System.out.println("[INFO] Stored " + alertIdentifiers.size() + " Alert Identifiers from '"
+                + fileName + "': " + alertIdentifiers);
+    }
+
     private boolean isSelectQuery(String sqlQuery) {
         // Remove SQL comments and whitespace to identify the first SQL keyword
         String cleanQuery = sqlQuery.replaceAll("(?m)^\\s*--.*$", "") // Remove SQL line comments (--)

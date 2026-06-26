@@ -2094,8 +2094,24 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectFirstNotLockedCddAlert() {
-        driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
+        driver.manage().timeouts().implicitlyWait(0, TimeUnit.SECONDS);
+        try {
+            selectFirstNotLockedCddAlertInternal();
+        } finally {
+            driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
+        }
+    }
+
+    private void selectFirstNotLockedCddAlertInternal() {
         JavascriptExecutor executor = (JavascriptExecutor) driver;
+        By alertIdLinks = By.xpath(
+                "//table[contains(@id,'AlertsSearchResults')]//td[contains(@class,'ALERT_IDENTIFIER')]//a");
+        try {
+            new WebDriverWait(driver, 15)
+                    .until(ExpectedConditions.presenceOfElementLocated(alertIdLinks));
+        } catch (TimeoutException ignored) {
+            log.warn("[selectFirstNotLockedCddAlert] No alert rows rendered within 15 s");
+        }
 
         // Navigate to a page with at least one unlocked alert visible in the list
         int pageTurns = 0;
@@ -2205,7 +2221,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         // driver.findElements() waits the full implicit-wait period (5 s) when the
         // lock notification is absent, adding unnecessary delay on every normal open.
         boolean locked = !driver.findElements(lockNotification).isEmpty();
-        driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
+        // Keep implicit wait at 0: the caller (selectFirstNotLockedCddAlert) controls
+        // restoring it to 5 s in its finally block, and leaving it at 0 keeps the
+        // row scan / re-click fast on lock retries.
         return locked;
     }
 
@@ -2246,6 +2264,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         criteria.add(criteriaRow("Date From", "01/05/2009"));
         criteria.add(criteriaRow("Data Source", dataSource));
         criteria.add(criteriaRow("Type/Sub-Type", alertDomain));
+        return criteria;
+    }
+
+    public static List<Map<String, String>> buildRejectSearchCriteriaByAlertId(String alertId) {
+        List<Map<String, String>> criteria = new ArrayList<>();
+        criteria.add(criteriaRow("Alert ID", alertId));
         return criteria;
     }
 

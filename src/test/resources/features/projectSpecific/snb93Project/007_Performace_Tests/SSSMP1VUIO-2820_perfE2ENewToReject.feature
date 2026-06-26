@@ -8,12 +8,10 @@ Feature: New To Reject Workflow Action TC for Performance Testing
     Background:
         Given I open NetReveal Environment
 
-    #SCENARIO 1 - login once, repeat core workflow N times, logout once
+    #SCENARIO 1 - login once, then loop (query DB -> run workflow -> query again) until no New alerts remain, logout once
     Scenario: SNB 1: Workflow for Payment Operations SarieMX (New > Under Investigation > Reject Requested > Rejected)
         When I log into NetReveal as "admin"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
-        And I execute New To Reject workflow 100 times with:
-            | Alert Domain       | Alert Domain Investigator Group       | Alert Domain Supervisor Group       | dataSource |
-            | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SarieMX    |
+        And I execute SQL query from file "select-alert_identifier.sql" from SVN and run New To Reject workflow looping 2 times
         Then I am logging out
