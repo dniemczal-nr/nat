@@ -280,7 +280,7 @@ Feature: Verify cdd onboarding alert workflow
     And I perform the different workflow action on cdd alert details page for the following status transition:
       | fromStatus               | toStatus                 | commentReasonRequired | jiraId     |
       | Ready                    | Alert Review In Progress | false                 | VSAML-4986 |
-      | Alert Review In Progress | RFI Raised               | false                 | VSAML-4986 |
+      | Alert Review In Progress | RFI Raised               | false                 | VSAML-4987 |
       | RFI Raised               | Pending Approval         | false                 | VSAML-4992 |
       | Pending Approval         | Alert Review             | false                 | VSAML-4996 |
       | Alert Review             | 2nd Review Required      | false                 | VSAML-4988 |

@@ -987,6 +987,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'RFI Raised')]")
     private WebElement rfiRaisedKeyActionButton;
 
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Screening Alerts Clearing')]")
+    private WebElement screeningAlertKeyAction;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'2nd Level Review Required')]")
+    private WebElement secondLevelReviewRequiredKeyActionButton;
+
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Enhanced Due Dilligence')]")
     private WebElement enhancedDueDilligenceKeyActionButton;
 
@@ -1032,7 +1038,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//td[contains(@class, 'MatchData')]")
     private List<WebElement> checkScoreDetailMatchDataS;
 
-    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[text()='VGSI AMLQ Review']")
+    @FindBy(xpath = "//div[contains(@class,'collapsibleButtons')]//span[normalize-space(.)='VGSI AMLQ Review']")
     private WebElement vgsiAmlqReviewKeyActionButton;
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[text()='VGSI AMLQ Pending with Client']")
@@ -1098,6 +1104,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//input[@name='SUBJECT_SRC_REF_ID']//parent::b//span")
     private WebElement customerId;
 
+    @FindBy(xpath = "//span[contains(@class,'CaseName') and contains(@class,'Right')]/a")
+    private WebElement caseName;
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
@@ -3047,6 +3055,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "RFI Raised":
                 keyAction(rfiRaisedKeyActionButton);
                 break;
+            case "Screening Alerts Clearing":
+                keyAction(screeningAlertKeyAction);
+                break;
+            case "Transaction Review":
+                keyAction(transactionReviewKeyActionButton);
+                break;
+            case "2nd Level Review Required":
+                keyAction(secondLevelReviewRequiredKeyActionButton);
+                break;
             default:
                 throw new RuntimeException("Action not found" + action);
         }
@@ -3940,4 +3957,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         customerId.click();
     }
 
+    public void clickOnCaseNameInAlertDetails() {
+        waits.waitForElementToBeClickable(caseName);
+        utils.clickUsingActionsForElement(caseName);
+    }
 }

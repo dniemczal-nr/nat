@@ -77,6 +77,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "(//td[contains(@class,'STATUS_RESOURCE')])[1]")
     private WebElement firstCurrentAlertStatus;
 
+    @FindBy(xpath = "(//td[contains(@class,'ALERT_IDENTIFIER')])[1]")
+    private WebElement firstCurrentAlertId;
+
     @FindBy(xpath = "//td[contains(text(),'No records found')]")
     private WebElement noRecordsFoundLabel;
 
@@ -573,6 +576,21 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Activity Appears to be Not Unusual')]")
     private WebElement activityNotUnsualKeyActionButton;
 
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Activity Appears to be Unusual')]")
+    private WebElement activityUnsualKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Chief Compliance Officer Review')]")
+    private WebElement chiefComplianceOfficerReviewKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'SAR Required')]")
+    private WebElement sarRequiredKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'SAR Not Required')]")
+    private WebElement sarNotRequiredKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Create FinCEN Disclosure')]")
+    private WebElement createFincenDisclosureKeyActionButton;
+
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Closed')]")
     private WebElement closedKeyActionButton;
 
@@ -587,6 +605,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(xpath = "//span[contains(@class,'ClosedOn') and contains(@class,'Right')]")
     private WebElement closedOnRTM;
+
+    @FindBy(xpath = "//h3[./a[contains(@id, 'AssembleCase')]]")
+    private WebElement assembleViewCaseInformationHeader;
 
     public boolean verifyCaseCreatedSuccessfully() {
         String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
@@ -2126,6 +2147,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         return firstCurrentAlertStatus.getText().equals(status);
     }
 
+    public void iClickOnFirstCurrentAlertId() {
+        waits.waitForElementToBeClickableAndClick(firstCurrentAlertId);
+    }
+
     public void resetResultView() {
         waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(changeOrResetViewDropdown);
@@ -2252,11 +2277,26 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             case "Activity Appears to be Not Unusual":
                 keyAction(activityNotUnsualKeyActionButton);
                 break;
+            case "Activity Appears to be Unusual":
+                keyAction(activityUnsualKeyActionButton);
+                break;
             case "Closed":
                 keyAction(closedKeyActionButton);
                 break;
             case "Reopen":
                 keyAction(reopenRtmKeyActionButton);
+                break;
+            case "Chief Compliance Officer Review":
+                keyAction(chiefComplianceOfficerReviewKeyActionButton);
+                break;
+            case "SAR Required":
+                keyAction(sarRequiredKeyActionButton);
+                break;
+            case "SAR Not Required":
+                keyAction(sarNotRequiredKeyActionButton);
+                break;
+            case "Create FinCEN Disclosure":
+                keyAction(createFincenDisclosureKeyActionButton);
                 break;
             default:
                 System.out.println("Action not found");
@@ -2289,5 +2329,30 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public String getClosedOnRTM() {
         return closedOnRTM.getText().trim();
+    }
+
+    public void comeBackToAllCasesPage() {
+        waits.waitForElementToBeClickableAndClick(backButton);
+    }
+
+    public String getFlowForCaseStatus(String toStatus) {
+        switch (toStatus) {
+            case "Transaction Review":
+                return "Review Case Information->Transaction Review";
+            case "Chief Compliance Officer Review":
+                return "Review Case Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review";
+            case "RFI Raised":
+                return "Review Case Information->Transaction Review->RFI Raised";
+            case "SAR Required":
+                return "Review Case Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review->SAR Required";
+            case "Closed":
+                return "Review Case Information->Transaction Review->Activity Appears to be Not Unusual->Closed";
+            default:
+                throw new IllegalArgumentException("flow for case status: " + toStatus + " is not present");
+        }
+    }
+
+    public void iWaitUntilUserIsPresentOnCaseDetails() {
+        waits.waitForElementVisibility(assembleViewCaseInformationHeader);
     }
 }
