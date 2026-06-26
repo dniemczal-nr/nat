@@ -57,6 +57,12 @@ public class CaseStepDefs {
         assertThat(caseDetailsPage.isFirstCurrentAlertStatusCorrect(status)).isTrue();
     }
 
+    @When("I click on first current linked alert on case details page")
+    public void iClickOnFirstCurrentLinkedAlertOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.iClickOnFirstCurrentAlertId();
+    }
+
     @When("I continue action choosing reason {string} on Case Details Page")
     public void iContinueActionChoosingReasonOnCaseDetailsPage(String reason) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();

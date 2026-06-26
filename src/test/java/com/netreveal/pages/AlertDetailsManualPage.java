@@ -1104,6 +1104,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//input[@name='SUBJECT_SRC_REF_ID']//parent::b//span")
     private WebElement customerId;
 
+    @FindBy(xpath = "//span[contains(@class,'CaseName') and contains(@class,'Right')]/a")
+    private WebElement caseName;
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
@@ -3944,4 +3946,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         customerId.click();
     }
 
+    public void clickOnCaseNameInAlertDetails() {
+        waits.waitForElementToBeClickable(caseName);
+        utils.clickUsingActionsForElement(caseName);
+    }
 }

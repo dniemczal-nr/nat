@@ -10,6 +10,7 @@ import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.myWork.myAlerts.CreateAlertPage;
 import com.netreveal.pages.other.AlertAuditLogPage;
 import com.netreveal.pages.other.CaseAuditLogPage;
+import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.support.*;
 import com.netreveal.support.helperRecords.EntityB2BCListCheckDetails;
 import com.util.DateUtil;
@@ -763,5 +764,19 @@ public class AlertStepDefs {
             List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
             caseAuditLogPage.assertAuditLogRow(rowNum, data);
         }
+    }
+
+    @When("^If \"(.*)\" I select action on save as \"(.*)\"$")
+    public void ifISelectActionOnSaveAs(String isPresent, String actionOnSave) {
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        reasonAndCommentPage.selectActionOnSaveIfPresent(Boolean.valueOf(isPresent), actionOnSave);
+    }
+
+    @When("I click on case name in alert details")
+    public void iClickOnCaseNameInAlertDetails() {
+        AlertDetailsManualPage alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOnCaseNameInAlertDetails();
+        CaseDetailsPage caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.iWaitUntilUserIsPresentOnCaseDetails();
     }
 }
