@@ -4050,4 +4050,20 @@ public class GroupWorkStepDefs {
             allAlertsPage.clearFiltersFromMatchingAlertsTable();
         }
     }
+
+    @When("^I change opened case status to \"(.*)\"$")
+    public void iChangeOpenedCaseStatusTo(String toStatus) {
+        CaseDetailsPage caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        String flow = caseDetailsPage.getFlowForCaseStatus(toStatus);
+        String[] keyActions = flow.split("->");
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        for (String keyAction : keyActions) {
+            caseDetailsPage.selectRTMCaseKeyAction(keyAction);
+            reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
+        }
+        String actualStatus = caseDetailsPage.getCaseStatus();
+        if (!actualStatus.equalsIgnoreCase(toStatus)) {
+            throw new AssertionError("Case status did not change to " + toStatus + " . Current status: " + actualStatus);
+        }
+    }
 }
