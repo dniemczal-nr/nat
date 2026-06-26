@@ -10,6 +10,7 @@
   #SNB 2: Workflow for SSU BankTrade (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
   #SNB 3: Workflow for Compliance BankTrade (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
 
+@DomainSanity
 Feature: SSSMP1VUIO-1359 Testing - Workflow - BankTrade New to Released status
 
   Background:
@@ -32,7 +33,7 @@ Feature: SSSMP1VUIO-1359 Testing - Workflow - BankTrade New to Released status
       | Alert ID                 | %W%           |
       | Unique Message Reference | BT#1359#1359% |
       | Data Source              | <dataSource>  |
-    And I filter results by "Type/Sub-Type" column with "AML" value
+      | Type/Sub-Type            | AML           |
     And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute ASSIGN ACTION (New > Under Investigation)
@@ -90,7 +91,7 @@ Feature: SSSMP1VUIO-1359 Testing - Workflow - BankTrade New to Released status
       | Alert ID                 | %W%           |
       | Unique Message Reference | BT#1359#1359% |
       | Data Source              | <dataSource>  |
-    And I filter results by "Type/Sub-Type" column with "SSU" value
+      | Type/Sub-Type            | SSU           |
     And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute ASSIGN ACTION (New > Under Investigation)
@@ -175,7 +176,7 @@ Feature: SSSMP1VUIO-1359 Testing - Workflow - BankTrade New to Released status
       | Alert ID                 | %W%           |
       | Unique Message Reference | BT#1359#1359% |
       | Data Source              | <dataSource>  |
-    And I filter results by "Type/Sub-Type" column with "Compliance" value
+      | Type/Sub-Type            | Compliance    |
     And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute ASSIGN ACTION (New > Under Investigation)

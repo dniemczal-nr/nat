@@ -5,6 +5,7 @@
 @snb_apps_93_1.8.0
 @SSSMP1VUIO-1061
 @snb_apps_93_005
+@DomainSanity
 Feature: SSSMP1VUIO-1061 New action Reject: From Reject Requested to Rejected
   
   Background:
@@ -23,8 +24,7 @@ Feature: SSSMP1VUIO-1061 New action Reject: From Reject Requested to Rejected
       | Alert ID        | W%            |
       | Active/Inactive | Active        |
       | Status          | New           |
-      | Message ID      | <messageId> |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+      | Type/Sub-Type   | Payment Operations |
     And I select the first not locked Wlm Alert on the All Alerts Page
     # MAKING ASSIGN ACTION ON ALERT
     And I select key action type: "Assign"
@@ -112,8 +112,7 @@ Feature: SSSMP1VUIO-1061 New action Reject: From Reject Requested to Rejected
       | Alert ID        | W%     |
       | Active/Inactive | Active |
       | Status          | New    |
-        | Data Source     | GenericTransaction |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+        | Type/Sub-Type   | Payment Operations |
     And I filter results by "Realtime Message ID" column with "<realtimeMessageId>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     # MAKING ASSIGN ACTION ON ALERT

@@ -7,6 +7,7 @@
 @snb_apps_93_1.3.0
 @snb_apps_93_005
 
+@DomainSanity
 Feature: SSSMP1VUIO-610-Restrict Compliance user from executing action on non Compliance alerts
 
   Background:
@@ -22,7 +23,7 @@ Feature: SSSMP1VUIO-610-Restrict Compliance user from executing action on non Co
       | Alert ID        | %W%        |
       | Active/Inactive | Active     |
       | Status          | New        |
-    And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
+      | Type/Sub-Type   | <TypeSubType> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     #Checking Investigator wizard screen
     And I select key action type: "<Action>"
@@ -46,7 +47,7 @@ Feature: SSSMP1VUIO-610-Restrict Compliance user from executing action on non Co
       | Alert ID        | %W%                |
       | Active/Inactive | Active             |
       | Status          | New                |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type   | <Domain>   |
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I select the Alert Details subpage on the Alert Details page
     And I get Alert ID from main content on Alert Details Page
@@ -87,7 +88,7 @@ Feature: SSSMP1VUIO-610-Restrict Compliance user from executing action on non Co
       | Alert ID        | %W%                |
       | Active/Inactive | Active             |
       | Status          | New                |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type   | <Domain>   |
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I select the Alert Details subpage on the Alert Details page
     And I get Alert ID from main content on Alert Details Page
@@ -135,7 +136,7 @@ Feature: SSSMP1VUIO-610-Restrict Compliance user from executing action on non Co
       | Alert ID        | %W%           |
       | Active/Inactive | Active        |
       | Status          | New      |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type   | <Domain>   |
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I select the Alert Details subpage on the Alert Details page
     And I get Alert ID from main content on Alert Details Page
@@ -200,7 +201,7 @@ Feature: SSSMP1VUIO-610-Restrict Compliance user from executing action on non Co
       | Alert ID        | %W%                |
       | Active/Inactive | Active             |
       | Status          | New                |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type   | <Domain>   |
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I select the Alert Details subpage on the Alert Details page
     And I get Alert ID from main content on Alert Details Page

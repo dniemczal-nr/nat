@@ -17,6 +17,7 @@
   #SNB 8: Workflow for Payment Operations MoneyGram & QuickPay & NeoIndonesia (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Reject Requested > Rejected)
   #SNB 9: Workflow for Payment Operations MoneyGram & QuickPay & NeoIndonesia (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance No Response) > Reject Requested > Rejected)
 
+@DomainSanity
 Feature: SSSMP1VUIO-2108_2109_2766 Testing - Workflow - MoneyGram & QuickPay & NeoIndonesia New to Rejected status
 
   Background:
@@ -38,7 +39,7 @@ Feature: SSSMP1VUIO-2108_2109_2766 Testing - Workflow - MoneyGram & QuickPay & N
       | Alert ID                 | %W%            |
       | Unique Message Reference | QPMG#1357#1358 |
       | Data Source              | <dataSource>   |
-    And I filter results by "Type/Sub-Type" column with "AML" value
+      | Type/Sub-Type            | AML            |
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
    #Assigning the alert New -> Under Investigation
@@ -107,7 +108,7 @@ Feature: SSSMP1VUIO-2108_2109_2766 Testing - Workflow - MoneyGram & QuickPay & N
       | Alert ID                 | %W%            |
       | Unique Message Reference | QPMG#1357#1358 |
       | Data Source              | <dataSource>   |
-    And I filter results by "Type/Sub-Type" column with "AML" value
+      | Type/Sub-Type            | AML            |
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
   #Assigning the alert New -> Under Investigation
@@ -203,7 +204,7 @@ Feature: SSSMP1VUIO-2108_2109_2766 Testing - Workflow - MoneyGram & QuickPay & N
       | Alert ID                 | %W%            |
       | Unique Message Reference | QPMG#1357#1358 |
       | Data Source              | <dataSource>   |
-    And I filter results by "Type/Sub-Type" column with "AML" value
+      | Type/Sub-Type            | AML            |
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
   #Assigning the alert New -> Under Investigation
@@ -299,7 +300,7 @@ Feature: SSSMP1VUIO-2108_2109_2766 Testing - Workflow - MoneyGram & QuickPay & N
       | Alert ID                 | %W%            |
       | Unique Message Reference | QPMG#1357#1358 |
       | Data Source              | <dataSource>   |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+      | Type/Sub-Type            | Payment Operations |
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     #Assigning the alert New -> Under Investigation
@@ -368,7 +369,7 @@ Feature: SSSMP1VUIO-2108_2109_2766 Testing - Workflow - MoneyGram & QuickPay & N
       | Alert ID                 | %W%            |
       | Unique Message Reference | QPMG#1357#1358 |
       | Data Source              | <dataSource>   |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+      | Type/Sub-Type            | Payment Operations |
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     #Assigning the alert New -> Under Investigation
@@ -464,7 +465,7 @@ Feature: SSSMP1VUIO-2108_2109_2766 Testing - Workflow - MoneyGram & QuickPay & N
       | Alert ID                 | %W%            |
       | Unique Message Reference | QPMG#1357#1358 |
       | Data Source              | <dataSource>   |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+      | Type/Sub-Type            | Payment Operations |
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     #Assigning the alert New -> Under Investigation
@@ -560,7 +561,7 @@ Feature: SSSMP1VUIO-2108_2109_2766 Testing - Workflow - MoneyGram & QuickPay & N
       | Alert ID                 | %W%            |
       | Unique Message Reference | QPMG#1357#1358 |
       | Data Source              | <dataSource>   |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+      | Type/Sub-Type            | Payment Operations |
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     #Assigning the alert New -> Under Investigation
@@ -655,7 +656,7 @@ Feature: SSSMP1VUIO-2108_2109_2766 Testing - Workflow - MoneyGram & QuickPay & N
       | Alert ID                 | %W%            |
       | Unique Message Reference | QPMG#1357#1358 |
       | Data Source              | <dataSource>   |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+      | Type/Sub-Type            | Payment Operations |
     And I filter results by "Status" column with "New" value
     When I select the first not locked Wlm Alert on the All Alerts Page
     #Assigning the alert New -> Under Investigation
@@ -779,7 +780,7 @@ Feature: SSSMP1VUIO-2108_2109_2766 Testing - Workflow - MoneyGram & QuickPay & N
       | Alert ID                 | %W%            |
       | Unique Message Reference | QPMG#1357#1358 |
       | Data Source              | <dataSource>   |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+      | Type/Sub-Type            | Payment Operations |
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     #Assigning the alert New -> Under Investigation

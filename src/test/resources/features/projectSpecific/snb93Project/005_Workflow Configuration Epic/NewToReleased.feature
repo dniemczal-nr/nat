@@ -21,6 +21,7 @@
   #SNB 11: Workflow for Alerts created via MQ (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
   #SNB 12: Workflow for Alerts created via MQ (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
 
+@DomainSanity
 Feature: New To Release Workflow Action TC
 
   Background:
@@ -197,7 +198,6 @@ Feature: New To Release Workflow Action TC
       | Message ID      | remembered     |
       | Data Source     | <dataSource>   |
       | Type/Sub-Type   | <Alert Domain> |
-    And I filter results by "Type/Sub-Type" column with "<Alert Domain>" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
    #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
@@ -1009,7 +1009,6 @@ Feature: New To Release Workflow Action TC
       | Message ID      | remembered     |
       | Data Source     | <dataSource>   |
       | Type/Sub-Type   | <Alert Domain> |
-    And I filter results by "Type/Sub-Type" column with "<Alert Domain>" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
    #Execute ASSIGN ACTION (New > Under Investigation)
     And I select key action type: "Assign"
@@ -1638,7 +1637,7 @@ Feature: New To Release Workflow Action TC
       | field                    | value                      |
       | Unique Message Reference | <Unique Message Reference> |
       | Data Source              | <dataSource>               |
-    And I filter results by "Type/Sub-Type" column with "<Alert Domain>" value
+      | Type/Sub-Type            | <Alert Domain>             |
     And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute ASSIGN ACTION (New > Under Investigation)
@@ -1699,7 +1698,7 @@ Feature: New To Release Workflow Action TC
       | field                    | value                      |
       | Unique Message Reference | <Unique Message Reference> |
       | Data Source              | <dataSource>               |
-    And I filter results by "Type/Sub-Type" column with "<Alert Domain>" value
+      | Type/Sub-Type            | <Alert Domain>             |
     And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute ASSIGN ACTION (New > Under Investigation)
@@ -1783,7 +1782,7 @@ Feature: New To Release Workflow Action TC
       | field                    | value                      |
       | Unique Message Reference | <Unique Message Reference> |
       | Data Source              | <dataSource>               |
-    And I filter results by "Type/Sub-Type" column with "<Alert Domain>" value
+      | Type/Sub-Type            | <Alert Domain>             |
     And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute ASSIGN ACTION (New > Under Investigation)

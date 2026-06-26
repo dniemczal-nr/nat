@@ -7,6 +7,7 @@
  @SSSMP1VUIO-101Access
 # @snb_apps_93_005 - disabling until ticket 2140 is done
 
+ @DomainSanity
  Feature: SSSMP1VUIO-101-Verify Access To Exclude Action
 
    Background:
@@ -24,7 +25,7 @@
        | Status          | New        |
        | Data Source     | SarieMX    |
        | Detection Check | <check>    |
-     And I filter results by "Type/Sub-Type" column with "<domain>" value
+       | Type/Sub-Type   | <domain>   |
 #     And I wait here for: "5" seconds
      Then I select the first not locked Wlm Alert on the All Alerts Page
      And I select the Alert Details subpage on the Alert Details page
