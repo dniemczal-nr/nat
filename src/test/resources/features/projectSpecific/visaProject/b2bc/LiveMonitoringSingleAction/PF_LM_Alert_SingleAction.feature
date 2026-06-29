@@ -19,7 +19,7 @@ Feature: Verify single action workflow for B2BC Live Monitoring alert
       | uniqueContraPaymentFlag | false         |
       | uniqueEntityType        | PayerBank     |
       | uniqueBic               | BIC_HF01      |
-      | uniqueId                | PID_HF01      |
+      | uniqueId                | ENTITY02      |
       | uniquePaymentDate       | 2025-12-01    |
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -63,7 +63,7 @@ Feature: Verify single action workflow for B2BC Live Monitoring alert
       | uniqueContraPaymentFlag | false         |
       | uniqueEntityType        | PayerBank     |
       | uniqueBic               | BIC_HF01      |
-      | uniqueId                | PID_HF01      |
+      | uniqueId                | ENTITY02      |
       | uniquePaymentDate       | 2025-12-01    |
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -105,7 +105,7 @@ Feature: Verify single action workflow for B2BC Live Monitoring alert
       | uniqueContraPaymentFlag | false         |
       | uniqueEntityType        | PayerBank     |
       | uniqueBic               | BIC_HF01      |
-      | uniqueId                | PID_HF01      |
+      | uniqueId                | ENTITY02      |
       | uniquePaymentDate       | 2025-12-01    |
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -146,7 +146,7 @@ Feature: Verify single action workflow for B2BC Live Monitoring alert
       | uniqueContraPaymentFlag | false         |
       | uniqueEntityType        | PayerBank     |
       | uniqueBic               | BIC_HF01      |
-      | uniqueId                | PID_HF01      |
+      | uniqueId                | ENTITY02      |
       | uniquePaymentDate       | 2025-12-01    |
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -188,7 +188,7 @@ Feature: Verify single action workflow for B2BC Live Monitoring alert
       | uniqueContraPaymentFlag | false         |
       | uniqueEntityType        | PayerBank     |
       | uniqueBic               | BIC_HF01      |
-      | uniqueId                | PID_HF01      |
+      | uniqueId                | ENTITY02      |
       | uniquePaymentDate       | 2025-12-01    |
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -229,7 +229,7 @@ Feature: Verify single action workflow for B2BC Live Monitoring alert
       | uniqueContraPaymentFlag | false         |
       | uniqueEntityType        | PayerBank     |
       | uniqueBic               | BIC_HF01      |
-      | uniqueId                | PID_HF01      |
+      | uniqueId                | ENTITY02      |
       | uniquePaymentDate       | 2025-12-01    |
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -269,7 +269,7 @@ Feature: Verify single action workflow for B2BC Live Monitoring alert
       | uniqueContraPaymentFlag | false         |
       | uniqueEntityType        | PayerBank     |
       | uniqueBic               | BIC_HF01      |
-      | uniqueId                | PID_HF01      |
+      | uniqueId                | ENTITY02      |
       | uniquePaymentDate       | 2025-12-01    |
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -312,7 +312,7 @@ Feature: Verify single action workflow for B2BC Live Monitoring alert
       | uniqueContraPaymentFlag | false         |
       | uniqueEntityType        | PayerBank     |
       | uniqueBic               | BIC_HF01      |
-      | uniqueId                | PID_HF01      |
+      | uniqueId                | ENTITY02      |
       | uniquePaymentDate       | 2025-12-01    |
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -353,7 +353,7 @@ Feature: Verify single action workflow for B2BC Live Monitoring alert
       | uniqueContraPaymentFlag | false         |
       | uniqueEntityType        | PayerBank     |
       | uniqueBic               | BIC_HF01      |
-      | uniqueId                | PID_HF01      |
+      | uniqueId                | ENTITY02      |
       | uniquePaymentDate       | 2025-12-01    |
     When I log into NetReveal as "<user>"
     And I am on Main Menu
