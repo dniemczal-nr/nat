@@ -6,7 +6,7 @@ Feature: Verify mass action case workflow for Retro TM
   Background:
     Given I open NetReveal Environment
 
-  @Outline_RtmCaseMassA @Amit_123
+  @Outline_RtmCaseMassA
   Scenario Outline: <Jira Id> Verify RTM case workflow mass action "Closed" from status "<fromStatus>" to status "<toStatus>"
     Given I log into NetReveal as "<user>"
     And I create "2" manual cases for RTM
