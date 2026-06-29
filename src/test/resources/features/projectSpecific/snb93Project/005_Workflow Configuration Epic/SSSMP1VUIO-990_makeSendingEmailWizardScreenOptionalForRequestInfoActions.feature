@@ -4,7 +4,7 @@
 @snb_apps_93
 @SSSMP1VUIO-990
 @snb_apps_93_1.3.0
-@snb_apps_93_005
+#@snb_apps_93_005 - disabled as it has been refactored to EmailWizard.feature
 
 @DomainSanity
 Feature: SSSMP1VUIO-990-Make sending email wizard screen as optional in all Request Information actions

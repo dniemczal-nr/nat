@@ -248,3 +248,266 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
       | XML File                             | Incoming Queue     | 1st Response Queue | 2nd Response Queue | Output Path                                       | 1st Alert Domain   | 1st Alert Domain Investigator Group   | 1st Alert Domain Supervisor Group   | 2nd Alert Domain | 2nd Alert Domain Investigator Group | 2nd Alert Domain Supervisor Group | Output Path No Response                           |
       | BANKTRADE_UF_IN_2ALERTS_TESTDATA.xml | BTS.TO.SSS.REQUEST | SSS.TO.BTS.INITIAL | SSS.TO.BTS.FINAL   | testFiles/MxMessages/BANKTRADEUFINMessage.xml.out | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/BANKTRADEUFINMessage.xml.out |
       | SARIE_IN_SNB_2ALERTS_TESTDATA.xml    | BESS.IN            | BESS.OUT.1         | BESS.OUT.2         | testFiles/MxMessages/SARIEINMessage.xml.out       | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/SARIEINMessage.xml.out       |
+
+  # =====================================================================================
+  # CONSOLIDATED (merged from SSSMP1VUIO-1253): Reject + Reject on two alerts (PO + AML)
+  # from a single generated MQ message (SNB.TO.NETREVEAL). Distinct entry mechanism, kept
+  # as separate scenarios rather than Examples rows.
+  # =====================================================================================
+  @SSSMP1VUIO-1253
+  Scenario: 1253 Reject+Reject - A test to check if RT messages sent from file are properly processed to generate alerts
+    When I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1253_testMessage.xml"
+    And I clear the message queue "SNB.FROM.NETREVEAL.1"
+    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+    And I wait for end of the processing
+    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+    And I save the response to file "testFiles/MxMessages/sanity/messages/1253mxMessage.xml.out"
+    And I read the checks from the response file and confirm HIT for first <value> tags "testFiles/MxMessages/sanity/messages/1253mxMessage.xml.out"
+    And I remember the transaction ID from the response file "testFiles/MxMessages/sanity/messages/1253mxMessage.xml.out"
+
+  @SSSMP1VUIO-1253
+  Scenario Outline: 1253 Reject+Reject - Move First Alert To Rejected And Check No Second Response Is Sent
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->Transaction Worklist"
+    And I wait for end of the processing
+    And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
+    And I search for the remembered transaction ID in the Message Id field
+    And I wait for end of the processing
+    And I open first Active Transaction on Transaction Worklist Page
+    And I open Alert number "2" on Transaction Worklist Page
+    #Execute Assign action
+    And I select key action type: "Assign"
+    And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Alert status is "Under Investigation"
+    #Execute Request Reject action
+    And I select key action type: "Request Reject"
+    And I select value: "Others" from dropdown list with name: "REASON_CODE"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I select value: "Payment Operations Supervisor Group" from dropdown list with name: "GROUP_ID"
+    And I click button with label: "Search"
+    And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
+    And I assert that Alert status is "Reject Requested"
+    #Execute Reject action
+    And I select key action type: "Reject"
+    And I select value: "Others" from dropdown list with name: "REASON_CODE"
+    And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
+    And I click radio button with label: "Stay on this alert"
+    And I click button with label: "Save"
+    And I wait for end of the processing
+    And I click button with label: "Confirm"
+    And I assert that Alert status is "Rejected"
+    #Audit log verification
+    And I navigate to "Audit Log" tab on TF Alert Details Page
+    Then I assert that following action: "<Action>" is present on Alert Audit Log page
+    Then I assert that following comment: "<Comment>" is present on Alert Audit Log page
+    Then I assert that following from status: "<AuditFromStatus>" is present on Alert Audit Log page
+    Then I assert that following to status: "<AuditToStatus>" is present on Alert Audit Log page
+    Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
+    Then I assert that following domain: "<Domain>" is present on Alert Audit Log page
+    #Check Transaction status did not change
+    And I am on Main Menu
+    And I open menu item: "Group Work->Transaction Worklist"
+    And I wait for end of the processing
+    And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
+    And I search for the remembered transaction ID in the Message Id field
+    And I should see "Open" in the "Response" column
+    #Check no second response after alert is Rejected
+    And I wait for end of the processing
+    And I save the WLM TF responses on queue "SNB.FROM.NETREVEAL.1"
+    And I save the response which can be empty to file "testFiles/MxMessages/noSecondResponse.xml.out"
+    And I check the Id tag in the response file "testFiles/MxMessages/noSecondResponse.xml.out" should not be "SSSMP1VUIO-1253_tstmsg003" for unexpected second response
+    Then I am logging out
+    Examples:
+      | users | Action | Comment          | AuditFromStatus  | AuditToStatus | Reason | Domain             |
+      | admin | Reject | Autotest Comment | Reject Requested | Rejected      | Others | Payment Operations |
+
+  @SSSMP1VUIO-1253
+  Scenario Outline: 1253 Reject+Reject - Move Second Alert To Rejected And Check Second Response Sent
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->Transaction Worklist"
+    And I wait for end of the processing
+    And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
+    And I search for the remembered transaction ID in the Message Id field
+    And I wait for end of the processing
+    And I open first Active Transaction on Transaction Worklist Page
+    And I open Alert number "1" on Transaction Worklist Page
+    #Execute Assign action
+    And I select key action type: "Assign"
+    And I select value: "AML Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "AML Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Alert status is "Under Investigation"
+    #Execute Request Reject action
+    And I select key action type: "Request Reject"
+    And I select value: "Others" from dropdown list with name: "REASON_CODE"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I select value: "AML Supervisor Group" from dropdown list with name: "GROUP_ID"
+    And I click button with label: "Search"
+    And I search and select for "%System%" user in "AML Supervisor Group" group on the Search EIM User Page
+    And I assert that Alert status is "Reject Requested"
+    #Execute Reject action
+    And I select key action type: "Reject"
+    And I select value: "Others" from dropdown list with name: "REASON_CODE"
+    And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
+    And I click radio button with label: "Stay on this alert"
+    And I click button with label: "Save"
+    And I wait for end of the processing
+    And I click button with label: "Confirm"
+    And I assert that Alert status is "Rejected"
+    #Audit log verification
+    And I navigate to "Audit Log" tab on TF Alert Details Page
+    Then I assert that following action: "<Action>" is present on Alert Audit Log page
+    Then I assert that following comment: "<Comment>" is present on Alert Audit Log page
+    Then I assert that following from status: "<AuditFromStatus>" is present on Alert Audit Log page
+    Then I assert that following to status: "<AuditToStatus>" is present on Alert Audit Log page
+    Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
+    Then I assert that following domain: "<Domain>" is present on Alert Audit Log page
+    #Check Transaction status updated to Failed
+    And I am on Main Menu
+    And I open menu item: "Group Work->Transaction Worklist"
+    And I wait for end of the processing
+    And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
+    And I search for the remembered transaction ID in the Message Id field
+    And I should see "Failed" in the "Response" column
+    #Check second response after alert is Rejected
+    And I wait for end of the processing
+    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+    And I save the response to file "testFiles/MxMessages/1253SecondResponse.xml.out"
+    And I read the checks from the response file and confirm APPROVED for second <value> tags "testFiles/MxMessages/1253SecondResponse.xml.out"
+    Then I am logging out
+    Examples:
+      | users | Action | Comment          | AuditFromStatus  | AuditToStatus | Reason | Domain |
+      | admin | Reject | Autotest Comment | Reject Requested | Rejected      | Others | AML    |
+
+  # =====================================================================================
+  # CONSOLIDATED (merged from SSSMP1VUIO-2273): Reject + Reject for PreScreening message
+  # via RT2 (PRE_SCREENING_SEQ-SNB). Distinct entry mechanism (RT2 + Transaction Worklist).
+  # =====================================================================================
+  @SSSMP1VUIO-2273
+  Scenario Outline: PS Reject+Reject - A test to check if RT messages sent from file are properly processed to generate alerts
+    When I send unique messages via SOAP API from files to RT2 and return with "HIT" and remember transaction IDs
+      | <XML SOAP File> |
+
+    Examples:
+      | XML SOAP File                |
+      | PRESCREENING_2Alerts_RT2.xml |
+
+  @SSSMP1VUIO-2273
+  Scenario Outline: PS Reject+Reject - Move First Alert To Rejected Status And Check No Second Response Is Sent
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->Transaction Worklist"
+      #Check Transaction is present in Active Transactions and open it
+    And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactionstab"
+    And I search for the remembered transaction ID in the Message Id field
+    And I open first Active Transaction on Transaction Worklist Page
+    And I open Alert number "1" on Transaction Worklist Page
+      #Execute Assign action
+    And I select key action type: "Assign"
+    And I select value: "SSU Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "SSU Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Alert status is "Under Investigation"
+     #Execute Request Reject action
+    And I select key action type: "Request Reject"
+    And I select value: "Others" from dropdown list with name: "REASON_CODE"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I select value: "SSU Supervisor Group" from dropdown list with name: "GROUP_ID"
+    And I click button with label: "Search"
+    And I search and select for "%System%" user in "SSU Supervisor Group" group on the Search EIM User Page
+    And I assert that Alert status is "Reject Requested"
+      #Execute Reject action
+    And I select key action type: "Reject"
+    And I select value: "Others" from dropdown list with name: "REASON_CODE"
+    And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
+    And I click radio button with label: "Stay on this alert"
+    And I click button with label: "Save"
+    And I click button with label: "Confirm"
+    And I assert that Alert status is "Rejected"
+     #Audit log verification
+    And I navigate to "Audit Log" tab on TF Alert Details Page
+    Then I assert that following action: "<Action>" is present on Alert Audit Log page
+    Then I assert that following comment: "<Comment>" is present on Alert Audit Log page
+    Then I assert that following from status: "<AuditFromStatus>" is present on Alert Audit Log page
+    Then I assert that following to status: "<AuditToStatus>" is present on Alert Audit Log page
+    Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
+    Then I assert that following domain: "<Domain>" is present on Alert Audit Log page
+     #Check Transaction status did not change
+    And I am on Main Menu
+    And I open menu item: "Group Work->Transaction Worklist"
+    And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
+    And I search for the remembered transaction ID in the Message Id field
+    And I should see "Open" in the "Response" column
+     #Check no second response after alert is Rejected
+    Then I confirm there is no second response for remembered unique message id on queue "PS.OUT.1"
+    Then I am logging out
+    Examples:
+      | users | Action | Comment          | AuditFromStatus  | AuditToStatus | Reason | Domain |
+      | admin | Reject | Autotest Comment | Reject Requested | Rejected      | Others | SSU    |
+
+  @SSSMP1VUIO-2273
+  @ConsolidatedSanity
+  Scenario Outline: PS Reject+Reject - Move Second Alert To Rejected Status, Check Transaction Updated And Check Second Response Sent
+    When I log into NetReveal as "<users>"
+    And I clear the message queue "PS.OUT.1"
+    And I am on Main Menu
+    And I open menu item: "Group Work->Transaction Worklist"
+    And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
+    And I search for the remembered transaction ID in the Message Id field
+    And I open first Active Transaction on Transaction Worklist Page
+    And I open Alert number "2" on Transaction Worklist Page
+      #Execute Assign action
+    And I select key action type: "Assign"
+    And I select value: "AML Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "AML Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Alert status is "Under Investigation"
+      #Execute Request Reject action
+    And I select key action type: "Request Reject"
+    And I select value: "Others" from dropdown list with name: "REASON_CODE"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I select value: "AML Supervisor Group" from dropdown list with name: "GROUP_ID"
+    And I click button with label: "Search"
+    And I search and select for "%System%" user in "AML Supervisor Group" group on the Search EIM User Page
+    And I assert that Alert status is "Reject Requested"
+      #Execute Reject action
+    And I select key action type: "Reject"
+    And I select value: "Others" from dropdown list with name: "REASON_CODE"
+    And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
+    And I click radio button with label: "Stay on this alert"
+    And I click button with label: "Save"
+    And I click button with label: "Confirm"
+    And I assert that Alert status is "Rejected"
+     #Audit log verification
+    And I navigate to "Audit Log" tab on TF Alert Details Page
+    Then I assert that following action: "<Action>" is present on Alert Audit Log page
+    Then I assert that following comment: "<Comment>" is present on Alert Audit Log page
+    Then I assert that following from status: "<AuditFromStatus>" is present on Alert Audit Log page
+    Then I assert that following to status: "<AuditToStatus>" is present on Alert Audit Log page
+    Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
+    Then I assert that following domain: "<Domain>" is present on Alert Audit Log page
+     #Check Transaction status updated to Failed
+    And I am on Main Menu
+    And I open menu item: "Group Work->Transaction Worklist"
+    And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
+    And I search for the remembered transaction ID in the Message Id field
+    And I should see "Failed" in the "Response" column
+     #Check transaction deleted from Active Transactions
+    And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactionstab"
+    And I search for the remembered transaction ID in the Message Id field
+    And I wait here for: "3" seconds
+    And I assert that I can see any element with the following texts
+      | No records found |
+      #Check second response after alert is Rejected
+    And I save all WLM TF responses on queue "PS.OUT.1"
+    And I save all responses to file "testFiles/MxMessages/2273secondResponse.xml.out"
+    Then I read the checks from the response file and confirm APPROVED for second <value> tags for unique message Id in file "testFiles/MxMessages/2273secondResponse.xml.out"
+    Then I am logging out
+    Examples:
+      | users | Action | Comment          | AuditFromStatus  | AuditToStatus | Reason | Domain |
+      | admin | Reject | Autotest Comment | Reject Requested | Rejected      | Others | AML    |
+

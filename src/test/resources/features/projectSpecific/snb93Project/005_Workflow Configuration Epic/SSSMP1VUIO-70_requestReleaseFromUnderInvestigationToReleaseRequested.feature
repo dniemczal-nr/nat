@@ -5,7 +5,7 @@
 @snb_apps_93
 @SSSMP1VUIO-70
 @snb_apps_93_1.0.0
-@snb_apps_93_005
+#@snb_apps_93_005 - disabled as this transition is covered by NewToReleased.feature (SNB 4)
 
 Feature: SSSMP1VUIO-70-Request to change status from 'Under Investigation' to 'Release Requested
 

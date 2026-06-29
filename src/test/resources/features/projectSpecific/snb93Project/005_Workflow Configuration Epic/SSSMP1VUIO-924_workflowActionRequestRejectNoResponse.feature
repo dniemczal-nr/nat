@@ -5,7 +5,7 @@
 @snb_apps_93
 @SSSMP1VUIO-924
 @snb_apps_93_1.3.0
-@snb_apps_93_005
+#@snb_apps_93_005 - disabled as transition is covered by NewToRejected.feature (SNB 6) and email wizard by EmailWizard.feature
 
 Feature: SSSMP1VUIO-924-Test Customized Workflow Action Request Reject from No Response
 

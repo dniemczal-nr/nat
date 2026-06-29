@@ -5,7 +5,7 @@
  @snb_apps_93
  @snb_apps_93_1.2.0
  @SSSMP1VUIO-1253
- @snb_apps_93_005
+ #@snb_apps_93_005 - disabled as it has been refactored to e2eRejectRejectWorkflowAction.feature
 
  Feature: SSSMP1VUIO-1253 Test final actions Reject for transactions with multiple alerts
 

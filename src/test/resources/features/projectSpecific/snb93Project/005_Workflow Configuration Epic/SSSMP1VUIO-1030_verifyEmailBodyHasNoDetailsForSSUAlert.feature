@@ -5,7 +5,7 @@
 @snb_apps_93
 @SSSMP1VUIO-1030
 @snb_apps_93_1.3.0
-@snb_apps_93_005
+#@snb_apps_93_005 - disabled as it has been refactored to EmailWizard.feature
 
 Feature: SSSMP1VUIO-1030-Email body test for SSU alert will have no auto-populated details
 
