@@ -6,7 +6,7 @@ Feature: Verify mass action case workflow for Retro TM
   Background:
     Given I open NetReveal Environment
 
-  @Outline_RtmCaseMassA
+  @Outline_RtmCaseMassA @Amit_123
   Scenario Outline: <Jira Id> Verify RTM case workflow mass action "Closed" from status "<fromStatus>" to status "<toStatus>"
     Given I log into NetReveal as "<user>"
     And I create "2" manual cases for RTM
@@ -29,5 +29,6 @@ Feature: Verify mass action case workflow for Retro TM
     And I assert status "<toStatus>" and assigned to "" on All Cases Page after Mass Action for RTM
 
     Examples:
-      | Jira Id    | user               | fromStatus       | toStatus | isCommentMandatory | isReasonMandatory | typeSubType                    | organizationUnit |
-      | VSAML-4248 | test_b2bc_aml_m_01 | SAR Not Required | Closed   | true               | true              | AML - Suspicious Activity B2BC | B2BC             |
+      | Jira Id    | user               | fromStatus                         | toStatus | isCommentMandatory | isReasonMandatory | typeSubType                    | organizationUnit |
+      | VSAML-4248 | test_b2bc_aml_m_01 | SAR Not Required                   | Closed   | true               | true              | AML - Suspicious Activity B2BC | B2BC             |
+      | VSAML-4247 | test_b2bc_aml_m_01 | Activity Appears to be Not Unusual | Closed   | true               | true              | AML - Suspicious Activity B2BC | B2BC             |

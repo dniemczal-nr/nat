@@ -2299,6 +2299,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 return "Review Case Information->Transaction Review->Activity Appears to be Not Unusual->Closed";
             case "SAR Not Required":
                 return "Review Case Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review->SAR Not Required";
+            case "Activity Appears to be Not Unusual":
+                return "Review Case Information->Transaction Review->Activity Appears to be Not Unusual";
             default:
                 throw new IllegalArgumentException("flow for case status: " + toStatus + " is not present");
         }
