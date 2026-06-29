@@ -268,6 +268,7 @@ Feature: e2e NAT TC (Reject + Release) Second Response on two alerts from the sa
   # from a single generated MQ message (SNB.TO.NETREVEAL). Distinct entry mechanism.
   # =====================================================================================
   @SSSMP1VUIO-1406
+  @ConsolidatedSanity
   Scenario: 1406 Reject+Release - A test to check if RT messages sent from file are properly processed to generate alerts
     When I prepare an unique WLM TF message from SVN file "SSSMP1VUIO-1406_testMessage.xml"
     And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
@@ -277,6 +278,7 @@ Feature: e2e NAT TC (Reject + Release) Second Response on two alerts from the sa
     And I remember the transaction ID associated with unique message ID from the response file "testFiles/MxMessages/sanity/messages/1406mxMessage.xml.out"
 
   @SSSMP1VUIO-1406
+  @ConsolidatedSanity
   Scenario Outline: 1406 Reject+Release - Move First Alert To Rejected And Check No Second Response Is Sent
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -332,6 +334,7 @@ Feature: e2e NAT TC (Reject + Release) Second Response on two alerts from the sa
       | admin | Reject | Autotest Comment | Reject Requested | Rejected      | Others | SSU    |
 
   @SSSMP1VUIO-1406
+  @ConsolidatedSanity
   Scenario Outline: 1406 Reject+Release - Move Second Alert To Released Status, Check Transaction Updated And Check Second Response Sent
     When I log into NetReveal as "<users>"
     And I clear the message queue "SNB.FROM.NETREVEAL.1"
@@ -397,6 +400,7 @@ Feature: e2e NAT TC (Reject + Release) Second Response on two alerts from the sa
   # via RT2 (PRE_SCREENING_SEQ-SNB). Distinct entry mechanism (RT2 + Transaction Worklist).
   # =====================================================================================
   @SSSMP1VUIO-2271
+  @ConsolidatedSanity
   Scenario Outline: PS Reject+Release - A test to check if RT messages sent from file are properly processed to generate alerts
     When I send unique messages via SOAP API from files to RT2 and return with "HIT" and remember transaction IDs
       | <XML SOAP File> |
@@ -406,6 +410,7 @@ Feature: e2e NAT TC (Reject + Release) Second Response on two alerts from the sa
       | PRESCREENING_2Alerts_RT2.xml |
 
   @SSSMP1VUIO-2271
+  @ConsolidatedSanity
   Scenario Outline: PS Reject+Release - Move First Alert To Reject Status And Check No Second Response Is Sent
     When I log into NetReveal as "<users>"
     And I am on Main Menu

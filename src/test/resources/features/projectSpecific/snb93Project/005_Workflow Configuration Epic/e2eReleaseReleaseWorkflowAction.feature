@@ -254,6 +254,7 @@ Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the s
       | SARIE_IN_SNB_2ALERTS_TESTDATA.xml    | BESS.IN            | BESS.OUT.1         | BESS.OUT.2         | testFiles/MxMessages/SARIEINMessage.xml.out       | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SSU              | SSU Investigator Group              | SSU Supervisor Group              | testFiles/MxMessages/SARIEINMessage.xml.out       |
 
   @SSSMP1VUIO-2270
+  @ConsolidatedSanity
   Scenario Outline: PS Release+Release - A test to check if RT messages sent from file are properly processed to generate alerts
     When I send unique messages via SOAP API from files to RT2 and return with "HIT" and remember transaction IDs
       | <XML SOAP File> |
@@ -263,6 +264,7 @@ Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the s
       | PRESCREENING_2Alerts_RT2.xml |
 
   @SSSMP1VUIO-2270
+  @ConsolidatedSanity
   Scenario Outline: PS Release+Release - Move First Alert To Release Status And Check No Second Response Is Sent
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -316,6 +318,7 @@ Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the s
       | admin | Release | Autotest Comment | Release Requested | Released      | Others | SSU    |
 
   @SSSMP1VUIO-2270
+  @ConsolidatedSanity
   Scenario Outline: PS Release+Release - Move Second Alert To Released Status, Check Transaction Updated And Check Second Response Sent
     When I log into NetReveal as "<users>"
     And I clear the message queue "PS.OUT.1"
@@ -382,6 +385,7 @@ Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the s
   # mechanism (raw 2-alert generation), therefore kept as separate scenarios.
   # =====================================================================================
   @SSSMP1VUIO-1405
+  @ConsolidatedSanity
   Scenario: 1405 Release+Release - Prepare test message
     When I prepare a raw WLM TF messages from SVN file "SSSMP1VUIO-1405_Generate2Alerts.xml"
     And I clear the message queue "SNB.FROM.NETREVEAL.1"
@@ -393,6 +397,7 @@ Feature: e2e NAT TC (Release + Release) Second Response on two alerts from the s
     Then I clear the message queue "SNB.FROM.NETREVEAL.1"
 
   @SSSMP1VUIO-1405
+  @ConsolidatedSanity
   Scenario Outline: 1405 Release+Release - Move First (Payment Operations) Alert To Released, No Second Response
     When I log into NetReveal as "<users>"
     And I am on Main Menu

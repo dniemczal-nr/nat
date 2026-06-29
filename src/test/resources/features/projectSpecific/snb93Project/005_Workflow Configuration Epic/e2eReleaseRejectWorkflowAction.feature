@@ -265,6 +265,7 @@ Feature: e2e NAT TC (Release + Reject) Second Response on two alerts from the sa
   # from a single generated MQ message (SNB.TO.NETREVEAL). Distinct entry mechanism.
   # =====================================================================================
   @SSSMP1VUIO-1404
+  @ConsolidatedSanity
   Scenario: 1404 Release+Reject - A test to check if RT messages sent from file are properly processed to generate alerts
     When I prepare a unique WLM TF messages from SVN file "SSSMP1VUIO-1404_testMessage.xml"
     And I send the prepared WLM TF messages for IMI CIB on queue "SNB.TO.NETREVEAL"
@@ -273,6 +274,7 @@ Feature: e2e NAT TC (Release + Reject) Second Response on two alerts from the sa
     Then I confirm HIT for unique messages Id from stored responses in memory
 
   @SSSMP1VUIO-1404
+  @ConsolidatedSanity
   Scenario Outline: 1404 Release+Reject - Move First Alert To Released And Check No Second Response Is Sent
     When I log into NetReveal as "<users>"
     And I am on Main Menu

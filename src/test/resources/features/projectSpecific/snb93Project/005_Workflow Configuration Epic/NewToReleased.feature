@@ -1860,6 +1860,7 @@ Feature: New To Release Workflow Action TC
   # pre-existing alerts as the original test did. Kept as separate scenarios.
   # =====================================================================================
   @SSSMP1VUIO-1115
+  @ConsolidatedSanity
   Scenario Outline: SNB 1115a: New Release action From Release Requested to Released (SarieMX Payment Operations)
     When I log into NetReveal as "<users>"
     And I am on Main Menu

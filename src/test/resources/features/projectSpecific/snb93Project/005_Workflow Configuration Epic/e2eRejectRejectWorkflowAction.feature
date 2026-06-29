@@ -255,6 +255,7 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
   # as separate scenarios rather than Examples rows.
   # =====================================================================================
   @SSSMP1VUIO-1253
+  @ConsolidatedSanity
   Scenario: 1253 Reject+Reject - A test to check if RT messages sent from file are properly processed to generate alerts
     When I prepare a raw WLM TF message from SVN file "SSSMP1VUIO-1253_testMessage.xml"
     And I clear the message queue "SNB.FROM.NETREVEAL.1"
@@ -266,6 +267,7 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
     And I remember the transaction ID from the response file "testFiles/MxMessages/sanity/messages/1253mxMessage.xml.out"
 
   @SSSMP1VUIO-1253
+  @ConsolidatedSanity
   Scenario Outline: 1253 Reject+Reject - Move First Alert To Rejected And Check No Second Response Is Sent
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -325,6 +327,7 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
       | admin | Reject | Autotest Comment | Reject Requested | Rejected      | Others | Payment Operations |
 
   @SSSMP1VUIO-1253
+  @ConsolidatedSanity
   Scenario Outline: 1253 Reject+Reject - Move Second Alert To Rejected And Check Second Response Sent
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -388,6 +391,7 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
   # via RT2 (PRE_SCREENING_SEQ-SNB). Distinct entry mechanism (RT2 + Transaction Worklist).
   # =====================================================================================
   @SSSMP1VUIO-2273
+  @ConsolidatedSanity
   Scenario Outline: PS Reject+Reject - A test to check if RT messages sent from file are properly processed to generate alerts
     When I send unique messages via SOAP API from files to RT2 and return with "HIT" and remember transaction IDs
       | <XML SOAP File> |
@@ -397,6 +401,7 @@ Feature: e2e NAT TC (Reject + Reject) Second Response on two alerts from the sam
       | PRESCREENING_2Alerts_RT2.xml |
 
   @SSSMP1VUIO-2273
+  @ConsolidatedSanity
   Scenario Outline: PS Reject+Reject - Move First Alert To Rejected Status And Check No Second Response Is Sent
     When I log into NetReveal as "<users>"
     And I am on Main Menu
