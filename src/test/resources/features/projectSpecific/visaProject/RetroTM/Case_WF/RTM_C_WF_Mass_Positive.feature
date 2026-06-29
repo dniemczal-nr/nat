@@ -32,3 +32,26 @@ Feature: Verify mass action case workflow for Retro TM
       | Jira Id    | user               | fromStatus                         | toStatus | isCommentMandatory | isReasonMandatory | typeSubType                    | organizationUnit |
       | VSAML-4248 | test_b2bc_aml_m_01 | SAR Not Required                   | Closed   | true               | true              | AML - Suspicious Activity B2BC | B2BC             |
       | VSAML-4247 | test_b2bc_aml_m_01 | Activity Appears to be Not Unusual | Closed   | true               | true              | AML - Suspicious Activity B2BC | B2BC             |
+
+
+  @Outline_RtmCaseMassB
+  Scenario: VSAML-4245 Verify Retro Transaction Monitoring mass case creation to status "Ready"
+    Given I log into NetReveal as "test_b2bc_aml_a_01"
+    When I create a manual case for RTM if "true"
+      | field             | value                          |
+      | Case Name Prefix  | ManualCase                     |
+      | Type/Sub-Type     | AML - Suspicious Activity B2BC |
+      | Organization Unit | B2BC                           |
+      | Risk              | Low                            |
+      | Case Reason       | Further Investigation on Case  |
+    Then I validate workflow action completion message is displayed
+    And I assert that Case status is "Ready" on Case Details Page
+    When I create a manual case for RTM if "true"
+      | field             | value                          |
+      | Case Name Prefix  | ManualCase                     |
+      | Type/Sub-Type     | AML - Suspicious Activity B2BC |
+      | Organization Unit | B2BC                           |
+      | Risk              | Medium                         |
+      | Case Reason       | Further Investigation on Case  |
+    Then I validate workflow action completion message is displayed
+    And I assert that Case status is "Ready" on Case Details Page
