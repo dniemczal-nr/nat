@@ -4011,10 +4011,10 @@ public class GroupWorkStepDefs {
     }
 
     @When("I search alert by stored Alert ID on allAlerts page")
-    public void iSearchAlertByStoredAlertId() {
+    public void iSearchAlertByStoredAlertIdOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         String storedAlertId = ScenarioDataContainer.getInstance().getValue("alertId");
-        allAlertsPage.searchAlertById(storedAlertId);        ;
+        allAlertsPage.searchAlertById(storedAlertId);
     }
 
     @Then("I verify alert appears with correct Org Unit, Domain, Status")
