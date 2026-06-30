@@ -525,10 +525,10 @@ public class AlertStepDefs {
         for (Map<String, String> field : fields) {
             String fieldName = field.get("fieldName");
             String expectedValue = field.get("expectedValue");
-            List<String> liveMonitoringField = alertDetailsManualPage.getDetectionDetailsForLiveMonitoringSanction(fieldName);
+            List<String> liveMonitoringField = alertDetailsManualPage.getDetectionDetailsForLiveMonitoring(fieldName);
             System.out.println("Live monitoring field value: " + liveMonitoringField);
             if (Objects.equals(fieldName, "Detection Description")) {
-                expectedValue = expectedValue;
+                expectedValue = expectedValue + " - " + ScenarioDataContainer.getInstance().getValue("paymentId");
             }
             assertThat(liveMonitoringField.toString()).contains(expectedValue);
         }
