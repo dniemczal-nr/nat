@@ -3,7 +3,7 @@ Feature: Validate static Detection for wlm.
 
   Scenario: Validate wlm b2bc wlm entity static detection is working as expected
     Given I open NetReveal Environment
-    And I log into NetReveal as "ADMIN"
+    And I log into NetReveal as "test_b2bc_cba_01"
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->Administration->Data Source Checks"
     Then I assert that the title of the page contains: "Detection Check Manager"
@@ -45,7 +45,7 @@ Feature: Validate static Detection for wlm.
 
   Scenario: Validate wlm b2bc wlm payment static detection is working as expected
     Given I open NetReveal Environment
-    And I log into NetReveal as "ADMIN"
+    And I log into NetReveal as "test_b2bc_cba_01"
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->Administration->Data Source Checks"
     Then I assert that the title of the page contains: "Detection Check Manager"
