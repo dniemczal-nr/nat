@@ -403,10 +403,6 @@ public class Utils extends BasePage<Utils> {
     }
 
     private String menuLevelPredicate(String label, boolean firstLevel) {
-        // The top-level <li> is a direct child of the root <ul class="menu-list parent">.
-        // Every deeper level is nested inside the parent <li> via
-        // <div class="menu-section"><ul class="menu-list sub-menu"><li>...</li></ul></div>,
-        // so the predicate must descend through that wrapper instead of expecting a direct child.
         String prefix = firstLevel
                 ? "/li"
                 : "/div[contains(concat(' ', normalize-space(@class), ' '), ' menu-section ')]"
@@ -427,7 +423,6 @@ public class Utils extends BasePage<Utils> {
         try {
             Actions actions = new Actions(driver);
 
-            // Build the scope by hovering through every ancestor level (everything except the leaf).
             StringBuilder scopeXpath = new StringBuilder("//nav//ul[contains(@class,'menu-list')]");
             for (int i = 0; i < menuPath.size() - 1; i++) {
                 scopeXpath.append(menuLevelPredicate(menuPath.get(i), i == 0));

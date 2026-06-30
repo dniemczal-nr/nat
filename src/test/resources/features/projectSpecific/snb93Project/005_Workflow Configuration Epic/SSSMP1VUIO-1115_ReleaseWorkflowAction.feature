@@ -5,7 +5,7 @@
  @snb_apps_93
  @snb_apps_93_1.2.0
  @SSSMP1VUIO-1115
- @snb_apps_93_005
+ #@snb_apps_93_005 - disabled as it has been refactored to NewToReleased.feature
 
  @DomainSanity
  Feature: SSSMP1VUIO-1115 New action Release: From Release Requested to Released

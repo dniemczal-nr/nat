@@ -4,7 +4,7 @@
 @snb_apps_93
 @snb_apps_93_2.06.0
 @SSSMP1VUIO-2271
-@snb_apps_93_005
+#@snb_apps_93_005 - disabled as it has been refactored to e2eRejectReleaseWorkflowAction.feature
 
 Feature: SSSMP1VUIO-2271 Test final actions Reject + Release for PS message (PRE_SCREENING_SEQ-SNB sequence)
 

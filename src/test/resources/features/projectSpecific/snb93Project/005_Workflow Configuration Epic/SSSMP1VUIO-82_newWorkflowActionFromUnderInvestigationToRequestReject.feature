@@ -4,7 +4,7 @@
 @snb_apps_93
 @snb_apps_93_1.2.0
 @SSSMP1VUIO-82
-@snb_apps_93_005
+#@snb_apps_93_005 - disabled as this transition is covered by NewToRejected.feature (SNB 4)
 
 Feature: SSSMP1VUIO-82 New action: From Under Investigation to Request Reject
 

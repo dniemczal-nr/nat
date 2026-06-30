@@ -347,6 +347,59 @@ Feature: New To Reject Workflow Action TC
       | SSSMP1VUIO-1332-SWIFTMTMessageForPaymentOperationsDomain.xml | SNB.FROM.NETREVEAL.1 | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | SWIFT        |
       | NUSUK_PAYOPS_TESTDATA_SOAP_2767.xml                          | NUSUK.OUT.2          | Payment Operations | Payment Operations Investigator Group | Payment Operations Supervisor Group | NeoIndonesia |
 
+  #SCENARIO 4b (merged from SSSMP1VUIO-1061): PO Reject -> Transaction Status Failed + APPROVED 2nd response
+  @SSSMP1VUIO-1061
+  @ConsolidatedSanity
+  Scenario Outline: SNB 4b: Reject single alert and verify transaction status Failed and APPROVED second response (PaymentOperations)
+    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+      | <XML SOAP File> |
+    And I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value          |
+      | Alert ID        | W%             |
+      | Active/Inactive | Active         |
+      | Status          | New            |
+      | Type/Sub-Type   | Payment Operations |
+    And I select the first not locked Wlm Alert on the All Alerts Page
+   #Assign -> Request Reject -> Reject
+    And I select key action type: "Assign"
+    And I search and select for "%System User%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I select key action type: "Request Reject"
+    And I select value: "Others" from dropdown list with name: "REASON_CODE"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
+    And I assert that Alert status is "Reject Requested"
+    And I select key action type: "Reject"
+    And I select value: "Others" from dropdown list with name: "REASON_CODE"
+    And I enter value: "Rejected test" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
+    And I click radio button with label: "Stay on this alert"
+    And I click button with label: "Save"
+    And I wait for end of the processing
+    And I click button with label: "Confirm"
+    And I assert that Alert status is "Rejected"
+   #Verify transaction status updated to Failed + APPROVED second response
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value    |
+      | Alert ID        | W%       |
+      | Active/Inactive | Inactive |
+      | Status          | Rejected |
+    And I see value: "Failed" in column: "Transaction Status" in row: "1" in section name: "Matching Alerts"
+    And I wait for end of the processing
+    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
+    And I save the response to file "<Output Path>"
+    And I read the checks from the response file and confirm APPROVED for second <value> tags "<Output Path>"
+    Then I am logging out
+
+    Examples:
+      | XML SOAP File             | Output Path                                     |
+      | SSSMP1VUIO-1061_SOAP1.xml | testFiles/MxMessages/1061secondResponse.xml.out |
+
    #SCENARIO 5:
   Scenario Outline:  SNB 5: Workflow for Payment Operations (New > Under Investigation > Information Requested > Under Investigation > Reject Requested > Rejected)
     When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs

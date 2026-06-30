@@ -4,7 +4,7 @@
 @snb_apps_93
 @SSSMP1VUIO-76
 @snb_apps_93_1.3.0
-@snb_apps_93_005
+#@snb_apps_93_005 - disabled as transition is covered by NewToReleased.feature (SNB 6) and email wizard by EmailWizard.feature
 
 Feature: SSSMP1VUIO-76-Workflow Action Request Release From No-Response
 
