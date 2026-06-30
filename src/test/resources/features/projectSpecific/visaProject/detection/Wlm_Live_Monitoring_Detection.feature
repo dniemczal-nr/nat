@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags=c -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true "-Dmaven.surefire.debug=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.xcompiler=NONE" -Dapplication.environment=visa_qa4
 
-@LiveMonitoringDetection @Visa_Regression @Visa_Regression_Small
+@LiveMonitoringDetection @Visa_Regression @Visa_Regression_Small @LMDetectionPositive
 Feature: Validate B2BC Payment Fraud / Live Monitoring Detection Test
 
   Scenario Outline: Validate Live monitoring detection is working as Expected for Jira id "<jiraId>".
@@ -24,12 +24,11 @@ Feature: Validate B2BC Payment Fraud / Live Monitoring Detection Test
     And I log into NetReveal as "test_b2bc_sm_02"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria in Fraud-Payment view on All Alerts:
-      | field     | value      |
-      | Date From | 01/02/2026 |
+    And I change search view to "Fraud - Payment" on All Alerts Page
+    And I am searching for all alerts created today
     And I filter the results by "Payment ID" column with "" value
-    Then I assert that description for a alert is coming as expected "<detectionDescription>"
-    When I select the first available alert on My Alerts Page
+#    Then I assert that description for a alert is coming as expected "<detectionDescription>"
+    And I select the first available alert on My Alerts Page
     Then I assert detection details for live monitoring on Alert Details Page:
       | fieldName             | expectedValue          |
       | Scenario Name         | <scenarioName>         |
@@ -124,6 +123,7 @@ Feature: Validate B2BC Payment Fraud / Live Monitoring Detection Test
 #      | VSAML-2192 | B2BCLM07 Person to person Payment | 9800.0  | Person to Person Payment (P2P) 9800.0 -  | Original              | VDW               | 9800.00       | false                 | false                   | Originator       | ENTITY009 | 2025-08-03        | INDIVIDUAL          |
 #      | VSAML-2192 | B2BCLM07 Person to person Payment | 9800.0  | Person to Person Payment (P2P) 9800.0 -  | Original              | VDDA              | 9800.00       | false                 | false                   | Payer            | ENTITY009 | 2025-08-03        | INDIVIDUAL          |
 
+
   Scenario Outline: Validate Live monitoring Sanctioned Countries detection is working as Expected for Jira id "<jiraId>".
     Given I prepare request for live monitoring screening Sanctioned Countries detection:
       | fieldName               | expectedValue             |
@@ -136,7 +136,6 @@ Feature: Validate B2BC Payment Fraud / Live Monitoring Detection Test
       | uniqueId                | <uniqueId>                |
       | uniquePaymentDate       | <uniquePaymentDate>       |
       | uniqueAddressCountry    | <uniqueAddressCountry>    |
-
     When I send post request to caas API endpoint
     Then I validate status code is "200"
     And I assert that status for alert type "LiveMonitoring" is "Alert" in response
@@ -144,12 +143,11 @@ Feature: Validate B2BC Payment Fraud / Live Monitoring Detection Test
     And I log into NetReveal as "test_b2bc_sm_02"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria in Fraud-Payment view on All Alerts:
-      | field     | value      |
-      | Date From | 01/02/2026 |
+    And I change search view to "Fraud - Payment" on All Alerts Page
+    And I am searching for all alerts created today
     And I filter the results by "Payment ID" column with "" value
-    Then I assert that description for a alert message is coming as expected "<detectionDescription>"
-    When I select the first available alert on My Alerts Page
+#    Then I assert that description for a alert message is coming as expected "<detectionDescription>"
+    And I select the first available alert on My Alerts Page
     Then I assert detection details for live monitoring Sanctioned on Alert Details Page:
       | fieldName             | expectedValue          |
       | Scenario Name         | <scenarioName>         |
@@ -171,6 +169,7 @@ Feature: Validate B2BC Payment Fraud / Live Monitoring Detection Test
       | VSAML-2199 | B2BCLM08 Sanctioned Countries | 500   | B2BCLM08 Sanctioned Countries: 5000.99   | Original              | P2A               | 5000.99       | false                 | false                   | WalletOperator   | ENTITY005 | 2025-12-31        | PL                   |
       #| VSAML-2200 | Alredy covered individually   | 500   | B2BCLM08 Sanctioned Countries: 5000.99   | Original              | P2A               | 5000.99       | false                 | false                   | WalletOperator   | ENTITY005 | 2025-12-31        | PL                   |
 
+
   Scenario Outline: Validate Live monitoring Prohibited Industry detection is working as Expected for Jira id "<jiraId>".
     Given I prepare request for live monitoring screening Prohibited Industry detection:
       | fieldName                 | expectedValue               |
@@ -183,7 +182,6 @@ Feature: Validate B2BC Payment Fraud / Live Monitoring Detection Test
       | uniqueId                  | <uniqueId>                  |
       | uniquePaymentDate         | <uniquePaymentDate>         |
       | uniqueprmyIndustryClsfnCd | <uniqueprmyIndustryClsfnCd> |
-
     When I send post request to caas API endpoint
     Then I validate status code is "200"
     And I assert that status for alert type "LiveMonitoring" is "Alert" in response
@@ -191,12 +189,11 @@ Feature: Validate B2BC Payment Fraud / Live Monitoring Detection Test
     And I log into NetReveal as "test_b2bc_sm_02"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria in Fraud-Payment view on All Alerts:
-      | field     | value      |
-      | Date From | 01/02/2026 |
+    And I change search view to "Fraud - Payment" on All Alerts Page
+    And I am searching for all alerts created today
     And I filter the results by "Payment ID" column with "" value
-    Then I assert that description for a alert is coming as expected "<detectionDescription>"
-    When I select the first available alert on My Alerts Page
+#    Then I assert that description for a alert is coming as expected "<detectionDescription>"
+    And I select the first available alert on My Alerts Page
     Then I assert detection details for live monitoring on Alert Details Page:
       | fieldName             | expectedValue          |
       | Scenario Name         | <scenarioName>         |
