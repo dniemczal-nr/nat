@@ -15,6 +15,9 @@ Feature: Load all needed data for CDD tests
     When I read and store date from endofday file from BATCH server for default orgunit
     And I insert files with correct end of day into default orgunit directory
       | ./testFiles/IFS/CDD/02-30/CUSTOMERS_YYYYMMDD.txt |
+    And I wait for the acquisition to finish
+    And I wait for the scoring to finish
+    Then I mark CDD risk-factor scenarios as ready for testing
 
   @ISPREYLGEP-29
   Scenario: I put all of the batch files needed for processing into the acquisition directory
@@ -24,6 +27,9 @@ Feature: Load all needed data for CDD tests
     When I read and store date from endofday file from BATCH server for default orgunit
     And I insert files with correct end of day into default orgunit directory
       | ./testFiles/IFS/CDD/01-29/CUSTOMERS_YYYYMMDD.txt              |
+    And I wait for the acquisition to finish
+    And I wait for the scoring to finish
+    Then I mark CDD risk-factor scenarios as ready for testing
 
   @ISPREYLGEP-38
   Scenario: I put all of the batch files needed for processing into the acquisition directory
@@ -34,4 +40,7 @@ Feature: Load all needed data for CDD tests
     And I insert files with correct end of day into default orgunit directory
       | ./testFiles/IFS/CDD/08-38/CUSTOMERS_YYYYMMDD.txt              |
       | ./testFiles/IFS/CDD/08-38/CUSTOMER_CUSTOMER_LINK_YYYYMMDD.txt |
+    And I wait for the acquisition to finish
+    And I wait for the scoring to finish
+    Then I mark CDD risk-factor scenarios as ready for testing
 

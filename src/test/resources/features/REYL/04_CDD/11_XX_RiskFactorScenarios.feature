@@ -8,11 +8,13 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
   - Verification of specific risk factor contributions via DB assertions
   - One scenario per risk factor (starting with PEP)
 
+  Background: Wait for the tests to be ready
   ###########################################################################
   # SCENARIO 0 – LOAD AND PROCESS CUSTOMERS (SETS GLOBAL READY FLAG)
   ###########################################################################
 
   @TC-RISKFACTORS-LOAD
+  @TC-RISKFACTORS-NAMES
   Scenario: Load CDD risk-factor test customers and process them
     Given I increment endofday by one for default orgunit
     And I set connection with BATCH server
@@ -25,9 +27,80 @@ Feature: 11 CDD - XX - Risk factor scenarios (REYL)
     And I wait for the scoring to finish
     Then I mark CDD risk-factor scenarios as ready for testing
 
-  ###########################################################################
-  # SCENARIO 1 – BAD NEWS RISK (7.8.1)
-  ###########################################################################
+   ###########################################################################
+   # SCENARIO NAMES – STRICT VERIFICATION FOR P AND C CUSTOMERS
+   ###########################################################################
+
+  @TC-RISKFACTORS-NAMES
+  @ISPREYLGEP-XX
+  Scenario: CDD risk factor names assigned to customers match configuration strictly
+    Given CDD risk-factor scenarios are ready for testing
+    Then the following CDD risk-factor names are present for the customers:
+      | customerId                   | riskFactorName                                       |
+      | CUSTOMER_7.8.1_C1_948021F9D5 | Bad news                                             |
+      | CUSTOMER_7.8.1_C1_948021F9D5 | Business relations with main customers and providers |
+      | CUSTOMER_7.8.1_C1_948021F9D5 | Class of beneficiaries                               |
+      | CUSTOMER_7.8.1_C1_948021F9D5 | Main place of business                               |
+      | CUSTOMER_7.8.1_C1_948021F9D5 | RCA Status                                           |
+      | CUSTOMER_7.8.1_C1_948021F9D5 | Relationship Nature                                  |
+      | CUSTOMER_7.8.1_C1_948021F9D5 | Relationship scope                                   |
+      | CUSTOMER_7.8.1_C1_948021F9D5 | Relevant links                                       |
+      | CUSTOMER_7.8.1_C1_948021F9D5 | Source of funds                                      |
+      | CUSTOMER_7.8.1_C1_948021F9D5 | Source of wealth                                     |
+      | CUSTOMER_7.8.1_C1_948021F9D5 | Market sensitive information                         |
+      | CUSTOMER_7.8.1_C1_948021F9D5 | Suspicious Activity Report (SAR)                     |
+      | CUSTOMER_7.8.1_C1_948021F9D5 | Number of safe-deposit boxes                         |
+      | CUSTOMER_7.8.1_C1_948021F9D5 | Country of incorporation                             |
+      | CUSTOMER_7.8.1_C1_948021F9D5 | Presence of public funds                             |
+      | CUSTOMER_7.8.1_C1_948021F9D5 | Links to high-risk sectors                           |
+      | CUSTOMER_7.8.1_C1_948021F9D5 | Criminal legal proceeding                            |
+      | CUSTOMER_7.8.1_C1_948021F9D5 | Companies issuing bearer shares                      |
+      | CUSTOMER_7.8.1_C1_948021F9D5 | Armaments flag                                       |
+      | CUSTOMER_7.8.1_C1_948021F9D5 | Complex Structure                                    |
+      | CUSTOMER_7.8.1_C1_948021F9D5 | Contact With Customer                                |
+      | CUSTOMER_7.8.1_C1_948021F9D5 | Legal Form                                           |
+      | CUSTOMER_7.8.1_C1_948021F9D5 | Commercial Account type (OPCO)                       |
+      | CUSTOMER_7.8.1_C1_948021F9D5 | WLM Sanctioned                                       |
+      | CUSTOMER_7.8.1_C1_948021F9D5 | WLM RCA                                              |
+      | CUSTOMER_7.8.1_C1_948021F9D5 | WLM Internal List                                    |
+      | CUSTOMER_7.8.1_C1_948021F9D5 | Manual Risk Adjustment[1]                            |
+      | CUSTOMER_7.8.1_C1_948021F9D5 | Internal Rejected Subjects                           |
+      | CUSTOMER_7.8.1_P1_05A01A174F | Bad news                                             |
+      | CUSTOMER_7.8.1_P1_05A01A174F | Main place of business                               |
+      | CUSTOMER_7.8.1_P1_05A01A174F | PEP Self Declaration                                 |
+      | CUSTOMER_7.8.1_P1_05A01A174F | Other PEP/RCA                                        |
+      | CUSTOMER_7.8.1_P1_05A01A174F | RCA Status                                           |
+      | CUSTOMER_7.8.1_P1_05A01A174F | Relationship Nature                                  |
+      | CUSTOMER_7.8.1_P1_05A01A174F | Relationship scope                                   |
+      | CUSTOMER_7.8.1_P1_05A01A174F | Relevant links                                       |
+      | CUSTOMER_7.8.1_P1_05A01A174F | Source of funds                                      |
+      | CUSTOMER_7.8.1_P1_05A01A174F | Source of wealth                                     |
+      | CUSTOMER_7.8.1_P1_05A01A174F | Market sensitive information                         |
+      | CUSTOMER_7.8.1_P1_05A01A174F | Suspicious Activity Report (SAR)                     |
+      | CUSTOMER_7.8.1_P1_05A01A174F | Number of safe-deposit boxes                         |
+      | CUSTOMER_7.8.1_P1_05A01A174F | Country of origin                                    |
+      | CUSTOMER_7.8.1_P1_05A01A174F | Employment status                                    |
+      | CUSTOMER_7.8.1_P1_05A01A174F | Presence of public funds                             |
+      | CUSTOMER_7.8.1_P1_05A01A174F | Links to high-risk sectors                           |
+      | CUSTOMER_7.8.1_P1_05A01A174F | Nationality                                          |
+      | CUSTOMER_7.8.1_P1_05A01A174F | Residence                                            |
+      | CUSTOMER_7.8.1_P1_05A01A174F | Criminal legal proceeding                            |
+      | CUSTOMER_7.8.1_P1_05A01A174F | Armaments flag                                       |
+      | CUSTOMER_7.8.1_P1_05A01A174F | Complex Structure                                    |
+      | CUSTOMER_7.8.1_P1_05A01A174F | Contact With Customer                                |
+      | CUSTOMER_7.8.1_P1_05A01A174F | Commercial Account type (OPCO)                       |
+      | CUSTOMER_7.8.1_P1_05A01A174F | WLM Sanctioned                                       |
+      | CUSTOMER_7.8.1_P1_05A01A174F | WLM PEP Type                                         |
+      | CUSTOMER_7.8.1_P1_05A01A174F | WLM PEP                                              |
+      | CUSTOMER_7.8.1_P1_05A01A174F | WLM RCA                                              |
+      | CUSTOMER_7.8.1_P1_05A01A174F | WLM Internal List                                    |
+      | CUSTOMER_7.8.1_P1_05A01A174F | Manual Risk Adjustment                               |
+      | CUSTOMER_7.8.1_P1_05A01A174F | Internal Rejected Subjects                           |
+      | CUSTOMER_7.8.1_P1_05A01A174F | Class of beneficiaries Risk                          |
+
+   ###########################################################################
+   # SCENARIO 1 – BAD NEWS RISK (7.8.1)
+   ###########################################################################
 
   @TC-096
   @ISPREYLGEP-46

@@ -7,6 +7,7 @@ Feature: 02 Bo Percentage Ownership tests
 
   Background:
     Given I open NetReveal Environment
+    Given CDD risk-factor scenarios are ready for testing
 
   @TC-007
   Scenario: I verify the customer link types relevant for KYC
@@ -62,24 +63,13 @@ Feature: 02 Bo Percentage Ownership tests
       | <inScopeCustomer1> |
       | <inScopeCustomer2> |
     Then I start odd processing
+    And I verify that the worst connected party risk contribution is propagated
+      | checkName          | expectedContribution       | expectedInfo              | propagationRequired   |
+      | <propagationCheck> | <expectedPropagationValue> | <expectedPropagationInfo> | <propagationRequired> |
 
     Examples:
-      | customer1            | customer2            | linkType | percentageOwnership | inScopeCustomer1 | inScopeCustomer2 | toTimestamp    |
-      | C1_OUT_RETAILLWITP15 | C2_OUT_CONNEENA7147R | Investor | 100                 | FALSE            | FALSE            | 99991231000000 |
-      | C3_IN_RETAILJS08S94V | C4_OUT_CONNE2N5JUWHG | Investor | 100                 | TRUE             | TRUE             | 99991231000000 |
-      | C5_OUT_CORPOLSRFOZY7 | C6_IN_PROSPE4WBLZYV6 | Investor | 100                 | FALSE            | TRUE             | 99991231000000 |
-      | C7_IN_PROSPEMJLV5R8E | C8_OUT_CORPOQ2N51RV6 | Dementor | 100                 | TRUE             | FALSE            | 99991231000000 |
-      | C9_IN_CONNECWU3DPFJV | C10_OUT_INSTD4A17QNG | Investor | 0                   | TRUE             | TRUE             | 99991231000000 |
-      | C11_IN_RETAIEY1M1E96 | C12_OUT_PRIVUH703IDG | Investor | 100                 | TRUE             | TRUE             | 99991231000000 |
-      | C13_IN_CONNEC4QY3S8O | C14_OUT_CORPTTANGYSG | Investor | -1                  | TRUE             | FALSE            | 99991231000000 |
-      | C15_IN_RETAIBR9K9III | C16_OUT_CONN1H851KAX | Investor | 101                 | TRUE             | FALSE            | 99991231000000 |
-      | C17_IN_PROSPJI90N3XJ | C18_OUT_CORPTTDDZM83 | Investor | 100                 | TRUE             | FALSE            | 19991231000000 |
-  
-  
-  
-  
-  
-  
-  
-  
-  
+      | customer1         | customer2         | linkType | percentageOwnership | inScopeCustomer1 | inScopeCustomer2 | toTimestamp    | propagationCheck           | expectedPropagationValue | expectedPropagationInfo                               | propagationRequired | Purpose                                     |
+      | CUSTOMER_01_29_C1 | CUSTOMER_01_29_M1 | Investor | 100                 | FALSE            | TRUE             | 99991231000000 | Worst Connected Party Risk | 0                        | Connected Party with the highest risk: (<customer1>). | TRUE                | Spec-compliant direction, relevant link     |
+      | CUSTOMER_01_29_C2 | CUSTOMER_01_29_M2 | Dementor | 100                 | FALSE            | TRUE             | 99991231000000 | Worst Connected Party Risk | 0                        | Connected Party with the highest risk: (<customer1>). | FALSE               | Spec-compliant direction, non-relevant link |
+      | CUSTOMER_01_29_M3 | CUSTOMER_01_29_C3 | Investor | 100                 | FALSE            | TRUE             | 99991231000000 | Worst Connected Party Risk | 0                        | Connected Party with the highest risk: (<customer1>). | FALSE               | Reverse direction, relevant link            |
+      | CUSTOMER_01_29_M4 | CUSTOMER_01_29_C4 | Dementor | 100                 | FALSE            | TRUE             | 99991231000000 | Worst Connected Party Risk | 0                        | Connected Party with the highest risk: (<customer1>). | FALSE               | Reverse direction, non-relevant link        |

@@ -2,7 +2,10 @@ package com.netreveal.glue;
 
 import com.netreveal.support.CommonDataHolder;
 import com.netreveal.support.DatabaseDataHandler;
+import com.netreveal.support.IfsBatchHandler;
 import com.netreveal.support.OddProcessingSupport;
+import com.netreveal.support.Waits;
+import com.netreveal.support.Utils;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -21,6 +24,8 @@ import java.util.function.Function;
 public class OddReylSteps {
     private final Logger logger = LogManager.getLogger(this);
     private final OddProcessingSupport oddProcessingSupport = new OddProcessingSupport();
+    private final Waits waits = new Waits();
+    private final Utils utils = new Utils();
     private String customer1;
     private String customer2;
     private static final Map<String, Integer> REVIEW_DAYS_BY_RISK_LEVEL = Map.of(
@@ -238,36 +243,148 @@ public class OddReylSteps {
 
     @When("I insert a customer customer link with given type and percentage ownership")
     public void iInsertACustomerCustomerLinkWithGivenTypeAndPercentageOwnership(DataTable dataTable) {
+        //      | customer1   | customer2   | linkType   | percentageOwnership   | toTimestamp   |
+        List<String> cclRows = new ArrayList<>();
+        List<String> customersToRescore = new ArrayList<>();
+
         dataTable.asMaps().forEach(row -> {
-//      | customer1   | customer2   | linkType   | percentageOwnership   | toTimestamp   |
             customer1 = row.get("customer1");
             customer2 = row.get("customer2");
             String linkType = row.get("linkType");
             String percentageOwnership = row.get("percentageOwnership");
             String toTimestamp = row.get("toTimestamp");
 
-            String normalizedToTimestamp = toTimestamp;
-            if (toTimestamp != null && toTimestamp.matches("\\d{14}")) {
-                normalizedToTimestamp = "%s-%s-%s %s:%s:%s".formatted(
-                        toTimestamp.substring(0, 4),
-                        toTimestamp.substring(4, 6),
-                        toTimestamp.substring(6, 8),
-                        toTimestamp.substring(8, 10),
-                        toTimestamp.substring(10, 12),
-                        toTimestamp.substring(12, 14));
-            }
+            String fromTimestamp = "19000101000000";
+            String ultimateBoFlag = "";
+            String parentSourceUniqueId = "-1";
+            String parentLinkType = "";
+            String parentPercentageOwnership = "";
 
-            String insertQuery = """
-                    INSERT INTO CUSTOMER_CUSTOMER_LINK (CUSTOMER1_ID, CUSTOMER2_ID, LINK_TYPE, TO_TIMESTAMP, PERCENTAGE_OWNERSHIP)
-                    VALUES ('%s', '%s', '%s', TO_TIMESTAMP('%s', 'YYYY-MM-DD HH24:MI:SS'), %s)
-                    """.formatted(customer1, customer2, linkType, normalizedToTimestamp, percentageOwnership);
+            String normalizedToTimestamp = (toTimestamp == null || toTimestamp.isBlank())
+                    ? "99991231000000"
+                    : toTimestamp;
 
-            DatabaseDataHandler.initDatabaseDataHandler().executeUpdateStatementAndCommit(insertQuery);
-            logger.info("Inserted CUSTOMER_CUSTOMER_LINK for customer1={}, customer2={}, link_type={}, " +
-                        "percentage_ownership={}, to_timestamp={}",
+            String cclRow = String.join("|",
+                    customer1,
+                    customer2,
+                    linkType,
+                    percentageOwnership,
+                    ultimateBoFlag,
+                    fromTimestamp,
+                    normalizedToTimestamp,
+                    parentSourceUniqueId,
+                    parentLinkType,
+                    parentPercentageOwnership
+            );
+
+            cclRows.add(cclRow);
+            customersToRescore.add(customer2);
+
+            logger.info("Prepared CCL IFS row for customer1={}, customer2={}, link_type={}, " +
+                            "percentage_ownership={}, to_timestamp={}",
                     customer1, customer2, linkType, percentageOwnership, normalizedToTimestamp);
         });
 
+        IfsBatchHandler ifsBatchHandler = new IfsBatchHandler();
+        String cclFileName = "CUSTOMER_CUSTOMER_LINK_YYYYMMDD.txt";
+
+        ifsBatchHandler
+                .clean()
+                .putArray(cclRows)
+                .nameFile(cclFileName)
+                .save();
+
+        utils.batchIngest(ifsBatchHandler.getPath(cclFileName));
+
+        customersToRescore.stream()
+                .distinct()
+                .forEach(customerId -> {
+                    logger.info("Prepared customer2={} for rescore through batch ingestion", customerId);
+                });
+    }
+
+    @Then("I verify that the worst connected party risk contribution is propagated")
+    public void iVerifyThatTheWorstConnectedPartyRiskContributionIsPropagated(DataTable dataTable) {
+        if (customer1 == null || customer2 == null) {
+            throw new AssertionError("customer1/customer2 are not set. Run the insert customer link step first.");
+        }
+
+        List<Map<String, String>> rows = dataTable.asMaps(String.class, String.class);
+        if (rows.size() != 1) {
+            throw new AssertionError("Expected exactly one propagation expectation row, but got " + rows.size());
+        }
+
+        Map<String, String> expected = rows.get(0);
+        String expectedCheckName = expected.get("checkName");
+        String expectedContribution = expected.get("expectedContribution");
+        String expectedInfo = expected.get("expectedInfo");
+        String propagationRequired = expected.get("propagationRequired");
+
+        if (expectedCheckName == null || expectedCheckName.isBlank()) {
+            throw new AssertionError("Missing required value: checkName");
+        }
+        if (expectedContribution == null || expectedContribution.isBlank()) {
+            throw new AssertionError("Missing required value: expectedContribution");
+        }
+        if (expectedInfo == null || expectedInfo.isBlank()) {
+            throw new AssertionError("Missing required value: expectedInfo");
+        }
+        boolean isPropagationRequired = propagationRequired == null || Boolean.parseBoolean(propagationRequired);
+        if (!isPropagationRequired) {
+            logger.info("Propagation check skipped for customer1={} customer2={} based on example parameter", customer1, customer2);
+            return;
+        }
+
+        String resolvedExpectedInfo = expectedInfo
+                .replace("<customer1>", customer1)
+                .replace("{customer1}", customer1);
+
+        String contributionQuery = """
+                SELECT CONTRIB.CHECK_NAME AS CHECK_NAME,
+                       CONTRIB.CONTRIBUTION AS CONTRIBUTION,
+                       CONTRIB.INFO AS INFO
+                FROM CDD_CUSTOMER_SCORE_CONTRIB CONTRIB
+                LEFT JOIN CDD_CUSTOMER_SCORE SCORE ON CONTRIB.SCORE_ID = SCORE.ID
+                WHERE CUSTOMER_ID = '%s'
+                AND UPPER(CHECK_NAME) = UPPER('%s')
+                """.formatted(customer2, expectedCheckName);
+
+        long timeoutMillis = 60_000L;
+        long intervalMillis = 5_000L;
+        long start = System.currentTimeMillis();
+
+        while (true) {
+            DatabaseDataHandler db = DatabaseDataHandler.initDatabaseDataHandler();
+            String actualContribution = db.executeSelectStatementAndGetSpecificColumn(contributionQuery, "CONTRIBUTION");
+            String actualCheckName = db.executeSelectStatementAndGetSpecificColumn(contributionQuery, "CHECK_NAME");
+            String actualInfo = db.executeSelectStatementAndGetSpecificColumn(contributionQuery, "INFO");
+
+            if (actualContribution != null && !actualContribution.isBlank()) {
+                if (actualCheckName == null || !actualCheckName.equalsIgnoreCase(expectedCheckName)) {
+                    throw new AssertionError("Contribution for %s has unexpected check name. expected=%s, actual=%s"
+                            .formatted(customer2, expectedCheckName, actualCheckName));
+                }
+                if (!actualContribution.contains(expectedContribution)) {
+                    throw new AssertionError("Contribution for %s has unexpected value. expectedContains=%s, actual=%s"
+                            .formatted(customer2, expectedContribution, actualContribution));
+                }
+                if (actualInfo == null || !actualInfo.contains(resolvedExpectedInfo)) {
+                    throw new AssertionError("Contribution info for %s has unexpected value. expectedContains=%s, actual=%s"
+                            .formatted(customer2, resolvedExpectedInfo, actualInfo));
+                }
+
+                logger.info("Contribution propagation verified for customer2={} with customer1={} and checkName={}",
+                        customer2, customer1, expectedCheckName);
+                return;
+            }
+
+            if (System.currentTimeMillis() - start > timeoutMillis) {
+                throw new AssertionError("No contribution found for customer2=%s and checkName=%s within timeout. Last query=\"%s\""
+                        .formatted(customer2, expectedCheckName, contributionQuery));
+            }
+
+            waits.waitForMilliseconds((int) intervalMillis);
+        }
     }
 
     @Given("I stop odd processing")

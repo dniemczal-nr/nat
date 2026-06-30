@@ -93,6 +93,58 @@ public class RiskFactorScenarioStepDefs {
         }
     }
 
+    @Then("the following CDD risk-factor names are present for the customers:")
+    public void theFollowingCddRiskFactorNamesArePresentForTheCustomers(DataTable dataTable) {
+        List<Map<String, String>> rows = dataTable.asMaps(String.class, String.class);
+        DatabaseDataHandler db = DatabaseDataHandler.initDatabaseDataHandler();
+
+        int total = rows.size();
+        int passed = 0;
+        StringBuilder failures = new StringBuilder();
+
+        for (int i = 0; i < rows.size(); i++) {
+            Map<String, String> row = rows.get(i);
+            String customerId = row.get("customerId");
+            String expectedRiskFactorName = row.get("riskFactorName");
+
+            String query = String.format(
+                    "SELECT CONTRIB.CHECK_NAME AS CHECK_NAME FROM CDD_CUSTOMER_SCORE_CONTRIB CONTRIB " +
+                            "LEFT JOIN CDD_CUSTOMER_SCORE SCORE ON CONTRIB.SCORE_ID = SCORE.ID " +
+                            "WHERE CUSTOMER_ID = '%s' AND CHECK_NAME = '%s'",
+                    customerId, expectedRiskFactorName);
+
+            String actualRiskFactorName = db.executeSelectStatementAndGetSpecificColumn(query, "CHECK_NAME");
+
+            boolean ok = actualRiskFactorName != null
+                    && !actualRiskFactorName.isBlank()
+                    && actualRiskFactorName.equals(expectedRiskFactorName);
+
+            if (ok) {
+                passed++;
+            } else {
+                if (!failures.isEmpty()) {
+                    failures.append("\n");
+                }
+                failures.append(String.format(
+                        "Row %d FAILED (strict name check): customerId='%s', expectedRiskFactorName='%s', actualRiskFactorName='%s', query=\"%s\"",
+                        i + 1,
+                        customerId,
+                        expectedRiskFactorName,
+                        actualRiskFactorName,
+                        query
+                ));
+            }
+        }
+
+        if (!failures.isEmpty()) {
+            String summary = String.format("Summary (strict name check): %d/%d rows passed; %d failed.", passed, total, total - passed);
+            String message = summary + "\nFailures:\n" + failures;
+            throw new AssertionError(message);
+        } else {
+            assertThat(passed).isEqualTo(total);
+        }
+    }
+
     @Given("^I build and store customer msg \"(.*)\"$")
     public void iBuildAndStoreCustomerMsg(String templateKey) {
         // Resolve envelope/payload paths from templateKey: templateKey is the payload file name.
@@ -107,7 +159,7 @@ public class RiskFactorScenarioStepDefs {
         }
 
         // Generate random customer id (max 32 chars), inject into payload where CustomerSourceUniqueId appears.
-        String customerId = generateRandomCustomerId(templateKey);
+        String customerId = generateRandomCustomerId();
         payload = payload.replace("CUST-E2E-002", customerId);
 
         String message = envelope.replace("%payload%", payload).replace("%identifier%", customerId);
@@ -116,7 +168,7 @@ public class RiskFactorScenarioStepDefs {
         scenarioDataContainer.putValue("customerId", customerId);
     }
 
-    private String generateRandomCustomerId(String templateKey) {
+    private String generateRandomCustomerId() {
         // Generate a 32-character hex-like ID seeded by current time.
         long now = System.currentTimeMillis();
         Random random = new Random(now);
