@@ -12,7 +12,14 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
     @FindBy(xpath = "//span[contains(@id,'clear')]")
     private WebElement clearButton;
 
+    @FindBy(xpath = "//h1[contains(text(), 'Edit Disclosure')]")
+    private WebElement editDisclosurePageHeader;
+
     public void clickClearButtonToClearSearchCriteria() {
         waits.waitForElementToBeClickableAndClick(clearButton);
+    }
+
+    public void verifyUserIsPresentOnEditDisclosurePage() {
+        waits.waitForElementVisibility(editDisclosurePageHeader);
     }
 }
