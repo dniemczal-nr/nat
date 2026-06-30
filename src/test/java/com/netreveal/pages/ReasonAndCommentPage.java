@@ -147,6 +147,11 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
         }
     }
 
+    public boolean isActionVisibleOnReasonAndCommentPage(String actionName) {
+        By actionLabel = By.xpath("//label[contains(normalize-space(),'" + actionName + "')]");
+        return !driver.findElements(actionLabel).isEmpty();
+    }
+
     public void validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton() {
         waits.waitForElementVisibility(reasonSelect);
         String selectedReason = new Select(reasonSelect).getFirstSelectedOption().getText();

@@ -144,6 +144,16 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//img[contains(@alt,'Link selected cases to current case')]")
     private WebElement linkCaseToCurrentCaseButton;
 
+    @FindBy(xpath = "//span[contains(@id,'LinkCustomer')]/img"
+            + " | //img[contains(@alt,'Link Customer')]"
+            + " | //img[contains(@alt,'Link customer')]")
+    private WebElement linkCustomerMassActionButton;
+
+    @FindBy(xpath = "//span[contains(@id,'LinkTransaction')]/img"
+            + " | //img[contains(@alt,'Link Transaction')]"
+            + " | //img[contains(@alt,'Link transaction')]")
+    private WebElement linkTransactionMassActionButton;
+
     @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
     private WebElement firstEntitiesRow;
 
@@ -547,8 +557,23 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         return utils.isElementPresent(By.xpath(path));
     }
 
+    public boolean isCaseAssignedToUser(String caseName, String assignedUser) {
+        String path = "//tr[.//td[contains(@class,'CASE_NAME') and normalize-space()='" + caseName + "']]"
+                + "/td[contains(@class,'ASSIGNED_TO') and contains(normalize-space(),'" + assignedUser + "')]";
+        waits.waitForElementVisibility(firstCaseRow);
+        return utils.isElementPresent(By.xpath(path));
+    }
+
     public void clickLinkCaseToCurrentCaseIcon() {
         waits.waitForElementToBeClickableAndClick(linkCaseToCurrentCaseButton);
+    }
+
+    public void clickLinkCustomerMassActionIcon() {
+        waits.waitForElementToBeClickableAndClick(linkCustomerMassActionButton);
+    }
+
+    public void clickLinkTransactionMassActionIcon() {
+        waits.waitForElementToBeClickableAndClick(linkTransactionMassActionButton);
     }
 
     public void navigateBackToCurrentCase() {

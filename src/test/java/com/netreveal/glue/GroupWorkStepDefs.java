@@ -4097,6 +4097,149 @@ public class GroupWorkStepDefs {
         allCasesPage.selectMultipleNonLockedCaseCheckboxes(noOfCases, status);
     }
 
+    @When("I click on Assign mass action on All Cases Page")
+    public void iClickOnAssignMassActionOnAllCasesPage() throws InterruptedException {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.clickAssignIcon();
+    }
+
+    @Then("I verify action {string} is visible on Reason and Comment Page")
+    public void iVerifyActionIsVisibleOnReasonAndCommentPage(String actionName) {
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        assertThat(reasonAndCommentPage.isActionVisibleOnReasonAndCommentPage(actionName)).isTrue();
+    }
+
+    @Then("I verify selected cases are assigned to remembered EIM user on All Cases Page")
+    public void iVerifySelectedCasesAreAssignedToRememberedEimUserOnAllCasesPage() {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> caseNames = scenarioDataContainer.getList("rtmCaseNames");
+        String assignedUser = scenarioDataContainer.getValue("assignedUser");
+        assertWithMessage("No case names were stored for mass action verification").that(caseNames).isNotEmpty();
+        assertWithMessage("No assigned user was stored for mass action verification").that(assignedUser).isNotEmpty();
+
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        Utils utils = new Utils();
+        for (String caseName : caseNames) {
+            allCasesPage.clickClearButton();
+            utils.filterCaseResultsByColumnAndValue("Case Name", caseName);
+            assertWithMessage("Case " + caseName + " was not assigned to remembered user: " + assignedUser)
+                    .that(allCasesPage.isCaseAssignedToUser(caseName, assignedUser))
+                    .isTrue();
+        }
+    }
+
+    @Then("I verify remembered Note and Add Note audit entry on each selected case")
+    public void iVerifyRememberedNoteAndAddNoteAuditEntryOnEachSelectedCase() {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> caseNames = scenarioDataContainer.getList("rtmCaseNames");
+        assertWithMessage("No case names were stored for mass action verification").that(caseNames).isNotEmpty();
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        Utils utils = new Utils();
+        for (String caseName : caseNames) {
+            allCasesPage.clickClearButton();
+            utils.filterCaseResultsByColumnAndValue("Case Name", caseName);
+            iSelectTheFirstAvailableCaseOnAllCasesPage();
+            caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+            //caseDetailsPage.navigateToSpecifiedTab("Content");
+            caseDetailsPage.navigateToSpecifiedTabInContentTab("Notes");
+            assertWithMessage("Remembered note was not present on selected case: " + caseName)
+                    .that(caseDetailsPage.isCorrectNotePresent())
+                    .isTrue();
+            caseDetailsPage.clickAuditButton();
+            caseDetailsPage.storeCaseAuditLogEntries();
+            boolean addNoteAuditEntryFound = caseDetailsPage.getStoredCaseAuditLogEntries().stream()
+                    .anyMatch(auditLogEntry -> auditLogEntry.values().stream()
+                            .filter(Objects::nonNull)
+                            .map(String::toLowerCase)
+                            .anyMatch(value -> value.contains("add note")));
+            assertWithMessage("Add Note audit entry was not present for selected case: " + caseName)
+                    .that(addNoteAuditEntryFound).isTrue();
+            caseDetailsPage.comeBackToAllCasesPage();
+        }
+    }
+
+    @When("I click on Link Customer mass action on All Cases Page")
+    public void iClickOnLinkCustomerMassActionOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.clickLinkCustomerMassActionIcon();
+    }
+
+    @When("I click on Link Transaction mass action on All Cases Page")
+    public void iClickOnLinkTransactionMassActionOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.clickLinkTransactionMassActionIcon();
+    }
+
+    @Then("^I verify remembered Customers tab and Link Customer audit entry on each selected case$")
+    public void iVerifyRememberedCustomersTabAndLinkCustomerAuditEntryOnEachSelectedCase() {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> caseNames = scenarioDataContainer.getList("rtmCaseNames");
+        List<String> customerNames = scenarioDataContainer.getList("customerNames");
+        assertWithMessage("No case names were stored for mass action verification").that(caseNames).isNotEmpty();
+        assertWithMessage("No customer names were stored for case link verification").that(customerNames).isNotEmpty();
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        Utils utils = new Utils();
+        for (String caseName : caseNames) {
+            allCasesPage.clickClearButton();
+            utils.filterCaseResultsByColumnAndValue("Case Name", caseName);
+            iSelectTheFirstAvailableCaseOnAllCasesPage();
+            caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+            //caseDetailsPage.navigateToSpecifiedTab("Subjects");
+            caseDetailsPage.navigateToSpecifiedTabInSubjectsTab("Customers");
+            for (String customerName : customerNames) {
+                scenarioDataContainer.putValue("customerName", customerName);
+                assertWithMessage("Linked customer was not present on Case Details Page: " + customerName)
+                        .that(caseDetailsPage.isRememberedCustomerPresent()).isTrue();
+            }
+            caseDetailsPage.clickAuditButton();
+            caseDetailsPage.storeCaseAuditLogEntries();
+            boolean linkCustomerAuditEntryFound = caseDetailsPage.getStoredCaseAuditLogEntries().stream()
+                    .anyMatch(auditLogEntry -> auditLogEntry.values().stream()
+                            .filter(Objects::nonNull)
+                            .map(String::toLowerCase)
+                            .anyMatch(value -> value.contains("link customer")));
+            assertWithMessage("Link Customer audit entry was not present for selected case: " + caseName)
+                    .that(linkCustomerAuditEntryFound).isTrue();
+            caseDetailsPage.comeBackToAllCasesPage();
+        }
+    }
+
+    @Then("^I verify remembered Transactions tab and Link Transaction audit entry on each selected case$")
+    public void iVerifyRememberedTransactionsTabAndLinkTransactionAuditEntryOnEachSelectedCase() {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> caseNames = scenarioDataContainer.getList("rtmCaseNames");
+        List<String> transactionIds = scenarioDataContainer.getList("transactionIds");
+        assertWithMessage("No case names were stored for mass action verification").that(caseNames).isNotEmpty();
+        assertWithMessage("No transaction IDs were stored for case link verification").that(transactionIds).isNotEmpty();
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        Utils utils = new Utils();
+        for (String caseName : caseNames) {
+            allCasesPage.clickClearButton();
+            utils.filterCaseResultsByColumnAndValue("Case Name", caseName);
+            iSelectTheFirstAvailableCaseOnAllCasesPage();
+            caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+            caseDetailsPage.navigateToTabInCaseDetailsTab("Entities");
+            caseDetailsPage.navigateToTabInCaseDetailsTab("Transactions");
+            for (String transactionId : transactionIds) {
+                scenarioDataContainer.putValue("transactionId", transactionId);
+                assertWithMessage("Linked transaction was not present on Case Details Page: " + transactionId)
+                        .that(caseDetailsPage.isRememberedTransactionPresent())
+                        .isTrue();
+            }
+            caseDetailsPage.clickAuditButton();
+            caseDetailsPage.storeCaseAuditLogEntries();
+            boolean linkTransactionAuditEntryFound = caseDetailsPage.getStoredCaseAuditLogEntries().stream()
+                    .anyMatch(auditLogEntry -> auditLogEntry.values().stream()
+                            .filter(Objects::nonNull)
+                            .map(String::toLowerCase)
+                            .anyMatch(value -> value.contains("link transaction")));
+            assertWithMessage("Link Transaction audit entry was not present for selected case: " + caseName)
+                    .that(linkTransactionAuditEntryFound)
+                    .isTrue();
+            caseDetailsPage.comeBackToAllCasesPage();
+        }
+    }
+
     @When("I click on Closed mass action")
     public void iClickOnClosedMassAction() {
         allCasesPage = AllCasesPage.initAllCasesPage();

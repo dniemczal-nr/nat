@@ -847,6 +847,12 @@ public class BackOfficeStepDefs {
         transactionsPage.selectAvailableTransactionCheckboxesAndRememberIds(Integer.parseInt(transactionCount));
     }
 
+    @When("^I select (.*) available Transactions checkboxes on Transactions Page for current case link$")
+    public void iSelectAvailableTransactionsCheckboxesOnTransactionsPageForCurrentCaseLink(String transactionCount) {
+        transactionsPage = TransactionsPage.initTransactionsPage();
+        transactionsPage.selectAvailableTransactionCheckboxesAndRememberIds(Integer.parseInt(transactionCount));
+    }
+
     @When("^I get first available Transactions Id on Transactions Page$")
     public void iGetFirstAvailableTransactionsIdOnTransactionsPage() {
         transactionsPage = TransactionsPage.initTransactionsPage();

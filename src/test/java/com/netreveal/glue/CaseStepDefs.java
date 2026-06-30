@@ -233,7 +233,6 @@ public class CaseStepDefs {
         assertThat(caseDetailsPage.isRememberedCustomerPresent()).isTrue();
     }
 
-
     @Then("^I assert that remembered Customer Id is present on Case Details Page$")
     public void iAssertThatRememberedCustomerIdIsPresentOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
@@ -923,6 +922,25 @@ public class CaseStepDefs {
         for (int i = 0; i < Integer.parseInt(noOfCases); i++) {
             iCreateManualCaseForRTM("true", dataTable);
         }
+    }
+
+    @When("^I create a manual case for RTM and remember it for further steps if \"(.*)\"$")
+    public void iCreateManualCaseForRtmAndRememberItForFurtherStepsIf(String isCaseCreationReqd, DataTable dataTable) {
+        if (Boolean.parseBoolean(isCaseCreationReqd)) {
+            iCreateManualCaseForRTM("true", dataTable);
+            caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+            caseDetailsPage.getCaseIdFromMainContent();
+        }
+    }
+
+    @When("I open remembered manually created Case from All Cases Page")
+    public void iOpenRememberedManuallyCreatedCaseFromAllCasesPage() {
+        MainMenuPage mainMenuPage = MainMenuPage.initMainMenuPage();
+        mainMenuPage.goToMainMenuSection();
+        mainMenuPage.goToPage("Group Work->All Cases");
+        GroupWorkStepDefs groupWorkStepDefs = new GroupWorkStepDefs();
+        groupWorkStepDefs.iSearchForStoredCaseIdOnAllCasesPage();
+        groupWorkStepDefs.iSelectTheFirstAvailableCaseOnAllCasesPage();
     }
 
     @When("I create a case from alert for RTM")

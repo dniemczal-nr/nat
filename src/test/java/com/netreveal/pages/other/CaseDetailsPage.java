@@ -114,7 +114,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private WebElement searchButton;
 
     @FindBy(xpath = "//span[contains(@id,'Submit')][contains(text(),'Submit')]")
-    private WebElement txnsubmitButton;
+    private WebElement txnSubmitButton;
 
     @FindBy(xpath = "//div[contains(@id,'bottomButtons')]//span[contains(@id,'Update')]"
             + " | //span[contains(@id,'UPDATE')]")
@@ -1424,7 +1424,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         transactionIdField.clear();
         transactionIdField.sendKeys(wildcardSearch);
         fillTransactionDateBetweenIfPresent(transactionDateBetween);
-        txnsubmitButton.click();
+        txnSubmitButton.click();
         selectFirstCheckbox();
         getFirstTransactionId();
         By mainActionButtonBy = By.xpath("//a[contains(@id,'MainActionButton')]/img");
