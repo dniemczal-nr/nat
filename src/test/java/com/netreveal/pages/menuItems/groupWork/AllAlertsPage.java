@@ -2001,4 +2001,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         rowData.put("status",  row.findElement(By.xpath(".//td[contains(@class, ' STATUS')]")).getText());
         return rowData;
     }
+
+    public void clickOnAlert() {
+        waits.waitForElementToBeClickableAndClick(firstAlert);
+    }
+
 }

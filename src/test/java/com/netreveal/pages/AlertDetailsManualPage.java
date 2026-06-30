@@ -7,6 +7,7 @@ import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
+import org.testng.Assert;
 
 import java.io.File;
 import java.io.IOException;
@@ -544,7 +545,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//div[contains(@class, 'collapsibleButtons')]//a[contains(@id, 'WLM')])[1]")
     private WebElement anyWlmAlertKeyActionButton;
 
-    @FindBy(xpath = "(//div[contains(@class, 'collapsibleButtons')]//a[contains(@id, 'CDD')])[1]")
+    @FindBy(xpath = "(//div[contains(@class, 'collapsibleButtons')]//a[contains(@id, 'CDD')])[2]")
     private WebElement anyCddAlertKeyActionButton;
 
     @FindBy(xpath = "(//div[contains(@class, 'collapsibleButtons')]//a[contains(@id, 'AML')])[1]")
@@ -1098,6 +1099,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//input[@name='SUBJECT_SRC_REF_ID']//parent::b//span")
     private WebElement customerId;
 
+    @FindBy(xpath = "//*[contains(text(), 'You cannot upload more than 1 file')]")
+    private WebElement multipleFileUploadErrorMsg;
+
+    @FindBy(xpath = "//div[contains(@id,'drag')]//input[@class='ab-file-upload-multiple']")
+    private WebElement uploadFileEle;
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
@@ -2961,6 +2967,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void selectCddAlertKeyAction(String action) {
         Actions actionLinkNewCase = new Actions(driver);
+        waits.waitForElementVisibility(anyCddAlertKeyActionButton);
         actionLinkNewCase.moveToElement(anyCddAlertKeyActionButton).perform();
         switch (action) {
             case "Assign":
@@ -3014,7 +3021,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "VGSI AMLQ Pending with Client":
                 keyAction(vgsiAmlqPendingWithClientKeyActionButton);
                 break;
-            case "AMLQ Upload":
+            case "AMLQ Uploaded":
                 keyAction(amlqUploadedKeyActionButton);
                 break;
             case "Alert Review":
@@ -3926,7 +3933,44 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void clickOnCustomerIdOnAlertDetailsPage() {
-        customerId.click();
+        waits.waitForElementToBeClickableAndClick(customerId);
+    }
+
+    public void uploadMultiplePdfFiles() {
+
+        waits.waitForProcessingToFinish(processingTable);
+
+        final String onboardingCommentKey = "OnboardingComment";
+        final By dragAreaBy = By.xpath("//div[contains(@id,'drag')]//input[@class='ab-file-upload-multiple']");
+
+        //  String uploadPath = "testFiles/onboarding/VBC_AMLQ_GoodPDF_Editable.pdf";
+        String uploadPath = Paths.get("testFiles", "onboarding", "VBC_AMLQ_GoodPDF_Editable.pdf").toAbsolutePath().toString();
+        // Set file detector only for true remote sessions (Grid/Selenoid), not local ChromeDriver
+        if (driver instanceof org.openqa.selenium.remote.RemoteWebDriver && !(driver instanceof org.openqa.selenium.chrome.ChromeDriver)) {
+            ((org.openqa.selenium.remote.RemoteWebDriver) driver).setFileDetector(new org.openqa.selenium.remote.LocalFileDetector());
+        }
+
+        WebElement dropArea = driver.findElement(dragAreaBy);
+        dropArea.sendKeys(uploadPath + "\n" + uploadPath);
+
+    }
+
+    public void verifyErrorMessageOnMultipleFileUpload() {
+        waits.waitForElementVisibility(multipleFileUploadErrorMsg);
+        Assert.assertEquals(multipleFileUploadErrorMsg.getText().trim(), "You cannot upload more than 1 file(s)" );
+    }
+
+    public void clickOnCancelButton() {
+        waits.waitForElementToBeClickableAndClick(universalCancelButton);
+    }
+
+    public void verifyAlertStatusIsNotChangedToAMLQUpload() {
+        waits.waitForElementVisibility(alertStatus);
+        String alertStatusText = alertStatus.getText().trim();
+        Assert.assertFalse(
+                alertStatusText.contains("AMLQ Uploaded"),
+                "Alert status should not contain 'AMLQ Upload'. Actual status: " + alertStatusText
+        );
     }
 
 }

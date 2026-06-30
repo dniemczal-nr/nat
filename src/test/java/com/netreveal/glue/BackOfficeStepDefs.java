@@ -7,8 +7,10 @@ import com.netreveal.pages.menuItems.backOffice.subjects.AssociatedPartiesPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.CustomersPage;
 import com.netreveal.pages.other.*;
 import com.netreveal.support.ScenarioDataContainer;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.testng.Assert;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -52,16 +54,13 @@ public class BackOfficeStepDefs {
     }
 
     @When("^I am searching for all customers with ctype \"(.*)\" and ptype \"(.*)\" and category \"(.*)\"$")
-    public void iAmSearchingForAllCustomersWithCTypeAndPTypeAndCategory(String customerType, String partnerType,
-                                                                        String customerCategory) {
+    public void iAmSearchingForAllCustomersWithCTypeAndPTypeAndCategory(String customerType, String partnerType, String customerCategory) {
         customersPage = CustomersPage.initCustomersPage();
-        customersPage.findCustomerByIdAndPartnerTypeAndCategory("%C%", customerType, partnerType,
-                customerCategory);
+        customersPage.findCustomerByIdAndPartnerTypeAndCategory("%C%", customerType, partnerType, customerCategory);
     }
 
     @When("^I am searching for all customers with type \"(.*)\" and type \"(.*)\" and unit \"(.*)\"$")
-    public void iAmSearchingForAllCustomersWithTypeAndTypeAndUnit(String customerType, String partnerType,
-                                                                  String organizationUnit) {
+    public void iAmSearchingForAllCustomersWithTypeAndTypeAndUnit(String customerType, String partnerType, String organizationUnit) {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.findCustomerByIdAndTypeAndUnit("%C%", customerType, partnerType, organizationUnit);
     }
@@ -109,10 +108,8 @@ public class BackOfficeStepDefs {
         assertThat(customersPage.isAlertIdentifierHyperlinkPresent()).isFalse();
     }
 
-    @Then("^I assert that Alert status equals \"(.*)\" and Alert is assigned to \"(.*)\" in Open AML Alerts Tab "
-            + "on Customer Page$")
-    public void iAssertThatAlertStatusEqualsAndAlertIsAssignedToInOpenAmlAlertsTabOnCustomerPage(String status,
-                                                                                                 String assignment) {
+    @Then("^I assert that Alert status equals \"(.*)\" and Alert is assigned to \"(.*)\" in Open AML Alerts Tab " + "on Customer Page$")
+    public void iAssertThatAlertStatusEqualsAndAlertIsAssignedToInOpenAmlAlertsTabOnCustomerPage(String status, String assignment) {
         customersPage = CustomersPage.initCustomersPage();
         assertThat(customersPage.isCorrectStatusPresentInOpenAmlAlertsTab(status)).isTrue();
         assertThat(customersPage.isCorrectAssignmentPresentInOpenAmlAlertsTab(assignment)).isTrue();
@@ -276,8 +273,7 @@ public class BackOfficeStepDefs {
         customerDetailsPage.clickSaveAssociatedPartyButton();
     }
 
-    @Then("^I assert that Associated Party is created and contains data entered during creation "
-            + "on Customer Details Page$")
+    @Then("^I assert that Associated Party is created and contains data entered during creation " + "on Customer Details Page$")
     public void iAssertThatAssociatedPartyIsCreatedAndContainsDataEnteredDuringCreationOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         assertThat(customerDetailsPage.isWorkflowActionCompletedLabelPresent()).isTrue();
@@ -410,8 +406,7 @@ public class BackOfficeStepDefs {
         customerDetailsPage.clickAddOrUpdateButton();
     }
 
-    @Then("^I assert that Customer Exemption status contains text entered during adding or updating "
-            + "on Customer Details Page$")
+    @Then("^I assert that Customer Exemption status contains text entered during adding or updating " + "on Customer Details Page$")
     public void iAssertThatCustomerExemptionStatusContainsTextEnteredDuringAddingOrUpdatingOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         assertThat(customerDetailsPage.isWorkflowActionCompletedLabelPresent()).isTrue();
@@ -425,8 +420,7 @@ public class BackOfficeStepDefs {
         customerDetailsPage.clickAddOrUpdateButton();
     }
 
-    @Then("^I assert that Customer Monitoring status contains text entered during adding or updating "
-            + "on Customer Details Page$")
+    @Then("^I assert that Customer Monitoring status contains text entered during adding or updating " + "on Customer Details Page$")
     public void iAssertThatCustomerMonitoringStatusContainsTextEnteredDuringAddingOrUpdatingOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         assertThat(customerDetailsPage.isWorkflowActionCompletedLabelPresent()).isTrue();
@@ -519,8 +513,7 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage.clickSaveInformationButton();
     }
 
-    @Then("^I assert that correct Associated Information about Arrest Details is present "
-            + "on Associated Party Details Page$")
+    @Then("^I assert that correct Associated Information about Arrest Details is present " + "on Associated Party Details Page$")
     public void iAssertThatCorrectAssociatedInformationAboutArrestDetailsIsPresentOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         assertThat(associatedPartyDetailsPage.isCorrectAssociatedInformationAboutArrestDetailsPresent()).isTrue();
@@ -593,8 +586,7 @@ public class BackOfficeStepDefs {
         associatedPartiesPage.clickSearch();
     }
 
-    @Then("^I assert that Associated Party is created and contains data entered during creation "
-            + "on Associated Parties Page$")
+    @Then("^I assert that Associated Party is created and contains data entered during creation " + "on Associated Parties Page$")
     public void iAssertThatAssociatedPartyIsCreatedAndContainsDataEnteredDuringCreationOnAssociatedPartiesPage() {
         associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
         assertThat(associatedPartiesPage.isAssociatedPartyContainsDataEnteredDuringCreating()).isTrue();
@@ -1358,8 +1350,7 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage.countNumberOfArrestDetailsInformation();
     }
 
-    @Then("^I assert that there is one more Arrest Details Associated Information after copy "
-            + "on Associated Party Details Page$")
+    @Then("^I assert that there is one more Arrest Details Associated Information after copy " + "on Associated Party Details Page$")
     public void iAssertThatThereIsOneMoreArrestDetailsAssociatedInformationAfterCopyOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         assertThat(associatedPartyDetailsPage.isOneMoreArrestDetailsAssociatedInformation()).isTrue();
@@ -1703,5 +1694,19 @@ public class BackOfficeStepDefs {
     public void iSelectFirstAvailableAlert() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.clickOnAlertIdLink();
+    }
+
+    @And("I clicks on the PDF download link")
+    public void iClicksOnThePDFDownloadLink() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.clickOnPDFDownloadLink();
+    }
+
+    @Then("I verify PDF file should be downloaded successfully")
+    public void iVerifyPDFFileShouldBeDownloadedSuccessfully() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        String downloadPath = System.getProperty("download.dir", "/home/seluser/Downloads");
+        Assert.assertTrue(customerDetailsPage.isPdfDownloaded(downloadPath, "VBC_AMLQ_GoodPDF_Editable", 30), "Expected PDF was not downloaded");
+
     }
 }

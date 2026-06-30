@@ -3748,7 +3748,7 @@ public class GroupWorkStepDefs {
     @When("I perform the pdf upload action on cdd alert details page for the following status transition:")
     public void performPdfUploadActions() throws InterruptedException {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        iSelectKeyActionOnAlertDetailsPageForCdd("AMLQ Upload");
+        iSelectKeyActionOnAlertDetailsPageForCdd("AMLQ Uploaded");
         alertDetailsManualPage.uploadOnboardingPdfFile();
         alertDetailsManualPage.clickSave();
     }
@@ -4076,5 +4076,54 @@ public class GroupWorkStepDefs {
             AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
             allAlertsPage.clearFiltersFromMatchingAlertsTable();
         }
+    }
+
+    @And("I click a alert on allalert page")
+    public void iClickAAlertOnAllalertPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickOnAlert();
+    }
+
+    @And("I click on {string} on alert details page")
+    public void iClickOnAMLQUploadOnCustomerAlertDetailsPage(String action) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectAlertAction(action);
+    }
+
+    @And("I click on upload file button")
+    public void iClickOnUploadFileButton() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickUploadFileButton();
+    }
+
+    @And("I perform the multiple pdf upload action on cdd alert details page")
+    public void iPerformTheMutiplePdfUploadActionOnCddAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        iSelectKeyActionOnAlertDetailsPageForCdd("AMLQ Uploaded");
+        alertDetailsManualPage.uploadMultiplePdfFiles();
+    }
+
+    @Then("I Verify the errorMessage on uploading multiple files")
+    public void iVerifyTheErrorMessageOnUploadingMultipleFiles() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.verifyErrorMessageOnMultipleFileUpload();
+    }
+
+    @And("I perform the pdf upload action on cdd alert details page")
+    public void iPerformThePdfUploadActionOnCddAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.uploadOnboardingPdfFile();
+    }
+
+    @And("I click on cancel button on AMLQ upload")
+    public void iClickOnCancelButtonOnAMLQUpload() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOnCancelButton();
+    }
+
+    @Then("I Verify alert status is not changed")
+    public void iVerifyAlertStatusIsNotChanged() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.verifyAlertStatusIsNotChangedToAMLQUpload();
     }
 }
