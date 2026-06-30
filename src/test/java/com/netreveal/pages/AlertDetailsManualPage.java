@@ -3938,22 +3938,61 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
         waits.waitForProcessingToFinish(processingTable);
 
+        final String onboardingCommentKey = "OnboardingComment";
         final By dragAreaBy = By.xpath("//div[contains(@id,'drag')]//input[@class='ab-file-upload-multiple']");
 
-        ClassLoader classLoader = getClass().getClassLoader();
+        String uniqueComment = utils.getTextWithUniqueTimestamp("VBC_AMLQ_GoodPDF_Editable.pdf");
+        scenarioDataContainer.putValue(onboardingCommentKey, uniqueComment);
+        attachedDocumentComment.clear();
+        attachedDocumentComment.sendKeys(uniqueComment);
 
-        File file = new File(Objects.requireNonNull(classLoader.getResource("testFiles/onboarding/VBC_AMLQ_GoodPDF_Editable.pdf")).getFile());
+        String pdfPaths = ScenarioDataContainer.getInstance().getValue("pdfPaths");
 
-        String uploadPath = file.getAbsolutePath();
-
-        // RemoteWebDriver fix (Grid)
-        if (driver instanceof org.openqa.selenium.remote.RemoteWebDriver && !(driver instanceof org.openqa.selenium.chrome.ChromeDriver)) {
-            ((org.openqa.selenium.remote.RemoteWebDriver) driver).setFileDetector(new org.openqa.selenium.remote.LocalFileDetector());
+        if (pdfPaths == null || pdfPaths.trim().isEmpty()) {
+            throw new IllegalArgumentException("Missing value for key: pdfPaths");
         }
 
-        WebElement dropArea = driver.findElement(dragAreaBy);
+        try {
 
-        dropArea.sendKeys(uploadPath + "\n" + uploadPath);
+            StringBuilder allUploadPaths = new StringBuilder();
+
+            String[] files = pdfPaths.split(";");
+
+            Path uploadDir = Paths.get(System.getProperty("user.dir"), "artifacts", "selenium-upload");
+            Files.createDirectories(uploadDir);
+
+            for (String filePath : files) {
+
+                Path source = Paths.get(filePath).toAbsolutePath().normalize();
+
+                if (!Files.exists(source) || !Files.isRegularFile(source) || !Files.isReadable(source)) {
+                    throw new IllegalArgumentException("Source PDF not found/readable: " + source);
+                }
+
+                Path localUploadCopy = uploadDir.resolve(source.getFileName()).normalize();
+                Files.copy(source, localUploadCopy, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+
+                String uploadPath = localUploadCopy.toFile().getCanonicalPath();
+
+                logger.info("Uploading file: {}", uploadPath);
+
+                allUploadPaths.append(uploadPath).append("\n");
+            }
+
+            if (driver instanceof org.openqa.selenium.remote.RemoteWebDriver && !(driver instanceof org.openqa.selenium.chrome.ChromeDriver)) {
+                ((org.openqa.selenium.remote.RemoteWebDriver) driver).setFileDetector(new org.openqa.selenium.remote.LocalFileDetector());
+            }
+
+            WebElement dropArea = driver.findElement(dragAreaBy);
+
+            // IMPORTANT: multiple files in one sendKeys
+            dropArea.sendKeys(allUploadPaths.toString().trim());
+
+            waits.waitForElementVisibility(By.cssSelector("ul.ab-drop-field-file-list.selectedFileList li"));
+
+        } catch (IOException e) {
+            throw new RuntimeException("Failed preparing upload file(s)", e);
+        }
     }
 
     public void verifyErrorMessageOnMultipleFileUpload() {
