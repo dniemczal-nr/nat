@@ -4,6 +4,7 @@ import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import org.openqa.selenium.*;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
@@ -15,10 +16,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.text.Normalizer;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Collectors;
 
@@ -3940,19 +3938,22 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
         waits.waitForProcessingToFinish(processingTable);
 
-        final String onboardingCommentKey = "OnboardingComment";
         final By dragAreaBy = By.xpath("//div[contains(@id,'drag')]//input[@class='ab-file-upload-multiple']");
 
-        //  String uploadPath = "testFiles/onboarding/VBC_AMLQ_GoodPDF_Editable.pdf";
-        String uploadPath = Paths.get("testFiles", "onboarding", "VBC_AMLQ_GoodPDF_Editable.pdf").toAbsolutePath().toString();
-        // Set file detector only for true remote sessions (Grid/Selenoid), not local ChromeDriver
+        ClassLoader classLoader = getClass().getClassLoader();
+
+        File file = new File(Objects.requireNonNull(classLoader.getResource("testFiles/onboarding/VBC_AMLQ_GoodPDF_Editable.pdf")).getFile());
+
+        String uploadPath = file.getAbsolutePath();
+
+        // RemoteWebDriver fix (Grid)
         if (driver instanceof org.openqa.selenium.remote.RemoteWebDriver && !(driver instanceof org.openqa.selenium.chrome.ChromeDriver)) {
             ((org.openqa.selenium.remote.RemoteWebDriver) driver).setFileDetector(new org.openqa.selenium.remote.LocalFileDetector());
         }
 
         WebElement dropArea = driver.findElement(dragAreaBy);
-        dropArea.sendKeys(uploadPath + "\n" + uploadPath);
 
+        dropArea.sendKeys(uploadPath + "\n" + uploadPath);
     }
 
     public void verifyErrorMessageOnMultipleFileUpload() {
