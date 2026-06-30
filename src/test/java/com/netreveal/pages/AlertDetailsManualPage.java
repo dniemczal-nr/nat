@@ -3949,7 +3949,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         String pdfPaths = ScenarioDataContainer.getInstance().getValue("pdfPaths");
 
         if (pdfPaths == null || pdfPaths.trim().isEmpty()) {
-            throw new IllegalArgumentException("Missing value for key: pdfPaths");
+            pdfPaths = System.getProperty(
+                    "pdfPaths",
+                    "testFiles/onboarding/VBC_AMLQ_GoodPDF_Editable.pdf"
+            );
         }
 
         try {
