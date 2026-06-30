@@ -9,6 +9,7 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 import org.testng.Assert;
+import org.testng.asserts.SoftAssert;
 
 import java.io.File;
 import java.io.IOException;
@@ -3990,8 +3991,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void verifyErrorMessageOnMultipleFileUpload() {
+        waits.waitForSeconds(3);
         waits.waitForElementVisibility(multipleFileUploadErrorMsg);
-        Assert.assertEquals(multipleFileUploadErrorMsg.getText().trim(), "You cannot upload more than 1 file(s)" );
+        SoftAssert softAssert = new SoftAssert();
+        softAssert.assertEquals(multipleFileUploadErrorMsg.getText().trim(), "You cannot upload more than 1 file(s)" );
+        softAssert.assertAll();
     }
 
     public void clickOnCancelButton() {
