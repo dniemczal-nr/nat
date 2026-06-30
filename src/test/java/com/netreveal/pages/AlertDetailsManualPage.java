@@ -3938,63 +3938,54 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
         waits.waitForProcessingToFinish(processingTable);
 
-        final String onboardingCommentKey = "OnboardingComment";
         final By dragAreaBy = By.xpath("//div[contains(@id,'drag')]//input[@class='ab-file-upload-multiple']");
 
-        String uniqueComment = utils.getTextWithUniqueTimestamp("VBC_AMLQ_GoodPDF_Editable.pdf");
-        scenarioDataContainer.putValue(onboardingCommentKey, uniqueComment);
-        attachedDocumentComment.clear();
-        attachedDocumentComment.sendKeys(uniqueComment);
+        String pdfPath = ScenarioDataContainer.getInstance().getValue("pdfPaths");
 
-        String pdfPaths = ScenarioDataContainer.getInstance().getValue("pdfPaths");
-
-        if (pdfPaths == null || pdfPaths.trim().isEmpty()) {
-            pdfPaths = System.getProperty(
+        if (pdfPath == null || pdfPath.trim().isEmpty()) {
+            pdfPath = System.getProperty(
                     "pdfPaths",
                     "testFiles/onboarding/VBC_AMLQ_GoodPDF_Editable.pdf"
             );
         }
 
+        String fileToUpload = pdfPath.split(";")[0]; // single file
+
         try {
-
-            StringBuilder allUploadPaths = new StringBuilder();
-
-            String[] files = pdfPaths.split(";");
 
             Path uploadDir = Paths.get(System.getProperty("user.dir"), "artifacts", "selenium-upload");
             Files.createDirectories(uploadDir);
 
-            for (String filePath : files) {
+            Path source = Paths.get(fileToUpload).toAbsolutePath().normalize();
 
-                Path source = Paths.get(filePath).toAbsolutePath().normalize();
+            Path localCopy = uploadDir.resolve(source.getFileName());
+            Files.copy(source, localCopy, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
 
-                if (!Files.exists(source) || !Files.isRegularFile(source) || !Files.isReadable(source)) {
-                    throw new IllegalArgumentException("Source PDF not found/readable: " + source);
-                }
+            String uploadPath = localCopy.toFile().getCanonicalPath();
 
-                Path localUploadCopy = uploadDir.resolve(source.getFileName()).normalize();
-                Files.copy(source, localUploadCopy, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-
-                String uploadPath = localUploadCopy.toFile().getCanonicalPath();
-
-                logger.info("Uploading file: {}", uploadPath);
-
-                allUploadPaths.append(uploadPath).append("\n");
+            if (driver instanceof org.openqa.selenium.remote.RemoteWebDriver
+                    && !(driver instanceof org.openqa.selenium.chrome.ChromeDriver)) {
+                ((org.openqa.selenium.remote.RemoteWebDriver) driver)
+                        .setFileDetector(new org.openqa.selenium.remote.LocalFileDetector());
             }
 
-            if (driver instanceof org.openqa.selenium.remote.RemoteWebDriver && !(driver instanceof org.openqa.selenium.chrome.ChromeDriver)) {
-                ((org.openqa.selenium.remote.RemoteWebDriver) driver).setFileDetector(new org.openqa.selenium.remote.LocalFileDetector());
-            }
+            WebElement input = driver.findElement(dragAreaBy);
 
-            WebElement dropArea = driver.findElement(dragAreaBy);
+            // ✔ Upload 1
+            input.sendKeys(uploadPath);
 
-            // IMPORTANT: multiple files in one sendKeys
-            dropArea.sendKeys(allUploadPaths.toString().trim());
+            waits.waitForSeconds(2);
 
-            waits.waitForElementVisibility(By.cssSelector("ul.ab-drop-field-file-list.selectedFileList li"));
+            // ✔ Upload 2 (same file again)
+            input = driver.findElement(dragAreaBy);
+            input.sendKeys(uploadPath);
 
-        } catch (IOException e) {
-            throw new RuntimeException("Failed preparing upload file(s)", e);
+            waits.waitForElementVisibility(
+                    By.cssSelector("ul.ab-drop-field-file-list.selectedFileList li")
+            );
+
+        } catch (Exception e) {
+            throw new RuntimeException("File upload failed", e);
         }
     }
 
