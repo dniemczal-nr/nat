@@ -114,3 +114,4 @@ drafts_ai_workflow/api-config.local.yaml
 /opencode.json
 /specifications/md/DEL5.md
 /specifications/pdf/DEL5.pdf
+**/node_modules/
