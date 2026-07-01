@@ -48,6 +48,7 @@ public class DownloadHelper {
     }
 
     private boolean hasAnyFile() {
+        System.out.println("Has Any File Directory: " + Constants.sDownloadDirectory);
         try (Stream<Path> files = Files.list(Constants.sDownloadDirectory)) {
             return files.anyMatch(Files::isRegularFile);
         } catch (IOException e) {
@@ -56,6 +57,7 @@ public class DownloadHelper {
     }
 
     private boolean hasOngoingDownload() {
+        System.out.println("Has Ongoing Download Directory: " + Constants.sDownloadDirectory);
         try (Stream<Path> files = Files.list(Constants.sDownloadDirectory)) {
             return files.anyMatch(file -> {
                 String name = file.getFileName().toString().toLowerCase();
@@ -79,6 +81,7 @@ public class DownloadHelper {
     }
 
     public boolean isReportPdfDownloaded() {
+        System.out.println("DOWNLOAD DIRECTORY USED: " + Constants.sDownloadDirectory);
         try (Stream<Path> files = Files.list(Constants.sDownloadDirectory)) {
             return files.filter(Files::isRegularFile).map(file -> file.getFileName().toString()).anyMatch(this::isValidReportPdfName);
         } catch (IOException e) {
