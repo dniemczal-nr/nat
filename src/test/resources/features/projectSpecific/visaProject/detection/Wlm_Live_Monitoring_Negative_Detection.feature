@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags=@LiveMonitoringDetectionNegative -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true "-Dmaven.surefire.debug=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.xcompiler=NONE" -Dapplication.environment=visa_azureqa3
 
-@LiveMonitoringDetection @Visa_Regression @Negative_Scenario @Visa_Regression_Small
+@LiveMonitoringDetection @Visa_Regression @Negative_Scenario @Visa_Regression_Small @LMDetectionNegative
 Feature: Validate alert is not creating for B2BC Payment Fraud / Live Monitoring Detection Test Scenario
 
   Scenario Outline: Validate Live monitoring detection is working as Expected for Jira id "<jiraId>".
@@ -21,7 +21,7 @@ Feature: Validate alert is not creating for B2BC Payment Fraud / Live Monitoring
     Then I validate status code is "200"
     And I assert that status for alert type "LiveMonitoring" is "Approved" in response
     Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    And I log into NetReveal as "test_b2bc_sm_02"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in Fraud-Payment view on All Alerts:
@@ -33,10 +33,10 @@ Feature: Validate alert is not creating for B2BC Payment Fraud / Live Monitoring
     Examples:
       | jiraId     | scenarioName                                                 | score       | detectionDescription                                                                   | uniqueAction | uniqueTransactionType | uniquePaymentType | uniqueAmount | uniqueBaseAmt | uniqueRescreeningFlag | uniqueContraPaymentFlag | uniqueEntityType | uniqueBic   | uniqueId    | uniquePaymentDate |
       | VSAML-2140 | B2BCLM01 High Focus List                                     | 4301.0      | Entity(Sending/Receiving) is a High Focus Bank or Entity 4300.76 -                     | Original     | Original              | P2A               | 4300.76      | 4300.76       | false                 | false                   | PayerBank        | BIC_NM01    | PID_NM01    | 2025-12-01        |
-      | VSAML-2139 | B2BCLM01 High Focus List                                     | 1001.0      | Entity(Sending/Receiving) is a High Focus Bank or Entity 1000.76 -                     | Amendment    | Original              | P2A               | 1000.76      | 1000.76       | true                  | false                   | OriginatorBank   | BIC_HF02    | PID_HF      | 2201-12-01        |
+      | VSAML-2139 | B2BCLM01 High Focus List                                     | 1001.0      | Entity(Sending/Receiving) is a High Focus Bank or Entity 1000.76 -                     | Amendment    | Original              | P2A               | 1000.76      | 1000.76       | true                  | false                   | PayerBank        | BIC_HF02    | PID_HF      | 2201-12-01        |
       | VSAML-2146 | B2BCLM02 Contra Payment sent or received by Rejected Bank    | 2501.0      | Contra payment involving Bank (Sending/Receiving) is on Rejected Bank list 2500.9 -    | Reversal     | Original              | D2A               | 2500.90      | 2500.90       | false                 | true                    | BeneficiaryBank  | BIC_REJ_01  | ENTITY03    | 2201-10-01        |
-      | VSAML-2147 | B2BCLM02 Contra Payment sent or received by Rejected Bank    | 2501.0      | Contra payment involving Bank (Sending/Receiving) is on Rejected Bank list 2500.9 -    | Reversal     | Original              | P2A               | 2500.90      | 2500.90       | true                  | true                    | OriginatorBank   | BIC_NM_02   | ENTITY_NM02 | 2025-07-20        |
-      | VSAML-2148 | B2BCLM02 Contra Payment sent or received by Rejected Bank    | 2501.0      | Contra payment involving Bank (Sending/Receiving) is on Rejected Bank list 2500.9 -    | Amendment    | Original              | P2A               | 2500.90      | 2500.90       | true                  | true                    | OriginatorBank   | BIC_REJ_01  | ENTITY_NM02 | 2025-07-20        |
+      | VSAML-2147 | B2BCLM02 Contra Payment sent or received by Rejected Bank    | 2501.0      | Contra payment involving Bank (Sending/Receiving) is on Rejected Bank list 2500.9 -    | Reversal     | Original              | P2A               | 2500.90      | 2500.90       | true                  | true                    | PayerBank        | BIC_NM_02   | ENTITY_NM02 | 2025-07-20        |
+      | VSAML-2148 | B2BCLM02 Contra Payment sent or received by Rejected Bank    | 2501.0      | Contra payment involving Bank (Sending/Receiving) is on Rejected Bank list 2500.9 -    | Amendment    | Original              | P2A               | 2500.90      | 2500.90       | true                  | true                    | PayerBank        | BIC_REJ_01  | ENTITY_NM02 | 2025-07-20        |
       | VSAML-2157 | B2BCLM03 Contra Payment sent or received by Rejected Company | 2501.0      | Contra payment involving Company (Sending/Receiving) is on Rejected Bank list 2500.9 - | Original     | Original              | P2A               | 2500.90      | 2500.90       | false                 | false                   | UltimateDebtor   | BIC_NM_01   | PID_NM01    | 2025-09-01        |
       | VSAML-2159 | B2BCLM03 Contra Payment sent or received by Rejected Company | 2501.0      | Contra payment involving Company (Sending/Receiving) is on Rejected Bank list 2500.9 - | Original     | Original              | P2A               | 2500.90      | 2500.90       | false                 | true                    | UltimateDebtor   | BIC_NM_01   | ENTITY90    | 2025-09-01        |
       | VSAML-2160 | B2BCLM03 Contra Payment sent or received by Rejected Company | 2501.0      | Contra payment involving Company (Sending/Receiving) is on Rejected Bank list 2500.9 - | Original     | Original              | P2A               | 2500.90      | 2500.90       | false                 | true                    | UltimateDebtor   | BIC_NM_01   | ENTITY_NM03 | 2201-09-01        |
@@ -46,10 +46,10 @@ Feature: Validate alert is not creating for B2BC Payment Fraud / Live Monitoring
       | VSAML-2169 | B2BCLM04 High Value Threshold breach                         | 19000000.0  | High Value Threshold Breach 19000000.0 -                                               | Amendment    | Original              | PayIn             | 19000000.00  | 19000000.00   | false                 | false                   | BeneficiaryBank  | BIC_HF09    | PID_HF09    | 2100-12-20        |
       | VSAML-2170 | B2BCLM04 High Value Threshold breach                         | 300000000.0 | High Value Threshold Breach 300000000.0 -                                              | Reversal     | Reversal              | PayIn             | 300000000.00 | 300000000.00  | false                 | false                   | BeneficiaryBank  | BIC_HF03    | PID_HF02    | 2025-12-20        |
       | VSAML-2178 | B2BCLM05 Payment sent or received by Blocked Bank            | 1200000.0   | Either Sending or Receiving, or both, is a Blocked Bank 1200000.0 -                    | Original     | Original              | P2A               | 1200000.00   | 1200000.00    | false                 | false                   | PayerBank        | PBBIC900    | ENTITY01    | 2201-07-01        |
-      | VSAML-2179 | B2BCLM05 Payment sent or received by Blocked Bank            | 2300000.0   | Either Sending or Receiving, or both, is a Blocked Bank 2300000.0 -                    | Amendment    | Original              | D2A               | 2300000.00   | 2300000.00    | false                 | false                   | OriginatorBank   | OBBIC_NM005 | ENTITY_NM02 | 2025-07-01        |
-      | VSAML-2180 | B2BCLM05 Payment sent or received by Blocked Bank            | 2300000.0   | Either Sending or Receiving, or both, is a Blocked Bank 2300000.0 -                    | Reversal     | Original              | D2A               | 2300000.00   | 2300000.00    | false                 | false                   | OriginatorBank   | OBBIC_NM005 | ENTITY_NM02 | 2025-07-01        |
+      | VSAML-2179 | B2BCLM05 Payment sent or received by Blocked Bank            | 2300000.0   | Either Sending or Receiving, or both, is a Blocked Bank 2300000.0 -                    | Amendment    | Original              | D2A               | 2300000.00   | 2300000.00    | false                 | false                   | PayerBank        | OBBIC_NM005 | ENTITY_NM02 | 2025-07-01        |
+      | VSAML-2180 | B2BCLM05 Payment sent or received by Blocked Bank            | 2300000.0   | Either Sending or Receiving, or both, is a Blocked Bank 2300000.0 -                    | Reversal     | Original              | D2A               | 2300000.00   | 2300000.00    | false                 | false                   | PayerBank        | OBBIC_NM005 | ENTITY_NM02 | 2025-07-01        |
       | VSAML-2181 | B2BCLM05 Payment sent or received by Blocked Bank            | 2300000.0   | Either Sending or Receiving, or both, is a Blocked Bank 2300000.0 -                    | Amendment    | Original              | D2A               | 2300000.00   | 2300000.00    | false                 | false                   | UltimateDebtor   | OBBIC_NM005 | ENTITY_NM02 | 2025-07-01        |
-      | VSAML-2184 | B2BCLM06 Payment sent or received by Blocked Company         | 2000000.0   | Either Sending or Receiving, or both, is a Blocked Client 2000000.0 -                  | Original     | Original              | P2A               | 2000000.00   | 2000000.00    | false                 | false                   | BeneficiaryBank  | BIC512      | ENTITY01    | 2201-07-01        |
+      | VSAML-2184 | B2BCLM06 Payment sent or received by Blocked Company         | 2000000.0   | Either Sending or Receiving, or both, is a Blocked Client 2000000.0 -                  | Original     | Original              | P2A               | 2000000.00   | 2000000.00    | false                 | false                   | PayerBank        | BIC512      | ENTITY01    | 2201-07-01        |
       | VSAML-2185 | B2BCLM06 Payment sent or received by Blocked Company         | 1800000.0   | Either Sending or Receiving, or both, is a Blocked Client 1800000.0 -                  | Original     | Original              | D2A               | 1800000.00   | 1800000.00    | false                 | false                   | BeneficiaryBank  | BIC_NM000   | ENTITY_NM08 | 2025-07-01        |
       | VSAML-2186 | B2BCLM06 Payment sent or received by Blocked Company         | 1800000.0   | Either Sending or Receiving, or both, is a Blocked Client 1800000.0 -                  | Reversal     | Original              | D2A               | 1800000.00   | 1800000.00    | false                 | false                   | BeneficiaryBank  | BIC001      | ENTITY108   | 2025-07-01        |
 
@@ -70,7 +70,7 @@ Feature: Validate alert is not creating for B2BC Payment Fraud / Live Monitoring
     Then I validate status code is "200"
     And I assert that status for alert type "LiveMonitoring" is "Approved" in response
     Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    And I log into NetReveal as "test_b2bc_sm_02"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in Fraud-Payment view on All Alerts:
@@ -102,7 +102,7 @@ Feature: Validate alert is not creating for B2BC Payment Fraud / Live Monitoring
     Then I validate status code is "200"
     And I assert that status for alert type "LiveMonitoring" is "Approved" in response
     Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    And I log into NetReveal as "test_b2bc_sm_02"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in Fraud-Payment view on All Alerts:
@@ -113,8 +113,8 @@ Feature: Validate alert is not creating for B2BC Payment Fraud / Live Monitoring
 
     Examples:
       | jiraId     | scenarioName                  | score | detectionDescription                     | uniqueTransactionType | uniquePaymentType | uniqueBaseAmt | uniqueRescreeningFlag | uniqueContraPaymentFlag | uniqueEntityType | uniqueId  | uniquePaymentDate | uniqueAddressCountry |
-      | VSAML-2202 | B2BCLM08 Sanctioned Countries | 750   | B2BCLM08 Sanctioned Countries: 200000.99 | Original              | P2A               | 200000.99     | false                 | false                   | BeneficiaryBank  | ENTITY001 | 2022-12-31        | US                   |
-      | VSAML-2201 | B2BCLM08 Sanctioned Countries | 750   | B2BCLM08 Sanctioned Countries: 200000.99 | Original              | P2A               | 200000.99     | false                 | false                   | BeneficiaryBank  | ENTITY001 | 2022-12-31        | US                   |
+      | VSAML-2202 | B2BCLM08 Sanctioned Countries | 750   | B2BCLM08 Sanctioned Countries: 200000.99 | Original              | P2A               | 200000.99     | false                 | false                   | PayerBank        | ENTITY001 | 2022-12-31        | US                   |
+      | VSAML-2201 | B2BCLM08 Sanctioned Countries | 750   | B2BCLM08 Sanctioned Countries: 200000.99 | Original              | P2A               | 200000.99     | false                 | false                   | PayerBank        | ENTITY001 | 2022-12-31        | US                   |
 
   Scenario Outline: Validate Live monitoring Prohibited Industry detection is working as Expected for Jira id "<jiraId>".
     Given I prepare request for live monitoring screening Prohibited Industry detection:
@@ -133,7 +133,7 @@ Feature: Validate alert is not creating for B2BC Payment Fraud / Live Monitoring
     Then I validate status code is "200"
     And I assert that status for alert type "LiveMonitoring" is "Approved" in response
     Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    And I log into NetReveal as "test_b2bc_sm_02"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in Fraud-Payment view on All Alerts:

@@ -987,6 +987,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'RFI Raised')]")
     private WebElement rfiRaisedKeyActionButton;
 
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Screening Alerts Clearing')]")
+    private WebElement screeningAlertKeyAction;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'2nd Level Review Required')]")
+    private WebElement secondLevelReviewRequiredKeyActionButton;
+
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Enhanced Due Dilligence')]")
     private WebElement enhancedDueDilligenceKeyActionButton;
 
@@ -1032,7 +1038,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//td[contains(@class, 'MatchData')]")
     private List<WebElement> checkScoreDetailMatchDataS;
 
-    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[text()='VGSI AMLQ Review']")
+    @FindBy(xpath = "//div[contains(@class,'collapsibleButtons')]//span[normalize-space(.)='VGSI AMLQ Review']")
     private WebElement vgsiAmlqReviewKeyActionButton;
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[text()='VGSI AMLQ Pending with Client']")
@@ -1103,6 +1109,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//div[contains(@id,'drag')]//input[@class='ab-file-upload-multiple']")
     private WebElement uploadFileEle;
+    @FindBy(xpath = "//span[contains(@class,'CaseName') and contains(@class,'Right')]/a")
+    private WebElement caseName;
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
@@ -2966,7 +2974,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void selectCddAlertKeyAction(String action) {
         Actions actionLinkNewCase = new Actions(driver);
-        waits.waitForElementVisibility(anyCddAlertKeyActionButton);
         actionLinkNewCase.moveToElement(anyCddAlertKeyActionButton).perform();
         switch (action) {
             case "Assign":
@@ -3020,7 +3027,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "VGSI AMLQ Pending with Client":
                 keyAction(vgsiAmlqPendingWithClientKeyActionButton);
                 break;
-            case "AMLQ Uploaded":
+            case "AMLQ Upload":
                 keyAction(amlqUploadedKeyActionButton);
                 break;
             case "Alert Review":
@@ -3052,6 +3059,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
             case "RFI Raised":
                 keyAction(rfiRaisedKeyActionButton);
+                break;
+            case "Screening Alerts Clearing":
+                keyAction(screeningAlertKeyAction);
+                break;
+            case "Transaction Review":
+                keyAction(transactionReviewKeyActionButton);
+                break;
+            case "2nd Level Review Required":
+                keyAction(secondLevelReviewRequiredKeyActionButton);
                 break;
             default:
                 throw new RuntimeException("Action not found" + action);
@@ -3932,7 +3948,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void clickOnCustomerIdOnAlertDetailsPage() {
-        waits.waitForElementToBeClickableAndClick(customerId);
+        customerId.click();
     }
 
     public void uploadMultiplePdfFiles() {
@@ -4011,4 +4027,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         );
     }
 
+    public void clickOnCaseNameInAlertDetails() {
+        waits.waitForElementToBeClickable(caseName);
+        utils.clickUsingActionsForElement(caseName);
+    }
 }

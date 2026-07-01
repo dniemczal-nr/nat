@@ -77,6 +77,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "(//td[contains(@class,'STATUS_RESOURCE')])[1]")
     private WebElement firstCurrentAlertStatus;
 
+    @FindBy(xpath = "(//td[contains(@class,'ALERT_IDENTIFIER')])[1]")
+    private WebElement firstCurrentAlertId;
+
     @FindBy(xpath = "//td[contains(text(),'No records found')]")
     private WebElement noRecordsFoundLabel;
 
@@ -599,6 +602,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(xpath = "//span[contains(@class,'ClosedOn') and contains(@class,'Right')]")
     private WebElement closedOnRTM;
+
+    @FindBy(xpath = "//h3[./a[contains(@id, 'AssembleCase')]]")
+    private WebElement assembleViewCaseInformationHeader;
 
     public boolean verifyCaseCreatedSuccessfully() {
         String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
@@ -2091,6 +2097,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         return firstCurrentAlertStatus.getText().equals(status);
     }
 
+    public void iClickOnFirstCurrentAlertId() {
+        waits.waitForElementToBeClickableAndClick(firstCurrentAlertId);
+    }
+
     public void resetResultView() {
         waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(changeOrResetViewDropdown);
@@ -2285,9 +2295,19 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 return "Review Case Information->Transaction Review->RFI Raised";
             case "SAR Required":
                 return "Review Case Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review->SAR Required";
+            case "Closed":
+                return "Review Case Information->Transaction Review->Activity Appears to be Not Unusual->Closed";
+            case "SAR Not Required":
+                return "Review Case Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review->SAR Not Required";
+            case "Activity Appears to be Not Unusual":
+                return "Review Case Information->Transaction Review->Activity Appears to be Not Unusual";
             default:
                 throw new IllegalArgumentException("flow for case status: " + toStatus + " is not present");
         }
+    }
+
+    public void iWaitUntilUserIsPresentOnCaseDetails() {
+        waits.waitForElementVisibility(assembleViewCaseInformationHeader);
     }
 }
 

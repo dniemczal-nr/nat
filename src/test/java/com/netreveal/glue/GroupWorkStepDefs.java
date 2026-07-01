@@ -4126,4 +4126,54 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.verifyAlertStatusIsNotChangedToAMLQUpload();
     }
+
+    @When("^I change opened case status to \"(.*)\"$")
+    public void iChangeOpenedCaseStatusTo(String toStatus) {
+        CaseDetailsPage caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        String flow = caseDetailsPage.getFlowForCaseStatus(toStatus);
+        String[] keyActions = flow.split("->");
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        for (String keyAction : keyActions) {
+            caseDetailsPage.selectRTMCaseKeyAction(keyAction);
+            reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
+        }
+        String actualStatus = caseDetailsPage.getCaseStatus();
+        if (!actualStatus.equalsIgnoreCase(toStatus)) {
+            throw new AssertionError("Case status did not change to " + toStatus + " . Current status: " + actualStatus);
+        }
+    }
+
+    @When("^I change \"(.*)\" cases from status \"Ready\" to status \"(.*)\" when logged in user \"(.*)\"$")
+    public void iChangeCasesFromStatusReadyToStatusWhenLoggedInUser(String noOfCases, String toStatus, String loggedInUser) {
+        for (int i = 0; i < Integer.parseInt(noOfCases); i++) {
+            iChangeCaseStatusToIfPreRequisiteIsAndLoggedInUser(toStatus, Boolean.valueOf("true"), loggedInUser);
+        }
+    }
+
+    @When("^I Select \"(.*)\" non locked cases with status \"(.*)\" on All Cases Page$")
+    public void iSelectNonLockedCasesWithStatusOnAllCasesPage(String noOfCases, String status) {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.selectMultipleNonLockedCaseCheckboxes(noOfCases, status);
+    }
+
+    @When("I click on Closed mass action")
+    public void iClickOnClosedMassAction() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.iClickOnClosedMassAction();
+    }
+
+    @Then("^I assert status \"(.*)\" and assigned to \"(.*)\" on All Cases Page after Mass Action for RTM$")
+    public void iAssertStatusAndAssignedToOnAllCasesPageAfterMassActionForRTM(String status, String assignedTo) {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> caseNames = scenarioDataContainer.getList("rtmCaseNames");
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        for (String caseName : caseNames) {
+            Utils utils = new Utils();
+            allAlertsPage.clearFiltersFromMatchingAlertsTable();
+            utils.filterCaseResultsByColumnAndValue("Case Name", caseName);
+            allAlertsPage.validateSpecificAlertIdStatus("//td[contains(@class,'CASE_NAME') and ./a[contains(@title,'" + caseName + "')]]/following-sibling::td[contains(@class,'STATUS') and contains(text(),'" + status + "')]");
+            allAlertsPage.iValidateAssignedToIsEmpty("//td[contains(@class,'CASE_NAME') and ./a[contains(@title,'" + caseName + "')]]/following-sibling::td[contains(@class,'ASSIGNED_TO')]");
+            allAlertsPage.clearFiltersFromMatchingAlertsTable();
+        }
+    }
 }

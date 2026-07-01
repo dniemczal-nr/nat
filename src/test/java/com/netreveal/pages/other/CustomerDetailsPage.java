@@ -5,11 +5,7 @@ import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.FluentWait;
-
-import java.io.File;
 import java.time.Duration;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage> {
@@ -296,9 +292,6 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//td[contains(@class,'ALERT_IDENTIFIER')]")
     private WebElement alertLink;
 
-    @FindBy(xpath = " //td[contains(@class , 'DOCUMENT_NAME')]//a")
-    private WebElement documentLink;
-
     @FindBy(xpath = "EIM_CustomerAlertsList_interactiveListTable_EIM_AlertTypeSubTypeCode_filterCell_0")
     private WebElement typeSubtypeDropdownButton;
 
@@ -307,6 +300,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     @FindBy(xpath = "//td[contains(@class,'ALERT_IDENTIFIER')]//a[contains(text(),'CDDRT')]")
     private List<WebElement> allCddPeriodicReviewAlert;
+
+    @FindBy(xpath = "//button[@data-handler='today']")
+    private WebElement todayDateButton;
 
 
     public void accessAssociatedInformationTab() {
@@ -341,11 +337,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementToBeClickableAndClick(nextReviewDate);
         waits.waitForElementVisibility(nextReviewDatePopup);
         waits.waitForElementToBeClickableAndClick(nrDateOnPopup);
-        String today = LocalDate.now()
-                .format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-        waits.waitForElementVisibility(nrDateOnPopup);
-        nrDateOnPopup.clear();
-        nrDateOnPopup.sendKeys(today);
+        waits.waitForElementToBeClickableAndClick(todayDateButton);
         waits.waitForElementVisibility(auditComment);
         auditComment.sendKeys("NRD is changed to current date");
         waits.waitForElementToBeClickableAndClick(nrdSubmit);
@@ -360,19 +352,19 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementToBeClickableAndClick(allCddRiskLevelChangeAlert.get(0));
     }
 
-    public void clickOnCddPeriodicReviewAlert() {
-        waits.waitForElementToBeClickableAndClick(allCddRiskLevelChangeAlert.get(0));
+    public void clickOnCddPeriodicReviewAlert()    {
+        waits.waitForElementToBeClickableAndClick(allCddPeriodicReviewAlert.get(0));
     }
 
-    public WebElement waitForTableRow(int timeoutSeconds) {
+    public void waitForTableRow(int timeoutSeconds) {
         wait = new FluentWait<>(driver)
                 .withTimeout(Duration.ofSeconds(timeoutSeconds))
                 .pollingEvery(Duration.ofSeconds(3))
                 .ignoring(NoSuchElementException.class)
                 .ignoring(StaleElementReferenceException.class);
-        return wait.until(d -> {
+        wait.until(d -> {
             List<WebElement> rows = alertTableRows; // PageFactory element
-            if (rows.size() > 0 && rows.get(0).isDisplayed()) {
+            if (rows.size() == 2 && rows.get(0).isDisplayed()) {
                 return rows.get(0); // return first row
             } else {
                 driver.navigate().refresh();
@@ -382,12 +374,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void verifyTableHasRecords() {
-        try {
-            WebElement firstRow = waitForTableRow(120); // 2 minutes
-            firstRow.findElement(By.xpath(".//td[3]")).click();
-        } catch (TimeoutException e) {
-            throw e;
-        }
+        waitForTableRow(240); // 4 minutes
     }
 
     public void fillRequiredFields() {
@@ -993,37 +980,6 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void clickOnAlertIdLink() {
         waits.waitForElementToBeClickableAndClick(alertLink);
-    }
-
-    public void clickOnPDFDownloadLink() {
-        waits.waitForElementToBeClickableAndClick(documentLink);
-    }
-
-    public boolean isPdfDownloaded(String downloadPath, String fileNameContains, int timeout) {
-
-        File folder = new File(downloadPath);
-
-        if (!folder.exists()) {
-            return false;
-        }
-
-        for (int i = 0; i < timeout; i++) {
-
-            File[] pdfFiles = folder.listFiles((dir, name) -> name.toLowerCase().endsWith(".pdf") && name.contains(fileNameContains));
-
-            if (pdfFiles != null && pdfFiles.length > 0) {
-                return true;
-            }
-
-            try {
-                Thread.sleep(1000);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                return false;
-            }
-        }
-
-        return false;
     }
 
 }

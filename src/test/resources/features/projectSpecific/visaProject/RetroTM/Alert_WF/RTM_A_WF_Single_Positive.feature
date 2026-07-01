@@ -286,3 +286,68 @@ Feature: Verify single action workflow for Retro TM alert
       | Due Date          | default                        |
     Then I assert that Alert is created on Alert Details Page
     And I assert that Alert status is "Ready" on Alert Details Page
+
+
+  @Outline_RtmSingleG
+  Scenario: VSAML-4708 Verify Retro Transaction Monitoring alert workflow from status "Case Linked" to status "Linked Closed"
+    Given I log into NetReveal as "test_b2bc_aml_m_01"
+    And I create a manual alert for RTM if "true"
+      | field             | value                          |
+      | Type/Sub-Type     | AML - Suspicious Activity B2BC |
+      | Description       | Manual Alert                   |
+      | Organization Unit | B2BC                           |
+      | Score             | 100                            |
+      | Due Date          | default                        |
+    When I select key action "Link to New Case" on 'AML - Suspicious Activity B2BC' Alert Details Page
+    And If "true" I select action on save as "Stay on this alert"
+    And I validate reason is not empty, fill the comment if mandatory and click on save button
+    And I create a new RTM case with following data if "true" and save:
+      | field             | value                          |
+      | Case Name Prefix  | CaseWithAlert                  |
+      | Type/Sub-Type     | AML - Suspicious Activity B2BC |
+      | Organization Unit | B2BC                           |
+      | Risk              | High                           |
+      | Case Reason       | Further Investigation on Case  |
+    Then I validate workflow action completion message is displayed
+    And I validate on alert details - alert status is "Case Linked", assigned to is "B2BC AML Manager 01 Test", closed by is ""
+    When I click on case name in alert details
+    Then I assert that Case status is "Ready" on Case Details Page
+    When I change opened case status to "Closed"
+    Then I assert that first current linked alert has status "Linked Closed" on Case Details Page
+    When I click on first current linked alert on case details page
+    Then I validate on alert details - alert status is "Linked Closed", assigned to is "", closed by is "B2BC AML Manager 01 Test"
+    And I validate Closed On timestamp in GMT if "true" is true
+    When I click on Audit button on Alert Details Page
+    And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
+    Then I assert that below values are present on alert audit log row "1" if "true"
+      | fieldName    | expectedValue            |
+      | From Status  | Case Linked              |
+      | To Status    | Linked Closed            |
+      | Action       | Closed                   |
+      | Performed By | B2BC AML Manager 01 Test |
+      | Comment      | Test comment             |
+
+
+  @Outline_RtmSingleH
+  Scenario: VSAML-4711 Verify Retro Transaction Monitoring alert workflow from status "Linked Closed" to status "Case Linked"
+    Given I log into NetReveal as "test_b2bc_aml_m_01"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I filter case results by "Status" column with "Closed" value
+    And I filter case results by "Case Name" column with "CaseWithAlert" value
+    When I Open the first non locked case with status "Closed" on All Cases Page
+    Then I assert that first current linked alert has status "Linked Closed" on Case Details Page
+    When I select key action "Reopen" on 'AML - Suspicious Activity B2BC' Case Details Page
+    And I validate reason is not empty, fill the comment if mandatory and click on save button
+    Then I validate workflow action completion message is displayed
+    And I assert that first current linked alert has status "Case Linked" on Case Details Page
+    When I click on first current linked alert on case details page
+    Then I validate on alert details - alert status is "Case Linked", assigned to is "B2BC AML Manager 01 Test", closed by is ""
+    When I click on Audit button on Alert Details Page
+    And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
+    Then I assert that below values are present on alert audit log row "1" if "true"
+      | fieldName    | expectedValue            |
+      | From Status  | Linked Closed            |
+      | To Status    | Case Linked              |
+      | Action       | Reopen                   |
+      | Performed By | B2BC AML Manager 01 Test |

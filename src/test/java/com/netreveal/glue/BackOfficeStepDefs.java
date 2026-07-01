@@ -108,8 +108,10 @@ public class BackOfficeStepDefs {
         assertThat(customersPage.isAlertIdentifierHyperlinkPresent()).isFalse();
     }
 
-    @Then("^I assert that Alert status equals \"(.*)\" and Alert is assigned to \"(.*)\" in Open AML Alerts Tab " + "on Customer Page$")
-    public void iAssertThatAlertStatusEqualsAndAlertIsAssignedToInOpenAmlAlertsTabOnCustomerPage(String status, String assignment) {
+    @Then("^I assert that Alert status equals \"(.*)\" and Alert is assigned to \"(.*)\" in Open AML Alerts Tab "
+            + "on Customer Page$")
+    public void iAssertThatAlertStatusEqualsAndAlertIsAssignedToInOpenAmlAlertsTabOnCustomerPage(String status,
+                                                                                                 String assignment) {
         customersPage = CustomersPage.initCustomersPage();
         assertThat(customersPage.isCorrectStatusPresentInOpenAmlAlertsTab(status)).isTrue();
         assertThat(customersPage.isCorrectAssignmentPresentInOpenAmlAlertsTab(assignment)).isTrue();
@@ -420,7 +422,8 @@ public class BackOfficeStepDefs {
         customerDetailsPage.clickAddOrUpdateButton();
     }
 
-    @Then("^I assert that Customer Monitoring status contains text entered during adding or updating " + "on Customer Details Page$")
+    @Then("^I assert that Customer Monitoring status contains text entered during adding or updating "
+            + "on Customer Details Page$")
     public void iAssertThatCustomerMonitoringStatusContainsTextEnteredDuringAddingOrUpdatingOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         assertThat(customerDetailsPage.isWorkflowActionCompletedLabelPresent()).isTrue();
@@ -513,7 +516,8 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage.clickSaveInformationButton();
     }
 
-    @Then("^I assert that correct Associated Information about Arrest Details is present " + "on Associated Party Details Page$")
+    @Then("^I assert that correct Associated Information about Arrest Details is present "
+            + "on Associated Party Details Page$")
     public void iAssertThatCorrectAssociatedInformationAboutArrestDetailsIsPresentOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         assertThat(associatedPartyDetailsPage.isCorrectAssociatedInformationAboutArrestDetailsPresent()).isTrue();
@@ -586,7 +590,8 @@ public class BackOfficeStepDefs {
         associatedPartiesPage.clickSearch();
     }
 
-    @Then("^I assert that Associated Party is created and contains data entered during creation " + "on Associated Parties Page$")
+    @Then("^I assert that Associated Party is created and contains data entered during creation "
+            + "on Associated Parties Page$")
     public void iAssertThatAssociatedPartyIsCreatedAndContainsDataEnteredDuringCreationOnAssociatedPartiesPage() {
         associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
         assertThat(associatedPartiesPage.isAssociatedPartyContainsDataEnteredDuringCreating()).isTrue();
@@ -1350,7 +1355,8 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage.countNumberOfArrestDetailsInformation();
     }
 
-    @Then("^I assert that there is one more Arrest Details Associated Information after copy " + "on Associated Party Details Page$")
+    @Then("^I assert that there is one more Arrest Details Associated Information after copy "
+            + "on Associated Party Details Page$")
     public void iAssertThatThereIsOneMoreArrestDetailsAssociatedInformationAfterCopyOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         assertThat(associatedPartyDetailsPage.isOneMoreArrestDetailsAssociatedInformation()).isTrue();
@@ -1687,7 +1693,7 @@ public class BackOfficeStepDefs {
     @When("I select the cdd periodic review alert created for the customer on Customer Details Page")
     public void iSelectCddPeriodicReviewAlertCreatedFromCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
-        customerDetailsPage.clickOnCddRiskLevelChangeAlert();
+        customerDetailsPage.clickOnCddPeriodicReviewAlert();
     }
 
     @When("I select first available alert on Customer Details Page")
@@ -1708,5 +1714,11 @@ public class BackOfficeStepDefs {
         String downloadPath = System.getProperty("download.dir", "/home/seluser/Downloads");
         Assert.assertTrue(customerDetailsPage.isPdfDownloaded(downloadPath, "VBC_AMLQ_GoodPDF_Editable", 30), "Expected PDF was not downloaded");
 
+    }
+
+    @Then("I verify that periodic review alert is present on Customer Details Page")
+    public void iVerifyPeriodicReviewAlertIsPresent() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.verifyTableHasRecords();
     }
 }

@@ -1871,7 +1871,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void waitUntilAlertStatusBecome(String expectedStatus) {
-        final long timeoutMs = 3 * 60 * 1000L;
+        final long timeoutMs = 5 * 60 * 1000L;
         final long pollIntervalMs = 10 * 1000L;
         final long endTime = System.currentTimeMillis() + timeoutMs;
 
