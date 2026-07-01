@@ -195,4 +195,10 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
             addNote.click();
         }
     }
+
+    public boolean isMenuVisible(String menuItem) {
+        return !driver.findElements(
+                By.xpath("//a[normalize-space()='" + menuItem + "']")
+        ).isEmpty();
+    }
 }

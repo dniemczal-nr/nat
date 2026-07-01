@@ -4010,6 +4010,33 @@ public class GroupWorkStepDefs {
         allAlertsPage.verifyAlertsAssignedToUser(user);
     }
 
+    @When("I search alert by stored Alert ID on allAlerts page")
+    public void iSearchAlertByStoredAlertIdOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        String storedAlertId = ScenarioDataContainer.getInstance().getValue("alertId");
+        allAlertsPage.searchAlertById(storedAlertId);
+    }
+
+    @Then("I verify alert appears with correct Org Unit, Domain, Status")
+    public void verifyAlertDetails(DataTable dataTable) {
+        SoftAssert softAssert = new SoftAssert();
+        String alertId = ScenarioDataContainer.getInstance().getValue("alertId");
+        Map<String, String> expected = dataTable.asMap(String.class, String.class);
+        Map<String, String> actual =
+                allAlertsPage.getAlertRowDetails(alertId);
+        softAssert.assertEquals(actual.get("organizationUnit").trim(),
+                expected.get("OrganizationUnit").trim(), "Organization Unit mismatch.");
+        softAssert.assertEquals(
+                actual.get("domain").trim(),
+                expected.get("TypeSubType").trim(),
+                "Domain mismatch");
+        softAssert.assertEquals(
+                actual.get("status").trim(),
+                expected.get("Status").trim(),
+                "Status mismatch");
+        softAssert.assertAll();
+    }
+
     @When("^I change case status to \"(.*)\" if pre-requisite is \"(.*)\" and logged in user \"(.*)\"$")
     public void iChangeCaseStatusToIfPreRequisiteIsAndLoggedInUser(String toStatus, Boolean preReq, String loggedInUser) {
         if (preReq) {
