@@ -154,6 +154,6 @@ public class Constants {
     public static final String sAppTestEnvironment = "application.environment";
     public static final String sApplicationHostName = "application.hostname";
     public static final int DEFAULT_WAIT_INTERVAL_IN_SECONDS = 30;
-    public static final Path sDownloadDirectory = Paths.get(System.getProperty("user.dir"), "target", "downloads");
+    public static final Path sDownloadDirectory = Paths.get(System.getProperty("user.dir"), "target", "downloads").toAbsolutePath();
 
 }

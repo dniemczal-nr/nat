@@ -30,7 +30,7 @@ public class ChromeOptionsImpl extends ChromeImpl {
         prefs.put("download.directory_upgrade", true);
         prefs.put("plugins.always_open_pdf_externally", true);
         chromeOptions.setExperimentalOption("prefs", prefs);
-
+        System.out.println("DOWNLOAD DIRECTORY USED: " + Constants.sDownloadDirectory);
         return chromeOptions;
     }
 
