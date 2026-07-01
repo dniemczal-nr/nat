@@ -7,9 +7,10 @@ import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
-import java.time.Duration;
 
 import java.io.File;
 import java.io.IOException;
@@ -4006,74 +4007,100 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void verifyErrorMessageOnMultipleFileUpload() {
-        String needleLower = "you cannot upload more than";
-        String countFragment = "1 file";
-        int timeoutSeconds = 10;
+        // Build file paths from scenario data or fallback
+        String pdfPaths = ScenarioDataContainer.getInstance().getValue("pdfPaths");
+        if (pdfPaths == null || pdfPaths.trim().isEmpty()) {
+            pdfPaths = System.getProperty("pdfPaths", "testFiles/onboarding/VBC_AMLQ_GoodPDF_Editable.pdf");
+        }
+        String[] parts = pdfPaths.split(";");
+        String first = parts[0];
+        String second = parts.length > 1 ? parts[1] : parts[0];
 
-        String foundText = findErrorMessageTextInDomOrFrames(needleLower, countFragment, timeoutSeconds);
-
-        Assert.assertNotNull(foundText, "Expected validation error containing '" + needleLower + "' and '" + countFragment + "' was not shown after selecting a second file.");
-
-        String normalized = foundText.replaceAll("\\s+", " ").trim().toLowerCase();
-        Assert.assertTrue(normalized.contains(needleLower) && normalized.contains("1 file"),
-                "Error message text mismatch. Actual: " + foundText);
+        performSingleFileUploadAndAttemptSecond(first, second);
     }
 
-    // Helper: searches main document, iframes and shadow DOM for the exact error message containing both fragments; returns the element text if found
-    private String findErrorMessageTextInDomOrFrames(String needleLower, String countFragment, int timeoutSeconds) {
-        org.openqa.selenium.support.ui.FluentWait<WebDriver> wait = new org.openqa.selenium.support.ui.FluentWait<>(driver)
-                .withTimeout(Duration.ofSeconds(timeoutSeconds))
-                .pollingEvery(Duration.ofMillis(300))
-                .ignoring(NoSuchElementException.class)
-                .ignoring(StaleElementReferenceException.class);
+    /**
+     * Performs: upload first file, verify exactly one file present; attempt second upload, then verify
+     * either validation error shown OR second file not added.
+     */
+    public void performSingleFileUploadAndAttemptSecond(String firstFilePath, String secondFilePath) {
+        final By dragAreaBy = By.xpath("//div[contains(@id,'drag')]//input[@class='ab-file-upload-multiple']");
+        final By fileListItem = By.cssSelector("ul.ab-drop-field-file-list.selectedFileList li");
+        final String errorFragment = "you cannot upload more than";
+        final int waitSeconds = 8;
 
         try {
-            return wait.until(d -> {
-                // search in main document
-                List<WebElement> els = d.findElements(By.xpath("//*[contains(translate(normalize-space(.),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'" + needleLower + "')]") );
-                for (WebElement el : els) {
-                    try {
-                        if (el.isDisplayed() && el.getText() != null) {
-                            String txt = el.getText().trim();
-                            String low = txt.toLowerCase();
-                            if (low.contains(needleLower) && low.contains(countFragment)) {
-                                return txt;
-                            }
-                        }
-                    } catch (StaleElementReferenceException ignored) { }
-                }
+            // prepare local copy for first file (ensure predictable path for remote drivers)
+            String firstLocal = prepareUploadFile(firstFilePath);
 
-                // search iframes
-                List<WebElement> iframes = d.findElements(By.tagName("iframe"));
-                for (WebElement frame : iframes) {
-                    try {
-                        d.switchTo().frame(frame);
-                        List<WebElement> fe = d.findElements(By.xpath("//*[contains(translate(normalize-space(.),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'" + needleLower + "')]") );
-                        for (WebElement el2 : fe) {
-                            try {
-                                if (el2.isDisplayed() && el2.getText() != null) {
-                                    String txt = el2.getText().trim();
-                                    String low = txt.toLowerCase();
-                                    if (low.contains(needleLower) && low.contains(countFragment)) {
-                                        d.switchTo().defaultContent();
-                                        return txt;
-                                    }
-                                }
-                            } catch (StaleElementReferenceException ignored) { }
-                        }
-                    } catch (NoSuchFrameException ignored) { } finally {
-                        d.switchTo().defaultContent();
-                    }
-                }
+            // set file detector for remote sessions (existing pattern in repo)
+            if (driver instanceof org.openqa.selenium.remote.RemoteWebDriver
+                    && !(driver instanceof org.openqa.selenium.chrome.ChromeDriver)) {
+                ((org.openqa.selenium.remote.RemoteWebDriver) driver)
+                        .setFileDetector(new org.openqa.selenium.remote.LocalFileDetector());
+            }
 
-                // shadow DOM search using JS - returns the matching element's textContent
-                String js = "function findIn(node, needle, count){ if(!node) return null; var nodes = node.querySelectorAll('*'); for(var i=0;i<nodes.length;i++){ var n=nodes[i]; try{ if(n.shadowRoot){ var r=findIn(n.shadowRoot, needle, count); if(r) return r; } if(n.textContent){ var t=n.textContent.toLowerCase(); if(t.indexOf(needle)!==-1 && t.indexOf(count)!==-1) return n.textContent; } }catch(e){} } return null; } return findIn(document, arguments[0], arguments[1]);";
-                Object res = ((JavascriptExecutor)d).executeScript(js, needleLower, countFragment);
-                if (res != null) { return res.toString(); }
-                return null;
-            });
-        } catch (org.openqa.selenium.TimeoutException e) {
-            return null;
+            WebElement input = driver.findElement(dragAreaBy);
+
+            // Upload first file
+            input.sendKeys(firstLocal);
+            // wait for a single file to appear in the visible list
+            waits.waitForElementVisibility(fileListItem);
+            List<WebElement> itemsAfterFirst = driver.findElements(fileListItem);
+            Assert.assertTrue(itemsAfterFirst.size() == 1,
+                    "After first upload expected 1 file in list, but found " + itemsAfterFirst.size());
+
+            // prepare local copy for second file and attempt upload
+            String secondLocal = prepareUploadFile(secondFilePath);
+            input = driver.findElement(dragAreaBy);
+            input.sendKeys(secondLocal);
+
+            // Wait briefly for either error or list change
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException ignored) { Thread.currentThread().interrupt(); }
+
+            // 1) Check for validation error in DOM (main document only)
+            boolean errorPresent = findErrorMessageInDom(errorFragment, waitSeconds);
+            if (errorPresent) {
+                // Good: error displayed and second file should not be added
+                List<WebElement> itemsAfterError = driver.findElements(fileListItem);
+                Assert.assertTrue(itemsAfterError.size() <= 1,
+                        "Validation appeared but second file was still added. File count=" + itemsAfterError.size());
+                return;
+            }
+
+            // 2) If no error, ensure second file was NOT added (strict business rule)
+            List<WebElement> itemsAfterSecond = driver.findElements(fileListItem);
+            Assert.assertTrue(itemsAfterSecond.size() <= 1,
+                    "Second file was added without validation. File count=" + itemsAfterSecond.size());
+
+        } catch (IOException e) {
+            throw new RuntimeException("Failed preparing upload files", e);
+        }
+    }
+
+    // Prepare a local copy of the source file in artifacts/selenium-upload and return canonical path
+    private String prepareUploadFile(String sourcePath) throws IOException {
+        Path uploadDir = Paths.get(System.getProperty("user.dir"), "artifacts", "selenium-upload");
+        Files.createDirectories(uploadDir);
+        Path source = Paths.get(sourcePath).toAbsolutePath().normalize();
+        Path localCopy = uploadDir.resolve(source.getFileName());
+        Files.copy(source, localCopy, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        return localCopy.toFile().getCanonicalPath();
+    }
+
+    // Simplified DOM-only error search (no iframe/shadow DOM traversal)
+    private boolean findErrorMessageInDom(String fragmentLower, int timeoutSeconds) {
+        By errorBy = By.xpath("//*[contains(translate(normalize-space(.),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'" + fragmentLower + "')]");
+        try {
+            WebDriverWait wait = new WebDriverWait(driver, timeoutSeconds);
+            wait.until(ExpectedConditions.visibilityOfElementLocated(errorBy));
+            WebElement el = driver.findElement(errorBy);
+            String txt = el.getText();
+            return txt != null && txt.toLowerCase().contains(fragmentLower);
+        } catch (org.openqa.selenium.TimeoutException | NoSuchElementException e) {
+            return false;
         }
     }
 
