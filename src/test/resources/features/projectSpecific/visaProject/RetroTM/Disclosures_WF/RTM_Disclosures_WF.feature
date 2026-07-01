@@ -25,3 +25,13 @@ Feature: Verify disclosures workflow for Retro TM
     When I select key action "Create FinCEN Disclosure" on 'AML - Suspicious Activity B2BC' Case Details Page
     Then I validate workflow action completion message is displayed
     And I verify user is present on edit disclosure page
+
+  @Outline_RtmDisclosureB
+  Scenario: VSAML-4735 Verify user is able to preview a disclosure
+    Given I log into NetReveal as "test_b2bc_aml_co_01"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Disclosures"
+    And I change search view to "Generic" on All Disclosures Page
+    And I am searching for all disclosures created today
+    When I click on Preview button for the first disclosure in the list
+    Then I Validate that report pdf is downloaded successfully
