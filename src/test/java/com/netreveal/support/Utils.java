@@ -2275,13 +2275,40 @@ public class Utils extends BasePage<Utils> {
 
     public int findColumnIndex(WebElement section, String columnName, String sectionName) {
         List<WebElement> headers = section.findElements(By.xpath(".//th"));
+        String expected = normalizeHeaderText(columnName);
+        // First pass: exact match (whitespace normalized, case-insensitive)
         for (int i = 0; i < headers.size(); i++) {
-            if (headers.get(i).getText().trim().equalsIgnoreCase(columnName)) {
+            if (normalizeHeaderText(getHeaderText(headers.get(i))).equalsIgnoreCase(expected)) {
+                return i + 1;
+            }
+        }
+        // Second pass: partial match to tolerate sort icons / extra characters in the header cell
+        for (int i = 0; i < headers.size(); i++) {
+            String headerText = normalizeHeaderText(getHeaderText(headers.get(i)));
+            if (!headerText.isEmpty() && headerText.toLowerCase().contains(expected.toLowerCase())) {
                 return i + 1;
             }
         }
         throw new NoSuchElementException(
                 "Column '" + columnName + "' not found in section '" + sectionName + "'");
+    }
+
+    private String getHeaderText(WebElement header) {
+        String text = header.getText();
+        if (text == null || text.trim().isEmpty()) {
+            String textContent = header.getAttribute("textContent");
+            if (textContent != null) {
+                text = textContent;
+            }
+        }
+        return text == null ? "" : text;
+    }
+
+    private String normalizeHeaderText(String value) {
+        if (value == null) {
+            return "";
+        }
+        return value.replace('\u00A0', ' ').replaceAll("\\s+", " ").trim();
     }
 
     public String getCellText(WebElement section, int columnIndex, String rowNumber,
