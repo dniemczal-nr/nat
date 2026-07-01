@@ -9,10 +9,7 @@ import com.netreveal.pages.menuItems.groupWork.*;
 import com.netreveal.pages.menuItems.myWork.myAlerts.CreateAlertPage;
 import com.netreveal.pages.menuItems.myWork.myCases.CreateCasePage;
 import com.netreveal.pages.menuItems.myWork.myNotifications.InboxPage;
-import com.netreveal.pages.other.CaseDetailsPage;
-import com.netreveal.pages.other.DisclosureDetailsPage;
-import com.netreveal.pages.other.MinorGroupDetailsPage;
-import com.netreveal.pages.other.SearchCasePage;
+import com.netreveal.pages.other.*;
 import com.netreveal.support.*;
 import com.netreveal.support.pages.CreateAlert;
 import io.cucumber.datatable.DataTable;
@@ -47,6 +44,7 @@ public class GroupWorkStepDefs {
     private CreateCasePage createCasePage;
     private SearchCasePage searchCasePage;
     private MainMenuPage mainMenuPage;
+    private CustomerDetailsPage customerDetail;
 
     private FintracStrHomePage fintracStrHomePage;
     private CreateAlertStepOnePage createAlertStepOnePage;
@@ -4176,4 +4174,19 @@ public class GroupWorkStepDefs {
             allAlertsPage.clearFiltersFromMatchingAlertsTable();
         }
     }
+
+    @And("I verify add note button is available on cdd alert details page")
+    public void iVerifyAddNoteButtonIsAvailableOnCddAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isAddNoteButtonDisplayed()).isTrue();
+    }
+    
+    @And("I click on add note button and add a note on cdd alert details page")
+    public void iClickOnAddNoteButtonAndAddANoteOnCddAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickAddNoteToAlertButton();
+        alertDetailsManualPage.fillRequiredToAddNoteFields();
+        alertDetailsManualPage.clickSaveButtonToAddNote();
+    }
+
 }

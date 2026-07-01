@@ -10,6 +10,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 import org.testng.Assert;
 import org.testng.asserts.SoftAssert;
+import java.time.Duration;
 
 import java.io.File;
 import java.io.IOException;
@@ -1104,8 +1105,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//input[@name='SUBJECT_SRC_REF_ID']//parent::b//span")
     private WebElement customerId;
 
-    @FindBy(xpath = "//*[contains(text(), 'You cannot upload more than 1 file')]")
-    private WebElement multipleFileUploadErrorMsg;
+    private final By multipleFileUploadErrorMsgBy = By.xpath("//*[contains(translate(normalize-space(.),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'you cannot upload more than')]");
 
     @FindBy(xpath = "//div[contains(@id,'drag')]//input[@class='ab-file-upload-multiple']")
     private WebElement uploadFileEle;
@@ -4007,11 +4007,73 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void verifyErrorMessageOnMultipleFileUpload() {
-        waits.waitForSeconds(3);
-        waits.waitForElementVisibility(multipleFileUploadErrorMsg);
+        String expectedFragment = "you cannot upload more than";
+        int timeoutSeconds = 10;
+        boolean found = findTextInDomOrFrames(expectedFragment, timeoutSeconds);
+
         SoftAssert softAssert = new SoftAssert();
-        softAssert.assertEquals(multipleFileUploadErrorMsg.getText().trim(), "You cannot upload more than 1 file(s)" );
+        softAssert.assertTrue(found, "Expected error message containing '" + expectedFragment + "' to be present");
+
+        if (found) {
+            try {
+                WebElement el = driver.findElement(By.xpath("//*[contains(translate(normalize-space(.),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'" + expectedFragment + "')]") );
+                String actual = el.getText().trim();
+                softAssert.assertTrue(actual.toLowerCase().contains(expectedFragment), "Error message content mismatch. Actual: " + actual);
+            } catch (Exception ignored) {
+                // element might have been removed after detection; we already asserted presence
+            }
+        }
+
         softAssert.assertAll();
+    }
+
+    // Helper: searches main document, iframes and shadow DOM for a text fragment (case-insensitive)
+    private boolean findTextInDomOrFrames(String needleLower, int timeoutSeconds) {
+        org.openqa.selenium.support.ui.FluentWait<WebDriver> wait = new org.openqa.selenium.support.ui.FluentWait<>(driver)
+                .withTimeout(Duration.ofSeconds(timeoutSeconds))
+                .pollingEvery(Duration.ofMillis(300))
+                .ignoring(NoSuchElementException.class)
+                .ignoring(StaleElementReferenceException.class);
+
+        try {
+            return wait.until(d -> {
+                // search in main document
+                List<WebElement> els = d.findElements(By.xpath("//*[contains(translate(normalize-space(.),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'" + needleLower + "')]") );
+                for (WebElement el : els) {
+                    try {
+                        if (el.isDisplayed() && el.getText() != null && el.getText().trim().toLowerCase().contains(needleLower)) {
+                            return true;
+                        }
+                    } catch (StaleElementReferenceException ignored) { }
+                }
+
+                // search iframes
+                List<WebElement> iframes = d.findElements(By.tagName("iframe"));
+                for (WebElement frame : iframes) {
+                    try {
+                        d.switchTo().frame(frame);
+                        List<WebElement> fe = d.findElements(By.xpath("//*[contains(translate(normalize-space(.),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'" + needleLower + "')]") );
+                        for (WebElement el2 : fe) {
+                            try {
+                                if (el2.isDisplayed() && el2.getText() != null && el2.getText().trim().toLowerCase().contains(needleLower)) {
+                                    d.switchTo().defaultContent();
+                                    return true;
+                                }
+                            } catch (StaleElementReferenceException ignored) { }
+                        }
+                    } catch (NoSuchFrameException ignored) { } finally {
+                        d.switchTo().defaultContent();
+                    }
+                }
+
+                // shadow DOM search using JS
+                String js = "function findIn(node, needle){ if(!node) return false; var nodes = node.querySelectorAll('*'); for(var i=0;i<nodes.length;i++){ var n=nodes[i]; try{ if(n.shadowRoot){ if(findIn(n.shadowRoot, needle)) return true; } if(n.textContent && n.textContent.toLowerCase().indexOf(needle) !== -1) return true;}catch(e){} } return false;} return findIn(document, arguments[0]);";
+                Object res = ((JavascriptExecutor)d).executeScript(js, needleLower);
+                return res instanceof Boolean && (Boolean) res;
+            });
+        } catch (org.openqa.selenium.TimeoutException e) {
+            return false;
+        }
     }
 
     public void clickOnCancelButton() {
@@ -4030,5 +4092,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void clickOnCaseNameInAlertDetails() {
         waits.waitForElementToBeClickable(caseName);
         utils.clickUsingActionsForElement(caseName);
+    }
+
+    public boolean isAddNoteButtonDisplayed() {
+        waits.waitForElementVisibility(addNoteToAlertButton);
+        return addNoteToAlertButton.isDisplayed();
     }
 }

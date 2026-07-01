@@ -30,7 +30,7 @@ Feature: Verify CDD onboarding screens
 #      | TypeSubType      | CDD - Customer Acceptance B2BC |
 #      | Status           | Ready                          |
 
-  Scenario: Validate multiple PDF upload restrictions <VSAML-4491 ,
+  Scenario: Validate multiple PDF upload restrictions <VSAML-4491 , VSAML -4496 >
     When I log into NetReveal as "test_b2bc_cdd_a_02"
     And I am on Main Menu
     And I open menu item: "Group Work->B2BC Initiate Onboarding"
@@ -55,6 +55,9 @@ Feature: Verify CDD onboarding screens
     And I filter the results by "Alert Identifier" column with "" value
     And I wait for the alert until status become "Screening and Scoring Completed" on all alerts search page
     And I click a alert on allalert page
+    And I verify add note button is available on cdd alert details page
+    And I click on add note button and add a note on cdd alert details page
+    Then I assert that new Note is created on Alert Details Page
     And I click on CustomerId link on Alert Details Page
     And I navigate to "AMLQ PDF Uploads" tab on Customer Details Page
     And I clicks on the PDF download link
