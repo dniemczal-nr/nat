@@ -3027,7 +3027,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "VGSI AMLQ Pending with Client":
                 keyAction(vgsiAmlqPendingWithClientKeyActionButton);
                 break;
-            case "AMLQ Upload":
+            case "AMLQ Uploaded":
                 keyAction(amlqUploadedKeyActionButton);
                 break;
             case "Alert Review":

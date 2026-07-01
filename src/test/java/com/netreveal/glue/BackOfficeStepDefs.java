@@ -1713,7 +1713,6 @@ public class BackOfficeStepDefs {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         String downloadPath = System.getProperty("download.dir", "/home/seluser/Downloads");
         Assert.assertTrue(customerDetailsPage.isPdfDownloaded(downloadPath, "VBC_AMLQ_GoodPDF_Editable", 30), "Expected PDF was not downloaded");
-
     }
 
     @Then("I verify that periodic review alert is present on Customer Details Page")

@@ -292,6 +292,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//td[contains(@class,'ALERT_IDENTIFIER')]")
     private WebElement alertLink;
 
+    @FindBy(xpath = " //td[contains(@class , 'DOCUMENT_NAME')]//a")
+    private WebElement documentLink;
+
     @FindBy(xpath = "EIM_CustomerAlertsList_interactiveListTable_EIM_AlertTypeSubTypeCode_filterCell_0")
     private WebElement typeSubtypeDropdownButton;
 
@@ -980,6 +983,37 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void clickOnAlertIdLink() {
         waits.waitForElementToBeClickableAndClick(alertLink);
+    }
+
+    public void clickOnPDFDownloadLink() {
+        waits.waitForElementToBeClickableAndClick(documentLink);
+    }
+
+    public boolean isPdfDownloaded(String downloadPath, String fileNameContains, int timeout) {
+
+        File folder = new File(downloadPath);
+
+        if (!folder.exists()) {
+            return false;
+        }
+
+        for (int i = 0; i < timeout; i++) {
+
+            File[] pdfFiles = folder.listFiles((dir, name) -> name.toLowerCase().endsWith(".pdf") && name.contains(fileNameContains));
+
+            if (pdfFiles != null && pdfFiles.length > 0) {
+                return true;
+            }
+
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return false;
+            }
+        }
+
+        return false;
     }
 
 }
