@@ -298,9 +298,7 @@ public class OddReylSteps {
 
         customersToRescore.stream()
                 .distinct()
-                .forEach(customerId -> {
-                    logger.info("Prepared customer2={} for rescore through batch ingestion", customerId);
-                });
+                .forEach(customerId -> logger.info("Prepared customer2={} for rescore through batch ingestion", customerId));
     }
 
     @Then("I verify that the worst connected party risk contribution is propagated")
@@ -329,16 +327,6 @@ public class OddReylSteps {
         if (expectedInfo == null || expectedInfo.isBlank()) {
             throw new AssertionError("Missing required value: expectedInfo");
         }
-        boolean isPropagationRequired = propagationRequired == null || Boolean.parseBoolean(propagationRequired);
-        if (!isPropagationRequired) {
-            logger.info("Propagation check skipped for customer1={} customer2={} based on example parameter", customer1, customer2);
-            return;
-        }
-
-        String resolvedExpectedInfo = expectedInfo
-                .replace("<customer1>", customer1)
-                .replace("{customer1}", customer1);
-
         String contributionQuery = """
                 SELECT CONTRIB.CHECK_NAME AS CHECK_NAME,
                        CONTRIB.CONTRIBUTION AS CONTRIBUTION,
@@ -349,15 +337,59 @@ public class OddReylSteps {
                 AND UPPER(CHECK_NAME) = UPPER('%s')
                 """.formatted(customer2, expectedCheckName);
 
-        long timeoutMillis = 60_000L;
-        long intervalMillis = 5_000L;
-        long start = System.currentTimeMillis();
+        boolean isPropagationRequired = propagationRequired == null || Boolean.parseBoolean(propagationRequired);
+        String resolvedExpectedInfo = expectedInfo
+                .replace("<customer1>", customer1)
+                .replace("{customer1}", customer1);
 
-        while (true) {
+        if (!isPropagationRequired) {
+            logger.info("Starting negative propagation verification: customer1={}, customer2={}, checkName={}, forbiddenInfo={}",
+                    customer1, customer2, expectedCheckName, resolvedExpectedInfo);
+            logger.info("Negative propagation verification query: {}", contributionQuery);
+
             DatabaseDataHandler db = DatabaseDataHandler.initDatabaseDataHandler();
             String actualContribution = db.executeSelectStatementAndGetSpecificColumn(contributionQuery, "CONTRIBUTION");
             String actualCheckName = db.executeSelectStatementAndGetSpecificColumn(contributionQuery, "CHECK_NAME");
             String actualInfo = db.executeSelectStatementAndGetSpecificColumn(contributionQuery, "INFO");
+
+            logger.info("Negative propagation read: checkName={}, contribution={}, info={}",
+                    actualCheckName, actualContribution, actualInfo);
+
+            if (actualContribution == null || actualContribution.isBlank()) {
+                logger.info("Negative propagation condition satisfied: contributor is not present for customer2={}", customer2);
+                return;
+            }
+
+            if (actualCheckName != null
+                    && actualCheckName.equalsIgnoreCase(expectedCheckName)
+                    && actualInfo != null
+                    && actualInfo.contains(resolvedExpectedInfo)) {
+                throw new AssertionError("Unexpected propagation detected for customer2=%s from customer1=%s. actualInfo=%s"
+                        .formatted(customer2, customer1, actualInfo));
+            }
+
+            logger.info("Negative propagation condition satisfied: contributor present but without propagation from customer1 for customer2={}",
+                    customer2);
+            return;
+        }
+
+        long timeoutMillis = 60_000L;
+        long intervalMillis = 5_000L;
+        long start = System.currentTimeMillis();
+        int attempt = 0;
+
+        logger.info("Starting propagation verification: customer1={}, customer2={}, checkName={}, expectedContribution={}, expectedInfo={}",
+                customer1, customer2, expectedCheckName, expectedContribution, resolvedExpectedInfo);
+        logger.info("Propagation verification query: {}", contributionQuery);
+
+        while (true) {
+            attempt++;
+            DatabaseDataHandler db = DatabaseDataHandler.initDatabaseDataHandler();
+            String actualContribution = db.executeSelectStatementAndGetSpecificColumn(contributionQuery, "CONTRIBUTION");
+            String actualCheckName = db.executeSelectStatementAndGetSpecificColumn(contributionQuery, "CHECK_NAME");
+            String actualInfo = db.executeSelectStatementAndGetSpecificColumn(contributionQuery, "INFO");
+            logger.info("Propagation poll #{}: checkName={}, contribution={}, info={}",
+                    attempt, actualCheckName, actualContribution, actualInfo);
 
             if (actualContribution != null && !actualContribution.isBlank()) {
                 if (actualCheckName == null || !actualCheckName.equalsIgnoreCase(expectedCheckName)) {
@@ -368,8 +400,8 @@ public class OddReylSteps {
                     throw new AssertionError("Contribution for %s has unexpected value. expectedContains=%s, actual=%s"
                             .formatted(customer2, expectedContribution, actualContribution));
                 }
-                if (actualInfo == null || !actualInfo.contains(resolvedExpectedInfo)) {
-                    throw new AssertionError("Contribution info for %s has unexpected value. expectedContains=%s, actual=%s"
+                if (actualInfo == null || !actualInfo.trim().equals(resolvedExpectedInfo)) {
+                    throw new AssertionError("Contribution info for %s has unexpected value. expected=%s, actual=%s"
                             .formatted(customer2, resolvedExpectedInfo, actualInfo));
                 }
 
@@ -379,6 +411,8 @@ public class OddReylSteps {
             }
 
             if (System.currentTimeMillis() - start > timeoutMillis) {
+                logger.error("Propagation verification timed out after {} attempts for customer2={} and checkName={}",
+                        attempt, customer2, expectedCheckName);
                 throw new AssertionError("No contribution found for customer2=%s and checkName=%s within timeout. Last query=\"%s\""
                         .formatted(customer2, expectedCheckName, contributionQuery));
             }
@@ -654,20 +688,6 @@ public class OddReylSteps {
         logger.info("Closed active CDD alert(s) for customer {}", customerId);
     }
 
-    @When("I raise a new CDD alert for mandate {string}")
-    public void iRaiseANewCDDAlertForMandate(String mandateId) {
-        String query = """
-                UPDATE ALERT_HEADER
-                SET WW_STATUS_ACTIVE_FLAG = 'Y',
-                    WW_CREATION_TIMESTAMP = CURRENT_TIMESTAMP
-                WHERE CUSTOMER_ID = '%s'
-                AND WW_DOMAIN_CODE = 'CDD'
-                AND ROWNUM = 1
-                """.formatted(mandateId);
-        DatabaseDataHandler.initDatabaseDataHandler().executeUpdateStatementAndCommit(query);
-        logger.info("Raised new CDD alert for mandate {}", mandateId);
-    }
-
     @When("I link customer {string} to mandate {string} with CCS role {string}")
     public void iLinkCustomerToMandateWithCCSRole(String customerId, String mandateId, String roleType) {
         String insertQuery = """
@@ -762,41 +782,6 @@ public class OddReylSteps {
         });
     }
 
-    @When("I verify the customers have new or updated CDD alerts as expected")
-    public void iVerifyTheCustomersHaveNewOrUpdatedCDDAlertsAsExpected(DataTable dataTable) {
-        //      | customerId          | expectedAlertCount |
-        //      | CUSTOMERPLACEHOLDER | 2                  |
-        String queryTemplate = """
-                SELECT COUNT(1) AS ALERT_COUNT
-                FROM ALERT_HEADER
-                WHERE CUSTOMER_ID = '%s'
-                AND ((
-                WW_STATUS_ACTIVE_FLAG = 'Y'
-                AND WW_CREATION_TIMESTAMP > '%s'
-                ) OR ( RISK_LEVEL_TO_CONSIDER <> CUSTOMER_CDD_RISK)
-                )
-                """;
-        dataTable.asMaps().forEach(row -> {
-            String customerId = row.get("customerId");
-            int expectedAlertCount = Integer.parseInt(row.get("expectedAlertCount"));
-            try {
-                int actualAlertCount = Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
-                        .executeSelectStatementAndGetSpecificColumn(queryTemplate.formatted(customerId), "ALERT_COUNT"
-                        ));
-
-                if (expectedAlertCount != actualAlertCount) {
-                    throw new AssertionError(("For customer_id=%s, expected alert count=%d but got alert count=%d")
-                            .formatted(customerId, expectedAlertCount, actualAlertCount));
-                } else {
-                    logger.info("Customer {} has expected alert count of {}",
-                            customerId, expectedAlertCount);
-                }
-            } catch (Exception e) {
-                throw new AssertionError("Failed while verifying CDD alert count for customer_id=%s".formatted(customerId), e);
-            }
-        });
-    }
-
     @When("I that the customer {string} has NRD set to {string} days from today based on their risk level")
     public void iThatTheCustomerHasNRDSetToDaysFromTodayBasedOnTheirRiskLevel(String customerId, String expectedDays) {
         iVerifyCustomerHasNrdDaysFromNow(customerId, Integer.parseInt(expectedDays));
@@ -834,16 +819,6 @@ public class OddReylSteps {
         logger.info("Fetched and stored active CDD alert identifier '{}' for customer {}", alertIdentifier, customerId);
     }
 
-    @When("The customer {string} has open alert")
-    public void theCustomerHasOpenAlert(String customerId) {
-        int openAlertCount = getOpenAlertCount(customerId);
-        if (openAlertCount == 0) {
-            throw new AssertionError("Expected at least one open alert for customer '%s', but found none."
-                    .formatted(customerId));
-        }
-        logger.info("Customer {} has {} open alert(s) as expected.", customerId, openAlertCount);
-    }
-
     @When("The customer {string} has open alert in {word}")
     public void theCustomerHasOpenAlertInDomain(String customerId, String domainCode) {
         String normalizedDomainCode = normalizeAndValidateDomainCode(domainCode);
@@ -853,17 +828,6 @@ public class OddReylSteps {
                     .formatted(normalizedDomainCode, customerId));
         }
         logger.info("Customer {} has {} open {} alert(s) as expected.", customerId, openAlertCount, normalizedDomainCode);
-    }
-
-    @When("The customer {string} has no alerts")
-    @When("The customer {string} has no open alert")
-    public void theCustomerHasNoAlerts(String customerId) {
-        int openAlertCount = getOpenAlertCount(customerId);
-        if (openAlertCount > 0) {
-            throw new AssertionError("Expected no open alerts for customer '%s', but found %d."
-                    .formatted(customerId, openAlertCount));
-        }
-        logger.info("Customer {} has no open alerts as expected.", customerId);
     }
 
     @When("The customer {string} has no alerts in {word}")
@@ -886,17 +850,6 @@ public class OddReylSteps {
                 AND WW_DOMAIN_CODE = '%s'
                 AND WW_STATUS_ACTIVE_FLAG = 'Y'
                 """.formatted(customerId, domainCode);
-        return Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
-                .executeSelectStatementAndGetSpecificColumn(query, "OPEN_ALERT_COUNT"));
-    }
-
-    private int getOpenAlertCount(String customerId) {
-        String query = """
-                SELECT COUNT(1) AS OPEN_ALERT_COUNT
-                FROM ALERT_HEADER
-                WHERE CUSTOMER_ID = '%s'
-                AND WW_STATUS_ACTIVE_FLAG = 'Y'
-                """.formatted(customerId);
         return Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
                 .executeSelectStatementAndGetSpecificColumn(query, "OPEN_ALERT_COUNT"));
     }
