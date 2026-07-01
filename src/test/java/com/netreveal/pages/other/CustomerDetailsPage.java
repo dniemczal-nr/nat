@@ -5,6 +5,7 @@ import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.FluentWait;
+import java.io.File;
 import java.time.Duration;
 import java.util.List;
 
@@ -138,6 +139,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     @FindBy(xpath = "//span[contains(@id,'addNote')]/img")
     private WebElement addNoteIcon;
+
+    @FindBy(xpath = "//span[contains(@id,'addNote')]/img")
+    private WebElement addNoteButton;
 
     @FindBy(xpath = "//textarea[contains(@id,'AddNoteText')]")
     private WebElement noteTextField;
@@ -991,7 +995,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public boolean isPdfDownloaded(String downloadPath, String fileNameContains, int timeout) {
 
-        File folder = new File(downloadPath);
+        java.io.File folder = new java.io.File(downloadPath);
 
         if (!folder.exists()) {
             return false;
@@ -999,7 +1003,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
         for (int i = 0; i < timeout; i++) {
 
-            File[] pdfFiles = folder.listFiles((dir, name) -> name.toLowerCase().endsWith(".pdf") && name.contains(fileNameContains));
+            java.io.File[] pdfFiles = folder.listFiles((dir, name) -> name.toLowerCase().endsWith(".pdf") && name.contains(fileNameContains));
 
             if (pdfFiles != null && pdfFiles.length > 0) {
                 return true;
