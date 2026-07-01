@@ -24,13 +24,21 @@ public class ChromeOptionsImpl extends ChromeImpl {
         chromeOptions.addArguments("--window-size=2880,1200");
         chromeOptions.addArguments("--remote-debugging-port=9222");
 
+        boolean isHeadless = Boolean.parseBoolean(System.getProperty("headless", "false"));
+
+        if (isHeadless) {
+            chromeOptions.addArguments("--headless=new");
+            chromeOptions.addArguments("--disable-gpu");
+        }
+
         Map<String, Object> prefs = new HashMap<>();
         prefs.put("download.default_directory", Constants.sDownloadDirectory.toString());
         prefs.put("download.prompt_for_download", false);
         prefs.put("download.directory_upgrade", true);
         prefs.put("plugins.always_open_pdf_externally", true);
+        prefs.put("download_restrictions", 0);
         chromeOptions.setExperimentalOption("prefs", prefs);
-        System.out.println("DOWNLOAD DIRECTORY USED: " + Constants.sDownloadDirectory);
+
         return chromeOptions;
     }
 
