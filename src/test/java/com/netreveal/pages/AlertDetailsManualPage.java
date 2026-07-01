@@ -9,7 +9,6 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 import org.testng.Assert;
-import org.testng.asserts.SoftAssert;
 import java.time.Duration;
 
 import java.io.File;
@@ -4007,28 +4006,21 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void verifyErrorMessageOnMultipleFileUpload() {
-        String expectedFragment = "you cannot upload more than";
+        String needleLower = "you cannot upload more than";
+        String countFragment = "1 file";
         int timeoutSeconds = 10;
-        boolean found = findTextInDomOrFrames(expectedFragment, timeoutSeconds);
 
-        SoftAssert softAssert = new SoftAssert();
-        softAssert.assertTrue(found, "Expected error message containing '" + expectedFragment + "' to be present");
+        String foundText = findErrorMessageTextInDomOrFrames(needleLower, countFragment, timeoutSeconds);
 
-        if (found) {
-            try {
-                WebElement el = driver.findElement(By.xpath("//*[contains(translate(normalize-space(.),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'" + expectedFragment + "')]") );
-                String actual = el.getText().trim();
-                softAssert.assertTrue(actual.toLowerCase().contains(expectedFragment), "Error message content mismatch. Actual: " + actual);
-            } catch (Exception ignored) {
-                // element might have been removed after detection; we already asserted presence
-            }
-        }
+        Assert.assertNotNull(foundText, "Expected validation error containing '" + needleLower + "' and '" + countFragment + "' was not shown after selecting a second file.");
 
-        softAssert.assertAll();
+        String normalized = foundText.replaceAll("\\s+", " ").trim().toLowerCase();
+        Assert.assertTrue(normalized.contains(needleLower) && normalized.contains("1 file"),
+                "Error message text mismatch. Actual: " + foundText);
     }
 
-    // Helper: searches main document, iframes and shadow DOM for a text fragment (case-insensitive)
-    private boolean findTextInDomOrFrames(String needleLower, int timeoutSeconds) {
+    // Helper: searches main document, iframes and shadow DOM for the exact error message containing both fragments; returns the element text if found
+    private String findErrorMessageTextInDomOrFrames(String needleLower, String countFragment, int timeoutSeconds) {
         org.openqa.selenium.support.ui.FluentWait<WebDriver> wait = new org.openqa.selenium.support.ui.FluentWait<>(driver)
                 .withTimeout(Duration.ofSeconds(timeoutSeconds))
                 .pollingEvery(Duration.ofMillis(300))
@@ -4041,8 +4033,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 List<WebElement> els = d.findElements(By.xpath("//*[contains(translate(normalize-space(.),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'" + needleLower + "')]") );
                 for (WebElement el : els) {
                     try {
-                        if (el.isDisplayed() && el.getText() != null && el.getText().trim().toLowerCase().contains(needleLower)) {
-                            return true;
+                        if (el.isDisplayed() && el.getText() != null) {
+                            String txt = el.getText().trim();
+                            String low = txt.toLowerCase();
+                            if (low.contains(needleLower) && low.contains(countFragment)) {
+                                return txt;
+                            }
                         }
                     } catch (StaleElementReferenceException ignored) { }
                 }
@@ -4055,9 +4051,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                         List<WebElement> fe = d.findElements(By.xpath("//*[contains(translate(normalize-space(.),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'" + needleLower + "')]") );
                         for (WebElement el2 : fe) {
                             try {
-                                if (el2.isDisplayed() && el2.getText() != null && el2.getText().trim().toLowerCase().contains(needleLower)) {
-                                    d.switchTo().defaultContent();
-                                    return true;
+                                if (el2.isDisplayed() && el2.getText() != null) {
+                                    String txt = el2.getText().trim();
+                                    String low = txt.toLowerCase();
+                                    if (low.contains(needleLower) && low.contains(countFragment)) {
+                                        d.switchTo().defaultContent();
+                                        return txt;
+                                    }
                                 }
                             } catch (StaleElementReferenceException ignored) { }
                         }
@@ -4066,13 +4066,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                     }
                 }
 
-                // shadow DOM search using JS
-                String js = "function findIn(node, needle){ if(!node) return false; var nodes = node.querySelectorAll('*'); for(var i=0;i<nodes.length;i++){ var n=nodes[i]; try{ if(n.shadowRoot){ if(findIn(n.shadowRoot, needle)) return true; } if(n.textContent && n.textContent.toLowerCase().indexOf(needle) !== -1) return true;}catch(e){} } return false;} return findIn(document, arguments[0]);";
-                Object res = ((JavascriptExecutor)d).executeScript(js, needleLower);
-                return res instanceof Boolean && (Boolean) res;
+                // shadow DOM search using JS - returns the matching element's textContent
+                String js = "function findIn(node, needle, count){ if(!node) return null; var nodes = node.querySelectorAll('*'); for(var i=0;i<nodes.length;i++){ var n=nodes[i]; try{ if(n.shadowRoot){ var r=findIn(n.shadowRoot, needle, count); if(r) return r; } if(n.textContent){ var t=n.textContent.toLowerCase(); if(t.indexOf(needle)!==-1 && t.indexOf(count)!==-1) return n.textContent; } }catch(e){} } return null; } return findIn(document, arguments[0], arguments[1]);";
+                Object res = ((JavascriptExecutor)d).executeScript(js, needleLower, countFragment);
+                if (res != null) { return res.toString(); }
+                return null;
             });
         } catch (org.openqa.selenium.TimeoutException e) {
-            return false;
+            return null;
         }
     }
 
