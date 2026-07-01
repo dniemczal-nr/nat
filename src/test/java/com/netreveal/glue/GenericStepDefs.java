@@ -1634,16 +1634,31 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @Then("^I do not see any value in column name: \"([^\"]*)\" in section: \"([^\"]*)\"$")
     public void iDoNotSeeValueInColumnNameInRowInSection(String columnName, String sectionName) {
         WebElement section = utils.getSectionByName(sectionName);
-        WebElement column = waits.getElementWithWaitForElementVisibility(By.xpath(".//th[@scope='col' and contains(.,'"
-                + columnName + "')] | .//th[contains(.,'" + columnName + "')]"));
+        int columnIndex = utils.findColumnIndex(section, columnName, sectionName);
+        int rowCount = section.findElements(
+                By.xpath(".//tbody/tr[not(contains(@id,'HeaderRow'))]")).size();
+        for (int i = 1; i <= rowCount; i++) {
+            String actualValue = utils.getCellText(section, columnIndex, String.valueOf(i), sectionName);
+            logger.debug("DEBUG iDoNotSeeValueInColumnNameInSection: "
+                    + "section='{}', column='{}', row='{}', actualValue='{}'",
+                    sectionName, columnName, i, actualValue);
+            assertThat(actualValue).isEmpty();
+        }
+    }
 
-        int columnNo = section.findElements(By.xpath(".//th[@scope='col' and contains(.,'"
-                + columnName + "')]/preceding-sibling::th | .//th[contains(.,'"
-                + columnName + "')]/preceding-sibling::th")).size() + 1;
-        for (WebElement currentRow : column.findElements(By.xpath("./../following-sibling::tr"))) {
-            String text = currentRow.findElement(By.xpath(".//td[" + columnNo + "]")).getText();
-            assertThat(text.trim()).isEmpty();
-
+    @Then("^I see any value in column name: \"([^\"]*)\" in section: \"([^\"]*)\"$")
+    public void iSeeAnyValueInColumnNameInSection(String columnName, String sectionName) {
+        WebElement section = utils.getSectionByName(sectionName);
+        int columnIndex = utils.findColumnIndex(section, columnName, sectionName);
+        int rowCount = section.findElements(
+                By.xpath(".//tbody/tr[not(contains(@id,'HeaderRow'))]")).size();
+        assertThat(rowCount).isGreaterThan(0);
+        for (int i = 1; i <= rowCount; i++) {
+            String actualValue = utils.getCellText(section, columnIndex, String.valueOf(i), sectionName);
+            logger.debug("DEBUG iSeeAnyValueInColumnNameInSection: "
+                    + "section='{}', column='{}', row='{}', actualValue='{}'",
+                    sectionName, columnName, i, actualValue);
+            assertThat(actualValue).isNotEmpty();
         }
     }
 
