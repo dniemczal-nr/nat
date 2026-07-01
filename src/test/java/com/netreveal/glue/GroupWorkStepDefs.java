@@ -9,10 +9,7 @@ import com.netreveal.pages.menuItems.groupWork.*;
 import com.netreveal.pages.menuItems.myWork.myAlerts.CreateAlertPage;
 import com.netreveal.pages.menuItems.myWork.myCases.CreateCasePage;
 import com.netreveal.pages.menuItems.myWork.myNotifications.InboxPage;
-import com.netreveal.pages.other.CaseDetailsPage;
-import com.netreveal.pages.other.DisclosureDetailsPage;
-import com.netreveal.pages.other.MinorGroupDetailsPage;
-import com.netreveal.pages.other.SearchCasePage;
+import com.netreveal.pages.other.*;
 import com.netreveal.support.*;
 import com.netreveal.support.pages.CreateAlert;
 import io.cucumber.datatable.DataTable;
@@ -4155,8 +4152,8 @@ public class GroupWorkStepDefs {
         }
     }
 
-    @Then("I verify remembered Note and Add Note audit entry on each selected case")
-    public void iVerifyRememberedNoteAndAddNoteAuditEntryOnEachSelectedCase() {
+    @Then("I verify remembered Note and Add Note audit entry log has entry with action {string} is present in Case Audit Log")
+    public void iVerifyRememberedNoteAndAddNoteAuditEntryHasLogWithAction(String action) {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         List<String> caseNames = scenarioDataContainer.getList("rtmCaseNames");
         assertWithMessage("No case names were stored for mass action verification").that(caseNames).isNotEmpty();
@@ -4167,21 +4164,22 @@ public class GroupWorkStepDefs {
             utils.filterCaseResultsByColumnAndValue("Case Name", caseName);
             iSelectTheFirstAvailableCaseOnAllCasesPage();
             caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-            //caseDetailsPage.navigateToSpecifiedTab("Content");
+            caseDetailsPage.navigateToTabInCaseDetailsTab("Content");
             caseDetailsPage.navigateToSpecifiedTabInContentTab("Notes");
-            assertWithMessage("Remembered note was not present on selected case: " + caseName)
-                    .that(caseDetailsPage.isCorrectNotePresent())
-                    .isTrue();
+            assertThat(caseDetailsPage.isCorrectNotePresent()).isTrue();
             caseDetailsPage.clickAuditButton();
             caseDetailsPage.storeCaseAuditLogEntries();
             boolean addNoteAuditEntryFound = caseDetailsPage.getStoredCaseAuditLogEntries().stream()
                     .anyMatch(auditLogEntry -> auditLogEntry.values().stream()
                             .filter(Objects::nonNull)
                             .map(String::toLowerCase)
-                            .anyMatch(value -> value.contains("add note")));
-            assertWithMessage("Add Note audit entry was not present for selected case: " + caseName)
-                    .that(addNoteAuditEntryFound).isTrue();
-            caseDetailsPage.comeBackToAllCasesPage();
+                            .anyMatch(value -> value.contains(action.toLowerCase())));
+            assertWithMessage("Audit entry with action '" + action + "' was not present for selected case: " + caseName)
+                    .that(addNoteAuditEntryFound)
+                    .isTrue();
+            mainMenuPage = MainMenuPage.initMainMenuPage();
+            mainMenuPage.goToMainMenuSection();
+            mainMenuPage.goToPage("Group Work->All Cases");
         }
     }
 
@@ -4231,6 +4229,37 @@ public class GroupWorkStepDefs {
         }
     }
 
+    @Then("^I verify remembered Customers tab and Link Customer audit entry on current case$")
+    public void iVerifyRememberedCustomersTabAndLinkCustomerAuditEntryOnCurrentCase() {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> customerNames = scenarioDataContainer.getList("customerNames");
+        String caseId = scenarioDataContainer.getValue("caseId");
+        assertWithMessage("No customer names were stored for case link verification").that(customerNames).isNotEmpty();
+        assertWithMessage("No case ID was stored for current case verification").that(caseId).isNotEmpty();
+
+        MainMenuPage.initMainMenuPage().goToMainMenuSection();
+        MainMenuPage.initMainMenuPage().goToPage("Group Work->All Cases");
+        iSearchForStoredCaseIdOnAllCasesPage();
+        iSelectTheFirstAvailableCaseOnAllCasesPage();
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.navigateToSpecifiedTabInSubjectsTab("Customers");
+        for (String customerName : customerNames) {
+            scenarioDataContainer.putValue("customerName", customerName);
+            assertWithMessage("Linked customer was not present on Case Details Page: " + customerName)
+                    .that(caseDetailsPage.isRememberedCustomerPresent())
+                    .isTrue();
+        }
+        caseDetailsPage.clickAuditButton();
+        caseDetailsPage.storeCaseAuditLogEntries();
+        boolean linkCustomerAuditEntryFound = caseDetailsPage.getStoredCaseAuditLogEntries().stream()
+                .anyMatch(auditLogEntry -> auditLogEntry.values().stream()
+                        .filter(Objects::nonNull)
+                        .map(String::toLowerCase)
+                        .anyMatch(value -> value.contains("link customer") && value.contains(caseId.toLowerCase())));
+        assertWithMessage("Link Customer audit entry was not present for current case: " + caseId)
+                .that(linkCustomerAuditEntryFound).isTrue();
+    }
+
     @Then("^I verify remembered Transactions tab and Link Transaction audit entry on each selected case$")
     public void iVerifyRememberedTransactionsTabAndLinkTransactionAuditEntryOnEachSelectedCase() {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
@@ -4245,8 +4274,8 @@ public class GroupWorkStepDefs {
             utils.filterCaseResultsByColumnAndValue("Case Name", caseName);
             iSelectTheFirstAvailableCaseOnAllCasesPage();
             caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-            caseDetailsPage.navigateToTabInCaseDetailsTab("Entities");
-            caseDetailsPage.navigateToTabInCaseDetailsTab("Transactions");
+            caseDetailsPage.navigateToSpecifiedTabInContentTab("Entities");
+            caseDetailsPage.navigateToSpecifiedTabInContentTab("Transactions");
             for (String transactionId : transactionIds) {
                 scenarioDataContainer.putValue("transactionId", transactionId);
                 assertWithMessage("Linked transaction was not present on Case Details Page: " + transactionId)
@@ -4265,6 +4294,39 @@ public class GroupWorkStepDefs {
                     .isTrue();
             caseDetailsPage.comeBackToAllCasesPage();
         }
+    }
+
+    @Then("^I verify remembered Transactions tab and Link Transaction audit entry on current case$")
+    public void iVerifyRememberedTransactionsTabAndLinkTransactionAuditEntryOnCurrentCase() {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> transactionIds = scenarioDataContainer.getList("transactionIds");
+        String caseId = scenarioDataContainer.getValue("caseId");
+        assertWithMessage("No transaction IDs were stored for case link verification").that(transactionIds).isNotEmpty();
+        assertWithMessage("No case ID was stored for current case verification").that(caseId).isNotEmpty();
+
+        MainMenuPage.initMainMenuPage().goToMainMenuSection();
+        MainMenuPage.initMainMenuPage().goToPage("Group Work->All Cases");
+        iSearchForStoredCaseIdOnAllCasesPage();
+        iSelectTheFirstAvailableCaseOnAllCasesPage();
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.navigateToSpecifiedTabInContentTab("Entities");
+        caseDetailsPage.navigateToSpecifiedTabInContentTab("Transactions");
+        for (String transactionId : transactionIds) {
+            scenarioDataContainer.putValue("transactionId", transactionId);
+            assertWithMessage("Linked transaction was not present on Case Details Page: " + transactionId)
+                    .that(caseDetailsPage.isRememberedTransactionPresent())
+                    .isTrue();
+        }
+        caseDetailsPage.clickAuditButton();
+        caseDetailsPage.storeCaseAuditLogEntries();
+        boolean linkTransactionAuditEntryFound = caseDetailsPage.getStoredCaseAuditLogEntries().stream()
+                .anyMatch(auditLogEntry -> auditLogEntry.values().stream()
+                        .filter(Objects::nonNull)
+                        .map(String::toLowerCase)
+                        .anyMatch(value -> value.contains("link transaction") && value.contains(caseId.toLowerCase())));
+        assertWithMessage("Link Transaction audit entry was not present for current case: " + caseId)
+                .that(linkTransactionAuditEntryFound)
+                .isTrue();
     }
 
     @When("I click on Closed mass action")
@@ -4286,5 +4348,16 @@ public class GroupWorkStepDefs {
             allAlertsPage.iValidateAssignedToIsEmpty("//td[contains(@class,'CASE_NAME') and ./a[contains(@title,'" + caseName + "')]]/following-sibling::td[contains(@class,'ASSIGNED_TO')]");
             allAlertsPage.clearFiltersFromMatchingAlertsTable();
         }
+    }
+
+    private void openAllCasesPageForMassActionVerification() {
+        MainMenuPage.initMainMenuPage().goToMainMenuSection();
+        Waits localWaits = new Waits();
+        By groupWorkMenu = By.xpath("//nav//*[self::a or self::span][normalize-space()='Group Work']");
+        By allCasesMenu = By.xpath("//nav//li[.//*[self::a or self::span][normalize-space()='Group Work']]"
+                + "//*[self::a or self::span][normalize-space()='All Cases']");
+
+        localWaits.waitForElementToBeClickableAndClick(groupWorkMenu);
+        localWaits.waitForElementToBeClickableAndClick(allCasesMenu);
     }
 }

@@ -296,6 +296,25 @@ public class CaseStepDefs {
         caseDetailsPage.linkTransactionToCurrentCaseUsingWildcardAndDate("%TXN%", transactionDateBetween);
     }
 
+    @When("^I link (\\d+) Transactions To current Case in Transactions tab on Case Details Page using transaction date$")
+    public void iLinkTransactionsToCurrentCaseInTransactionsTabOnCaseDetailsPageUsingTransactionDate(
+            int transactionCount, DataTable dataTable) {
+        String transactionDateBetween = "";
+        List<Map<String, String>> rows = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> row : rows) {
+            if ("Transaction Date Between".equalsIgnoreCase(row.get("field"))) {
+                String value = row.get("value");
+                if (value != null) {
+                    transactionDateBetween = value;
+                }
+                break;
+            }
+        }
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.linkTransactionsToCurrentCaseUsingWildcardAndDate("%TXN%", transactionDateBetween,
+                transactionCount);
+    }
+
     @When("^I link Account To current Case in Accounts tab on Case Details Page$")
     public void iLinkAccountToCurrentCaseInAccountsTabOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();

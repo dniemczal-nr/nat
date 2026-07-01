@@ -141,6 +141,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
     private WebElement firstCaseRow;
 
+    @FindBy(xpath = "(//tr[contains(@class,'odd')])")
+    private WebElement firstCaseRowInTable;
+
     @FindBy(xpath = "//img[contains(@alt,'Link selected cases to current case')]")
     private WebElement linkCaseToCurrentCaseButton;
 
@@ -560,7 +563,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public boolean isCaseAssignedToUser(String caseName, String assignedUser) {
         String path = "//tr[.//td[contains(@class,'CASE_NAME') and normalize-space()='" + caseName + "']]"
                 + "/td[contains(@class,'ASSIGNED_TO') and contains(normalize-space(),'" + assignedUser + "')]";
-        waits.waitForElementVisibility(firstCaseRow);
+        waits.waitForElementVisibility(firstCaseRowInTable);
         return utils.isElementPresent(By.xpath(path));
     }
 

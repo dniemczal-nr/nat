@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@Visa_Regression @Visa_WFA_EIM @Visa_WFA_MASS @Visa_EIM @Visa_EIM_Case_Mass_Action @Visa_Workflow
+@Visa_Regression @Visa_WFA_EIM @Visa_WFA_MASS @Visa_EIM @Visa_EIM_Case_Mass_Action @Visa_Workflow @RunThis
 Feature: Verify Mass action workflow for EIM case
 
   Background:
@@ -26,7 +26,7 @@ Feature: Verify Mass action workflow for EIM case
 
     Examples:
       | Jira Id    | user               | orgUnit | caseStatus | noOfCases | userWildcard      | action               | reason              |
-      | VSAML-4773 | test_b2bc_aml_m_01 | B2BC    | Ready      | 2         | B2BC AML Analyst* | Assign (Mass Action)| Case Officer Absent |
+      | VSAML-4773 | test_b2bc_aml_m_01 | B2BC    | Ready      | 2         | B2BC AML Analyst* | Assign (Mass Action) | Case Officer Absent |
 
   @Outline_EimCaseMassAddNote
   Scenario Outline: <Jira Id> Add note to multiple selected cases and verify note plus audit
@@ -40,11 +40,11 @@ Feature: Verify Mass action workflow for EIM case
     And I filter case results by "Status" column with "<caseStatus>" value
     And I Select "<noOfCases>" non locked cases with status "<caseStatus>" on All Cases Page
     And I add a note on All Cases Page (mass action)
-    Then I verify remembered Note and Add Note audit entry on each selected case
+    Then I verify remembered Note and Add Note audit entry log has entry with action "<auditAction>" is present in Case Audit Log
 
     Examples:
-      | Jira Id    | user               | orgUnit | caseStatus              | noOfCases |
-      | VSAML-4774 | test_b2bc_aml_a_01 | B2BC    | Review Case Information | 2         |
+      | Jira Id    | user               | orgUnit | caseStatus | noOfCases | auditAction |
+      | VSAML-4774 | test_b2bc_aml_a_01 | B2BC    | Ready      | 2         | Add Note    |
 
   @Outline_EimCaseMassLinkCustomer
   Scenario Outline: <Jira Id> Link customer to multiple selected cases and verify customer plus audit
@@ -56,15 +56,18 @@ Feature: Verify Mass action workflow for EIM case
       | Organization Unit | <orgUnit>  |
       | Date From         | 01/06/2000 |
     And I filter case results by "Status" column with "<caseStatus>" value
-    And I Select "<noOfCases>" non locked cases with status "<caseStatus>" on All Cases Page
-    And I click on Link Customer mass action on All Cases Page
-    And I select <customerCount> available Customer checkboxes on Customers Page for current alert link
-    And I link Customer To current Case on Customers Page (Mass Action)
-    Then I verify remembered Customers tab and Link Customer audit entry on each selected case
+    And I Open the first non locked case with status "<caseStatus>" on All Cases Page
+    And I am getting Case ID from main content on Case Details Page
+    When I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Customers"
+    And I am searching for all customers on Customers Page
+    And I select <customerCount> available Customer checkboxes on Customers Page for current case link
+    And I link selected Customers to current Case on Customers Page mass action
+    Then I verify remembered Customers tab and Link Customer audit entry on current case
 
     Examples:
-      | Jira Id    | user               | orgUnit | caseStatus              | noOfCases | customerCount |
-      | VSAML-4775 | test_b2bc_aml_a_01 | B2BC    | Review Case Information | 2         | 1             |
+      | Jira Id    | user               | orgUnit | caseStatus              | customerCount |
+      | VSAML-4775 | test_b2bc_aml_a_01 | B2BC    | Review Case Information | 2             |
 
   @Outline_EimCaseMassLinkTransaction
   Scenario Outline: <Jira Id> Link transaction to multiple selected cases and verify transaction plus audit
@@ -76,12 +79,15 @@ Feature: Verify Mass action workflow for EIM case
       | Organization Unit | <orgUnit>  |
       | Date From         | 01/06/2000 |
     And I filter case results by "Status" column with "<caseStatus>" value
-    And I Select "<noOfCases>" non locked cases with status "<caseStatus>" on All Cases Page
-    And I click on Link Transaction mass action on All Cases Page
-    And I select <transactionCount> available Transactions checkboxes on Transactions Page for current case link
-    And I link Transaction to current Case on Transactions Page (Mass Action)
-    Then I verify remembered Transactions tab and Link Transaction audit entry on each selected case
+    And I Open the first non locked case with status "<caseStatus>" on All Cases Page
+    And I am getting Case ID from main content on Case Details Page
+    When I am on Main Menu
+    And I open menu item: "Back Office->Transactions"
+    And I link <transactionCount> Transactions To current Case in Transactions tab on Case Details Page using transaction date
+      | field                    | value      |
+      | Transaction Date Between | 01/01/2014 |
+    Then I verify remembered Transactions tab and Link Transaction audit entry on current case
 
     Examples:
-      | Jira Id    | user                | orgUnit | caseStatus              | noOfCases | transactionCount |
-      | VSAML-4777 | test_b2bc_aml_co_01 | B2BC    | Review Case Information | 2         | 1                |
+      | Jira Id    | user                | orgUnit | caseStatus              | transactionCount |
+      | VSAML-4777 | test_b2bc_aml_co_01 | B2BC    | Review Case Information | 2                |

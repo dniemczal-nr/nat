@@ -230,6 +230,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//span[contains(@id,'LinkTransactionToCase')]/img")
     private WebElement linkTransactionToCaseArrow;
 
+    @FindBy(xpath = "//span[contains(@id,'MatchTxnCases2')]/img")
+    private WebElement linkTransactionToCurrentCaseArrow;
+
     @FindBy(xpath = "//a[contains(@title,'Select View')]/img")
     private WebElement selectTransactionViewArrow;
 
@@ -1013,7 +1016,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void navigateToTabInCaseDetailsTab(String tabName) {
-        String path = "//a[contains(@id,'tab')][contains(text(),'" + tabName + "')]";
+        String path = "//span[contains(text(),'" + tabName + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -1434,6 +1437,50 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(mainActionButtonLinkToCurrentCase);
     }
 
+    public void linkTransactionsToCurrentCaseUsingWildcardAndDate(String wildcardSearch, String transactionDateBetween,
+                                                                   int transactionCount) {
+        if (transactionCount < 1) {
+            throw new IllegalArgumentException("Transaction count must be greater than zero: " + transactionCount);
+        }
+        waits.waitForElementToBeClickableAndClick(linkTransactionToCurrentCaseArrow);
+        By standardTransactionOptionBy = By.xpath("//a[contains(@title,'Select Transactions')]/span");
+        if (!driver.findElements(standardTransactionOptionBy).isEmpty()) {
+            waits.waitForElementToBeClickableAndClick(standardTransactionOptionBy);
+        }
+        waits.waitForElementVisibility(transactionIdField);
+        transactionIdField.clear();
+        transactionIdField.sendKeys(wildcardSearch);
+        fillTransactionDateBetweenIfPresent(transactionDateBetween);
+        txnSubmitButton.click();
+        selectAvailableTransactionsAndRememberIds(transactionCount);
+        By mainActionButtonBy = By.xpath("//a[contains(@id,'MainActionButton')]/img");
+        if (!driver.findElements(mainActionButtonBy).isEmpty()) {
+            waits.waitForElementToBeClickableAndClick(mainActionButtonBy);
+        }
+        waits.waitForElementToBeClickableAndClick(mainActionButtonLinkToCurrentCase);
+    }
+
+    private void selectAvailableTransactionsAndRememberIds(int transactionCount) {
+        waits.waitForElementToBeClickable(firstCheckbox);
+        List<WebElement> transactionIds = driver.findElements(By.xpath("//td[contains(@class,'SOURCE_TXN_NUM')]/a"));
+        List<WebElement> transactionCheckboxes = driver.findElements(By.xpath("//td[contains(@class,'check')]"
+                + "/label[contains(@class,'checkbox')]"));
+
+        if (transactionIds.size() < transactionCount || transactionCheckboxes.size() < transactionCount) {
+            throw new NoSuchElementException("Expected at least " + transactionCount
+                    + " transactions available for current case link, but found "
+                    + Math.min(transactionIds.size(), transactionCheckboxes.size()));
+        }
+
+        List<String> selectedTransactionIds = new ArrayList<>();
+        for (int i = 0; i < transactionCount; i++) {
+            selectedTransactionIds.add(transactionIds.get(i).getText().trim());
+            waits.waitForElementToBeClickableAndClick(transactionCheckboxes.get(i));
+        }
+        scenarioDataContainer.putList("transactionIds", selectedTransactionIds);
+        scenarioDataContainer.putValue("transactionId", selectedTransactionIds.get(0));
+    }
+
     private void fillTransactionDateBetweenIfPresent(String transactionDateBetween) {
         if (transactionDateBetween == null || transactionDateBetween.trim().isEmpty()) {
             return;
@@ -1514,6 +1561,15 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 + scenarioDataContainer.getValue("sampleText") + "')]";
         waits.waitForElementVisibility(firstNote);
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public boolean isMostRecentNoteWithAuthorPresent() {
+        String firstNoteRowPath = "(//tr[contains(@id,'CaseContentNote')])[1]";
+        String notePath = firstNoteRowPath + "//td[contains(@class,'Note')]/textarea[contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
+        String authorPath = firstNoteRowPath + "//td[contains(@class,'Author')][normalize-space(.)!='']";
+        waits.waitForElementVisibility(firstNote);
+        return utils.isElementPresent(By.xpath(notePath)) && utils.isElementPresent(By.xpath(authorPath));
     }
 
     public void clickLinkCaseToCaseArrow() {

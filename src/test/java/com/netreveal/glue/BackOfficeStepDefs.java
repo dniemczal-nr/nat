@@ -718,10 +718,22 @@ public class BackOfficeStepDefs {
         customersPage.selectAvailableCustomerCheckboxesAndRememberDetails(customerCount);
     }
 
+    @When("^I select (\\d+) available Customer checkboxes on Customers Page for current case link$")
+    public void iSelectAvailableCustomerCheckboxesOnCustomersPageForCurrentCaseLink(int customerCount) {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.selectAvailableCustomerCheckboxesAndRememberDetails(customerCount);
+    }
+
     @When("^I link selected Customers to current Alert on Customers Page mass action$")
     public void iLinkSelectedCustomersToCurrentAlertOnCustomersPageMassAction() {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.clickLinkCustomerToCurrentAlertIcon();
+    }
+
+    @When("^I link selected Customers to current Case on Customers Page mass action$")
+    public void iLinkSelectedCustomersToCurrentCaseOnCustomersPageMassAction() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.clickLinkCustomerToCurrentCaseIcon();
     }
 
     @When("^I get first Account Id on Accounts Page$")
@@ -920,6 +932,12 @@ public class BackOfficeStepDefs {
     public void iLinkSelectedTransactionsToCurrentAlertOnTransactionsPageMassAction() {
         transactionsPage = TransactionsPage.initTransactionsPage();
         transactionsPage.clickLinkCardToCurrentAlertIcon();
+    }
+
+    @When("^I link selected Transactions to current Case on Transactions Page mass action$")
+    public void iLinkSelectedTransactionsToCurrentCaseOnTransactionsPageMassAction() {
+        transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
+        transactionDetailsPage.clickLinkTransactionToCurrentCaseIcon();
     }
 
     @When("^I link Employee to new Alert on Employee Details Page$")
