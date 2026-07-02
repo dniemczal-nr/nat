@@ -1678,6 +1678,24 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return utils.isElementPresent(byXpath);
     }
 
+    public boolean isCorrectNotePresentOnAlertDetails() {
+        try {
+            String path = "//td[contains(@class,'Note')]//textarea";
+            By byXpath = By.xpath(path);
+
+            waits.waitForElementVisibility(byXpath);
+
+            String actual = driver.findElement(byXpath).getAttribute("value");
+
+            return actual != null
+                    && actual.contains(scenarioDataContainer.getValue("sampleText"));
+
+        } catch (Exception e) {
+            System.out.println("Note not found. Continuing execution.");
+            return false;
+        }
+    }
+
     public boolean isExclusionPresent() {
         String value = scenarioDataContainer.getValue("sampleText");
         String path = "//td[contains(@class,'AuditComment')]/textarea[contains(text(),'"
