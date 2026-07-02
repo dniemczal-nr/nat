@@ -2173,6 +2173,15 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementVisibility(auditLogResults);
     }
 
+    public String getLatestCaseAuditAction() {
+        waits.waitForProcessingToFinish(processingTable);
+        By latestActionCellLocator = By.xpath(
+                "(//table[contains(@id,'CaseAuditLog_Results')]//tbody//tr[1]//td[contains(@class,'ACTION_RESOURCE') or contains(@class,'ACTION_RESOURCE_KEY')])[1]");
+        waits.waitForElementVisibility(latestActionCellLocator);
+        WebElement latestActionCell = driver.findElement(latestActionCellLocator);
+        return latestActionCell.getText().trim();
+    }
+
     public void iWaitRefreshAndCheckStatus(String statusName) {
         String currentStatus;
         try {

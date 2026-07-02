@@ -1624,7 +1624,6 @@ public class GroupWorkStepDefs {
     }
 
 
-
     @Then("I validate that linked Customer is not displayed in Customers Tab on Alert Details Page")
     public void iValidateThatLinkedCustomerIsNotDisplayedInCustomersTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -4168,15 +4167,14 @@ public class GroupWorkStepDefs {
             caseDetailsPage.navigateToSpecifiedTabInContentTab("Notes");
             assertThat(caseDetailsPage.isCorrectNotePresent()).isTrue();
             caseDetailsPage.clickAuditButton();
-            caseDetailsPage.storeCaseAuditLogEntries();
-            boolean addNoteAuditEntryFound = caseDetailsPage.getStoredCaseAuditLogEntries().stream()
-                    .anyMatch(auditLogEntry -> auditLogEntry.values().stream()
-                            .filter(Objects::nonNull)
-                            .map(String::toLowerCase)
-                            .anyMatch(value -> value.contains(action.toLowerCase())));
-            assertWithMessage("Audit entry with action '" + action + "' was not present for selected case: " + caseName)
-                    .that(addNoteAuditEntryFound)
-                    .isTrue();
+            String latestAction = caseDetailsPage.getLatestCaseAuditAction();
+            assertWithMessage("Latest audit action '" + latestAction + "' did not contain expected value '" + action
+                    + "' for selected case: " + caseName)
+                    .that(latestAction).isNotNull();
+            assertWithMessage("Latest audit action '" + latestAction + "' did not contain expected value '" + action
+                    + "' for selected case: " + caseName)
+                    .that(latestAction.toLowerCase())
+                    .contains(action.toLowerCase());
             mainMenuPage = MainMenuPage.initMainMenuPage();
             mainMenuPage.goToMainMenuSection();
             mainMenuPage.goToPage("Group Work->All Cases");
@@ -4229,8 +4227,8 @@ public class GroupWorkStepDefs {
         }
     }
 
-    @Then("^I verify remembered Customers tab and Link Customer audit entry on current case$")
-    public void iVerifyRememberedCustomersTabAndLinkCustomerAuditEntryOnCurrentCase() {
+    @Then("^I verify remembered Customers tab and Link Customer audit entry on current case with action \"(.*)\"$")
+    public void iVerifyRememberedCustomersTabAndLinkCustomerAuditEntryOnCurrentCaseWithAction(String expectedAction) {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         List<String> customerNames = scenarioDataContainer.getList("customerNames");
         String caseId = scenarioDataContainer.getValue("caseId");
@@ -4250,14 +4248,19 @@ public class GroupWorkStepDefs {
                     .isTrue();
         }
         caseDetailsPage.clickAuditButton();
-        caseDetailsPage.storeCaseAuditLogEntries();
-        boolean linkCustomerAuditEntryFound = caseDetailsPage.getStoredCaseAuditLogEntries().stream()
-                .anyMatch(auditLogEntry -> auditLogEntry.values().stream()
-                        .filter(Objects::nonNull)
-                        .map(String::toLowerCase)
-                        .anyMatch(value -> value.contains("link customer") && value.contains(caseId.toLowerCase())));
-        assertWithMessage("Link Customer audit entry was not present for current case: " + caseId)
-                .that(linkCustomerAuditEntryFound).isTrue();
+        String latestAction = caseDetailsPage.getLatestCaseAuditAction();
+        assertWithMessage("Latest audit action '" + latestAction + "' did not contain expected value '" + expectedAction
+                + "' for current case: " + caseId)
+                .that(latestAction).isNotNull();
+        assertWithMessage("Latest audit action '" + latestAction + "' did not contain expected value '" + expectedAction
+                + "' for current case: " + caseId)
+                .that(latestAction.toLowerCase())
+                .contains(expectedAction.toLowerCase());
+    }
+
+    @Then("^I verify remembered Customers tab and Link Customer audit entry on current case$")
+    public void iVerifyRememberedCustomersTabAndLinkCustomerAuditEntryOnCurrentCase() {
+        iVerifyRememberedCustomersTabAndLinkCustomerAuditEntryOnCurrentCaseWithAction("Link Customer to Case");
     }
 
     @Then("^I verify remembered Transactions tab and Link Transaction audit entry on each selected case$")
@@ -4296,8 +4299,8 @@ public class GroupWorkStepDefs {
         }
     }
 
-    @Then("^I verify remembered Transactions tab and Link Transaction audit entry on current case$")
-    public void iVerifyRememberedTransactionsTabAndLinkTransactionAuditEntryOnCurrentCase() {
+    @Then("^I verify remembered Transactions tab and Link Transaction audit entry on current case with action \"(.*)\"$")
+    public void iVerifyRememberedTransactionsTabAndLinkTransactionAuditEntryOnCurrentCaseWithAction(String expectedAction) {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         List<String> transactionIds = scenarioDataContainer.getList("transactionIds");
         String caseId = scenarioDataContainer.getValue("caseId");
@@ -4309,8 +4312,7 @@ public class GroupWorkStepDefs {
         iSearchForStoredCaseIdOnAllCasesPage();
         iSelectTheFirstAvailableCaseOnAllCasesPage();
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.navigateToSpecifiedTabInContentTab("Entities");
-        caseDetailsPage.navigateToSpecifiedTabInContentTab("Transactions");
+        iNavigateToTabInEntitiesTabOnCaseDetailsPage("Transactions");
         for (String transactionId : transactionIds) {
             scenarioDataContainer.putValue("transactionId", transactionId);
             assertWithMessage("Linked transaction was not present on Case Details Page: " + transactionId)
@@ -4318,15 +4320,19 @@ public class GroupWorkStepDefs {
                     .isTrue();
         }
         caseDetailsPage.clickAuditButton();
-        caseDetailsPage.storeCaseAuditLogEntries();
-        boolean linkTransactionAuditEntryFound = caseDetailsPage.getStoredCaseAuditLogEntries().stream()
-                .anyMatch(auditLogEntry -> auditLogEntry.values().stream()
-                        .filter(Objects::nonNull)
-                        .map(String::toLowerCase)
-                        .anyMatch(value -> value.contains("link transaction") && value.contains(caseId.toLowerCase())));
-        assertWithMessage("Link Transaction audit entry was not present for current case: " + caseId)
-                .that(linkTransactionAuditEntryFound)
-                .isTrue();
+        String latestAction = caseDetailsPage.getLatestCaseAuditAction();
+        assertWithMessage("Latest audit action '" + latestAction + "' did not contain expected value '" + expectedAction
+                + "' for current case: " + caseId)
+                .that(latestAction).isNotNull();
+        assertWithMessage("Latest audit action '" + latestAction + "' did not contain expected value '" + expectedAction
+                + "' for current case: " + caseId)
+                .that(latestAction.toLowerCase())
+                .contains(expectedAction.toLowerCase());
+    }
+
+    @Then("^I verify remembered Transactions tab and Link Transaction audit entry on current case$")
+    public void iVerifyRememberedTransactionsTabAndLinkTransactionAuditEntryOnCurrentCase() {
+        iVerifyRememberedTransactionsTabAndLinkTransactionAuditEntryOnCurrentCaseWithAction("Link Transaction");
     }
 
     @When("I click on Closed mass action")
