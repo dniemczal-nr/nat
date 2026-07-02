@@ -4064,7 +4064,20 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             boolean errorPresent = findErrorMessageInDom(errorFragment, waitSeconds);
             if (errorPresent) {
                 // Good: error displayed and second file should not be added
-                List<WebElement> itemsAfterError = driver.findElements(fileListItem);
+                // Wait for file list to stabilize after error (rejection processing)
+                // The error display is async from file rejection in DOM, so poll for stable state
+                long endTime = System.currentTimeMillis() + (waitSeconds * 1000L);
+                List<WebElement> itemsAfterError;
+                while (true) {
+                    itemsAfterError = driver.findElements(fileListItem);
+                    if (itemsAfterError.size() <= 1) {
+                        break;  // File rejected successfully
+                    }
+                    if (System.currentTimeMillis() > endTime) {
+                        break;  // Timeout - file was not rejected
+                    }
+                    Thread.sleep(100);  // Poll every 100ms
+                }
                 Assert.assertTrue(itemsAfterError.size() <= 1,
                         "Validation appeared but second file was still added. File count=" + itemsAfterError.size());
                 return;
@@ -4077,6 +4090,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
         } catch (IOException e) {
             throw new RuntimeException("Failed preparing upload files", e);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
         }
     }
 
