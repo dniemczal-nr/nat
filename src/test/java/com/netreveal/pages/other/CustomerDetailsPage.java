@@ -5,6 +5,8 @@ import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.FluentWait;
+
+import java.io.File;
 import java.time.Duration;
 import java.util.List;
 
@@ -994,18 +996,39 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public boolean isPdfDownloaded(String downloadPath, String fileNameContains, int timeout) {
 
-        java.io.File folder = new java.io.File(downloadPath);
+        File folder = new File(downloadPath);
+
+        System.out.println("Checking download folder: " + downloadPath);
 
         if (!folder.exists()) {
+            folder.mkdirs();
             return false;
         }
 
         for (int i = 0; i < timeout; i++) {
 
-            java.io.File[] pdfFiles = folder.listFiles((dir, name) -> name.toLowerCase().endsWith(".pdf") && name.contains(fileNameContains));
+            File[] pdfFiles = folder.listFiles((dir, name) -> {
+
+                String lowerName = name.toLowerCase();
+
+                // ignore incomplete downloads
+                if (lowerName.endsWith(".crdownload") || lowerName.endsWith(".tmp")) {
+                    return false;
+                }
+
+                return lowerName.endsWith(".pdf")
+                        && lowerName.contains(fileNameContains.toLowerCase());
+            });
 
             if (pdfFiles != null && pdfFiles.length > 0) {
-                return true;
+
+                // EXTRA SAFETY: ensure file is fully written
+                File file = pdfFiles[0];
+
+                if (file.length() > 0) {
+                    System.out.println("PDF found: " + file.getName());
+                    return true;
+                }
             }
 
             try {
@@ -1016,7 +1039,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
             }
         }
 
+        System.out.println("PDF not found in folder within timeout");
         return false;
     }
-
 }

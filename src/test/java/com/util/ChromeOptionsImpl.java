@@ -5,6 +5,7 @@ import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
+import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -23,7 +24,13 @@ public class ChromeOptionsImpl extends ChromeImpl {
         chromeOptions.addArguments("--high-dpi-support=0.5");
         chromeOptions.addArguments("--window-size=2880,1200");
         chromeOptions.addArguments("--remote-debugging-port=9222");
-        String downloadDir = System.getProperty("download.dir", "/home/seluser/Downloads");
+        String downloadDir = System.getProperty("user.dir") + "/target/downloads";
+
+        File dir = new File(downloadDir);
+        if (!dir.exists()) {
+            dir.mkdirs();
+        }
+
         Map<String, Object> prefs = new HashMap<>();
         prefs.put("download.default_directory", downloadDir);
         prefs.put("download.prompt_for_download", false);
@@ -32,6 +39,7 @@ public class ChromeOptionsImpl extends ChromeImpl {
         prefs.put("plugins.always_open_pdf_externally", true);
 
         chromeOptions.setExperimentalOption("prefs", prefs);
+        chromeOptions.setCapability("se:cdp", true);
         return chromeOptions;
     }
 

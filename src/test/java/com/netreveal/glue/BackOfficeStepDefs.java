@@ -1706,12 +1706,13 @@ public class BackOfficeStepDefs {
     public void iClicksOnThePDFDownloadLink() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.clickOnPDFDownloadLink();
+
     }
 
     @Then("I verify PDF file should be downloaded successfully")
     public void iVerifyPDFFileShouldBeDownloadedSuccessfully() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
-        String downloadPath = System.getProperty("download.dir", "/home/seluser/Downloads");
+        String downloadPath = System.getProperty("user.dir") + "/target/downloads";
         Assert.assertTrue(customerDetailsPage.isPdfDownloaded(downloadPath, "VBC_AMLQ_GoodPDF_Editable", 30), "Expected PDF was not downloaded");
     }
 
