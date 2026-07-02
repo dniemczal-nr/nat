@@ -1,5 +1,6 @@
 package com.netreveal.glue;
 
+import com.netreveal.enums.RiskScore;
 import com.netreveal.pages.menuItems.backOffice.AccountsPage;
 import com.netreveal.pages.menuItems.backOffice.CardsPage;
 import com.netreveal.pages.menuItems.backOffice.TransactionsPage;
@@ -7,8 +8,10 @@ import com.netreveal.pages.menuItems.backOffice.subjects.AssociatedPartiesPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.CustomersPage;
 import com.netreveal.pages.other.*;
 import com.netreveal.support.ScenarioDataContainer;
+import com.util.DateUtil;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.testng.Assert;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -1709,5 +1712,27 @@ public class BackOfficeStepDefs {
     public void iVerifyPeriodicReviewAlertIsPresent() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.verifyTableHasRecords();
+    }
+
+    @When("I assert that cdd risk is {string} on Customer detail page")
+    public void iVerifyCddRiskForACustomer(String expectedRiskLevel) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        String actualRiskLevel = customerDetailsPage.getCurrentCddRisk();
+        Assert.assertEquals(actualRiskLevel,expectedRiskLevel,  "Risk level is not as expected" + "Expected:" + expectedRiskLevel + "Actual:" + actualRiskLevel);
+    }
+
+    @When("I deSelect all reason selected for adjustment of CDD Risk level for Customer on Customer Details Page")
+    public void iUnSelectAllRiskAdjustmentReasonForCddRisk() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.deSelectAllReasonForCddRiskAdjustment();
+    }
+
+    @When("I verify that next review date is as expected for given risk score {string} alert on Customer Details Page")
+    public void iVerifyNextReviewDate(String riskLevel) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        String currentScoreDate = customerDetailsPage.getCurrentScoreDate().split(",")[0];
+        String actualNextReviewDate = customerDetailsPage.getNextReviewDate();
+        String expectedNextReviewDate = DateUtil.calculateNextDate(currentScoreDate, RiskScore.valueOf(riskLevel.toUpperCase()).getTotalNoOfDays());
+        Assert.assertEquals(actualNextReviewDate, expectedNextReviewDate, "Next review date is not as expected" + "Expected:" + expectedNextReviewDate + "Actual:" + actualNextReviewDate);
     }
 }
