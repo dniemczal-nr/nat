@@ -1,8 +1,17 @@
 package com.util;
 
+import org.openqa.selenium.WebDriver;
+
 import java.io.IOException;
+import java.io.InputStream;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.nio.file.*;
+import java.time.Duration;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class DownloadHelper {
@@ -88,5 +97,84 @@ public class DownloadHelper {
 
     private boolean isValidReportPdfName(String fileName) {
         return fileName.matches("report( \\(\\d+\\))?\\.pdf");
+    }
+
+    public void verifyDownloadedFileName(WebDriver driver, String downloadUrl, String expectedFileName) {
+        try {
+            String cookieHeader = driver.manage().getCookies().stream().map(c -> c.getName() + "=" + c.getValue()).collect(Collectors.joining("; "));
+
+            HttpClient client = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL).connectTimeout(Duration.ofSeconds(30)).build();
+
+            HttpRequest.Builder reqBuilder = HttpRequest.newBuilder().uri(URI.create(downloadUrl)).timeout(Duration.ofMinutes(2)).GET();
+
+            if (!cookieHeader.isEmpty()) {
+                reqBuilder.header("Cookie", cookieHeader);
+            }
+
+            HttpResponse<InputStream> response = client.send(reqBuilder.build(), HttpResponse.BodyHandlers.ofInputStream());
+
+            if (response.statusCode() < 200 || response.statusCode() >= 300) {
+                throw new RuntimeException("Download failed with status: " + response.statusCode());
+            }
+
+            // you can check filename using below print and update extractFileNameFromResponse according to your need
+            // System.out.println("Response headers: " + response.headers().map());
+
+            String actualFileName = extractFileNameFromResponse(response);
+
+            if (actualFileName == null || actualFileName.isBlank()) {
+                throw new RuntimeException("Unable to determine downloaded filename");
+            }
+
+            if (!expectedFileName.equals(actualFileName)) {
+                throw new RuntimeException("Expected filename: " + expectedFileName + " but got: " + actualFileName);
+            }
+
+        } catch (IOException | InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new RuntimeException("Error verifying downloaded file name", e);
+        }
+    }
+
+    private String extractFileNameFromResponse(HttpResponse<?> response) {
+        String header = response.headers()
+                .firstValue("Content-Disposition")
+                .orElse("");
+
+        if (!header.isBlank()) {
+
+            String lower = header.toLowerCase();
+
+            int starIndex = lower.indexOf("filename*=");
+            if (starIndex != -1) {
+
+                String value = header.substring(starIndex + 10).trim();
+
+                // format: UTF-8''report.pdf
+                int idx = value.indexOf("''");
+                if (idx != -1) {
+                    return value.substring(idx + 2);
+                }
+
+                return value;
+            }
+
+            int idx = lower.indexOf("filename=");
+            if (idx != -1) {
+
+                String filename = header.substring(idx + 9).trim();
+
+                if (filename.startsWith("\"")) {
+                    int end = filename.indexOf("\"", 1);
+                    return filename.substring(1, end);
+                }
+
+                int semicolon = filename.indexOf(';');
+                return (semicolon != -1)
+                        ? filename.substring(0, semicolon).trim()
+                        : filename;
+            }
+        }
+        return null;
     }
 }

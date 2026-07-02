@@ -15,7 +15,7 @@ Feature: Verify disclosures workflow for Retro TM
       | Type/Sub-Type     | AML - Suspicious Activity B2BC |
       | Organization Unit | B2BC                           |
       | Risk              | High                           |
-      | Case Reason       | Further Investigation on Case  |
+      | Case Reason       | Case created                   |
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all cases created today
@@ -32,6 +32,6 @@ Feature: Verify disclosures workflow for Retro TM
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
     And I change search view to "Generic" on All Disclosures Page
-    And I am searching for all disclosures created today
+    And I click on search button on all disclosures page
     When I click on Preview button for the first disclosure in the list
     Then I Validate that report pdf is downloaded successfully

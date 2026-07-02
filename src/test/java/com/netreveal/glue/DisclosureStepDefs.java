@@ -28,6 +28,12 @@ public class DisclosureStepDefs {
         allDisclosuresPage.clickSearch();
     }
 
+    @When("I click on search button on all disclosures page")
+    public void iClickOnSearchButtonOnAllDisclosuresPage() {
+        allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
+        allDisclosuresPage.clickSearch();
+    }
+
     @When("I click on Preview button for the first disclosure in the list")
     public void iClickOnPreviewButtonForTheFirstDisclosureInTheList() {
         allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
