@@ -1065,6 +1065,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Transaction Review')]")
     private WebElement transactionReviewKeyActionButton;
 
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Onboarding Review in Progress')]")
+    private WebElement onBoardingReviewInProgressKeyActionButton;
+
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Activity Appears to be Not Unusual')]")
     private WebElement activityAppearsToBeNotUnusualKeyActionButton;
 
@@ -3061,6 +3064,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
             case "2nd Level Review Required":
                 keyAction(secondLevelReviewRequiredKeyActionButton);
+                break;
+            case "Onboarding Review in Progress":
+                keyAction(onBoardingReviewInProgressKeyActionButton);
                 break;
             default:
                 throw new RuntimeException("Action not found" + action);
