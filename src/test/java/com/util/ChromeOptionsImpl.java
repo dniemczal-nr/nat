@@ -24,7 +24,8 @@ public class ChromeOptionsImpl extends ChromeImpl {
         chromeOptions.addArguments("--high-dpi-support=0.5");
         chromeOptions.addArguments("--window-size=2880,1200");
         chromeOptions.addArguments("--remote-debugging-port=9222");
-        String downloadDir = System.getProperty("user.dir") + "/target/downloads";
+        String downloadDir = System.getProperty("user.dir")
+                + "/artifacts/selenium-download";
 
         File dir = new File(downloadDir);
         if (!dir.exists()) {
@@ -32,14 +33,18 @@ public class ChromeOptionsImpl extends ChromeImpl {
         }
 
         Map<String, Object> prefs = new HashMap<>();
-        prefs.put("download.default_directory", downloadDir);
+        prefs.put("download.default_directory", dir.getAbsolutePath());
         prefs.put("download.prompt_for_download", false);
         prefs.put("download.directory_upgrade", true);
         prefs.put("safebrowsing.enabled", true);
+        prefs.put("profile.default_content_settings.popups", 0);
         prefs.put("plugins.always_open_pdf_externally", true);
 
-        chromeOptions.setExperimentalOption("prefs", prefs);
-        chromeOptions.setCapability("se:cdp", true);
+        ChromeOptions options = new ChromeOptions();
+        options.setExperimentalOption("prefs", prefs);
+
+        options.addArguments("--disable-extensions");
+        options.addArguments("--start-maximized");
         return chromeOptions;
     }
 

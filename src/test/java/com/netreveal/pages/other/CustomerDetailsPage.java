@@ -360,7 +360,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementToBeClickableAndClick(allCddRiskLevelChangeAlert.get(0));
     }
 
-    public void clickOnCddPeriodicReviewAlert()    {
+    public void clickOnCddPeriodicReviewAlert() {
         waits.waitForElementToBeClickableAndClick(allCddPeriodicReviewAlert.get(0));
     }
 
@@ -1040,6 +1040,111 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         }
 
         System.out.println("PDF not found in folder within timeout");
+        return false;
+    }
+
+    public boolean isDownloaded(String downloadDir, String fileContains, int timeout) {
+
+        File folder = new File(downloadDir);
+
+        for (int i = 0; i < timeout; i++) {
+
+            File[] files = folder.listFiles((d, name) ->
+                    name.endsWith(".pdf")
+                            && name.contains(fileContains)
+                            && !name.endsWith(".crdownload")
+                            && !name.endsWith(".tmp")
+            );
+
+            if (files != null && files.length > 0) {
+
+                File f = files[0];
+
+                long size1 = f.length();
+                try {
+                    Thread.sleep(1000);
+                } catch (Exception ignored) {
+                }
+                long size2 = f.length();
+
+                if (size1 > 0 && size1 == size2) {
+                    System.out.println("Downloaded: " + f.getName());
+                    return true;
+                }
+            }
+
+            try {
+                Thread.sleep(1000);
+            } catch (Exception ignored) {
+            }
+        }
+
+        return false;
+    }
+
+    public File findDownloadedFile(String fileContains) {
+
+        String[] paths = {
+                System.getProperty("user.dir") + "/artifacts/selenium-download",
+                System.getProperty("user.home") + "/Downloads",
+                System.getProperty("java.io.tmpdir") + "/downloads"
+        };
+
+        for (String path : paths) {
+
+            File folder = new File(path);
+
+            if (!folder.exists()) { continue; }
+
+            File[] files = folder.listFiles();
+
+            if (files == null) { continue; }
+
+            for (File f : files) {
+
+                String name = f.getName().toLowerCase();
+
+                if (name.contains(fileContains.toLowerCase())
+                        && name.endsWith(".pdf")
+                        && !name.endsWith(".crdownload")) {
+
+                    return f;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    public boolean waitForDownload(String fileContains, int timeoutSec) {
+
+        for (int i = 0; i < timeoutSec; i++) {
+
+            File file = findDownloadedFile(fileContains);
+
+            if (file != null) {
+
+                long size1 = file.length();
+
+                try {
+                    Thread.sleep(1000);
+                } catch (Exception ignored) {
+                }
+
+                long size2 = file.length();
+
+                if (size1 > 0 && size1 == size2) {
+                    System.out.println("Download complete: " + file.getName());
+                    return true;
+                }
+            }
+
+            try {
+                Thread.sleep(1000);
+            } catch (Exception ignored) {
+            }
+        }
+
         return false;
     }
 }

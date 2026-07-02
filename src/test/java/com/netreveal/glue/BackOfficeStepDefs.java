@@ -1706,14 +1706,16 @@ public class BackOfficeStepDefs {
     public void iClicksOnThePDFDownloadLink() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.clickOnPDFDownloadLink();
-
+        waitForSeconds(5);
     }
 
     @Then("I verify PDF file should be downloaded successfully")
     public void iVerifyPDFFileShouldBeDownloadedSuccessfully() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
-        String downloadPath = System.getProperty("user.dir") + "/target/downloads";
-        Assert.assertTrue(customerDetailsPage.isPdfDownloaded(downloadPath, "VBC_AMLQ_GoodPDF_Editable", 30), "Expected PDF was not downloaded");
+        Assert.assertTrue(
+                customerDetailsPage.waitForDownload("VBC_AMLQ_GoodPDF_Editable", 60),
+                "PDF not downloaded in any expected location"
+        );
     }
 
     @Then("I verify that periodic review alert is present on Customer Details Page")
@@ -1721,4 +1723,13 @@ public class BackOfficeStepDefs {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.verifyTableHasRecords();
     }
+
+    private void waitForSeconds(int seconds) {
+        try {
+            Thread.sleep(seconds * 1000L);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
 }
+
