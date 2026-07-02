@@ -81,42 +81,6 @@ public class OddReylSteps {
         }
     }
 
-    @When("I verify that customers with category {string}, status {string} are not scored")
-    public void iVerifyThatCustomersWithCategoryStatusAreNotScored(String category, String status) {
-        String customerScoredQuery = """
-                SELECT count(1)
-                FROM customers c
-                JOIN customer_dynamic cd
-                ON c.customer_id = cd.CUSTOMER_ID
-                WHERE c.CUSTOMER_STATUS_CODE = '%s'
-                AND c.CUSTOMER_CATEGORY_CODE = '%s'
-                AND cd.CALCULATED_SCORE IS NOT NULL
-                """.formatted(status, category);
-        String customerNotScoredQuery = """
-                SELECT count(1)
-                FROM customers c
-                JOIN customer_dynamic cd
-                ON c.customer_id = cd.CUSTOMER_ID
-                WHERE c.CUSTOMER_STATUS_CODE = '%s'
-                AND c.CUSTOMER_CATEGORY_CODE = '%s'
-                AND cd.CALCULATED_SCORE IS NULL
-                """.formatted(status, category);
-        int customerScoredCount =
-                Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(customerScoredQuery, "count(1)"));
-        int customerNotScoredCount =
-                Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(customerNotScoredQuery, "count(1)"));
-        int totalCustomerCount = customerScoredCount + customerNotScoredCount;
-        if (totalCustomerCount == 0) {
-            throw new AssertionError("No customers found with category %s and status %s".formatted(category, status));
-        }
-        if (customerScoredCount > 0) {
-            throw new AssertionError("%d customers with category %s and status %s are scored".formatted(customerNotScoredCount, category, status));
-        } else {
-            logger.info("%d customers with category %s and status %s are not scored as they shouldn't".formatted(customerScoredCount,
-                    category, status));
-        }
-    }
-
     @When("I verify that application that the following parameter is set as expected")
     public void iVerifyThatApplicationThatTheFollowingParameterIsSetAsExpected(DataTable dataTable) {
         dataTable.asMaps().forEach(row -> {
@@ -140,22 +104,113 @@ public class OddReylSteps {
         });
     }
 
-    @When("I verify that the customer {string} has category {string}")
-    public void iVerifyThatTheCustomerHasCategory(String customer_id, String category) {
-        String customerCategoryQuery = """
-                SELECT CUSTOMER_CATEGORY_CODE
-                FROM customers
-                WHERE customer_id = '%s'
-                """.formatted(customer_id);
-        String actualCategory =
-                DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(customerCategoryQuery, "CUSTOMER_CATEGORY_CODE");
-        if (!category.equals(actualCategory)) {
-            throw new AssertionError("Customer %s is expected to have category %s but has category %s".formatted(customer_id,
-                    category, actualCategory));
-        } else {
-            logger.info("Customer %s has the expected category %s".formatted(customer_id, category));
-        }
-    }
+     @When("I verify that the customer {string} has category {string}")
+     public void iVerifyThatTheCustomerHasCategory(String customer_id, String category) {
+         String customerCategoryQuery = """
+                 SELECT CUSTOMER_CATEGORY_CODE
+                 FROM customers
+                 WHERE customer_id = '%s'
+                 """.formatted(customer_id);
+         String actualCategory =
+                 DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(customerCategoryQuery, "CUSTOMER_CATEGORY_CODE");
+         if (!category.equals(actualCategory)) {
+             throw new AssertionError("Customer %s is expected to have category %s but has category %s".formatted(customer_id,
+                     category, actualCategory));
+         } else {
+             logger.info("Customer %s has the expected category %s".formatted(customer_id, category));
+         }
+     }
+
+     @When("I verify that customer {string} is not scored")
+     public void iVerifyThatCustomerIsNotScored(String customerId) {
+         // Check score is 0
+         String scoreQuery = """
+                 SELECT CALCULATED_SCORE
+                 FROM CUSTOMER_DYNAMIC
+                 WHERE CUSTOMER_ID = '%s'
+                 """.formatted(customerId);
+
+         String score = DatabaseDataHandler.initDatabaseDataHandler()
+                 .executeSelectStatementAndGetSpecificColumn(scoreQuery, "CALCULATED_SCORE");
+
+         if (score == null) {
+             throw new AssertionError("Customer " + customerId + " should have score 0 but has no score");
+         }
+         if (!"0".equals(score)) {
+             throw new AssertionError("Customer " + customerId + " should have score 0 but has score: " + score);
+         }
+
+         // Check there are no risk contributions
+         String contribCountQuery = """
+                 SELECT COUNT(1) AS contribCount
+                 FROM CDD_CUSTOMER_SCORE_CONTRIB CONTRIB
+                 LEFT JOIN CDD_CUSTOMER_SCORE SCORE ON CONTRIB.SCORE_ID = SCORE.ID
+                 WHERE CUSTOMER_ID = '%s'
+                 """.formatted(customerId);
+
+         String contribCountStr = DatabaseDataHandler.initDatabaseDataHandler()
+                 .executeSelectStatementAndGetSpecificColumn(contribCountQuery, "contribCount");
+
+         int contribCount = Integer.parseInt(contribCountStr);
+         if (contribCount != 0) {
+             throw new AssertionError("Customer " + customerId + " should have no CDD_CUSTOMER_SCORE_CONTRIB rows but has: " + contribCount);
+         }
+     }
+
+     @When("I verify that customer {string} has risk factor {string} contribution of {string} or is not present")
+     public void iVerifyCustomerHasRiskFactorContributionOrAbsent(String customerId,
+                                                                  String riskFactorName,
+                                                                  String expectedContribution) {
+         DatabaseDataHandler db = DatabaseDataHandler.initDatabaseDataHandler();
+         String query = """
+                 SELECT CONTRIB.CONTRIBUTION AS CONTRIBUTION
+                 FROM CDD_CUSTOMER_SCORE_CONTRIB CONTRIB
+                 LEFT JOIN CDD_CUSTOMER_SCORE SCORE ON CONTRIB.SCORE_ID = SCORE.ID
+                 WHERE CUSTOMER_ID = '%s'
+                 AND UPPER(CHECK_NAME) = UPPER('%s')
+                 """.formatted(customerId, riskFactorName);
+
+         String actualContribution = db.executeSelectStatementAndGetSpecificColumn(query, "CONTRIBUTION");
+
+         if (actualContribution == null || actualContribution.isBlank()) {
+             return;
+         }
+
+         if (!actualContribution.contains(expectedContribution)) {
+             throw new AssertionError("Customer " + customerId
+                     + " has unexpected contribution for risk factor '" + riskFactorName + "'. "
+                     + "Expected to contain: " + expectedContribution + ", actual: " + actualContribution);
+         }
+     }
+
+     @When("I verify that customer {string} has risk factor {string} contribution of {string}")
+     public void iVerifyCustomerHasRiskFactorContribution(String customerId,
+                                                         String riskFactorName,
+                                                         String expectedContribution) {
+         DatabaseDataHandler db = DatabaseDataHandler.initDatabaseDataHandler();
+         String query = """
+                 SELECT CONTRIB.CONTRIBUTION AS CONTRIBUTION
+                 FROM CDD_CUSTOMER_SCORE_CONTRIB CONTRIB
+                 LEFT JOIN CDD_CUSTOMER_SCORE SCORE ON CONTRIB.SCORE_ID = SCORE.ID
+                 WHERE CUSTOMER_ID = '%s'
+                 AND UPPER(CHECK_NAME) = UPPER('%s')
+                 """.formatted(customerId, riskFactorName);
+
+         String actualContribution = db.executeSelectStatementAndGetSpecificColumn(query, "CONTRIBUTION");
+
+         if (actualContribution == null || actualContribution.isBlank()) {
+             throw new AssertionError("Customer " + customerId
+                     + " has no contribution for risk factor '" + riskFactorName + "' but expected: "
+                     + expectedContribution);
+         }
+
+         if (!actualContribution.contains(expectedContribution)) {
+             throw new AssertionError("Customer " + customerId
+                     + " has unexpected contribution for risk factor '" + riskFactorName + "'. "
+                     + "Expected to contain: " + expectedContribution + ", actual: " + actualContribution);
+         }
+     }
+
 
     @When("I verify that the following customer link types are present in lookup table")
     public void iVerifyThatTheFollowingCustomerLinkTypesArePresentInLookupTable(DataTable dataTable) {
