@@ -53,6 +53,7 @@ Feature: SSSMP1VUIO-1420 Receive a SWIFT Message then make a search first on All
     And I see value: "Robert Mugabe" in column: "Beneficiary Name" in row: "1" in section name: "Matching Alerts"
     And I see value: "GB82WEST12345698765432" in column: "Beneficiary Account Number" in row: "1" in section name: "Matching Alerts"
     And I see value: "Open" in column: "Transaction Status" in row: "1" in section name: "Matching Alerts"
+    And I see any value in column name: "Created On" in section: "Matching Alerts"
     When I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "1" seconds
     #Assigning an alert to be able to find it in My Active Alerts
@@ -99,6 +100,7 @@ And I am providing and submitting a search criteria on My Alerts:
     And I see value: "Robert Mugabe" in column: "Beneficiary Name" in row: "1" in section name: "My Alerts"
     And I see value: "GB82WEST12345698765432" in column: "Beneficiary Account Number" in row: "1" in section name: "My Alerts"
     And I see value: "Open" in column: "Transaction Status" in row: "1" in section name: "My Alerts"
+    And I see any value in column name: "Created On" in section: "My Alerts"
     Then I wait here for: "1" seconds
     Then I am logging out
 
