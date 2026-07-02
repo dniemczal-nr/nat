@@ -98,8 +98,8 @@ Feature: Email Wizard for Request Information actions (consolidated)
 
         Examples:
             | users | Action | Action1             | Reason1                          | AuditFromStatus1    | AuditToStatus1        | Domain1            | TypeSubType        | RT                      | Group                                 |
-            | admin | Assign | Request Information | Transaction Information Required | Under Investigation | Information Requested | Payment Operations | Payment Operations | BEAST_REST_TEST_26      | Payment Operations Investigator Group |
-            | admin | Assign | Request Information | Transaction Information Required | Under Investigation | Information Requested | Compliance         | Compliance         | BEAST_REST_TEST_OFAC006 | Compliance Investigator Group         |
+            | admin | Assign | Request Information | Transaction Information Required | Under Investigation | Information Requested | Payment Operations | Payment Operations | BEAST_REST_TEST_26%      | Payment Operations Investigator Group |
+            | admin | Assign | Request Information | Transaction Information Required | Under Investigation | Information Requested | Compliance         | Compliance         | BEAST_REST_TEST_OFAC006% | Compliance Investigator Group         |
 
     @SSSMP1VUIO-489
     Scenario Outline: SSSMP1VUIO-489 - Request Information after No Response Action is taken
@@ -143,8 +143,8 @@ Feature: Email Wizard for Request Information actions (consolidated)
 
         Examples:
             | users | Action      | Action1             | Reason1                          | AuditFromStatus1 | AuditToStatus1        | Domain1            | RT                      | Group                                 | TypeSubType        |
-            | admin | No Response | Request Information | Transaction Information Required | No Response      | Information Requested | Payment Operations | BEAST_REST_TEST_26      | Payment Operations Investigator Group | Payment Operations |
-            | admin | No Response | Request Information | Transaction Information Required | No Response      | Information Requested | Compliance         | BEAST_REST_TEST_OFAC006 | Compliance Investigator Group         | Compliance         |
+            | admin | No Response | Request Information | Transaction Information Required | No Response      | Information Requested | Payment Operations | BEAST_REST_TEST_26%      | Payment Operations Investigator Group | Payment Operations |
+            | admin | No Response | Request Information | Transaction Information Required | No Response      | Information Requested | Compliance         | BEAST_REST_TEST_OFAC006% | Compliance Investigator Group         | Compliance         |
 
     @SSSMP1VUIO-1030
     Scenario Outline: SSSMP1VUIO-1030 - Email body is not auto-populated for SSU alerts (Under Investigation)
