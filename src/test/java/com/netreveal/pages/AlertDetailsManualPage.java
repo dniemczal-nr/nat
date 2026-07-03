@@ -1068,7 +1068,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Onboarding Review in Progress')]")
     private WebElement onBoardingReviewInProgressKeyActionButton;
 
-    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Activity Appears to be Not Unusual')]")
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Activity Appears to be NOT Unusual')]")
     private WebElement activityAppearsToBeNotUnusualKeyActionButton;
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Activity Appears to be Unusual')]")
@@ -3798,7 +3798,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "RFI Raised":
                 keyAction(rfiRaisedKeyActionButton);
                 break;
-            case "Activity Appears to be Not Unusual":
+            case "Activity Appears to be NOT Unusual":
                 keyAction(activityAppearsToBeNotUnusualKeyActionButton);
                 break;
             case "Activity Appears to be Unusual":
