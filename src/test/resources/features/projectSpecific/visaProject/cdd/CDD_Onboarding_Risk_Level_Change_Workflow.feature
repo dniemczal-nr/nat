@@ -1,5 +1,5 @@
 @Positive_Scenario @Visa_Regression @CDD_PERIODIC_REVIEW_ALERT_WORKFLOW @WFA_SINGLE @Visa_Workflows
-Feature: Verify CDD Periodic Review alert workflow
+Feature: Verify CDD Risk Level Change alert workflow
 
   Background:
     Given I open NetReveal Environment
