@@ -196,7 +196,7 @@ public class OddIspStepDefs {
     @Then("^I assert that \"(.*)\" is contributing for \"(.*)\" with \"(.*)\"$")
     public void iAssertThatIsContributingForWith(String checkName, String customer, String value) {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String query = String.format("SELECT CONTRIB.CONTRIBUTION AS CONTRIBUTION FROM CDD_CUSTOMER_SCORE_CONTRIB CONTRIB " + "LEFT JOIN CDD_CUSTOMER_SCORE SCORE ON " + "CONTRIB.SCORE_ID = SCORE.ID " + "WHERE CUSTOMER_ID = '%s' " + "AND CHECK_NAME = '%s'", customer, checkName);
+        String query = String.format("SELECT CONTRIB.CONTRIBUTION AS CONTRIBUTION FROM CDD_CUSTOMER_SCORE_CONTRIB CONTRIB " + "LEFT JOIN CDD_CUSTOMER_SCORE SCORE ON " + "CONTRIB.SCORE_ID = SCORE.ID " + "WHERE CUSTOMER_ID = '%s' " + "AND UPPER(CHECK_NAME) = UPPER('%s')", customer, checkName);
         System.out.println(query);
         String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "CONTRIBUTION");// %1$s - first string; %2$s - second string
         assertThat(result).contains(value);
