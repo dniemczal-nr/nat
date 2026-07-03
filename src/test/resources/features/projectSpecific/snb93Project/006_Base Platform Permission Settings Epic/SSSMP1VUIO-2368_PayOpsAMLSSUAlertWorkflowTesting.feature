@@ -54,8 +54,8 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Date From       | 01/05/2009 |
             | Active/Inactive | Active     |
             | Status          | New        |
+            | Type/Sub-Type | <TypeSubType> |
         And I filter results by "Data source" column with "<DataSource>" value
-        And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
         And I select the first Wlm Alert on the Query Alerts Search Page
         And I wait for end of the processing
         And I select key action type: "Assign"
@@ -80,8 +80,8 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Date From       | 01/05/2009 |
             | Active/Inactive | Active     |
             | Status          | New        |
+            | Type/Sub-Type | <TypeSubType> |
         And I filter results by "Data source" column with "<DataSource>" value
-        And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
         And I select the first Wlm Alert on the Query Alerts Search Page
         And I wait for end of the processing
         And I select key action type: "Assign"
@@ -110,8 +110,8 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Date From       | 01/05/2009            |
             | Active/Inactive | Active                |
             | Status          | Information Requested |
+            | Type/Sub-Type | <TypeSubType> |
         And I filter results by "Data source" column with "<DataSource>" value
-        And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
         And I select the first Wlm Alert on the Query Alerts Search Page
         And I wait for end of the processing
         And I select key action type: "No Response"
@@ -127,8 +127,8 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Date From       | 01/05/2009            |
             | Active/Inactive | Active                |
             | Status          | Information Requested |
+            | Type/Sub-Type | <TypeSubType> |
         And I filter results by "Data source" column with "<DataSource>" value
-        And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
         And I select the first Wlm Alert on the Query Alerts Search Page
         And I wait for end of the processing
         And I select key action type: "Information Received"
@@ -165,8 +165,8 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Alert ID        | W%     |
             | Active/Inactive | Active |
             | Status          | New    |
+            | Type/Sub-Type | <Domain> |
         And I filter results by "Data source" column with "<DataSource>" value
-        And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I filter results by "Realtime Message ID" column with "<RtMessage>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
@@ -186,8 +186,8 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Alert ID        | <alerts> |
             | Active/Inactive | Active   |
             | Status          | New      |
+            | Type/Sub-Type | <Domain> |
         And I filter results by "Data source" column with "<DataSource>" value
-        And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I select key action type: "Assign"
         And I see following values in dropdown field
@@ -213,8 +213,8 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Alert ID        | <alerts> |
             | Active/Inactive | Active   |
             | Status          | New      |
+            | Type/Sub-Type | <Domain> |
         And I filter results by "Data source" column with "<DataSource>" value
-        And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
         And I select key action type: "Assign"
@@ -258,8 +258,8 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Alert ID        | <alerts> |
             | Active/Inactive | Active   |
             | Status          | New      |
+            | Type/Sub-Type | <Domain> |
         And I filter results by "Data source" column with "<DataSource>" value
-        And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
         And I select key action type: "Assign"
@@ -287,8 +287,8 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Alert ID        | <alerts> |
             | Active/Inactive | Active   |
             | Status          | New      |
+            | Type/Sub-Type | <Domain> |
         And I filter results by "Data source" column with "<DataSource>" value
-        And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
         And I select key action type: "Assign"
@@ -332,8 +332,8 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Alert ID        | <alerts> |
             | Active/Inactive | Active   |
             | Status          | New      |
+            | Type/Sub-Type | <Domain> |
         And I filter results by "Data source" column with "<DataSource>" value
-        And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
         And I select key action type: "Assign"
@@ -370,8 +370,8 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Alert ID        | <alerts> |
             | Active/Inactive | Active   |
             | Status          | New      |
+            | Type/Sub-Type | <Domain> |
         And I filter results by "Data source" column with "<DataSource>" value
-        And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
         And I select key action type: "Assign"
@@ -419,8 +419,8 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Alert ID        | <alerts> |
             | Active/Inactive | Active   |
             | Status          | New      |
+            | Type/Sub-Type | <Domain> |
         And I filter results by "Data source" column with "<DataSource>" value
-        And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
         And I select key action type: "Assign"
@@ -447,8 +447,8 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Alert ID        | <alerts> |
             | Active/Inactive | Active   |
             | Status          | New      |
+            | Type/Sub-Type | <Domain> |
         And I filter results by "Data source" column with "<DataSource>" value
-        And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I select key action type: "Assign"
         And I see following values in dropdown field
@@ -490,8 +490,8 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Alert ID        | <alerts>            |
             | Active/Inactive | Active              |
             | Status          | Under Investigation |
+            | Type/Sub-Type | <Domain> |
         And I filter results by "Data source" column with "<DataSource>" value
-        And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I filter results by "Realtime Message ID" column with "<RtMessage>" value
         And I select first checkbox on Alert Details Page
         And I click button with label: "Assign"
@@ -531,8 +531,8 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Alert ID        | W%     |
             | Active/Inactive | Active |
             | Status          | New    |
+            | Type/Sub-Type | <Domain> |
         And I filter results by "Data source" column with "<DataSource>" value
-        And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
         And I select key action type: "Assign"
@@ -547,8 +547,8 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Alert ID        | W%     |
             | Active/Inactive | Active |
             | Status          | New    |
+            | Type/Sub-Type | <Domain> |
         And I filter results by "Data source" column with "<DataSource>" value
-        And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
         And I select key action type: "Assign"
@@ -585,8 +585,8 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Alert ID        | <alerts> |
             | Active/Inactive | Active   |
             | Status          | New      |
+            | Type/Sub-Type | <Domain> |
         And I filter results by "Data source" column with "<DataSource>" value
-        And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
         And I select key action type: "Assign"
@@ -600,8 +600,8 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Alert ID        | <alerts>            |
             | Active/Inactive | Active              |
             | Status          | Under Investigation |
+            | Type/Sub-Type | <Domain> |
         And I filter results by "Data source" column with "<DataSource>" value
-        And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
         And I select key action type: "Request Escalation"
@@ -615,8 +615,8 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Alert ID        | <alerts>            |
             | Active/Inactive | Active              |
             | Status          | Under Investigation |
+            | Type/Sub-Type | <Domain> |
         And I filter results by "Data source" column with "<DataSource>" value
-        And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
         And I select key action type: "Request Information"
@@ -630,8 +630,8 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Alert ID        | <alerts>            |
             | Active/Inactive | Active              |
             | Status          | Under Investigation |
+            | Type/Sub-Type | <Domain> |
         And I filter results by "Data source" column with "<DataSource>" value
-        And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
         And I select key action type: "Request Reject"
@@ -645,8 +645,8 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Alert ID        | <alerts>            |
             | Active/Inactive | Active              |
             | Status          | Under Investigation |
+            | Type/Sub-Type | <Domain> |
         And I filter results by "Data source" column with "<DataSource>" value
-        And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
         And I select key action type: "Request Release"
@@ -660,8 +660,8 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Alert ID        | <alerts>            |
             | Active/Inactive | Active              |
             | Status          | Under Investigation |
+            | Type/Sub-Type | <Domain> |
         And I filter results by "Data source" column with "<DataSource>" value
-        And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select first checkbox on Alert Details Page
         And I click button with label: "Assign"
         And I assert that I can see any element with the following texts
@@ -674,8 +674,8 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Alert ID        | <alerts>    |
             | Active/Inactive | Active      |
             | Status          | No Response |
+            | Type/Sub-Type | <Domain> |
         And I filter results by "Data source" column with "<DataSource>" value
-        And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
         And I select key action type: "Request Escalation"
@@ -689,8 +689,8 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Alert ID        | <alerts>    |
             | Active/Inactive | Active      |
             | Status          | No Response |
+            | Type/Sub-Type | <Domain> |
         And I filter results by "Data source" column with "<DataSource>" value
-        And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
         And I select key action type: "Request Information"
@@ -704,8 +704,8 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Alert ID        | <alerts>    |
             | Active/Inactive | Active      |
             | Status          | No Response |
+            | Type/Sub-Type | <Domain> |
         And I filter results by "Data source" column with "<DataSource>" value
-        And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
         And I select key action type: "Request Reject"
@@ -719,8 +719,8 @@ Feature: SSSMP1VUIO-2368-PayOpsAMLSSU Alert Workflow permissions
             | Alert ID        | <alerts>    |
             | Active/Inactive | Active      |
             | Status          | No Response |
+            | Type/Sub-Type | <Domain> |
         And I filter results by "Data source" column with "<DataSource>" value
-        And I filter results by "Type/Sub-Type" column with "<Domain>" value
         And I select the first not locked Wlm Alert on the All Alerts Page
         And I wait for end of the processing
         And I select key action type: "Request Release"
