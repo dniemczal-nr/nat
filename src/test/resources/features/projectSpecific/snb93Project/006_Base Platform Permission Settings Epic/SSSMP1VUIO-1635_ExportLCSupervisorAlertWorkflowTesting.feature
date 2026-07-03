@@ -24,7 +24,7 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
  #2 Perform initial assign action for the alert
@@ -57,7 +57,7 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
  #2 Perform initial assign action for the alert
@@ -90,8 +90,8 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
       | Active/Inactive | Active                |
       | Status          | Information Requested |
       | Data Source     | <DataSource>          |
+      | Type/Sub-Type | <Domain> |
 #    And I am searching for alert with ID "<Alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "Information Requested" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -114,7 +114,7 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
  #2 Perform initial assign action for the alert
@@ -159,8 +159,8 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | No Response  |
       | Data Source     | <DataSource> |
+      | Type/Sub-Type | <Domain> |
 
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I assert that Key Action "Request Reject" is not present on Alert Details Page
@@ -184,7 +184,7 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     #Execute Assign action
@@ -210,7 +210,7 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | <Status>     |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     #Execute Investigation Required action
@@ -266,7 +266,7 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | <Status>     |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     #And I filter results by "Status" column with "<Status>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -290,7 +290,7 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     #Execute Assign action
@@ -317,7 +317,7 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
       | Active/Inactive | Active               |
       | Status          | Escalation Requested |
       | Data Source     | <DataSource>         |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     #Execute Investigation Required action
@@ -345,7 +345,7 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     #Execute Assign action
@@ -371,7 +371,7 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | <Status>     |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     #execute Reject action
@@ -388,7 +388,6 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
     Examples:
       | users                  | Action         | Status           | Alerts | Domain             | DataSource  |
       | export_lc_supervisor   | Request Reject | Reject Requested | W%     | Export LC          | BankTrade   |
-      | export_lc_supervisor   | Request Reject | Reject Requested | W%     | Export LC          | BankTrade   |
 
   Scenario Outline: 8 - Positive test Release for Export LC Supervisor from Release Requested status
     When I log into NetReveal as "admin"
@@ -401,7 +400,7 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
       | Status          | New          |
       | Data Source     | SarieMX      |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "Export LC" value
+      | Type/Sub-Type | Export LC |
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute Assign action
     And I select key action type: "Assign"
@@ -440,7 +439,6 @@ Feature: SSSMP1VUIO-1635-Export LC Supervisor Alert Workflow permissions
 
     Examples:
       | users                  | Action          | Status            | Domain             | DataSource  |
-      | export_lc_supervisor   | Request Release | Release Requested | Export LC          | BankTrade   |
       | export_lc_supervisor   | Request Release | Release Requested | Export LC          | BankTrade   |
 
   Scenario Outline: 9 - Escalated Alert - Positive test for Export LC Supervisor to perform Escalate to Compliance

@@ -160,8 +160,9 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
         String newTaskButtonXPath = "//a[contains(@id,'EIM_ListTask"
                 + sectionName + "EIM_TaskCreateNew')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(newTaskButtonXPath));
-        // Generate a random code prefixed with '11_' for easy identification at list top
-        String randomCode = "11_" + generateRandomCode(5);
+        // Prefix with '00' so the task sorts to the very top when the list is ordered ascending by
+        // Description (digits sort before letters), making it appear on the first page.
+        String randomCode = "00" + generateRandomCode(5);
         descriptionField.sendKeys(randomCode);
         scenarioDataContainer.putValue("sampleText", randomCode);
         waits.waitForElementToBeClickableAndClick(saveButton);
@@ -208,9 +209,24 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
             Thread.currentThread().interrupt();
         }
 
-        // Search across all day sections and their pages
+        // The task is always created in TODAY's day section (see createNewWeeklyTask), so search
+        // there first. Only fall back to the other day sections if it is not found (safety net).
+        java.time.DayOfWeek todayDay = java.time.LocalDate.now().getDayOfWeek();
+        String todaySection = getDaySectionName(todayDay);
+        System.out.println("[PERF] Weekly.isNewTaskPresent() - searching today's section first: " + todaySection);
+        if (searchAcrossPagesForDay(todaySection, sampleText)) {
+            long endTime = System.currentTimeMillis();
+            System.out.println("[PERF] Weekly.isNewTaskPresent() - FOUND in " + todaySection
+                    + ": " + (endTime - startTime) + "ms");
+            return true;
+        }
+
+        // Fallback: search the remaining day sections (should rarely be needed).
         for (String day : DAY_SECTIONS) {
-            System.out.println("[PERF] Weekly.isNewTaskPresent() - searching in " + day);
+            if (day.equals(todaySection)) {
+                continue; // already searched
+            }
+            System.out.println("[PERF] Weekly.isNewTaskPresent() - fallback searching in " + day);
             if (searchAcrossPagesForDay(day, sampleText)) {
                 long endTime = System.currentTimeMillis();
                 System.out.println("[PERF] Weekly.isNewTaskPresent() - FOUND in " + day
@@ -233,25 +249,28 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
         int pageNum = 1;
         final int maxPages = 50;
 
+        final String taskXPath = "//table[contains(@id,'EIM_ListTask" + daySection
+                + "_listTable')]//td[contains(@class,'urlLink')]"
+                + "/a[contains(text(),'" + taskText + "')]";
+
+        // Fast path: sort this day's list by Description ascending so the freshly created task
+        // (prefixed '00') lands on the first page. If that succeeds we are done immediately.
+        if (sortByDescriptionAndCheckFirstPage(daySection, taskXPath)) {
+            System.out.println("[PERF] Weekly.searchAcrossPagesForDay() - FOUND on page 1 after sort in "
+                    + daySection);
+            return true;
+        }
+
         while (pageNum <= maxPages) {
             if (pageNum > 1) {
                 try {
                     // data-cspid uses exact day name, e.g. link_EIM_ListTaskMondays_GoToPage2_id
                     final String pageXPath = "//a[@data-cspid='link_EIM_ListTask"
                             + daySection + "_GoToPage" + pageNum + "_id']";
-                    long t0 = System.currentTimeMillis();
                     waits.waitForElementToBeClickableAndClick(By.xpath(pageXPath));
-                    System.out.println("[PERF] Weekly.searchAcrossPagesForDay() - clicked page "
-                            + pageNum + " for " + daySection + ": "
-                            + (System.currentTimeMillis() - t0) + "ms");
-                    try {
-                        final String tableXPath = "//table[contains(@id,'EIM_ListTask"
-                                + daySection + "_listTable')]";
-                        waits.waitForElementVisibility(By.xpath(tableXPath), 5);
-                        Thread.sleep(300);
-                    } catch (Exception ex) {
-                        // Table may not reload visibly, continue anyway
-                    }
+                    // Short settle for the AJAX page swap - no long visibility timeout (that was
+                    // the main cost when walking many pages).
+                    Thread.sleep(250);
                 } catch (Exception e) {
                     // No more pages for this day
                     System.out.println("[PERF] Weekly.searchAcrossPagesForDay() - no page "
@@ -261,18 +280,47 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
             }
 
             // Check current page for the task
-            final String taskXPath = "//table[contains(@id,'EIM_ListTask" + daySection
-                    + "_listTable')]//td[contains(@class,'urlLink')]"
-                    + "/a[contains(text(),'" + taskText + "')]";
             if (utils.isElementPresent(By.xpath(taskXPath))) {
                 System.out.println("[PERF] Weekly.searchAcrossPagesForDay() - FOUND on page "
                         + pageNum + " in " + daySection);
                 return true;
             }
 
-            System.out.println("[PERF] Weekly.searchAcrossPagesForDay() - not on page "
-                    + pageNum + " in " + daySection);
             pageNum++;
+        }
+        return false;
+    }
+
+    /**
+     * Clicks the day's 'Description' column header to sort, then checks whether the task appears on
+     * the first page. The header link (e.g. data-cspid='EIM_ListTaskFriday_sort1') toggles the sort
+     * direction on each click, so we try up to two clicks: one of them yields ascending order, which
+     * brings the '00'-prefixed task to the top / first page. Returns true if found on the first page.
+     * Best-effort: if the sort header is not present, returns false and the caller falls back to
+     * page-by-page walking.
+     */
+    private boolean sortByDescriptionAndCheckFirstPage(String daySection, String taskXPath) {
+        final String sortHeaderXPath = "//a[@data-cspid='EIM_ListTask" + daySection + "_sort1']";
+        if (!utils.isElementPresent(By.xpath(sortHeaderXPath))) {
+            System.out.println("[PERF] Weekly.sortByDescription() - no sort header for " + daySection
+                    + ", will paginate");
+            return false;
+        }
+        for (int attempt = 1; attempt <= 2; attempt++) {
+            try {
+                waits.waitForElementToBeClickableAndClick(By.xpath(sortHeaderXPath));
+                Thread.sleep(600); // wait for the AJAX re-sort to render
+            } catch (Exception e) {
+                System.out.println("[PERF] Weekly.sortByDescription() - sort click " + attempt
+                        + " failed for " + daySection);
+                return false;
+            }
+            if (utils.isElementPresent(By.xpath(taskXPath))) {
+                System.out.println("[PERF] Weekly.sortByDescription() - task on first page after "
+                        + attempt + " sort click(s) in " + daySection);
+                return true;
+            }
+            // Not on the first page -> the sort was descending; click again to toggle to ascending.
         }
         return false;
     }
@@ -318,6 +366,10 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
         } catch (Exception e) {
             System.out.println("[PERF] Weekly.accessCreatedTaskDetails() - table not visible: " + e.getMessage());
         }
+
+        // Sort today's section by Description so the '00'-prefixed task lands on the first page,
+        // avoiding a slow page-by-page walk below.
+        sortTodayByDescription(createdTaskText);
 
         // Search ONLY in today's day section, through all pages
         int pageNum = 1;
@@ -409,7 +461,10 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
                 "EIM_ListTaskThursdayEIM_CaseTask_delete",
                 "EIM_ListTaskFridayEIM_CaseTask_delete"
         };
-        for (int i = 0; i < DAY_SECTIONS.length; i++) {
+        // Sort today's section by Description so the freshly created '00' task is on the first page.
+        sortTodayByDescription(taskText);
+        // Search today's weekday section first (the task was created there), then the rest.
+        for (int i : daySearchOrder()) {
             final String checkboxPath = "//table[contains(@id,'EIM_ListTask" + DAY_SECTIONS[i]
                     + "_listTable')]//td[contains(@class,'urlLink')]"
                     + "/a[contains(text(),'" + taskText + "')]/ancestor::tr//label";
@@ -421,6 +476,38 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
             }
         }
         System.out.println("Created task not found for deletion.");
+    }
+
+    /**
+     * Sorts today's weekday section by the Description column so that the freshly created task
+     * (prefixed '00') moves to the first page. Best-effort - safe no-op if the sort header is absent.
+     */
+    private void sortTodayByDescription(String taskText) {
+        final String todaySection = getDaySectionName(java.time.LocalDate.now().getDayOfWeek());
+        final String taskXPath = "//table[contains(@id,'EIM_ListTask" + todaySection
+                + "_listTable')]//td[contains(@class,'urlLink')]"
+                + "/a[contains(text(),'" + taskText + "')]";
+        sortByDescriptionAndCheckFirstPage(todaySection, taskXPath);
+    }
+
+    /**
+     * Returns indexes into DAY_SECTIONS ordered so that today's weekday section is checked first,
+     * followed by the remaining weekdays. Weekends fall back to the Monday section (index 0).
+     */
+    private java.util.List<Integer> daySearchOrder() {
+        final String todaySection = getDaySectionName(java.time.LocalDate.now().getDayOfWeek());
+        final java.util.List<Integer> order = new java.util.ArrayList<>();
+        for (int i = 0; i < DAY_SECTIONS.length; i++) {
+            if (DAY_SECTIONS[i].equals(todaySection)) {
+                order.add(i);
+            }
+        }
+        for (int i = 0; i < DAY_SECTIONS.length; i++) {
+            if (!DAY_SECTIONS[i].equals(todaySection)) {
+                order.add(i);
+            }
+        }
+        return order;
     }
 
     public void getTaskDescriptionFromFirstAvailableTask() {
@@ -497,6 +584,9 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
         } catch (Exception ignored) {
             // table may not be present yet for today; the per-section loop will handle it
         }
+
+        // Sort today's section by Description so the '00'-prefixed task is on the first page.
+        sortTodayByDescription(createdTaskText);
 
         for (String day : searchOrder) {
             if (markTaskAsDoneInDaySection(day, createdTaskText)) {
@@ -674,7 +764,10 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
                 "EIM_ListTaskThursdayEIM_CaseTask_ToDo",
                 "EIM_ListTaskFridayEIM_CaseTask_ToDo"
         };
-        for (int i = 0; i < DAY_SECTIONS.length; i++) {
+        // Sort today's section by Description so the freshly created '00' task is on the first page.
+        sortTodayByDescription(taskText);
+        // Search today's weekday section first (the task was created there), then the rest.
+        for (int i : daySearchOrder()) {
             final String checkboxPath = "//table[contains(@id,'EIM_ListTask" + DAY_SECTIONS[i]
                     + "_listTable')]//td[contains(@class,'urlLink')]"
                     + "/a[contains(text(),'" + taskText + "')]/ancestor::tr//label";
