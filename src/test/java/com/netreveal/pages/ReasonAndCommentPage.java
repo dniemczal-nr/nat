@@ -183,4 +183,16 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
         }
         saveButton.click();
     }
+
+    public void validateReasonFillTheCommentIfMandatoryAndClickOnSaveButton(String reason) {
+        waits.waitForElementVisibility(reasonSelect);
+        String selectedReason = new Select(reasonSelect).getFirstSelectedOption().getText();
+        if (!selectedReason.equals(reason)) {
+            throw new RuntimeException("Reason does not match the expected value");
+        }
+        if (commentField.getAttribute("class").contains("mandatory") && (commentField.getText() == null || commentField.getText().trim().isEmpty())) {
+            writeComment();
+        }
+        saveButton.click();
+    }
 }

@@ -32,6 +32,9 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
+    @FindBy(xpath = "//select[@name = 'REASON_CODE']")
+    private WebElement alertReasonDropDown;
+
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {
         new Select(elementDropdown).selectByVisibleText(value);
     }
@@ -56,6 +59,13 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
         String dueDate = createAlert.getDueDate();
         dueDate = dueDate.equals("default") ? utils.getSampleDueDate() : dueDate;
         fillDueDate(dueDate);
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void fillCreateAlertScoreAndReason(CreateAlert createAlert) {
+        waits.waitForElementVisibility(alertScore);
+        alertScore.sendKeys(createAlert.getScore());
+        selectElementByVisibleText(alertReasonDropDown, createAlert.getAlertReason());
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 }
