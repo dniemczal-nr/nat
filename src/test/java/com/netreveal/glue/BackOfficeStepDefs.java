@@ -1712,10 +1712,10 @@ public class BackOfficeStepDefs {
 
     @And("I clicks on the PDF download link")
     public void iClicksOnThePDFDownloadLink() {
-        new DownloadHelper().prepareDownloadDirectory();
+        DownloadHelper downloadHelper = new DownloadHelper();
+        downloadHelper.prepareDownloadDirectory();
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.clickOnPDFDownloadLink();
-        waitForSeconds(5);
     }
 
     @Then("I verify PDF file should be downloaded successfully")

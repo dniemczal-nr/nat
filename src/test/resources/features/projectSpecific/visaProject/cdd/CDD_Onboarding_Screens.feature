@@ -63,3 +63,4 @@ Feature: Verify CDD onboarding screens
     And I clicks on the PDF download link
     Then I verify AMLQ PDF file is downloaded successfully
 
+

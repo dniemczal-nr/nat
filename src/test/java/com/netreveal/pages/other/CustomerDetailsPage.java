@@ -1,7 +1,7 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.util.Constants;
+import com.util.DownloadHelper;
 import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
@@ -1044,7 +1044,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void verifyAmlqPdfDownloadedSuccessfully() {
-        if (!isPdfDownloaded(Constants.sDownloadDirectory.toString(), "VBC_AMLQ_GoodPDF_Editable", 60)) {
+        DownloadHelper downloadHelper = new DownloadHelper();
+        downloadHelper.waitForFileDownload();
+        if (!downloadHelper.isPdfDownloaded("VBC_AMLQ_GoodPDF_Editable")) {
             throw new RuntimeException("AMLQ PDF was not downloaded successfully");
         }
     }
