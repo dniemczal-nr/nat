@@ -305,7 +305,7 @@ Feature: Verify single action workflow for Retro TM alert
       | Description       | Manual Alert                   |
       | Organization Unit | B2BC                           |
       | Score             | 100                            |
-      | Due Date          | default                        |
+      | Alert Reason      | TM Alert created               |
     When I select key action "Link to New Case" on 'AML - Suspicious Activity B2BC' Alert Details Page
     And If "true" I select action on save as "Stay on this alert"
     And I validate reason is "Link to New Case", fill the comment if mandatory and click on save button
