@@ -221,9 +221,7 @@ public class DownloadHelper {
             String actualBaseName = actualFileName.substring(0, actualFileName.lastIndexOf('.'));
 
             if (!actualBaseName.startsWith(expectedFileName)) {
-                throw new RuntimeException(
-                        "Expected filename to start with: " + expectedFileName +
-                                " but got: " + actualFileName);
+                throw new RuntimeException("Expected filename to start with: " + expectedFileName + " but got: " + actualFileName);
             }
 
         } catch (IOException | InterruptedException e) {
