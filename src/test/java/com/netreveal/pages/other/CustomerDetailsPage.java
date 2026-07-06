@@ -1,6 +1,7 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.util.Constants;
 import com.util.DownloadHelper;
 import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
@@ -1045,8 +1046,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void verifyAmlqPdfDownloadedSuccessfully() {
         DownloadHelper downloadHelper = new DownloadHelper();
-        downloadHelper.waitForFileDownload();
-        if (!downloadHelper.isPdfDownloaded("VBC_AMLQ_GoodPDF_Editable")) {
+        if (!downloadHelper.waitForPdfDownload("VBC_AMLQ_GoodPDF_Editable", 90)) {
             throw new RuntimeException("AMLQ PDF was not downloaded successfully");
         }
     }
@@ -1139,53 +1139,4 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         return false;
     }
 
-    public File findDownloadedFile(String fileContains) {
-
-        String[] paths = {
-                System.getProperty("user.dir") + "/artifacts/selenium-download",
-                System.getProperty("user.home") + "/Downloads",
-                System.getProperty("java.io.tmpdir") + "/downloads"
-        };
-
-        for (String path : paths) {
-
-            File folder = new File(path);
-
-            if (!folder.exists()) { continue; }
-
-            File[] files = folder.listFiles();
-
-            if (files == null) { continue; }
-
-            for (File f : files) {
-
-                String name = f.getName().toLowerCase();
-
-                if (name.contains(fileContains.toLowerCase())
-                        && name.endsWith(".pdf")
-                        && !name.endsWith(".crdownload")) {
-
-                    return f;
-                }
-            }
-        }
-
-        return null;
-    }
-
-    public boolean waitForDownload(String fileContains, int timeoutSec) {
-        for (int i = 0; i < timeoutSec; i++) {
-            File downloadedFile = findDownloadedFile(fileContains);
-            if (downloadedFile != null && downloadedFile.length() > 0) {
-                return true;
-            }
-            try {
-                Thread.sleep(1000);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                return false;
-            }
-        }
-        return false;
-    }
 }
