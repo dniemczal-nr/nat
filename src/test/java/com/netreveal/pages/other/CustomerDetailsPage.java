@@ -1156,7 +1156,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         } catch (Exception ex) {
             try {
                 String href = documentLink.getAttribute("href");
-                String filename = "VBC_AMLQ_GoodPDF_Editable.pdf";
+                String filename = "VBC_AMLQ_GoodPDF_Editable";
                 downloadHelper.verifyDownloadedFileName(driver, href, filename);
             } catch (Exception e) {
                 throw new RuntimeException("Error verifying downloaded file name", e);

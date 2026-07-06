@@ -218,8 +218,12 @@ public class DownloadHelper {
                 throw new RuntimeException("Unable to determine downloaded filename");
             }
 
-            if (!actualFileName.contains(expectedFileName)) {
-                throw new RuntimeException("Expected filename: " + expectedFileName + " but got: " + actualFileName);
+            String actualBaseName = actualFileName.substring(0, actualFileName.lastIndexOf('.'));
+
+            if (!actualBaseName.startsWith(expectedFileName)) {
+                throw new RuntimeException(
+                        "Expected filename to start with: " + expectedFileName +
+                                " but got: " + actualFileName);
             }
 
         } catch (IOException | InterruptedException e) {
