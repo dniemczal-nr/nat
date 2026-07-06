@@ -1228,9 +1228,7 @@ public class GroupWorkStepDefs {
     @Then("^I assert that new Note is created on Alert Details Page$")
     public void iAssertThatNewNoteIsCreatedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-
         boolean notePresent = alertDetailsManualPage.isCorrectNotePresentOnAlertDetails();
-
         if (notePresent) {
             logger.info("Note found successfully.");
         } else {
