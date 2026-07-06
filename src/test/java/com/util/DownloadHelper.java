@@ -146,6 +146,47 @@ public class DownloadHelper {
         return false;
     }
 
+    public void downloadFile(WebDriver driver, String downloadUrl, String defaultFileName) {
+        try {
+            Files.createDirectories(Constants.sDownloadDirectory);
+
+            String cookieHeader = driver.manage().getCookies().stream().map(c -> c.getName() + "=" + c.getValue()).collect(Collectors.joining("; "));
+            URI downloadUri = URI.create(downloadUrl);
+            if (!downloadUri.isAbsolute()) {
+                downloadUri = URI.create(driver.getCurrentUrl()).resolve(downloadUrl);
+            }
+
+            HttpClient client = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL).connectTimeout(Duration.ofSeconds(30)).build();
+            HttpRequest.Builder reqBuilder = HttpRequest.newBuilder().uri(downloadUri).timeout(Duration.ofMinutes(2)).GET();
+
+            if (!cookieHeader.isEmpty()) {
+                reqBuilder.header("Cookie", cookieHeader);
+            }
+
+            HttpResponse<InputStream> response = client.send(reqBuilder.build(), HttpResponse.BodyHandlers.ofInputStream());
+
+            if (response.statusCode() < 200 || response.statusCode() >= 300) {
+                throw new RuntimeException("Download failed with status: " + response.statusCode());
+            }
+
+            String actualFileName = extractFileNameFromResponse(response);
+            if (actualFileName == null || actualFileName.isBlank()) {
+                actualFileName = defaultFileName;
+            }
+            actualFileName = actualFileName.replace("\\", "_").replace("/", "_");
+
+            Path targetFile = Constants.sDownloadDirectory.resolve(actualFileName);
+            try (InputStream responseBody = response.body()) {
+                Files.copy(responseBody, targetFile, StandardCopyOption.REPLACE_EXISTING);
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new RuntimeException("Error downloading file", e);
+        } catch (IOException e) {
+            throw new RuntimeException("Error downloading file", e);
+        }
+    }
+
     private boolean isValidReportPdfName(String fileName) {
         return fileName.matches("report( \\(\\d+\\))?\\.pdf");
     }

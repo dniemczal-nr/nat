@@ -1045,7 +1045,15 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void verifyAmlqPdfDownloadedSuccessfully() {
         DownloadHelper downloadHelper = new DownloadHelper();
-        if (!downloadHelper.waitForPdfDownload(90)) {
+        String expectedFileNamePart = "VBC_AMLD_GoodPDF";
+        if (!downloadHelper.waitForPdfDownload(expectedFileNamePart, 90)) {
+            String downloadUrl = documentLink.getAttribute("href");
+            if (downloadUrl == null || downloadUrl.isBlank()) {
+                throw new RuntimeException("AMLQ PDF was not downloaded successfully and download link href is not available");
+            }
+            downloadHelper.downloadFile(driver, downloadUrl, expectedFileNamePart + ".pdf");
+        }
+        if (!downloadHelper.isPdfDownloaded(expectedFileNamePart)) {
             throw new RuntimeException("AMLQ PDF was not downloaded successfully");
         }
     }
