@@ -38,7 +38,7 @@ Feature: 00 Database schema validation - DONOTUPDATE functionality
       | GEPX90-129  | CRIMINAL_LEGAL_PROCEEDINGS_AFC   | Y                                                        |
       | GEPX90-133  | OPCO_AFC                         | A                                                        |
       | GEPX90-141  | MANDATE_OPENING_PLACE            | Open within REYL &amp; CIE offices                       |
-      | GEPX90-142  | REVERSE_SOLICITATION             | Y\|20250703\|Geneva                                      |
+      | GEPX90-142  | REVERSE_SOLICITATION             | Y20250703Geneva                                          |
       | GEPX90-143  | CLIENT_INTRODUCED_BY             | A REYL &amp; CIE Employee (John Smith)                   |
       | GEPX90-144  | RELATIONSHIP_WITH_OTHER_CLIENTS  | Customer has relationship with another client            |
       | GEPX90-145  | SIGNING_POWER                    | Individual signing power                                 |
