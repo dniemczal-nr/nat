@@ -66,6 +66,16 @@ public class OddIspStepDefs {
             throw (new Exception("Customer exist in db!"));
         }
     }
+    @Given("^The \"(.*)\" is not present in Customers table ESCAPE")
+    public void theCustomerIsNotPresentInCustomersTableEscape(String customer) throws Exception {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = String.format("select count(1) as customerCount from customers where customer_id like '%s\\_%%' ESCAPE '\\'", customer);
+        System.out.println(query);
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customerCount");
+        if (!result.equalsIgnoreCase("0")) {
+            throw (new Exception("Customer exist in db!"));
+        }
+    }
 
     @Given("^The \"(.*)\" is not present in Accounts table")
     public void theAccountIsNotPresentInAccountsTable(String account) throws Exception {
