@@ -22,7 +22,7 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-      | Type/Sub-Type | <Domain> |
+    And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
  #2 Perform initial assign action for the alert
@@ -65,7 +65,7 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-      | Type/Sub-Type | <Domain> |
+    And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
  #2 Perform initial assign action for the alert
@@ -129,7 +129,7 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-      | Type/Sub-Type | <Domain> |
+    And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
  #2 Perform initial assign action for the alert
