@@ -3793,7 +3793,7 @@ public class GroupWorkStepDefs {
     public void iChangeAlertStatusFromReadyToSarRequired(String noOfAlerts, Boolean preReq, String loggedInUser) {
         if (preReq) {
             for (int i = 0; i < Integer.parseInt(noOfAlerts); i++) {
-                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review->SAR Required", loggedInUser);
+                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review->SAR Required", loggedInUser, "MANUAL");
             }
         }
     }
@@ -3801,14 +3801,14 @@ public class GroupWorkStepDefs {
     @When("^I change an alert from status \"Ready\" to status \"2nd Level Review\" if pre-requisite is \"(.*)\" and logged in user \"(.*)\"$")
     public void iChangeAlertStatusFromReadyTo2ndLevelReview(Boolean preReq, String loggedInUser) {
         if (preReq) {
-            iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->2nd Level Review", loggedInUser);
+            iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->2nd Level Review", loggedInUser, "SM");
         }
     }
 
     @When("^I change an alert from status \"Ready\" to status \"Chief Compliance Officer Review\" if pre-requisite is \"(.*)\" and logged in user \"(.*)\"$")
     public void iChangeAlertStatusFromReadyToChiefComplianceOfficerReview(Boolean preReq, String loggedInUser) {
         if (preReq) {
-            iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review", loggedInUser);
+            iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review", loggedInUser, "MANUAL");
         }
     }
 
@@ -3816,7 +3816,7 @@ public class GroupWorkStepDefs {
     public void iChangeAlertStatusFromReadyToSarNotRequired(String noOfAlerts, Boolean preReq, String loggedInUser) {
         if (preReq) {
             for (int i = 0; i < Integer.parseInt(noOfAlerts); i++) {
-                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review->SAR Not Required", loggedInUser);
+                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review->SAR Not Required", loggedInUser, "MANUAL");
             }
         }
     }
@@ -3825,12 +3825,12 @@ public class GroupWorkStepDefs {
     public void iChangeAlertStatusFromReadyToNotUnusual(String noOfAlerts, Boolean preReq, String loggedInUser) {
         if (preReq) {
             for (int i = 0; i < Integer.parseInt(noOfAlerts); i++) {
-                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be Not Unusual", loggedInUser);
+                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be Not Unusual", loggedInUser, "MANUAL");
             }
         }
     }
 
-    public void iChangeAlertStatusFromReadyToAnyStatusForRTM(String flow, String loggedInUser) {
+    public void iChangeAlertStatusFromReadyToAnyStatusForRTM(String flow, String loggedInUser, String alertSource) {
         Set<String> authorizedUsers = Set.of("test_b2bc_aml_m_01", "test_b2bc_aml_m_02", "test_b2bc_aml_co_01", "test_b2bc_aml_co_02");
         if (!authorizedUsers.contains(loggedInUser)) {
             stepDefs = new StepDefs();
