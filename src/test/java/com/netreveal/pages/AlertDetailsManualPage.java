@@ -4046,7 +4046,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     /**
     * Performs: upload first file, verify exactly one file present; attempt second upload, then verify
     * validation error is shown. The presence of the validation error message is treated as SUCCESS
-    * (indicating proper upload validation logic is working), regardless of temporary file list state.
     */
     public void performSingleFileUploadAndAttemptSecond(String firstFilePath, String secondFilePath) {
         final By dragAreaBy = By.xpath("//div[contains(@id,'drag')]//input[@class='ab-file-upload-multiple']");
