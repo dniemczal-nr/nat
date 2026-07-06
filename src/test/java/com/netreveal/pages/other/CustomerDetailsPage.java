@@ -298,7 +298,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//td[contains(@class,'ALERT_IDENTIFIER')]")
     private WebElement alertLink;
 
-    @FindBy(xpath = " //td[contains(@class , 'DOCUMENT_NAME')]//a")
+    @FindBy(xpath = "//td[contains(@class , 'DOCUMENT_NAME')]//a")
     private WebElement documentLink;
 
     @FindBy(xpath = "EIM_CustomerAlertsList_interactiveListTable_EIM_AlertTypeSubTypeCode_filterCell_0")
@@ -1144,6 +1144,24 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         }
 
         return false;
+    }
+
+    public void validateCDDOnboardingPdfIsDownloadedSuccessfully() {
+        DownloadHelper downloadHelper = new DownloadHelper();
+        try {
+            downloadHelper.waitForFileDownload();
+            if (!downloadHelper.isReportPdfDownloaded()) {
+                throw new RuntimeException("Report PDF was not downloaded successfully");
+            }
+        } catch (Exception ex) {
+            try {
+                String href = documentLink.getAttribute("href");
+                String filename = "VBC_AMLQ_GoodPDF_Editable.pdf";
+                downloadHelper.verifyDownloadedFileName(driver, href, filename);
+            } catch (Exception e) {
+                throw new RuntimeException("Error verifying downloaded file name", e);
+            }
+        }
     }
 
 }
