@@ -95,8 +95,3 @@ Feature: 05 TF Alert HO Workflows - 004 - Assign a new TF Money Transfer alert
       | 0101800_tf_qa_team                   |
       | tf_compliance_audit                  |
       | tf_governance_2                      |
-      # These roles are not used
-      | tf_first_level_control               |
-      | tf_second_level_control              |
-      | tf_third_level_control               |
-

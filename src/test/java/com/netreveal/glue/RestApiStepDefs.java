@@ -47,12 +47,12 @@ public class RestApiStepDefs {
     }
 
     @When("I send JSON messages from file {string}")
-    public void iSendJsonMessages(String fileName) {
+    public void iSendJsonMessagesFromFile(String fileName) {
         restApiOperations.sendJsonMessagesFromFile(fileName);
     }
 
     @Then("responses should have status 200")
-    public void validateStatus() {
+    public void responsesShouldHaveStatus200() {
         for (Response response : restApiOperations.getJsonResponses()) {
             if (response.getStatusCode() != 200) {
                 throw new AssertionError("Invalid status: " + response.getStatusCode());
@@ -62,7 +62,7 @@ public class RestApiStepDefs {
 
     private final ObjectMapper jsonMapper = new ObjectMapper();
     @Then("responses should have code HIT")
-    public void validateCode() {
+    public void responsesShouldHaveCodeHit() {
 
         for (Response response : restApiOperations.getJsonResponses()) {
             try {
@@ -82,7 +82,7 @@ public class RestApiStepDefs {
     }
 
     @Then("responses should have valid trxId")
-    public void validateTrxId() {
+    public void responsesShouldHaveValidTrxId() {
 
         for (Response response : restApiOperations.getJsonResponses()) {
             try {
@@ -104,7 +104,7 @@ public class RestApiStepDefs {
     }
 
     @Then("responses should contain correct WLM-PROCESS")
-    public void validateProcessingFlow() {
+    public void responsesShouldContainCorrectWlmProcess() {
         List<Response> responses = restApiOperations.getJsonResponses();
         for (Response response : responses) {
             String body = response.getBody().asString();
