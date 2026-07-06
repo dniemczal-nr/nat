@@ -63,6 +63,7 @@ Feature: 02 Bo Percentage Ownership tests
       | <inScopeCustomer1> |
       | <inScopeCustomer2> |
     Then I start odd processing
+    And I wait for the scoring to finish
     And I verify that the worst connected party risk contribution is propagated
       | checkName          | expectedContribution       | expectedInfo              | propagationRequired   |
       | <propagationCheck> | <expectedPropagationValue> | <expectedPropagationInfo> | <propagationRequired> |
