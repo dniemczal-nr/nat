@@ -58,7 +58,7 @@ Feature: Verify cdd onboarding alert workflow
       | VGSI AMLQ Review                         | VGSI AMLQ Pending with Client            | Clarifications sent to client                                  |
       | Ready                                    | VGSI AMLQ Review                         | AMLQ Review In Progress                                        |
 
-  @Outline_Cdd_B @122
+  @Outline_Cdd_B
   Scenario: Verify CDD onboarding alert workflow for Jira cases VSAML-4806 and additional data table test cases
     When I log into NetReveal as "test_b2bc_cdd_m_02"
     And I am on Main Menu
@@ -146,7 +146,7 @@ Feature: Verify cdd onboarding alert workflow
       | VGSI AMLQ Review                         | AMLQ Uploaded                            | AMLQ Uploaded                                                  |
       | Ready                                    | VGSI AMLQ Review                         | AMLQ Review In Progress                                        |
 
-  @Outline_Cdd_E
+  @Outline_Cdd_E @122
   Scenario: Verify analyst is not allowed to perform CDD onboarding alert workflow for Jira cases VSAML-4814, VSAML-4813, and VSAML-4812 using additional data table test cases
     When I log into NetReveal as "test_b2bc_cdd_a_02"
     And I am on Main Menu
@@ -167,9 +167,10 @@ Feature: Verify cdd onboarding alert workflow
     And I wait for the alert until status become "Screening and Scoring Completed" on all alerts search page
     And I select the first available alert on My Alerts Page
     And I perform the different workflow action on cdd alert details page for the following status transition:
-      | Screening and Scoring Completed | Screening Alerts Clearing     | false |
-      | Screening Alerts Clearing       | Onboarding Review in Progress | false |
-      | Onboarding Review in Progress   | Pending Approval              | false |
+      | fromStatus                      | toStatus                      | commentReasonRequired |
+      | Screening and Scoring Completed | Screening Alerts Clearing     | false                 |
+      | Screening Alerts Clearing       | Onboarding Review in Progress | false                 |
+      | Onboarding Review in Progress   | Pending Approval              | false                 |
     Then I verify that there is no key action is present for analyst mentioned in dataTable
       | keyAction             |
       | Closed                |
