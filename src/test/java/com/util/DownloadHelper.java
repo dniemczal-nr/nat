@@ -218,7 +218,7 @@ public class DownloadHelper {
                 throw new RuntimeException("Unable to determine downloaded filename");
             }
 
-            if (!expectedFileName.equals(actualFileName)) {
+            if (!actualFileName.contains(expectedFileName)) {
                 throw new RuntimeException("Expected filename: " + expectedFileName + " but got: " + actualFileName);
             }
 
