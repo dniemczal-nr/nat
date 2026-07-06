@@ -3789,11 +3789,11 @@ public class GroupWorkStepDefs {
         searchCasePage.selectTheFirstAvailableCase();
     }
 
-    @When("^I change \"(.*)\" alerts from status \"Ready\" to status \"SAR Required\" if pre-requisite is \"(.*)\" and logged in user \"(.*)\"$")
+    @When("^I change \"(.*)\" alerts from status \"Ready\" to status \"Activity Appears to be Unusual\" if pre-requisite is \"(.*)\" and logged in user \"(.*)\"$")
     public void iChangeAlertStatusFromReadyToSarRequired(String noOfAlerts, Boolean preReq, String loggedInUser) {
         if (preReq) {
             for (int i = 0; i < Integer.parseInt(noOfAlerts); i++) {
-                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review->SAR Required", loggedInUser, "MANUAL");
+                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->2nd Level Review->Activity Appears to be Unusual", loggedInUser, "MANUAL");
             }
         }
     }
