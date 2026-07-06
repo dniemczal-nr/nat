@@ -106,21 +106,6 @@ public class DownloadHelper {
         }
     }
 
-    public boolean waitForPdfDownload(String fileNameContains, int timeoutSeconds) {
-        long endTime = System.currentTimeMillis() + TimeUnit.SECONDS.toMillis(timeoutSeconds);
-        while (System.currentTimeMillis() < endTime) {
-            if (hasOngoingDownload()) {
-                sleep();
-                continue;
-            }
-            if (isPdfDownloaded(fileNameContains)) {
-                return true;
-            }
-            sleep();
-        }
-        return false;
-    }
-
     private boolean isValidReportPdfName(String fileName) {
         return fileName.matches("report( \\(\\d+\\))?\\.pdf");
     }
