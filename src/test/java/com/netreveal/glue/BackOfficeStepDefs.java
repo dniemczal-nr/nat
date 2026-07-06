@@ -1718,14 +1718,6 @@ public class BackOfficeStepDefs {
         customerDetailsPage.clickOnPDFDownloadLink();
     }
 
-    @Then("I verify PDF file should be downloaded successfully")
-    public void iVerifyPDFFileShouldBeDownloadedSuccessfully() {
-        Assert.assertTrue(
-                new DownloadHelper().waitForPdfDownload("VBC_AMLQ_GoodPDF_Editable", 90),
-                "PDF not downloaded in any expected location"
-        );
-    }
-
     @Then("I verify AMLQ PDF file is downloaded successfully")
     public void iVerifyAmlqPdfFileIsDownloadedSuccessfully() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();

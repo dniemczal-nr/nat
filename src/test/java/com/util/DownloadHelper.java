@@ -106,16 +106,6 @@ public class DownloadHelper {
         }
     }
 
-    public boolean isPdfDownloaded() {
-        try (Stream<Path> files = Files.list(Constants.sDownloadDirectory)) {
-            return files.filter(Files::isRegularFile)
-                    .map(file -> file.getFileName().toString().toLowerCase())
-                    .anyMatch(fileName -> fileName.endsWith(".pdf"));
-        } catch (IOException e) {
-            throw new RuntimeException("Error checking PDF download", e);
-        }
-    }
-
     public boolean waitForPdfDownload(String fileNameContains, int timeoutSeconds) {
         long endTime = System.currentTimeMillis() + TimeUnit.SECONDS.toMillis(timeoutSeconds);
         while (System.currentTimeMillis() < endTime) {
