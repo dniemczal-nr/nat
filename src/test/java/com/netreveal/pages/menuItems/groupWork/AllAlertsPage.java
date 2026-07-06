@@ -1870,6 +1870,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 statusText = "Activity Appears to be Not Unusual";
             }
         }
+        if (status.equals("Activity Appears to be Unusual")) {
+            try {
+                String path = "(//tr[.//td[contains(@class,'STATUS') and normalize-space(.)='" + statusText + "'] and .//td[contains(@class,'ROW_LOCK') and not(img)]]/td[contains(@class,'ALERT_ID')]/a)[1]";
+                waits.waitForElementToBeClickableAndClick(By.xpath(path));
+                return;
+            } catch (Exception e) {
+                statusText = "Activity appears to be Unusual";
+            }
+        }
         String path = "(//tr[.//td[contains(@class,'STATUS') and normalize-space(.)='" + statusText + "'] and .//td[contains(@class,'ROW_LOCK') and not(img)]]/td[contains(@class,'ALERT_ID')]/a)[1]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }

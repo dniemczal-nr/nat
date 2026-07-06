@@ -570,7 +570,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'2nd Level Review')]")
     private WebElement secondLevelReviewKeyActionButton;
 
-    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Activity Appears to be Not Unusual')]")
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Activity Appears to be NOT Unusual')]")
     private WebElement activityNotUnsualKeyActionButton;
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Activity Appears to be Unusual')]")
@@ -2224,7 +2224,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             case "2nd Level Review":
                 keyAction(secondLevelReviewKeyActionButton);
                 break;
-            case "Activity Appears to be Not Unusual":
+            case "Activity Appears to be NOT Unusual":
                 keyAction(activityNotUnsualKeyActionButton);
                 break;
             case "Activity Appears to be Unusual":
@@ -2296,7 +2296,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             case "SAR Required":
                 return "Review Case Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review->SAR Required";
             case "Closed":
-                return "Review Case Information->Transaction Review->Activity Appears to be Not Unusual->Closed";
+                return "Review Case Information->Transaction Review->Activity Appears to be NOT Unusual->Closed";
             case "SAR Not Required":
                 return "Review Case Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review->SAR Not Required";
             case "Activity Appears to be Not Unusual":
