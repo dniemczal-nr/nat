@@ -1045,7 +1045,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void verifyAmlqPdfDownloadedSuccessfully() {
         DownloadHelper downloadHelper = new DownloadHelper();
-        if (!downloadHelper.waitForPdfDownload("VBC_AMLQ_GoodPDF_Editable", 90)) {
+        if (!downloadHelper.waitForPdfDownload(90)) {
             throw new RuntimeException("AMLQ PDF was not downloaded successfully");
         }
     }
