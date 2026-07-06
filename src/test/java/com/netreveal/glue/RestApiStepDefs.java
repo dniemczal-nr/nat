@@ -46,15 +46,14 @@ public class RestApiStepDefs {
         assertWithMessage(result.get(0)).that(result.get(1)).contains("true");
     }
 
-    @When("I send ISP JSON messages from file {string}")
-    public void iSendIspJsonMessages(String fileName) {
-        restApiOperations.sendIspMessagesFromFile(fileName);
+    @When("I send JSON messages from file {string}")
+    public void iSendJsonMessages(String fileName) {
+        restApiOperations.sendJsonMessagesFromFile(fileName);
     }
-
 
     @Then("responses should have status 200")
     public void validateStatus() {
-        for (Response response : restApiOperations.getIspResponses()) {
+        for (Response response : restApiOperations.getJsonResponses()) {
             if (response.getStatusCode() != 200) {
                 throw new AssertionError("Invalid status: " + response.getStatusCode());
             }
@@ -65,7 +64,7 @@ public class RestApiStepDefs {
     @Then("responses should have code HIT")
     public void validateCode() {
 
-        for (Response response : restApiOperations.getIspResponses()) {
+        for (Response response : restApiOperations.getJsonResponses()) {
             try {
                 JsonNode outer = jsonMapper.readTree(response.getBody().asString());
                 String innerJson = outer.asText();
@@ -85,7 +84,7 @@ public class RestApiStepDefs {
     @Then("responses should have valid trxId")
     public void validateTrxId() {
 
-        for (Response response : restApiOperations.getIspResponses()) {
+        for (Response response : restApiOperations.getJsonResponses()) {
             try {
                 JsonNode outer = jsonMapper.readTree(response.getBody().asString());
                 String innerJson = outer.asText();
@@ -106,7 +105,7 @@ public class RestApiStepDefs {
 
     @Then("responses should contain correct WLM-PROCESS")
     public void validateProcessingFlow() {
-        List<Response> responses = restApiOperations.getIspResponses();
+        List<Response> responses = restApiOperations.getJsonResponses();
         for (Response response : responses) {
             String body = response.getBody().asString();
             if (body.contains("WLMAGS_IP2P_RT_REST_JSON")) {

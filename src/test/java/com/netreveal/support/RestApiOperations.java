@@ -17,7 +17,6 @@ import io.restassured.response.Response;
 import io.restassured.RestAssured;
 
 import javax.net.ssl.SSLContext;
-import javax.net.ssl.SSLParameters;
 import javax.net.ssl.TrustManager;
 import javax.net.ssl.X509TrustManager;
 
@@ -31,15 +30,15 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
     private final XmlMapper xmlMapper = new XmlMapper();
     private final TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private String token;
-    private final List<Response> ispResponses = new ArrayList<>();
+    private final List<Response> jsonResponses = new ArrayList<>();
 
     public String getToken() {
         token = token == null ? sendPostRequestToGetToken() : token;
         return token;
     }
 
-    public String getIspToken() {
-        token = token == null ? sendPostRequestToGetIspToken() : token;
+    public String getJsonToken() {
+        token = token == null ? sendPostRequestToGetJsonToken() : token;
         return token;
     }
 
@@ -66,7 +65,7 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         }
         return root.get("access_token").asText();
     }
-    public String sendPostRequestToGetIspToken() {
+    public String sendPostRequestToGetJsonToken() {
 
         System.setProperty(
                 "jdk.internal.httpclient.disableHostnameVerification",
@@ -93,7 +92,7 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
                     .build();
 
             HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create(Config.getRestApiUrlToGetIspToken()))
+                    .uri(URI.create(Config.getRestApiUrlToGetJsonToken()))
                     .headers(
                             "Content-Type", "application/json",
                             "Authorization", "Basic " + encodedKeys
@@ -166,31 +165,31 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         scenarioDataContainer.putMap("responseInfo", responseInfo);
     }
 
-    public Response sendIspRequest(String jsonBody) {
+    public Response sendJsonRequest(String jsonBody) {
         try {
             String url = Config.getRestApiUrlToProcessJsonRtMessage();
 
             Response response = RestAssured.given()
                     .baseUri(url)
-                    .header("Authorization", "Bearer " + getIspToken())
+                    .header("Authorization", "Bearer " + getJsonToken())
                     .header("Content-Type", "application/json")
                     .header("Accept", "application/json")
                     .body(jsonBody)
                     .post();
 
-            logger.info("ISP response status: {}", response.getStatusCode());
-            logger.debug("ISP response body: {}", response.getBody().asString());
+            logger.info("JSON Response status: {}", response.getStatusCode());
+            logger.debug("JSON Response body: {}", response.getBody().asString());
 
             return response;
 
         } catch (Exception e) {
-            logger.error("Error while sending ISP request", e);
+            logger.error("Error while sending JSON request", e);
             throw new RuntimeException(e);
         }
     }
 
 
-    public void sendIspMessagesFromFile (String fileName) {
+    public void sendJsonMessagesFromFile(String fileName) {
         try {
             InputStream inputStream = getClass()
                     .getClassLoader()
@@ -215,9 +214,9 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
 
                 logger.info("Sending message #{}: {}", counter, line);
 
-                Response response = sendIspRequest(line);
+                Response response = sendJsonRequest(line);
 
-                ispResponses.add(response);
+                jsonResponses.add(response);
 
                 logger.info("Response status: {}", response.getStatusCode());
                 logger.debug("Response body: {}", response.getBody().asString());
@@ -226,13 +225,13 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
             logger.info("Total messages SENT: {}", counter);
 
         } catch (Exception e) {
-            logger.error("Error while sending ISP JSON messages", e);
+            logger.error("Error while sending JSON messages", e);
             throw new RuntimeException(e);
         }
     }
 
-    public List<Response> getIspResponses() {
-        return ispResponses;
+    public List<Response> getJsonResponses() {
+        return jsonResponses;
     }
 
 }

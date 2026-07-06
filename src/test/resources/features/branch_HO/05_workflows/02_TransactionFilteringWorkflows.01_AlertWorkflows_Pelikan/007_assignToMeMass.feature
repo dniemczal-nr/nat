@@ -8,7 +8,7 @@ Feature: 05 TF Alert HO Workflows - 007 - Assign to me a new TF alert (mass acti
   Background:
     Given I open NetReveal Environment
 
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_smoke
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_smoke
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_01
   Scenario: Checking if user with permissions can 'assign to me' a new Alert (mass action)

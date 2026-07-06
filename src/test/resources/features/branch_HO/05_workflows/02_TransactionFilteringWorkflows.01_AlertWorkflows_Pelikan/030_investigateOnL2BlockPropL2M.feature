@@ -64,8 +64,8 @@ Feature: 05 TF Alert HO Workflows - 030 - Investigate on L2 a Block Proposed L2 
     And I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
-      | user                         |
-      | 0101800_tf_l2_fiuac_ho_maker |
+      | user                           |
+      | 0101800_tf_l2_fiuac_ho_checker |
 
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_03
@@ -86,12 +86,12 @@ Feature: 05 TF Alert HO Workflows - 030 - Investigate on L2 a Block Proposed L2 
 
     Examples:
       | user                                 |
+      | 0101800_tf_l2_fiuac_ho_maker         |
       | 0101800_tf_l1_analyst_maker          |
       | 0101800_tf_competence_center_manager |
       | 0101800_tf_compliance_audit          |
       | 0101800_tf_l1_analyst_checker        |
       | 0101800_tf_l1_supervisor             |
-      | 0101800_tf_l2_fiuac_ho_checker       |
       | 0101800_tf_qa_team                   |
       | tf_compliance_audit                  |
       | tf_first_level_control               |
