@@ -1,5 +1,6 @@
 package com.netreveal.glue;
 
+import com.netreveal.enums.RiskScore;
 import com.netreveal.pages.menuItems.backOffice.AccountsPage;
 import com.netreveal.pages.menuItems.backOffice.CardsPage;
 import com.netreveal.pages.menuItems.backOffice.TransactionsPage;
@@ -8,6 +9,7 @@ import com.netreveal.pages.menuItems.backOffice.subjects.CustomersPage;
 import com.netreveal.pages.other.*;
 import com.netreveal.support.ScenarioDataContainer;
 import com.util.DateUtil;
+import com.util.DownloadHelper;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -1710,6 +1712,7 @@ public class BackOfficeStepDefs {
 
     @And("I clicks on the PDF download link")
     public void iClicksOnThePDFDownloadLink() {
+        new DownloadHelper().prepareDownloadDirectory();
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.clickOnPDFDownloadLink();
         waitForSeconds(5);
@@ -1722,6 +1725,12 @@ public class BackOfficeStepDefs {
                 customerDetailsPage.waitForDownload("VBC_AMLQ_GoodPDF_Editable", 60),
                 "PDF not downloaded in any expected location"
         );
+    }
+
+    @Then("I verify AMLQ PDF file is downloaded successfully")
+    public void iVerifyAmlqPdfFileIsDownloadedSuccessfully() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.verifyAmlqPdfDownloadedSuccessfully();
     }
 
     @Then("I verify that periodic review alert is present on Customer Details Page")

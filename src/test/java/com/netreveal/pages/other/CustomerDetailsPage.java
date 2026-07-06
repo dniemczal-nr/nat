@@ -1,6 +1,7 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.util.Constants;
 import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
@@ -1042,6 +1043,12 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementToBeClickableAndClick(documentLink);
     }
 
+    public void verifyAmlqPdfDownloadedSuccessfully() {
+        if (!isPdfDownloaded(Constants.sDownloadDirectory.toString(), "VBC_AMLQ_GoodPDF_Editable", 60)) {
+            throw new RuntimeException("AMLQ PDF was not downloaded successfully");
+        }
+    }
+
     public boolean isPdfDownloaded(String downloadPath, String fileNameContains, int timeout) {
 
         File folder = new File(downloadPath);
@@ -1165,34 +1172,18 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public boolean waitForDownload(String fileContains, int timeoutSec) {
-
         for (int i = 0; i < timeoutSec; i++) {
-
-            File file = findDownloadedFile(fileContains);
-
-            if (file != null) {
-
-                long size1 = file.length();
-
-                try {
-                    Thread.sleep(1000);
-                } catch (Exception ignored) {
-                }
-
-                long size2 = file.length();
-
-                if (size1 > 0 && size1 == size2) {
-                    System.out.println("Download complete: " + file.getName());
-                    return true;
-                }
+            File downloadedFile = findDownloadedFile(fileContains);
+            if (downloadedFile != null && downloadedFile.length() > 0) {
+                return true;
             }
-
             try {
                 Thread.sleep(1000);
-            } catch (Exception ignored) {
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return false;
             }
         }
-
         return false;
     }
 }

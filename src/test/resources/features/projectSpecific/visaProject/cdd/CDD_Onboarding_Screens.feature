@@ -61,5 +61,5 @@ Feature: Verify CDD onboarding screens
     And I click on CustomerId link on Alert Details Page
     And I navigate to "AMLQ PDF Uploads" tab on Customer Details Page
     And I clicks on the PDF download link
-    Then I verify PDF file should be downloaded successfully
+    Then I verify AMLQ PDF file is downloaded successfully
 
