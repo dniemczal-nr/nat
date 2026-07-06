@@ -247,7 +247,7 @@ Feature: Verify single action workflow for Retro TM alert
       | Organization Unit | <organizationUnit> |
       | Alert Source      | MANUAL             |
     And I clear filters from Matching Alerts table on All Alerts Page
-    And I change "1" alerts from status "Ready" to status "SAR Required" if pre-requisite is "<preReq>" and logged in user "<user>"
+    And I change "1" alerts from status "Ready" to status "Activity Appears to be Unusual" if pre-requisite is "<preReq>" and logged in user "<user>"
     And I filter the results by "Status" column with "<fromStatus>" value
     And I Open the first non locked alert with status "<fromStatus>" on All Alerts Page
     When I select key action "<keyAction>" on 'AML - Suspicious Activity B2BC' Alert Details Page
@@ -275,9 +275,9 @@ Feature: Verify single action workflow for Retro TM alert
       | Comment      | Linking alert, User Comment: |
 
     Examples:
-      | Jira Id    | user               | fromStatus | keyAction            | toStatus    | assignedTo               | typeSubType                    | organizationUnit | preReq | risk   | reason                |
-      | VSAML-4089 | test_b2bc_aml_a_01 | Ready      | Link to Current Case | Case Linked | B2BC AML Analyst 01 Test | AML - Suspicious Activity B2BC | B2BC             | false  | Medium | Link to Existing Case |
-#      | VSAML-4090 | test_b2bc_aml_m_01 | SAR Required | Link to Current Case | Case Linked | B2BC AML Manager 01 Test | AML - Suspicious Activity B2BC | B2BC             | true   | Low    |
+      | Jira Id    | user               | fromStatus                     | keyAction            | toStatus    | assignedTo               | typeSubType                    | organizationUnit | preReq | risk   | reason                |
+      | VSAML-4089 | test_b2bc_aml_a_01 | Ready                          | Link to Current Case | Case Linked | B2BC AML Analyst 01 Test | AML - Suspicious Activity B2BC | B2BC             | false  | Medium | Link to Existing Case |
+      | VSAML-6007 | test_b2bc_aml_m_01 | Activity appears to be Unusual | Link to Current Case | Case Linked | B2BC AML Manager 01 Test | AML - Suspicious Activity B2BC | B2BC             | true   | Low    | Link to Existing Case |
 
 
   @Outline_RtmSingleE @Visa_Smoke
