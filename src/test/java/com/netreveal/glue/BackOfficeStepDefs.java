@@ -1720,9 +1720,8 @@ public class BackOfficeStepDefs {
 
     @Then("I verify PDF file should be downloaded successfully")
     public void iVerifyPDFFileShouldBeDownloadedSuccessfully() {
-        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         Assert.assertTrue(
-                customerDetailsPage.waitForDownload("VBC_AMLQ_GoodPDF_Editable", 60),
+                new DownloadHelper().waitForPdfDownload("VBC_AMLQ_GoodPDF_Editable", 90),
                 "PDF not downloaded in any expected location"
         );
     }

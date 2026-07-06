@@ -1,7 +1,6 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.util.Constants;
 import com.util.DownloadHelper;
 import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
