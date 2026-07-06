@@ -6,7 +6,7 @@ Feature: Verify negative scenarios for single action workflow for Retro TM alert
   Background:
     Given I open NetReveal Environment
 
-  @Outline_RtmSingleNegativeA @Amit_123
+  @Outline_RtmSingleNegativeA
   Scenario Outline: <Jira Id> Verify Retro Transaction Monitoring alert workflow action "<keyAction>" from status "<fromStatus>" to status "<keyAction>" is not allowed for <user> user
     Given I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -23,9 +23,9 @@ Feature: Verify negative scenarios for single action workflow for Retro TM alert
     Then I assert that Key Action "<keyAction>" is not present on Alert Details Page
 
     Examples:
-      | Jira Id    | user               | fromStatus       | keyAction                      | typeSubType                    | organizationUnit | preReq |
-      | VSAML-4106 | test_b2bc_aml_a_01 | 2nd Level Review | RFI Raised                     | AML - Suspicious Activity B2BC | B2BC             | true   |
-      | VSAML-4707 | test_b2bc_aml_a_01 | 2nd Level Review | Transaction Review             | AML - Suspicious Activity B2BC | B2BC             | false  |
+      | Jira Id    | user               | fromStatus       | keyAction          | typeSubType                    | organizationUnit | preReq |
+      | VSAML-4106 | test_b2bc_aml_a_01 | 2nd Level Review | RFI Raised         | AML - Suspicious Activity B2BC | B2BC             | true   |
+      | VSAML-4707 | test_b2bc_aml_a_01 | 2nd Level Review | Transaction Review | AML - Suspicious Activity B2BC | B2BC             | false  |
 
     @Visa_KnownIssue @VSAML-6065
     Examples:
@@ -42,7 +42,7 @@ Feature: Verify negative scenarios for single action workflow for Retro TM alert
       | Description       | Manual Alert                   |
       | Organization Unit | B2BC                           |
       | Score             | 100                            |
-      | Due Date          | default                        |
+      | Alert Reason      | TM Alert created               |
     When I select key action "Link to New Case" on 'AML - Suspicious Activity B2BC' Alert Details Page
     And If "true" I select action on save as "Stay on this alert"
     And I validate reason is not empty, fill the comment if mandatory and click on save button
@@ -52,7 +52,7 @@ Feature: Verify negative scenarios for single action workflow for Retro TM alert
       | Type/Sub-Type     | AML - Suspicious Activity B2BC |
       | Organization Unit | B2BC                           |
       | Risk              | High                           |
-      | Case Reason       | Further Investigation on Case  |
+      | Case Reason       | Case created                   |
     Then I validate workflow action completion message is displayed
     And I assert that Key Action "Unlink" is present on Alert Details Page
     And I validate on alert details - alert status is "Case Linked", assigned to is "B2BC AML Manager 01 Test", closed by is ""
