@@ -7,6 +7,7 @@ import com.netreveal.pages.menuItems.backOffice.subjects.AssociatedPartiesPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.CustomersPage;
 import com.netreveal.pages.other.*;
 import com.netreveal.support.ScenarioDataContainer;
+import com.util.DateUtil;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -54,13 +55,16 @@ public class BackOfficeStepDefs {
     }
 
     @When("^I am searching for all customers with ctype \"(.*)\" and ptype \"(.*)\" and category \"(.*)\"$")
-    public void iAmSearchingForAllCustomersWithCTypeAndPTypeAndCategory(String customerType, String partnerType, String customerCategory) {
+    public void iAmSearchingForAllCustomersWithCTypeAndPTypeAndCategory(String customerType, String partnerType,
+                                                                        String customerCategory) {
         customersPage = CustomersPage.initCustomersPage();
-        customersPage.findCustomerByIdAndPartnerTypeAndCategory("%C%", customerType, partnerType, customerCategory);
+        customersPage.findCustomerByIdAndPartnerTypeAndCategory("%C%", customerType, partnerType,
+                customerCategory);
     }
 
     @When("^I am searching for all customers with type \"(.*)\" and type \"(.*)\" and unit \"(.*)\"$")
-    public void iAmSearchingForAllCustomersWithTypeAndTypeAndUnit(String customerType, String partnerType, String organizationUnit) {
+    public void iAmSearchingForAllCustomersWithTypeAndTypeAndUnit(String customerType, String partnerType,
+                                                                  String organizationUnit) {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.findCustomerByIdAndTypeAndUnit("%C%", customerType, partnerType, organizationUnit);
     }
@@ -275,7 +279,8 @@ public class BackOfficeStepDefs {
         customerDetailsPage.clickSaveAssociatedPartyButton();
     }
 
-    @Then("^I assert that Associated Party is created and contains data entered during creation " + "on Customer Details Page$")
+    @Then("^I assert that Associated Party is created and contains data entered during creation "
+            + "on Customer Details Page$")
     public void iAssertThatAssociatedPartyIsCreatedAndContainsDataEnteredDuringCreationOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         assertThat(customerDetailsPage.isWorkflowActionCompletedLabelPresent()).isTrue();
@@ -408,7 +413,8 @@ public class BackOfficeStepDefs {
         customerDetailsPage.clickAddOrUpdateButton();
     }
 
-    @Then("^I assert that Customer Exemption status contains text entered during adding or updating " + "on Customer Details Page$")
+    @Then("^I assert that Customer Exemption status contains text entered during adding or updating "
+            + "on Customer Details Page$")
     public void iAssertThatCustomerExemptionStatusContainsTextEnteredDuringAddingOrUpdatingOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         assertThat(customerDetailsPage.isWorkflowActionCompletedLabelPresent()).isTrue();
@@ -1724,6 +1730,28 @@ public class BackOfficeStepDefs {
         customerDetailsPage.verifyTableHasRecords();
     }
 
+    @When("I assert that cdd risk is {string} on Customer detail page")
+    public void iVerifyCddRiskForACustomer(String expectedRiskLevel) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        String actualRiskLevel = customerDetailsPage.getCurrentCddRisk();
+        Assert.assertEquals(actualRiskLevel,expectedRiskLevel,  "Risk level is not as expected" + "Expected:" + expectedRiskLevel + "Actual:" + actualRiskLevel);
+    }
+
+    @When("I deSelect all reason selected for adjustment of CDD Risk level for Customer on Customer Details Page")
+    public void iUnSelectAllRiskAdjustmentReasonForCddRisk() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.deSelectAllReasonForCddRiskAdjustment();
+    }
+
+    @When("I verify that next review date is as expected for given risk score {string} alert on Customer Details Page")
+    public void iVerifyNextReviewDate(String riskLevel) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        String currentScoreDate = customerDetailsPage.getCurrentScoreDate().split(",")[0];
+        String actualNextReviewDate = customerDetailsPage.getNextReviewDate();
+        String expectedNextReviewDate = DateUtil.calculateNextDate(currentScoreDate, RiskScore.valueOf(riskLevel.toUpperCase()).getTotalNoOfDays());
+        Assert.assertEquals(actualNextReviewDate, expectedNextReviewDate, "Next review date is not as expected" + "Expected:" + expectedNextReviewDate + "Actual:" + actualNextReviewDate);
+    }
+
     private void waitForSeconds(int seconds) {
         try {
             Thread.sleep(seconds * 1000L);
@@ -1732,4 +1760,3 @@ public class BackOfficeStepDefs {
         }
     }
 }
-

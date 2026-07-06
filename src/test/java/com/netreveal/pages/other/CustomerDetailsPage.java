@@ -312,6 +312,18 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//button[@data-handler='today']")
     private WebElement todayDateButton;
 
+    @FindBy(xpath = "(//td[contains(@class,'AssignedRiskLevel_1')])[1]//span")
+    private WebElement currentCddRiskScore;
+
+    @FindBy(xpath = "(//td[contains(@class,'CDD_ScoreTimeStamp')])[1]//span")
+    private WebElement currentScoreDate;
+
+    @FindBy(xpath = "//input[contains(@id,'CDD_CustRiskHead__CDD_NextReviewDate') and @name='NEXT_REVIEW_DATE']//parent::span//span")
+    private WebElement currentNextReviewDate;
+
+    @FindBy(xpath = "//a[@class='search-choice-close']")
+    private List<WebElement> unSelectAllSelectedReasonForAdjustmentRiskButtons;
+
 
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
@@ -351,16 +363,16 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementToBeClickableAndClick(nrdSubmit);
     }
 
-    public void selectAlertType(String alertType) {
+    public void selectAlertType(String alertType)    {
         waits.waitForElementVisibility(selectAlertType);
         selectAlertType.sendKeys(alertType);
     }
 
-    public void clickOnCddRiskLevelChangeAlert() {
+    public void clickOnCddRiskLevelChangeAlert()    {
         waits.waitForElementToBeClickableAndClick(allCddRiskLevelChangeAlert.get(0));
     }
 
-    public void clickOnCddPeriodicReviewAlert() {
+    public void clickOnCddPeriodicReviewAlert()    {
         waits.waitForElementToBeClickableAndClick(allCddPeriodicReviewAlert.get(0));
     }
 
@@ -984,10 +996,46 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementToBeClickableAndClick(cddRiskAdjustmentCommentFiled);
         cddRiskAdjustmentCommentFiled.sendKeys(commentValue);
         adjustRiskSaveButton.click();
+        clickRefreshButton();
     }
 
     public void clickOnAlertIdLink() {
         waits.waitForElementToBeClickableAndClick(alertLink);
+    }
+
+    public String getCurrentCddRisk() {
+        waits.waitForElementVisibility(currentCddRiskScore);
+        return currentCddRiskScore.getText();
+    }
+
+    public String getCurrentScoreDate() {
+        waits.waitForElementVisibility(currentScoreDate);
+        return currentScoreDate.getText();
+    }
+
+    public String getNextReviewDate() {
+        waits.waitForElementVisibility(currentNextReviewDate);
+        return currentNextReviewDate.getText();
+    }
+
+    public void deSelectAllReasonForCddRiskAdjustment() {
+        WebElement popup = driver.findElement(By.id("screenPopupContainer"));
+
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].style.width='900px';"
+                        + "arguments[0].style.height='600px';"
+                        + "arguments[0].style.maxWidth='none';", popup
+        );
+        waits.waitForElementToBeClickableAndClick(adjustRiskButton);
+        for (WebElement reason : unSelectAllSelectedReasonForAdjustmentRiskButtons) {
+            waits.waitForElementToBeClickableAndClick(reason);
+        }
+        String commentValue = utils.getTextWithUniqueTimestamp("Test rescoring comment");
+        scenarioDataContainer.putValue("testComment", commentValue);
+        waits.waitForElementToBeClickableAndClick(cddRiskAdjustmentCommentFiled);
+        cddRiskAdjustmentCommentFiled.sendKeys(commentValue);
+        adjustRiskSaveButton.click();
+        clickRefreshButton();
     }
 
     public void clickOnPDFDownloadLink() {

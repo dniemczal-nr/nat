@@ -1860,8 +1860,17 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void openFirstNotLockedAlertId(String status) {
-        String path = "(//tr[.//td[contains(@class,'STATUS') and normalize-space(.)='" + status + "'] and .//td[contains(@class,'ROW_LOCK') and not(img)]]/td[contains(@class,'ALERT_ID')]/a)[1]";
-        // System.out.println(path);
+        String statusText = status;
+        if (status.equals("Activity Appears to be NOT Unusual")) {
+            try {
+                String path = "(//tr[.//td[contains(@class,'STATUS') and normalize-space(.)='" + statusText + "'] and .//td[contains(@class,'ROW_LOCK') and not(img)]]/td[contains(@class,'ALERT_ID')]/a)[1]";
+                waits.waitForElementToBeClickableAndClick(By.xpath(path));
+                return;
+            } catch (Exception e) {
+                statusText = "Activity Appears to be Not Unusual";
+            }
+        }
+        String path = "(//tr[.//td[contains(@class,'STATUS') and normalize-space(.)='" + statusText + "'] and .//td[contains(@class,'ROW_LOCK') and not(img)]]/td[contains(@class,'ALERT_ID')]/a)[1]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 

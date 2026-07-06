@@ -5,7 +5,6 @@ import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
-import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -24,27 +23,22 @@ public class ChromeOptionsImpl extends ChromeImpl {
         chromeOptions.addArguments("--high-dpi-support=0.5");
         chromeOptions.addArguments("--window-size=2880,1200");
         chromeOptions.addArguments("--remote-debugging-port=9222");
-        String downloadDir = System.getProperty("user.dir")
-                + "/artifacts/selenium-download";
 
-        File dir = new File(downloadDir);
-        if (!dir.exists()) {
-            dir.mkdirs();
+        boolean isHeadless = Boolean.parseBoolean(System.getProperty("headless", "false"));
+
+        if (isHeadless) {
+            chromeOptions.addArguments("--headless=new");
+            chromeOptions.addArguments("--disable-gpu");
         }
 
         Map<String, Object> prefs = new HashMap<>();
-        prefs.put("download.default_directory", dir.getAbsolutePath());
+        prefs.put("download.default_directory", Constants.sDownloadDirectory.toString());
         prefs.put("download.prompt_for_download", false);
         prefs.put("download.directory_upgrade", true);
-        prefs.put("safebrowsing.enabled", true);
-        prefs.put("profile.default_content_settings.popups", 0);
         prefs.put("plugins.always_open_pdf_externally", true);
+        prefs.put("download_restrictions", 0);
+        chromeOptions.setExperimentalOption("prefs", prefs);
 
-        ChromeOptions options = new ChromeOptions();
-        options.setExperimentalOption("prefs", prefs);
-
-        options.addArguments("--disable-extensions");
-        options.addArguments("--start-maximized");
         return chromeOptions;
     }
 

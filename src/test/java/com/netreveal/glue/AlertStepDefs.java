@@ -663,6 +663,12 @@ public class AlertStepDefs {
         reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
     }
 
+    @When("^I validate reason is \"(.*)\", fill the comment if mandatory and click on save button$")
+    public void iValidateReasonIsFillTheCommentIfMandatoryAndClickOnSaveButton(String reason) {
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        reasonAndCommentPage.validateReasonFillTheCommentIfMandatoryAndClickOnSaveButton(reason);
+    }
+
     @Then("^I validate workflow action completion message is displayed$")
     public void iValidateWorkflowActionCompletionMessageIsDisplayed() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -750,7 +756,7 @@ public class AlertStepDefs {
             simpleSupport.setCreateAlert(list);
             CreateAlertPage createAlertPage = CreateAlertPage.initCreateAlertPage();
             createAlertPage.fillCreateAlertFirstFields(simpleSupport.getCreateAlert());
-            createAlertPage.fillCreateAlertSecondFields(simpleSupport.getCreateAlert());
+            createAlertPage.fillCreateAlertScoreAndReason(simpleSupport.getCreateAlert());
             AlertDetailsManualPage alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
             alertDetailsManualPage.verifyWorkflowActionCompletion();
             assertThat(alertDetailsManualPage.isCorrectStatusPresent("Ready")).isTrue();

@@ -1066,7 +1066,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Transaction Review')]")
     private WebElement transactionReviewKeyActionButton;
 
-    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Activity Appears to be Not Unusual')]")
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Onboarding Review in Progress')]")
+    private WebElement onBoardingReviewInProgressKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Activity Appears to be NOT Unusual')]")
     private WebElement activityAppearsToBeNotUnusualKeyActionButton;
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Activity Appears to be Unusual')]")
@@ -3087,6 +3090,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "2nd Level Review Required":
                 keyAction(secondLevelReviewRequiredKeyActionButton);
                 break;
+            case "Onboarding Review in Progress":
+                keyAction(onBoardingReviewInProgressKeyActionButton);
+                break;
             default:
                 throw new RuntimeException("Action not found" + action);
         }
@@ -3815,7 +3821,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "RFI Raised":
                 keyAction(rfiRaisedKeyActionButton);
                 break;
-            case "Activity Appears to be Not Unusual":
+            case "Activity Appears to be NOT Unusual":
                 keyAction(activityAppearsToBeNotUnusualKeyActionButton);
                 break;
             case "Activity Appears to be Unusual":
