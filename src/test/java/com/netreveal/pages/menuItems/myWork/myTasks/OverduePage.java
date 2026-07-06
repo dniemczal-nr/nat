@@ -81,8 +81,9 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
 
     public void createNewOverdueTask() {
         waits.waitForElementToBeClickableAndClick(newTaskButton);
-        // Generate random 8-character code for task identification
-        String randomCode = generateRandomCode(8);
+        // Prefix with '00' so the task sorts to the very top when the list is ordered ascending by
+        // Description (digits sort before letters), making it appear on the first page.
+        String randomCode = "00" + generateRandomCode(6);
         descriptionField.sendKeys(randomCode);
         scenarioDataContainer.putValue("sampleText", randomCode);
         waits.waitForElementToBeClickableAndClick(saveButton);

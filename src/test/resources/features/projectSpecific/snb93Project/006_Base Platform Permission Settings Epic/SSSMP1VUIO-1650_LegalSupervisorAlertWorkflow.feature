@@ -23,7 +23,7 @@ Feature: SSSMP1VUIO-1650-Legal Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select the Alert Details subpage on the Alert Details page
     And I get Alert ID from main content on Alert Details Page
@@ -56,7 +56,7 @@ Feature: SSSMP1VUIO-1650-Legal Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select the Alert Details subpage on the Alert Details page
     And I get Alert ID from main content on Alert Details Page
@@ -106,7 +106,7 @@ Feature: SSSMP1VUIO-1650-Legal Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select the Alert Details subpage on the Alert Details page
     And I get Alert ID from main content on Alert Details Page
@@ -170,7 +170,7 @@ Feature: SSSMP1VUIO-1650-Legal Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select the Alert Details subpage on the Alert Details page
@@ -220,7 +220,7 @@ Feature: SSSMP1VUIO-1650-Legal Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
 #    And I filter results by "Data source" column with "SarieMX" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select the Alert Details subpage on the Alert Details page
@@ -273,7 +273,7 @@ Feature: SSSMP1VUIO-1650-Legal Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
 #    And I filter results by "Data source" column with "SarieMX" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing

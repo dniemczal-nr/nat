@@ -10,6 +10,7 @@ import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.interactions.MoveTargetOutOfBoundsException;
 import org.openqa.selenium.remote.LocalFileDetector;
 import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.FindBy;
@@ -402,11 +403,19 @@ public class Utils extends BasePage<Utils> {
         waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor));
     }
 
+    private void revealSubMenu(WebElement menuItem) {
+        ((JavascriptExecutor) driver).executeScript(
+                "var el = arguments[0];"
+                        + "if (el.classList) { el.classList.add('hover'); }"
+                        + "['pointerover','mouseover','mouseenter','mousemove'].forEach(function(type){"
+                        + "  try {"
+                        + "    el.dispatchEvent(new MouseEvent(type, {bubbles:true, cancelable:true, view:window}));"
+                        + "  } catch (e) {}"
+                        + "});",
+                menuItem);
+    }
+
     private String menuLevelPredicate(String label, boolean firstLevel) {
-        // The top-level <li> is a direct child of the root <ul class="menu-list parent">.
-        // Every deeper level is nested inside the parent <li> via
-        // <div class="menu-section"><ul class="menu-list sub-menu"><li>...</li></ul></div>,
-        // so the predicate must descend through that wrapper instead of expecting a direct child.
         String prefix = firstLevel
                 ? "/li"
                 : "/div[contains(concat(' ', normalize-space(@class), ' '), ' menu-section ')]"
@@ -427,7 +436,6 @@ public class Utils extends BasePage<Utils> {
         try {
             Actions actions = new Actions(driver);
 
-            // Build the scope by hovering through every ancestor level (everything except the leaf).
             StringBuilder scopeXpath = new StringBuilder("//nav//ul[contains(@class,'menu-list')]");
             for (int i = 0; i < menuPath.size() - 1; i++) {
                 scopeXpath.append(menuLevelPredicate(menuPath.get(i), i == 0));
@@ -437,7 +445,12 @@ public class Utils extends BasePage<Utils> {
                 WebElement levelElement = new WebDriverWait(driver, 10)
                         .until(ExpectedConditions.presenceOfElementLocated(By.xpath(levelXpath)));
                 ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", levelElement);
-                actions.moveToElement(levelElement).perform();
+                revealSubMenu(levelElement);
+                try {
+                    actions.moveToElement(levelElement).perform();
+                } catch (MoveTargetOutOfBoundsException | ElementNotInteractableException | JavascriptException ignored) {
+                    logger.debug("Native hover on '{}' skipped (element not yet interactable)", menuPath.get(i));
+                }
                 waits.waitForMilliseconds(200);
             }
 
@@ -2280,13 +2293,40 @@ public class Utils extends BasePage<Utils> {
 
     public int findColumnIndex(WebElement section, String columnName, String sectionName) {
         List<WebElement> headers = section.findElements(By.xpath(".//th"));
+        String expected = normalizeHeaderText(columnName);
+        // First pass: exact match (whitespace normalized, case-insensitive)
         for (int i = 0; i < headers.size(); i++) {
-            if (headers.get(i).getText().trim().equalsIgnoreCase(columnName)) {
+            if (normalizeHeaderText(getHeaderText(headers.get(i))).equalsIgnoreCase(expected)) {
+                return i + 1;
+            }
+        }
+        // Second pass: partial match to tolerate sort icons / extra characters in the header cell
+        for (int i = 0; i < headers.size(); i++) {
+            String headerText = normalizeHeaderText(getHeaderText(headers.get(i)));
+            if (!headerText.isEmpty() && headerText.toLowerCase().contains(expected.toLowerCase())) {
                 return i + 1;
             }
         }
         throw new NoSuchElementException(
                 "Column '" + columnName + "' not found in section '" + sectionName + "'");
+    }
+
+    private String getHeaderText(WebElement header) {
+        String text = header.getText();
+        if (text == null || text.trim().isEmpty()) {
+            String textContent = header.getAttribute("textContent");
+            if (textContent != null) {
+                text = textContent;
+            }
+        }
+        return text == null ? "" : text;
+    }
+
+    private String normalizeHeaderText(String value) {
+        if (value == null) {
+            return "";
+        }
+        return value.replace('\u00A0', ' ').replaceAll("\\s+", " ").trim();
     }
 
     public String getCellText(WebElement section, int columnIndex, String rowNumber,

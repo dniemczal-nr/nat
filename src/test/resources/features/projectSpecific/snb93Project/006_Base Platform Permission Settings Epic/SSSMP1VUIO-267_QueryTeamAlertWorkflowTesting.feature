@@ -51,7 +51,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+      | Type/Sub-Type | Payment Operations |
     Then I select the first Wlm Alert on the Query Alerts Search Page
     And I wait for end of the processing
     #Assign
@@ -118,7 +118,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+      | Type/Sub-Type | Payment Operations |
     And I select the first Wlm Alert on the Query Alerts Search Page
     And I wait for end of the processing
     #Assign
@@ -186,7 +186,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+      | Type/Sub-Type | Payment Operations |
     And I select the first Wlm Alert on the Query Alerts Search Page
     And I wait for end of the processing
     #Assign
@@ -248,7 +248,7 @@ Feature: SSSMP1VUIO-267-Query Team Alert Workflow Testing
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+      | Type/Sub-Type | Payment Operations |
     And I select the first Wlm Alert on the Query Alerts Search Page
     And I wait for end of the processing
     #Assign

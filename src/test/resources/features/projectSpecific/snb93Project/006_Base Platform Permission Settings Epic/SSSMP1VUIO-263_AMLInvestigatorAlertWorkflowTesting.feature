@@ -23,8 +23,8 @@ Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
+      | Type/Sub-Type | <Domain> |
 #    And I am searching for alert with ID "<alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
@@ -56,7 +56,6 @@ Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
       | W%     | aml_investigator | AML Investigator Group | AML Supervisor Group | AML    | Request Reject  | Reject Requested  | SARIE      |
       | W%     | aml_investigator | AML Investigator Group | AML Supervisor Group | AML    | Request Release | Release Requested | SARIE      |
       | W%     | aml_investigator | AML Investigator Group | AML Supervisor Group | AML    | Request Release | Release Requested | MoneyGram  |
-      | W%     | aml_investigator | AML Investigator Group | AML Supervisor Group | AML    | Request Release | Release Requested | MoneyGram  |
       | W%     | aml_investigator | AML Investigator Group | AML Supervisor Group | AML    | Request Reject  | Reject Requested  | QuickPay   |
       | W%     | aml_investigator | AML Investigator Group | AML Supervisor Group | AML    | Request Release | Release Requested | QuickPay   |
   
@@ -72,8 +71,8 @@ Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
+      | Type/Sub-Type | <Domain> |
 #    And I am searching for alert with ID "<alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
@@ -123,7 +122,6 @@ Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
       | W%     | aml_investigator | AML Investigator Group | AML    | Request Release       | AML Supervisor Group | Release Requested | SARIE      |
       | W%     | aml_investigator | AML Investigator Group | AML    | Request Reject        | AML Supervisor Group | Reject Requested  | SARIE      |
       | W%     | aml_investigator | AML Investigator Group | AML    | Request Reject        | AML Supervisor Group | Reject Requested  | MoneyGram  |
-      | W%     | aml_investigator | AML Investigator Group | AML    | Request Reject        | AML Supervisor Group | Reject Requested  | MoneyGram  |
       | W%     | aml_investigator | AML Investigator Group | AML    | Request Release       | AML Supervisor Group | Release Requested | QuickPay   |
       | W%     | aml_investigator | AML Investigator Group | AML    | Request Reject        | AML Supervisor Group | Reject Requested  | QuickPay   |
   
@@ -138,8 +136,8 @@ Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | <Status>     |
       | Data Source     | <DataSource> |
+      | Type/Sub-Type | <Domain> |
 #    And I am searching for alert with ID "<alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "<Status>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing

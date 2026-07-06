@@ -24,7 +24,7 @@ Feature: SSSMP1VUIO-1637-Inward LG Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
  #2 Perform initial assign action for the alert
@@ -57,7 +57,7 @@ Feature: SSSMP1VUIO-1637-Inward LG Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
 #    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -92,8 +92,8 @@ Feature: SSSMP1VUIO-1637-Inward LG Supervisor Alert Workflow permissions
       | Active/Inactive | Active                |
       | Status          | Information Requested |
       | Data Source     | <DataSource>          |
+      | Type/Sub-Type | <Domain> |
 #    And I am searching for alert with ID "<Alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "Information Requested" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -116,7 +116,7 @@ Feature: SSSMP1VUIO-1637-Inward LG Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
 #    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -162,8 +162,8 @@ Feature: SSSMP1VUIO-1637-Inward LG Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | No Response  |
       | Data Source     | <DataSource> |
+      | Type/Sub-Type | <Domain> |
 #    And I am searching for alert with ID "<Alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "No Response" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -188,8 +188,8 @@ Feature: SSSMP1VUIO-1637-Inward LG Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
+      | Type/Sub-Type | <Domain> |
 #    And I am searching for alert with ID "<Alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -216,7 +216,7 @@ Feature: SSSMP1VUIO-1637-Inward LG Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | <Status>     |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
 #    And I filter results by "Status" column with "<Status>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -273,7 +273,7 @@ Feature: SSSMP1VUIO-1637-Inward LG Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | <Status>     |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
 #    And I filter results by "Status" column with "<Status>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -297,7 +297,7 @@ Feature: SSSMP1VUIO-1637-Inward LG Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
 #    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -325,7 +325,7 @@ Feature: SSSMP1VUIO-1637-Inward LG Supervisor Alert Workflow permissions
       | Active/Inactive | Active               |
       | Status          | Escalation Requested |
       | Data Source     | <DataSource>         |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
 #    And I filter results by "Status" column with "Escalation Requested" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -355,7 +355,7 @@ Feature: SSSMP1VUIO-1637-Inward LG Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
 #    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -382,8 +382,8 @@ Feature: SSSMP1VUIO-1637-Inward LG Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | <Status>     |
       | Data Source     | <DataSource> |
+      | Type/Sub-Type | <Domain> |
 #    And I am searching for alert with ID "<Alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
 #    And I filter results by "Status" column with "<Status>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -414,7 +414,7 @@ Feature: SSSMP1VUIO-1637-Inward LG Supervisor Alert Workflow permissions
       | Status          | New          |
       | Data Source     | SarieMX      |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "Inward LG" value
+      | Type/Sub-Type | Inward LG |
 #    And I filter results by "Data source" column with "SarieMX" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     #Execute Assign action

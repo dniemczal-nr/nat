@@ -24,7 +24,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
   # Perform initial assign action for the alert
@@ -58,7 +58,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     And I select the Alert Details subpage on the Alert Details page
@@ -112,7 +112,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     And I select the Alert Details subpage on the Alert Details page
@@ -181,7 +181,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     And I select the Alert Details subpage on the Alert Details page
@@ -242,7 +242,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     And I select the Alert Details subpage on the Alert Details page
@@ -294,7 +294,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     And I select the Alert Details subpage on the Alert Details page
@@ -348,7 +348,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+      | Type/Sub-Type | Payment Operations |
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     And I select the Alert Details subpage on the Alert Details page
@@ -425,7 +425,7 @@ Feature: SSSMP1VUIO-266-Compliance Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
 #    And I filter results by "Data source" column with "SarieMX" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing

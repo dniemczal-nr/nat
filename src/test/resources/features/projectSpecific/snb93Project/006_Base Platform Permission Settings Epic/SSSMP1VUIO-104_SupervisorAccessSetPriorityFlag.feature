@@ -21,7 +21,7 @@ Feature: SSSMP1VUIO-104-Test Supervisors Permission For Priority Flag. Negative 
       | Date From       | 01/05/2009 |
       | Active/Inactive | Active     |
       | Status          | New        |
-    And I filter results by "Type/Sub-Type" column with "<type>" value
+      | Type/Sub-Type | <type> |
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I click button with label: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
     And I click popup field by id: "popup_null__SNB_WLM_AlertDetails_PriorityFlag__SNB_WLM_Priority_Popup"

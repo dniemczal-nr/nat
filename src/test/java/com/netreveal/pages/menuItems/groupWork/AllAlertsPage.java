@@ -452,9 +452,35 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement transactionInstructionIdInput;
 
     public void clickSearch() {
-        if (utils.isElementPresent(searchButton)) {
+        if (!utils.isElementPresent(searchButton)) {
+            return;
+        }
+        searchButton.click();
+        waits.waitForProcessingToFinish(processingTable);
+        final int maxExtraSearches = 2;
+        final long settleMillis = 800L;
+        for (int attempt = 0; attempt < maxExtraSearches && isResultsTableEmpty(); attempt++) {
+            log.info("[clickSearch] Empty result set - re-submitting search (attempt {}/{})",
+                    attempt + 1, maxExtraSearches);
+            try {
+                Thread.sleep(settleMillis);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
             searchButton.click();
             waits.waitForProcessingToFinish(processingTable);
+        }
+    }
+
+    private boolean isResultsTableEmpty() {
+        driver.manage().timeouts().implicitlyWait(0, TimeUnit.SECONDS);
+        try {
+            boolean hasAlertRow = !driver.findElements(By.xpath(
+                    "//table[contains(@id,'AlertsSearchResults')]//td[contains(@class,'ALERT_IDENTIFIER')]//a"))
+                    .isEmpty();
+            return !hasAlertRow;
+        } finally {
+            driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
         }
     }
 

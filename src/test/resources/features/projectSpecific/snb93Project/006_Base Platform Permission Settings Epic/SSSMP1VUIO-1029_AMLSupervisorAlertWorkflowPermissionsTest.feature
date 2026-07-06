@@ -21,7 +21,7 @@ Feature: SSSMP1VUIO-1029-Test AML Supervisor Alert Workflow Permissions
       | field           | value      |
       | Date From       | 01/05/2009 |
       | Active/Inactive | Active     |
-    And I filter results by "Type/Sub-Type" column with "AML" value
+      | Type/Sub-Type | AML |
     And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
@@ -37,7 +37,7 @@ Feature: SSSMP1VUIO-1029-Test AML Supervisor Alert Workflow Permissions
       | field           | value      |
       | Date From       | 01/05/2009 |
       | Active/Inactive | Active     |
-    And I filter results by "Type/Sub-Type" column with "AML" value
+      | Type/Sub-Type | AML |
     And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
@@ -59,7 +59,7 @@ Feature: SSSMP1VUIO-1029-Test AML Supervisor Alert Workflow Permissions
       | field           | value      |
       | Date From       | 01/05/2009 |
       | Active/Inactive | Active     |
-    And I filter results by "Type/Sub-Type" column with "AML" value
+      | Type/Sub-Type | AML |
     And I filter results by "Status" column with "New" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
@@ -86,8 +86,8 @@ Feature: SSSMP1VUIO-1029-Test AML Supervisor Alert Workflow Permissions
       | field           | value      |
       | Date From       | 01/05/2009 |
       | Active/Inactive | Active     |
+      | Type/Sub-Type | <TypeSubType> |
     
-    And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
     And I filter results by "Status" column with "Under Investigation" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
@@ -101,8 +101,8 @@ Feature: SSSMP1VUIO-1029-Test AML Supervisor Alert Workflow Permissions
       | field           | value      |
       | Date From       | 01/05/2009 |
       | Active/Inactive | Active     |
+      | Type/Sub-Type | <TypeSubType> |
     
-    And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
     And I filter results by "Status" column with "Reject Requested" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
@@ -114,8 +114,8 @@ Feature: SSSMP1VUIO-1029-Test AML Supervisor Alert Workflow Permissions
       | field           | value      |
       | Date From       | 01/05/2009 |
       | Active/Inactive | Active     |
+      | Type/Sub-Type | <TypeSubType> |
     
-    And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
     And I filter results by "Status" column with "Release Requested" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing

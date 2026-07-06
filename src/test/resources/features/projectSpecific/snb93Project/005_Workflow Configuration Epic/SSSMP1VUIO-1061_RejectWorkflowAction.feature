@@ -1,11 +1,11 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-1061 -Dheadless=false
 
 
-@snb_apps_93
-@snb_apps_93_1.8.0
-@SSSMP1VUIO-1061
-@snb_apps_93_005
-@DomainSanity
+#@snb_apps_93
+#@snb_apps_93_1.8.0
+#@SSSMP1VUIO-1061
+#@snb_apps_93_005 -> Disabled as this has been refactored to NewToRejected.feature
+#@DomainSanity
 Feature: SSSMP1VUIO-1061 New action Reject: From Reject Requested to Rejected
   
   Background:

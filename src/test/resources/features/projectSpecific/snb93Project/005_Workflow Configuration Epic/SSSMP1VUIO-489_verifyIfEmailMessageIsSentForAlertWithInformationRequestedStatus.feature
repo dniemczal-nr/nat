@@ -5,7 +5,7 @@
 @snb_apps_93
 @SSSMP1VUIO-489
 @snb_apps_93_1.3.0
-@snb_apps_93_005
+#@snb_apps_93_005 - disabled as it has been refactored to EmailWizard.feature
 
 Feature: SSSMP1VUIO-489-Confirm if an email message is sent for alerts with 'Information Requested' status
 

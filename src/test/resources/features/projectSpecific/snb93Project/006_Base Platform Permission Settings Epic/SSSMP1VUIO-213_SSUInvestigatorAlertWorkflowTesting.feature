@@ -24,7 +24,7 @@ Feature: SSSMP1VUIO-213-SSU Investigator Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     #MAKING ASSIGN ACTION ON ALERT
@@ -69,7 +69,7 @@ Feature: SSSMP1VUIO-213-SSU Investigator Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     #Perform initial assign action
@@ -132,7 +132,7 @@ Feature: SSSMP1VUIO-213-SSU Investigator Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | <Status>     |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     #Perform initial assign action

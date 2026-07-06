@@ -24,7 +24,7 @@ Feature: SSSMP1VUIO-1646-Outgoing Coll Investigator Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
     And I see following values in dropdown field
@@ -51,7 +51,7 @@ Feature: SSSMP1VUIO-1646-Outgoing Coll Investigator Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
     And I see following values in dropdown field
@@ -96,7 +96,7 @@ Feature: SSSMP1VUIO-1646-Outgoing Coll Investigator Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     And I select key action type: "Assign"
@@ -125,7 +125,7 @@ Feature: SSSMP1VUIO-1646-Outgoing Coll Investigator Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     And I select key action type: "Assign"
@@ -179,7 +179,7 @@ Feature: SSSMP1VUIO-1646-Outgoing Coll Investigator Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     And I select key action type: "Assign"
@@ -218,7 +218,7 @@ Feature: SSSMP1VUIO-1646-Outgoing Coll Investigator Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     And I select key action type: "Assign"
@@ -278,7 +278,7 @@ Feature: SSSMP1VUIO-1646-Outgoing Coll Investigator Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     And I select key action type: "Assign"
@@ -306,7 +306,7 @@ Feature: SSSMP1VUIO-1646-Outgoing Coll Investigator Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Assign"
     And I see following values in dropdown field
