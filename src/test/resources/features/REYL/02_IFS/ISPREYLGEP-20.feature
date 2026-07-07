@@ -509,7 +509,7 @@ Feature: Customers meeting details validation in CUSTOMERS and REYL_CUSTOMER_INF
 
   @TC-039
   Scenario Outline: Verify that the unwanted customer is not in the database
-    Given The "<customer_id>" is not present in Customers table
+    Given The "<customer_id>" is not present in Customers table ESCAPE
 
     Examples:
       | customer_id |
