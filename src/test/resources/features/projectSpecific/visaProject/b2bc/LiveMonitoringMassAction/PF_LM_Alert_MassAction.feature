@@ -52,7 +52,7 @@ Feature: Verify Payment Fraud Live Monitoring Alert workflow with Mass Actions
       | VSAML-1690 | RFI Raised       | Under Compliance Review | B2BC         | FRAUD - PAYMENT | Under Compliance Review Mass | Compliance Review needed | Test Comment | true                 |
 
 
-  @Outline_PfLmMass2
+  @Outline_PfLmMass2 @tt1
   Scenario Outline: <Jira Id> Verify Payment Fraud Live Monitoring alert workflow mass action from "<From Status>" to "<To Status>"
     When I navigate and attach document to alerts for mass action on payment fraud if document attach is required "<Is Document Required>"
     And I change search view to "Generic" on All Alerts Page
