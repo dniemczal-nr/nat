@@ -113,21 +113,18 @@ public class Waits extends BasePage<Waits> {
 
     public void waitForProcessingToFinish(WebElement processingField) {
         try {
-            waitForElementVisibility(processingField, 10);
+            waitForElementVisibility(processingField, PROCESSING_APPEAR_TIMEOUT);
+        } catch (Exception ignored) {
+            return;
+        }
+        try {
             waitForElementInvisibility(processingField);
         } catch (Exception ignored) {
         }
     }
 
-    /**
-     * Optimized version of waitForProcessingToFinish that checks quickly if processing indicator appears.
-     * If indicator doesn't appear within shortTimeout, assumes processing already completed.
-     * This prevents wasting 10 seconds when table loads quickly.
-     *
-     * @param processingField the processing indicator element
-     * @param shortTimeout quick check timeout in seconds (recommended: 0.5-1s)
-     * @param longTimeout max wait for processing to finish in seconds (recommended: 10-30s)
-     */
+    private static final int PROCESSING_APPEAR_TIMEOUT = 2;
+
     public void waitForProcessingToFinishOptimized(WebElement processingField, int shortTimeout, int longTimeout) {
         long startTime = System.currentTimeMillis();
         try {

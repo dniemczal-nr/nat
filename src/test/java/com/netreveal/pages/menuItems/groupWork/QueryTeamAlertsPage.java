@@ -873,9 +873,6 @@ public class QueryTeamAlertsPage extends CommonNetRevealPage<QueryTeamAlertsPage
                 System.out.println("DEBUG: Waiting for filter to apply...");
                 waits.waitForProcessingToFinish(processingTable);
 
-                System.out.println("DEBUG: Waiting for table processing...");
-                waits.waitForProcessingToFinish(processingTable);
-
                 System.out.println("✅ Successfully inserted and filtered for transaction ID on attempt " + attempt);
                 System.out.println("Remembered Message ID: " + txnId);
                 return; // Success - exit method
