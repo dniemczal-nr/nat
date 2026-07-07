@@ -4083,7 +4083,7 @@ public class GroupWorkStepDefs {
     @And("I click a alert on allalert page")
     public void iClickAAlertOnAllalertPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.clickOnAlert();
+        allAlertsPage.clickOnAlertOnAllAlertPage();
     }
 
     @And("I click on {string} on alert details page")
