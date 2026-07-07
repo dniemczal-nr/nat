@@ -23,7 +23,7 @@ Feature: SSSMP1VUIO-1650 Legal Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
  #2 Perform initial assign action for the alert
@@ -54,14 +54,6 @@ Feature: SSSMP1VUIO-1650 Legal Supervisor Alert Workflow permissions
       | Legal  | Request Release | Release Requested | Legal Supervisor Group | SARIE      |
       | Legal  | Request Reject  | Reject Requested  | Legal Supervisor Group | QuickPay   |
       | Legal  | Request Release | Release Requested | Legal Supervisor Group | QuickPay   |
-      | Legal  | Request Reject  | Reject Requested  | Legal Supervisor Group | SarieMX    |
-      | Legal  | Request Release | Release Requested | Legal Supervisor Group | SarieMX    |
-      | Legal  | Request Reject  | Reject Requested  | Legal Supervisor Group | SWIFT      |
-      | Legal  | Request Release | Release Requested | Legal Supervisor Group | SWIFT      |
-      | Legal  | Request Reject  | Reject Requested  | Legal Supervisor Group | SARIE      |
-      | Legal  | Request Release | Release Requested | Legal Supervisor Group | SARIE      |
-      | Legal  | Request Reject  | Reject Requested  | Legal Supervisor Group | QuickPay   |
-      | Legal  | Request Release | Release Requested | Legal Supervisor Group | QuickPay   |
   
   
   Scenario Outline: Preparing Information Requested alerts
@@ -75,7 +67,7 @@ Feature: SSSMP1VUIO-1650 Legal Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
  #2 Perform initial assign action for the alert
@@ -100,14 +92,6 @@ Feature: SSSMP1VUIO-1650 Legal Supervisor Alert Workflow permissions
       | Legal  | Request Information | Information Requested | Query Team Group | SWIFT      |
       | Legal  | Request Information | Information Requested | Query Team Group | SARIE      |
       | Legal  | Request Information | Information Requested | Query Team Group | QuickPay   |
-      | Legal  | Request Information | Information Requested | Query Team Group | SarieMX    |
-      | Legal  | Request Information | Information Requested | Query Team Group | SWIFT      |
-      | Legal  | Request Information | Information Requested | Query Team Group | SARIE      |
-      | Legal  | Request Information | Information Requested | Query Team Group | QuickPay   |
-      | Legal  | Request Information | Information Requested | Query Team Group | SarieMX    |
-      | Legal  | Request Information | Information Requested | Query Team Group | SWIFT      |
-      | Legal  | Request Information | Information Requested | Query Team Group | SARIE      |
-      | Legal  | Request Information | Information Requested | Query Team Group | QuickPay   |
   
   
   Scenario Outline: Preparing No Response alert
@@ -120,7 +104,7 @@ Feature: SSSMP1VUIO-1650 Legal Supervisor Alert Workflow permissions
       | Active/Inactive | Active                |
       | Status          | Information Requested |
       | Data Source     | <DataSource>          |
-    And I filter results by "Type/Sub-Type" column with "AML" value
+      | Type/Sub-Type | AML |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     And I select key action type: "No Response"
@@ -150,7 +134,7 @@ Feature: SSSMP1VUIO-1650 Legal Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
  #2 Checking Assign action on the New alert
@@ -196,7 +180,7 @@ Feature: SSSMP1VUIO-1650 Legal Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | <Status>     |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     And I assert that Key Action "Assign" is present on Alert Details Page
@@ -233,7 +217,7 @@ Feature: SSSMP1VUIO-1650 Legal Supervisor Alert Workflow permissions
       | Active/Inactive | Active                |
       | Status          | Information Requested |
       | Data Source     | <DataSource>          |
-    And I filter results by "Type/Sub-Type" column with "AML" value
+      | Type/Sub-Type | AML |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     And I assert that Key Action "Assign" is present on Alert Details Page
@@ -249,7 +233,7 @@ Feature: SSSMP1VUIO-1650 Legal Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | No Response  |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "AML" value
+      | Type/Sub-Type | AML |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     And I assert that Key Action "Assign" is present on Alert Details Page
@@ -278,7 +262,7 @@ Feature: SSSMP1VUIO-1650 Legal Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | <Status>     |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Reject"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
@@ -308,7 +292,7 @@ Feature: SSSMP1VUIO-1650 Legal Supervisor Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+      | Type/Sub-Type | <Domain> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     And I select key action type: "Assign"

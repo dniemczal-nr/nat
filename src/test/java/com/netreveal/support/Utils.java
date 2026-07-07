@@ -10,6 +10,7 @@ import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.interactions.MoveTargetOutOfBoundsException;
 import org.openqa.selenium.remote.LocalFileDetector;
 import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.FindBy;
@@ -402,6 +403,18 @@ public class Utils extends BasePage<Utils> {
         waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor));
     }
 
+    private void revealSubMenu(WebElement menuItem) {
+        ((JavascriptExecutor) driver).executeScript(
+                "var el = arguments[0];"
+                        + "if (el.classList) { el.classList.add('hover'); }"
+                        + "['pointerover','mouseover','mouseenter','mousemove'].forEach(function(type){"
+                        + "  try {"
+                        + "    el.dispatchEvent(new MouseEvent(type, {bubbles:true, cancelable:true, view:window}));"
+                        + "  } catch (e) {}"
+                        + "});",
+                menuItem);
+    }
+
     private String menuLevelPredicate(String label, boolean firstLevel) {
         String prefix = firstLevel
                 ? "/li"
@@ -432,7 +445,12 @@ public class Utils extends BasePage<Utils> {
                 WebElement levelElement = new WebDriverWait(driver, 10)
                         .until(ExpectedConditions.presenceOfElementLocated(By.xpath(levelXpath)));
                 ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", levelElement);
-                actions.moveToElement(levelElement).perform();
+                revealSubMenu(levelElement);
+                try {
+                    actions.moveToElement(levelElement).perform();
+                } catch (MoveTargetOutOfBoundsException | ElementNotInteractableException | JavascriptException ignored) {
+                    logger.debug("Native hover on '{}' skipped (element not yet interactable)", menuPath.get(i));
+                }
                 waits.waitForMilliseconds(200);
             }
 

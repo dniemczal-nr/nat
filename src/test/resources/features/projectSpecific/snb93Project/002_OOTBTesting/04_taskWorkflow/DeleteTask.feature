@@ -1,12 +1,18 @@
+# DISABLED / REFACTORED:
+# All tags below are commented out so this feature is NOT executed by any job.
+# Its scenarios are now covered by:
+#   04_taskWorkflow/TaskWorkflow.feature  (Feature: "OOTB - Tasks - Full Task Workflow ...")
+# Kept for reference/history only.
+
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@Permission-OOTB -Dheadless=false
 
 
 
-@snb_apps_93
-@Permission-OOTB
-@snb_apps_93_2.04.0
+#@snb_apps_93
+#@Permission-OOTB
+#@snb_apps_93_2.04.0
 #moving to 003 for time saving
-@snb_apps_93_003
+#@snb_apps_93_003
 
 Feature:  Permissions - 175 - Tasks - Delete Task
 
@@ -60,3 +66,4 @@ Feature:  Permissions - 175 - Tasks - Delete Task
       | prescreening_supervisor    |
       | fraud_investigator         |
       | fraud_supervisor           |
+

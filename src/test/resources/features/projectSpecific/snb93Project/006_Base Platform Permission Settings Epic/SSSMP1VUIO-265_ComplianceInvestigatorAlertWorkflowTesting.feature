@@ -192,7 +192,7 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
       | Active/Inactive | Active       |
       | Status          | New          |
       | Data Source     | <DataSource> |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+      | Type/Sub-Type | Payment Operations |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     #Execute Assign action
