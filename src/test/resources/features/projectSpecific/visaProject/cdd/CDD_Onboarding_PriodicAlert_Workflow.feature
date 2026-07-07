@@ -1,4 +1,4 @@
-@Positive_Scenario @Visa_Regression @CDD_PERIODIC_REVIEW_ALERT_WORKFLOW @WFA_SINGLE @Visa_Workflows
+@Positive_Scenario @Visa_Regression @CDD_PERIODIC_REVIEW_ALERT_WORKFLOW @WFA_SINGLE @Visa_Workflows @122
 Feature: Verify CDD Periodic Review alert workflow
 
   Background:
@@ -10,7 +10,7 @@ Feature: Verify CDD Periodic Review alert workflow
     And I perform the different workflow action on cdd alert details page for the following status transition:
       | fromStatus | toStatus         | commentReasonRequired |
       | Ready      | VGSI AMLQ Review | false                 |
-    And I update the customer onboarding PDF file
+    And I update the customer onboarding PDF file with pdf "testFiles/onboarding/VBC_AMLQ_GoodPDF_Editable.pdf"
     And I perform the pdf upload action on cdd alert details page for the following status transition:
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -26,7 +26,7 @@ Feature: Verify CDD Periodic Review alert workflow
       | Onboarding Review in Progress   | Pending Approval              | false                 |
       | Pending Approval                | Closed                        | true                  |
 
-  @Outline_Cdd_CreateCDDOnboarding_PeriodicReview_Alert @122
+  @Outline_Cdd_CreateCDDOnboarding_PeriodicReview_Alert
   Scenario: Verify CDD-Periodic review alert is create for jira id VSAML-4594,VSAML-4599,VSAML-4601,VSAML-4617
     When I click on CustomerId link on Alert Details Page
     And I changed next review date to current date to create periodic review alert on Customer Details Page

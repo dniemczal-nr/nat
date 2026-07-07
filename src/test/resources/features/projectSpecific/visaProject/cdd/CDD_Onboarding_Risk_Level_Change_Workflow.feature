@@ -1,4 +1,4 @@
-@Positive_Scenario @Visa_Regression @CDD_PERIODIC_REVIEW_ALERT_WORKFLOW @WFA_SINGLE @Visa_Workflows
+@Positive_Scenario @Visa_Regression @CDD_PERIODIC_REVIEW_ALERT_WORKFLOW @WFA_SINGLE @Visa_Workflows @122
 Feature: Verify CDD Risk Level Change alert workflow
 
   Background:
@@ -10,7 +10,7 @@ Feature: Verify CDD Risk Level Change alert workflow
     And I perform the different workflow action on cdd alert details page for the following status transition:
       | fromStatus | toStatus         | commentReasonRequired |
       | Ready      | VGSI AMLQ Review | false                 |
-    And I update the customer onboarding PDF file
+    And I update the customer onboarding PDF file with pdf "testFiles/onboarding/VBC_AMLQ_GoodPDF_Editable.pdf"
     And I perform the pdf upload action on cdd alert details page for the following status transition:
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
