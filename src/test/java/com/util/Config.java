@@ -112,8 +112,12 @@ public class Config {
         return sRestApiUrlToGetToken;
     }
 
-    public static String getRestApiUrlToGetIspToken() {
-        return sRestApiUrlToGetIspToken;
+    public static String getRestApiUrlToGetJsonToken() {
+        String host = getProperty(sApplicationHostName);
+        String url = "https://" + host + ":" + getAppPort()
+                + JsonTokenPath;
+        System.out.println("JSON Token URL: " + url);
+        return url;
     }
 
     public static String getRestApiUrlToProcessRtMessage() {
@@ -121,7 +125,11 @@ public class Config {
     }
 
     public static String getRestApiUrlToProcessJsonRtMessage() {
-        return sRestApiUrlToProcessJsonRtMessage;
+        String host = getProperty(sRtLbServerHost);
+        String url = "http://" + host + ":" + sDefaultRtPort
+                + ProcessJsonMessagePath;
+        System.out.println("Process JSON RT Message URL: " + url);
+        return url;
     }
 
     public static String getAppPort() {

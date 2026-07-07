@@ -10,7 +10,7 @@ Feature: 01 Background - 07 - Send ISP JSON messages and validate processing res
 
   Scenario Outline: Send multiple ISP JSON messages from different files
 
-    When I send ISP JSON messages from file "<filename>"
+    When I send JSON messages from file "<filename>"
     Then responses should have status 200
     And responses should have code HIT
     And responses should have valid trxId

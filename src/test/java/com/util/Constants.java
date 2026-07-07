@@ -10,6 +10,7 @@ public class Constants {
     public static final String sAppHostname = "ui-lb.qa3.ispfb.fs.caws.local";
     public static final String sDefaultTestEnvironment = "qa3";
     public static final String sDefaultAppPort = "24200";
+    public static final String sDefaultRtPort= "8080";
     public static final String appsLoginURL = "/netreveal/login.do";
     public static final String appsLogoutURL = "/netreveal/logout.do";
 
@@ -21,17 +22,13 @@ public class Constants {
 
     public static final String sRestApiLoginName = "restApiLoginName";
     public static final String sRestApiPassword = "restApiPassword";
-    public static final String sRestApiEnvironment = "qa3";
+    public static final String sRestApiEnvironment = System.getProperty("application.environment", "qa3").toLowerCase();
     public static final String sRestApiUrlToGetToken = "http://rt." + sRestApiEnvironment
             + ".zurich.fs.caws.local:8080/netreveal/rest-external/oauth/token?grant_type=client_credentials";
-    public static final String sRestApiUrlToGetIspToken =
-            "https://ui-lb." + sRestApiEnvironment + ".ispwlm.fs.caws.local:24200/netreveal/rest-external/oauth/token?grant_type=client_credentials";
+    public static final String JsonTokenPath = "/netreveal/rest-external/oauth/token?grant_type=client_credentials";
     public static final String sRestApiUrlToProcessRtMessage = "http://rt." + sRestApiEnvironment
             + ".zurich.fs.caws.local:8080/netreveal/rest-external/eim-services/v1.0.0/servicesmanager/processMessage";
-    public static final String sRestApiUrlToProcessJsonRtMessage =
-            "http://rt-lb." + sRestApiEnvironment + ".ispwlm.fs.caws.local:8080/netreveal/rest-external/eim-services/v1.0.0/servicesmanager/processMessage";
-
-
+    public static final String ProcessJsonMessagePath = "/netreveal/rest-external/eim-services/v1.0.0/servicesmanager/processMessage";
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";
     public static final String sSVNMessageDirectory = "svnMessageDirectory";

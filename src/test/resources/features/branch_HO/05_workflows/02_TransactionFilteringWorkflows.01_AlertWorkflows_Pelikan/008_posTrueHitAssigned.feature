@@ -8,7 +8,7 @@ Feature: 05 TF Alert HO Workflows - 008 - Possible true hit on assigned TF alert
   Background:
     Given I open NetReveal Environment
 
-  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_smoke
+  @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_smoke
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full
   @ISPT3_branch_HO_05_workflows_02_TFWorkflows_01_AlertWorkflows_Pelikan_full_01
   Scenario: Testing Possible true hit on assigned alert as admin (permissionless)
