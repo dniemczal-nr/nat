@@ -4,7 +4,7 @@ Feature: Verify cdd onboarding alert workflow
   Background:
     Given I open NetReveal Environment
 
-  @Outline_Cdd_A
+  @Outline_Cdd_A @123
   Scenario: Verify CDD onboarding alert workflow for Jira cases VSAML-4448, VSAML-4451, and VSAML-4452 using additional data table test cases
     When I log into NetReveal as "test_b2bc_cdd_m_02"
     And I am on Main Menu
@@ -15,7 +15,7 @@ Feature: Verify cdd onboarding alert workflow
       | Ready                         | VGSI AMLQ Review              | false                 | VSAML-4444 |
       | VGSI AMLQ Review              | VGSI AMLQ Pending with Client | false                 | VSAML-4445 |
       | VGSI AMLQ Pending with Client | VGSI AMLQ Review              | false                 | VSAML-4446 |
-    And I update the customer onboarding PDF file with pdf "testFiles/onboarding/VBC_AMLQ_GoodPDF_Editable.pdf"
+    And I update the customer onboarding PDF file with pdf "VBC_AMLQ_GoodPDF_Editable.pdf"
     And I perform the pdf upload action on cdd alert details page for the following status transition:
     And I logout
     When I log into NetReveal as "test_b2bc_cdd_m_02"
@@ -68,7 +68,7 @@ Feature: Verify cdd onboarding alert workflow
       | fromStatus       | toStatus                      | commentReasonRequired | jiraId     |
       | Ready            | VGSI AMLQ Review              | false                 | VSAML-4444 |
       | VGSI AMLQ Review | VGSI AMLQ Pending with Client | false                 | VSAML-4445 |
-    And I update the customer onboarding PDF file with pdf "testFiles/onboarding/VBC_AMLQ_GoodPDF_Editable.pdf"
+    And I update the customer onboarding PDF file with pdf "VBC_AMLQ_GoodPDF_Editable.pdf"
     And I perform the pdf upload action on cdd alert details page for the following status transition:
     And I logout
     When I log into NetReveal as "test_b2bc_cdd_m_02"
@@ -112,7 +112,7 @@ Feature: Verify cdd onboarding alert workflow
     And I perform the different workflow action on cdd alert details page for the following status transition:
       | fromStatus | toStatus         | commentReasonRequired | jiraId     |
       | Ready      | VGSI AMLQ Review | false                 | VSAML-4444 |
-    And I update the customer onboarding PDF file with pdf "testFiles/onboarding/VBC_AMLQ_GoodPDF_Editable.pdf"
+    And I update the customer onboarding PDF file with pdf "VBC_AMLQ_GoodPDF_Editable.pdf"
     And I perform the pdf upload action on cdd alert details page for the following status transition:
     And I logout
     When I log into NetReveal as "test_b2bc_cdd_m_02"
@@ -155,7 +155,7 @@ Feature: Verify cdd onboarding alert workflow
     And I perform the different workflow action on cdd alert details page for the following status transition:
       | fromStatus | toStatus         | commentReasonRequired | jiraId     |
       | Ready      | VGSI AMLQ Review | false                 | VSAML-4444 |
-    And I update the customer onboarding PDF file with pdf "testFiles/onboarding/VBC_AMLQ_GoodPDF_Editable.pdf"
+    And I update the customer onboarding PDF file with pdf "VBC_AMLQ_GoodPDF_Editable.pdf"
     And I perform the pdf upload action on cdd alert details page for the following status transition:
     And I logout
     When I log into NetReveal as "test_b2bc_cdd_a_02"

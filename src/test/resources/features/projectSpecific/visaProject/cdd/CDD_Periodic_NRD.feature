@@ -10,7 +10,7 @@ Feature: Verify CDD Periodic Review alert next review date
     And I perform the different workflow action on cdd alert details page for the following status transition:
       | fromStatus | toStatus         | commentReasonRequired |
       | Ready      | VGSI AMLQ Review | false                 |
-    And I update the customer onboarding PDF file with pdf "testFiles/onboarding/VBC_AMLQ_GoodPDF_Editable.pdf"
+    And I update the customer onboarding PDF file with pdf "VBC_AMLQ_GoodPDF_Editable.pdf"
     And I perform the pdf upload action on cdd alert details page for the following status transition:
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
