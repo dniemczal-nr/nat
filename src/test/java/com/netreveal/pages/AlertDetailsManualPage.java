@@ -4110,6 +4110,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             throw new RuntimeException("Failed preparing upload files", e);
         }
     }
+
     // Simplified DOM-only error search (no iframe/shadow DOM traversal)
     private boolean findErrorMessageInDom(String fragmentLower, int timeoutSeconds) {
         By errorBy = By.xpath(
