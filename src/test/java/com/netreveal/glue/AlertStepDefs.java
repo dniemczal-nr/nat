@@ -21,6 +21,7 @@ import io.cucumber.java.en.When;
 import org.apache.logging.log4j.*;
 import org.testng.asserts.SoftAssert;
 
+import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.time.ZonedDateTime;
 import java.time.ZoneId;
@@ -736,6 +737,8 @@ public class AlertStepDefs {
         String uniqueBivValue = DateUtil.getCurrentDateAndTime();
         String path = pdfEditor.copyAndEditBusinessIDInPDF(inputPdfPath, uniqueBivValue);
         ScenarioDataContainer.getInstance().putValue("pdfPath", path);
+        String fileName = Paths.get(path).getFileName().toString();
+        ScenarioDataContainer.getInstance().putValue("pdfFileName", fileName);
     }
 
     @When("^I select reason as \"(.*)\" if empty, fill the comment if mandatory and click on save button$")
