@@ -3789,11 +3789,11 @@ public class GroupWorkStepDefs {
         searchCasePage.selectTheFirstAvailableCase();
     }
 
-    @When("^I change \"(.*)\" alerts from status \"Ready\" to status \"Activity Appears to be Unusual\" if pre-requisite is \"(.*)\" and logged in user \"(.*)\"$")
-    public void iChangeAlertStatusFromReadyToSarRequired(String noOfAlerts, Boolean preReq, String loggedInUser) {
+    @When("^I change \"(.*)\" alerts from status \"Ready\" to status \"Activity Appears to be Unusual\" if pre-requisite is \"(.*)\" and logged in user \"(.*)\" for \"(.*)\" alert source$")
+    public void iChangeAlertStatusFromReadyToSarRequired(String noOfAlerts, Boolean preReq, String loggedInUser, String alertSource) {
         if (preReq) {
             for (int i = 0; i < Integer.parseInt(noOfAlerts); i++) {
-                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->2nd Level Review->Activity Appears to be Unusual", loggedInUser, "MANUAL");
+                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->2nd Level Review->Activity Appears to be Unusual", loggedInUser, alertSource);
             }
         }
     }
@@ -3825,7 +3825,7 @@ public class GroupWorkStepDefs {
     public void iChangeAlertStatusFromReadyToNotUnusual(String noOfAlerts, Boolean preReq, String loggedInUser) {
         if (preReq) {
             for (int i = 0; i < Integer.parseInt(noOfAlerts); i++) {
-                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be Not Unusual", loggedInUser, "MANUAL");
+                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be NOT Unusual", loggedInUser, "SM");
             }
         }
     }
@@ -3838,7 +3838,7 @@ public class GroupWorkStepDefs {
             stepDefs.iLogIntoNetRevealAs("test_b2bc_aml_m_01");
             stepDefs.iAmOnMainMenu();
             stepDefs.iOpenMenuItem("Group Work->All Alerts");
-            iFilterB2bcAmlSmAlerts("MANUAL");
+            iFilterB2bcAmlSmAlerts(alertSource);
         }
         Utils utils = new Utils();
         utils.filterResultsByColumnAndValue("Status", "Ready");
@@ -3866,7 +3866,7 @@ public class GroupWorkStepDefs {
             stepDefs.iLogIntoNetRevealAs(loggedInUser);
             stepDefs.iAmOnMainMenu();
             stepDefs.iOpenMenuItem("Group Work->All Alerts");
-            iFilterB2bcAmlSmAlerts("MANUAL");
+            iFilterB2bcAmlSmAlerts(alertSource);
         }
         allAlertsPage.clearFiltersFromMatchingAlertsTable();
     }
@@ -3889,7 +3889,7 @@ public class GroupWorkStepDefs {
             Utils utils = new Utils();
             allAlertsPage.clearFiltersFromMatchingAlertsTable();
             utils.filterResultsByColumnAndValue("Alert Identifier", alertId);
-            allAlertsPage.validateSpecificAlertIdStatus("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'STATUS') and contains(text(),'" + status + "')]");
+            allAlertsPage.validateSpecificAlertIdStatus(alertId, status);
             allAlertsPage.validateSpecificAlertIdFieldInTable("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'CLOSED_BY') and contains(text(),'" + closedBy + "')]");
             allAlertsPage.validateSpecificAlertIdFieldInTable("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'CLOSING_COMMENT') and contains(text(),'" + closingComment + "')]");
             allAlertsPage.iValidateClosedOnTimestampInGMTOnAllAlerts("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'CLOSED_ON')]");
@@ -3960,10 +3960,10 @@ public class GroupWorkStepDefs {
             Utils utils = new Utils();
             allAlertsPage.clearFiltersFromMatchingAlertsTable();
             utils.filterResultsByColumnAndValue("Alert Identifier", alertId);
-            allAlertsPage.validateSpecificAlertIdStatus("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'STATUS') and contains(text(),'" + status + "')]");
+            allAlertsPage.validateSpecificAlertIdStatus(alertId, status);
             allAlertsPage.validateSpecificAlertIdFieldInTable("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'ASSIGNED_TO') and ./span[contains(text(),'" + assignedTo + "')]]");
-            allAlertsPage.iValidateMatchingAlertsFieldIsEmptyForAlert("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'CLOSED_ON')]");
-            allAlertsPage.iValidateMatchingAlertsFieldIsEmptyForAlert("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'CLOSED_BY')]");
+            allAlertsPage.iValidateMatchingAlertsFieldIsEmptyForAlert(alertId, "CLOSED_ON");
+            allAlertsPage.iValidateMatchingAlertsFieldIsEmptyForAlert(alertId, "CLOSED_BY");
             allAlertsPage.clearFiltersFromMatchingAlertsTable();
         }
     }
