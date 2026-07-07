@@ -546,7 +546,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//div[contains(@class, 'collapsibleButtons')]//a[contains(@id, 'WLM')])[1]")
     private WebElement anyWlmAlertKeyActionButton;
 
-    @FindBy(xpath = "(//div[contains(@class, 'collapsibleButtons')]//a[contains(@id, 'CDD') and not(@title)]")
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//a[contains(@id, 'CDD') and not(@title)]")
     private WebElement anyCddAlertKeyActionButton;
 
     @FindBy(xpath = "(//div[contains(@class, 'collapsibleButtons')]//a[contains(@id, 'AML')])[1]")
