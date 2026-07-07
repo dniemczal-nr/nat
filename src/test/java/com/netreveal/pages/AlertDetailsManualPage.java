@@ -3,6 +3,7 @@ package com.netreveal.pages;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.Utils;
 import com.util.Config;
+import com.util.PdfBusinessIdEditior;
 import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.interactions.Actions;
@@ -545,7 +546,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//div[contains(@class, 'collapsibleButtons')]//a[contains(@id, 'WLM')])[1]")
     private WebElement anyWlmAlertKeyActionButton;
 
-    @FindBy(xpath = "(//div[contains(@class, 'collapsibleButtons')]//a[contains(@id, 'CDD')])[2]")
+    @FindBy(xpath = "(//div[contains(@class, 'collapsibleButtons')]//a[contains(@id, 'CDD') and not(@title)]")
     private WebElement anyCddAlertKeyActionButton;
 
     @FindBy(xpath = "(//div[contains(@class, 'collapsibleButtons')]//a[contains(@id, 'AML')])[1]")
@@ -1110,10 +1111,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     private final By multipleFileUploadErrorMsgBy = By.xpath("//*[contains(translate(normalize-space(.),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'you cannot upload more than')]");
 
-    @FindBy(xpath = "//div[contains(@id,'drag')]//input[@class='ab-file-upload-multiple']")
-    private WebElement uploadFileEle;
     @FindBy(xpath = "//span[contains(@class,'CaseName') and contains(@class,'Right')]/a")
     private WebElement caseName;
+
+    private final By dragAreaBy = By.xpath("//div[contains(@id,'drag')]//input[@class='ab-file-upload-multiple']");
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
@@ -4048,14 +4049,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     * validation error is shown. The presence of the validation error message is treated as SUCCESS
     */
     public void performSingleFileUploadAndAttemptSecond(String firstFilePath, String secondFilePath) {
-        final By dragAreaBy = By.xpath("//div[contains(@id,'drag')]//input[@class='ab-file-upload-multiple']");
+
         final By fileListItem = By.cssSelector("ul.ab-drop-field-file-list.selectedFileList li");
         final String errorFragment = "you cannot upload more than";
         final int waitSeconds = 8;
+        PdfBusinessIdEditior pdfEditor = new PdfBusinessIdEditior();
 
         try {
             // prepare local copy for first file (ensure predictable path for remote drivers)
-            String firstLocal = prepareUploadFile(firstFilePath);
+            String firstLocal = pdfEditor.prepareUploadFile(firstFilePath);
 
             // set file detector for remote sessions (existing pattern in repo)
             if (driver instanceof org.openqa.selenium.remote.RemoteWebDriver
@@ -4075,7 +4077,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                     "After first upload expected 1 file in list, but found " + itemsAfterFirst.size());
 
             // prepare local copy for second file and attempt upload
-            String secondLocal = prepareUploadFile(secondFilePath);
+            String secondLocal = pdfEditor.prepareUploadFile(secondFilePath);
             input = driver.findElement(dragAreaBy);
             input.sendKeys(secondLocal);
 
@@ -4090,7 +4092,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 // SUCCESS: Validation error appeared (upload logic is working correctly)
                 // The presence of the error message indicates the system properly rejected the second upload
                 List<WebElement> itemsAfterError = driver.findElements(fileListItem);
-                System.out.println("✓ Validation passed: Error message '" + errorFragment
+                logger.info("✓ Validation passed: Error message '" + errorFragment
                         + "' displayed for multiple file upload. File count after error: " + itemsAfterError.size());
                 // Note: We accept the validation as success even if file count temporarily shows 2
                 // because error display and DOM updates are asynchronous operations.
@@ -4108,17 +4110,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             throw new RuntimeException("Failed preparing upload files", e);
         }
     }
-
-    // Prepare a local copy of the source file in artifacts/selenium-upload and return canonical path
-    private String prepareUploadFile(String sourcePath) throws IOException {
-        Path uploadDir = Paths.get(System.getProperty("user.dir"), "artifacts", "selenium-upload");
-        Files.createDirectories(uploadDir);
-        Path source = Paths.get(sourcePath).toAbsolutePath().normalize();
-        Path localCopy = uploadDir.resolve(source.getFileName());
-        Files.copy(source, localCopy, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-        return localCopy.toFile().getCanonicalPath();
-    }
-
     // Simplified DOM-only error search (no iframe/shadow DOM traversal)
     private boolean findErrorMessageInDom(String fragmentLower, int timeoutSeconds) {
         By errorBy = By.xpath(
