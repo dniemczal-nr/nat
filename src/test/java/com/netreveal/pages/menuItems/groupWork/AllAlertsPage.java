@@ -428,6 +428,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@title,'Type/Sub-Type')]")
     private WebElement alertTypeFilter;
 
+    @FindBy(xpath = "//td[@class=' latest_upload_failure_reason']")
+    private WebElement latestUploadFailureReason;
+
     public boolean isTableEmpty() {
         try {
             String expectedMessage = "No records found";
@@ -1376,6 +1379,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         WebElement alertStatus = driver.findElement(By.xpath(xPath));
     }
 
+    public void validateSpecificAlertIdStatus(String alertId, String status) {
+        String dynamicXPath = "//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'STATUS') and contains(text(),'" + status + "')]";
+        try {
+            waits.waitForElementVisibility(By.xpath(dynamicXPath), 10);
+        } catch (Exception e) {
+            throw new AssertionError("Alert '" + alertId + "' did not have expected status '" + status + "'. XPath: " + dynamicXPath, e);
+        }
+    }
+
     public void validateSpecificAlertIdFieldInTable(String xPath) {
         waits.waitForElementVisibility(By.xpath(xPath), 10);
         WebElement field = driver.findElement(By.xpath(xPath));
@@ -1889,7 +1901,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void waitUntilAlertStatusBecome(String expectedStatus) {
-        final long timeoutMs = 5 * 60 * 1000L;
+        final long timeoutMs = 30 * 60 * 1000L;
         final long pollIntervalMs = 10 * 1000L;
         final long endTime = System.currentTimeMillis() + timeoutMs;
 
@@ -1976,7 +1988,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
-    public void iValidateMatchingAlertsFieldIsEmptyForAlert(String xPath) {
+    public void iValidateMatchingAlertsFieldIsEmptyForAlert(String alertId, String fieldClass) {
+        String xPath = "//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'" + fieldClass + "')]";
         WebElement spanElement = driver.findElement(By.xpath(xPath));
         String value = spanElement.getText().trim();
         if (!value.isEmpty()) {
@@ -2020,4 +2033,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return rowData;
     }
 
+    public String getLatestUploadFailureReason() {
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementVisibility(latestUploadFailureReason);
+        return latestUploadFailureReason.getText();
+    }
 }

@@ -730,16 +730,15 @@ public class AlertStepDefs {
         }
     }
 
-    @When("I update the customer onboarding PDF file")
-    public void iUploadCustomerPDFFile() {
+    @When("I update the customer onboarding PDF file with pdf {string}")
+    public void iUploadCustomerPDFFile(String pdfFileName) {
         PdfBusinessIdEditior pdfEditor = new PdfBusinessIdEditior();
-        String inputPdfPath = "testFiles/onboarding/VBC_AMLQ_GoodPDF_Editable.pdf";
+        String inputPdfPath = "testFiles/onboarding/" + pdfFileName;
         String uniqueBivValue = DateUtil.getCurrentDateAndTime();
         String path = pdfEditor.copyAndEditBusinessIDInPDF(inputPdfPath, uniqueBivValue);
         ScenarioDataContainer.getInstance().putValue("pdfPath", path);
-        String fileName = Paths.get(path).getFileName().toString();
-        ScenarioDataContainer.getInstance().putValue("pdfFileName", fileName);
-    }
+        ScenarioDataContainer.getInstance().putValue("pdfFileName", pdfFileName);
+     }
 
     @When("^I select reason as \"(.*)\" if empty, fill the comment if mandatory and click on save button$")
     public void iSelectReasonIfEmptyFillTheCommentIfMandatoryAndClickOnSaveButton(String reason) {
