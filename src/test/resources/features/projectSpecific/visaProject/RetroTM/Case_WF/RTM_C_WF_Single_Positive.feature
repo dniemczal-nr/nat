@@ -92,12 +92,12 @@ Feature: Verify single action case workflow for Retro TM
   Scenario Outline: <Jira Id> Verify Retro Transaction Monitoring case workflow action "<keyAction>" from status "<fromStatus>" to status "<toStatus>"
     Given I log into NetReveal as "<user>"
     And I create a manual case for RTM if "<isCaseCreationReqd>"
-      | field             | value                         |
-      | Case Name Prefix  | ManualCase                    |
-      | Type/Sub-Type     | <typeSubType>                 |
-      | Organization Unit | <organizationUnit>            |
-      | Risk              | <risk>                        |
-      | Case Reason       | Further Investigation on Case |
+      | field             | value              |
+      | Case Name Prefix  | ManualCase         |
+      | Type/Sub-Type     | <typeSubType>      |
+      | Organization Unit | <organizationUnit> |
+      | Risk              | <risk>             |
+      | Case Reason       | Case created       |
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all cases created today
@@ -118,9 +118,9 @@ Feature: Verify single action case workflow for Retro TM
       | Performed By | <assignedTo>  |
 
     Examples:
-      | Jira Id    | user                | fromStatus   | keyAction                | toStatus              | assignedTo                          | closedBy | typeSubType                    | organizationUnit | risk   | isCaseCreationReqd | isChangeStatusReqd |
-      | VSAML-4667 | test_b2bc_aml_co_01 | Ready        | Create FinCEN Disclosure | Disclosure Determined | B2BC AML Compliance Officer 01 Test |          | AML - Suspicious Activity B2BC | B2BC             | Medium | true               | false              |
-      | VSAML-4668 | test_b2bc_aml_co_01 | SAR Required | Create FinCEN Disclosure | Disclosure Determined | B2BC AML Compliance Officer 01 Test |          | AML - Suspicious Activity B2BC | B2BC             | High   | true               | true               |
+      | Jira Id    | user                | fromStatus                     | keyAction                | toStatus              | assignedTo                          | closedBy | typeSubType                    | organizationUnit | risk   | isCaseCreationReqd | isChangeStatusReqd |
+      | VSAML-4667 | test_b2bc_aml_co_01 | Ready                          | Create FinCEN Disclosure | Disclosure Determined | B2BC AML Compliance Officer 01 Test |          | AML - Suspicious Activity B2BC | B2BC             | Medium | true               | false              |
+      | VSAML-4668 | test_b2bc_aml_co_01 | Activity Appears to be Unusual | Create FinCEN Disclosure | Disclosure Determined | B2BC AML Compliance Officer 01 Test |          | AML - Suspicious Activity B2BC | B2BC             | High   | true               | true               |
 
 
   @Outline_RtmCaseSingleD @Visa_Smoke

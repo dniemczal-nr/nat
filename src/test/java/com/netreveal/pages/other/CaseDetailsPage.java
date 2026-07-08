@@ -2293,6 +2293,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 return "Review Case Information->Transaction Review->RFI Raised";
             case "2nd Level Review":
                 return "Review Case Information->Transaction Review->2nd Level Review";
+            case "Activity Appears to be Unusual":
+                return "Review Case Information->Transaction Review->2nd Level Review->Activity Appears to be Unusual";
             case "Closed":
                 return "Review Case Information->Transaction Review->Activity Appears to be NOT Unusual->Closed";
             case "Activity Appears to be NOT Unusual":
