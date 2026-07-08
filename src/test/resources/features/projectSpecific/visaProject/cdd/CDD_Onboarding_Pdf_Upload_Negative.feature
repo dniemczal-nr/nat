@@ -4,6 +4,7 @@ Feature: Verify pdf upload functionality is working as expected for CDD onboardi
   Background:
     Given I open NetReveal Environment
 
+
   @Outline_Cdd_pdf_Upload_A
   Scenario: Verify CDD onboarding pdf upload functionality is working as expected for invalid pdf file upload for jira ticket VSAML-6086
     When I log into NetReveal as "test_b2bc_cdd_m_02"
@@ -21,7 +22,7 @@ Feature: Verify pdf upload functionality is working as expected for CDD onboardi
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Alert Identifier" column with "" value
     And I wait for the alert until status become "AMLQ Upload Failed" on all alerts search page
-    And I assert that latest upload failure reason is as expected on all alerts search page
+    Then I assert that latest upload failure reason is as expected on all alerts search page
 
   @Outline_Cdd_Pdf_Upload_B
   Scenario: Verify CDD onboarding pdf upload functionality for invalid date format is working as expected for invalid pdf file upload for invalid date for jira ticket VSAML-6085
@@ -40,7 +41,7 @@ Feature: Verify pdf upload functionality is working as expected for CDD onboardi
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Alert Identifier" column with "" value
     And I wait for the alert until status become "AMLQ Upload Failed" on all alerts search page
-    And I assert that latest upload failure reason is as expected on all alerts search page
+    Then I assert that latest upload failure reason is as expected on all alerts search page
 
   @Outline_Cdd_Pdf_Upload_C
   Scenario: Verify CDD onboarding pdf upload functionality for exceed max length is working as expected for invalid pdf file upload for jira ticket VSAML-6084
@@ -59,7 +60,7 @@ Feature: Verify pdf upload functionality is working as expected for CDD onboardi
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Alert Identifier" column with "" value
     And I wait for the alert until status become "AMLQ Upload Failed" on all alerts search page
-    And I assert that latest upload failure reason is as expected on all alerts search page
+    Then I assert that latest upload failure reason is as expected on all alerts search page
 
   @Outline_Cdd_Pdf_Upload_D
   Scenario: Verify CDD onboarding pdf upload functionality is working as expected for invalid pdf file for invalid director upload for jira ticket VSAML-6083
@@ -78,7 +79,7 @@ Feature: Verify pdf upload functionality is working as expected for CDD onboardi
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Alert Identifier" column with "" value
     And I wait for the alert until status become "AMLQ Upload Failed" on all alerts search page
-    And I assert that latest upload failure reason is as expected on all alerts search page
+    Then I assert that latest upload failure reason is as expected on all alerts search page
 
   @Outline_Cdd_Pdf_Upload_E
   Scenario: Verify CDD onboarding pdf upload functionality is working as expected for invalid pdf file upload for missing parent entity for jira ticket VSAML-6082
@@ -97,9 +98,9 @@ Feature: Verify pdf upload functionality is working as expected for CDD onboardi
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Alert Identifier" column with "" value
     And I wait for the alert until status become "AMLQ Upload Failed" on all alerts search page
-    And I assert that latest upload failure reason is as expected on all alerts search page
+    Then I assert that latest upload failure reason is as expected on all alerts search page
 
-  @Outline_Cdd_Pdf_Upload_F
+  @Outline_Cdd_Pdf_Upload_F @123
   Scenario: Verify CDD onboarding pdf upload functionality is working as expected for invalid pdf file upload for missing child name for jira ticket VSAML-6081
     When I log into NetReveal as "test_b2bc_cdd_m_02"
     And I am on Main Menu
@@ -116,7 +117,7 @@ Feature: Verify pdf upload functionality is working as expected for CDD onboardi
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Alert Identifier" column with "" value
     And I wait for the alert until status become "AMLQ Upload Failed" on all alerts search page
-    And I assert that latest upload failure reason is as expected on all alerts search page
+    Then I assert that latest upload failure reason is as expected on all alerts search page
 
   @Outline_Cdd_Pdf_Upload_G
   Scenario: Verify CDD onboarding pdf upload functionality is working as expected for invalid pdf file upload for missing address country for jira ticket VSAML-6080
@@ -135,7 +136,7 @@ Feature: Verify pdf upload functionality is working as expected for CDD onboardi
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Alert Identifier" column with "" value
     And I wait for the alert until status become "AMLQ Upload Failed" on all alerts search page
-    And I assert that latest upload failure reason is as expected on all alerts search page
+    Then I assert that latest upload failure reason is as expected on all alerts search page
 
 
 
