@@ -55,12 +55,12 @@ Feature: Verify single action case workflow for Retro TM
   Scenario Outline: <Jira Id> Verify Retro Transaction Monitoring case workflow action "<keyAction>" from status "<fromStatus>" to status "<toStatus>"
     Given I log into NetReveal as "<user>"
     And I create a manual case for RTM if "<isCaseCreationReqd>"
-      | field             | value                         |
-      | Case Name Prefix  | ManualCase                    |
-      | Type/Sub-Type     | <typeSubType>                 |
-      | Organization Unit | <organizationUnit>            |
-      | Risk              | <risk>                        |
-      | Case Reason       | Further Investigation on Case |
+      | field             | value              |
+      | Case Name Prefix  | ManualCase         |
+      | Type/Sub-Type     | <typeSubType>      |
+      | Organization Unit | <organizationUnit> |
+      | Risk              | <risk>             |
+      | Case Reason       | Case created       |
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all cases created today
@@ -83,13 +83,9 @@ Feature: Verify single action case workflow for Retro TM
       | Performed By | <performedBy> |
 
     Examples:
-      | Jira Id    | user               | fromStatus                      | keyAction                          | toStatus                           | isCommentMandatory | isReasonMandatory | assignedTo               | performedBy              | closedBy                 | validateClosedOn | typeSubType                    | organizationUnit | risk   | isCaseCreationReqd | isChangeStatusReqd |
-      | VSAML-4225 | test_b2bc_aml_m_01 | Transaction Review              | Activity Appears to be Unusual     | Activity Appears to be Unusual     | false              | false             | B2BC AML Manager 01 Test | B2BC AML Manager 01 Test |                          | false            | AML - Suspicious Activity B2BC | B2BC             | Medium | true               | true               |
-      | VSAML-4233 | test_b2bc_aml_a_01 | Activity Appears to be Unusual  | Chief Compliance Officer Review    | Chief Compliance Officer Review    | false              | false             |                          | B2BC AML Analyst 01 Test |                          | false            | AML - Suspicious Activity B2BC | B2BC             |        | false              | false              |
-      | VSAML-4235 | test_b2bc_aml_m_01 | Chief Compliance Officer Review | SAR Not Required                   | SAR Not Required                   | false              | false             | B2BC AML Manager 01 Test | B2BC AML Manager 01 Test |                          | false            | AML - Suspicious Activity B2BC | B2BC             |        | false              | false              |
-      | VSAML-4237 | test_b2bc_aml_a_01 | SAR Not Required                | Closed                             | Closed                             | true               | true              |                          | B2BC AML Analyst 01 Test | B2BC AML Analyst 01 Test | true             | AML - Suspicious Activity B2BC | B2BC             |        | false              | false              |
-      | VSAML-4236 | test_b2bc_aml_m_01 | Chief Compliance Officer Review | SAR Required                       | SAR Required                       | false              | false             | B2BC AML Manager 01 Test | B2BC AML Manager 01 Test |                          | false            | AML - Suspicious Activity B2BC | B2BC             | Low    | true               | true               |
-      | VSAML-4229 | test_b2bc_aml_m_01 | RFI Raised                      | Activity Appears to be Not Unusual | Activity Appears to be Not Unusual | false              | false             | B2BC AML Manager 01 Test | B2BC AML Manager 01 Test |                          | false            | AML - Suspicious Activity B2BC | B2BC             | High   | true               | true               |
+      | Jira Id    | user               | fromStatus       | keyAction                          | toStatus                           | isCommentMandatory | isReasonMandatory | assignedTo               | performedBy              | closedBy | validateClosedOn | typeSubType                    | organizationUnit | risk | isCaseCreationReqd | isChangeStatusReqd |
+      | VSAML-4233 | test_b2bc_aml_m_01 | 2nd Level Review | Activity Appears to be Unusual     | Activity Appears to be Unusual     | false              | false             | B2BC AML Manager 01 Test | B2BC AML Manager 01 Test |          | false            | AML - Suspicious Activity B2BC | B2BC             | High | true               | true               |
+      | VSAML-4229 | test_b2bc_aml_m_01 | RFI Raised       | Activity Appears to be NOT Unusual | Activity Appears to be NOT Unusual | false              | false             | B2BC AML Manager 01 Test | B2BC AML Manager 01 Test |          | false            | AML - Suspicious Activity B2BC | B2BC             | High | true               | true               |
 
 
   @Outline_RtmCaseSingleC
