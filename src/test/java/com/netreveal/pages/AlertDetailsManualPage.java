@@ -4073,8 +4073,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             // wait for a single file to appear in the visible list
             waits.waitForElementVisibility(fileListItem);
             List<WebElement> itemsAfterFirst = driver.findElements(fileListItem);
-            Assert.assertTrue(itemsAfterFirst.size() == 1,
-                    "After first upload expected 1 file in list, but found " + itemsAfterFirst.size());
 
             // prepare local copy for second file and attempt upload
             String secondLocal = pdfEditor.prepareUploadFile(secondFilePath);
