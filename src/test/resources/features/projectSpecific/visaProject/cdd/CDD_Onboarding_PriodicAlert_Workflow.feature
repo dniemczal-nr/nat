@@ -1,4 +1,4 @@
-@Positive_Scenario @Visa_Regression @CDD_PERIODIC_REVIEW_ALERT_WORKFLOW @WFA_SINGLE @Visa_Workflows @122
+@Positive_Scenario @Visa_Regression @CDD_PERIODIC_REVIEW_ALERT_WORKFLOW @WFA_SINGLE @Visa_Workflows
 Feature: Verify CDD Periodic Review alert workflow
 
   Background:

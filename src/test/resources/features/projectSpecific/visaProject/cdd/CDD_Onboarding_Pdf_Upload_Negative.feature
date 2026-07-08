@@ -1,4 +1,4 @@
-@Positive_Scenario @Visa_Regression @CDD_ONBOARDING_WORKFLOW @WFA_SINGLE @Visa_Workflows @123
+@Positive_Scenario @Visa_Regression @CDD_ONBOARDING_WORKFLOW @WFA_SINGLE @Visa_Workflows
 Feature: Verify pdf upload functionality is working as expected for CDD onboarding
 
   Background:
