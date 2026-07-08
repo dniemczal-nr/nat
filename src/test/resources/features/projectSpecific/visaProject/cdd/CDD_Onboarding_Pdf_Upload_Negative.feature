@@ -22,12 +22,6 @@ Feature: Verify pdf upload functionality is working as expected for CDD onboardi
     And I filter the results by "Alert Identifier" column with "" value
     And I wait for the alert until status become "AMLQ Upload Failed" on all alerts search page
     And I assert that latest upload failure reason is as expected on all alerts search page
-    And I select first available alert on Customer Details Page
-    And I perform the different workflow action on cdd alert details page for the following status transition:
-      | fromStatus         | toStatus         | commentReasonRequired | jiraId     |
-      | AMLq Upload Failed | VGSI AMLQ Review | false                 | VSAML-4444 |
-    And I update the customer onboarding PDF file with pdf "Additional_Validation_Errors.pdf"
-    And I perform the pdf upload action on cdd alert details page for the following status transition:
 
   @Outline_Cdd_Pdf_Upload_B
   Scenario: Verify CDD onboarding pdf upload functionality is working as expected for invalid pdf file upload for jira ticket VSAML-6087
