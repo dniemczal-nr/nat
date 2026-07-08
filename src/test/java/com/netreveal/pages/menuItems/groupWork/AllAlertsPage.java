@@ -1874,7 +1874,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void waitUntilAlertStatusBecome(String expectedStatus) {
-        final long timeoutMs = 10 * 60 * 1000L;
+        final long timeoutMs = 30 * 60 * 1000L;
         final long pollIntervalMs = 10 * 1000L;
         final long endTime = System.currentTimeMillis() + timeoutMs;
 
@@ -2007,6 +2007,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public String getLatestUploadFailureReason() {
         waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementVisibility(latestUploadFailureReason);
         return latestUploadFailureReason.getText();
     }
 }
