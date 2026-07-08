@@ -3220,6 +3220,8 @@ public class GroupWorkStepDefs {
                 .getStatusAfterFromAuditLog()).isEqualTo(list.get(0).get("Status After"));
         assertThat(alertDetailsManualPage
                 .getAuditReasonFromLog()).isEqualTo(list.get(0).get("Reason"));
+        assertThat(alertDetailsManualPage
+                .getAuditReasonFromLog()).isEqualTo(list.get(0).get("Reason"));
     }
 
     @When("I search and select for {string} user in group on the Search EIM User Page")

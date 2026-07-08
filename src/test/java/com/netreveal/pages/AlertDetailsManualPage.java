@@ -854,6 +854,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//td[contains(@class,'REASON_RESOURCE')][1]")
     private WebElement auditReason;
 
+    @FindBy(xpath = "//td[contains(@class,' COMMENT_TEXT')][1]")
+    private WebElement auditComment;
+
     @FindBy(xpath = "//input[contains(@id,'EIM_searchEIMUser')]")
     private WebElement searchEimUserInput;
 
@@ -3544,6 +3547,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public String getAuditReasonFromLog() {
         waits.waitForElementVisibility(auditReason);
         return auditReason.getText();
+    }
+
+    public String getAuditCommentFromLog() {
+        waits.waitForElementVisibility(auditComment);
+        return auditComment.getText();
     }
 
     public void searchForUserToAssignTo(String user) {
