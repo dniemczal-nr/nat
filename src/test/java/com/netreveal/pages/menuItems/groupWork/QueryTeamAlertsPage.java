@@ -314,17 +314,13 @@ public class QueryTeamAlertsPage extends CommonNetRevealPage<QueryTeamAlertsPage
     }
 
     public void openAlert() {
-        boolean found = false;
-        int row = 1;
-        while (!found) {
-            try {
-                String path = "(//td[@class='ALERT_IDENTIFIER sorting_1']/a)[" + row + "]";
-                waits.waitForElementToBeClickableAndClick(By.xpath(path));
-                found = true;
-            } catch (StaleElementReferenceException e) {
-                // catch exception and retry without message
-            }
-        }
+        // Locator of the DataTables "processing" overlay that can intercept the click, and of the
+        // first alert link. Under full-regression load the overlay appears/disappears repeatedly,
+        // so we delegate to a robust click that guards against and retries on interception,
+        // falling back to a JS click as a last resort.
+        By processingOverlay = By.xpath("//div[contains(@id,'interactiveListTable_processing')]");
+        By firstAlertLink = By.xpath("(//td[@class='ALERT_IDENTIFIER sorting_1']/a)[1]");
+        waits.clickIgnoringProcessingOverlay(firstAlertLink, processingOverlay, 30);
     }
 
     public void applyFiltersToWlmResultView(List<Map<String, String>> mapList) {
