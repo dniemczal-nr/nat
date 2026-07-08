@@ -4,7 +4,6 @@ Feature: Verify pdf upload functionality is working as expected for CDD onboardi
   Background:
     Given I open NetReveal Environment
 
-
   @Outline_Cdd_pdf_Upload_A
   Scenario: Verify CDD onboarding pdf upload functionality is working as expected for invalid pdf file upload for jira ticket VSAML-6086
     When I log into NetReveal as "test_b2bc_cdd_m_02"
@@ -100,7 +99,7 @@ Feature: Verify pdf upload functionality is working as expected for CDD onboardi
     And I wait for the alert until status become "AMLQ Upload Failed" on all alerts search page
     Then I assert that latest upload failure reason is as expected on all alerts search page
 
-  @Outline_Cdd_Pdf_Upload_F @123
+  @Outline_Cdd_Pdf_Upload_F
   Scenario: Verify CDD onboarding pdf upload functionality is working as expected for invalid pdf file upload for missing child name for jira ticket VSAML-6081
     When I log into NetReveal as "test_b2bc_cdd_m_02"
     And I am on Main Menu
