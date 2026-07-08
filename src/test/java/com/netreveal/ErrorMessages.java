@@ -32,9 +32,15 @@ public class ErrorMessages {
                     + "R-06: Question q8a_last_examination_date date format is invalid. Unable to Process PDF.";
 
 
+    public static final String MISSING_ADDRESS_COUNTRY =
+            "R-01: Party with name 'Patricia Bennett' is missing address country. Unable to Process PDF.";
+
+
 
     private static final Map<String, String> FILE_TO_ERROR = Map.of(
-            "Exceed_Max_Length.pdf", TE_EXCEEDS_MAX_LENGTH
+            "Exceed_Max_Length.pdf", TE_EXCEEDS_MAX_LENGTH,
+            "Additional_Validation_Errors.pdf",MISSING_ADDRESS_COUNTRY
+
     );
 
     public static String getExpectedErrorByFileName(String fileName) {
