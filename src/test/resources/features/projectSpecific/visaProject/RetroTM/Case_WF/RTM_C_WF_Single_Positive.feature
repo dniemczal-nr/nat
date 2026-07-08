@@ -10,17 +10,16 @@ Feature: Verify single action case workflow for Retro TM
   Scenario Outline: <Jira Id> Verify Retro Transaction Monitoring case workflow action "<keyAction>" from status "<fromStatus>" to status "<toStatus>"
     Given I log into NetReveal as "<user>"
     And I create a manual case for RTM if "<isCaseCreationReqd>"
-      | field             | value                         |
-      | Case Name Prefix  | ManualCase                    |
-      | Type/Sub-Type     | <typeSubType>                 |
-      | Organization Unit | <organizationUnit>            |
-      | Risk              | <risk>                        |
-      | Case Reason       | Further Investigation on Case |
+      | field             | value              |
+      | Case Name Prefix  | ManualCase         |
+      | Type/Sub-Type     | <typeSubType>      |
+      | Organization Unit | <organizationUnit> |
+      | Risk              | <risk>             |
+      | Case Reason       | Case created       |
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am searching for all cases created today
     And I filter case results by "Status" column with "<fromStatus>" value
-#    And I filter case results by "Case Name" column with "" value
     And I Open the first non locked case with status "<fromStatus>" on All Cases Page
     When I select key action "<keyAction>" on 'AML - Suspicious Activity B2BC' Case Details Page
     And I verify the mandate for comment is "<isCommentMandatory>" and reason is "<isReasonMandatory>"
@@ -47,8 +46,8 @@ Feature: Verify single action case workflow for Retro TM
       | VSAML-4592 | test_b2bc_aml_a_01 | RFI Raised                         | Transaction Review                 | Transaction Review                 | false              | false             | B2BC AML Analyst 01 Test | B2BC AML Analyst 01 Test |                          | false            | AML - Suspicious Activity B2BC | B2BC             |      | false              |
       | VSAML-4226 | test_b2bc_aml_a_01 | Transaction Review                 | 2nd Level Review                   | 2nd Level Review                   | false              | false             |                          | B2BC AML Analyst 01 Test |                          | false            | AML - Suspicious Activity B2BC | B2BC             |      | false              |
       | VSAML-4593 | test_b2bc_aml_m_01 | 2nd Level Review                   | Transaction Review                 | Transaction Review                 | false              | false             | B2BC AML Manager 01 Test | B2BC AML Manager 01 Test |                          | false            | AML - Suspicious Activity B2BC | B2BC             |      | false              |
-      | VSAML-4224 | test_b2bc_aml_a_01 | Transaction Review                 | Activity Appears to be Not Unusual | Activity Appears to be Not Unusual | false              | false             | B2BC AML Analyst 01 Test | B2BC AML Analyst 01 Test |                          | false            | AML - Suspicious Activity B2BC | B2BC             |      | false              |
-      | VSAML-4227 | test_b2bc_aml_a_01 | Activity Appears to be Not Unusual | Closed                             | Closed                             | true               | true              |                          | B2BC AML Analyst 01 Test | B2BC AML Analyst 01 Test | true             | AML - Suspicious Activity B2BC | B2BC             |      | false              |
+      | VSAML-4224 | test_b2bc_aml_a_01 | Transaction Review                 | Activity Appears to be NOT Unusual | Activity Appears to be NOT Unusual | false              | false             | B2BC AML Analyst 01 Test | B2BC AML Analyst 01 Test |                          | false            | AML - Suspicious Activity B2BC | B2BC             |      | false              |
+      | VSAML-4227 | test_b2bc_aml_a_01 | Activity Appears to be NOT Unusual | Closed                             | Closed                             | true               | true              |                          | B2BC AML Analyst 01 Test | B2BC AML Analyst 01 Test | true             | AML - Suspicious Activity B2BC | B2BC             |      | false              |
       | VSAML-4240 | test_b2bc_aml_a_01 | Closed                             | Reopen                             | Review Case Information            | false              | false             | B2BC AML Analyst 01 Test | B2BC AML Analyst 01 Test |                          | false            | AML - Suspicious Activity B2BC | B2BC             |      | false              |
 
 
