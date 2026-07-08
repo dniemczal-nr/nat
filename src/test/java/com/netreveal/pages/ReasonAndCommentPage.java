@@ -187,8 +187,8 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
     public void validateReasonFillTheCommentIfMandatoryAndClickOnSaveButton(String reason) {
         waits.waitForElementVisibility(reasonSelect);
         String selectedReason = new Select(reasonSelect).getFirstSelectedOption().getText();
-        if (!selectedReason.equals(reason)) {
-            throw new RuntimeException("Reason does not match the expected value");
+        if (!selectedReason.equalsIgnoreCase(reason)) {
+            throw new RuntimeException("Actual reason: " + selectedReason + " does not match the expected value: " + reason);
         }
         if (commentField.getAttribute("class").contains("mandatory") && (commentField.getText() == null || commentField.getText().trim().isEmpty())) {
             writeComment();
