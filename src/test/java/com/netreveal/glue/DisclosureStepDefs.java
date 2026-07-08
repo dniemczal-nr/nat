@@ -1,6 +1,8 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.menuItems.groupWork.AllDisclosuresPage;
+import com.netreveal.pages.menuItems.myWork.myCases.CreateCasePage;
+import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.DisclosureDetailsPage;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -44,5 +46,15 @@ public class DisclosureStepDefs {
     public void iValidateThatReportPdfIsDownloadedSuccessfully() {
         allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
         allDisclosuresPage.validateReportPdfIsDownloadedSuccessfully();
+    }
+
+    @When("I create a disclosure and validate it")
+    public void iCreateADisclosureAndValidateIt() {
+        CreateCasePage createCasePage = CreateCasePage.initCreateCasePage();
+        createCasePage.createCaseRTM();
+        CaseDetailsPage caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.createDisclosure();
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.validateDisclosureForRTM();
     }
 }

@@ -1,6 +1,7 @@
 package com.netreveal.pages.menuItems.myWork.myCases;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.pages.MainMenuPage;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.pages.CreateCase;
 import org.openqa.selenium.ElementClickInterceptedException;
@@ -141,5 +142,25 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         String caseReasonValue = data.get("Case Reason");
         utils.chooseValueFromSelectDropdownIfNotSelected(caseReason, caseReasonValue);
         waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void createCaseRTM() {
+        MainMenuPage mainMenuPage = MainMenuPage.initMainMenuPage();
+        mainMenuPage.goToMainMenuSection();
+        mainMenuPage.goToPage("My Work->My Cases->Create Case");
+        waits.waitForElementVisibility(name);
+        String caseName = "CaseForDisclosure";
+        String uniqueId = UUID.randomUUID().toString().replace("-", "").substring(0, 5);
+        String newCaseName = caseName + "-" + uniqueId;
+        name.sendKeys(newCaseName);
+        description.sendKeys(newCaseName);
+        utils.chooseValueFromSelectDropdownIfNotSelected(domainType, "AML - Suspicious Activity B2BC");
+        utils.chooseValueFromSelectDropdownIfNotSelected(orgUnit, "B2BC");
+        waits.waitForElementToBeClickableAndClick(continueButton);
+        waits.waitForElementVisibility(risk);
+        utils.chooseValueFromSelectDropdownIfNotSelected(risk, "High");
+        utils.chooseValueFromSelectDropdownIfNotSelected(caseReason, "Case created");
+        waits.waitForElementToBeClickableAndClick(saveButton);
+        verifyWorkflowActionCompletion();
     }
 }
