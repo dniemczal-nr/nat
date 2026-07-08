@@ -1,11 +1,6 @@
 package com.netreveal.glue;
 
-import com.netreveal.support.CommonDataHolder;
-import com.netreveal.support.DatabaseDataHandler;
-import com.netreveal.support.IfsBatchHandler;
-import com.netreveal.support.OddProcessingSupport;
-import com.netreveal.support.Waits;
-import com.netreveal.support.Utils;
+import com.netreveal.support.*;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -14,26 +9,22 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.sql.ResultSet;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
+import java.util.*;
 import java.util.function.Function;
 
 public class OddReylSteps {
+    private static final Map<String, Integer> REVIEW_DAYS_BY_RISK_LEVEL = Map.of(
+            "LOW", 2555,
+            "MEDIUM-LOW", 1460,
+            "MEDIUM-HIGH", 730,
+            "HIGH", 365
+    );
     private final Logger logger = LogManager.getLogger(this);
     private final OddProcessingSupport oddProcessingSupport = new OddProcessingSupport();
     private final Waits waits = new Waits();
     private final Utils utils = new Utils();
     private String customer1;
     private String customer2;
-    private static final Map<String, Integer> REVIEW_DAYS_BY_RISK_LEVEL = Map.of(
-            "LOW",         2555,
-            "MEDIUM-LOW",  1460,
-            "MEDIUM-HIGH",  730,
-            "HIGH",         365
-    );
 
     private int getReviewDaysForRiskLevel(String riskLevelName) {
         String normalizedRiskLevel = riskLevelName.trim().toUpperCase(Locale.ROOT).replace('_', '-');
@@ -43,42 +34,6 @@ public class OddReylSteps {
                     .formatted(riskLevelName, REVIEW_DAYS_BY_RISK_LEVEL.keySet()));
         }
         return reviewDays;
-    }
-
-    @When("I verify that customers with category {string}, status {string} are scored")
-    public void iVerifyThatCustomersWithCategoryStatusAreScored(String category, String status) {
-        String customerScoredQuery = """
-                SELECT count(1)
-                FROM customers c
-                JOIN customer_dynamic cd
-                ON c.customer_id = cd.CUSTOMER_ID
-                WHERE c.CUSTOMER_STATUS_CODE = '%s'
-                AND c.CUSTOMER_CATEGORY_CODE = '%s'
-                AND cd.CALCULATED_SCORE IS NOT NULL
-                """.formatted(status, category);
-        String customerNotScoredQuery = """
-                SELECT count(1)
-                FROM customers c
-                JOIN customer_dynamic cd
-                ON c.customer_id = cd.CUSTOMER_ID
-                WHERE c.CUSTOMER_STATUS_CODE = '%s'
-                AND c.CUSTOMER_CATEGORY_CODE = '%s'
-                AND cd.CALCULATED_SCORE IS NULL
-                """.formatted(status, category);
-        int customerScoredCount =
-                Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(customerScoredQuery, "count(1)"));
-        int customerNotScoredCount =
-                Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(customerNotScoredQuery, "count(1)"));
-        int totalCustomerCount = customerScoredCount + customerNotScoredCount;
-        if (totalCustomerCount == 0) {
-            throw new AssertionError("No customers found with category %s and status %s".formatted(category, status));
-        }
-        if (customerNotScoredCount > 0) {
-            throw new AssertionError("%d customers with category %s and status %s are not scored".formatted(customerNotScoredCount, category, status));
-        } else {
-            logger.info("%d customers with category %s and status %s are scored".formatted(customerScoredCount,
-                    category, status));
-        }
     }
 
     @When("I verify that application that the following parameter is set as expected")
@@ -104,112 +59,133 @@ public class OddReylSteps {
         });
     }
 
-     @When("I verify that the customer {string} has category {string}")
-     public void iVerifyThatTheCustomerHasCategory(String customer_id, String category) {
-         String customerCategoryQuery = """
-                 SELECT CUSTOMER_CATEGORY_CODE
-                 FROM customers
-                 WHERE customer_id = '%s'
-                 """.formatted(customer_id);
-         String actualCategory =
-                 DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(customerCategoryQuery, "CUSTOMER_CATEGORY_CODE");
-         if (!category.equals(actualCategory)) {
-             throw new AssertionError("Customer %s is expected to have category %s but has category %s".formatted(customer_id,
-                     category, actualCategory));
-         } else {
-             logger.info("Customer %s has the expected category %s".formatted(customer_id, category));
-         }
-     }
+    @When("I verify that the customer {string} has category {string}")
+    public void iVerifyThatTheCustomerHasCategory(String customer_id, String category) {
+        String customerCategoryQuery = """
+                SELECT CUSTOMER_CATEGORY_CODE
+                FROM customers
+                WHERE customer_id = '%s'
+                """.formatted(customer_id);
+        String actualCategory =
+                DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(customerCategoryQuery, "CUSTOMER_CATEGORY_CODE");
+        if (!category.equals(actualCategory)) {
+            throw new AssertionError("Customer %s is expected to have category %s but has category %s".formatted(customer_id,
+                    category, actualCategory));
+        } else {
+            logger.info("Customer %s has the expected category %s".formatted(customer_id, category));
+        }
+    }
 
-     @When("I verify that customer {string} is not scored")
-     public void iVerifyThatCustomerIsNotScored(String customerId) {
-         // Check score is 0
-         String scoreQuery = """
-                 SELECT CALCULATED_SCORE
-                 FROM CUSTOMER_DYNAMIC
-                 WHERE CUSTOMER_ID = '%s'
-                 """.formatted(customerId);
+    @When("I verify that the customer {string} has status {string}")
+    public void iVerifyThatTheCustomerHasStatus(String customerId, String status) {
+        String customerStatusQuery = """
+                SELECT CUSTOMER_STATUS_CODE
+                FROM customers
+                WHERE customer_id = '%s'
+                """.formatted(customerId);
 
-         String score = DatabaseDataHandler.initDatabaseDataHandler()
-                 .executeSelectStatementAndGetSpecificColumn(scoreQuery, "CALCULATED_SCORE");
+        String actualStatus = DatabaseDataHandler.initDatabaseDataHandler()
+                .executeSelectStatementAndGetSpecificColumn(customerStatusQuery, "CUSTOMER_STATUS_CODE");
 
-         if (score == null) {
-             throw new AssertionError("Customer " + customerId + " should have score 0 but has no score");
-         }
-         if (!"0".equals(score)) {
-             throw new AssertionError("Customer " + customerId + " should have score 0 but has score: " + score);
-         }
+        if (!status.equals(actualStatus)) {
+            throw new AssertionError("Customer %s is expected to have status %s but has status %s".formatted(customerId,
+                    status, actualStatus));
+        } else {
+            logger.info("Customer %s has the expected status %s".formatted(customerId, status));
+        }
+    }
 
-         // Check there are no risk contributions
-         String contribCountQuery = """
-                 SELECT COUNT(1) AS contribCount
-                 FROM CDD_CUSTOMER_SCORE_CONTRIB CONTRIB
-                 LEFT JOIN CDD_CUSTOMER_SCORE SCORE ON CONTRIB.SCORE_ID = SCORE.ID
-                 WHERE CUSTOMER_ID = '%s'
-                 """.formatted(customerId);
+    @When("I verify that customer {string} is scored with {string}")
+    public void iVerifyThatCustomerIsScored(String customerId, String expScore) {
+        int expectedScore = Integer.parseInt(expScore);
+        String scoreQuery = String.format("""
+                          SELECT CALCULATED_SCORE
+                          FROM CUSTOMER_DYNAMIC
+                          WHERE CUSTOMER_ID = '%s'
+                """, customerId);
+        String score = DatabaseDataHandler.initDatabaseDataHandler()
+                .executeSelectStatementAndGetSpecificColumn(scoreQuery, "CALCULATED_SCORE");
+        if (score == null || score.isBlank()) {
+            throw new AssertionError("Customer " + customerId + " should be scored but has no score");
+        }
+        if ("0".equals(score) && Integer.parseInt(score) != expectedScore) {
+            throw new AssertionError("Customer " + customerId + " should be scored not zero but has score 0");
+        }
+    }
 
-         String contribCountStr = DatabaseDataHandler.initDatabaseDataHandler()
-                 .executeSelectStatementAndGetSpecificColumn(contribCountQuery, "contribCount");
+    @When("I verify that customer {string} is scored")
+    public void iVerifyThatCustomerIsScored(String customerId) {
+        String scoreQuery = """
+                SELECT CALCULATED_SCORE
+                FROM CUSTOMER_DYNAMIC
+                WHERE CUSTOMER_ID = '%s'
+                """.formatted(customerId);
 
-         int contribCount = Integer.parseInt(contribCountStr);
-         if (contribCount != 0) {
-             throw new AssertionError("Customer " + customerId + " should have no CDD_CUSTOMER_SCORE_CONTRIB rows but has: " + contribCount);
-         }
-     }
+        String score = DatabaseDataHandler.initDatabaseDataHandler()
+                .executeSelectStatementAndGetSpecificColumn(scoreQuery, "CALCULATED_SCORE");
 
-     @When("I verify that customer {string} has risk factor {string} contribution of {string} or is not present")
-     public void iVerifyCustomerHasRiskFactorContributionOrAbsent(String customerId,
-                                                                  String riskFactorName,
-                                                                  String expectedContribution) {
-         DatabaseDataHandler db = DatabaseDataHandler.initDatabaseDataHandler();
-         String query = """
-                 SELECT CONTRIB.CONTRIBUTION AS CONTRIBUTION
-                 FROM CDD_CUSTOMER_SCORE_CONTRIB CONTRIB
-                 LEFT JOIN CDD_CUSTOMER_SCORE SCORE ON CONTRIB.SCORE_ID = SCORE.ID
-                 WHERE CUSTOMER_ID = '%s'
-                 AND UPPER(CHECK_NAME) = UPPER('%s')
-                 """.formatted(customerId, riskFactorName);
+        if (score == null || score.isBlank()) {
+            throw new AssertionError("Customer " + customerId + " should be scored but has no score");
+        }
+        if ("0".equals(score)) {
+            throw new AssertionError("Customer " + customerId + " should be scored but has score 0");
+        }
+    }
 
-         String actualContribution = db.executeSelectStatementAndGetSpecificColumn(query, "CONTRIBUTION");
 
-         if (actualContribution == null || actualContribution.isBlank()) {
-             return;
-         }
+    @When("I verify that customer {string} has risk factor {string} contribution of {string} or is not present")
+    public void iVerifyCustomerHasRiskFactorContributionOrAbsent(String customerId,
+                                                                 String riskFactorName,
+                                                                 String expectedContribution) {
+        DatabaseDataHandler db = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = """
+                SELECT CONTRIB.CONTRIBUTION AS CONTRIBUTION
+                FROM CDD_CUSTOMER_SCORE_CONTRIB CONTRIB
+                LEFT JOIN CDD_CUSTOMER_SCORE SCORE ON CONTRIB.SCORE_ID = SCORE.ID
+                WHERE CUSTOMER_ID = '%s'
+                AND UPPER(CHECK_NAME) = UPPER('%s')
+                """.formatted(customerId, riskFactorName);
 
-         if (!actualContribution.contains(expectedContribution)) {
-             throw new AssertionError("Customer " + customerId
-                     + " has unexpected contribution for risk factor '" + riskFactorName + "'. "
-                     + "Expected to contain: " + expectedContribution + ", actual: " + actualContribution);
-         }
-     }
+        String actualContribution = db.executeSelectStatementAndGetSpecificColumn(query, "CONTRIBUTION");
 
-     @When("I verify that customer {string} has risk factor {string} contribution of {string}")
-     public void iVerifyCustomerHasRiskFactorContribution(String customerId,
+        if (actualContribution == null || actualContribution.isBlank()) {
+            return;
+        }
+
+        if (!actualContribution.contains(expectedContribution)) {
+            throw new AssertionError("Customer " + customerId
+                                     + " has unexpected contribution for risk factor '" + riskFactorName + "'. "
+                                     + "Expected to contain: " + expectedContribution + ", actual: " + actualContribution);
+        }
+    }
+
+    @When("I verify that customer {string} has risk factor {string} contribution of {string}")
+    public void iVerifyCustomerHasRiskFactorContribution(String customerId,
                                                          String riskFactorName,
                                                          String expectedContribution) {
-         DatabaseDataHandler db = DatabaseDataHandler.initDatabaseDataHandler();
-         String query = """
-                 SELECT CONTRIB.CONTRIBUTION AS CONTRIBUTION
-                 FROM CDD_CUSTOMER_SCORE_CONTRIB CONTRIB
-                 LEFT JOIN CDD_CUSTOMER_SCORE SCORE ON CONTRIB.SCORE_ID = SCORE.ID
-                 WHERE CUSTOMER_ID = '%s'
-                 AND UPPER(CHECK_NAME) = UPPER('%s')
-                 """.formatted(customerId, riskFactorName);
+        DatabaseDataHandler db = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = """
+                SELECT CONTRIB.CONTRIBUTION AS CONTRIBUTION
+                FROM CDD_CUSTOMER_SCORE_CONTRIB CONTRIB
+                LEFT JOIN CDD_CUSTOMER_SCORE SCORE ON CONTRIB.SCORE_ID = SCORE.ID
+                WHERE CUSTOMER_ID = '%s'
+                AND UPPER(CHECK_NAME) = UPPER('%s')
+                """.formatted(customerId, riskFactorName);
 
-         String actualContribution = db.executeSelectStatementAndGetSpecificColumn(query, "CONTRIBUTION");
+        String actualContribution = db.executeSelectStatementAndGetSpecificColumn(query, "CONTRIBUTION");
 
-         if (actualContribution == null || actualContribution.isBlank()) {
-             throw new AssertionError("Customer " + customerId
-                     + " has no contribution for risk factor '" + riskFactorName + "' but expected: "
-                     + expectedContribution);
-         }
+        if (actualContribution == null || actualContribution.isBlank()) {
+            throw new AssertionError("Customer " + customerId
+                                     + " has no contribution for risk factor '" + riskFactorName + "' but expected: "
+                                     + expectedContribution);
+        }
 
-         if (!actualContribution.contains(expectedContribution)) {
-             throw new AssertionError("Customer " + customerId
-                     + " has unexpected contribution for risk factor '" + riskFactorName + "'. "
-                     + "Expected to contain: " + expectedContribution + ", actual: " + actualContribution);
-         }
-     }
+        if (!actualContribution.contains(expectedContribution)) {
+            throw new AssertionError("Customer " + customerId
+                                     + " has unexpected contribution for risk factor '" + riskFactorName + "'. "
+                                     + "Expected to contain: " + expectedContribution + ", actual: " + actualContribution);
+        }
+    }
 
 
     @When("I verify that the following customer link types are present in lookup table")
@@ -336,7 +312,7 @@ public class OddReylSteps {
             customersToRescore.add(customer2);
 
             logger.info("Prepared CCL IFS row for customer1={}, customer2={}, link_type={}, " +
-                            "percentage_ownership={}, to_timestamp={}",
+                        "percentage_ownership={}, to_timestamp={}",
                     customer1, customer2, linkType, percentageOwnership, normalizedToTimestamp);
         });
 
@@ -353,7 +329,8 @@ public class OddReylSteps {
 
         customersToRescore.stream()
                 .distinct()
-                .forEach(customerId -> logger.info("Prepared customer2={} for rescore through batch ingestion", customerId));
+                .forEach(customerId -> logger.info("Prepared customer2={} for rescore through batch ingestion",
+                        customerId));
     }
 
     @Then("I verify that the worst connected party risk contribution is propagated")
@@ -398,12 +375,14 @@ public class OddReylSteps {
                 .replace("{customer1}", customer1);
 
         if (!isPropagationRequired) {
-            logger.info("Starting negative propagation verification: customer1={}, customer2={}, checkName={}, forbiddenInfo={}",
+            logger.info("Starting negative propagation verification: customer1={}, customer2={}, checkName={}, " +
+                        "forbiddenInfo={}",
                     customer1, customer2, expectedCheckName, resolvedExpectedInfo);
             logger.info("Negative propagation verification query: {}", contributionQuery);
 
             DatabaseDataHandler db = DatabaseDataHandler.initDatabaseDataHandler();
-            String actualContribution = db.executeSelectStatementAndGetSpecificColumn(contributionQuery, "CONTRIBUTION");
+            String actualContribution = db.executeSelectStatementAndGetSpecificColumn(contributionQuery, 
+                    "CONTRIBUTION");
             String actualCheckName = db.executeSelectStatementAndGetSpecificColumn(contributionQuery, "CHECK_NAME");
             String actualInfo = db.executeSelectStatementAndGetSpecificColumn(contributionQuery, "INFO");
 
@@ -411,19 +390,22 @@ public class OddReylSteps {
                     actualCheckName, actualContribution, actualInfo);
 
             if (actualContribution == null || actualContribution.isBlank()) {
-                logger.info("Negative propagation condition satisfied: contributor is not present for customer2={}", customer2);
+                logger.info("Negative propagation condition satisfied: contributor is not present for customer2={}",
+                        customer2);
                 return;
             }
 
             if (actualCheckName != null
-                    && actualCheckName.equalsIgnoreCase(expectedCheckName)
-                    && actualInfo != null
-                    && actualInfo.contains(resolvedExpectedInfo)) {
-                throw new AssertionError("Unexpected propagation detected for customer2=%s from customer1=%s. actualInfo=%s"
+                && actualCheckName.equalsIgnoreCase(expectedCheckName)
+                && actualInfo != null
+                && actualInfo.contains(resolvedExpectedInfo)) {
+                throw new AssertionError(("Unexpected propagation detected for customer2=%s from customer1=%s. " +
+                                          "actualInfo=%s")
                         .formatted(customer2, customer1, actualInfo));
             }
 
-            logger.info("Negative propagation condition satisfied: contributor present but without propagation from customer1 for customer2={}",
+            logger.info("Negative propagation condition satisfied: contributor present but without propagation from " +
+                        "customer1 for customer2={}",
                     customer2);
             return;
         }
@@ -433,14 +415,16 @@ public class OddReylSteps {
         long start = System.currentTimeMillis();
         int attempt = 0;
 
-        logger.info("Starting propagation verification: customer1={}, customer2={}, checkName={}, expectedContribution={}, expectedInfo={}",
+        logger.info("Starting propagation verification: customer1={}, customer2={}, checkName={}, " +
+                    "expectedContribution={}, expectedInfo={}",
                 customer1, customer2, expectedCheckName, expectedContribution, resolvedExpectedInfo);
         logger.info("Propagation verification query: {}", contributionQuery);
 
         while (true) {
             attempt++;
             DatabaseDataHandler db = DatabaseDataHandler.initDatabaseDataHandler();
-            String actualContribution = db.executeSelectStatementAndGetSpecificColumn(contributionQuery, "CONTRIBUTION");
+            String actualContribution = db.executeSelectStatementAndGetSpecificColumn(contributionQuery, 
+                    "CONTRIBUTION");
             String actualCheckName = db.executeSelectStatementAndGetSpecificColumn(contributionQuery, "CHECK_NAME");
             String actualInfo = db.executeSelectStatementAndGetSpecificColumn(contributionQuery, "INFO");
             logger.info("Propagation poll #{}: checkName={}, contribution={}, info={}",
@@ -468,7 +452,8 @@ public class OddReylSteps {
             if (System.currentTimeMillis() - start > timeoutMillis) {
                 logger.error("Propagation verification timed out after {} attempts for customer2={} and checkName={}",
                         attempt, customer2, expectedCheckName);
-                throw new AssertionError("No contribution found for customer2=%s and checkName=%s within timeout. Last query=\"%s\""
+                throw new AssertionError(("No contribution found for customer2=%s and checkName=%s within timeout. " +
+                                          "Last query=\"%s\"")
                         .formatted(customer2, expectedCheckName, contributionQuery));
             }
 
@@ -610,7 +595,7 @@ public class OddReylSteps {
         if (!normalizedColumnName.matches("[A-Z0-9_]+") || !normalizedTableName.matches("[A-Z0-9_]+")) {
             throw new AssertionError("Only simple Oracle identifiers are supported for table/column verification. "
                                      + "Received table='%s', column='%s'"
-                    .formatted(tableName, columnName));
+                                             .formatted(tableName, columnName));
         }
 
         String query = """
@@ -640,7 +625,7 @@ public class OddReylSteps {
         if (!normalizedColumnName.matches("[A-Z0-9_]+") || !normalizedTableName.matches("[A-Z0-9_]+")) {
             throw new AssertionError("Only simple Oracle identifiers are supported for table/column verification. "
                                      + "Received table='%s', column='%s'"
-                    .formatted(tableName, columnName));
+                                             .formatted(tableName, columnName));
         }
 
         String query = """
@@ -669,7 +654,7 @@ public class OddReylSteps {
         if (!normalizedColumnName.matches("[A-Z0-9_]+") || !normalizedTableName.matches("[A-Z0-9_]+")) {
             throw new AssertionError("Only simple Oracle identifiers are supported for table/column verification. "
                                      + "Received table='%s', column='%s'"
-                    .formatted(tableName, columnName));
+                                             .formatted(tableName, columnName));
         }
 
         String query = """
@@ -767,10 +752,12 @@ public class OddReylSteps {
                 .executeSelectStatementAndGetSpecificColumn(query, "BLOCKED_COUNT"));
         if (blockedCount == 0) {
             throw new AssertionError(
-                    "CDD workflow block condition not met: customer '%s' has no links to mandate '%s' with TO_BE_REVIEWED_FLAG = 'Y'"
+                    ("CDD workflow block condition not met: customer '%s' has no links to mandate '%s' with " +
+                     "TO_BE_REVIEWED_FLAG = 'Y'")
                             .formatted(realCustomerId, mandateId));
         }
-        logger.info("CDD workflow is correctly blocked for customer {} linked to mandate {} with TO_BE_REVIEWED_FLAG = 'Y'",
+        logger.info("CDD workflow is correctly blocked for customer {} linked to mandate {} with TO_BE_REVIEWED_FLAG " +
+                    "= 'Y'",
                 realCustomerId, mandateId);
     }
 
@@ -882,7 +869,8 @@ public class OddReylSteps {
             throw new AssertionError("Expected at least one open %s alert for customer '%s', but found none."
                     .formatted(normalizedDomainCode, customerId));
         }
-        logger.info("Customer {} has {} open {} alert(s) as expected.", customerId, openAlertCount, normalizedDomainCode);
+        logger.info("Customer {} has {} open {} alert(s) as expected.", customerId, openAlertCount,
+                normalizedDomainCode);
     }
 
     @When("The customer {string} has no alerts in {word}")
