@@ -16,8 +16,8 @@ Feature: SSSMP1VUIO-1403/1762 SWIFT/SARIE Message verify if required field are g
   Scenario Outline: Verify I can login and access to all alerts page, make a search, assign an alert, then search for it on My Alerts. SSSMP1VUIO-1844 Test SWIFT-IN AGS.
 
     When I prepare a raw WLM TF message from SVN file "<XML Message>"
-    And I send the prepared WLM TF message for IMI CIB on queue "BESS.IN"
-    And I save the WLM TF response on queue "BESS.OUT.1"
+    And I send the prepared WLM TF message for IMI CIB on queue "SNB.TO.NETREVEAL"
+    And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
     And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
