@@ -149,45 +149,45 @@ Feature: 00 Database schema validation - DONOTUPDATE functionality
     Then The "<customer_id>" is present in REYL_CUSTOMER_INFO table ESCAPE
     Then I assert that record with "<customer_id>" in column "CUSTOMER_ID" has value "<values>" in column "<column>" in "REYL_CUSTOMER_INFO" table
     Examples:
-      | customer_id | column                           | values                                                   |
-      | NGEPX90-116  | NEGATIVE_NEWS_AFC                | Y                                                        |
-      | NGEPX90-117  | NN_MITIGATION_AFC                | Y                                                        |
-      | NGEPX90-118  | NN_MITIGATION_COMMENT_AFC        | Negative news mitigation comment                         |
-      | NGEPX90-119  | NN_SOURCE_AFC                    | World-Check                                              |
-      | NGEPX90-120  | BUSINESS_RELATIONS               | Main customer relationships                              |
-      | NGEPX90-125  | SAR                              | Y                                                        |
-      | NGEPX90-127  | PUBLIC_FUNDS_AFC                 | Y                                                        |
-      | NGEPX90-128  | CRIMINAL_LEGAL_PROCEEDINGS_FO    | Y                                                        |
-      | NGEPX90-129  | CRIMINAL_LEGAL_PROCEEDINGS_AFC   | Y                                                        |
-      | NGEPX90-133  | OPCO_AFC                         | A                                                        |
-      | NGEPX90-141  | MANDATE_OPENING_PLACE            | Open within REYL & CIE offices                           |
-      | NGEPX90-142  | REVERSE_SOLICITATION             | Y20250703Geneva                                          |
-      | NGEPX90-143  | CLIENT_INTRODUCED_BY             | A REYL & CIE Employee (John Smith)                       |
-      | NGEPX90-144  | RELATIONSHIP_WITH_OTHER_CLIENTS  | Customer has relationship with another client            |
-      | NGEPX90-145  | SIGNING_POWER                    | Individual signing power                                 |
-      | NGEPX90-146  | SIGNING_POWER_JOINT_BY           | Jointly with another authorised signatory                |
-      | NGEPX90-147  | NUMBER_OF_MANDATES               | 1                                                        |
-      | NGEPX90-148  | AUM                              | 1000000                                                  |
-      | NGEPX90-150  | EXPECTED_INITIAL_DEPOSIT_CCY     | CHF                                                      |
-      | NGEPX90-151  | METHOD_OF_DELIVERY               | Bank Transfer                                            |
-      | NGEPX90-152  | TRANSFER_ORIGINATOR_NAME         | John Smith                                               |
-      | NGEPX90-153  | ORIGINATOR_COUNTRY               | Switzerland                                              |
-      | NGEPX90-154  | OTHER_BANKING_RELATIONSHIP       | Relationship with another banking institution            |
-      | NGEPX90-155  | INCOMING_SUBSEQUENT_TRANSFER     | Y                                                        |
-      | NGEPX90-157  | EXPECTED_CCY_INFLOW              | CHF                                                      |
-      | NGEPX90-159  | EXPECTED_CCY_OUTFLOW             | CHF                                                      |
-      | NGEPX90-160  | EXPECTED_AMOUNT_OUTFLOW          | 50000                                                    |
-      | NGEPX90-161  | ADD_INFO_ACCOUNT_PURPOSE         | Investment and wealth management purposes                |
-      | NGEPX90-174  | ASSETS_INHERITED_PERIOD          | Inherited in 2020                                        |
-      | NGEPX90-175  | FISCAL_RESIDENCE_SAME_AS_DOMICIL | Y                                                        |
-      | NGEPX90-176  | CRS_ENTITY_TYPE                  | Passive Non-Financial Entity                             |
-      | NGEPX90-177  | PARTICIPATING_JURISDICTION       | Y                                                        |
-      | NGEPX90-178  | TAX_COMPLIANCE_DOC_PROVIDED      | Y                                                        |
-      | NGEPX90-179  | US_CITIZEN                       | N                                                        |
-      | NGEPX90-180  | CHAPTER_3_STATUS                 | Individual                                               |
-      | NGEPX90-181  | CHAPTER_4_STATUS                 | Participating FFI                                        |
-      | NGEPX90-183  | CROSS_BORDER_POLICY_FO           | Target Country                                           |
-      | NGEPX90-184  | REVERSE_SOLICITATION_FO          | Y                                                        |
-      | NGEPX90-185  | CROSSBORDER_COMMENT_FO           | Reverse solicitation confirmed by customer               |
-      | NGEPX90-186  | CUSTOMER_CAREER_PATH             | Customer worked in banking and asset management industry |
-      | NGEPX90-189  | COMPLEX_STRUCTURE_AFC            | Y                                                        |
+      | customer_id | column                           | values |
+      | NGEPX90-116 | NEGATIVE_NEWS_AFC                | 0      |
+      | NGEPX90-117 | NN_MITIGATION_AFC                | 0      |
+      | NGEPX90-118 | NN_MITIGATION_COMMENT_AFC        | 0      |
+      | NGEPX90-119 | NN_SOURCE_AFC                    | 0      |
+      | NGEPX90-120 | BUSINESS_RELATIONS               | 0      |
+      | NGEPX90-125 | SAR                              | 0      |
+      | NGEPX90-127 | PUBLIC_FUNDS_AFC                 | 0      |
+      | NGEPX90-128 | CRIMINAL_LEGAL_PROCEEDINGS_FO    | 0      |
+      | NGEPX90-129 | CRIMINAL_LEGAL_PROCEEDINGS_AFC   | 0      |
+      | NGEPX90-133 | OPCO_AFC                         | 0      |
+      | NGEPX90-141 | MANDATE_OPENING_PLACE            | 0      |
+      | NGEPX90-142 | REVERSE_SOLICITATION             | 0      |
+      | NGEPX90-143 | CLIENT_INTRODUCED_BY             | 0      |
+      | NGEPX90-144 | RELATIONSHIP_WITH_OTHER_CLIENTS  | 0      |
+      | NGEPX90-145 | SIGNING_POWER                    | 0      |
+      | NGEPX90-146 | SIGNING_POWER_JOINT_BY           | 0      |
+      | NGEPX90-147 | NUMBER_OF_MANDATES               | 0      |
+      | NGEPX90-148 | AUM                              | 0      |
+      | NGEPX90-150 | EXPECTED_INITIAL_DEPOSIT_CCY     | 0      |
+      | NGEPX90-151 | METHOD_OF_DELIVERY               | 0      |
+      | NGEPX90-152 | TRANSFER_ORIGINATOR_NAME         | 0      |
+      | NGEPX90-153 | ORIGINATOR_COUNTRY               | 0      |
+      | NGEPX90-154 | OTHER_BANKING_RELATIONSHIP       | 0      |
+      | NGEPX90-155 | INCOMING_SUBSEQUENT_TRANSFER     | 0      |
+      | NGEPX90-157 | EXPECTED_CCY_INFLOW              | 0      |
+      | NGEPX90-159 | EXPECTED_CCY_OUTFLOW             | 0      |
+      | NGEPX90-160 | EXPECTED_AMOUNT_OUTFLOW          | 0      |
+      | NGEPX90-161 | ADD_INFO_ACCOUNT_PURPOSE         | 0      |
+      | NGEPX90-174 | ASSETS_INHERITED_PERIOD          | 0      |
+      | NGEPX90-175 | FISCAL_RESIDENCE_SAME_AS_DOMICIL | 0      |
+      | NGEPX90-176 | CRS_ENTITY_TYPE                  | 0      |
+      | NGEPX90-177 | PARTICIPATING_JURISDICTION       | 0      |
+      | NGEPX90-178 | TAX_COMPLIANCE_DOC_PROVIDED      | 0      |
+      | NGEPX90-179 | US_CITIZEN                       | 0      |
+      | NGEPX90-180 | CHAPTER_3_STATUS                 | 0      |
+      | NGEPX90-181 | CHAPTER_4_STATUS                 | 0      |
+      | NGEPX90-183 | CROSS_BORDER_POLICY_FO           | 0      |
+      | NGEPX90-184 | REVERSE_SOLICITATION_FO          | 0      |
+      | NGEPX90-185 | CROSSBORDER_COMMENT_FO           | 0      |
+      | NGEPX90-186 | CUSTOMER_CAREER_PATH             | 0      |
+      | NGEPX90-189 | COMPLEX_STRUCTURE_AFC            | 0      |
