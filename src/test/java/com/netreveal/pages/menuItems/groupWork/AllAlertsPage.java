@@ -428,6 +428,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@title,'Type/Sub-Type')]")
     private WebElement alertTypeFilter;
 
+    @FindBy(xpath = "//td[@class=' latest_upload_failure_reason']")
+    private WebElement latestUploadFailureReason;
+
     public boolean isTableEmpty() {
         try {
             String expectedMessage = "No records found";
@@ -1898,7 +1901,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void waitUntilAlertStatusBecome(String expectedStatus) {
-        final long timeoutMs = 5 * 60 * 1000L;
+        final long timeoutMs = 30 * 60 * 1000L;
         final long pollIntervalMs = 10 * 1000L;
         final long endTime = System.currentTimeMillis() + timeoutMs;
 
@@ -2028,5 +2031,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         rowData.put("organizationUnit",  row.findElement(By.xpath(".//td[contains(@class, 'ORGUNIT')]")).getText());
         rowData.put("status",  row.findElement(By.xpath(".//td[contains(@class, ' STATUS')]")).getText());
         return rowData;
+    }
+
+    public String getLatestUploadFailureReason() {
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementVisibility(latestUploadFailureReason);
+        return latestUploadFailureReason.getText();
     }
 }

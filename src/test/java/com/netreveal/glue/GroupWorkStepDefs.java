@@ -4127,4 +4127,14 @@ public class GroupWorkStepDefs {
             allAlertsPage.clearFiltersFromMatchingAlertsTable();
         }
     }
+
+    @Then("I assert that latest upload failure reason is as expected on all alerts search page")
+    public void iAssertPdfUploadFailureReason() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        String actualLatestUploadFailureReason = allAlertsPage.getLatestUploadFailureReason();
+        String fileName = ScenarioDataContainer.getInstance().getValue("pdfFileName");
+        String expectedFailureReason = ErrorMessages.getExpectedErrorByFileName(fileName);
+        Assert.assertEquals(actualLatestUploadFailureReason, expectedFailureReason, "Latest upload failure reason does not match expected value.");
+
+    }
 }
