@@ -132,6 +132,6 @@ Feature: Verify single action case workflow for Retro TM
       | Type/Sub-Type     | AML - Suspicious Activity B2BC |
       | Organization Unit | B2BC                           |
       | Risk              | Low                            |
-      | Case Reason       | Further Investigation on Case  |
+      | Case Reason       | Case created                   |
     Then I validate workflow action completion message is displayed
     And I assert that Case status is "Ready" on Case Details Page
