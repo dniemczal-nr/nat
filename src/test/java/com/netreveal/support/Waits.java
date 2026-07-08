@@ -2,7 +2,10 @@ package com.netreveal.support;
 
 import com.frameworkium.core.ui.pages.BasePage;
 import org.openqa.selenium.By;
+import org.openqa.selenium.ElementClickInterceptedException;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -286,6 +289,80 @@ public class Waits extends BasePage<Waits> {
                 + maxIterations + " iterations (" + maxWaitSeconds + "s), took "
                 + ((endTime - startTime) / 1_000_000) + " ms");
         logger.warn("Processing did not finish within " + maxWaitSeconds + " seconds");
+    }
+
+    /**
+     * Robustly clicks an element that may be covered by the DataTables "processing" overlay.
+     *
+     * <p>Designed for high-load runs (full regression) where several actions run in parallel and the
+     * overlay appears / disappears multiple times and stays visible longer than usual. The method:
+     * <ol>
+     *     <li>waits for the processing overlay to be gone,</li>
+     *     <li>waits for the target to be clickable and scrolls it into the middle of the viewport,</li>
+     *     <li>re-checks the overlay right before the click (guards against the overlay re-appearing),</li>
+     *     <li>retries on {@link ElementClickInterceptedException} / {@link StaleElementReferenceException}
+     *         / {@link TimeoutException} until {@code maxWaitSeconds} elapses,</li>
+     *     <li>falls back to a JavaScript click as a last resort so a lingering overlay cannot block it.</li>
+     * </ol>
+     *
+     * @param targetLocator     locator of the element to click
+     * @param processingLocator locator of the processing / loading overlay that may intercept the click
+     * @param maxWaitSeconds    overall budget (in seconds) for the whole retry loop
+     */
+    public void clickIgnoringProcessingOverlay(By targetLocator, By processingLocator, int maxWaitSeconds) {
+        long deadline = System.currentTimeMillis() + maxWaitSeconds * 1000L;
+        Throwable lastError = null;
+
+        while (System.currentTimeMillis() < deadline) {
+            try {
+                // 1. Wait until the overlay is gone (handles it re-appearing under load).
+                waitUntilProcessingGone(processingLocator, maxWaitSeconds);
+
+                // 2. Make sure the target itself is ready.
+                WebElement element = new WebDriverWait(driver, 5)
+                        .until(ExpectedConditions.elementToBeClickable(targetLocator));
+
+                // 3. Bring it into the centre of the viewport, away from sticky headers/overlays.
+                ((JavascriptExecutor) driver)
+                        .executeScript("arguments[0].scrollIntoView({block:'center'});", element);
+
+                // 4. Final guard: if the overlay came back in the meantime, retry instead of clicking.
+                if (!isProcessingFinished(processingLocator)) {
+                    waitForMilliseconds(250);
+                    continue;
+                }
+
+                element.click();
+                return;
+            } catch (ElementClickInterceptedException | StaleElementReferenceException | TimeoutException e) {
+                lastError = e;
+                waitForMilliseconds(250);
+            }
+        }
+
+        // Last resort - a JS click bypasses the intercepting overlay entirely.
+        try {
+            WebElement element = driver.findElement(targetLocator);
+            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'});", element);
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+        } catch (Exception e) {
+            throw new RuntimeException("Unable to click element " + targetLocator
+                    + " - it stayed covered by the processing overlay " + processingLocator
+                    + " for " + maxWaitSeconds + "s", lastError != null ? lastError : e);
+        }
+    }
+
+    /**
+     * Waits until the processing overlay is invisible or absent, swallowing timeouts so the caller
+     * can still apply its own guard / retry logic.
+     */
+    private void waitUntilProcessingGone(By processingLocator, int maxWaitSeconds) {
+        try {
+            new WebDriverWait(driver, maxWaitSeconds)
+                    .until(ExpectedConditions.invisibilityOfElementLocated(processingLocator));
+        } catch (TimeoutException ignored) {
+            // Fall through - the click loop guards against and retries on a lingering overlay.
+        }
     }
 
 }
