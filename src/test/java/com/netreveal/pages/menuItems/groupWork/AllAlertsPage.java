@@ -2020,8 +2020,4 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return rowData;
     }
 
-    public void clickOnAlertOnAllAlertPage() {
-        waits.waitForElementToBeClickableAndClick(firstAlert);
-    }
-
 }

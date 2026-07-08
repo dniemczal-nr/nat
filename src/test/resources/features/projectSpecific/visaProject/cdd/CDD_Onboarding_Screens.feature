@@ -54,11 +54,11 @@ Feature: Verify CDD onboarding screens
     And I clear filters from Matching Alerts table on All Alerts Page
     And I filter the results by "Alert Identifier" column with "" value
     And I wait for the alert until status become "Screening and Scoring Completed" on all alerts search page
-    And I click a alert on allalert page
+    And I select the first available alert on My Alerts Page
     And I verify add note button is available on cdd alert details page
     And I click on add note button and add a note on cdd alert details page
     Then I assert that new Note is created on Alert Details Page
     And I click on CustomerId link on Alert Details Page
     And I navigate to "AMLQ PDF Uploads" tab on Customer Details Page
     And I clicks on the PDF download link
-     Then I verify AMLQ PDF file is downloaded successfully
+    Then I verify AMLQ PDF file is downloaded successfully
