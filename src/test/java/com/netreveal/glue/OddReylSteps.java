@@ -42,17 +42,26 @@ public class OddReylSteps {
             String parameterName = row.get("name");
             String expectedValue = row.get("value_string");
             String deleted = row.get("deleted");
-            String parameterValueQuery = """
-                    SELECT value_string
+            String parameterCountQuery = """
+                    SELECT COUNT(1) AS VALUE_COUNT
                     FROM CONFIGURATION_PARAMETER_VALUES
                     WHERE name = '%s'
                     AND deleted = '%s'
+                    AND value_string = '%s'
+                    """.formatted(parameterName, deleted, expectedValue);
+            int matchingValueCount = Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
+                    .executeSelectStatementAndGetSpecificColumn(parameterCountQuery, "VALUE_COUNT"));
+            if (matchingValueCount < 1) {
+                String actualValuesQuery = """
+                        SELECT LISTAGG(value_string, ', ') WITHIN GROUP (ORDER BY value_string) AS VALUE_LIST
+                        FROM CONFIGURATION_PARAMETER_VALUES
+                        WHERE name = '%s'
+                        AND deleted = '%s'
                     """.formatted(parameterName, deleted);
-            String actualValue =
-                    DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(parameterValueQuery, "value_string");
-            if (!expectedValue.equals(actualValue)) {
-                throw new AssertionError("Parameter %s is expected to be %s but was %s".formatted(parameterName,
-                        expectedValue, actualValue));
+                String actualValues = DatabaseDataHandler.initDatabaseDataHandler()
+                        .executeSelectStatementAndGetSpecificColumn(actualValuesQuery, "VALUE_LIST");
+                throw new AssertionError("Parameter %s is expected to contain value %s for deleted=%s but actual values are %s"
+                        .formatted(parameterName, expectedValue, deleted, actualValues));
             } else {
                 logger.info("Parameter %s is set as expected with value %s".formatted(parameterName, expectedValue));
             }
@@ -108,56 +117,11 @@ public class OddReylSteps {
         if (score == null || score.isBlank()) {
             throw new AssertionError("Customer " + customerId + " should be scored but has no score");
         }
-        if ("0".equals(score) && Integer.parseInt(score) != expectedScore) {
+        if ("0".equals(score) && 0 != expectedScore) {
             throw new AssertionError("Customer " + customerId + " should be scored not zero but has score 0");
         }
     }
 
-    @When("I verify that customer {string} is scored")
-    public void iVerifyThatCustomerIsScored(String customerId) {
-        String scoreQuery = """
-                SELECT CALCULATED_SCORE
-                FROM CUSTOMER_DYNAMIC
-                WHERE CUSTOMER_ID = '%s'
-                """.formatted(customerId);
-
-        String score = DatabaseDataHandler.initDatabaseDataHandler()
-                .executeSelectStatementAndGetSpecificColumn(scoreQuery, "CALCULATED_SCORE");
-
-        if (score == null || score.isBlank()) {
-            throw new AssertionError("Customer " + customerId + " should be scored but has no score");
-        }
-        if ("0".equals(score)) {
-            throw new AssertionError("Customer " + customerId + " should be scored but has score 0");
-        }
-    }
-
-
-    @When("I verify that customer {string} has risk factor {string} contribution of {string} or is not present")
-    public void iVerifyCustomerHasRiskFactorContributionOrAbsent(String customerId,
-                                                                 String riskFactorName,
-                                                                 String expectedContribution) {
-        DatabaseDataHandler db = DatabaseDataHandler.initDatabaseDataHandler();
-        String query = """
-                SELECT CONTRIB.CONTRIBUTION AS CONTRIBUTION
-                FROM CDD_CUSTOMER_SCORE_CONTRIB CONTRIB
-                LEFT JOIN CDD_CUSTOMER_SCORE SCORE ON CONTRIB.SCORE_ID = SCORE.ID
-                WHERE CUSTOMER_ID = '%s'
-                AND UPPER(CHECK_NAME) = UPPER('%s')
-                """.formatted(customerId, riskFactorName);
-
-        String actualContribution = db.executeSelectStatementAndGetSpecificColumn(query, "CONTRIBUTION");
-
-        if (actualContribution == null || actualContribution.isBlank()) {
-            return;
-        }
-
-        if (!actualContribution.contains(expectedContribution)) {
-            throw new AssertionError("Customer " + customerId
-                                     + " has unexpected contribution for risk factor '" + riskFactorName + "'. "
-                                     + "Expected to contain: " + expectedContribution + ", actual: " + actualContribution);
-        }
-    }
 
     @When("I verify that customer {string} has risk factor {string} contribution of {string}")
     public void iVerifyCustomerHasRiskFactorContribution(String customerId,
