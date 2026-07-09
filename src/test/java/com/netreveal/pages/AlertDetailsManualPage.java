@@ -1112,6 +1112,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//input[@name='SUBJECT_SRC_REF_ID']//parent::b//span")
     private WebElement customerId;
 
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id, 'AlertSubjectDetails')]")
+    private WebElement alertSubjectDetailsSection;
+
     private final By multipleFileUploadErrorMsgBy = By.xpath("//*[contains(translate(normalize-space(.),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'you cannot upload more than')]");
 
     @FindBy(xpath = "//span[contains(@class,'CaseName') and contains(@class,'Right')]/a")
@@ -3890,11 +3893,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             } catch (Exception e) {
                 try {
                     js.executeScript("arguments[0].click();", peopleAndDatesSection);
-                } catch (Exception ignored) { }
+                } catch (Exception ignored) {
+                }
                 try {
                     waits.waitForElementVisibility(assignedToUserRTM, 5);
                     return;
-                } catch (Exception ignored) { }
+                } catch (Exception ignored) {
+                }
             }
         }
         throw new RuntimeException("Failed to expand People & Dates section after 3 attempts");
@@ -4053,9 +4058,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     /**
-    * Performs: upload first file, verify exactly one file present; attempt second upload, then verify
-    * validation error is shown. The presence of the validation error message is treated as SUCCESS
-    */
+     * Performs: upload first file, verify exactly one file present; attempt second upload, then verify
+     * validation error is shown. The presence of the validation error message is treated as SUCCESS
+     */
     public void performSingleFileUploadAndAttemptSecond(String firstFilePath, String secondFilePath) {
 
         final By fileListItem = By.cssSelector("ul.ab-drop-field-file-list.selectedFileList li");
@@ -4090,7 +4095,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             // Wait briefly for error or list change
             try {
                 Thread.sleep(1000);
-            } catch (InterruptedException ignored) { Thread.currentThread().interrupt(); }
+            } catch (InterruptedException ignored) {
+                Thread.currentThread().interrupt();
+            }
 
             // Check for validation error in DOM - this is the success criteria
             boolean errorPresent = findErrorMessageInDom(errorFragment, waitSeconds);
@@ -4158,4 +4165,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementVisibility(addNoteToAlertButton);
         return addNoteToAlertButton.isDisplayed();
     }
+
+    public boolean isCustomerIdLinkedToAlert() {
+        waits.waitForElementVisibility(alertSubjectDetailsSection);
+        return utils.isElementPresent(customerId);
+    }
+
 }

@@ -2313,6 +2313,20 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @Then("I see and expand {string} section on customer details page")
+    public void iSeeAndExpandCountrySection(String sectionName) {
+        utils.scrollTillLast();
+        String path = "//form//table//span[contains(text(),'" + sectionName + "')]";
+        waits.waitForElementVisibility(driver.findElement(By.xpath(path)));
+        if (driver.findElement(By.xpath(path)).isDisplayed()) {
+            String attributePath = "//form//table//a[contains(@id,'CountriesDivider')]";
+            String attributeValue = driver.findElement(By.xpath(attributePath)).getAttribute("title");
+            if (attributeValue.contains("Expand")) {
+                driver.findElement(By.xpath(attributePath)).click();
+            }
+        }
+    }
+
     @Then("^I assert that \"(.*)\" is displayed$")
     public void iAssertThatFieldsIsDisplayed(String fields) {
         SoftAssert  softAssert = new SoftAssert();
@@ -2321,6 +2335,33 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             fieldName = fieldName.trim();
             // String path = "//form//div[contains(@id,'OtherDivider')]//table//td//label[contains(text(),'" + fieldName + "')]";
             String path = "//div[contains(@id,'OtherDivider')]//label[text()='" + fieldName + "']";
+            waits.waitForElementVisibility(driver.findElement(By.xpath(path)));
+            softAssert.assertEquals(fieldName, driver.findElement(By.xpath(path)).getText().trim());
+        }
+        softAssert.assertAll();
+    }
+
+    @Then("^I assert that \"(.*)\" is displayed on Company Overview tab on customer details page$")
+    public void iAssertThatFieldsIsDisplayedOnCustomerDetailsPage(String fields) {
+        waits.waitForElementVisibility(By.xpath("//div[contains(@id,'EIM_CompanyOverviewNew')]"));
+        SoftAssert  softAssert = new SoftAssert();
+        String[] fieldList = fields.split(",");
+        for (String fieldName : fieldList) {
+            fieldName = fieldName.trim();
+            String path = "//div[contains(@id,'EIM_CompanyOverviewNew')]//label[text()='" + fieldName + "']";
+            waits.waitForElementVisibility(driver.findElement(By.xpath(path)));
+            softAssert.assertEquals(fieldName, driver.findElement(By.xpath(path)).getText().trim());
+        }
+        softAssert.assertAll();
+    }
+
+    @Then("^I assert that \"(.*)\" is displayed on country section on customer details page$")
+    public void iAssertThatFieldsIsDisplayedOnCountrySectionOnCustomerDetails(String fields) {
+        SoftAssert  softAssert = new SoftAssert();
+        String[] fieldList = fields.split(",");
+        for (String fieldName : fieldList) {
+            fieldName = fieldName.trim();
+            String path = "//div[contains(@id,'Countries')]//label[text()='" + fieldName + "']";
             waits.waitForElementVisibility(driver.findElement(By.xpath(path)));
             softAssert.assertEquals(fieldName, driver.findElement(By.xpath(path)).getText().trim());
         }
