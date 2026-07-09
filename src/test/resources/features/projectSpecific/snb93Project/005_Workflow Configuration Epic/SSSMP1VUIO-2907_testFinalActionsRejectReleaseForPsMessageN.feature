@@ -30,17 +30,17 @@ Feature: SSSMP1VUIO-2907 Test final actions Reject + Release for PS message (PRE
     And I open Alert with "requester_LegalList_idnumber_062302" value in Detection Check column
     #Execute Assign action
     And I select key action type: "Assign"
-    And I select value: "SSU Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "SSU Investigator Group" group on the Search EIM User Page
+    And I select value: "Legal Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "Legal Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
      #Execute Request Reject action
     And I select key action type: "Request Reject"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I select value: "SSU Supervisor Group" from dropdown list with name: "GROUP_ID"
+    And I select value: "Legal Supervisor Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
-    And I search and select for "%System%" user in "SSU Supervisor Group" group on the Search EIM User Page
+    And I search and select for "%System%" user in "Legal Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Reject Requested"
     #Execute Reject action
     And I select key action type: "Reject"
@@ -85,7 +85,7 @@ Feature: SSSMP1VUIO-2907 Test final actions Reject + Release for PS message (PRE
     Then I am logging out
     Examples:
       | users | Action  | Comment          | AuditFromStatus   | AuditToStatus | Reason | Domain |
-      | admin | Reject  | Autotest Comment | Reject Requested  | Rejected      | Others | SSU    |
+      | admin | Reject  | Autotest Comment | Reject Requested  | Rejected      | Others | Legal    |
 
 
   Scenario Outline: Move Second Alert To Released Status, Check Transaction Updated And Check Second Response Sent
