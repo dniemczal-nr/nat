@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.AlertDetailsManualPage;
+import com.netreveal.pages.AssociatedAlertsPage;
 import com.netreveal.pages.menuItems.groupWork.*;
 import com.netreveal.pages.menuItems.watchlistManager.MatchExclusion.MatchExclusionPage;
 import com.netreveal.pages.other.CaseDetailsPage;
@@ -38,6 +39,7 @@ public class GroupWorkStepDefs {
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private TransactionWorklistPage transactionWorklistPage;
     private TransactionSecondaryStatusPage transactionSecondaryStatusPage;
+    private AssociatedAlertsPage associatedAlertsPage;
     private GenericStepDefs genericStepDefs;
     private final SvnClient svnClient = new SvnClient();
     private final NetRevealDatabase netRevealDatabase = NetRevealDatabase.getInstance();
@@ -381,6 +383,12 @@ public class GroupWorkStepDefs {
     public void iOpenAlertNumberOnTransactionWorklistPage(String alertNumber) {
         transactionWorklistPage = TransactionWorklistPage.initTransactionWorklistPage();
         transactionWorklistPage.openAlert(alertNumber);
+    }
+
+    @When("^I open Alert with \"(.*)\" value in Detection Check column$")
+    public void iOpenAlertWithValueInDetectionCheckColumn(String detectionCheck) {
+        associatedAlertsPage = AssociatedAlertsPage.initAssociatedAlertsPage();
+        associatedAlertsPage.openAlertByDetectionCheck(detectionCheck);
     }
 
     @When("^I am searching for alert with ID \"(.*)\" on all alerts page$")
