@@ -9,6 +9,18 @@ Feature: ACCOUNTS table meeting details validation
   Background:
     Given I open NetReveal Environment
 
+  @TC-GEP24-INSERT
+  Scenario: Load DONOTUPDATE(INSERT) test customers and process them
+    Given I increment endofday by one for default orgunit
+    And I set connection with BATCH server
+    And I set SFTP Channel connection with BATCH server
+    When I read and store date from endofday file from BATCH server for default orgunit
+    And I save the current timestamp from the database
+    And I insert files with correct end of day into default orgunit directory
+      | ./testFiles/IFS/ISPREYLGEPX-90/INSERT/CUSTOMERS_YYYYMMDD.txt |
+    And I wait for the acquisition to finish
+    And I wait for the scoring to finish
+
   @TC-GEP24-CHECK
   Scenario Outline: Verify meeting details for account
     Given The "<account_id>" is present in Accounts table
