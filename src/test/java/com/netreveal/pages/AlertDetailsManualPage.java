@@ -901,6 +901,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//select[contains(@name,'GROUP_ID')]")
     private WebElement inGroupDropdown;
 
+    private static final By PAGE_LOAD_OVERLAY = By.id("load");
+    private static final int PAGE_LOAD_OVERLAY_TIMEOUT_SECONDS = 15;
+    private static final long PAGE_LOAD_OVERLAY_POLL_MS = 150;
+    private static final int DEFAULT_IMPLICIT_WAIT_SECONDS = 3;
+
+
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
     }
@@ -1000,11 +1006,47 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(backButton);
     }
 
+    private void waitForPageLoadOverlayToDisappear() {
+        long deadline = System.currentTimeMillis() + PAGE_LOAD_OVERLAY_TIMEOUT_SECONDS * 1000L;
+        driver.manage().timeouts()
+                .implicitlyWait(0, java.util.concurrent.TimeUnit.MILLISECONDS);
+        try {
+            while (System.currentTimeMillis() < deadline) {
+                if (isPageLoadOverlayGone()) {
+                    return;
+                }
+                waits.waitForMilliseconds(PAGE_LOAD_OVERLAY_POLL_MS);
+            }
+            logger.warn("Page load overlay ('#load') still visible after "
+                    + PAGE_LOAD_OVERLAY_TIMEOUT_SECONDS + "s - proceeding with Key Action selection anyway");
+        } finally {
+            driver.manage().timeouts()
+                    .implicitlyWait(DEFAULT_IMPLICIT_WAIT_SECONDS, java.util.concurrent.TimeUnit.SECONDS);
+        }
+    }
+
+    private boolean isPageLoadOverlayGone() {
+        try {
+            List<WebElement> overlays = driver.findElements(PAGE_LOAD_OVERLAY);
+            if (overlays.isEmpty()) {
+                return true;
+            }
+            WebElement overlay = overlays.get(0);
+            if (!overlay.isDisplayed()) {
+                return true;
+            }
+            String style = overlay.getAttribute("style");
+            return style != null && style.contains("display: none");
+        } catch (StaleElementReferenceException | NoSuchElementException e) {
+            return true;
+        }
+    }
+
     public void selectAlertAction(String action) {
         String path = "//span[text()='" + action + "']";
         By actionLocator = By.xpath(path);
+        waitForPageLoadOverlayToDisappear();
 
-        // Try to click directly first (action might be already visible)
         try {
             WebElement actionElement = new WebDriverWait(driver, 2)
                     .until(ExpectedConditions.elementToBeClickable(actionLocator));
@@ -1015,6 +1057,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             logger.debug("Action not immediately visible, hovering over Key Actions button");
         }
 
+        waitForPageLoadOverlayToDisappear();
+
         // Hover over Key Actions button to make dropdown visible
         String keyActionsXpath = utils.getLocatorPropValue("XPATH_KEY_ACTION_BUTTON");
         WebElement keyActionsButton = driver.findElement(By.xpath(keyActionsXpath));
@@ -1022,8 +1066,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 .moveToElement(keyActionsButton)
                 .pause(500) // Reduced from 3000ms to 500ms - just enough for dropdown to appear
                 .perform();
-
-        // Now click the action
         waits.waitForElementToBeClickableAndClick(actionLocator);
     }
 
