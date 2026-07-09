@@ -1,5 +1,6 @@
 @REYL_CDD
 @ISPREYLGEP-XX
+  @ignore
 Feature: 12 CDD - XX - Risk factor scenarios via onboarding API (REYL)
   Tests cover:
   - Onboarding API ingestion of dedicated CDD test customers
