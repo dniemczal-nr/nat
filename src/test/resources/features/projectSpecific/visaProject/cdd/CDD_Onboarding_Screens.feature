@@ -40,11 +40,11 @@ Feature: Verify CDD onboarding screens
       | Ready      | VGSI AMLQ Review | false                 |
     And I perform the multiple pdf upload action on cdd alert details page
     Then I Verify the errorMessage on uploading multiple files
-    And  I update the customer onboarding PDF file
+    And I update the customer onboarding PDF file with pdf "VBC_AMLQ_GoodPDF_Editable.pdf"
     And I perform the pdf upload action on cdd alert details page
     And I click on cancel button on AMLQ upload
     Then I Verify alert status is not changed
-    And  I update the customer onboarding PDF file
+    And I update the customer onboarding PDF file with pdf "VBC_AMLQ_GoodPDF_Editable.pdf"
     And I perform the pdf upload action on cdd alert details page for the following status transition:
     And I logout
     When I log into NetReveal as "test_b2bc_cdd_m_02"

@@ -13,6 +13,7 @@ import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.DisclosureDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
 import com.netreveal.pages.other.SearchCasePage;
+import com.netreveal.pages.other.CustomerDetailsPage;
 import com.netreveal.support.*;
 import com.netreveal.support.pages.CreateAlert;
 import io.cucumber.datatable.DataTable;
@@ -3967,10 +3968,10 @@ public class GroupWorkStepDefs {
             Utils utils = new Utils();
             allAlertsPage.clearFiltersFromMatchingAlertsTable();
             utils.filterResultsByColumnAndValue("Alert Identifier", alertId);
-            allAlertsPage.validateSpecificAlertIdStatus("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'STATUS') and contains(text(),'" + status + "')]");
+            allAlertsPage.validateSpecificAlertIdStatus(alertId, status);
             allAlertsPage.validateSpecificAlertIdFieldInTable("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'ASSIGNED_TO') and ./span[contains(text(),'" + assignedTo + "')]]");
-            allAlertsPage.iValidateMatchingAlertsFieldIsEmptyForAlert("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'CLOSED_ON')]");
-            allAlertsPage.iValidateMatchingAlertsFieldIsEmptyForAlert("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'CLOSED_BY')]");
+            allAlertsPage.iValidateMatchingAlertsFieldIsEmptyForAlert(alertId, "CLOSED_ON");
+            allAlertsPage.iValidateMatchingAlertsFieldIsEmptyForAlert(alertId, "CLOSED_BY");
             allAlertsPage.clearFiltersFromMatchingAlertsTable();
         }
     }
