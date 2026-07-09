@@ -570,7 +570,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'2nd Level Review')]")
     private WebElement secondLevelReviewKeyActionButton;
 
-    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Activity Appears to be Not Unusual')]")
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Activity Appears to be NOT Unusual')]")
     private WebElement activityNotUnsualKeyActionButton;
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Activity Appears to be Unusual')]")
@@ -2224,7 +2224,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             case "2nd Level Review":
                 keyAction(secondLevelReviewKeyActionButton);
                 break;
-            case "Activity Appears to be Not Unusual":
+            case "Activity Appears to be NOT Unusual":
                 keyAction(activityNotUnsualKeyActionButton);
                 break;
             case "Activity Appears to be Unusual":
@@ -2289,18 +2289,16 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         switch (toStatus) {
             case "Transaction Review":
                 return "Review Case Information->Transaction Review";
-            case "Chief Compliance Officer Review":
-                return "Review Case Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review";
             case "RFI Raised":
                 return "Review Case Information->Transaction Review->RFI Raised";
-            case "SAR Required":
-                return "Review Case Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review->SAR Required";
+            case "2nd Level Review":
+                return "Review Case Information->Transaction Review->2nd Level Review";
+            case "Activity Appears to be Unusual":
+                return "Review Case Information->Transaction Review->2nd Level Review->Activity Appears to be Unusual";
             case "Closed":
-                return "Review Case Information->Transaction Review->Activity Appears to be Not Unusual->Closed";
-            case "SAR Not Required":
-                return "Review Case Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review->SAR Not Required";
-            case "Activity Appears to be Not Unusual":
-                return "Review Case Information->Transaction Review->Activity Appears to be Not Unusual";
+                return "Review Case Information->Transaction Review->Activity Appears to be NOT Unusual->Closed";
+            case "Activity Appears to be NOT Unusual":
+                return "Review Case Information->Transaction Review->Activity Appears to be NOT Unusual";
             default:
                 throw new IllegalArgumentException("flow for case status: " + toStatus + " is not present");
         }

@@ -3789,11 +3789,11 @@ public class GroupWorkStepDefs {
         searchCasePage.selectTheFirstAvailableCase();
     }
 
-    @When("^I change \"(.*)\" alerts from status \"Ready\" to status \"SAR Required\" if pre-requisite is \"(.*)\" and logged in user \"(.*)\"$")
-    public void iChangeAlertStatusFromReadyToSarRequired(String noOfAlerts, Boolean preReq, String loggedInUser) {
+    @When("^I change \"(.*)\" alerts from status \"Ready\" to status \"Activity Appears to be Unusual\" if pre-requisite is \"(.*)\" and logged in user \"(.*)\" for \"(.*)\" alert source$")
+    public void iChangeAlertStatusFromReadyToSarRequired(String noOfAlerts, Boolean preReq, String loggedInUser, String alertSource) {
         if (preReq) {
             for (int i = 0; i < Integer.parseInt(noOfAlerts); i++) {
-                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review->SAR Required", loggedInUser);
+                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->2nd Level Review->Activity Appears to be Unusual", loggedInUser, alertSource);
             }
         }
     }
@@ -3801,14 +3801,14 @@ public class GroupWorkStepDefs {
     @When("^I change an alert from status \"Ready\" to status \"2nd Level Review\" if pre-requisite is \"(.*)\" and logged in user \"(.*)\"$")
     public void iChangeAlertStatusFromReadyTo2ndLevelReview(Boolean preReq, String loggedInUser) {
         if (preReq) {
-            iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->2nd Level Review", loggedInUser);
+            iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->2nd Level Review", loggedInUser, "SM");
         }
     }
 
     @When("^I change an alert from status \"Ready\" to status \"Chief Compliance Officer Review\" if pre-requisite is \"(.*)\" and logged in user \"(.*)\"$")
     public void iChangeAlertStatusFromReadyToChiefComplianceOfficerReview(Boolean preReq, String loggedInUser) {
         if (preReq) {
-            iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review", loggedInUser);
+            iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review", loggedInUser, "MANUAL");
         }
     }
 
@@ -3816,7 +3816,7 @@ public class GroupWorkStepDefs {
     public void iChangeAlertStatusFromReadyToSarNotRequired(String noOfAlerts, Boolean preReq, String loggedInUser) {
         if (preReq) {
             for (int i = 0; i < Integer.parseInt(noOfAlerts); i++) {
-                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review->SAR Not Required", loggedInUser);
+                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review->SAR Not Required", loggedInUser, "MANUAL");
             }
         }
     }
@@ -3825,12 +3825,12 @@ public class GroupWorkStepDefs {
     public void iChangeAlertStatusFromReadyToNotUnusual(String noOfAlerts, Boolean preReq, String loggedInUser) {
         if (preReq) {
             for (int i = 0; i < Integer.parseInt(noOfAlerts); i++) {
-                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be Not Unusual", loggedInUser);
+                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be NOT Unusual", loggedInUser, "SM");
             }
         }
     }
 
-    public void iChangeAlertStatusFromReadyToAnyStatusForRTM(String flow, String loggedInUser) {
+    public void iChangeAlertStatusFromReadyToAnyStatusForRTM(String flow, String loggedInUser, String alertSource) {
         Set<String> authorizedUsers = Set.of("test_b2bc_aml_m_01", "test_b2bc_aml_m_02", "test_b2bc_aml_co_01", "test_b2bc_aml_co_02");
         if (!authorizedUsers.contains(loggedInUser)) {
             stepDefs = new StepDefs();
@@ -3838,7 +3838,7 @@ public class GroupWorkStepDefs {
             stepDefs.iLogIntoNetRevealAs("test_b2bc_aml_m_01");
             stepDefs.iAmOnMainMenu();
             stepDefs.iOpenMenuItem("Group Work->All Alerts");
-            iFilterB2bcAmlSmAlerts("MANUAL");
+            iFilterB2bcAmlSmAlerts(alertSource);
         }
         Utils utils = new Utils();
         utils.filterResultsByColumnAndValue("Status", "Ready");
@@ -3866,7 +3866,7 @@ public class GroupWorkStepDefs {
             stepDefs.iLogIntoNetRevealAs(loggedInUser);
             stepDefs.iAmOnMainMenu();
             stepDefs.iOpenMenuItem("Group Work->All Alerts");
-            iFilterB2bcAmlSmAlerts("MANUAL");
+            iFilterB2bcAmlSmAlerts(alertSource);
         }
         allAlertsPage.clearFiltersFromMatchingAlertsTable();
     }
@@ -3889,7 +3889,7 @@ public class GroupWorkStepDefs {
             Utils utils = new Utils();
             allAlertsPage.clearFiltersFromMatchingAlertsTable();
             utils.filterResultsByColumnAndValue("Alert Identifier", alertId);
-            allAlertsPage.validateSpecificAlertIdStatus("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'STATUS') and contains(text(),'" + status + "')]");
+            allAlertsPage.validateSpecificAlertIdStatus(alertId, status);
             allAlertsPage.validateSpecificAlertIdFieldInTable("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'CLOSED_BY') and contains(text(),'" + closedBy + "')]");
             allAlertsPage.validateSpecificAlertIdFieldInTable("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'CLOSING_COMMENT') and contains(text(),'" + closingComment + "')]");
             allAlertsPage.iValidateClosedOnTimestampInGMTOnAllAlerts("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'CLOSED_ON')]");
@@ -3960,10 +3960,10 @@ public class GroupWorkStepDefs {
             Utils utils = new Utils();
             allAlertsPage.clearFiltersFromMatchingAlertsTable();
             utils.filterResultsByColumnAndValue("Alert Identifier", alertId);
-            allAlertsPage.validateSpecificAlertIdStatus("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'STATUS') and contains(text(),'" + status + "')]");
+            allAlertsPage.validateSpecificAlertIdStatus(alertId, status);
             allAlertsPage.validateSpecificAlertIdFieldInTable("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'ASSIGNED_TO') and ./span[contains(text(),'" + assignedTo + "')]]");
-            allAlertsPage.iValidateMatchingAlertsFieldIsEmptyForAlert("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'CLOSED_ON')]");
-            allAlertsPage.iValidateMatchingAlertsFieldIsEmptyForAlert("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'CLOSED_BY')]");
+            allAlertsPage.iValidateMatchingAlertsFieldIsEmptyForAlert(alertId, "CLOSED_ON");
+            allAlertsPage.iValidateMatchingAlertsFieldIsEmptyForAlert(alertId, "CLOSED_BY");
             allAlertsPage.clearFiltersFromMatchingAlertsTable();
         }
     }
@@ -4126,5 +4126,15 @@ public class GroupWorkStepDefs {
             allAlertsPage.iValidateAssignedToIsEmpty("//td[contains(@class,'CASE_NAME') and ./a[contains(@title,'" + caseName + "')]]/following-sibling::td[contains(@class,'ASSIGNED_TO')]");
             allAlertsPage.clearFiltersFromMatchingAlertsTable();
         }
+    }
+
+    @Then("I assert that latest upload failure reason is as expected on all alerts search page")
+    public void iAssertPdfUploadFailureReason() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        String actualLatestUploadFailureReason = allAlertsPage.getLatestUploadFailureReason();
+        String fileName = ScenarioDataContainer.getInstance().getValue("pdfFileName");
+        String expectedFailureReason = ErrorMessages.getExpectedErrorByFileName(fileName);
+        Assert.assertEquals(actualLatestUploadFailureReason, expectedFailureReason, "Latest upload failure reason does not match expected value.");
+
     }
 }
