@@ -736,7 +736,7 @@ public class AlertStepDefs {
         String path = pdfEditor.copyAndEditBusinessIDInPDF(inputPdfPath, uniqueBivValue);
         ScenarioDataContainer.getInstance().putValue("pdfPath", path);
         ScenarioDataContainer.getInstance().putValue("pdfFileName", pdfFileName);
-     }
+    }
 
     @When("^I select reason as \"(.*)\" if empty, fill the comment if mandatory and click on save button$")
     public void iSelectReasonIfEmptyFillTheCommentIfMandatoryAndClickOnSaveButton(String reason) {
