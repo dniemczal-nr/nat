@@ -8,6 +8,7 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.UUID;
 
@@ -95,6 +96,16 @@ public class PdfBusinessIdEditior {
         } catch (IOException e) {
             throw new IllegalStateException("Unable to verify created PDF: " + outputPath, e);
         }
+    }
+
+    // Prepare a local copy of the source file in artifacts/selenium-upload and return canonical path
+    public String prepareUploadFile(String sourcePath) throws IOException {
+        Path uploadDir = Paths.get(System.getProperty("user.dir"), "artifacts", "selenium-upload");
+        Files.createDirectories(uploadDir);
+        Path source = Paths.get(sourcePath).toAbsolutePath().normalize();
+        Path localCopy = uploadDir.resolve(source.getFileName());
+        Files.copy(source, localCopy, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        return localCopy.toFile().getCanonicalPath();
     }
 
 

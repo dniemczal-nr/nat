@@ -1,11 +1,11 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.util.DownloadHelper;
 import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.FluentWait;
-
 import java.time.Duration;
 import java.util.List;
 
@@ -139,6 +139,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     @FindBy(xpath = "//span[contains(@id,'addNote')]/img")
     private WebElement addNoteIcon;
+
+    @FindBy(xpath = "//span[contains(@id,'addNote')]/img")
+    private WebElement addNoteButton;
 
     @FindBy(xpath = "//textarea[contains(@id,'AddNoteText')]")
     private WebElement noteTextField;
@@ -292,6 +295,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     @FindBy(xpath = "//td[contains(@class,'ALERT_IDENTIFIER')]")
     private WebElement alertLink;
+
+    @FindBy(xpath = "//td[contains(@class , 'DOCUMENT_NAME')]//a")
+    private WebElement documentLink;
 
     @FindBy(xpath = "EIM_CustomerAlertsList_interactiveListTable_EIM_AlertTypeSubTypeCode_filterCell_0")
     private WebElement typeSubtypeDropdownButton;
@@ -1029,6 +1035,33 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         cddRiskAdjustmentCommentFiled.sendKeys(commentValue);
         adjustRiskSaveButton.click();
         clickRefreshButton();
+    }
+
+    public void clickOnPDFDownloadLink() {
+        waits.waitForElementToBeClickableAndClick(documentLink);
+    }
+
+    public WebElement getPdfDownloadLink() {
+        waits.waitForElementVisibility(documentLink);
+        return documentLink;
+    }
+
+    public void validateCDDOnboardingPdfIsDownloadedSuccessfully() {
+        DownloadHelper downloadHelper = new DownloadHelper();
+        try {
+            downloadHelper.waitForFileDownload();
+            if (!downloadHelper.isReportPdfDownloaded()) {
+                throw new RuntimeException("Report PDF was not downloaded successfully");
+            }
+        } catch (Exception ex) {
+            try {
+                String href = documentLink.getAttribute("href");
+                String filename = "VBC_AMLQ_GoodPDF_Editable";
+                downloadHelper.verifyDownloadedFileName(driver, href, filename);
+            } catch (Exception e) {
+                throw new RuntimeException("Error verifying downloaded file name", e);
+            }
+        }
     }
 
 }
