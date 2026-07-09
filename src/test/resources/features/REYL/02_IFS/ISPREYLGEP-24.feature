@@ -4,12 +4,12 @@
 @REYL_IFS
 
 
-Feature: Account meeting details validation
+Feature: ACCOUNTS table meeting details validation
 
   Background:
     Given I open NetReveal Environment
 
-  @TC-046
+  @TC-GEP24-CHECK
   Scenario Outline: Verify meeting details for account
     Given The "<account_id>" is present in Accounts table
     Then I assert that "<account_id>" has value "<value>" in column "<column>" in ACCOUNTS table
