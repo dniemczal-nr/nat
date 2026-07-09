@@ -58,8 +58,8 @@ Feature: 04 Base platform - 04 - Menu item accessibility for CDD Roles
       | Dashboards->Alerts Dashboard                                             | TRUE  | False |
       | Dashboards->Cases Dashboard                                              | TRUE  | False |
       | Dashboards->Detection Dashboard                                          | TRUE  | False |
-      | Dashboards->Transaction Filtering MIS                                    | TRUE  | False |
-      | Dashboards->Transaction Filtering MIS Alerts                             | TRUE  | False |
+      | Dashboards->Transaction Filtering MIS                                    | FALSE | False |
+      | Dashboards->Transaction Filtering MIS Alerts                             | FALSE | False |
       | Dashboards->Sanction & PEP MIS Alerts                                    | TRUE  | False |
       | Administration                                                           | TRUE  | True  |
       | Administration->Authentication                                           | TRUE  | True  |
@@ -1839,10 +1839,10 @@ Feature: 04 Base platform - 04 - Menu item accessibility for CDD Roles
     And I fetch and store all of the menu items available
     Then I compare the actual menu items with expected
     #    | path to menu item | is path expected | is submenu |
-      | My Work                                                                  | TRUE  | True  |
-      | My Work->Home                                                            | TRUE  | False |
-      | My Work->My Alerts                                                       | TRUE  | True  |
-      | My Work->My Alerts->My Active Alerts                                     | TRUE  | False |
+      | My Work                                                                  | FALSE | True  |
+      | My Work->Home                                                            | FALSE | False |
+      | My Work->My Alerts                                                       | FALSE | True  |
+      | My Work->My Alerts->My Active Alerts                                     | FALSE | False |
       | My Work->My Alerts->Create Alert                                         | FALSE | False |
       | My Work->Get Next Alert                                                  | FALSE | False |
       | My Work->Get Next SP Alert                                               | FALSE | False |
@@ -1932,7 +1932,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for CDD Roles
       | Administration->Maintenance->Lookup List                                 | FALSE | False |
       | Administration->Maintenance->Lookup Range List                           | TRUE  | False |
       | Administration->Maintenance->Transaction Types                           | FALSE | False |
-      | Administration->Maintenance->Workflow Reason                             | TRUE  | False |
+      | Administration->Maintenance->Workflow Reason                             | FALSE | False |
       | Administration->System                                                   | FALSE | True  |
       | Administration->System->Installed Modules                                | FALSE | False |
       | Administration->System->System Parameters                                | FALSE | False |
@@ -1967,7 +1967,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for CDD Roles
       | Watchlist Manager->Administration->Model Repository                      | TRUE  | False |
       | Watchlist Manager->Administration->Data Source Manager                   | TRUE  | False |
       | Watchlist Manager->Administration->Data Source Checks                    | TRUE  | False |
-      | Watchlist Manager->Administration->Data Labels                           | TRUE  | False |
+      | Watchlist Manager->Administration->Data Labels                           | FALSE | False |
       | Watchlist Manager->Administration->Detection Algorithm Manager           | TRUE  | False |
       | Watchlist Manager->Administration->Export WLM config                     | TRUE  | False |
       | Watchlist Manager->Administration->Import WLM config                     | TRUE  | False |

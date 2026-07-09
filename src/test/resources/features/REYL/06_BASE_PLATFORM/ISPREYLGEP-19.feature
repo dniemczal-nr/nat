@@ -4,7 +4,7 @@
 @REYL_BASE_PLATFORM
 
 Feature: 04 Base platform - 05 - Menu item accessibility for Administration Roles
-
+  @TC-079
   Scenario: A test for asserting that the admin can access all of the screens
     When I open NetReveal Environment
     When I log into NetReveal as "it_administrator"
@@ -49,10 +49,9 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Administration Role
       | Back Office->Subjects->Customers                                         | FALSE | False |
       | Back Office->Subjects->Associated Parties                                | FALSE | False |
       | Back Office->Subjects->Counterparties                                    | FALSE | False |
-      | Back Office->Subjects->Portfolios                                        | FALSE | False |
+      | Back Office->Portfolios                                                  | FALSE | False |
       | Back Office->Subjects->Transactions                                      | FALSE | False |
       | Back Office->Subjects->Cards                                             | FALSE | False |
-      | Back Office->Accounts                                                    | FALSE | False |
       | Dashboards                                                               | FALSE | True  |
       | Dashboards->Customer Risk Dashboard                                      | FALSE | False |
       | Dashboards->Alerts Dashboard                                             | FALSE | False |
@@ -68,7 +67,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Administration Role
       | Administration->Authentication->Groups                                   | TRUE  | False |
       | Administration->Authentication->Create Group                             | TRUE  | False |
       | Administration->Authentication->Home Page Editor                         | TRUE  | False |
-      | Administration->Authentication->LDAP Server                              | TRUE  | False |
+      | Administration->Authentication->LDAP Servers                             | TRUE  | False |
       | Administration->Quality Assurance Parameters                             | FALSE | False |
       | Administration->User Monitoring                                          | TRUE  | True  |
       | Administration->User Monitoring->User Trace Results                      | TRUE  | False |
@@ -80,7 +79,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Administration Role
       | Administration->Auditing                                                 | TRUE  | True  |
       | Administration->Auditing->Audit Log Search                               | TRUE  | False |
       | Administration->Auditing->Audit Configuration                            | TRUE  | False |
-      | Administration->Auditing->User Summary                                   | FALSE | False |
+      | Administration->Auditing->User Summary                                   | TRUE  | False |
       | Administration->Auditing->Permission Analysis                            | TRUE  | False |
       | Administration->Auditing->Role Analysis                                  | TRUE  | False |
       | Administration->Security                                                 | TRUE  | True  |
@@ -105,7 +104,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Administration Role
       | Administration->Maintenance->Customer Types                              | TRUE  | False |
       | Administration->Maintenance->Lookup List                                 | TRUE  | False |
       | Administration->Maintenance->Lookup Range List                           | TRUE  | False |
-      | Administration->Maintenance->Workflow Reason                             | TRUE  | False |
       | Administration->Maintenance->Transaction Types                           | TRUE  | False |
       | Administration->System                                                   | TRUE  | True  |
       | Administration->System->Installed Modules                                | TRUE  | False |
@@ -153,7 +151,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Administration Role
       | Watchlist Manager->Administration->Normalization Manager                 | FALSE | False |
       | Watchlist Manager->Administration->WLM List Metrics                      | TRUE  | False |
       | Watchlist Manager->Administration->WLM Indexes Metrics                   | TRUE  | False |
-      | Watchlist Manager->Administration->WLM Coverage Report                   | FALSE | False |
+      | Watchlist Manager->Administration->View Coverage Report                  | FALSE | False |
       | Watchlist Manager->Administration->ReCalculate BO Screening Flag         | FALSE | False |
       | Watchlist Manager->Business Areas                                        | FALSE | True  |
       | Watchlist Manager->Business Areas->Business Area Listing                 | FALSE | False |
@@ -173,7 +171,10 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Administration Role
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | FALSE | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | FALSE | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | FALSE | False |
-      | Watchlist Manager->Synonyms                                              | FALSE | False |
+      | Watchlist Manager->Synonyms                                              | FALSE | TRUE  |
+      | Watchlist Manager->Synonyms->Synonym Rules Manager                       | FALSE | False |
+      | Watchlist Manager->Synonyms->Import Synonyms                             | FALSE | False |
+      | Watchlist Manager->Synonyms->Export Synonyms                             | FALSE | False |
       | Watchlist Manager->Ad hoc Lookup                                         | FALSE | False |
       | Watchlist Manager->Email Admin Table                                     | FALSE | False |
       | Watchlist Manager->Test Message                                          | FALSE | False |
@@ -185,21 +186,22 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Administration Role
       | Services Manager->Send Test Message                                      | TRUE  | False |
       | Services Manager->Error Log                                              | TRUE  | False |
       | Services Manager->Operations                                             | TRUE  | True  |
-      | Services Manager->Operations->Monitoring Configuration                   | FALSE | False |
-      | Services Manager->Operations->Monitoring                                 | FALSE | False |
-      | Services Manager->Acquisition Progress                                   | FALSE | False |
-      | Services Manager->Acquisition Results                                    | FALSE | False |
+      | Services Manager->Operations->Monitoring Configuration                   | TRUE  | False |
+      | Services Manager->Operations->Monitoring                                 | TRUE  | False |
+      | Services Manager->Acquisition Progress                                   | TRUE  | False |
       | Command And Control                                                      | FALSE | True  |
       | Command And Control->Configuration                                       | FALSE | False |
       | Command And Control->Export Configuration                                | FALSE | False |
       | Command And Control->Import Configuration                                | FALSE | False |
       | Command And Control->Reload Configuration                                | FALSE | False |
       | Command And Control->Report Builder                                      | FALSE | False |
-      | Scenario Manager CDD                                                     | TRUE  | True  |
-      | Scenario Manager CDD->Risk Model Administration                          | TRUE  | True  |
-      | Scenario Manager CDD->Scenario Manager                                   | TRUE  | False |
-      | Scenario Manager CDD->Shared List Management                             | TRUE  | False |
-      | Scenario Manager CDD->Refresh                                            | TRUE  | False |
-      | Scenario Manager CDD->Rescore Subjects                                   | TRUE  | False |
+      | Scenario Manager - CDD->Risk Model Administration                        | TRUE  | True  |
+      | Scenario Manager - CDD->Risk Model Administration->Risk Model Manager CDD| TRUE  | False |
+      | Scenario Manager - CDD->Risk Model Administration->Import Risk Model     | TRUE  | False |
+      | Scenario Manager - CDD->Risk Model Administration->Export Risk Model     | TRUE  | False |
+      | Scenario Manager - CDD->Scenario Manager                                 | TRUE  | False |
+      | Scenario Manager - CDD->Shared List Management                           | TRUE  | False |
+      | Scenario Manager - CDD->Refresh                                          | TRUE  | False |
+      | Scenario Manager - CDD->Rescore Subjects                                 | TRUE  | False |
       | Compliance Simulation                                                    | FALSE | True  |
       | Compliance Simulation->WLM Simulation                                    | FALSE | False |
