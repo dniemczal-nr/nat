@@ -316,10 +316,16 @@ public class QueryTeamAlertsPage extends CommonNetRevealPage<QueryTeamAlertsPage
     public void openAlert() {
         // Locator of the DataTables "processing" overlay that can intercept the click, and of the
         // first alert link. Under full-regression load the overlay appears/disappears repeatedly,
-        // so we delegate to a robust click that guards against and retries on interception,
-        // falling back to a JS click as a last resort.
+        // so we first wait for it to finish and then delegate to a robust click that guards against
+        // and retries on interception, falling back to a JS click as a last resort.
+        //
+        // The alert-id cell is matched with contains(@class,'ALERT_IDENTIFIER') rather than an exact
+        // class: the "sorting_1" suffix is only present while the table is sorted by Alert Id, so an
+        // exact-match locator would silently miss the link (and never click) on any other sort order.
         By processingOverlay = By.xpath("//div[contains(@id,'interactiveListTable_processing')]");
-        By firstAlertLink = By.xpath("(//td[@class='ALERT_IDENTIFIER sorting_1']/a)[1]");
+        By firstAlertLink = By.xpath(
+                "(//td[contains(concat(' ', normalize-space(@class), ' '), ' ALERT_IDENTIFIER ')]/a)[1]");
+        waits.waitForProcessingToFinish(processingTable);
         waits.clickIgnoringProcessingOverlay(firstAlertLink, processingOverlay, 30);
     }
 
