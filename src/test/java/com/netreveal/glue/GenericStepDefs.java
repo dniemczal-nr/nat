@@ -2598,4 +2598,24 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             Assert.assertTrue(actualDataList.contains(expectedData));
         }
     }
+
+    @Then("I assert that I see value {string} next to label {string}")
+    public void assertThatISeeValueNextToLabel(String expectedValue, String labelText) {
+
+        String xpath =
+                "//label[normalize-space()='" + labelText + "']"
+                        + "/ancestor::td[1]//span[contains(@class,'ab-value')]";
+
+        WebElement valueElement = driver.findElement(By.xpath(xpath));
+
+        String actualValue = valueElement.getText().trim();
+
+        Assert.assertEquals(
+                actualValue,
+                expectedValue,
+                "Expected value '" + expectedValue
+                        + "' next to label '" + labelText
+                        + "' but found '" + actualValue + "'"
+        );
+    }
 }
