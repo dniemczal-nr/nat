@@ -528,6 +528,10 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public boolean isElementNotPresent(WebElement webElement) {
+        return !isElementPresent(webElement);
+    }
+
     public void unzip(String source, String destination, String password) {
         try {
             ZipFile zipFile = new ZipFile(source);

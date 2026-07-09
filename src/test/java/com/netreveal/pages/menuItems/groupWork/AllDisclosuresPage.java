@@ -2,6 +2,7 @@ package com.netreveal.pages.menuItems.groupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.util.DownloadHelper;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -36,6 +37,12 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
 
     @FindBy(xpath = "(//td[contains(@class, 'Preview')])[1]/a")
     private WebElement previewButtonForFirstDisclosure;
+
+    @FindBy(xpath = "(//td[contains(@class, 'STATUS')]/span)[1]")
+    private WebElement firstDisclosureStatus;
+
+    @FindBy(xpath = "//a[text()='Edit']")
+    private WebElement disclosureEditButton;
 
     public void clickClearButtonToClearSearchCriteria() {
         waits.waitForElementToBeClickableAndClick(clearButton);
@@ -87,5 +94,31 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
                 throw new RuntimeException("Error verifying downloaded file name", e);
             }
         }
+    }
+
+    public void searchDisclosureWithTextFieldAndValue(String fieldName, String searchText) {
+        String xpath = "//span[label[text()='" + fieldName + "']]/following-sibling::span/input";
+        driver.findElement(By.xpath(xpath)).clear();
+        driver.findElement(By.xpath(xpath)).sendKeys(searchText);
+    }
+
+    public void clickSearchDisclosureButton() {
+        if (utils.isElementPresent(searchButton)) {
+            searchButton.click();
+            waits.waitForProcessingToFinish(processingTable);
+        }
+    }
+
+    public void validateFirstDisclosureStatus(String status) {
+        waits.waitForElementVisibility(firstDisclosureStatus);
+        String actualStatus = firstDisclosureStatus.getText();
+        if (!actualStatus.equalsIgnoreCase(status)) {
+            throw new RuntimeException("First disclosure status is: " + actualStatus + ". It does not match expected status: " + status);
+        }
+    }
+
+    public void clickDisclosureEditButton() {
+        waits.waitForElementToBeClickableAndClick(disclosureEditButton);
+        verifyUserIsPresentOnEditDisclosurePage();
     }
 }

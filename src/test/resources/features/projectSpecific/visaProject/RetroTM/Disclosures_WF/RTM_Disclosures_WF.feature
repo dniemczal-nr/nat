@@ -34,3 +34,21 @@ Feature: Verify disclosures workflow for Retro TM
     And I click on search button on all disclosures page
     When I click on Preview button for the first disclosure in the list
     Then I Validate that report pdf is downloaded successfully
+
+
+  @Outline_RtmDisclosureC
+  Scenario Outline: <Jira Id> Verify that user is able to Submit Disclosure for review
+    Given I log into NetReveal as "test_b2bc_aml_co_01"
+    And I create a disclosure and validate it
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Disclosures"
+    And I change search view to "FinCEN" on All Disclosures Page
+    When I search disclosure with text field "Disclosure ID" and value ""
+    Then I validate status of first disclosure is "New"
+    When I click on edit button for disclosure
+    And I click on Submit Disclosure For Review button on disclosure details page
+    And I fill reason as "<reason>" and reviewer as "<reviewer>" on Submit Disclosure For Review page
+
+    Examples:
+      | Jira Id    | reason               | reviewer                            |
+      | VSAML-4723 | SAR requiring review | B2BC AML Compliance Officer 01 Test |
