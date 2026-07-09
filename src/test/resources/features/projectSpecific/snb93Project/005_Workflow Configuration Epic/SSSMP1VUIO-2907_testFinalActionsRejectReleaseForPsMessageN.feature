@@ -27,7 +27,7 @@ Feature: SSSMP1VUIO-2907 Test final actions Reject + Release for PS message (PRE
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactionstab"
     And I search for the remembered transaction ID in the Message Id field
     And I open first Active Transaction on Transaction Worklist Page
-    And I open Alert number "1" on Transaction Worklist Page
+    And I open Alert with "requester_LegalList_idnumber_062302" value in Detection Check column
     #Execute Assign action
     And I select key action type: "Assign"
     And I select value: "SSU Investigator Group" from dropdown list with name: "GROUP_ID"
@@ -96,7 +96,7 @@ Feature: SSSMP1VUIO-2907 Test final actions Reject + Release for PS message (PRE
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
     And I search for the remembered transaction ID in the Message Id field
     And I open first Active Transaction on Transaction Worklist Page
-    And I open Alert number "2" on Transaction Worklist Page
+    And I open Alert with "requester_AMLRestrictedClientsList_na_062302" value in Detection Check column
       #Execute Assign action
     And I select key action type: "Assign"
     And I select value: "AML Investigator Group" from dropdown list with name: "GROUP_ID"
