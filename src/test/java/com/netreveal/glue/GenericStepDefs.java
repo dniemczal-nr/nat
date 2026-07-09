@@ -2644,34 +2644,61 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("I get table with name {string} and store in TABLE_CONTENT")
     public void iGetTableWithNameAndStoreInTableContent(String tableName) {
-        By tableXpath = By.xpath("//table[@id='" + tableName + "']");
-        By nextButtonCriteria = By.xpath("//a[contains(@class, 'btn-toolNext') and @aria-label='Go To Next Page']");
+
         StringBuilder tableData = new StringBuilder();
 
-        while (true) {
-            WebElement tableElement = wait.until(ExpectedConditions.visibilityOfElementLocated(tableXpath));
+        By tableLocator = By.id(tableName);
+        By nextPageLocator = By.xpath("//a[@aria-label='Go To Next Page']");
 
+        while (true) {
+
+            WebElement table = wait.until(
+                    ExpectedConditions.visibilityOfElementLocated(tableLocator));
+
+            // Header only once
             if (tableData.length() == 0) {
-                List<WebElement> headerCells = tableElement.findElements(By.xpath(".//thead/tr/th"));
-                String headerRowText = headerCells.stream().map(WebElement::getText).collect(Collectors.joining("\t"));
-                tableData.append(headerRowText).append("\n");
+                String header = table.findElements(By.xpath(".//thead/tr/th"))
+                        .stream()
+                        .map(WebElement::getText)
+                        .collect(Collectors.joining("\t"));
+
+                tableData.append(header).append("\n");
             }
 
-            List<WebElement> rows = tableElement.findElements(By.xpath(".//tbody/tr"));
-            for (WebElement row : rows) {
-                List<WebElement> cells = row.findElements(By.tagName("td"));
-                String rowText = cells.stream().map(WebElement::getText).collect(Collectors.joining("\t"));
+            // Rows
+            for (WebElement row : table.findElements(By.xpath(".//tbody/tr"))) {
+
+                String rowText = row.findElements(By.tagName("td"))
+                        .stream()
+                        .map(WebElement::getText)
+                        .collect(Collectors.joining("\t"));
+
                 tableData.append(rowText).append("\n");
             }
-            List<WebElement> nextButtons = driver.findElements(nextButtonCriteria);
-            if (nextButtons.isEmpty() || !nextButtons.get(0).isDisplayed()) {
+
+            // Next page
+            List<WebElement> nextButtons = driver.findElements(nextPageLocator);
+
+            if (nextButtons.isEmpty()) {
                 break;
             }
-            nextButtons.get(0).click();
-            wait.until(ExpectedConditions.stalenessOf(tableElement));
+
+            try {
+                WebElement currentTable = table;
+
+                nextButtons.get(0).click();
+
+                wait.until(ExpectedConditions.stalenessOf(currentTable));
+
+            } catch (Exception e) {
+                break; // no more pages
+            }
         }
+
         tableContent = tableData.toString();
-        System.out.println("Extracted TABLE_CONTENT:\n" + tableContent);
+
+        System.out.println("TABLE_CONTENT:");
+        System.out.println(tableContent);
     }
 
     @Then("I extract and verify the presence of values in the table")

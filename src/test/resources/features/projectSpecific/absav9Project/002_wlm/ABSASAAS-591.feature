@@ -28,8 +28,45 @@ Feature: NetReveal login permission procedure tests per user
     # Checking List Filters
     And I get table with name "sys_wlm_section_ListFilters_listTable" and store in TABLE_CONTENT
     Then I extract and verify the presence of values in the table
-      | field       | value                  |
-      | Filter Name | ABSA PEP List KE Delta |
+      | field       | value                      |
+      | Filter Name | ABSA List                  |
+      | Filter Name | ABSA List ASUK delta       |
+      | Filter Name | ABSA List BW delta         |
+      | Filter Name | ABSA List DXB delta        |
+      | Filter Name | ABSA List GH delta         |
+      | Filter Name | ABSA List KE delta         |
+      | Filter Name | ABSA List MU delta         |
+      | Filter Name | ABSA List MZ delta         |
+      | Filter Name | ABSA List SC delta         |
+      | Filter Name | ABSA List TZ_ABT delta     |
+      | Filter Name | ABSA List TZ_NBC delta     |
+      | Filter Name | ABSA List UG delta         |
+      | Filter Name | ABSA List ZA_G delta       |
+      | Filter Name | ABSA List ZA_W delta       |
+      | Filter Name | ABSA List ZM delta         |
+      | Filter Name | ABSA MU List MU delta      |
+      | Filter Name | ABSA PEP List              |
+      | Filter Name | ABSA PEP List ASUK Delta   |
+      | Filter Name | ABSA PEP List BW Delta     |
+      | Filter Name | ABSA PEP List DXB Delta    |
+      | Filter Name | ABSA PEP List GH Delta     |
+      | Filter Name | ABSA PEP List KE Delta     |
+      | Filter Name | ABSA PEP List MU Delta     |
+      | Filter Name | ABSA PEP List MZ Delta     |
+      | Filter Name | ABSA PEP List SC Delta     |
+      | Filter Name | ABSA PEP List TZ_ABT Delta |
+      | Filter Name | ABSA PEP List TZ_NBC Delta |
+      | Filter Name | ABSA PEP List UG Delta     |
+      | Filter Name | ABSA PEP List ZA_G Delta   |
+      | Filter Name | ABSA PEP List ZA_W Delta   |
+      | Filter Name | ABSA PEP List ZM Delta     |
+      | Filter Name | ABSA ZA List               |
+      | Filter Name | ABSA ZA List ASUK Delta    |
+      | Filter Name | ABSA ZA List DXB Delta     |
+      | Filter Name | ABSA ZA List MU Delta      |
+      | Filter Name | ABSA ZA List ZA_G Delta    |
+      | Filter Name | ABSA ZA List ZA_W Delta    |
+      | Filter Name | ABSA MU List               |
 
     Examples:
       | user  |
