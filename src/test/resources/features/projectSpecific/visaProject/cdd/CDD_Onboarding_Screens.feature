@@ -62,3 +62,51 @@ Feature: Verify CDD onboarding screens
     And I navigate to "AMLQ PDF Uploads" tab on Customer Details Page
     And I clicks on the PDF download link
     Then I verify AMLQ PDF file is downloaded successfully
+
+    @CDD_Screens_CustomerDetails
+  Scenario: Verify Customer Details after PDF upload which covers testcases : <VSAML-4504 , VSAML-4510 and VSAML-4511 >
+    When I log into NetReveal as "test_b2bc_cdd_m_02"
+    And I am on Main Menu
+    And I open menu item: "Group Work->B2BC Initiate Onboarding"
+    And I create cdd onboarding alert
+    And I perform the different workflow action on cdd alert details page for the following status transition:
+      | fromStatus       | toStatus                      | commentReasonRequired |
+      | Ready            | VGSI AMLQ Review              | false                 |
+      | VGSI AMLQ Review | VGSI AMLQ Pending with Client | false                 |
+    And I update the customer onboarding PDF file with pdf "VBC_AMLQ_GoodPDF_Editable.pdf"
+    And I perform the pdf upload action on cdd alert details page for the following status transition:
+    And I logout
+    When I log into NetReveal as "test_b2bc_cdd_m_02"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
+    And I clear filters from Matching Alerts table on All Alerts Page
+    And I filter the results by "Alert Identifier" column with "" value
+    And I wait for the alert until status become "Screening and Scoring Completed" on all alerts search page
+    And I select the first available alert on My Alerts Page
+    And I click on CustomerId link on Alert Details Page
+    And I assert that "Name,Customer ID,Address" is displayed on Company Overview tab on customer details page
+    And I see and expand "Countries" section on customer details page
+    And I assert that "Country Of Origin,Country of Residence" is displayed on country section on customer details page
+    And I see and expand "Other Classification Attributes" section
+    Then I assert that "Organization Unit,BIC" is displayed
+    And I navigate to "Subject" tab on Customer Details Page
+    Then I assert that unlink option should not be visible for any connected parties on customer details page
+    And I am on Main Menu
+    And I open menu item: "Group Work->B2BC Initiate Onboarding"
+    And I create cdd onboarding alert
+    And I perform the different workflow action on cdd alert details page for the following status transition:
+      | fromStatus       | toStatus                      | commentReasonRequired | jiraId     |
+      | Ready            | VGSI AMLQ Review              | false                 | VSAML-4444 |
+      | VGSI AMLQ Review | VGSI AMLQ Pending with Client | false                 | VSAML-4445 |
+    And I perform the pdf upload action on cdd alert details page for the following status transition:
+    And I logout
+    When I log into NetReveal as "test_b2bc_cdd_m_02"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
+    And I clear filters from Matching Alerts table on All Alerts Page
+    And I filter the results by "Alert Identifier" column with "" value
+    And I wait for the alert until status become "AMLQ Upload Failed" on all alerts search page
+    And I select the first available alert on My Alerts Page
+    Then I validate that is customer id linked to alert on alert details page

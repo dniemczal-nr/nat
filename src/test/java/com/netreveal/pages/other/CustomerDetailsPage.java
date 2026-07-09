@@ -1,7 +1,6 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import com.util.DownloadHelper;
 import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
@@ -1046,22 +1045,17 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         return documentLink;
     }
 
-    public void validateCDDOnboardingPdfIsDownloadedSuccessfully() {
-        DownloadHelper downloadHelper = new DownloadHelper();
-        try {
-            downloadHelper.waitForFileDownload();
-            if (!downloadHelper.isReportPdfDownloaded()) {
-                throw new RuntimeException("Report PDF was not downloaded successfully");
-            }
-        } catch (Exception ex) {
-            try {
-                String href = documentLink.getAttribute("href");
-                String filename = "VBC_AMLQ_GoodPDF_Editable";
-                downloadHelper.verifyDownloadedFileName(driver, href, filename);
-            } catch (Exception e) {
-                throw new RuntimeException("Error verifying downloaded file name", e);
+    public boolean isUnlinkOptionAvailableForConnectedParties() {
+        List<WebElement> unlinkCells = driver.findElements(By.xpath("//td[contains(@class,' LINKED_CUSTOMER_NAME')]//following-sibling::td[contains(@class ,' UNLINK_IMG_SRC')]"));
+
+        for (WebElement cell : unlinkCells) {
+
+            List<WebElement> links = cell.findElements(By.tagName("a"));
+
+            if (!links.isEmpty()) {
+                return true;
             }
         }
+        return false;
     }
-
 }

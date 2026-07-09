@@ -48,7 +48,7 @@ public class GroupWorkStepDefs {
     private CreateCasePage createCasePage;
     private SearchCasePage searchCasePage;
     private MainMenuPage mainMenuPage;
-    private CustomerDetailsPage customerDetail;
+    private CustomerDetailsPage customerDetailsPage;
 
     private FintracStrHomePage fintracStrHomePage;
     private CreateAlertStepOnePage createAlertStepOnePage;
@@ -4203,4 +4203,15 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSaveButtonToAddNote();
     }
 
+    @Then("I validate that is customer id linked to alert on alert details page")
+    public void iValidateThatIsCustomerIdLinkedToAlertOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isCustomerIdLinkedToAlert()).isFalse();
+    }
+
+    @Then("I assert that unlink option should not be visible for any connected parties on customer details page")
+    public void iAssertThatUnlinkOptionShouldNotBeVisibleForAnyConnectedPartiesOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isUnlinkOptionAvailableForConnectedParties()).isFalse();
+    }
 }
