@@ -80,7 +80,7 @@ public class OddIspStepDefs {
     @Given("^The \"(.*)\" is not present in Accounts table")
     public void theAccountIsNotPresentInAccountsTable(String account) throws Exception {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String query = String.format("select count(1) as accountCount from accounts where account_id like '%s%%'", account);
+        String query = String.format("select count(1) as accountCount from accounts where account_id like '%s\\_%%' ESCAPE '\\'", account);
         System.out.println(query);
         String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "accountCount");
         if (!result.equalsIgnoreCase("0")) {
