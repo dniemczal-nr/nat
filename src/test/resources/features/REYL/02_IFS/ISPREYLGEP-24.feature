@@ -10,14 +10,15 @@ Feature: ACCOUNTS table meeting details validation
     Given I open NetReveal Environment
 
   @TC-GEP24-INSERT
-  Scenario: Load DONOTUPDATE(INSERT) test customers and process them
+  Scenario: Load test files(accounts and customer) and process them
     Given I increment endofday by one for default orgunit
     And I set connection with BATCH server
     And I set SFTP Channel connection with BATCH server
     When I read and store date from endofday file from BATCH server for default orgunit
     And I save the current timestamp from the database
     And I insert files with correct end of day into default orgunit directory
-      | ./testFiles/IFS/ISPREYLGEPX-90/INSERT/CUSTOMERS_YYYYMMDD.txt |
+      | ./testFiles/IFS/ISPREYLGEP-15/ISPREYLGEP-24/CUSTOMERS_YYYYMMDD.txt |
+      | ./testFiles/IFS/ISPREYLGEP-15/ISPREYLGEP-24/ACCOUNTS_YYYYMMDD.txt |
     And I wait for the acquisition to finish
     And I wait for the scoring to finish
 
