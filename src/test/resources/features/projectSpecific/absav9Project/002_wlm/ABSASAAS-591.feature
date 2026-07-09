@@ -18,14 +18,19 @@ Feature: NetReveal login permission procedure tests per user
     And I assert that I see value "ABSA Private List" next to label "List Name"
     And I assert that I see value "ABSA Private Lists used for S&P screening" next to label "List Description"
     And I assert that I see value "Generic List" next to label "List Type"
-    And I assert that I see value "UNQUE_KEY" next to label "Finger Print Method"
-    And I assert that I see value "NA" next to label "DB Source Name"
+    And I assert that I see value "UNIQUE_KEY" next to label "Finger Print Method"
+    And I assert that I see value "" next to label "DB Source Name"
     And I assert that I see value "Memory" next to label "Index Storage Type"
     And I assert that I see value "WLM" next to label "Domain"
-    And I assert that I see value "NA" next to label "Table Name"
+    And I assert that I see value "" next to label "Table Name"
     And I assert that I see value "Shared" next to label "Organization"
 
     # Checking List Filters
+    And I get table with name "sys_wlm_section_ListFilters_listTable" and store in TABLE_CONTENT
+    Then I extract and verify the presence of values in the table
+      | field       | value                  |
+      | Filter Name | ABSA PEP List KE Delta |
+
     Examples:
       | user  |
       | admin |
