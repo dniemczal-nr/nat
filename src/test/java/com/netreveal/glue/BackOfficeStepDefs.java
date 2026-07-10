@@ -6,9 +6,11 @@ import com.netreveal.pages.menuItems.backOffice.CardsPage;
 import com.netreveal.pages.menuItems.backOffice.TransactionsPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.AssociatedPartiesPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.CustomersPage;
+import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.other.*;
 import com.netreveal.support.ScenarioDataContainer;
 import com.util.DateUtil;
+import com.util.DownloadHelper;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.testng.Assert;
@@ -28,6 +30,8 @@ public class BackOfficeStepDefs {
     private EmployeeDetailsPage employeeDetailsPage;
     private TransactionDetailsPage transactionDetailsPage;
     private TransactionsPage transactionsPage;
+    private CommonNetRevealPage commonNetRevealPage;
+
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     @When("^I am searching for all customers on Customers Page$")
@@ -1706,6 +1710,20 @@ public class BackOfficeStepDefs {
     public void iSelectFirstAvailableAlert() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.clickOnAlertIdLink();
+    }
+
+    @When("I clicks on the PDF download link")
+    public void iClicksOnThePDFDownloadLink() {
+        DownloadHelper downloadHelper = new DownloadHelper();
+        downloadHelper.prepareDownloadDirectory();
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.clickOnPDFDownloadLink();
+    }
+
+    @Then("I verify AMLQ PDF file is downloaded successfully")
+    public void iVerifyAmlqPdfFileIsDownloadedSuccessfully() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.validatePdfIsDownloadedSuccessfully(ScenarioDataContainer.getInstance().getValue("uniquePdfFileName"), customerDetailsPage.getPdfDownloadLink());
     }
 
     @Then("I verify that periodic review alert is present on Customer Details Page")

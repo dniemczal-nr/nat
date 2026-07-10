@@ -95,6 +95,17 @@ public class DownloadHelper {
         }
     }
 
+    public boolean isPdfDownloaded(String fileNameContains) {
+        try (Stream<Path> files = Files.list(Constants.sDownloadDirectory)) {
+            return files.filter(Files::isRegularFile)
+                    .map(file -> file.getFileName().toString().toLowerCase())
+                    .anyMatch(fileName -> fileName.endsWith(".pdf")
+                            && fileName.contains(fileNameContains.toLowerCase()));
+        } catch (IOException e) {
+            throw new RuntimeException("Error checking PDF download", e);
+        }
+    }
+
     private boolean isValidReportPdfName(String fileName) {
         return fileName.matches("report( \\(\\d+\\))?\\.pdf");
     }

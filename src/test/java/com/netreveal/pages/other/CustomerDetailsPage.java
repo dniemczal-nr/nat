@@ -5,7 +5,6 @@ import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.FluentWait;
-
 import java.time.Duration;
 import java.util.List;
 
@@ -139,6 +138,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     @FindBy(xpath = "//span[contains(@id,'addNote')]/img")
     private WebElement addNoteIcon;
+
+    @FindBy(xpath = "//span[contains(@id,'addNote')]/img")
+    private WebElement addNoteButton;
 
     @FindBy(xpath = "//textarea[contains(@id,'AddNoteText')]")
     private WebElement noteTextField;
@@ -292,6 +294,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     @FindBy(xpath = "//td[contains(@class,'ALERT_IDENTIFIER')]")
     private WebElement alertLink;
+
+    @FindBy(xpath = "//td[contains(@class , 'DOCUMENT_NAME')]//a")
+    private WebElement documentLink;
 
     @FindBy(xpath = "EIM_CustomerAlertsList_interactiveListTable_EIM_AlertTypeSubTypeCode_filterCell_0")
     private WebElement typeSubtypeDropdownButton;
@@ -1031,4 +1036,26 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         clickRefreshButton();
     }
 
+    public void clickOnPDFDownloadLink() {
+        waits.waitForElementToBeClickableAndClick(documentLink);
+    }
+
+    public WebElement getPdfDownloadLink() {
+        waits.waitForElementVisibility(documentLink);
+        return documentLink;
+    }
+
+    public boolean isUnlinkOptionAvailableForConnectedParties() {
+        List<WebElement> unlinkCells = driver.findElements(By.xpath("//td[contains(@class,' LINKED_CUSTOMER_NAME')]//following-sibling::td[contains(@class ,' UNLINK_IMG_SRC')]"));
+
+        for (WebElement cell : unlinkCells) {
+
+            List<WebElement> links = cell.findElements(By.tagName("a"));
+
+            if (!links.isEmpty()) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

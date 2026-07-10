@@ -21,6 +21,7 @@ import io.cucumber.java.en.When;
 import org.apache.logging.log4j.*;
 import org.testng.asserts.SoftAssert;
 
+import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.time.ZonedDateTime;
 import java.time.ZoneId;
@@ -729,13 +730,17 @@ public class AlertStepDefs {
         }
     }
 
-    @When("I update the customer onboarding PDF file")
-    public void iUploadCustomerPDFFile() {
+    @When("I update the customer onboarding PDF file with pdf {string}")
+    public void iUploadCustomerPDFFile(String pdfFileName) {
         PdfBusinessIdEditior pdfEditor = new PdfBusinessIdEditior();
-        String inputPdfPath = "testFiles/onboarding/VBC_AMLQ_GoodPDF_Editable.pdf";
+        String inputPdfPath = "testFiles/onboarding/" + pdfFileName;
         String uniqueBivValue = DateUtil.getCurrentDateAndTime();
         String path = pdfEditor.copyAndEditBusinessIDInPDF(inputPdfPath, uniqueBivValue);
         ScenarioDataContainer.getInstance().putValue("pdfPath", path);
+        ScenarioDataContainer.getInstance().putValue("pdfFileName", pdfFileName);
+        String fileName = Paths.get(path).getFileName().toString();
+        ScenarioDataContainer.getInstance().putValue("uniquePdfFileName", fileName);
+
     }
 
     @When("^I select reason as \"(.*)\" if empty, fill the comment if mandatory and click on save button$")

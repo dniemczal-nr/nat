@@ -2,6 +2,7 @@ package com.netreveal.pages;
 
 import com.frameworkium.core.ui.pages.*;
 import com.netreveal.support.*;
+import com.util.DownloadHelper;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.*;
 
@@ -351,4 +352,20 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         }
     }
 
+    public void validatePdfIsDownloadedSuccessfully(String filename , WebElement documentLink) {
+        DownloadHelper downloadHelper = new DownloadHelper();
+        try {
+            downloadHelper.waitForFileDownload();
+            if (!downloadHelper.isReportPdfDownloaded()) {
+                throw new RuntimeException("Report PDF was not downloaded successfully");
+            }
+        } catch (Exception ex) {
+            try {
+                String href = documentLink.getAttribute("href");
+                downloadHelper.verifyDownloadedFileName(driver, href, filename);
+            } catch (Exception e) {
+                throw new RuntimeException("Error verifying downloaded file name", e);
+            }
+        }
+    }
 }
