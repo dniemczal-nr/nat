@@ -46,7 +46,7 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
     private WebElement performButton;
 
 
-    public static ReasonAndCommentPage initAlertDetailsManualPage() {
+    public static ReasonAndCommentPage initReasonAndCommentPage() {
         return new ReasonAndCommentPage().get();
     }
 

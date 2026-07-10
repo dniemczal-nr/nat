@@ -25,6 +25,7 @@ Feature: Verify disclosures workflow for Retro TM
     Then I validate workflow action completion message is displayed
     And I verify user is present on edit disclosure page
 
+
   @Outline_RtmDisclosureB
   Scenario: VSAML-4735 Verify user is able to preview a disclosure
     Given I log into NetReveal as "test_b2bc_aml_co_01"
@@ -37,18 +38,35 @@ Feature: Verify disclosures workflow for Retro TM
 
 
   @Outline_RtmDisclosureC
-  Scenario Outline: <Jira Id> Verify that user is able to Submit Disclosure for review
+  Scenario Outline: <Jira Id> Verify that user is able to "<disclosureKeyAction>" from disclosure status "<disclosureFromStatus>" to "<disclosureToStatus>"
     Given I log into NetReveal as "test_b2bc_aml_co_01"
     And I create a disclosure and validate it
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
     And I change search view to "FinCEN" on All Disclosures Page
     When I search disclosure with text field "Disclosure ID" and value ""
-    Then I validate status of first disclosure is "New"
-    When I click on edit button for disclosure
+    Then I validate status of first disclosure is "<disclosureFromStatus>"
+    And I validate disclosure linked case status is "<linkedCaseFromStatus>"
+    When I click back button present on the Page
+    And I click on edit button for disclosure
     And I click on Submit Disclosure For Review button on disclosure details page
     And I fill reason as "<reason>" and reviewer as "<reviewer>" on Submit Disclosure For Review page
+    Then I validate workflow action completion message is displayed
+    When I am on Main Menu
+    And I open menu item: "Group Work->All Disclosures"
+    And I change search view to "FinCEN" on All Disclosures Page
+    And I search disclosure with text field "Disclosure ID" and value ""
+    Then I validate status of first disclosure is "<disclosureToStatus>"
+    And I validate disclosure linked case status is "<linkedCaseToStatus>"
+    When I click back button present on the Page
+    Then I assert disclosure audit log row "1" if "true"
+      | fieldName    | expectedValue          |
+      | From Status  | <disclosureFromStatus> |
+      | To Status    | <disclosureToStatus>   |
+      | Action       | <disclosureKeyAction>  |
+      | Performed By | <performedBy>          |
+      | Reason       | <reason>               |
 
     Examples:
-      | Jira Id    | reason               | reviewer                            |
-      | VSAML-4723 | SAR requiring review | B2BC AML Compliance Officer 01 Test |
+      | Jira Id    | disclosureKeyAction          | disclosureFromStatus | disclosureToStatus        | reason               | linkedCaseFromStatus  | linkedCaseToStatus | reviewer                            | performedBy                         |
+      | VSAML-4723 | Submit Disclosure For Review | New                  | Disclosure Pending Review | SAR requiring review | Disclosure Determined | Disclosure Review  | B2BC AML Compliance Officer 01 Test | B2BC AML Compliance Officer 01 Test |

@@ -4,6 +4,7 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.DatabaseDataHandler;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
@@ -47,13 +48,10 @@ public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetails
     @FindBy(xpath = "//input[contains(@type, 'checkbox') and contains(@id, 'IsPEP')]//following-sibling::label")
     private WebElement isPepCheckbox;
 
-    @FindBy(xpath = "//td[contains(@class,'Validation_required') and ./span[contains(text(),'Yes')]]/following-sibling::td/a")
-    private List<WebElement> validationRequiredSteps;
-
     @FindBy(xpath = "//select[contains(@id, 'SelectFinAndFilingInstitutions')]")
     private WebElement filingInstitutionSelect;
 
-    @FindBy(xpath = "//a[@title='Validate And Save']")
+    @FindBy(xpath = "//a[@title='Validate And Save'] | //a[@title='Validate and Save']")
     private WebElement validateAndSaveButton;
 
     @FindBy(xpath = "//select[@name='FIN_INS_TYPE_CODE']")
@@ -193,12 +191,15 @@ public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetails
     }
 
     public void validateDisclosureForRTM() {
-        for (WebElement step : validationRequiredSteps) {
+        List<WebElement> validationRequiredTotalSteps = driver.findElements(By.xpath("//td[contains(@class,'Validation_required') and ./span[contains(text(),'Yes')]]/following-sibling::td/a"));
+        for (int i = 0; i < validationRequiredTotalSteps.size(); i++) {
+            List<WebElement> validationRequiredSteps = driver.findElements(By.xpath("//td[contains(@class,'Validation_required') and ./span[contains(text(),'Yes')]]/following-sibling::td/a"));
+            WebElement step = validationRequiredSteps.get(0);
             String stepName = step.getText().trim();
             waits.waitForElementToBeClickableAndClick(step);
             validateStepForRTM(stepName);
-            verifyDisclosureValidationRequiredSetToNo();
         }
+        verifyDisclosureValidationRequiredSetToNo();
     }
 
     private void isValidationRequiredChangedToNo(String stepName) {
@@ -253,6 +254,7 @@ public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetails
         waits.waitForElementVisibility(filingInstitutionTypeSelect);
         new Select(filingInstitutionTypeSelect).selectByVisibleText("Securities/Futures");
         new Select(filingInstitutionIdTypeSelect).selectByIndex(0);
+        filingInstitutionIdTypeSelect.sendKeys(Keys.TAB);
         clickValidateAndSaveAndVerifyStepValidation("C: Filing Institution Details");
     }
 

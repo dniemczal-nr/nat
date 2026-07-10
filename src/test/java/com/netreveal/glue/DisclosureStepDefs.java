@@ -4,15 +4,22 @@ import com.netreveal.pages.ReasonAndCommentPage;
 import com.netreveal.pages.menuItems.groupWork.AllDisclosuresPage;
 import com.netreveal.pages.menuItems.myWork.myCases.CreateCasePage;
 import com.netreveal.pages.other.CaseDetailsPage;
+import com.netreveal.pages.other.DisclosureAuditLogPage;
 import com.netreveal.pages.other.DisclosureDetailsPage;
 import com.netreveal.support.ScenarioDataContainer;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+
+import java.util.List;
+import java.util.Map;
 
 public class DisclosureStepDefs {
     private AllDisclosuresPage allDisclosuresPage;
     private DisclosureDetailsPage disclosureDetailsPage;
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+    private CaseDetailsPage caseDetailsPage;
+    private DisclosureAuditLogPage disclosureAuditLogPage;
 
     @Then("I verify user is present on edit disclosure page")
     public  void iVerifyUserIsPresentOnEditDisclosurePage() {
@@ -55,7 +62,7 @@ public class DisclosureStepDefs {
     public void iCreateADisclosureAndValidateIt() {
         CreateCasePage createCasePage = CreateCasePage.initCreateCasePage();
         createCasePage.createCaseRTM();
-        CaseDetailsPage caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.createDisclosure();
         disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
         disclosureDetailsPage.getDisclosureIdRTM();
@@ -93,7 +100,31 @@ public class DisclosureStepDefs {
 
     @When("^I fill reason as \"(.*)\" and reviewer as \"(.*)\" on Submit Disclosure For Review page$")
     public void iFillReasonAsAndReviewerAsOnSubmitDisclosureForReviewPage(String reason, String reviewer) {
-        ReasonAndCommentPage reasonAndCommentPage = new ReasonAndCommentPage();
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
         reasonAndCommentPage.fillReasonFillCommentIfMandatorySelectReviewerAndClickOnPerform(reason, reviewer);
+    }
+
+    @Then("^I validate disclosure linked case status is \"(.*)\"$")
+    public void iValidateDisclosureLinkedCaseStatusIs(String status) {
+        allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
+        allDisclosuresPage.clickDisclosureLinkedCaseName();
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.iWaitUntilUserIsPresentOnCaseDetails();
+        String actualCaseStatus = caseDetailsPage.getCaseStatus();
+        if (!actualCaseStatus.equalsIgnoreCase(status)) {
+            throw new RuntimeException("Actual case status: " + actualCaseStatus + " does not match expected status: " + status);
+        }
+    }
+
+    @Then("^I assert disclosure audit log row \"(.*)\" if \"(.*)\"$")
+    public void iAssertDisclosureAuditLogRow(String rowNum, String isReqd, DataTable dataTable) {
+        if (Boolean.parseBoolean(isReqd)) {
+            allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
+            allDisclosuresPage.clickDisclosureAuditLogButton();
+            disclosureAuditLogPage = DisclosureAuditLogPage.initDisclosureAuditLogPage();
+            List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
+            disclosureAuditLogPage.searchAuditLogByPerformedToday();
+            disclosureAuditLogPage.assertAuditLogRow(rowNum, data);
+        }
     }
 }

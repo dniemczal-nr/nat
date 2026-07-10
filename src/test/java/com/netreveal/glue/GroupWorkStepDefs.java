@@ -3692,7 +3692,7 @@ public class GroupWorkStepDefs {
 
     @When("I fill the comment, reason and hit save on {string} and Comment screen if comment and Reason required {string}")
     public void iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreenIfRequired(String isRequired, String toStatus) {
-        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
         if (isRequired.equals("true")) {
             reasonAndCommentPage.writeComment().submitWorkflow();
         } else {
@@ -3846,7 +3846,7 @@ public class GroupWorkStepDefs {
         allAlertsPage.openFirstNotLockedAlertId("Ready");
         String[] keyActions = flow.split("->");
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
         for (String keyAction : keyActions) {
             alertDetailsManualPage.selectRTMAlertKeyAction(keyAction);
             boolean isActionOnSavePresent = reasonAndCommentPage.isActionOnSavePresent(keyAction);
@@ -4055,7 +4055,7 @@ public class GroupWorkStepDefs {
             CaseDetailsPage caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
             String flow = caseDetailsPage.getFlowForCaseStatus(toStatus);
             String[] keyActions = flow.split("->");
-            ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+            ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
             for (String keyAction : keyActions) {
                 caseDetailsPage.selectRTMCaseKeyAction(keyAction);
                 reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
@@ -4083,7 +4083,7 @@ public class GroupWorkStepDefs {
         CaseDetailsPage caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         String flow = caseDetailsPage.getFlowForCaseStatus(toStatus);
         String[] keyActions = flow.split("->");
-        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
         for (String keyAction : keyActions) {
             caseDetailsPage.selectRTMCaseKeyAction(keyAction);
             reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();

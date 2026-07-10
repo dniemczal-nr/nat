@@ -44,6 +44,15 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
     @FindBy(xpath = "//a[text()='Edit']")
     private WebElement disclosureEditButton;
 
+    @FindBy(xpath = "//td[contains(@class, 'CASE_NAME')]/a")
+    private WebElement linkedCaseName;
+
+    @FindBy(xpath = "//a[span[text()='Audit Log']]")
+    private WebElement auditLogButtonMatchingDisclosuresTable;
+
+    @FindBy(xpath = "//a[text()='Search Audit Log']")
+    private WebElement disclosureSearchAuditLogHeader;
+
     public void clickClearButtonToClearSearchCriteria() {
         waits.waitForElementToBeClickableAndClick(clearButton);
     }
@@ -120,5 +129,14 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
     public void clickDisclosureEditButton() {
         waits.waitForElementToBeClickableAndClick(disclosureEditButton);
         verifyUserIsPresentOnEditDisclosurePage();
+    }
+
+    public void clickDisclosureLinkedCaseName() {
+        waits.waitForElementToBeClickableAndClick(linkedCaseName);
+    }
+
+    public void clickDisclosureAuditLogButton() {
+        waits.waitForElementToBeClickableAndClick(auditLogButtonMatchingDisclosuresTable);
+        waits.waitForElementVisibility(disclosureSearchAuditLogHeader);
     }
 }
