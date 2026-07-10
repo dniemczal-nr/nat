@@ -94,6 +94,6 @@ public class DisclosureStepDefs {
     @When("^I fill reason as \"(.*)\" and reviewer as \"(.*)\" on Submit Disclosure For Review page$")
     public void iFillReasonAsAndReviewerAsOnSubmitDisclosureForReviewPage(String reason, String reviewer) {
         ReasonAndCommentPage reasonAndCommentPage = new ReasonAndCommentPage();
-        reasonAndCommentPage.validateReasonFillCommentIfMandatorySelectReviewerAndClickOnPerform(reason, reviewer);
+        reasonAndCommentPage.fillReasonFillCommentIfMandatorySelectReviewerAndClickOnPerform(reason, reviewer);
     }
 }

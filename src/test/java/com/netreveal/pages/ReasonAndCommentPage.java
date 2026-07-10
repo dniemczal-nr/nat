@@ -202,11 +202,11 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
         saveButton.click();
     }
 
-    public void validateReasonFillCommentIfMandatorySelectReviewerAndClickOnPerform(String reason, String reviewer) {
+    public void fillReasonFillCommentIfMandatorySelectReviewerAndClickOnPerform(String reason, String reviewer) {
         waits.waitForElementVisibility(reasonSelect);
         String selectedReason = new Select(reasonSelect).getFirstSelectedOption().getText();
-        if (!selectedReason.equalsIgnoreCase(reason)) {
-            throw new RuntimeException("Actual reason: " + selectedReason + " does not match the expected value: " + reason);
+        if (selectedReason == null || selectedReason.trim().isEmpty() || !selectedReason.equalsIgnoreCase(reason)) {
+            selectReason(reason);
         }
         if (commentField.getAttribute("class").contains("mandatory") && (commentField.getText() == null || commentField.getText().trim().isEmpty())) {
             writeComment();
