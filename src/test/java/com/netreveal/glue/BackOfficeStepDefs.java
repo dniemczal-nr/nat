@@ -1723,7 +1723,7 @@ public class BackOfficeStepDefs {
     @Then("I verify AMLQ PDF file is downloaded successfully")
     public void iVerifyAmlqPdfFileIsDownloadedSuccessfully() {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
-        commonNetRevealPage.validatePdfIsDownloadedSuccessfully(ScenarioDataContainer.getInstance().getValue("pdfFileName"), customerDetailsPage.getPdfDownloadLink());
+        commonNetRevealPage.validatePdfIsDownloadedSuccessfully(ScenarioDataContainer.getInstance().getValue("uniquePdfFileName"), customerDetailsPage.getPdfDownloadLink());
     }
 
     @Then("I verify that periodic review alert is present on Customer Details Page")

@@ -64,7 +64,7 @@ Feature: Verify CDD onboarding screens
     Then I verify AMLQ PDF file is downloaded successfully
 
     @CDD_Screens_CustomerDetails
-  Scenario: Verify Customer Details after PDF upload which covers testcases : <VSAML-4504 , VSAML-4510 and VSAML-4511 >
+  Scenario: Verify Customer Details after PDF upload which covers testcases : <VSAML-4504 , VSAML-4510, VSAML-4514 and VSAML-4511 >
     When I log into NetReveal as "test_b2bc_cdd_m_02"
     And I am on Main Menu
     And I open menu item: "Group Work->B2BC Initiate Onboarding"
