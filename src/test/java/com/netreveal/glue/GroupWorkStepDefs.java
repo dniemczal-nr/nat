@@ -3797,11 +3797,11 @@ public class GroupWorkStepDefs {
         searchCasePage.selectTheFirstAvailableCase();
     }
 
-    @When("^I change \"(.*)\" alerts from status \"Ready\" to status \"Activity Appears to be Unusual\" if pre-requisite is \"(.*)\" and logged in user \"(.*)\"$")
-    public void iChangeAlertStatusFromReadyToSarRequired(String noOfAlerts, Boolean preReq, String loggedInUser) {
+    @When("^I change \"(.*)\" alerts from status \"Ready\" to status \"Activity Appears to be Unusual\" if pre-requisite is \"(.*)\" and logged in user \"(.*)\" for \"(.*)\" alert source$")
+    public void iChangeAlertStatusFromReadyToSarRequired(String noOfAlerts, Boolean preReq, String loggedInUser, String alertSource) {
         if (preReq) {
             for (int i = 0; i < Integer.parseInt(noOfAlerts); i++) {
-                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->2nd Level Review->Activity Appears to be Unusual", loggedInUser, "MANUAL");
+                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->2nd Level Review->Activity Appears to be Unusual", loggedInUser, alertSource);
             }
         }
     }
@@ -3833,7 +3833,7 @@ public class GroupWorkStepDefs {
     public void iChangeAlertStatusFromReadyToNotUnusual(String noOfAlerts, Boolean preReq, String loggedInUser) {
         if (preReq) {
             for (int i = 0; i < Integer.parseInt(noOfAlerts); i++) {
-                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be Not Unusual", loggedInUser, "MANUAL");
+                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be NOT Unusual", loggedInUser, "SM");
             }
         }
     }
@@ -3846,7 +3846,7 @@ public class GroupWorkStepDefs {
             stepDefs.iLogIntoNetRevealAs("test_b2bc_aml_m_01");
             stepDefs.iAmOnMainMenu();
             stepDefs.iOpenMenuItem("Group Work->All Alerts");
-            iFilterB2bcAmlSmAlerts("MANUAL");
+            iFilterB2bcAmlSmAlerts(alertSource);
         }
         Utils utils = new Utils();
         utils.filterResultsByColumnAndValue("Status", "Ready");
@@ -3874,7 +3874,7 @@ public class GroupWorkStepDefs {
             stepDefs.iLogIntoNetRevealAs(loggedInUser);
             stepDefs.iAmOnMainMenu();
             stepDefs.iOpenMenuItem("Group Work->All Alerts");
-            iFilterB2bcAmlSmAlerts("MANUAL");
+            iFilterB2bcAmlSmAlerts(alertSource);
         }
         allAlertsPage.clearFiltersFromMatchingAlertsTable();
     }
