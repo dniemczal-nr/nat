@@ -1,5 +1,5 @@
 @Positive_Scenario @Visa_Regression @CDD_Related_Entity
-Feature: Verify related entities
+Feature: Verify related entities for cdd onboarding customer is populating on Customer detail page
 
   Background:
     Given I open NetReveal Environment
@@ -9,7 +9,7 @@ Feature: Verify related entities
     And I assert that status for alert type "Entity" is "Approved" in response
 
   @Outline_Cdd_Related_Entity_A
-  Scenario: Verify  related entities is populating on Customer detail page
+  Scenario: Verify related entities is populating on Customer detail page
     When I log into NetReveal as "test_b2bc_cdd_m_02"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
