@@ -23,13 +23,9 @@ Feature: Verify negative scenarios for single action workflow for Retro TM alert
     Then I assert that Key Action "<keyAction>" is not present on Alert Details Page
 
     Examples:
-      | Jira Id    | user               | fromStatus       | keyAction          | typeSubType                    | organizationUnit | preReq |
-      | VSAML-4106 | test_b2bc_aml_a_01 | 2nd Level Review | RFI Raised         | AML - Suspicious Activity B2BC | B2BC             | true   |
-      | VSAML-4707 | test_b2bc_aml_a_01 | 2nd Level Review | Transaction Review | AML - Suspicious Activity B2BC | B2BC             | false  |
-
-    @Visa_KnownIssue @VSAML-6065
-    Examples:
       | Jira Id    | user               | fromStatus       | keyAction                      | typeSubType                    | organizationUnit | preReq |
+      | VSAML-4106 | test_b2bc_aml_a_01 | 2nd Level Review | RFI Raised                     | AML - Suspicious Activity B2BC | B2BC             | true   |
+      | VSAML-4707 | test_b2bc_aml_a_01 | 2nd Level Review | Transaction Review             | AML - Suspicious Activity B2BC | B2BC             | false  |
       | VSAML-6012 | test_b2bc_aml_a_01 | 2nd Level Review | Activity Appears to be Unusual | AML - Suspicious Activity B2BC | B2BC             | false  |
 
 

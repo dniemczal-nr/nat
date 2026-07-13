@@ -29,7 +29,6 @@ Feature: Verify mass action workflow for Retro TM alert
       | Closed By       | <closedBy>    |
       | Closing Comment | <comment>     |
 
-    @Visa_KnownIssue @VSAML-6118
     Examples:
       | Jira Id    | user               | fromStatus                         | keyAction                 | toStatus | alertType                   | typeSubType                    | organizationUnit | preReq | reason | comment            | closedBy                 |
       | VSAML-4211 | test_b2bc_aml_m_01 | Activity Appears to be Not Unusual | Closed Mass (Not Unusual) | Closed   | B2BC Transaction Monitoring | AML - Suspicious Activity B2BC | B2BC             | true   | Closed | Automation comment | B2BC AML Manager 01 Test |

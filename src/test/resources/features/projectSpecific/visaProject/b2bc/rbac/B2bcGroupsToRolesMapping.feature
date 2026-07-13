@@ -22,10 +22,6 @@ Feature: Groups To Roles Mapping for B2BC Groups
       | VSAML-1539 | B2BC Compliance Business Administrator Group |
       | VSAML-1543 | B2BC QA/QC Group                             |
       | VSAML-1541 | B2BC Sanctions Analyst Group                 |
-
-    @Visa_KnownIssue @VSAML-4348
-    Examples:
-      | Jira Id    | Group                                        |
       | VSAML-1542 | B2BC Sanctions Manager Group                 |
 
 
