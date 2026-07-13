@@ -14,6 +14,10 @@ import com.util.DownloadHelper;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.testng.Assert;
+import org.testng.asserts.SoftAssert;
+
+import java.util.List;
+import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -1753,4 +1757,35 @@ public class BackOfficeStepDefs {
         String expectedNextReviewDate = DateUtil.calculateNextDate(currentScoreDate, RiskScore.valueOf(riskLevel.toUpperCase()).getTotalNoOfDays());
         Assert.assertEquals(actualNextReviewDate, expectedNextReviewDate, "Next review date is not as expected" + "Expected:" + expectedNextReviewDate + "Actual:" + actualNextReviewDate);
     }
+
+    @When("I am searching with customer id on Customers Page")
+    public void iSearchWithCustomerId() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.findCustomerById(ScenarioDataContainer.getInstance().getValue("id"));
+    }
+
+    @When("I verify address present on Customer detail page is expected {string}")
+    public void iVerifyAddressForCustomer(String customerAddress) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        Assert.assertEquals(customerDetailsPage.getCustomerAddress().trim(),customerAddress);
+    }
+
+    @Then("I Validate below fields are displayed in Customers Tab on Alert Details Page")
+    public void iAssertFieldValuesInLinkedCustomerDetailTab(io.cucumber.datatable.DataTable dataTable) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        SoftAssert softAssert = new SoftAssert();
+        List<Map<String, String>> fields = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> field : fields) {
+            String fieldName = field.get("fieldName");
+            String expectedValue = field.get("expectedValue");
+            String actualValue = customerDetailsPage
+                    .getCustomerHeaderValue(fieldName)
+                    .trim();
+            softAssert.assertTrue(
+                    actualValue.contains(expectedValue),
+                    "Expected value to be contained. Actual: " + actualValue + " | Expected part: " + expectedValue);
+        }
+        softAssert.assertAll();
+    }
+
 }
