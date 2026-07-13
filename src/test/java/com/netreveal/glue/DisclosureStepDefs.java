@@ -69,6 +69,23 @@ public class DisclosureStepDefs {
         disclosureDetailsPage.validateDisclosureForRTM();
     }
 
+    @When("I create a disclosure")
+    public void iCreateADisclosure() {
+        CreateCasePage createCasePage = CreateCasePage.initCreateCasePage();
+        createCasePage.createCaseRTM();
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.createDisclosure();
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.getDisclosureIdRTM();
+    }
+
+    @When("^I validate the disclosure if \"(.*)\"$")
+    public void iValidateTheDisclosureIf(String isValidationReqd) {
+        if (Boolean.parseBoolean(isValidationReqd)) {
+            disclosureDetailsPage.validateDisclosureForRTM();
+        }
+    }
+
     @When("^I search disclosure with text field \"(.*)\" and value \"(.*)\"$")
     public void iSearchDisclosureWithTextFieldAndValue(String textField, String value) {
         String valueToFilter = value;
@@ -92,16 +109,28 @@ public class DisclosureStepDefs {
         allDisclosuresPage.clickDisclosureEditButton();
     }
 
-    @When("I click on Submit Disclosure For Review button on disclosure details page")
+    @When("I click on \"Submit Disclosure For Review\" button on disclosure details page")
     public void iClickOnSubmitButtonForDisclosure() {
         disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
         disclosureDetailsPage.clickDisclosureDetailsSubmitButton();
+    }
+
+    @When("I click on \"Delete\" button on disclosure details page")
+    public void iClickOnDeleteButtonOnDisclosureDetailsPage() {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.clickDisclosureDetailsDeleteButton();
     }
 
     @When("^I fill reason as \"(.*)\" and reviewer as \"(.*)\" on Submit Disclosure For Review page$")
     public void iFillReasonAsAndReviewerAsOnSubmitDisclosureForReviewPage(String reason, String reviewer) {
         ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
         reasonAndCommentPage.fillReasonFillCommentIfMandatorySelectReviewerAndClickOnPerform(reason, reviewer);
+    }
+
+    @When("^I fill reason as \"(.*)\" and comment if mandatory on Reason and Comment page$")
+    public void iFillReasonAsAndCommentIfMandatoryOnReasonAndCommentPage(String reason) {
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
+        reasonAndCommentPage.fillReasonFillCommentIfMandatoryAndClickOnSave(reason);
     }
 
     @Then("^I validate disclosure linked case status is \"(.*)\"$")
@@ -126,5 +155,23 @@ public class DisclosureStepDefs {
             disclosureAuditLogPage.searchAuditLogByPerformedToday();
             disclosureAuditLogPage.assertAuditLogRow(rowNum, data);
         }
+    }
+
+    @When("I select first disclosure checkbox from All Disclosures page")
+    public void iSelectFirstDisclosureCheckboxFromAllDisclosuresPage() {
+        allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
+        allDisclosuresPage.selectFirstDisclosureCheckbox();
+    }
+
+    @When("I click on Assign button in All Disclosures page")
+    public void iClickOnAssignButtonInAllDisclosuresPage() {
+        allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
+        allDisclosuresPage.clickAssignButton();
+    }
+
+    @When("^I search and select user \"(.*)\" on the Search EIM User Page for Assign Disclosure$")
+    public void iSearchAndSelectUserOnTheSearchEIMUserPageForAssignDisclosure(String user) {
+        allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
+        allDisclosuresPage.searchAndSelectEimUserToAssignDisclosureTo(user);
     }
 }

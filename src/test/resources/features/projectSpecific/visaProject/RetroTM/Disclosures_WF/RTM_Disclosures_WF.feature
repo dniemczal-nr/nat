@@ -40,7 +40,8 @@ Feature: Verify disclosures workflow for Retro TM
   @Outline_RtmDisclosureC
   Scenario Outline: <Jira Id> Verify that user is able to "<disclosureKeyAction>" from disclosure status "<disclosureFromStatus>" to "<disclosureToStatus>"
     Given I log into NetReveal as "test_b2bc_aml_co_01"
-    And I create a disclosure and validate it
+    And I create a disclosure
+    And I validate the disclosure if "<isValidationReqd>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
     And I change search view to "FinCEN" on All Disclosures Page
@@ -49,7 +50,7 @@ Feature: Verify disclosures workflow for Retro TM
     And I validate disclosure linked case status is "<linkedCaseFromStatus>"
     When I click back button present on the Page
     And I click on edit button for disclosure
-    And I click on Submit Disclosure For Review button on disclosure details page
+    And I click on "<disclosureKeyAction>" button on disclosure details page
     And I fill reason as "<reason>" and reviewer as "<reviewer>" on Submit Disclosure For Review page
     Then I validate workflow action completion message is displayed
     When I am on Main Menu
@@ -68,5 +69,55 @@ Feature: Verify disclosures workflow for Retro TM
       | Reason       | <reason>               |
 
     Examples:
-      | Jira Id    | disclosureKeyAction          | disclosureFromStatus | disclosureToStatus        | reason               | linkedCaseFromStatus  | linkedCaseToStatus | reviewer                            | performedBy                         |
-      | VSAML-4723 | Submit Disclosure For Review | New                  | Disclosure Pending Review | SAR requiring review | Disclosure Determined | Disclosure Review  | B2BC AML Compliance Officer 01 Test | B2BC AML Compliance Officer 01 Test |
+      | Jira Id    | disclosureKeyAction          | disclosureFromStatus | disclosureToStatus        | reason               | linkedCaseFromStatus  | linkedCaseToStatus | reviewer                            | performedBy                         | isValidationReqd |
+      | VSAML-4723 | Submit Disclosure For Review | New                  | Disclosure Pending Review | SAR requiring review | Disclosure Determined | Disclosure Review  | B2BC AML Compliance Officer 01 Test | B2BC AML Compliance Officer 01 Test | true             |
+
+
+  @Outline_RtmDisclosureD
+  Scenario: VSAML-4720 Verify that user is able to Assign a disclosure
+    Given I log into NetReveal as "test_b2bc_aml_sar_01"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Disclosures"
+    And I change search view to "FinCEN" on All Disclosures Page
+    And I click on search button on all disclosures page
+    When I select first disclosure checkbox from All Disclosures page
+    And I click on Assign button in All Disclosures page
+    And I search and select user "B2BC AML Compliance Officer 01 Test" on the Search EIM User Page for Assign Disclosure
+    And I fill reason as "Change in responsibility" and comment if mandatory on Reason and Comment page
+    Then I validate workflow action completion message is displayed
+    When I search disclosure with text field "Disclosure ID" and value ""
+    Then I assert disclosure audit log row "1" if "true"
+      | fieldName    | expectedValue                               |
+      | Action       | Assign                                      |
+      | Performed By | B2BC AML SAR approver/efiling/admin 01 Test |
+      | Reason       | Change in responsibility                    |
+
+
+  @Outline_RtmDisclosureE
+  Scenario: VSAML-4725 Verify that user is able to Delete a disclosure
+    Given I log into NetReveal as "test_b2bc_aml_co_01"
+    And I create a disclosure
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Disclosures"
+    And I change search view to "FinCEN" on All Disclosures Page
+    When I search disclosure with text field "Disclosure ID" and value ""
+    Then I validate status of first disclosure is "New"
+    And I validate disclosure linked case status is "Disclosure Determined"
+    When I click back button present on the Page
+    And I click on edit button for disclosure
+    And I click on "Delete" button on disclosure details page
+    Then I validate workflow action completion message is displayed
+    When I am on Main Menu
+    And I open menu item: "Group Work->All Disclosures"
+    And I change search view to "FinCEN" on All Disclosures Page
+    And I search disclosure with text field "Disclosure ID" and value ""
+    Then I validate status of first disclosure is "Disclosure Deleted"
+    And I validate disclosure linked case status is "Activity Appears to be Unusual"
+    When I click back button present on the Page
+    Then I assert disclosure audit log row "1" if "true"
+      | fieldName    | expectedValue                       |
+      | From Status  | New                                 |
+      | To Status    | Disclosure Deleted                  |
+      | Action       | Delete                              |
+      | Performed By | B2BC AML Compliance Officer 01 Test |
+      | Reason       | Disclosure not required             |
