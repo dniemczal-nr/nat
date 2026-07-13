@@ -77,7 +77,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "(//td[contains(@class,'STATUS_RESOURCE')])[1]")
     private WebElement firstCurrentAlertStatus;
 
-    @FindBy(xpath = "(//td[contains(@class,'ALERT_IDENTIFIER')])[1]")
+    @FindBy(xpath = "(//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstCurrentAlertId;
 
     @FindBy(xpath = "//td[contains(text(),'No records found')]")
