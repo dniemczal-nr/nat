@@ -589,11 +589,11 @@ Feature: Verify alert workflow for Entity Screening for B2BC workflow
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I navigate to "Audit Logs" tab on TF Alert Details Page
     Then I assert that following reason: "<reason>" is present on Alert Audit Log page
-    And I assert that following from status "<fromStatus>" is present on Alert Audit Log page for entity workflow when moved to Status "<toStatus>"
+    And I assert that following from status: "<fromStatus>" is present on Alert Audit Log page
     And I assert that following to status: "<toStatus>" is present on Alert Audit Log page
 
     Examples:
       | jiraId     | user            | fromStatus              | toStatus                | reason                                                                                            | outcome                            | documentAttached | assignedUser |
-      | VSAML-1501 | test_b2bc_sm_02 | Ready                   | 2nd Level Review        | Name and country match. Potential match to a sanctions list. Escalating alert for further review. |                                    | false            | true         |
-      | VSAML-1582 | test_b2bc_sm_02 | 2nd Level Review        | Under Compliance Review | Compliance Review needed                                                                          |                                    | true             | true         |
-      | VSAML-1592 | test_b2bc_sm_02 | Under Compliance Review | Entity Rejected         | Sanction Match                                                                                    | Close name match and country match | true             | false        |
+      | VSAML-1501 | test_b2bc_sm_01 | Ready                   | 2nd Level Review        | Name and country match. Potential match to a sanctions list. Escalating alert for further review. |                                    | false            | true         |
+      | VSAML-1582 | test_b2bc_sm_01 | 2nd Level Review        | Under Compliance Review | Compliance Review needed                                                                          |                                    | true             | true         |
+      | VSAML-1592 | test_b2bc_sm_01 | Under Compliance Review | Entity Rejected         | Sanction Match                                                                                    | Close name match and country match | true             | false        |
