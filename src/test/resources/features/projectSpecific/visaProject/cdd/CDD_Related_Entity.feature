@@ -8,7 +8,7 @@ Feature: Verify related entities
     Then I validate status code is "200"
     And I assert that status for alert type "Entity" is "Approved" in response
 
-  @Outline_Cdd_A @123
+  @Outline_Cdd_A
   Scenario: Verify  related entities is populating on Customer detail page
     When I log into NetReveal as "test_b2bc_cdd_m_02"
     And I am on Main Menu
@@ -22,5 +22,3 @@ Feature: Verify related entities
       | ID                | VBCT0001                               |
       | Name              | JulyTest106 Bank                       |
       | Related as        | Commercial Customer / Participant Bank |
-
-

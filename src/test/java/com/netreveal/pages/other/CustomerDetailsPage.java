@@ -322,6 +322,8 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//a[@class='search-choice-close']")
     private List<WebElement> unSelectAllSelectedReasonForAdjustmentRiskButtons;
 
+    @FindBy(xpath = "//span[contains(@class,'EIM_BioSummary_Address')]//following-sibling::span")
+    private WebElement address;
 
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
