@@ -1018,13 +1018,12 @@ public class RealtimeStepDefs {
             System.out.println("\n🗄️  DB VERIFICATION STARTED for " + idsToVerifyInDb.size()
                     + " trxId(s) in ALERT_HEADER (AT_TRANSACTION_GROUP_ID)...");
 
-            // Alerts are generated asynchronously, so poll with several quick queries that stop as soon as
-            // every alert is found (instead of one long wait).
-            int dbMaxAttempts = 10;
-            int initialWaitSeconds = 0;
+            // Alerts are generated asynchronously and keep appearing over time, so poll with quick successive
+            // queries for as long as progress is made, and give up only after several no-progress checks.
+            int maxEmptyAttempts = 5;
             int delayBetweenAttemptsSeconds = 2;
             List<String> notFoundInDb = DatabaseDataHandler.getInstance()
-                    .verifyAlertsExistForAtTransactionGroupIds(idsToVerifyInDb, dbMaxAttempts, initialWaitSeconds,
+                    .verifyAlertsExistForAtTransactionGroupIds(idsToVerifyInDb, maxEmptyAttempts,
                             delayBetweenAttemptsSeconds);
 
             if (!notFoundInDb.isEmpty()) {

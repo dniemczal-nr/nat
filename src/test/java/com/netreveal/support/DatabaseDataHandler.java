@@ -307,60 +307,46 @@ public class DatabaseDataHandler {
      * Verifies that an alert exists in ALERT_HEADER for every provided AT_TRANSACTION_GROUP_ID.
      *
      * <p>The AT_TRANSACTION_GROUP_ID values are the {@code trxId} values taken from the response. Because
-     * alerts are persisted asynchronously after the WLM/SOAP response is produced, the DB is polled until
-     * every expected Id is found or the attempts are exhausted. Works both for a single message and for very
-     * large batches (thousands of Ids).
+     * alerts are persisted asynchronously (and keep appearing over time) after the WLM/SOAP response is
+     * produced, the DB is polled with quick successive queries for as long as progress is being made. Polling
+     * stops as soon as every expected Id is confirmed, or after {@code maxEmptyAttempts} consecutive queries
+     * that returned no newly found alert (i.e. generation has stalled). Works both for a single message and
+     * for very large batches (thousands of Ids).
      *
      * @param atTransactionGroupIds AT_TRANSACTION_GROUP_ID values to confirm (i.e. the {@code trxId} values)
-     * @param maxAttempts           maximum number of polling attempts
+     * @param maxEmptyAttempts      number of consecutive no-progress queries after which polling gives up
      * @param delaySeconds          delay between attempts, in seconds
      * @return the list of AT_TRANSACTION_GROUP_ID values for which NO alert was found (empty when all confirmed)
      */
     public List<String> verifyAlertsExistForAtTransactionGroupIds(List<String> atTransactionGroupIds,
-                                                                  int maxAttempts, int delaySeconds) {
-        return verifyAlertsExistForAtTransactionGroupIds(atTransactionGroupIds, maxAttempts, delaySeconds,
-                delaySeconds);
-    }
-
-    /**
-     * Same as {@link #verifyAlertsExistForAtTransactionGroupIds(List, int, int)} but with a distinct initial
-     * settle time before the very first ALERT_HEADER lookup.
-     *
-     * <p>Alerts are written to ALERT_HEADER asynchronously after the SOAP/WLM response is returned, so the
-     * first query is delayed by {@code initialWaitSeconds} to give the platform time to persist them. This
-     * keeps the number of executed queries low (equal to {@code maxAttempts}) while still allowing enough
-     * total waiting time.
-     *
-     * @param atTransactionGroupIds AT_TRANSACTION_GROUP_ID values to confirm (i.e. the {@code trxId} values)
-     * @param maxAttempts           maximum number of executed queries
-     * @param initialWaitSeconds    time to wait before the first query, in seconds
-     * @param delaySeconds          delay between subsequent queries, in seconds
-     * @return the list of AT_TRANSACTION_GROUP_ID values for which NO alert was found (empty when all confirmed)
-     */
-    public List<String> verifyAlertsExistForAtTransactionGroupIds(List<String> atTransactionGroupIds,
-                                                                  int maxAttempts, int initialWaitSeconds,
-                                                                  int delaySeconds) {
+                                                                  int maxEmptyAttempts, int delaySeconds) {
         List<String> outstanding = new ArrayList<>(new LinkedHashSet<>(atTransactionGroupIds));
         LinkedHashMap<String, String> confirmedAlerts = new LinkedHashMap<>();
 
-        if (!outstanding.isEmpty() && initialWaitSeconds > 0) {
-            System.out.println("DEBUG: [DB] Waiting " + initialWaitSeconds + "s for asynchronous alert generation "
-                    + "before the first ALERT_HEADER lookup...");
-            utils.waitFor(String.valueOf(initialWaitSeconds));
-        }
+        int attempt = 0;
+        int consecutiveEmptyAttempts = 0;
 
-        for (int attempt = 1; attempt <= maxAttempts && !outstanding.isEmpty(); attempt++) {
+        while (!outstanding.isEmpty() && consecutiveEmptyAttempts < maxEmptyAttempts) {
+            attempt++;
             LinkedHashMap<String, String> found = getAlertIdentifiersByAtTransactionGroupIds(outstanding);
+            int newlyFound = found.size();
             confirmedAlerts.putAll(found);
             outstanding.removeAll(found.keySet());
 
-            System.out.println("DEBUG: [DB] Attempt " + attempt + "/" + maxAttempts + " -> confirmed "
-                    + confirmedAlerts.size() + " alert(s), still missing " + outstanding.size() + ".");
+            if (newlyFound == 0) {
+                consecutiveEmptyAttempts++;
+            } else {
+                consecutiveEmptyAttempts = 0;
+            }
 
-            if (!outstanding.isEmpty() && attempt < maxAttempts) {
-                logger.info("verifyAlertsExistForAtTransactionGroupIds() -> attempt {}/{}, still missing {} "
-                        + "alert(s) in ALERT_HEADER, retrying in {}s...", attempt, maxAttempts, outstanding.size(),
-                        delaySeconds);
+            System.out.println("DEBUG: [DB] Attempt " + attempt + " -> found " + newlyFound + " new alert(s), "
+                    + "confirmed " + confirmedAlerts.size() + " total, still missing " + outstanding.size()
+                    + " (consecutive empty checks: " + consecutiveEmptyAttempts + "/" + maxEmptyAttempts + ").");
+
+            if (!outstanding.isEmpty() && consecutiveEmptyAttempts < maxEmptyAttempts) {
+                logger.info("verifyAlertsExistForAtTransactionGroupIds() -> attempt {}, still missing {} "
+                        + "alert(s) in ALERT_HEADER (empty checks {}/{}), retrying in {}s...", attempt,
+                        outstanding.size(), consecutiveEmptyAttempts, maxEmptyAttempts, delaySeconds);
                 utils.waitFor(String.valueOf(delaySeconds));
             }
         }
@@ -374,8 +360,9 @@ public class DatabaseDataHandler {
                     + "  ->  ALERT_IDENTIFIER = " + entry.getValue());
         }
         if (!outstanding.isEmpty()) {
-            logger.error("verifyAlertsExistForAtTransactionGroupIds() -> no alert found in ALERT_HEADER for {} "
-                    + "AT_TRANSACTION_GROUP_ID value(s): {}", outstanding.size(), outstanding);
+            logger.error("verifyAlertsExistForAtTransactionGroupIds() -> gave up after {} consecutive empty "
+                    + "check(s); no alert found in ALERT_HEADER for {} AT_TRANSACTION_GROUP_ID value(s): {}",
+                    maxEmptyAttempts, outstanding.size(), outstanding);
             System.out.println("DEBUG: [DB] Missing alerts (" + outstanding.size()
                     + ") for AT_TRANSACTION_GROUP_ID(s): " + outstanding);
         }
