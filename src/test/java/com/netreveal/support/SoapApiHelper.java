@@ -16,6 +16,7 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Base64;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -213,9 +214,15 @@ public class SoapApiHelper {
     // URL / label / failure helpers
     // -------------------------------------------------------------------------
 
-    /** Returns RT1 or RT2 endpoint URL based on the target string. */
+    /** Returns RT1, RT2 or RT3 endpoint URL based on the target string. */
     public static String resolveUrl(String rtTarget) {
-        return "RT2".equalsIgnoreCase(rtTarget) ? Config.getSoapServerHostRt2() : Config.getSoapServerHost();
+        if ("RT2".equalsIgnoreCase(rtTarget)) {
+            return Config.getSoapServerHostRt2();
+        }
+        if ("RT3".equalsIgnoreCase(rtTarget)) {
+            return Config.getSoapServerHostRt3();
+        }
+        return Config.getSoapServerHost();
     }
 
     public static String buildRunLabel(String fileName, int run, int total) {
@@ -406,6 +413,50 @@ public class SoapApiHelper {
     }
 
     /**
+     * Sends each file exclusively to RT3, collects trxIds and messageIds,
+     * stores results in {@link ScenarioDataContainer} / {@link CommonDataHolder}.
+     */
+    public static void doSendAndRememberRt3Only(String HitNoHit, List<String> files,
+                                                SvnClient svnClient) throws Exception {
+        ScenarioDataContainer.clearTransactionIds();
+        ScenarioDataContainer.getInstance().putValue("transactionIds", "");
+
+        List<String> allTrxIds = new ArrayList<>();
+        List<String> allMessageIds = new ArrayList<>();
+        Map<String, String> failures = new LinkedHashMap<>();
+
+        for (String messagesFileName : files) {
+            String soapMessageContent = svnClient.getFileContentFromSvnRepository(
+                    Config.getSvnRealTimeTestMessagesDirectory(), messagesFileName.trim());
+
+            System.out.println("DEBUG: [RT3] SOAP message content length: " + soapMessageContent.length() + " characters");
+            System.out.println("DEBUG: [RT3] First 500 chars: "
+                    + soapMessageContent.substring(0, Math.min(500, soapMessageContent.length())));
+
+            for (String id : extractMessageIds(soapMessageContent)) {
+                if (!allMessageIds.contains(id)) {
+                    allMessageIds.add(id);
+                }
+            }
+            System.out.println("DEBUG: [RT3] Total unique message IDs found: " + allMessageIds.size());
+
+            String messageRt3 = sendToUrl(soapMessageContent, Config.getSoapServerHostRt3(),
+                    messagesFileName, "RT3", failures);
+            if (messageRt3 != null) {
+                allTrxIds.addAll(extractTrxIds(messageRt3, messagesFileName));
+                validateHitNoHit(messageRt3, HitNoHit, messagesFileName + " [RT3]", failures);
+            }
+        }
+
+        persistResults(allTrxIds, allMessageIds);
+        System.out.println("DEBUG: [RT3] All remembered transaction IDs so far: " + allTrxIds);
+
+        if (!failures.isEmpty()) {
+            throwIfFailures(failures, files.size(), "expected " + HitNoHit);
+        }
+    }
+
+    /**
      * Sends each file to RT1 (and optionally RT2), collects trxIds and messageIds,
      * stores results in {@link ScenarioDataContainer} / {@link CommonDataHolder}.
      */
@@ -461,10 +512,13 @@ public class SoapApiHelper {
 
     /**
      * Sends each file to RT1 {@code times} times, validates result code, reports all failures.
+     * When {@code HitNoHit} is {@code "HIT"} it additionally confirms in the database that an alert was
+     * created in ALERT_HEADER for every collected transaction ID (AT_TRANSACTION_GROUP_ID).
      */
     public static void sendMessagesFromFiles(String HitNoHit, List<String> files, int times,
                                              SvnClient svnClient) throws Exception {
         Map<String, String> failures = new LinkedHashMap<>();
+        List<String> allTrxIds = new ArrayList<>();
         for (String messagesFileName : files) {
             String soapMessageContent = svnClient.getFileContentFromSvnRepository(
                     Config.getSvnRealTimeTestMessagesDirectory(), messagesFileName.trim());
@@ -476,6 +530,8 @@ public class SoapApiHelper {
                     if (!containsResponse(message, HitNoHit)) {
                         failures.put(runLabel, "Expected " + HitNoHit + " but response did not match. Snippet: "
                                 + snippet(message));
+                    } else {
+                        allTrxIds.addAll(extractTrxIds(message, runLabel));
                     }
                 } catch (Exception e) {
                     System.err.println("Error while processing " + runLabel + ": " + e.getMessage());
@@ -484,6 +540,10 @@ public class SoapApiHelper {
             }
         }
         throwIfFailures(failures, files.size() * times, HitNoHit);
+
+        if ("HIT".equals(HitNoHit)) {
+            verifyHitsInDatabase(allTrxIds);
+        }
     }
 
     /**
@@ -561,6 +621,13 @@ public class SoapApiHelper {
      */
     public static void sendUniqueMessagesToRt2(String HitNoHit, List<String> files, SvnClient svnClient) throws Exception {
         sendUniqueMessagesToUrl(HitNoHit, files, svnClient, Config.getSoapServerHostRt2(), "RT2");
+    }
+
+    /**
+     * Sends each message block with a unique ID exclusively to RT3, stores results.
+     */
+    public static void sendUniqueMessagesToRt3(String HitNoHit, List<String> files, SvnClient svnClient) throws Exception {
+        sendUniqueMessagesToUrl(HitNoHit, files, svnClient, Config.getSoapServerHostRt3(), "RT3");
     }
 
     private static void sendUniqueMessagesToUrl(String HitNoHit, List<String> files, SvnClient svnClient,
@@ -645,6 +712,45 @@ public class SoapApiHelper {
         if (!passed) {
             failures.put(label, "Expected " + HitNoHit + " but response did not match. Snippet: " + snippet(message));
         }
+    }
+
+    /**
+     * Confirms a HIT in the database: verifies that an alert exists in ALERT_HEADER for every collected
+     * transaction ID (AT_TRANSACTION_GROUP_ID, i.e. the {@code <trxId>} value).
+     *
+     * <p>Polls the database at most twice, since alerts are persisted asynchronously after the SOAP response
+     * is produced. The lookup handles a single transaction as well as very large batches (thousands of Ids).
+     *
+     * @param trxIds transaction IDs collected from the SOAP responses
+     * @throws AssertionError        if no alert is found for at least one trxId
+     * @throws IllegalStateException if no trxId was collected at all
+     */
+    public static void verifyHitsInDatabase(List<String> trxIds) {
+        if (trxIds == null || trxIds.isEmpty()) {
+            throw new IllegalStateException("No trxId (AT_TRANSACTION_GROUP_ID) collected from SOAP responses "
+                    + "for DB verification in ALERT_HEADER.");
+        }
+
+        List<String> idsToVerify = new ArrayList<>(new LinkedHashSet<>(trxIds));
+        System.out.println("\n🗄️  DB VERIFICATION STARTED for " + idsToVerify.size()
+                + " trxId(s) in ALERT_HEADER (AT_TRANSACTION_GROUP_ID)...");
+
+        // Alerts are generated asynchronously, so poll with several quick queries that stop as soon as
+        // every alert is found (instead of one long wait).
+        int dbMaxAttempts = 10;
+        int initialWaitSeconds = 0;
+        int delayBetweenAttemptsSeconds = 2;
+        List<String> notFoundInDb = DatabaseDataHandler.getInstance()
+                .verifyAlertsExistForAtTransactionGroupIds(idsToVerify, dbMaxAttempts, initialWaitSeconds,
+                        delayBetweenAttemptsSeconds);
+
+        if (!notFoundInDb.isEmpty()) {
+            throw new AssertionError("HIT not confirmed in DB: no ALERT_HEADER row (alert) found for "
+                    + notFoundInDb.size() + " trxId(s) [AT_TRANSACTION_GROUP_ID]: " + notFoundInDb);
+        }
+
+        System.out.println("\n✅ DB VERIFICATION PASSED! Alerts confirmed in ALERT_HEADER for all "
+                + idsToVerify.size() + " trxId(s).\n");
     }
 
     /** Persists trxIds and messageIds into {@link ScenarioDataContainer} and {@link CommonDataHolder}. */
