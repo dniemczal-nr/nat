@@ -4,9 +4,12 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.DatabaseDataHandler;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
+
+import java.util.List;
 
 public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetailsPage> {
     DatabaseDataHandler databaseDataHandler;
@@ -44,6 +47,63 @@ public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetails
 
     @FindBy(xpath = "//input[contains(@type, 'checkbox') and contains(@id, 'IsPEP')]//following-sibling::label")
     private WebElement isPepCheckbox;
+
+    @FindBy(xpath = "//select[contains(@id, 'SelectFinAndFilingInstitutions')]")
+    private WebElement filingInstitutionSelect;
+
+    @FindBy(xpath = "//a[@title='Validate And Save'] | //a[@title='Validate and Save']")
+    private WebElement validateAndSaveButton;
+
+    @FindBy(xpath = "//select[@name='FIN_INS_TYPE_CODE']")
+    private WebElement filingInstitutionTypeSelect;
+
+    @FindBy(xpath = "//select[@name='PFR_CODE']")
+    private WebElement primaryFederalRegulatorSelect;
+
+    @FindBy(xpath = "//select[@name='FIN_INST_IDENT_TYPE_CODE']")
+    private WebElement filingInstitutionIdTypeSelect;
+
+    @FindBy(xpath = "//div[text() = 'no rows found']")
+    private WebElement noRowsFound;
+
+    @FindBy(xpath = "//a[contains(@id, 'FinancialInstAdd')]")
+    private WebElement financialInstAddButton;
+
+    @FindBy(xpath = "//input[contains(@id, 'ActivityDateRangeFrom')]")
+    private WebElement dateRangeOfSuspiciousActivityFrom;
+
+    @FindBy(xpath = "//button[@data-handler='today']")
+    private WebElement todayButton;
+
+    @FindBy(xpath = "//select[@name='AMOUNT_INVOLVEMENT_CODE']")
+    private WebElement amountUnknownOrNoAmountInvolvedSelect;
+
+    @FindBy(xpath = "//a[contains(@id, 'ActivityDetails_Insurance')]")
+    private WebElement activityDetailsInsuranceTab;
+
+    @FindBy(xpath = "//tr[contains(@id, 'Insurance')]//input[@type='checkbox' and not(@checked)]")
+    private WebElement uncheckedInsuranceActivityTypeCheckbox;
+
+    @FindBy(xpath = "//tr[contains(@id, 'Insurance')]//input[@type='checkbox' and @checked]")
+    private WebElement checkedInsuranceActivityTypeCheckbox;
+
+    @FindBy(xpath = "//input[@name='DESIGNATED_CONTACT_OFFICE']")
+    private WebElement filingInstitutionContactOffice;
+
+    @FindBy(xpath = "//input[@name='DESIGNATED_PHONE_NUMBER']")
+    private WebElement filingInstitutionPhoneNumber;
+
+    @FindBy(xpath = "//textarea[contains(@id, 'Script_Text')]")
+    private WebElement narrativeExplanationDescriptionTextarea;
+
+    @FindBy(xpath = "//span[contains(@class, 'StepsValidation_Required')]/span")
+    private WebElement disclosureValidationRequiredValue;
+
+    @FindBy(xpath = "//a[contains(@id, 'SubmitForReview')]")
+    private WebElement submitForReviewButton;
+
+    @FindBy(xpath = "//h1[contains(text(), 'Submit Disclosure for Review')]")
+    private WebElement submitDisclosureForReviewPageTitle;
 
     public void getDisclosureId() {
         String disclosureIdStr = disclosureId.getText().split(": ")[1];
@@ -128,5 +188,122 @@ public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetails
     public void checkKnownLeaInterestCheckbox() {
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].click();", knownLeaInterestCheckbox);
+    }
+
+    public void validateDisclosureForRTM() {
+        List<WebElement> validationRequiredTotalSteps = driver.findElements(By.xpath("//td[contains(@class,'Validation_required') and ./span[contains(text(),'Yes')]]/following-sibling::td/a"));
+        for (int i = 0; i < validationRequiredTotalSteps.size(); i++) {
+            List<WebElement> validationRequiredSteps = driver.findElements(By.xpath("//td[contains(@class,'Validation_required') and ./span[contains(text(),'Yes')]]/following-sibling::td/a"));
+            WebElement step = validationRequiredSteps.get(0);
+            String stepName = step.getText().trim();
+            waits.waitForElementToBeClickableAndClick(step);
+            validateStepForRTM(stepName);
+        }
+        verifyDisclosureValidationRequiredSetToNo();
+    }
+
+    private void isValidationRequiredChangedToNo(String stepName) {
+        String xpath = "//td[contains(@class, 'StepName') and ./a[text()='" + stepName + "']]/preceding-sibling::td/span";
+        String value = driver.findElement(By.xpath(xpath)).getText();
+        if (!"No".equals(value)) {
+            throw new RuntimeException("Validation required for step '" + stepName + "' is not changed to 'No'. Current value: " + value);
+        }
+    }
+
+    private void clickValidateAndSaveAndVerifyStepValidation(String stepName) {
+        waits.waitForElementToBeClickableAndClick(validateAndSaveButton);
+        verifyWorkflowActionCompletion();
+        isValidationRequiredChangedToNo(stepName);
+    }
+
+    private void validateStepForRTM(String stepName) {
+        switch (stepName) {
+            case "B: Select Financial and Filing Institutions":
+                validateSelectFinancialAndFilingInstitutions();
+                break;
+            case "C: Filing Institution Details":
+                validateFilingInstitutionDetails();
+                break;
+            case "D: Financial Institution Details":
+                validateFinancialInstitutionDetails();
+                break;
+            case "H: Activity Details":
+                validateActivityDetails();
+                break;
+            case "N: Contact Details":
+                validateContactDetails();
+                break;
+            case "O: Narrative":
+                validateNarrative();
+                break;
+            default:
+                throw new IllegalArgumentException("disclosure validation step not configured in method validateStepForRTM: " + stepName);
+        }
+    }
+
+    private void validateSelectFinancialAndFilingInstitutions() {
+        waits.waitForElementVisibility(filingInstitutionSelect);
+        String selectedFI = new Select(filingInstitutionSelect).getFirstSelectedOption().getText();
+        if (selectedFI == null || selectedFI.trim().isEmpty()) {
+            new Select(filingInstitutionSelect).selectByVisibleText("Visa Global Services Inc.");
+        }
+        clickValidateAndSaveAndVerifyStepValidation("B: Select Financial and Filing Institutions");
+    }
+
+    private void validateFilingInstitutionDetails() {
+        waits.waitForElementVisibility(filingInstitutionTypeSelect);
+        new Select(filingInstitutionTypeSelect).selectByVisibleText("Securities/Futures");
+        new Select(filingInstitutionIdTypeSelect).selectByIndex(0);
+        filingInstitutionIdTypeSelect.sendKeys(Keys.TAB);
+        clickValidateAndSaveAndVerifyStepValidation("C: Filing Institution Details");
+    }
+
+    private void validateFinancialInstitutionDetails() {
+        if (utils.isElementPresent(noRowsFound)) {
+            waits.waitForElementToBeClickableAndClick(financialInstAddButton);
+            new Select(filingInstitutionTypeSelect).selectByVisibleText("Insurance company");
+            new Select(primaryFederalRegulatorSelect).selectByVisibleText("Internal Revenue Service (IRS)");
+            clickValidateAndSaveAndVerifyStepValidation("D: Financial Institution Details");
+        }
+    }
+
+    private void validateActivityDetails() {
+        waits.waitForElementToBeClickableAndClick(dateRangeOfSuspiciousActivityFrom);
+        waits.waitForElementToBeClickableAndClick(todayButton);
+        new Select(amountUnknownOrNoAmountInvolvedSelect).selectByVisibleText("Amount unknown");
+        waits.waitForElementToBeClickableAndClick(validateAndSaveButton);
+        verifyWorkflowActionCompletion();
+        waits.waitForElementToBeClickableAndClick(activityDetailsInsuranceTab);     //selecting insurance tab as we have selected Insurance company in validateFinancialInstitutionDetails
+        if (utils.isElementNotPresent(checkedInsuranceActivityTypeCheckbox)) {
+            waits.waitForElementToBeClickableAndClick(uncheckedInsuranceActivityTypeCheckbox);
+        }
+        clickValidateAndSaveAndVerifyStepValidation("H: Activity Details");
+    }
+
+    private void validateContactDetails() {
+        filingInstitutionContactOffice.sendKeys("123456789");
+        filingInstitutionPhoneNumber.sendKeys("987654321");
+        clickValidateAndSaveAndVerifyStepValidation("N: Contact Details");
+    }
+
+    private void validateNarrative() {
+        narrativeExplanationDescriptionTextarea.sendKeys("This is a test narrative explanation.");
+        clickValidateAndSaveAndVerifyStepValidation("O: Narrative");
+    }
+
+    private void verifyDisclosureValidationRequiredSetToNo() {
+        if (!disclosureValidationRequiredValue.getText().equals("No")) {
+            throw new RuntimeException("Disclosure validation not complete, please check the disclosure for non validated steps");
+        }
+    }
+
+    public void getDisclosureIdRTM() {
+        String disclosureIdStr = disclosureId.getText().split(":")[disclosureId.getText().split(":").length - 1].trim();
+        scenarioDataContainer.putValue("disclosureIdRTM", disclosureIdStr);
+    }
+
+    public void clickDisclosureDetailsSubmitButton() {
+        waits.waitForElementToBeClickableAndClick(submitForReviewButton);
+        waits.waitForElementVisibility(submitDisclosureForReviewPageTitle);
     }
 }

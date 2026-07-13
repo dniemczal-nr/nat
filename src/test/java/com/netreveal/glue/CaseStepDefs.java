@@ -917,7 +917,7 @@ public class CaseStepDefs {
         allAlertsPage.openFirstNotLockedAlertId("Ready");
         AlertDetailsManualPage alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectRTMAlertKeyAction("Link to New Case");
-        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
         reasonAndCommentPage.selectActionOnSaveIfPresent(Boolean.valueOf("true"), "Go to case details");
         reasonAndCommentPage.selectReasonIfEmptyFillCommentIfMandatoryAndClickOnSave("Linking as part of a wider investigation");
         Map<String, String> data = dataTable.asMap(String.class, String.class);

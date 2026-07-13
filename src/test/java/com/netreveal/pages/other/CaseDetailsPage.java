@@ -2307,5 +2307,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void iWaitUntilUserIsPresentOnCaseDetails() {
         waits.waitForElementVisibility(assembleViewCaseInformationHeader);
     }
+
+    public void createDisclosure() {
+        selectRTMCaseKeyAction("Create FinCEN Disclosure");
+        verifyWorkflowActionCompletion();
+    }
 }
 

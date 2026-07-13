@@ -39,8 +39,14 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
     @FindBy(xpath = "//label[text()='Action on Save']")
     private WebElement actionOnSaveHeader;
 
+    @FindBy(xpath = "//select[contains(@name,'REVIEWER_ID')]")
+    private WebElement reviewerSelect;
 
-    public static ReasonAndCommentPage initAlertDetailsManualPage() {
+    @FindBy(id = "Perform")
+    private WebElement performButton;
+
+
+    public static ReasonAndCommentPage initReasonAndCommentPage() {
         return new ReasonAndCommentPage().get();
     }
 
@@ -194,5 +200,18 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
             writeComment();
         }
         saveButton.click();
+    }
+
+    public void fillReasonFillCommentIfMandatorySelectReviewerAndClickOnPerform(String reason, String reviewer) {
+        waits.waitForElementVisibility(reasonSelect);
+        String selectedReason = new Select(reasonSelect).getFirstSelectedOption().getText();
+        if (selectedReason == null || selectedReason.trim().isEmpty() || !selectedReason.equalsIgnoreCase(reason)) {
+            selectReason(reason);
+        }
+        if (commentField.getAttribute("class").contains("mandatory") && (commentField.getText() == null || commentField.getText().trim().isEmpty())) {
+            writeComment();
+        }
+        new Select(reviewerSelect).selectByVisibleText(reviewer);
+        performButton.click();
     }
 }

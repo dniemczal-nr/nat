@@ -69,6 +69,9 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(xpath = "//a[contains(@class,'next')]")
     private WebElement nextPageButton;
 
+    @FindBy(xpath = "//div[contains(@class,'success')]")
+    private WebElement successLabel;
+
     @FindAll({
             @FindBy(xpath = "//td[contains(@class, 'CHECK_NAME')]")
     })
@@ -341,6 +344,14 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         return wlmDetectionCheckName.getText();
     }
 
+    public void verifyWorkflowActionCompletion() {
+        String successLabelExpected = "CFG-20009 - Workflow action completed.";
+        String actualText = successLabel.getText().replace("\n", "").replace("\r", "").trim();
+        if (!actualText.equalsIgnoreCase(successLabelExpected)) {
+            throw new AssertionError("Workflow action not completed! Expected: '" + successLabelExpected + "', but found: '" + actualText + "'.");
+        }
+    }
+
     public void validatePdfIsDownloadedSuccessfully(String filename , WebElement documentLink) {
         DownloadHelper downloadHelper = new DownloadHelper();
         try {
@@ -357,5 +368,4 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
             }
         }
     }
-
 }

@@ -349,7 +349,7 @@ public class AlertStepDefs {
         HashSet<String> expectedReasonsSet = expectedReasons.stream()
                 .flatMap(List::stream)
                 .collect(Collectors.toCollection(HashSet::new));
-        HashSet<String> actualReasons = ReasonAndCommentPage.initAlertDetailsManualPage().getReasons();
+        HashSet<String> actualReasons = ReasonAndCommentPage.initReasonAndCommentPage().getReasons();
         if (!actualReasons.equals(expectedReasonsSet)) {
             LogManager.getLogger().error("Incorrect reasons");
             LogManager.getLogger().error("Expected: " + expectedReasonsSet);
@@ -359,7 +359,7 @@ public class AlertStepDefs {
 
     @When("^I fill the comment, reason and hit save on \"(.*)\" and Comment screen$")
     public void iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreen(String reason) {
-        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
         reasonAndCommentPage.selectReason(reason).writeComment().submitWorkflow();
     }
 
@@ -648,25 +648,25 @@ public class AlertStepDefs {
 
     @When("^I verify the mandate for comment is \"(.*)\" and reason is \"(.*)\"$")
     public void iVerifyIfCommentReasonMandatory(String isCommentMandatory, String isReasonMandatory) {
-        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
         reasonAndCommentPage.isReasonCommentMandatory(isReasonMandatory, isCommentMandatory);
     }
 
     @When("^I verify that 'Action on Save' is \"(.*)\", validate available actions \"(.*)\" and select \"(.*)\"$")
     public void iVerifyAndSelectActionOnSaveIfApplicable(String isActionOnSavePresent, String availableActions, String selectedActionOnSave) {
-        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
         reasonAndCommentPage.actionOnSaveVerification(isActionOnSavePresent, availableActions, selectedActionOnSave);
     }
 
     @When("^I validate reason is not empty, fill the comment if mandatory and click on save button$")
     public void iValidateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton() {
-        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
         reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
     }
 
     @When("^I validate reason is \"(.*)\", fill the comment if mandatory and click on save button$")
     public void iValidateReasonIsFillTheCommentIfMandatoryAndClickOnSaveButton(String reason) {
-        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
         reasonAndCommentPage.validateReasonFillTheCommentIfMandatoryAndClickOnSaveButton(reason);
     }
 
@@ -745,7 +745,7 @@ public class AlertStepDefs {
 
     @When("^I select reason as \"(.*)\" if empty, fill the comment if mandatory and click on save button$")
     public void iSelectReasonIfEmptyFillTheCommentIfMandatoryAndClickOnSaveButton(String reason) {
-        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
         reasonAndCommentPage.selectReasonIfEmptyFillCommentIfMandatoryAndClickOnSave(reason);
     }
 
@@ -779,7 +779,7 @@ public class AlertStepDefs {
 
     @When("^If \"(.*)\" I select action on save as \"(.*)\"$")
     public void ifISelectActionOnSaveAs(String isPresent, String actionOnSave) {
-        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
         reasonAndCommentPage.selectActionOnSaveIfPresent(Boolean.valueOf(isPresent), actionOnSave);
     }
 
