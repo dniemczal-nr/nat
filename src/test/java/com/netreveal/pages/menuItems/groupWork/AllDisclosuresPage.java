@@ -53,6 +53,21 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
     @FindBy(xpath = "//a[text()='Search Audit Log']")
     private WebElement disclosureSearchAuditLogHeader;
 
+    @FindBy(xpath = "//table[contains(@id, 'SearchDisclosuresMatching_listTable')]//tbody//input[@type='checkbox']")
+    private WebElement disclosuresTableCheckbox;
+
+    @FindBy(xpath = "//a[@title='Assign']")
+    private WebElement assignButton;
+
+    @FindBy(xpath = "//input[contains(@id,'searchDFINUser_userName')]")
+    private WebElement eimUserNameInput;
+
+    @FindBy(xpath = "//a[contains(@id,'Search')]")
+    private WebElement searchEimUserButton;
+
+    @FindBy(xpath = "//tr[contains(@id, 'Resultsrow0')]//a")
+    private WebElement firstEimUserFromList;
+
     public void clickClearButtonToClearSearchCriteria() {
         waits.waitForElementToBeClickableAndClick(clearButton);
     }
@@ -139,4 +154,31 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
         waits.waitForElementToBeClickableAndClick(auditLogButtonMatchingDisclosuresTable);
         waits.waitForElementVisibility(disclosureSearchAuditLogHeader);
     }
+
+    public void selectFirstDisclosureCheckbox() {
+        utils.waitForTableProcessingToFinish();
+        if (utils.isElementPresent(disclosuresTableCheckbox)) {
+            waits.waitForElementToBeClickableAndClick(disclosuresTableCheckbox);
+            String selectedDisclosureId = disclosuresTableCheckbox.findElement(By.xpath("./parent::td/following-sibling::td[contains(@class, 'DISC_KEY')]")).getText();
+            scenarioDataContainer.putValue("disclosureIdRTM", selectedDisclosureId);
+        }
+    }
+
+    public void clickAssignButton() {
+        waits.waitForElementToBeClickableAndClick(assignButton);
+    }
+
+    public void searchAndSelectEimUserToAssignDisclosureTo(String user) {
+        waits.waitForElementToBeClickableAndClick(eimUserNameInput);
+        eimUserNameInput.clear();
+        int maxLength = Integer.parseInt(eimUserNameInput.getAttribute("maxlength"));
+        if (user.length() >= maxLength) {
+            user = user.substring(0, maxLength - 1) + "%";
+        }
+        eimUserNameInput.sendKeys(user);
+        waits.waitForElementToBeClickableAndClick(searchEimUserButton);
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementToBeClickableAndClick(firstEimUserFromList);
+    }
+
 }

@@ -214,4 +214,16 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
         new Select(reviewerSelect).selectByVisibleText(reviewer);
         performButton.click();
     }
+
+    public void fillReasonFillCommentIfMandatoryAndClickOnSave(String reason) {
+        waits.waitForElementVisibility(reasonSelect);
+        String selectedReason = new Select(reasonSelect).getFirstSelectedOption().getText();
+        if (selectedReason == null || selectedReason.trim().isEmpty() || !selectedReason.equalsIgnoreCase(reason)) {
+            selectReason(reason);
+        }
+        if (commentField.getAttribute("class").contains("mandatory") && (commentField.getText() == null || commentField.getText().trim().isEmpty())) {
+            writeComment();
+        }
+        saveButton.click();
+    }
 }

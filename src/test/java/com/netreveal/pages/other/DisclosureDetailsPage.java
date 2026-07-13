@@ -102,6 +102,12 @@ public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetails
     @FindBy(xpath = "//a[contains(@id, 'SubmitForReview')]")
     private WebElement submitForReviewButton;
 
+    @FindBy(xpath = "//a[@title='Delete']")
+    private WebElement deleteButton;
+
+    @FindBy(xpath = "//a[@title='Confirm']")
+    private WebElement confirmButton;
+
     @FindBy(xpath = "//h1[contains(text(), 'Submit Disclosure for Review')]")
     private WebElement submitDisclosureForReviewPageTitle;
 
@@ -305,5 +311,10 @@ public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetails
     public void clickDisclosureDetailsSubmitButton() {
         waits.waitForElementToBeClickableAndClick(submitForReviewButton);
         waits.waitForElementVisibility(submitDisclosureForReviewPageTitle);
+    }
+
+    public void clickDisclosureDetailsDeleteButton() {
+        waits.waitForElementToBeClickableAndClick(deleteButton);
+        waits.waitForElementToBeClickableAndClick(confirmButton);
     }
 }

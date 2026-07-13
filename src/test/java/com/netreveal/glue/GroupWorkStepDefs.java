@@ -3897,11 +3897,11 @@ public class GroupWorkStepDefs {
             Utils utils = new Utils();
             allAlertsPage.clearFiltersFromMatchingAlertsTable();
             utils.filterResultsByColumnAndValue("Alert Identifier", alertId);
-            allAlertsPage.validateSpecificAlertIdStatus("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'STATUS') and contains(text(),'" + status + "')]");
-            allAlertsPage.validateSpecificAlertIdFieldInTable("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'CLOSED_BY') and contains(text(),'" + closedBy + "')]");
-            allAlertsPage.validateSpecificAlertIdFieldInTable("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'CLOSING_COMMENT') and contains(text(),'" + closingComment + "')]");
-            allAlertsPage.iValidateClosedOnTimestampInGMTOnAllAlerts("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'CLOSED_ON')]");
-            allAlertsPage.iValidateAssignedToIsEmpty("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'ASSIGNED_TO')]/span");
+            allAlertsPage.validateSpecificAlertIdStatus(alertId, status);
+            allAlertsPage.validateClosedBy(closedBy);
+            allAlertsPage.validateClosingComment(closingComment);
+            allAlertsPage.iValidateClosedOnTimestampInGMTOnAllAlerts();
+            allAlertsPage.iValidateAssignedToIsEmpty();
             allAlertsPage.clearFiltersFromMatchingAlertsTable();
         }
     }
@@ -3969,7 +3969,7 @@ public class GroupWorkStepDefs {
             allAlertsPage.clearFiltersFromMatchingAlertsTable();
             utils.filterResultsByColumnAndValue("Alert Identifier", alertId);
             allAlertsPage.validateSpecificAlertIdStatus(alertId, status);
-            allAlertsPage.validateSpecificAlertIdFieldInTable("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'ASSIGNED_TO') and ./span[contains(text(),'" + assignedTo + "')]]");
+            allAlertsPage.validateAssignedTo(assignedTo);
             allAlertsPage.iValidateMatchingAlertsFieldIsEmptyForAlert(alertId, "CLOSED_ON");
             allAlertsPage.iValidateMatchingAlertsFieldIsEmptyForAlert(alertId, "CLOSED_BY");
             allAlertsPage.clearFiltersFromMatchingAlertsTable();
@@ -4174,7 +4174,7 @@ public class GroupWorkStepDefs {
             allAlertsPage.clearFiltersFromMatchingAlertsTable();
             utils.filterCaseResultsByColumnAndValue("Case Name", caseName);
             allAlertsPage.validateSpecificAlertIdStatus("//td[contains(@class,'CASE_NAME') and ./a[contains(@title,'" + caseName + "')]]/following-sibling::td[contains(@class,'STATUS') and contains(text(),'" + status + "')]");
-            allAlertsPage.iValidateAssignedToIsEmpty("//td[contains(@class,'CASE_NAME') and ./a[contains(@title,'" + caseName + "')]]/following-sibling::td[contains(@class,'ASSIGNED_TO')]");
+            allAlertsPage.iValidateAssignedToIsEmpty();
             allAlertsPage.clearFiltersFromMatchingAlertsTable();
         }
     }
