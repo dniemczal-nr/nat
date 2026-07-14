@@ -42,8 +42,14 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
     @FindBy(xpath = "//select[contains(@name,'REVIEWER_ID')]")
     private WebElement reviewerSelect;
 
+    @FindBy(xpath = "//select[contains(@name,'SUPERVISOR_ID')]")
+    private WebElement approverSelect;
+
     @FindBy(id = "Perform")
     private WebElement performButton;
+
+    @FindBy(id = "Approve")
+    private WebElement approveButton;
 
 
     public static ReasonAndCommentPage initReasonAndCommentPage() {
@@ -203,19 +209,23 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
     }
 
     public void fillReasonFillCommentIfMandatorySelectReviewerAndClickOnPerform(String reason, String reviewer) {
-        waits.waitForElementVisibility(reasonSelect);
-        String selectedReason = new Select(reasonSelect).getFirstSelectedOption().getText();
-        if (selectedReason == null || selectedReason.trim().isEmpty() || !selectedReason.equalsIgnoreCase(reason)) {
-            selectReason(reason);
-        }
-        if (commentField.getAttribute("class").contains("mandatory") && (commentField.getText() == null || commentField.getText().trim().isEmpty())) {
-            writeComment();
-        }
+        fillReasonAndCommentIfMandatory(reason);
         new Select(reviewerSelect).selectByVisibleText(reviewer);
         performButton.click();
     }
 
     public void fillReasonFillCommentIfMandatoryAndClickOnSave(String reason) {
+        fillReasonAndCommentIfMandatory(reason);
+        saveButton.click();
+    }
+
+    public void fillReasonFillCommentIfMandatorySelectApproverAndClickOnPerform(String reason, String approver) {
+        fillReasonAndCommentIfMandatory(reason);
+        new Select(approverSelect).selectByVisibleText(approver);
+        performButton.click();
+    }
+
+    private void fillReasonAndCommentIfMandatory(String reason) {
         waits.waitForElementVisibility(reasonSelect);
         String selectedReason = new Select(reasonSelect).getFirstSelectedOption().getText();
         if (selectedReason == null || selectedReason.trim().isEmpty() || !selectedReason.equalsIgnoreCase(reason)) {
@@ -224,6 +234,10 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
         if (commentField.getAttribute("class").contains("mandatory") && (commentField.getText() == null || commentField.getText().trim().isEmpty())) {
             writeComment();
         }
-        saveButton.click();
+    }
+
+    public void fillReasonFillCommentIfMandatoryAndClickOnApprove(String reason) {
+        fillReasonAndCommentIfMandatory(reason);
+        approveButton.click();
     }
 }

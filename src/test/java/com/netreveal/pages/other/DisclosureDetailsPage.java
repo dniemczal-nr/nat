@@ -102,6 +102,12 @@ public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetails
     @FindBy(xpath = "//a[contains(@id, 'SubmitForReview')]")
     private WebElement submitForReviewButton;
 
+    @FindBy(xpath = "//a[contains(@id, 'SubmitForApproval')]")
+    private WebElement submitForApprovalButton;
+
+    @FindBy(xpath = "//a[contains(@id, 'Approve')]")
+    private WebElement approveDisclosureButton;
+
     @FindBy(xpath = "//a[@title='Delete']")
     private WebElement deleteButton;
 
@@ -110,6 +116,12 @@ public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetails
 
     @FindBy(xpath = "//h1[contains(text(), 'Submit Disclosure for Review')]")
     private WebElement submitDisclosureForReviewPageTitle;
+
+    @FindBy(xpath = "//h1[contains(text(), 'Submit Disclosure for Approval')]")
+    private WebElement submitDisclosureForApprovalPageTitle;
+
+    @FindBy(xpath = "//h1[contains(text(), 'Approve Disclosure')]")
+    private WebElement approveDisclosurePageTitle;
 
     public void getDisclosureId() {
         String disclosureIdStr = disclosureId.getText().split(": ")[1];
@@ -311,6 +323,16 @@ public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetails
     public void clickDisclosureDetailsSubmitButton() {
         waits.waitForElementToBeClickableAndClick(submitForReviewButton);
         waits.waitForElementVisibility(submitDisclosureForReviewPageTitle);
+    }
+
+    public void clickSubmitDisclosureForApprovalButtonOnDisclosureDetailsPage() {
+        waits.waitForElementToBeClickableAndClick(submitForApprovalButton);
+        waits.waitForElementVisibility(submitDisclosureForApprovalPageTitle);
+    }
+
+    public void clickApproveDisclosureButtonOnDisclosureDetailsPage() {
+        waits.waitForElementToBeClickableAndClick(approveDisclosureButton);
+        waits.waitForElementVisibility(approveDisclosurePageTitle);
     }
 
     public void clickDisclosureDetailsDeleteButton() {

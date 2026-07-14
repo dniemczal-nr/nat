@@ -1,5 +1,6 @@
 package com.netreveal.glue;
 
+import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.ReasonAndCommentPage;
 import com.netreveal.pages.menuItems.groupWork.AllDisclosuresPage;
 import com.netreveal.pages.menuItems.myWork.myCases.CreateCasePage;
@@ -69,14 +70,16 @@ public class DisclosureStepDefs {
         disclosureDetailsPage.validateDisclosureForRTM();
     }
 
-    @When("I create a disclosure")
-    public void iCreateADisclosure() {
-        CreateCasePage createCasePage = CreateCasePage.initCreateCasePage();
-        createCasePage.createCaseRTM();
-        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.createDisclosure();
-        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
-        disclosureDetailsPage.getDisclosureIdRTM();
+    @When("^I create a disclosure if \"(.*)\"$")
+    public void iCreateADisclosureIf(String isCreateReqd) {
+        if (Boolean.parseBoolean(isCreateReqd)) {
+            CreateCasePage createCasePage = CreateCasePage.initCreateCasePage();
+            createCasePage.createCaseRTM();
+            caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+            caseDetailsPage.createDisclosure();
+            disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+            disclosureDetailsPage.getDisclosureIdRTM();
+        }
     }
 
     @When("^I validate the disclosure if \"(.*)\"$")
@@ -115,16 +118,34 @@ public class DisclosureStepDefs {
         disclosureDetailsPage.clickDisclosureDetailsSubmitButton();
     }
 
+    @When("I click on \"Submit Disclosure for Approval\" button on disclosure details page")
+    public void iClickOnSubmitDisclosureForApprovalButtonOnDisclosureDetailsPage() {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.clickSubmitDisclosureForApprovalButtonOnDisclosureDetailsPage();
+    }
+
+    @When("I click on \"Approve\" button on disclosure details page")
+    public void iClickOnApproveDisclosureButtonOnDisclosureDetailsPage() {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.clickApproveDisclosureButtonOnDisclosureDetailsPage();
+    }
+
     @When("I click on \"Delete\" button on disclosure details page")
     public void iClickOnDeleteButtonOnDisclosureDetailsPage() {
         disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
         disclosureDetailsPage.clickDisclosureDetailsDeleteButton();
     }
 
-    @When("^I fill reason as \"(.*)\" and reviewer as \"(.*)\" on Submit Disclosure For Review page$")
-    public void iFillReasonAsAndReviewerAsOnSubmitDisclosureForReviewPage(String reason, String reviewer) {
+    @When("^I fill reason as \"(.*)\" and \"(.*)\" as \"(.*)\" on Submit Disclosure For Review page$")
+    public void iFillReasonAsAndReviewerAsOnSubmitDisclosureForReviewPage(String reason, String role, String user) {
         ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
-        reasonAndCommentPage.fillReasonFillCommentIfMandatorySelectReviewerAndClickOnPerform(reason, reviewer);
+        if (role.equalsIgnoreCase("reviewer")) {
+            reasonAndCommentPage.fillReasonFillCommentIfMandatorySelectReviewerAndClickOnPerform(reason, user);
+        } else if (role.equalsIgnoreCase("approver")) {
+            reasonAndCommentPage.fillReasonFillCommentIfMandatorySelectApproverAndClickOnPerform(reason, user);
+        } else if (role.isEmpty()) {
+            reasonAndCommentPage.fillReasonFillCommentIfMandatoryAndClickOnApprove(reason);
+        }
     }
 
     @When("^I fill reason as \"(.*)\" and comment if mandatory on Reason and Comment page$")
@@ -133,15 +154,19 @@ public class DisclosureStepDefs {
         reasonAndCommentPage.fillReasonFillCommentIfMandatoryAndClickOnSave(reason);
     }
 
-    @Then("^I validate disclosure linked case status is \"(.*)\"$")
-    public void iValidateDisclosureLinkedCaseStatusIs(String status) {
-        allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
-        allDisclosuresPage.clickDisclosureLinkedCaseName();
-        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.iWaitUntilUserIsPresentOnCaseDetails();
-        String actualCaseStatus = caseDetailsPage.getCaseStatus();
-        if (!actualCaseStatus.equalsIgnoreCase(status)) {
-            throw new RuntimeException("Actual case status: " + actualCaseStatus + " does not match expected status: " + status);
+    @Then("^I validate disclosure linked case status is \"(.*)\" if \"(.*)\"$")
+    public void iValidateDisclosureLinkedCaseStatusIs(String status, String isStatusValidationReqd) {
+        if (Boolean.parseBoolean(isStatusValidationReqd)) {
+            allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
+            allDisclosuresPage.clickDisclosureLinkedCaseName();
+            caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+            caseDetailsPage.iWaitUntilUserIsPresentOnCaseDetails();
+            String actualCaseStatus = caseDetailsPage.getCaseStatus();
+            if (!actualCaseStatus.equalsIgnoreCase(status)) {
+                throw new RuntimeException("Actual case status: " + actualCaseStatus + " does not match expected status: " + status);
+            }
+            CommonNetRevealPage commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+            commonNetRevealPage.clickBackButton();
         }
     }
 
