@@ -115,6 +115,7 @@ public class Constants {
     public static final String sSoapPassword = "soapPassword";
     public static final String sSoapServerHost = "soapServerHost";
     public static final String sSoapServerHostRt2 = "soapServerHostRt2";
+    public static final String sSoapServerHostRt3 = "soapServerHostRt3";
 
     public static final String sGroupsTestFilesFolderPath = sTestDataFolderPath + "/userGroups";
     public static final String sUsersTestFilesFolderPath = sTestDataFolderPath + "/users";

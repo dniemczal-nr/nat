@@ -258,6 +258,118 @@ public class DatabaseDataHandler {
         scenarioDataContainer.putAlertCheckEntries(alertCheckEntryList);
     }
 
+    private static final int ORACLE_IN_CLAUSE_LIMIT = 1000;
+
+    public LinkedHashMap<String, String> getAlertIdentifiersByAtTransactionGroupIds(List<String> atTransactionGroupIds) {
+        LinkedHashMap<String, String> foundAlertsByGroupId = new LinkedHashMap<>();
+        if (atTransactionGroupIds == null || atTransactionGroupIds.isEmpty()) {
+            return foundAlertsByGroupId;
+        }
+
+        for (int start = 0; start < atTransactionGroupIds.size(); start += ORACLE_IN_CLAUSE_LIMIT) {
+            int end = Math.min(start + ORACLE_IN_CLAUSE_LIMIT, atTransactionGroupIds.size());
+            List<String> batch = atTransactionGroupIds.subList(start, end);
+
+            StringBuilder inCondition = new StringBuilder();
+            for (String groupId : batch) {
+                String safeGroupId = (groupId == null || groupId.isEmpty()) ? "0" : groupId.replace("'", "''");
+                if (inCondition.length() > 0) {
+                    inCondition.append(",");
+                }
+                inCondition.append("'").append(safeGroupId).append("'");
+            }
+
+            String query = "SELECT ALERT_IDENTIFIER, AT_TRANSACTION_GROUP_ID\n"
+                    + "FROM ALERT_HEADER\n"
+                    + "WHERE AT_TRANSACTION_GROUP_ID IN (" + inCondition + ")";
+            netRevealDatabase.loadQueryResultSet(query);
+            scenarioDataContainer.putValue("justUsedSqlQuery", query);
+
+            System.out.println("DEBUG: [DB] Executing ALERT_HEADER lookup for batch of " + batch.size()
+                    + " AT_TRANSACTION_GROUP_ID(s):\n" + query);
+
+            ArrayList<String> alertIdentifierList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                    "ALERT_IDENTIFIER");
+            ArrayList<String> groupIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                    "AT_TRANSACTION_GROUP_ID");
+
+            System.out.println("DEBUG: [DB] Query returned " + groupIdList.size() + " ALERT_HEADER row(s).");
+            for (int i = 0; i < groupIdList.size(); i++) {
+                foundAlertsByGroupId.put(groupIdList.get(i), alertIdentifierList.get(i));
+                System.out.println("DEBUG: [DB]   AT_TRANSACTION_GROUP_ID = " + groupIdList.get(i)
+                        + "  ->  ALERT_IDENTIFIER = " + alertIdentifierList.get(i));
+            }
+        }
+        return foundAlertsByGroupId;
+    }
+
+    /**
+     * Verifies that an alert exists in ALERT_HEADER for every provided AT_TRANSACTION_GROUP_ID.
+     *
+     * <p>The AT_TRANSACTION_GROUP_ID values are the {@code trxId} values taken from the response. Because
+     * alerts are persisted asynchronously (and keep appearing over time) after the WLM/SOAP response is
+     * produced, the DB is polled with quick successive queries for as long as progress is being made. Polling
+     * stops as soon as every expected Id is confirmed, or after {@code maxEmptyAttempts} consecutive queries
+     * that returned no newly found alert (i.e. generation has stalled). Works both for a single message and
+     * for very large batches (thousands of Ids).
+     *
+     * @param atTransactionGroupIds AT_TRANSACTION_GROUP_ID values to confirm (i.e. the {@code trxId} values)
+     * @param maxEmptyAttempts      number of consecutive no-progress queries after which polling gives up
+     * @param delaySeconds          delay between attempts, in seconds
+     * @return the list of AT_TRANSACTION_GROUP_ID values for which NO alert was found (empty when all confirmed)
+     */
+    public List<String> verifyAlertsExistForAtTransactionGroupIds(List<String> atTransactionGroupIds,
+                                                                  int maxEmptyAttempts, int delaySeconds) {
+        List<String> outstanding = new ArrayList<>(new LinkedHashSet<>(atTransactionGroupIds));
+        LinkedHashMap<String, String> confirmedAlerts = new LinkedHashMap<>();
+
+        int attempt = 0;
+        int consecutiveEmptyAttempts = 0;
+
+        while (!outstanding.isEmpty() && consecutiveEmptyAttempts < maxEmptyAttempts) {
+            attempt++;
+            LinkedHashMap<String, String> found = getAlertIdentifiersByAtTransactionGroupIds(outstanding);
+            int newlyFound = found.size();
+            confirmedAlerts.putAll(found);
+            outstanding.removeAll(found.keySet());
+
+            if (newlyFound == 0) {
+                consecutiveEmptyAttempts++;
+            } else {
+                consecutiveEmptyAttempts = 0;
+            }
+
+            System.out.println("DEBUG: [DB] Attempt " + attempt + " -> found " + newlyFound + " new alert(s), "
+                    + "confirmed " + confirmedAlerts.size() + " total, still missing " + outstanding.size()
+                    + " (consecutive empty checks: " + consecutiveEmptyAttempts + "/" + maxEmptyAttempts + ").");
+
+            if (!outstanding.isEmpty() && consecutiveEmptyAttempts < maxEmptyAttempts) {
+                logger.info("verifyAlertsExistForAtTransactionGroupIds() -> attempt {}, still missing {} "
+                        + "alert(s) in ALERT_HEADER (empty checks {}/{}), retrying in {}s...", attempt,
+                        outstanding.size(), consecutiveEmptyAttempts, maxEmptyAttempts, delaySeconds);
+                utils.waitFor(String.valueOf(delaySeconds));
+            }
+        }
+
+        System.out.println("DEBUG: [DB] ===== ALERT GENERATION VERIFICATION RESULTS =====");
+        System.out.println("DEBUG: [DB] Confirmed alerts (" + confirmedAlerts.size() + "):");
+        for (Map.Entry<String, String> entry : confirmedAlerts.entrySet()) {
+            logger.info("DB HIT confirmed -> AT_TRANSACTION_GROUP_ID = {} , ALERT_IDENTIFIER = {}",
+                    entry.getKey(), entry.getValue());
+            System.out.println("DEBUG: [DB]   AT_TRANSACTION_GROUP_ID = " + entry.getKey()
+                    + "  ->  ALERT_IDENTIFIER = " + entry.getValue());
+        }
+        if (!outstanding.isEmpty()) {
+            logger.error("verifyAlertsExistForAtTransactionGroupIds() -> gave up after {} consecutive empty "
+                    + "check(s); no alert found in ALERT_HEADER for {} AT_TRANSACTION_GROUP_ID value(s): {}",
+                    maxEmptyAttempts, outstanding.size(), outstanding);
+            System.out.println("DEBUG: [DB] Missing alerts (" + outstanding.size()
+                    + ") for AT_TRANSACTION_GROUP_ID(s): " + outstanding);
+        }
+        System.out.println("DEBUG: [DB] =================================================");
+        return outstanding;
+    }
+
     public String getAndStoreCurrentTimeFromDb() {
         String queries = "set time zone 'Etc/UTC';SELECT LOCALTIMESTAMP";
         netRevealDatabase.executeQueriesAndLoadLastResultSet(queries);

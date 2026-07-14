@@ -1006,7 +1006,34 @@ public class RealtimeStepDefs {
             throw new AssertionError(result.buildErrorMessage());
         }
 
-        System.out.println("\n✅ ALL VALIDATIONS PASSED!\n");
+        System.out.println("\n✅ ALL RESPONSE VALIDATIONS PASSED!\n");
+        if ("HIT".equals(expectedResult)) {
+            if (transactionIds.isEmpty()) {
+                throw new IllegalStateException("No trxId (AT_TRANSACTION_GROUP_ID) collected from responses "
+                        + "for DB verification in ALERT_HEADER.");
+            }
+
+            List<String> idsToVerifyInDb = new ArrayList<>(new LinkedHashSet<>(transactionIds));
+
+            System.out.println("\n🗄️  DB VERIFICATION STARTED for " + idsToVerifyInDb.size()
+                    + " trxId(s) in ALERT_HEADER (AT_TRANSACTION_GROUP_ID)...");
+
+            // Alerts are generated asynchronously and keep appearing over time, so poll with quick successive
+            // queries for as long as progress is made, and give up only after several no-progress checks.
+            int maxEmptyAttempts = 5;
+            int delayBetweenAttemptsSeconds = 2;
+            List<String> notFoundInDb = DatabaseDataHandler.getInstance()
+                    .verifyAlertsExistForAtTransactionGroupIds(idsToVerifyInDb, maxEmptyAttempts,
+                            delayBetweenAttemptsSeconds);
+
+            if (!notFoundInDb.isEmpty()) {
+                throw new AssertionError("HIT not confirmed in DB: no ALERT_HEADER row (alert) found for "
+                        + notFoundInDb.size() + " trxId(s) [AT_TRANSACTION_GROUP_ID]: " + notFoundInDb);
+            }
+
+            System.out.println("\n✅ DB VERIFICATION PASSED! Alerts confirmed in ALERT_HEADER for all "
+                    + idsToVerifyInDb.size() + " trxId(s).\n");
+        }
     }
 
 

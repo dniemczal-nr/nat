@@ -10,6 +10,7 @@ import java.util.ArrayList;
 public class NetRevealDatabase {
 
     private ResultSet resultSet;
+    private Statement statement;
     private Connection connection;
     private static final Logger logger = LogManager.getLogger();
 
@@ -65,7 +66,8 @@ public class NetRevealDatabase {
     public void loadQueryResultSet(String query) {
         try {
             setConnection();
-            Statement statement = connection.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE,
+            closePreviousStatement();
+            statement = connection.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE,
                     ResultSet.CONCUR_UPDATABLE);
             statement.setMaxRows(40000);
             statement.setFetchSize(40000);
@@ -74,6 +76,30 @@ public class NetRevealDatabase {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    /**
+     * Closes the {@link ResultSet} and {@link Statement} opened by the previous query, if any.
+     * This releases the underlying Oracle cursor and prevents {@code ORA-01000: maximum open cursors exceeded}
+     * when many queries are executed on the shared connection (e.g. during DB polling).
+     */
+    private void closePreviousStatement() {
+        try {
+            if (resultSet != null) {
+                resultSet.close();
+            }
+        } catch (Exception ignored) {
+            // already closed / not relevant
+        }
+        try {
+            if (statement != null) {
+                statement.close();
+            }
+        } catch (Exception ignored) {
+            // already closed / not relevant
+        }
+        resultSet = null;
+        statement = null;
     }
 
     public void executeQueriesAndLoadLastResultSet(String queriesSeparatedWithSemicolon) {

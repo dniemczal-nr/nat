@@ -77,6 +77,16 @@ public class SoapApiStepDefs {
     }
 
     // =========================================================================
+    // DataTable — RT3 only
+    // =========================================================================
+
+    @When("I send messages via SOAP API from files to RT3 and return with {string} and remember transaction IDs")
+    public void iSendMessagesViaSOAPApiFromFilesToRt3AndRememberTrxIds(String HitNoHit,
+            io.cucumber.datatable.DataTable dataTable) throws Exception {
+        SoapApiHelper.doSendAndRememberRt3Only(HitNoHit, dataTable.asList(), new SvnClient());
+    }
+
+    // =========================================================================
     // DataTable — unique messages
     // =========================================================================
 
@@ -90,6 +100,12 @@ public class SoapApiStepDefs {
     public void iSendUniqueMessagesViaSOAPApiFromFilesToRt2AndRememberTrxIds(String HitNoHit,
             io.cucumber.datatable.DataTable dataTable) throws Exception {
         SoapApiHelper.sendUniqueMessagesToRt2(HitNoHit, dataTable.asList(), new SvnClient());
+    }
+
+    @When("I send unique messages via SOAP API from files to RT3 and return with {string} and remember transaction IDs")
+    public void iSendUniqueMessagesViaSOAPApiFromFilesToRt3AndRememberTrxIds(String HitNoHit,
+            io.cucumber.datatable.DataTable dataTable) throws Exception {
+        SoapApiHelper.sendUniqueMessagesToRt3(HitNoHit, dataTable.asList(), new SvnClient());
     }
 
     // =========================================================================
