@@ -193,10 +193,6 @@ Feature: SSSMP1VUIO-2098-Transaction Secondary Status screen check
     And I assert that remembered transaction secondary status is "New Alert(s)" on Transaction Secondary Status Page
     And I assert that Transaction Secondary Status for Compliance and Payment Ops Domains is "Compliance Pending/Payment Ops Pending" on Transaction Secondary Status Page
     And I am on Main Menu
-    And I open menu item: "Administration->Operations->Lock Manager"
-    And I click on checkbox with name: "Select All"
-    And I click button with label: "Delete Lock"
-    And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                    | value         |
