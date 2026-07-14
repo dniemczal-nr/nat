@@ -32,11 +32,11 @@ Feature: Verify CDD Periodic Review alert next review date
     And I navigate to "CDD Risk" tab on Customer Details Page
     Then I assert that cdd risk is "Low" on Customer detail page
     And I verify that next review date is as expected for given risk score "low" alert on Customer Details Page
-    And I adjust the CDD Risk level for Customer with "Discretionary Risk Score Change ( 25 Points)" reason on Customer Details Page
+    When I adjust the CDD Risk level for Customer with "Discretionary Risk Score Change ( 25 Points)" reason on Customer Details Page
     Then I assert that cdd risk is "Moderate" on Customer detail page
     And I verify that next review date is as expected for given risk score "Moderate" alert on Customer Details Page
-    Then I assert that cdd risk is "Moderate" on Customer detail page
-    And I deSelect all reason selected for adjustment of CDD Risk level for Customer on Customer Details Page
+    And I assert that cdd risk is "Moderate" on Customer detail page
+    When I deSelect all reason selected for adjustment of CDD Risk level for Customer on Customer Details Page
     And I adjust the CDD Risk level for Customer with "Discretionary Risk Score Change ( 50 Points)" reason on Customer Details Page
     Then I assert that cdd risk is "High" on Customer detail page
     And I verify that next review date is as expected for given risk score "High" alert on Customer Details Page
