@@ -322,6 +322,8 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//a[@class='search-choice-close']")
     private List<WebElement> unSelectAllSelectedReasonForAdjustmentRiskButtons;
 
+    @FindBy(xpath = "//span[contains(@class,'EIM_BioSummary_Address')]//following-sibling::span")
+    private WebElement address;
 
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
@@ -1034,6 +1036,18 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         cddRiskAdjustmentCommentFiled.sendKeys(commentValue);
         adjustRiskSaveButton.click();
         clickRefreshButton();
+    }
+
+    public String getCustomerAddress() {
+        waits.waitForElementVisibility(address);
+        return address.getText();
+    }
+
+    public String getCustomerHeaderValue(String headerName) {
+        String headers = "//table[contains(@id,'EIM_CustomerAssociatedCustomers_interactiveListTable')]//tbody/tr[1]/td[ count(//table[contains(@id,'EIM_CustomerAssociatedCustomers_interactiveListTable')]//thead/tr[2]/th[.//div[contains(@class,'DataTables_sort_wrapper')][normalize-space()='%s']]/preceding-sibling::th )+1]";
+        String header = String.format(headers, headerName);
+        waits.waitForElementVisibility(By.xpath(header));
+        return driver.findElement(By.xpath(header)).getText();
     }
 
     public void clickOnPDFDownloadLink() {
