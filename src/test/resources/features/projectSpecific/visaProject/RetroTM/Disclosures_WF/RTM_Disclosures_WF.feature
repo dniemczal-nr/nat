@@ -94,7 +94,7 @@ Feature: Verify disclosures workflow for Retro TM
 
 
   @Outline_RtmDisclosureE
-  Scenario: VSAML-4725 Verify that user is able to Delete a disclosure
+  Scenario: VSAML-4725 | VSAML-4734 Verify that user is able to Edit & Delete a disclosure
     Given I log into NetReveal as "test_b2bc_aml_co_01"
     And I create a disclosure if "true"
     And I am on Main Menu
@@ -105,7 +105,8 @@ Feature: Verify disclosures workflow for Retro TM
     And I validate disclosure linked case status is "Disclosure Determined" if "true"
     When I click back button present on the Page
     And I click on edit button for disclosure
-    And I click on "Delete" button on disclosure details page
+    Then I validate workflow action completion message is displayed
+    When I click on "Delete" button on disclosure details page
     Then I validate workflow action completion message is displayed
     When I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
