@@ -103,8 +103,7 @@ Feature: Verify disclosures workflow for Retro TM
     When I search disclosure with text field "Disclosure ID" and value ""
     Then I validate status of first disclosure is "New"
     And I validate disclosure linked case status is "Disclosure Determined" if "true"
-    When I click back button present on the Page
-    And I click on edit button for disclosure
+    When I click on edit button for disclosure
     Then I validate workflow action completion message is displayed
     When I click on "Delete" button on disclosure details page
     Then I validate workflow action completion message is displayed
@@ -114,11 +113,62 @@ Feature: Verify disclosures workflow for Retro TM
     And I search disclosure with text field "Disclosure ID" and value ""
     Then I validate status of first disclosure is "Disclosure Deleted"
     And I validate disclosure linked case status is "Activity Appears to be Unusual" if "true"
-    When I click back button present on the Page
-    Then I assert disclosure audit log row "1" if "true"
+    And I assert disclosure audit log row "1" if "true"
       | fieldName    | expectedValue                       |
       | From Status  | New                                 |
       | To Status    | Disclosure Deleted                  |
       | Action       | Delete                              |
       | Performed By | B2BC AML Compliance Officer 01 Test |
       | Reason       | Disclosure not required             |
+
+
+  @Outline_RtmDisclosureF
+  Scenario: VSAML-4731 Verify that user is able to "Revoke Approval" for Disclosure from disclosure status "Disclosure Approved" to "Disclosure pending Approval"
+    Given I log into NetReveal as "test_b2bc_aml_co_01"
+    And I create a disclosure, validate it and change status to Disclosure Approved
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Disclosures"
+    And I change search view to "FinCEN" on All Disclosures Page
+    When I search disclosure with text field "Disclosure ID" and value ""
+    Then I validate status of first disclosure is "Disclosure Approved"
+    When I click on Revoke Approval button for disclosure
+    And I fill reason as "Approval granted in error" and comment if mandatory on Reason and Comment page and click on Revoke button
+    Then I validate workflow action completion message is displayed
+    When I am on Main Menu
+    And I open menu item: "Group Work->All Disclosures"
+    And I change search view to "FinCEN" on All Disclosures Page
+    And I search disclosure with text field "Disclosure ID" and value ""
+    Then I validate status of first disclosure is "Disclosure pending Approval"
+    And I assert disclosure audit log row "1" if "true"
+      | fieldName    | expectedValue                               |
+      | From Status  | Disclosure Approved                         |
+      | To Status    | Disclosure Pending Approval                 |
+      | Action       | Revoke Approval                             |
+      | Performed By | B2BC AML SAR approver/efiling/admin 01 Test |
+      | Reason       | Approval granted in error                   |
+
+
+  @Outline_RtmDisclosureG
+  Scenario: VSAML-4732 Verify that user is able to perform action Add to Efile for Disclosure from disclosure status "Disclosure Approved" to "Added to E-File"
+    Given I log into NetReveal as "test_b2bc_aml_co_01"
+    And I create a disclosure, validate it and change status to Disclosure Approved
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Disclosures"
+    And I change search view to "FinCEN" on All Disclosures Page
+    When I search disclosure with text field "Disclosure ID" and value ""
+    Then I validate status of first disclosure is "Disclosure Approved"
+    When I select first disclosure checkbox from All Disclosures page
+    And I click on Add To E-File button in All Disclosures page
+    Then I validate workflow action completion message is displayed
+    When I am on Main Menu
+    And I open menu item: "Group Work->All Disclosures"
+    And I change search view to "FinCEN" on All Disclosures Page
+    And I search disclosure with text field "Disclosure ID" and value ""
+    Then I validate status of first disclosure is "Added to E-File"
+    And I assert disclosure audit log row "1" if "true"
+      | fieldName    | expectedValue                               |
+      | From Status  | Disclosure Approved                         |
+      | To Status    | Added to E-File                             |
+      | Action       | Add to E-File                               |
+      | Performed By | B2BC AML SAR approver/efiling/admin 01 Test |
+      | Reason       | Add disclosure to E-File                    |

@@ -112,6 +112,12 @@ public class DisclosureStepDefs {
         allDisclosuresPage.clickDisclosureEditButton();
     }
 
+    @When("I click on Revoke Approval button for disclosure")
+    public void iClickOnRevokeApprovalButtonForDisclosure() {
+        allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
+        allDisclosuresPage.clickDisclosureRevokeApprovalButton();
+    }
+
     @When("I click on \"Submit Disclosure For Review\" button on disclosure details page")
     public void iClickOnSubmitButtonForDisclosure() {
         disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
@@ -154,6 +160,13 @@ public class DisclosureStepDefs {
         reasonAndCommentPage.fillReasonFillCommentIfMandatoryAndClickOnSave(reason);
     }
 
+    @When("^I fill reason as \"(.*)\" and comment if mandatory on Reason and Comment page and click on Revoke button$")
+    public void iFillReasonAsAndCommentIfMandatoryOnReasonAndCommentPageAndClickOnRevokeButton(String reason) {
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
+        reasonAndCommentPage.fillReasonFillCommentIfMandatoryAndClickOnRevoke(reason);
+    }
+
+
     @Then("^I validate disclosure linked case status is \"(.*)\" if \"(.*)\"$")
     public void iValidateDisclosureLinkedCaseStatusIs(String status, String isStatusValidationReqd) {
         if (Boolean.parseBoolean(isStatusValidationReqd)) {
@@ -194,9 +207,51 @@ public class DisclosureStepDefs {
         allDisclosuresPage.clickAssignButton();
     }
 
+    @When("I click on Add To E-File button in All Disclosures page")
+    public void iClickOnAddToEFileButtonInAllDisclosuresPage() {
+        allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
+        allDisclosuresPage.clickAddToEFileButton();
+    }
+
     @When("^I search and select user \"(.*)\" on the Search EIM User Page for Assign Disclosure$")
     public void iSearchAndSelectUserOnTheSearchEIMUserPageForAssignDisclosure(String user) {
         allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
         allDisclosuresPage.searchAndSelectEimUserToAssignDisclosureTo(user);
+    }
+
+    @When("I create a disclosure, validate it and change status to Disclosure Pending Review")
+    public void iCreateADisclosureValidateItAndChangeStatusToDisclosurePendingReview() {
+        StepDefs stepDefs = new StepDefs();
+        iCreateADisclosureAndValidateIt();
+        iClickOnSubmitButtonForDisclosure();
+        iFillReasonAsAndReviewerAsOnSubmitDisclosureForReviewPage("SAR requiring review", "reviewer", "B2BC AML Compliance Officer 01 Test");
+    }
+
+    @When("I create a disclosure, validate it and change status to Disclosure Pending Approval")
+    public void iCreateADisclosureValidateItAndChangeStatusToDisclosurePendingApproval() {
+        StepDefs stepDefs = new StepDefs();
+        iCreateADisclosureValidateItAndChangeStatusToDisclosurePendingReview();
+        stepDefs.iAmOnMainMenu();
+        stepDefs.iOpenMenuItem("Group Work->All Disclosures");
+        iChangeSearchViewToOnAllDisclosuresPage("FinCEN");
+        iSearchDisclosureWithTextFieldAndValue("Disclosure ID", "");
+        iClickOnEditButtonForDisclosure();
+        iClickOnSubmitDisclosureForApprovalButtonOnDisclosureDetailsPage();
+        iFillReasonAsAndReviewerAsOnSubmitDisclosureForReviewPage("Approval to Disclose", "approver", "B2BC AML SAR approver/efiling/admin 01 Test");
+    }
+
+    @When("I create a disclosure, validate it and change status to Disclosure Approved")
+    public void iCreateADisclosureAndValidateItAndChangeStatusToDisclosureApproved() {
+        StepDefs stepDefs = new StepDefs();
+        iCreateADisclosureValidateItAndChangeStatusToDisclosurePendingApproval();
+        stepDefs.iLogOut();
+        stepDefs.iLogIntoNetRevealAs("test_b2bc_aml_sar_01");
+        stepDefs.iAmOnMainMenu();
+        stepDefs.iOpenMenuItem("Group Work->All Disclosures");
+        iChangeSearchViewToOnAllDisclosuresPage("FinCEN");
+        iSearchDisclosureWithTextFieldAndValue("Disclosure ID", "");
+        iClickOnEditButtonForDisclosure();
+        iClickOnApproveDisclosureButtonOnDisclosureDetailsPage();
+        iFillReasonAsAndReviewerAsOnSubmitDisclosureForReviewPage("Approve Disclosure", "", "");
     }
 }

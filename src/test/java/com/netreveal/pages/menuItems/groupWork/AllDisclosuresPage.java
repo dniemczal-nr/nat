@@ -44,6 +44,9 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
     @FindBy(xpath = "//a[text()='Edit']")
     private WebElement disclosureEditButton;
 
+    @FindBy(xpath = "//a[text()='Revoke Approval']")
+    private WebElement disclosureRevokeApprovalButton;
+
     @FindBy(xpath = "//td[contains(@class, 'CASE_NAME')]/a")
     private WebElement linkedCaseName;
 
@@ -53,11 +56,17 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
     @FindBy(xpath = "//a[text()='Search Audit Log']")
     private WebElement disclosureSearchAuditLogHeader;
 
+    @FindBy(xpath = "//h1[contains(text(), 'Revoke Approval')]")
+    private WebElement revokeApprovalHeader;
+
     @FindBy(xpath = "//table[contains(@id, 'SearchDisclosuresMatching_listTable')]//tbody//input[@type='checkbox']")
     private WebElement disclosuresTableCheckbox;
 
     @FindBy(xpath = "//a[@title='Assign']")
     private WebElement assignButton;
+
+    @FindBy(xpath = "//a[contains(@id, 'AddToEFile')]")
+    private WebElement addToEFileButton;
 
     @FindBy(xpath = "//input[contains(@id,'searchDFINUser_userName')]")
     private WebElement eimUserNameInput;
@@ -146,6 +155,11 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
         verifyUserIsPresentOnEditDisclosurePage();
     }
 
+    public void clickDisclosureRevokeApprovalButton() {
+        waits.waitForElementToBeClickableAndClick(disclosureRevokeApprovalButton);
+        waits.waitForElementVisibility(revokeApprovalHeader);
+    }
+
     public void clickDisclosureLinkedCaseName() {
         waits.waitForElementToBeClickableAndClick(linkedCaseName);
     }
@@ -166,6 +180,10 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
 
     public void clickAssignButton() {
         waits.waitForElementToBeClickableAndClick(assignButton);
+    }
+
+    public void clickAddToEFileButton() {
+        waits.waitForElementToBeClickableAndClick(addToEFileButton);
     }
 
     public void searchAndSelectEimUserToAssignDisclosureTo(String user) {
