@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_159_Partner_Payout_Callback_Customerscreens" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
 @Smoke_Tests

@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@340_Tagging_WLM_Alerts_Dependent_Customer_Relationship_New_Prospect" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
 @340_Tagging_WLM_Alerts_Dependent_Customer_Relationship_New_Prospect

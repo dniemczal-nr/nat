@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@336_WLM_WorkflowReset_4-eye_Block_Users_Alert_Reopened_And_Reopened_Status" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
 @336_WLM_WorkflowReset_4-eye_Block_Users_Alert_Reopened_And_Reopened_Status
