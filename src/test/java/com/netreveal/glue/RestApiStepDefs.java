@@ -395,5 +395,12 @@ public class RestApiStepDefs {
         }
     }
 
-
+    @Given("I prepare request for onboarding customer")
+    public void iPrepareRequestForOnBoardingCustomer() throws IOException {
+        String requestBody = FileUtils.readFileToString(new java.io.File("testFiles/onboarding/onboarding_api.txt"), StandardCharsets.UTF_8);
+        String uniqueId = System.currentTimeMillis() + UUID.randomUUID().toString().replace("-", "").substring(0, 4);
+        requestBody = requestBody.replace("uniqueId", uniqueId);
+        ScenarioDataContainer.getInstance().putValue("requestBody", requestBody);
+        ScenarioDataContainer.getInstance().putValue("id", uniqueId);
+    }
 }
