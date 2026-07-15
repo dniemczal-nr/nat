@@ -114,10 +114,12 @@ public class SoapApiHelper {
      */
     public static List<String> extractTrxIds(String message, String fileNameHint) {
         List<String> ids = new ArrayList<>();
+        java.nio.file.Path responseFile = null;
         try {
-            String responseFile = "./soap_response_" + System.currentTimeMillis() + ".xml";
-            Files.write(Paths.get(responseFile), message.getBytes());
-            ids = TestDataHandler.getInstance().extractTrxIdsFromResponseFile(responseFile);
+            // Use a system temp file (auto-cleaned) instead of writing soap_response_*.xml into the repo root.
+            responseFile = Files.createTempFile("soap_response_", ".xml");
+            Files.write(responseFile, message.getBytes());
+            ids = TestDataHandler.getInstance().extractTrxIdsFromResponseFile(responseFile.toString());
             if (ids.isEmpty()) {
                 ids = extractTrxIdsFromPipeDelimited(message);
             }
@@ -128,6 +130,14 @@ public class SoapApiHelper {
             System.err.println("Warning: Could not extract trxIds from response for "
                     + fileNameHint + ": " + e.getMessage());
             e.printStackTrace();
+        } finally {
+            if (responseFile != null) {
+                try {
+                    Files.deleteIfExists(responseFile);
+                } catch (IOException ignored) {
+                    // best-effort cleanup; a leftover temp file in the OS temp dir is harmless
+                }
+            }
         }
         return ids;
     }
