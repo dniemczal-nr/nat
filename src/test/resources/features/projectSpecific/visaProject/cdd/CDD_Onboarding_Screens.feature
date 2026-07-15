@@ -24,6 +24,7 @@ Feature: Verify CDD onboarding screens
     And I create cdd onboarding alert
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am clearing search criteria on All Alerts Page
     And I search alert by stored Alert ID on allAlerts page
     Then I verify alert appears with correct Org Unit, Domain, Status
       | OrganizationUnit | B2BC                           |
