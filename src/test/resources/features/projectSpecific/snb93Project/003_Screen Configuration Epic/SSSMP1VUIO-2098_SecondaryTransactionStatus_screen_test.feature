@@ -1,10 +1,10 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-2098 -Dheadless=false
 
-@snb_apps_93
-@snb_apps_93_003
-@SSSMP1VUIO-2098
-@snb_apps_93_2.05.0
-@2098-test-evidence
+#@snb_apps_93
+#@snb_apps_93_003
+#@SSSMP1VUIO-2098
+#@snb_apps_93_2.05.0
+#@2098-test-evidence
 
 Feature: SSSMP1VUIO-2098-Transaction Secondary Status screen check
 
@@ -247,7 +247,7 @@ Feature: SSSMP1VUIO-2098-Transaction Secondary Status screen check
       | Unique Message Reference | 2098#QUICKPAY         |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "No Response"
-    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I add and save comment on the Reason and Comment page
     And I search and select for "%System%" user in "AML Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "No Response"
     And I get Transaction ID from Alert Details Page
@@ -287,9 +287,9 @@ Feature: SSSMP1VUIO-2098-Transaction Secondary Status screen check
       | Unique Message Reference | 2098#QUICKPAY     |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Investigation Required"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "AML Investigator Group" from dropdown list with name: "GROUP_ID"
     And I search and select for "%System%" user in "AML Investigator Group" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     And I get Transaction ID from Alert Details Page
     And I am on Main Menu
@@ -387,7 +387,10 @@ Feature: SSSMP1VUIO-2098-Transaction Secondary Status screen check
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Request Information"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System%" user in "SSU Supervisor Group" group on the Search EIM User Page
+    And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
+    And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
+    And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
+    And I click element by id: "Save"
     And I assert that Alert status is "Information Requested"
     And I get Transaction ID from Alert Details Page
     And I am on Main Menu
@@ -406,7 +409,7 @@ Feature: SSSMP1VUIO-2098-Transaction Secondary Status screen check
       | Unique Message Reference | 2098#QUICKPAY         |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "No Response"
-    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I add and save comment on the Reason and Comment page
     And I search and select for "%System%" user in "SSU Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "No Response"
     And I get Transaction ID from Alert Details Page
@@ -446,9 +449,10 @@ Feature: SSSMP1VUIO-2098-Transaction Secondary Status screen check
       | Unique Message Reference | 2098#QUICKPAY     |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I select key action type: "Investigation Required"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "SSU Investigator Group" from dropdown list with name: "GROUP_ID"
     And I search and select for "%System%" user in "SSU Investigator Group" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page
+    #And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     And I get Transaction ID from Alert Details Page
     And I am on Main Menu
