@@ -328,7 +328,6 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//table[@id='EIM_CustomerAlertsList_interactiveListTable']//tbody//tr")
     private List<WebElement> cddAlertsTable;
 
-
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
     }
