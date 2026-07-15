@@ -165,7 +165,7 @@ public class Config {
     }
 
     public static String getRealTimeMessagesFolderPath() {
-        return getEnvironmentFolderPath() + sRealTimeMessagesFolderPath;
+        return sRealTimeMessagesFolderPath;
     }
 
     public static String getStandardListsFolderPath() {

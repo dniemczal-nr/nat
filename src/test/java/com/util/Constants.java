@@ -29,6 +29,7 @@ public class Constants {
     public static final String sRestApiPassword = "restApiPassword";
     public static final String sRestApiUrlToGetToken = "restApiUrlToGetToken";
     public static final String sRestApiUrlToProcessRtMessage = "restApiUrlToProcessRtMessage";
+    public static final String sRestApiUrlToProcessWLMRtMessage = "https://nr-wlm-qa-absa.symphonyai.dev/netreveal/rest-external/eim-services/v1.0.0/servicesmanager/processMessage";
 
     public static final String sSvnTestDataDirectory = "svnRepositoryTestData";
     public static final String sSVNUsername = "svnUsername";

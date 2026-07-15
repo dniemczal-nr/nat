@@ -28,6 +28,7 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
@@ -41,6 +42,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     private RemoteServerOperations remoteServerOperations = RemoteServerOperations.getInstance();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private GenericProjectWorkflowActions genericProjectWorkflowActions;
+    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+    private String tableContent;
 
     public GenericStepDefs(Utils utils) {
         this.utils = utils;
@@ -2596,6 +2599,161 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
         for (String expectedData : expectedDataList) {
             Assert.assertTrue(actualDataList.contains(expectedData));
+        }
+    }
+
+    @Then("I assert that I see value {string} next to label {string}")
+    public void assertThatISeeValueNextToLabel(String expectedValue, String labelText) {
+
+        String xpath =
+                "//label[normalize-space()='" + labelText + "']"
+                        + "/ancestor::td[1]//span[contains(@class,'ab-value')]";
+
+        WebElement valueElement = driver.findElement(By.xpath(xpath));
+
+        String actualValue = valueElement.getText().trim();
+
+        Assert.assertEquals(
+                actualValue,
+                expectedValue,
+                "Expected value '" + expectedValue
+                        + "' next to label '" + labelText
+                        + "' but found '" + actualValue + "'"
+        );
+    }
+
+    private String substituteVariables(String input, ScenarioDataContainer scenarioDataContainer) {
+        if (input == null) {
+            return null;
+        }
+        Pattern p = Pattern.compile("\\{(\\w+)}|\\$(\\w+)");
+        Matcher m = p.matcher(input);
+        StringBuffer sb = new StringBuffer();
+        while (m.find()) {
+            String key = m.group(1) != null ? m.group(1) : m.group(2);
+            String value = scenarioDataContainer.getValue(key);
+            if (value != null) {
+                m.appendReplacement(sb, Matcher.quoteReplacement(value));
+            } else {
+                m.appendReplacement(sb, m.group(0));
+            }
+        }
+        m.appendTail(sb);
+        return sb.toString();
+    }
+
+    @Then("I get table with name {string} and store in TABLE_CONTENT")
+    public void iGetTableWithNameAndStoreInTableContent(String tableName) {
+
+        StringBuilder tableData = new StringBuilder();
+
+        By tableLocator = By.id(tableName);
+        By nextPageLocator = By.xpath("//a[@aria-label='Go To Next Page']");
+
+        while (true) {
+
+            WebElement table = wait.until(
+                    ExpectedConditions.visibilityOfElementLocated(tableLocator));
+
+            // Header only once
+            if (tableData.length() == 0) {
+                String header = table.findElements(By.xpath(".//thead/tr/th"))
+                        .stream()
+                        .map(WebElement::getText)
+                        .collect(Collectors.joining("\t"));
+
+                tableData.append(header).append("\n");
+            }
+
+            // Rows
+            for (WebElement row : table.findElements(By.xpath(".//tbody/tr"))) {
+
+                String rowText = row.findElements(By.tagName("td"))
+                        .stream()
+                        .map(WebElement::getText)
+                        .collect(Collectors.joining("\t"));
+
+                tableData.append(rowText).append("\n");
+            }
+
+            // Next page
+            List<WebElement> nextButtons = driver.findElements(nextPageLocator);
+
+            if (nextButtons.isEmpty()) {
+                break;
+            }
+
+            try {
+                WebElement currentTable = table;
+
+                nextButtons.get(0).click();
+
+                wait.until(ExpectedConditions.stalenessOf(currentTable));
+
+            } catch (Exception e) {
+                break; // no more pages
+            }
+        }
+
+        tableContent = tableData.toString();
+
+        System.out.println("TABLE_CONTENT:");
+        System.out.println(tableContent);
+    }
+
+    @Then("I extract and verify the presence of values in the table")
+    public void iExtractAndVerifyPresenceOfValuesInTheTable(DataTable dataTable) {
+        List<Map<String, String>> fieldValues = dataTable.asMaps(String.class, String.class);
+
+        String[] lines = tableContent.split("\n");
+        boolean rowWithAllValuesFound = false;
+        boolean successfullyParsed = false;
+
+        for (String line : lines) {
+            String[] parts = line.split("\t");
+            successfullyParsed = successfullyParsed || (parts.length > 1);
+
+            boolean allMatch = true;
+            for (Map<String, String> fieldValue : fieldValues) {
+                String rawValue = fieldValue.get("value");
+                String value = substituteVariables(rawValue, scenarioDataContainer); // <-- VARIABLE RESOLVE
+                boolean foundInRow = false;
+
+                for (String part : parts) {
+                    if (part.trim().equals(value)) {
+                        foundInRow = true;
+                        break;
+                    }
+                }
+                if (!foundInRow) {
+                    allMatch = false;
+                    break;
+                }
+            }
+            if (allMatch) {
+                rowWithAllValuesFound = true;
+                break;
+            }
+        }
+        if (!successfullyParsed) {
+            throw new AssertionError("Failed to parse table content correctly.");
+        }
+        if (!rowWithAllValuesFound) {
+            throw new AssertionError("No row contains all field-value pairs together.");
+        }
+        System.out.println("All field-value pairs were found in the same row.");
+    }
+
+    @Then("^I click on element with XPath: \"([^\"]*)\"$")
+    public void iClickOnElementWithXPath(String xpath) throws Throwable {
+        try {
+            WebElement element = driver.findElement(By.xpath(xpath));
+            waits.waitForElementToBeClickableAndClick(element);
+            iWaitForProcessingEnd();
+        } catch (NoSuchElementException e) {
+            System.out.println("Element not found for XPath: " + xpath);
+        } catch (Exception e) {
+            System.out.println("An error occurred while clicking on the element with XPath: " + xpath);
         }
     }
 }
