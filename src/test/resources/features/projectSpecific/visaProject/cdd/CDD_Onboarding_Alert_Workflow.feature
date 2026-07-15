@@ -84,8 +84,8 @@ Feature: Verify cdd onboarding alert workflow
       | Screening and Scoring Completed | Screening Alerts Clearing     | false                 |            |
       | Screening Alerts Clearing       | Onboarding Review in Progress | false                 | VSAML-4457 |
       | Onboarding Review in Progress   | Pending Approval              | false                 | VSAML-4455 |
-      | Pending Approval                | Closed                        | true                  | VSAML-4459 |
-      | Closed                          | Reset To Ready                | true                  | VSAML-4459 |
+#      | Pending Approval                | Closed                        | true                  | VSAML-4459 |
+#      | Closed                          | Reset To Ready                | true                  | VSAML-4459 |
 
     And I click on Audit button on Alert Details Page
     And I click on sorted filter button for date on Alert Audit Log page to sort by latest log

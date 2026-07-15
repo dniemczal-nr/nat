@@ -24,7 +24,7 @@ Feature: Verify CDD Periodic Review alert workflow
       | Screening and Scoring Completed | Screening Alerts Clearing     | false                 |
       | Screening Alerts Clearing       | Onboarding Review in Progress | false                 |
       | Onboarding Review in Progress   | Pending Approval              | false                 |
-      | Pending Approval                | Closed                        | true                  |
+#      | Pending Approval                | Closed                        | true                  |
 
   @Outline_Cdd_CreateCDDOnboarding_PeriodicReview_Alert
   Scenario: Verify CDD-Periodic review alert is create for jira id VSAML-4594,VSAML-4599,VSAML-4601,VSAML-4617

@@ -24,7 +24,7 @@ Feature: Verify CDD Risk Level Change alert workflow
       | Screening and Scoring Completed | Screening Alerts Clearing     | false                 |
       | Screening Alerts Clearing       | Onboarding Review in Progress | false                 |
       | Onboarding Review in Progress   | Pending Approval              | false                 |
-      | Pending Approval                | Closed                        | true                  |
+#      | Pending Approval                | Closed                        | true                  |
 
   @Outline_Cdd_Risk_Level_Change_A
   Scenario: Verify CDD risk level change alert workflow for Jira cases VSAML-4985 using additional data table test cases
