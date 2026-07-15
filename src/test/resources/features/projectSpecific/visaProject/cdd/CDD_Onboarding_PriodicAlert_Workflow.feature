@@ -65,29 +65,29 @@ Feature: Verify CDD Periodic Review alert workflow
       | RFI Raised                 | 2nd Level Review Required | false                 | VSAML-5002 |
       | 2nd Level Review Required  | Transaction Review        | false                 | VSAML-4613 |
       | Transaction Review         | Pending Approval          | false                 | VSAML-4606 |
-#      | Pending Approval           | Closed                    | true                  | VSAML-4608 |
-#    And I click on Audit button on Alert Details Page
-#    And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
-#    Then I assert that there is a row in Audit Logs tab with exact columns values on Alert Details Page for cdd
-#      | fromStatus                    | toStatus                      | reason                                                                           |
-#      | Pending Approval              | Closed                        | Periodic Review Approved                                                         |
-#      | Transaction Review            | Pending Approval              | Sent to COO/delegate for approval                                                |
-#      | 2nd Level Review Required     | Transaction Review            | Transaction Review                                                               |
-#      | RFI Raised                    | 2nd Level Review Required     | For 2nd Level Review                                                             |
-#      | Transaction Review            | RFI Raised                    | RFI Raised                                                                       |
-#      | Pending Approval              | Transaction Review            | For Analyst Rework                                                               |
-#      | Transaction Review            | Pending Approval              | Sent to COO/delegate for approval                                                |
-#      | RFI Raised                    | Transaction Review            | Transaction Review                                                               |
-#      | Transaction Review            | RFI Raised                    | RFI Raised                                                                       |
-#      | 2nd Level Review Required     | Transaction Review            | Transaction Review                                                               |
-#      | Transaction Review            | 2nd Level Review Required     | For 2nd Level Review                                                             |
-#      | Screening Alerts Clearing     | Transaction Review            | Screening Alerts Closed                                                          |
-#      | AMLQ Validation Successful    | Screening Alerts Clearing     | Screening Alerts Clearing                                                        |
-#      | AMLQ Validation in Progress   | AMLQ Validation Successful    | AMLQ Successfully validated in NetReveal. Customer and connected parties updated |
-#      | AMLQ Uploaded                 | AMLQ Validation in Progress   | AMLQ Validation in Progress                                                      |
-#      | VGSI AMLQ Review              | AMLQ Uploaded                 | AMLQ Uploaded                                                                    |
-#      | VGSI AMLQ Pending with Client | VGSI AMLQ Review              | AMLQ Review In Progress                                                          |
-#      | VGSI AMLQ Review              | VGSI AMLQ Pending with Client | VGSI AMLQ Pending with Client                                                    |
-#      | Ready                         | VGSI AMLQ Review              | AMLQ Review In Progress                                                          |
-#      | Ready                         | Ready                         | Scheduled Periodic Review Trigger                                                |
+      | Pending Approval           | Closed                    | true                  | VSAML-4608 |
+    And I click on Audit button on Alert Details Page
+    And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
+    Then I assert that there is a row in Audit Logs tab with exact columns values on Alert Details Page for cdd
+      | fromStatus                    | toStatus                      | reason                                                                           |
+      | Pending Approval              | Closed                        | Periodic Review Approved                                                         |
+      | Transaction Review            | Pending Approval              | Sent to COO/delegate for approval                                                |
+      | 2nd Level Review Required     | Transaction Review            | Transaction Review                                                               |
+      | RFI Raised                    | 2nd Level Review Required     | For 2nd Level Review                                                             |
+      | Transaction Review            | RFI Raised                    | RFI Raised                                                                       |
+      | Pending Approval              | Transaction Review            | For Analyst Rework                                                               |
+      | Transaction Review            | Pending Approval              | Sent to COO/delegate for approval                                                |
+      | RFI Raised                    | Transaction Review            | Transaction Review                                                               |
+      | Transaction Review            | RFI Raised                    | RFI Raised                                                                       |
+      | 2nd Level Review Required     | Transaction Review            | Transaction Review                                                               |
+      | Transaction Review            | 2nd Level Review Required     | For 2nd Level Review                                                             |
+      | Screening Alerts Clearing     | Transaction Review            | Screening Alerts Closed                                                          |
+      | AMLQ Validation Successful    | Screening Alerts Clearing     | Screening Alerts Clearing                                                        |
+      | AMLQ Validation in Progress   | AMLQ Validation Successful    | AMLQ Successfully validated in NetReveal. Customer and connected parties updated |
+      | AMLQ Uploaded                 | AMLQ Validation in Progress   | AMLQ Validation in Progress                                                      |
+      | VGSI AMLQ Review              | AMLQ Uploaded                 | AMLQ Uploaded                                                                    |
+      | VGSI AMLQ Pending with Client | VGSI AMLQ Review              | AMLQ Review In Progress                                                          |
+      | VGSI AMLQ Review              | VGSI AMLQ Pending with Client | VGSI AMLQ Pending with Client                                                    |
+      | Ready                         | VGSI AMLQ Review              | AMLQ Review In Progress                                                          |
+      | Ready                         | Ready                         | Scheduled Periodic Review Trigger                                                |
 

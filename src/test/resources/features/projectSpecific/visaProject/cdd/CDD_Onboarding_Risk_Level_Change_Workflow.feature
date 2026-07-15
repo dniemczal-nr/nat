@@ -49,23 +49,23 @@ Feature: Verify CDD Risk Level Change alert workflow
       | 2nd Review Required      | Pending Approval         | false                 | VSAML-4995 |
       | Pending Approval         | Alert Review             | false                 | VSAML-4996 |
       | Alert Review             | Pending Approval         | false                 | VSAML-4989 |
-#      | Pending Approval         | Closed                   | true                  | VSAML-4997 |
-#    And I click on Audit button on Alert Details Page
-#    And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
-#    Then I assert that there is a row in Audit Logs tab with exact columns values on Alert Details Page for cdd
-#      | fromStatus                | toStatus                  | reason                            |
-#      | Pending Approval          | Closed                    | Change In Risk Score Approved     |
-#      | Alert Review In Progress  | Pending Approval          | Sent to CCO/Delegate for Approval |
-#      | Pending Approval          | Alert Review In Progress  | For Analyst rework                |
-#      | 2nd Level Review Required | Pending Approval          | Sent to CCO/Delegate for Approval |
-#      | RFI Raised                | 2nd Level Review Required | For 2nd Level Review              |
-#      | 2nd Level Review Required | RFI Raised                | RFI Required                      |
-#      | Alert Review In Progress  | 2nd Level Review Required | For 2nd Level Review              |
-#      | RFI Raised                | Alert Review In Progress  | Alert Review in Progress          |
-#      | Alert Review In Progress  | RFI Raised                | RFI Required                      |
-#      | 2nd Level Review Required | Alert Review In Progress  | Alert Review in Progress          |
-#      | Alert Review In Progress  | 2nd Level Review Required | For 2nd Level Review              |
-#      | Pending Approval          | Alert Review In Progress  | For Analyst rework                |
-#      | RFI Raised                | Pending Approval          | Sent to CCO/Delegate for Approval |
-#      | Alert Review In Progress  | RFI Raised                | RFI Required                      |
-#      | Ready                     | Alert Review In Progress  | Alert Review in Progress          |
+      | Pending Approval         | Closed                   | true                  | VSAML-4997 |
+    And I click on Audit button on Alert Details Page
+    And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
+    Then I assert that there is a row in Audit Logs tab with exact columns values on Alert Details Page for cdd
+      | fromStatus                | toStatus                  | reason                            |
+      | Pending Approval          | Closed                    | Change In Risk Score Approved     |
+      | Alert Review In Progress  | Pending Approval          | Sent to CCO/Delegate for Approval |
+      | Pending Approval          | Alert Review In Progress  | For Analyst rework                |
+      | 2nd Level Review Required | Pending Approval          | Sent to CCO/Delegate for Approval |
+      | RFI Raised                | 2nd Level Review Required | For 2nd Level Review              |
+      | 2nd Level Review Required | RFI Raised                | RFI Required                      |
+      | Alert Review In Progress  | 2nd Level Review Required | For 2nd Level Review              |
+      | RFI Raised                | Alert Review In Progress  | Alert Review in Progress          |
+      | Alert Review In Progress  | RFI Raised                | RFI Required                      |
+      | 2nd Level Review Required | Alert Review In Progress  | Alert Review in Progress          |
+      | Alert Review In Progress  | 2nd Level Review Required | For 2nd Level Review              |
+      | Pending Approval          | Alert Review In Progress  | For Analyst rework                |
+      | RFI Raised                | Pending Approval          | Sent to CCO/Delegate for Approval |
+      | Alert Review In Progress  | RFI Raised                | RFI Required                      |
+      | Ready                     | Alert Review In Progress  | Alert Review in Progress          |
