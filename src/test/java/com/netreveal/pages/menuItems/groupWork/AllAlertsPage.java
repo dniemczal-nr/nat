@@ -1223,7 +1223,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
         waits.waitForElementToBeClickable(firstAlertStartingWithW);
         firstAlertStartingWithW.click();
-        //waits.waitForElementToBeClickableAndClick(firstAlertStartingWithW);
     }
 
     public boolean assertThatFirstAlertStatus(String status) {

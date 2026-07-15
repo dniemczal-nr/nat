@@ -51,7 +51,6 @@ Feature: [VMNRUPGRX-1432] - Able to perform mass action on WLM Alerts of differe
       | Created Between/From | 01/01/2015 |
       | Active/Inactive      | Active     |
       | Status               | New        |
-
     And I select the checkbox for 2 rows with status "New" and source "Batch" in table id "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable"
     And I hove over element with title: "Key Actions"
     And I click element by id: "VMWLMRT_WLM_AlertsSearchResults_1WLM_MassActionWorkflowBatch_1VMWLM_MassActionWorkflows_120"
