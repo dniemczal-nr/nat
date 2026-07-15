@@ -4,7 +4,7 @@ Feature: Verify CDD Periodic Review alert next review date
   Background:
     Given I open NetReveal Environment
 
-  @Outline_Periodic_Review_Alert @123
+  @Outline_Periodic_Review_Alert
   Scenario: Verify next review date is as expected for different risk score alert
     Given I log into NetReveal as "test_b2bc_cdd_m_02"
     And I am on Main Menu
