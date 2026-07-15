@@ -51,7 +51,8 @@ Feature: [VMNRUPGRX-1432] - Able to perform mass action on WLM Alerts of differe
       | Created Between/From | 01/01/2015 |
       | Active/Inactive      | Active     |
       | Status               | New        |
-    And I select the checkbox for 2 rows with status "New" in table id "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable"
+
+    And I select the checkbox for 2 rows with status "New" and source "Batch" in table id "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable"
     And I hove over element with title: "Key Actions"
     And I click element by id: "VMWLMRT_WLM_AlertsSearchResults_1WLM_MassActionWorkflowBatch_1VMWLM_MassActionWorkflows_120"
     And I select value: "Ringfence" from dropdown list with name: "ACTION_CODE"
@@ -66,7 +67,7 @@ Feature: [VMNRUPGRX-1432] - Able to perform mass action on WLM Alerts of differe
       | Created Between/From | 01/01/2015 |
       | Active/Inactive      | Active     |
       | Status               | New        |
-    And I select the checkbox for 2 rows with status "New" in table id "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable"
+    And I select the checkbox for 2 rows with status "New" and source "Batch" in table id "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable"
     And I hove over element with title: "Key Actions"
     And I click element by id: "VMWLMRT_WLM_AlertsSearchResults_1WLM_MassActionWorkflowBatch_1VMWLM_MassActionWorkflows_120"
     And I select value: "Refer" from dropdown list with name: "ACTION_CODE"
@@ -96,9 +97,7 @@ Feature: [VMNRUPGRX-1432] - Able to perform mass action on WLM Alerts of differe
       | Created Between/From | 01/01/2015 |
       | Active/Inactive      | Active     |
       | Status               | Assigned   |
-    And I select value: "Batch" from dropdown list with name: "SOURCE_SYSTEM"
-    And I click button with label: "Search"
-    And I select the checkbox for 2 rows with status "Assigned" in table id "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable"
+    And I select the checkbox for 2 rows with status "Assigned" and source "Batch" in table id "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable"
     And I hove over element with title: "Key Actions"
     And I click element by id: "VMWLMRT_WLM_AlertsSearchResults_1WLM_MassActionWorkflowBatch_1VMWLM_MassActionWorkflows_120"
     And I select value: "Refer" from dropdown list with name: "ACTION_CODE"

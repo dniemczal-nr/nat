@@ -3347,7 +3347,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I select the checkbox for (\\d+) rows with status \"([^\"]*)\" in table id \"([^\"]*)\"$")
     public void iSelectCheckboxesForStatusInTable(int count, String expectedStatus, String tableId) throws Throwable {
         List<WebElement> rows = driver.findElements(By.xpath("//table[@id='" + tableId + "']/tbody/tr"));
-        List<WebElement> headers = driver.findElements(By.xpath("//table[@id='" + tableId + "']/thead/tr[2]/th"));
+        List<WebElement> headers = driver.findElements(By.xpath("//table[@id='" + tableId + "']/thead/tr[last()]/th"));
         int statusColIndex = -1;
         for (int i = 0; i < headers.size(); i++) {
             if (headers.get(i).getText().trim().equalsIgnoreCase("Status")) {
@@ -3361,6 +3361,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
         int selected = 0;
         for (WebElement row : rows) {
+
+            System.out.println("Status Column Index = " + statusColIndex);
+
+            List<WebElement> cols = row.findElements(By.tagName("td"));
+            System.out.println("Row TD Count = " + cols.size());
+
+            if (cols.size() < statusColIndex) {
+                continue;
+            }
+
             WebElement statusCell = row.findElement(By.xpath("td[" + statusColIndex + "]"));
             String statusText = statusCell.getText().trim();
 
@@ -3377,6 +3387,65 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
         if (selected < count) {
             throw new Exception("Only " + selected + " rows found with status: " + expectedStatus);
+        }
+    }
+
+    @When("^I select the checkbox for (\\d+) rows with status \"([^\"]*)\" and source \"([^\"]*)\" in table id \"([^\"]*)\"$")
+    public void iSelectCheckboxesForStatusAndSourceInTable(int count, String expectedStatus, String expectedSource, String tableId) throws Throwable {
+        List<WebElement> headers = Collections.emptyList();
+        int statusColIndex = -1;
+        int sourceColIndex = -1;
+
+        // Wait for dynamic table headers to be visible after Search refresh.
+        for (int attempt = 0; attempt < 10; attempt++) {
+            headers = driver.findElements(By.xpath("//table[@id='" + tableId + "']/thead/tr[last()]/th"));
+            if (!headers.isEmpty()) {
+                for (int i = 0; i < headers.size(); i++) {
+                    String headerText = headers.get(i).getText().replace("\u00A0", " ").trim();
+                    if (headerText.equalsIgnoreCase("Status")) {
+                        statusColIndex = i + 1;
+                    }
+                    if (headerText.equalsIgnoreCase("Source")) {
+                        sourceColIndex = i + 1;
+                    }
+                }
+            }
+            if (statusColIndex != -1 && sourceColIndex != -1) {
+                break;
+            }
+            iWaitHereForSeconds("1");
+        }
+
+        if (statusColIndex == -1 || sourceColIndex == -1) {
+            throw new Exception("Status and/or Source column not found!");
+        }
+
+        List<WebElement> rows = driver.findElements(By.xpath("//table[@id='" + tableId + "']/tbody/tr"));
+        int selected = 0;
+        for (WebElement row : rows) {
+            List<WebElement> cols = row.findElements(By.tagName("td"));
+            if (cols.size() < Math.max(statusColIndex, sourceColIndex)) {
+                continue;
+            }
+
+            String statusText = row.findElement(By.xpath("td[" + statusColIndex + "]")).getText().trim();
+            String sourceText = row.findElement(By.xpath("td[" + sourceColIndex + "]")).getText().trim();
+
+            if (statusText.equalsIgnoreCase(expectedStatus) && sourceText.equalsIgnoreCase(expectedSource)) {
+                WebElement checkbox = row.findElement(By.xpath("td[1]//input[@type='checkbox']"));
+                if (!checkbox.isSelected()) {
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].click();", checkbox);
+                }
+                selected++;
+                if (selected == count) {
+                    break;
+                }
+            }
+        }
+
+        if (selected < count) {
+            throw new Exception("Only " + selected + " rows found with status: " + expectedStatus
+                    + " and source: " + expectedSource);
         }
     }
 
