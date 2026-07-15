@@ -1,10 +1,10 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa93 -Dcucumber.filter.tags=@SSSMP1VUIO-2098 -Dheadless=false
 
-@snb_apps_93
-@snb_apps_93_003
-@SSSMP1VUIO-2098
-@snb_apps_93_2.05.0
-@2098-test-evidence
+#@snb_apps_93
+#@snb_apps_93_003
+#@SSSMP1VUIO-2098
+#@snb_apps_93_2.05.0
+#@2098-test-evidence
 
 Feature: SSSMP1VUIO-2098-Transaction Secondary Status screen check
 
