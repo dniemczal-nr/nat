@@ -7,6 +7,7 @@ import com.netreveal.support.Utils;
 import io.cucumber.java.After;
 import io.cucumber.java.Scenario;
 import io.qameta.allure.Attachment;
+import org.openqa.selenium.NoSuchWindowException;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 
@@ -40,24 +41,39 @@ public class Addons {
                 scenario.attach(screenshot, "image/png", "Screenshot_" + scenario.getName());
                 byte[] source = get().getWebDriver().getPageSource().getBytes();
                 scenario.attach(source, "text/html", "PageSource_" + scenario.getName());
+            } catch (NoSuchWindowException e) {
+                System.out.println("Browser window already closed, skipping screenshot capture");
             } catch (Exception e) {
+                System.out.println("Failed to capture screenshot: " + e.getMessage());
                 e.printStackTrace();
             }
         }
     }
 
     public void isLockedEntityNotificationPresent(Scenario scenario) {
-        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
-        if (commonNetRevealPage.isEntityLockedNotificationPresent()) {
-            testDataHandler.createNewTextFile("./target/lockedEntities_" + Thread.currentThread().getName(),
-                    "/entityLocked.txt", utils.getTextWithUniqueTimestamp(scenario.getSourceTagNames()
-                            .toString()));
+        try {
+            commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+            if (commonNetRevealPage.isEntityLockedNotificationPresent()) {
+                testDataHandler.createNewTextFile("./target/lockedEntities_" + Thread.currentThread().getName(),
+                        "/entityLocked.txt", utils.getTextWithUniqueTimestamp(scenario.getSourceTagNames()
+                                .toString()));
+            }
+        } catch (NoSuchWindowException e) {
+            System.out.println("Browser window already closed, skipping locked entity check");
+        } catch (Exception e) {
+            System.out.println("Failed to check locked entity notification: " + e.getMessage());
         }
     }
 
     public void logOutUsingBrowser() {
-        loginPage = LoginPage.initLoginPage();
-        loginPage = loginPage.get().open(getLogoutURL());
+        try {
+            loginPage = LoginPage.initLoginPage();
+            loginPage = loginPage.get().open(getLogoutURL());
+        } catch (NoSuchWindowException e) {
+            System.out.println("Browser window already closed, skipping logout");
+        } catch (Exception e) {
+            System.out.println("Failed to logout via browser: " + e.getMessage());
+        }
     }
 
     @After

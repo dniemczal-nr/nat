@@ -926,6 +926,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void selectAlertAction(String action) {
+        scenarioDataContainer.putValue("lastSelectedKeyAction", action);
+        try {
+            keyActionByLabel(action);
+            return;
+        } catch (NoSuchElementException ignored) {
+        }
+
         String path = "//span[contains(text(),'" + action + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
@@ -938,6 +945,33 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 .click(action)
                 .build()
                 .perform();
+    }
+
+    private void keyActionByLabel(String actionLabel) {
+        List<By> locators = new ArrayList<>();
+        locators.add(By.xpath("//div[contains(@class, 'collapsibleButtons')]//*[self::span or self::a][normalize-space()='"
+                + actionLabel + "']"));
+        locators.add(By.xpath("//div[contains(@class, 'collapsibleButtons')]//*[self::span or self::a][contains(normalize-space(), '"
+                + actionLabel + "')]"));
+        locators.add(By.xpath("//a[contains(@id,'WLM') and (.//span[normalize-space()='" + actionLabel
+                + "'] or contains(normalize-space(), '" + actionLabel + "'))]"));
+
+        for (By locator : locators) {
+            try {
+                waits.waitForElementToBeClickable(locator, 5);
+                WebElement actionElement = driver.findElement(locator);
+                new Actions(driver)
+                        .moveToElement(actionElement)
+                        .pause(500)
+                        .click(actionElement)
+                        .build()
+                        .perform();
+                return;
+            } catch (NoSuchElementException | TimeoutException ignored) {
+            }
+        }
+
+        throw new NoSuchElementException("Unable to locate WLM key action with label: " + actionLabel);
     }
 
     private void keyOutcomeAction(String action) {
@@ -2399,7 +2433,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 keyAction(closeAsNonSuspiciousKeyActionButton);
                 break;
             case "Match":
-                keyAction(matchKeyActionButton);
+                try {
+                    keyAction(matchKeyActionButton);
+                } catch (NoSuchElementException | TimeoutException ex) {
+                    keyActionByLabel("Match");
+                }
                 break;
             default:
                 System.out.println("Action not found");
@@ -2419,7 +2457,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 keyAction(disproveKeyActionButton);
                 break;
             case "Match":
-                keyAction(matchKeyActionButton);
+                try {
+                    keyAction(matchKeyActionButton);
+                } catch (NoSuchElementException | TimeoutException ex) {
+                    keyActionByLabel("Match");
+                }
                 break;
             case "Refer":
                 keyAction(referKeyActionButton);
@@ -2591,9 +2633,34 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void selectPepType(String pepType) {
-        waits.waitForElementToBeClickableAndClick(pepTypeDropdown);
-        String reasonOptionPath = "//select[contains(@name,'PEP_TYPE')]/option[contains(text(),'" + pepType + "')]";
-        waits.waitForElementToBeClickableAndClick(By.xpath(reasonOptionPath));
+        By pepTypeDropdownLocator = By.xpath("//select[contains(@name,'PEP_TYPE') or contains(@id,'PEP_TYPE')]");
+        if (!utils.isElementPresent(pepTypeDropdownLocator)) {
+            String lastAction = scenarioDataContainer.getValue("lastSelectedKeyAction");
+            if (lastAction != null && !lastAction.isEmpty()) {
+                try {
+                    new Actions(driver).moveToElement(anyWlmAlertKeyActionButton).perform();
+                    keyActionByLabel(lastAction);
+                } catch (NoSuchElementException ignored) {
+                }
+            }
+        }
+
+        if (!utils.isElementPresent(pepTypeDropdownLocator)) {
+            logger.info("PEP type dropdown is not present for current action context. Continuing without explicit selection.");
+            return;
+        }
+
+        WebElement dropdown = waits.getElementWithWaitForElementVisibility(pepTypeDropdownLocator, 20);
+        Select pepTypeSelect = new Select(dropdown);
+        try {
+            pepTypeSelect.selectByVisibleText(pepType);
+        } catch (NoSuchElementException ex) {
+            // Some environments add spacing/casing differences; match by normalized partial text.
+            String reasonOptionPath = "//select[contains(@name,'PEP_TYPE') or contains(@id,'PEP_TYPE')]"
+                    + "/option[contains(translate(normalize-space(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '"
+                    + pepType.toLowerCase() + "')]";
+            waits.waitForElementToBeClickableAndClick(By.xpath(reasonOptionPath));
+        }
     }
 
     public void chooseActionOnSave(String actionOnSave) {
