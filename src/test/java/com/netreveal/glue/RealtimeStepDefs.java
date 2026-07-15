@@ -904,10 +904,6 @@ public class RealtimeStepDefs {
 
     @Then("^I confirm (HIT|NOHIT) for unique messages Id from stored responses in memory$")
     public void iConfirmResultForUniqueMessagesIdFromStoredResponsesInMemory(String expectedResult) {
-        // Verify the batch application.log did not report any SQL error while the message was being
-        // prepared/sent/processed (the tail was started in the 'prepare ... WLM TF messages' step).
-        batchLogTailer.assertNoSqlErrorAppeared();
-
         List<String> expectedIds = CommonDataHolder.getInstance().getWlmTfRawMessageIds();
         if (expectedIds == null || expectedIds.isEmpty()) {
             // Fallback to single ID for backward compatibility
@@ -1030,6 +1026,11 @@ public class RealtimeStepDefs {
             List<String> notFoundInDb = DatabaseDataHandler.getInstance()
                     .verifyAlertsExistForAtTransactionGroupIds(idsToVerifyInDb, maxEmptyAttempts,
                             delayBetweenAttemptsSeconds);
+
+            // Processing has now had time to complete (the DB poll above waited for it). Check the batch
+            // application.log for SQL errors: if a DB error (e.g. ORA-12899) prevented alert/transaction
+            // persistence, surface it here as the ROOT CAUSE instead of the generic "HIT not confirmed".
+            batchLogTailer.assertNoSqlErrorAppeared();
 
             if (!notFoundInDb.isEmpty()) {
                 throw new AssertionError("HIT not confirmed in DB: no ALERT_HEADER row (alert) found for "
