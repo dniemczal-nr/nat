@@ -131,7 +131,12 @@ public class SoapApiStepDefs {
             io.cucumber.datatable.DataTable dataTable) throws Exception {
         batchLogTailer.startTailing(dataTable.asList());
         SoapApiHelper.sendMessagesFromFiles(HitNoHit, dataTable.asList(), 1, new SvnClient());
-        batchLogTailer.assertNoSqlErrorAppeared();
+        // For the HIT path, sendMessagesFromFiles() already verified the log (showstopper) BEFORE the DB
+        // lookup and consumed the tail, so calling this again here would just log a confusing (but harmless)
+        // "no live tail" warning. Only the NOHIT path (no DB lookup happens) still needs this check.
+        if (!"HIT".equals(HitNoHit)) {
+            batchLogTailer.assertNoSqlErrorAppeared();
+        }
     }
 
     @When("I send messages via SOAP API from files {int} times and return with {string}")
@@ -139,7 +144,10 @@ public class SoapApiStepDefs {
             io.cucumber.datatable.DataTable dataTable) throws Exception {
         batchLogTailer.startTailing(dataTable.asList());
         SoapApiHelper.sendMessagesFromFiles(HitNoHit, dataTable.asList(), times, new SvnClient());
-        batchLogTailer.assertNoSqlErrorAppeared();
+        // See comment above: skipped for HIT (already verified before the DB lookup), performed for NOHIT.
+        if (!"HIT".equals(HitNoHit)) {
+            batchLogTailer.assertNoSqlErrorAppeared();
+        }
     }
 
     // =========================================================================

@@ -1022,30 +1022,27 @@ public class RealtimeStepDefs {
                         + "for DB verification in ALERT_HEADER.");
             }
 
-            List<String> idsToVerifyInDb = new ArrayList<>(new LinkedHashSet<>(transactionIds));
+            // Step 3 (SHOWSTOPPER): now that we have the HIT response and know which message(s)/trxId(s) it
+            // concerns, verify the batch application.log FIRST - before touching the DB at all. Any SQL/DB
+            // error here (e.g. ORA-12899) is the root cause and must stop the flow immediately; only if the
+            // log is clean do we proceed to the (costly) DB lookup below.
+            System.out.println("\n🔎 APPLICATION.LOG VERIFICATION STARTED (must pass before the DB lookup)...");
+            batchLogTailer.peekForSqlError();
+            batchLogTailer.assertNoSqlErrorAppeared();
+            batchLogTailer.assertNoSqlErrorInLog();
+            System.out.println("✅ APPLICATION.LOG VERIFICATION PASSED - no SQL/DB error detected.\n");
 
+            // Step 4: DB lookup - the FINAL confirmation that the alert was actually persisted. Alerts are
+            // generated asynchronously and keep appearing over time, so poll with quick successive queries for
+            // as long as progress is made, and give up only after several no-progress checks.
+            List<String> idsToVerifyInDb = new ArrayList<>(new LinkedHashSet<>(transactionIds));
             System.out.println("\n🗄️  DB VERIFICATION STARTED for " + idsToVerifyInDb.size()
                     + " trxId(s) in ALERT_HEADER (AT_TRANSACTION_GROUP_ID)...");
-
-            // Fast fail BEFORE the costly DB poll: if a SQL error (e.g. ORA-12899) is already visible in the
-            // batch application.log the message clearly failed to persist, so there is no point polling the DB.
-            // This is a non-destructive peek - it keeps the tail running so the assertNoSqlErrorAppeared() call
-            // below can still catch errors that only appear asynchronously (after the poll waited for processing).
-            batchLogTailer.peekForSqlError();
-
-            // Alerts are generated asynchronously and keep appearing over time, so poll with quick successive
-            // queries for as long as progress is made, and give up only after several no-progress checks.
             int maxEmptyAttempts = 5;
             int delayBetweenAttemptsSeconds = 2;
             List<String> notFoundInDb = DatabaseDataHandler.getInstance()
                     .verifyAlertsExistForAtTransactionGroupIds(idsToVerifyInDb, maxEmptyAttempts,
                             delayBetweenAttemptsSeconds);
-
-            // Processing has now had time to complete (the DB poll above waited for it). Any error in the batch
-            // application.log is a SHOWSTOPPER: fail immediately with the root cause, regardless of the HIT/NOHIT
-            // DB result - a processing/DB error must never be masked by a generic "HIT not confirmed" message.
-            batchLogTailer.assertNoSqlErrorAppeared();
-            batchLogTailer.assertNoSqlErrorInLog();
 
             if (!notFoundInDb.isEmpty()) {
                 throw new AssertionError("HIT not confirmed in DB: no ALERT_HEADER row (alert) found for "

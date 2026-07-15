@@ -206,6 +206,23 @@ public class SoapApiHelper {
         return ids;
     }
 
+    /**
+     * Registers the message {@code <Id>} value(s) found in the raw SOAP content with the batch log tailer,
+     * BEFORE sending, so that any SQL/DB error later found in application.log can be correctly matched against
+     * the messages THIS step actually sent (as opposed to being mistaken for a stale/delayed error from an
+     * earlier, unrelated step). Without this, {@code startTailing(fileNames)} alone is not enough for SOAP
+     * flows: the display context passed there is human-readable XML file names, which never match the actual
+     * {@code <Id>} extracted from application.log.
+     */
+    private static void registerExpectedIds(String soapContent) {
+        BatchApplicationLogTailer.getInstance().registerExpectedMessageIds(extractMessageIds(soapContent));
+    }
+
+    /** Overload: registers already-known message id(s) directly (e.g. a generated unique id). */
+    private static void registerExpectedIds(List<String> ids) {
+        BatchApplicationLogTailer.getInstance().registerExpectedMessageIds(ids);
+    }
+
     // -------------------------------------------------------------------------
     // File reading
     // -------------------------------------------------------------------------
@@ -355,6 +372,7 @@ public class SoapApiHelper {
             System.out.println("DEBUG: [RT2] SOAP message content length: " + soapMessageContent.length() + " characters");
             System.out.println("DEBUG: [RT2] First 500 chars: "
                     + soapMessageContent.substring(0, Math.min(500, soapMessageContent.length())));
+            registerExpectedIds(soapMessageContent);
 
             for (String id : extractMessageIds(soapMessageContent)) {
                 if (!allMessageIds.contains(id)) {
@@ -402,6 +420,7 @@ public class SoapApiHelper {
             System.out.println("DEBUG: [RT2] SOAP message content length: " + soapMessageContent.length() + " characters");
             System.out.println("DEBUG: [RT2] First 500 chars: "
                     + soapMessageContent.substring(0, Math.min(500, soapMessageContent.length())));
+            registerExpectedIds(soapMessageContent);
 
             for (String id : extractMessageIds(soapMessageContent)) {
                 if (!allMessageIds.contains(id)) {
@@ -446,6 +465,7 @@ public class SoapApiHelper {
             System.out.println("DEBUG: [RT3] SOAP message content length: " + soapMessageContent.length() + " characters");
             System.out.println("DEBUG: [RT3] First 500 chars: "
                     + soapMessageContent.substring(0, Math.min(500, soapMessageContent.length())));
+            registerExpectedIds(soapMessageContent);
 
             for (String id : extractMessageIds(soapMessageContent)) {
                 if (!allMessageIds.contains(id)) {
@@ -490,6 +510,7 @@ public class SoapApiHelper {
             System.out.println("DEBUG: SOAP message content length: " + soapMessageContent.length() + " characters");
             System.out.println("DEBUG: First 500 chars of SOAP content: "
                     + soapMessageContent.substring(0, Math.min(500, soapMessageContent.length())));
+            registerExpectedIds(soapMessageContent);
 
             for (String id : extractMessageIds(soapMessageContent)) {
                 if (!allMessageIds.contains(id)) {
@@ -536,6 +557,7 @@ public class SoapApiHelper {
         for (String messagesFileName : files) {
             String soapMessageContent = svnClient.getFileContentFromSvnRepository(
                     Config.getSvnRealTimeTestMessagesDirectory(), messagesFileName.trim());
+            registerExpectedIds(soapMessageContent);
             for (int i = 1; i <= times; i++) {
                 String runLabel = buildRunLabel(messagesFileName, i, times);
                 try {
@@ -556,6 +578,16 @@ public class SoapApiHelper {
         throwIfFailures(failures, files.size() * times, HitNoHit);
 
         if ("HIT".equals(HitNoHit)) {
+            // Step 3 (SHOWSTOPPER): now that we have the HIT response(s) and know which message(s)/trxId(s)
+            // they concern, verify the batch application.log FIRST - before touching the DB at all. Any SQL/DB
+            // error here (e.g. ORA-12899) is the root cause and must stop the flow immediately; only if the
+            // log is clean do we proceed to the (costly) DB lookup in verifyHitsInDatabase() below.
+            System.out.println("\n🔎 APPLICATION.LOG VERIFICATION STARTED (must pass before the DB lookup)...");
+            BatchApplicationLogTailer.getInstance().assertNoSqlErrorAppeared();
+            BatchApplicationLogTailer.getInstance().assertNoSqlErrorInLog();
+            System.out.println("✅ APPLICATION.LOG VERIFICATION PASSED - no SQL/DB error detected.\n");
+
+            // Step 4: DB lookup - the FINAL confirmation that the alert was actually persisted.
             verifyHitsInDatabase(allTrxIds);
         }
     }
@@ -665,6 +697,7 @@ public class SoapApiHelper {
                 CommonDataHolder.getInstance().setWlmTfRawMessage(uniqueMessage);
                 CommonDataHolder.getInstance().setWlmTfRawMessageId(uniqueId);
                 allMessageIds.add(uniqueId);
+                registerExpectedIds(java.util.List.of(uniqueId));
 
                 try {
                     String message = sendToUrlRaw(uniqueMessage, url);
@@ -739,6 +772,12 @@ public class SoapApiHelper {
      * @throws AssertionError        if no alert is found for at least one trxId
      * @throws IllegalStateException if no trxId was collected at all
      */
+    /**
+     * DB lookup - the FINAL confirmation that an alert was created in ALERT_HEADER for every collected
+     * transaction id (AT_TRANSACTION_GROUP_ID). Callers are expected to have already verified the batch
+     * application.log is clean (SHOWSTOPPER) BEFORE calling this, since a processing/DB error found there is
+     * always the root cause and must stop the flow before this potentially costly poll even starts.
+     */
     public static void verifyHitsInDatabase(List<String> trxIds) {
         if (trxIds == null || trxIds.isEmpty()) {
             throw new IllegalStateException("No trxId (AT_TRANSACTION_GROUP_ID) collected from SOAP responses "
@@ -749,12 +788,6 @@ public class SoapApiHelper {
         System.out.println("\n🗄️  DB VERIFICATION STARTED for " + idsToVerify.size()
                 + " trxId(s) in ALERT_HEADER (AT_TRANSACTION_GROUP_ID)...");
 
-        // Fast fail BEFORE the costly DB poll: if a SQL error (e.g. ORA-12899) is already visible in the batch
-        // application.log the message clearly failed to persist, so there is no point polling the DB. This is a
-        // non-destructive peek - it keeps the tail running so the step's later assertNoSqlErrorAppeared() can
-        // still catch errors that only appear asynchronously.
-        BatchApplicationLogTailer.getInstance().peekForSqlError();
-
         // Alerts are generated asynchronously and keep appearing over time, so poll with quick successive
         // queries for as long as progress is made, and give up only after several no-progress checks.
         int maxEmptyAttempts = 5;
@@ -762,11 +795,6 @@ public class SoapApiHelper {
         List<String> notFoundInDb = DatabaseDataHandler.getInstance()
                 .verifyAlertsExistForAtTransactionGroupIds(idsToVerify, maxEmptyAttempts,
                         delayBetweenAttemptsSeconds);
-
-        // Any error in the batch application.log is a SHOWSTOPPER: fail immediately with the root cause,
-        // regardless of the HIT/NOHIT DB result - a processing/DB error must never be masked by a generic
-        // "HIT not confirmed" message.
-        BatchApplicationLogTailer.getInstance().assertNoSqlErrorInLog();
 
         if (!notFoundInDb.isEmpty()) {
             throw new AssertionError("HIT not confirmed in DB: no ALERT_HEADER row (alert) found for "

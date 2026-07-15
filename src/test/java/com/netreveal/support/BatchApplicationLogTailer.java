@@ -78,6 +78,12 @@ public class BatchApplicationLogTailer {
     private String captureFile;
     private String tailPid;
     private List<String> sentFilesContext = new ArrayList<>();
+    // The actual message <Id> values expected to be produced by the CURRENT step (as opposed to
+    // sentFilesContext, which may hold human-readable XML file names for display in the report only). Used by
+    // isForeignError() to correctly tell apart "this error belongs to a message WE just sent" from "this error
+    // is a stale/delayed write for an earlier, unrelated message" - regardless of whether sentFilesContext
+    // happens to contain file names (SOAP/SSH/SVN flows) or message IDs (MQ flow).
+    private List<String> expectedMessageIds = new ArrayList<>();
     // Byte offset of the BATCH application.log at the moment startTailing() was last called for the CURRENT
     // message/step window. Used to scope findRecentSqlError()/assertNoSqlErrorInLog() to content written
     // AFTER this point only, so a stale error from an earlier, unrelated message can never be re-detected and
@@ -126,6 +132,7 @@ public class BatchApplicationLogTailer {
         captureFile = null;
         tailPid = null;
         sentFilesContext = (sentFiles == null) ? new ArrayList<>() : new ArrayList<>(sentFiles);
+        expectedMessageIds = new ArrayList<>();
         String targetFile = "/tmp/beast_applog_capture_" + System.currentTimeMillis() + ".log";
         // tail -F -n 0 -> follow the file (even across rotation) starting from its current end,
         // so only lines written from now on are captured. nohup + & keeps it alive after we disconnect.
@@ -183,6 +190,12 @@ public class BatchApplicationLogTailer {
         Matcher signature = SQL_ERROR_SIGNATURE.matcher(logWindow);
         if (signature.find()) {
             String report = buildErrorReport(logWindow, signature.group());
+            if (isForeignError(logWindow)) {
+                logger.warn("Batch application.log SQL error detected while sending message but it does NOT "
+                        + "belong to the current step's messages - likely delayed/backlogged from an earlier "
+                        + "step. NOT failing for it:\n{}", report);
+                return;
+            }
             logger.error("Batch application.log SQL error while sending message:\n{}", report);
             throw new AssertionError(report);
         }
@@ -216,6 +229,16 @@ public class BatchApplicationLogTailer {
         Matcher signature = SQL_ERROR_SIGNATURE.matcher(logWindow);
         if (signature.find()) {
             String report = buildErrorReport(logWindow, signature.group());
+            if (isForeignError(logWindow)) {
+                // The batch server is asynchronous/backlogged: this error's Message Id belongs to an earlier,
+                // already-finished message/scenario, not to the messages sent by the CURRENT step. Do NOT fail
+                // fast (and do NOT stop the tail) for it - just warn, and keep waiting for the current step's
+                // own outcome.
+                logger.warn("Batch application.log SQL error detected (fast check) but it does NOT belong to "
+                        + "the current step's messages - likely delayed/backlogged from an earlier step. NOT "
+                        + "failing fast for it:\n{}", report);
+                return;
+            }
             logger.error("Batch application.log SQL error detected (fast check) - skipping DB poll:\n{}", report);
             cleanup();
             throw new AssertionError(report);
@@ -267,6 +290,23 @@ public class BatchApplicationLogTailer {
      * @return a parsed SQL error report, or {@code null} if no NEW SQL error is present since the baseline
      */
     public String findRecentSqlError() {
+        String newContent = fetchNewLogContentSinceBaseline();
+        if (newContent == null || newContent.trim().isEmpty()) {
+            return null;
+        }
+        Matcher signature = SQL_ERROR_SIGNATURE.matcher(newContent);
+        if (signature.find()) {
+            return buildErrorReport(newContent, signature.group());
+        }
+        return null;
+    }
+
+    /**
+     * Reads the NEW content of the BATCH application.log written since {@link #startTailing} was last called
+     * (byte-offset scoped, see {@link #errorLogBaselineOffset}). Returns {@code null} if the baseline is
+     * unknown, nothing new was written, or the read failed.
+     */
+    private String fetchNewLogContentSinceBaseline() {
         if (errorLogBaselineOffset < 0) {
             logger.warn("No application.log baseline offset available (startTailing() was not called for this "
                     + "window) - skipping the scoped SQL error lookup to avoid misattributing a stale error.");
@@ -304,14 +344,7 @@ public class BatchApplicationLogTailer {
         } catch (NumberFormatException ignored) {
             // Could not parse size - fall through and just inspect whatever content we got, if any.
         }
-        if (newContent.trim().isEmpty()) {
-            return null;
-        }
-        Matcher signature = SQL_ERROR_SIGNATURE.matcher(newContent);
-        if (signature.find()) {
-            return buildErrorReport(newContent, signature.group());
-        }
-        return null;
+        return newContent;
     }
 
     /** Returns the current size (in bytes) of the BATCH application.log, or {@code null} if it could not be read. */
@@ -339,11 +372,22 @@ public class BatchApplicationLogTailer {
      * @throws AssertionError if any SQL error signature is found in the batch application.log
      */
     public void assertNoSqlErrorInLog() {
-        String report = findRecentSqlError();
-        if (report != null) {
-            logger.error("Batch application.log error detected - failing the test (showstopper):\n{}", report);
-            throw new AssertionError(report);
+        String newContent = fetchNewLogContentSinceBaseline();
+        if (newContent == null || newContent.trim().isEmpty()) {
+            return;
         }
+        Matcher signature = SQL_ERROR_SIGNATURE.matcher(newContent);
+        if (!signature.find()) {
+            return;
+        }
+        String report = buildErrorReport(newContent, signature.group());
+        if (isForeignError(newContent)) {
+            logger.warn("Batch application.log error detected but it does NOT belong to the current step's "
+                    + "messages - likely delayed/backlogged from an earlier step. NOT failing for it:\n{}", report);
+            return;
+        }
+        logger.error("Batch application.log error detected - failing the test (showstopper):\n{}", report);
+        throw new AssertionError(report);
     }
 
     /**
@@ -388,6 +432,66 @@ public class BatchApplicationLogTailer {
     }
 
     /**
+     * Registers the actual message {@code <Id>} value(s) expected to be produced by the CURRENT step (e.g.
+     * extracted from the raw XML content BEFORE sending). Call this in addition to {@link #startTailing} for
+     * flows where the display context passed to {@code startTailing} is NOT itself the message id (e.g. SOAP/
+     * SSH/SVN flows pass human-readable XML file names) - otherwise {@link #isForeignError} would never be
+     * able to match a real error to the current step and the showstopper would be silently defeated.
+     *
+     * <p>Safe to call multiple times (e.g. once per file in a loop, before each send) - ids accumulate.
+     *
+     * @param ids message id(s) to add to the current step's expected set (nulls/blanks ignored)
+     */
+    public void registerExpectedMessageIds(List<String> ids) {
+        if (ids == null) {
+            return;
+        }
+        for (String id : ids) {
+            if (id != null && !id.trim().isEmpty() && !expectedMessageIds.contains(id)) {
+                expectedMessageIds.add(id);
+            }
+        }
+    }
+
+    /**
+     * Determines whether the SQL error found in {@code logContent} belongs to a message OTHER than the ones
+     * sent by the CURRENT step. Prefers comparing against {@link #expectedMessageIds} (the actual message
+     * {@code <Id>} values registered via {@link #registerExpectedMessageIds}); if that is empty, falls back to
+     * {@link #sentFilesContext} (which, for flows that pass real message ids straight to {@code startTailing},
+     * e.g. the MQ flow, doubles as the expected id set). The batch server processes messages asynchronously
+     * and can be backlogged, so an error for an EARLIER, already-finished message/scenario can legitimately
+     * land in application.log while the CURRENT step's tail/window happens to be active.
+     *
+     * <p>Conservative by design: if no Message Id could be extracted, or there is no context to compare
+     * against at all, this returns {@code false} (i.e. treat it as belonging to the current step) rather than
+     * risk silently swallowing a real failure.
+     *
+     * @return {@code true} only if a Message Id was found AND it is known NOT to be one of the current step's
+     *         own expected messages
+     */
+    private boolean isForeignError(String logContent) {
+        List<String> knownIds = knownExpectedIds();
+        if (knownIds.isEmpty()) {
+            return false;
+        }
+        Matcher messageId = MESSAGE_ID.matcher(logContent);
+        if (!messageId.find()) {
+            return false;
+        }
+        return !knownIds.contains(messageId.group(1));
+    }
+
+    /**
+     * The effective set of expected message ids for the CURRENT step, used to tell apart "belongs to the
+     * current step" from "stale/foreign error". Prefers {@link #expectedMessageIds} (real message {@code <Id>}
+     * values registered via {@link #registerExpectedMessageIds}); falls back to {@link #sentFilesContext} for
+     * flows (like MQ) that pass real message ids straight into {@code startTailing}.
+     */
+    private List<String> knownExpectedIds() {
+        return expectedMessageIds.isEmpty() ? sentFilesContext : expectedMessageIds;
+    }
+
+    /**
      * Turns a raw (possibly huge) chunk of application.log into a compact, debug-friendly report
      * highlighting the failing XML message and the exact Oracle error.
      */
@@ -405,8 +509,24 @@ public class BatchApplicationLogTailer {
             sb.append("Failed message type: ").append(keyType.group(1)).append("\n");
         }
         Matcher messageId = MESSAGE_ID.matcher(logContent);
+        String foundMessageId = null;
         if (messageId.find()) {
-            sb.append("Message Id: ").append(messageId.group(1)).append("\n");
+            foundMessageId = messageId.group(1);
+            sb.append("Message Id: ").append(foundMessageId).append("\n");
+        }
+        // Cross-check: the batch server processes messages asynchronously and can be backlogged, so an error
+        // for an EARLIER, already-finished message/scenario can land in application.log while THIS step/
+        // scenario's tail happens to be running. Be honest about this instead of silently implying the
+        // CURRENT step's data caused it - that is exactly the kind of misattribution that must be avoided.
+        List<String> knownIds = knownExpectedIds();
+        if (foundMessageId != null && !knownIds.isEmpty() && !knownIds.contains(foundMessageId)) {
+            sb.append("\n⚠ WARNING: This Message Id does NOT match any message expected from the CURRENT step ")
+                    .append("(expected: ").append(String.join(", ", knownIds)).append(").\n")
+                    .append("This is very likely a DELAYED/backlogged database write for an EARLIER, already-")
+                    .append("finished message or scenario that only reached application.log just now due to ")
+                    .append("batch processing lag - NOT necessarily caused by the current step's data. The ")
+                    .append("database/application is still genuinely unhealthy and must be investigated, but do ")
+                    .append("not assume the current step's message is the root cause.\n\n");
         }
         Matcher function = FAILED_FUNCTION.matcher(logContent);
         if (function.find()) {
@@ -456,6 +576,17 @@ public class BatchApplicationLogTailer {
         return value == null ? null : value.replace("\"", "");
     }
 }
+
+
+
+
+
+
+
+
+
+
+
 
 
 
