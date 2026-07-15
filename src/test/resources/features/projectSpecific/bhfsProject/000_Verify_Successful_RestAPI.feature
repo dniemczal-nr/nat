@@ -16,775 +16,775 @@ Feature: Project Specific - 000 - Verify successful REST API - MS CP CCL
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
     #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
     #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
     #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
     #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
     #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
     #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
     #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
     #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
     #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
     #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
     #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
     #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
     #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
     #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
     #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
     #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
     #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
     #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
     #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
     #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
     #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 #1
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
-    #And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
-#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
+#	And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml" and store Response Info
+#   And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_MS.xml"
+#       And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml" and store Response Info
+#    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CP.xml"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_0_CCL.xml"
 
     Examples:
       | user    |
