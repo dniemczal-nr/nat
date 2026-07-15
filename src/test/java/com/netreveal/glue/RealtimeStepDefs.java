@@ -1019,6 +1019,12 @@ public class RealtimeStepDefs {
             System.out.println("\n🗄️  DB VERIFICATION STARTED for " + idsToVerifyInDb.size()
                     + " trxId(s) in ALERT_HEADER (AT_TRANSACTION_GROUP_ID)...");
 
+            // Fast fail BEFORE the costly DB poll: if a SQL error (e.g. ORA-12899) is already visible in the
+            // batch application.log the message clearly failed to persist, so there is no point polling the DB.
+            // This is a non-destructive peek - it keeps the tail running so the assertNoSqlErrorAppeared() call
+            // below can still catch errors that only appear asynchronously (after the poll waited for processing).
+            batchLogTailer.peekForSqlError();
+
             // Alerts are generated asynchronously and keep appearing over time, so poll with quick successive
             // queries for as long as progress is made, and give up only after several no-progress checks.
             int maxEmptyAttempts = 5;

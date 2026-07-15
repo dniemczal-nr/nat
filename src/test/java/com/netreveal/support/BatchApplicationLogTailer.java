@@ -180,6 +180,40 @@ public class BatchApplicationLogTailer {
     }
 
     /**
+     * Non-destructive fast check: reads the currently captured log window WITHOUT stopping the tail or
+     * removing the capture file. If a SQL error is already visible, the tail is cleaned up and a parsed
+     * report is thrown. Use this BEFORE a costly DB poll to fail fast when the message clearly failed to
+     * persist; when nothing is found the tail keeps running so a later
+     * {@link #assertNoSqlErrorAppeared()} can still catch errors that appear asynchronously.
+     *
+     * @throws AssertionError if a SQL error signature is already present in the captured window
+     */
+    public void peekForSqlError() {
+        if (captureFile == null || captureFile.trim().isEmpty()) {
+            return;
+        }
+        String command = "tail -c " + MAX_CAPTURE_BYTES + " " + captureFile + " 2>/dev/null";
+        String logWindow;
+        try {
+            logWindow = remoteServerOperations.sendSshCommand(username(), host(), port(), privateKeyPath(), command);
+        } catch (Exception e) {
+            logger.warn("Could not peek the batch application.log capture - skipping the fast SQL error check. "
+                    + "Reason: {}", e.getMessage());
+            return;
+        }
+        if (logWindow == null) {
+            return;
+        }
+        Matcher signature = SQL_ERROR_SIGNATURE.matcher(logWindow);
+        if (signature.find()) {
+            String report = buildErrorReport(logWindow, signature.group());
+            logger.error("Batch application.log SQL error detected (fast check) - skipping DB poll:\n{}", report);
+            cleanup();
+            throw new AssertionError(report);
+        }
+    }
+
+    /**
      * Flushes and reads the captured tail window (capped in size), then stops the background tail and
      * removes the temporary capture file. Returns {@code null} if no tail was running or reading failed
      * (infrastructure problems must not fail the test).
@@ -319,6 +353,7 @@ public class BatchApplicationLogTailer {
         return value == null ? null : value.replace("\"", "");
     }
 }
+
 
 
 
