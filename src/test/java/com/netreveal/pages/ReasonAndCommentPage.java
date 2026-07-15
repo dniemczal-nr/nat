@@ -54,6 +54,12 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
     @FindBy(id = "Revoke")
     private WebElement revokeButton;
 
+    @FindBy(id = "Rework")
+    private WebElement reworkButton;
+
+    @FindBy(id = "Decline")
+    private WebElement declineButton;
+
 
     public static ReasonAndCommentPage initReasonAndCommentPage() {
         return new ReasonAndCommentPage().get();
@@ -225,6 +231,16 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
     public void fillReasonFillCommentIfMandatoryAndClickOnRevoke(String reason) {
         fillReasonAndCommentIfMandatory(reason);
         revokeButton.click();
+    }
+
+    public void fillReasonFillCommentIfMandatoryAndClickOnRework(String reason) {
+        fillReasonAndCommentIfMandatory(reason);
+        reworkButton.click();
+    }
+
+    public void fillReasonFillCommentIfMandatoryAndClickOnDecline(String reason) {
+        fillReasonAndCommentIfMandatory(reason);
+        declineButton.click();
     }
 
     public void fillReasonFillCommentIfMandatorySelectApproverAndClickOnPerform(String reason, String approver) {

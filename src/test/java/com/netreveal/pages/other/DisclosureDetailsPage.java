@@ -114,6 +114,18 @@ public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetails
     @FindBy(xpath = "//a[@title='Confirm']")
     private WebElement confirmButton;
 
+    @FindBy(xpath = "//a[contains(@id, 'ReworkFromDPR')]")
+    private WebElement reworkFromDprButton;
+
+    @FindBy(xpath = "//a[contains(@id, 'ReworkFromDPA')]")
+    private WebElement reworkFromDpaButton;
+
+    @FindBy(xpath = "//a[contains(@id, 'DeclineFromDPR')]")
+    private WebElement declineFromDPRButton;
+
+    @FindBy(xpath = "//a[contains(@id, 'DeclineFromDPA')]")
+    private WebElement declineFromDpaButton;
+
     @FindBy(xpath = "//h1[contains(text(), 'Submit Disclosure for Review')]")
     private WebElement submitDisclosureForReviewPageTitle;
 
@@ -122,6 +134,12 @@ public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetails
 
     @FindBy(xpath = "//h1[contains(text(), 'Approve Disclosure')]")
     private WebElement approveDisclosurePageTitle;
+
+    @FindBy(xpath = "//h1[contains(text(), 'Rework Disclosure')]")
+    private WebElement reworkDisclosurePageTitle;
+
+    @FindBy(xpath = "//h1[contains(text(), 'Decline Disclosure')]")
+    private WebElement declineDisclosurePageTitle;
 
     public void getDisclosureId() {
         String disclosureIdStr = disclosureId.getText().split(": ")[1];
@@ -338,5 +356,25 @@ public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetails
     public void clickDisclosureDetailsDeleteButton() {
         waits.waitForElementToBeClickableAndClick(deleteButton);
         waits.waitForElementToBeClickableAndClick(confirmButton);
+    }
+
+    public void clickDisclosureDetailsReworkDisclosureButton() {
+        waits.waitForElementToBeClickableAndClick(reworkFromDprButton);
+        waits.waitForElementVisibility(reworkDisclosurePageTitle);
+    }
+
+    public void clickDisclosureDetailsDeclineDisclosureButton() {
+        waits.waitForElementToBeClickableAndClick(declineFromDPRButton);
+        waits.waitForElementVisibility(declineDisclosurePageTitle);
+    }
+
+    public void clickDisclosureDetailsReworkFromDpaDisclosureButton() {
+        waits.waitForElementToBeClickableAndClick(reworkFromDpaButton);
+        waits.waitForElementVisibility(reworkDisclosurePageTitle);
+    }
+
+    public void clickDisclosureDetailsDeclineFromDpaDisclosureButton() {
+        waits.waitForElementToBeClickableAndClick(declineFromDpaButton);
+        waits.waitForElementVisibility(declineDisclosurePageTitle);
     }
 }

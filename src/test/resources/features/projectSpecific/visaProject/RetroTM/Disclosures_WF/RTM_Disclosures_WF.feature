@@ -69,8 +69,8 @@ Feature: Verify disclosures workflow for Retro TM
     Examples:
       | Jira Id    | user                 | disclosureKeyAction            | disclosureFromStatus        | disclosureToStatus          | reason               | linkedCaseFromStatus  | linkedCaseToStatus | nextUser                                    | performedBy                                 | isValidationReqd | isCreateReqd | role     | isCaseStatusValidationReqd |
       | VSAML-4723 | test_b2bc_aml_co_01  | Submit Disclosure For Review   | New                         | Disclosure Pending Review   | SAR requiring review | Disclosure Determined | Disclosure Review  | B2BC AML Compliance Officer 01 Test         | B2BC AML Compliance Officer 01 Test         | true             | true         | reviewer | true                       |
-      | VSAML-4724 | test_b2bc_aml_co_01  | Submit Disclosure for Approval | Disclosure Pending Review   | Disclosure pending Approval | Approval to Disclose | Disclosure Review     | Disclosure Review  | B2BC AML SAR approver/efiling/admin 01 Test | B2BC AML Compliance Officer 01 Test         | false            | false        | approver | true                       |
-      | VSAML-4730 | test_b2bc_aml_sar_01 | Approve                        | Disclosure pending Approval | Disclosure Approved         | Approve Disclosure   | Disclosure Review     | Disclosure Review  |                                             | B2BC AML SAR approver/efiling/admin 01 Test | false            | false        |          | false                      |
+      | VSAML-4724 | test_b2bc_aml_co_01  | Submit Disclosure for Approval | Disclosure Pending Review   | Disclosure Pending Approval | Approval to Disclose | Disclosure Review     | Disclosure Review  | B2BC AML SAR approver/efiling/admin 01 Test | B2BC AML Compliance Officer 01 Test         | false            | false        | approver | true                       |
+      | VSAML-4730 | test_b2bc_aml_sar_01 | Approve                        | Disclosure Pending Approval | Disclosure Approved         | Approve Disclosure   | Disclosure Review     | Disclosure Review  |                                             | B2BC AML SAR approver/efiling/admin 01 Test | false            | false        |          | false                      |
 
 
   @Outline_RtmDisclosureD
@@ -123,22 +123,22 @@ Feature: Verify disclosures workflow for Retro TM
 
 
   @Outline_RtmDisclosureF
-  Scenario: VSAML-4731 Verify that user is able to "Revoke Approval" for Disclosure from disclosure status "Disclosure Approved" to "Disclosure pending Approval"
+  Scenario: VSAML-4731 Verify that user is able to "Revoke Approval" for Disclosure from disclosure status "Disclosure Approved" to "Disclosure Pending Approval"
     Given I log into NetReveal as "test_b2bc_aml_co_01"
-    And I create a disclosure, validate it and change status to Disclosure Approved
+    And I create a disclosure, validate it and change status to "Disclosure Approved"
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
     And I change search view to "FinCEN" on All Disclosures Page
     When I search disclosure with text field "Disclosure ID" and value ""
     Then I validate status of first disclosure is "Disclosure Approved"
     When I click on Revoke Approval button for disclosure
-    And I fill reason as "Approval granted in error" and comment if mandatory on Reason and Comment page and click on Revoke button
+    And I fill reason as "Approval granted in error" and comment if mandatory on Reason and Comment page and click on "Revoke" button
     Then I validate workflow action completion message is displayed
     When I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
     And I change search view to "FinCEN" on All Disclosures Page
     And I search disclosure with text field "Disclosure ID" and value ""
-    Then I validate status of first disclosure is "Disclosure pending Approval"
+    Then I validate status of first disclosure is "Disclosure Pending Approval"
     And I assert disclosure audit log row "1" if "true"
       | fieldName    | expectedValue                               |
       | From Status  | Disclosure Approved                         |
@@ -151,7 +151,7 @@ Feature: Verify disclosures workflow for Retro TM
   @Outline_RtmDisclosureG
   Scenario: VSAML-4732 Verify that user is able to perform action Add to Efile for Disclosure from disclosure status "Disclosure Approved" to "Added to E-File"
     Given I log into NetReveal as "test_b2bc_aml_co_01"
-    And I create a disclosure, validate it and change status to Disclosure Approved
+    And I create a disclosure, validate it and change status to "Disclosure Approved"
     And I am on Main Menu
     And I open menu item: "Group Work->All Disclosures"
     And I change search view to "FinCEN" on All Disclosures Page
@@ -172,3 +172,83 @@ Feature: Verify disclosures workflow for Retro TM
       | Action       | Add to E-File                               |
       | Performed By | B2BC AML SAR approver/efiling/admin 01 Test |
       | Reason       | Add disclosure to E-File                    |
+
+  @Outline_RtmDisclosureH
+  Scenario Outline: <Jira Id> Verify that user is able to "<disclosureKeyAction>" from disclosure status "<disclosureFromStatus>" to "<disclosureToStatus>"
+    Given I log into NetReveal as "test_b2bc_aml_co_01"
+    And I create a disclosure, validate it and change status to "<disclosureFromStatus>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Disclosures"
+    And I change search view to "FinCEN" on All Disclosures Page
+    When I search disclosure with text field "Disclosure ID" and value ""
+    Then I validate status of first disclosure is "<disclosureFromStatus>"
+    And I validate disclosure linked case status is "<linkedCaseFromStatus>" if "true"
+    When I click on edit button for disclosure
+    And I click on "<disclosureKeyAction>" button on disclosure details page
+    And I fill reason as "<reason>" and comment if mandatory on Reason and Comment page and click on "<buttonName>" button
+    Then I validate workflow action completion message is displayed
+    When I am on Main Menu
+    And I open menu item: "Group Work->All Disclosures"
+    And I change search view to "FinCEN" on All Disclosures Page
+    And I search disclosure with text field "Disclosure ID" and value ""
+    Then I validate status of first disclosure is "<disclosureToStatus>"
+    And I validate disclosure linked case status is "<linkedCaseToStatus>" if "true"
+    And I assert disclosure audit log row "1" if "true"
+      | fieldName    | expectedValue          |
+      | From Status  | <disclosureFromStatus> |
+      | To Status    | <disclosureToStatus>   |
+      | Action       | <disclosureKeyAction>  |
+      | Performed By | <performedBy>          |
+      | Reason       | <reason>               |
+
+    @Visa_KnownIssue @VSAML-6229
+    Examples:
+      | Jira Id    | disclosureKeyAction        | disclosureFromStatus      | disclosureToStatus | reason                        | linkedCaseFromStatus | linkedCaseToStatus    | performedBy                         | buttonName |
+      | VSAML-4726 | Rework from Pending Review | Disclosure Pending Review | New                | Missing/Incorrect Information | Disclosure Review    | Disclosure Determined | B2BC AML Compliance Officer 01 Test | Rework     |
+
+    @Visa_KnownIssue @VSAML-6232
+    Examples:
+      | Jira Id    | disclosureKeyAction         | disclosureFromStatus      | disclosureToStatus  | reason                                     | linkedCaseFromStatus | linkedCaseToStatus             | performedBy                         | buttonName |
+      | VSAML-4728 | Decline from Pending Review | Disclosure Pending Review | Disclosure Declined | No SAR Filed – Suspicion Not Substantiated | Disclosure Review    | Activity Appears to be Unusual | B2BC AML Compliance Officer 01 Test | Decline    |
+
+
+  @Outline_RtmDisclosureI
+  Scenario Outline: <Jira Id> Verify that user is able to "<disclosureKeyAction>" from disclosure status "<disclosureFromStatus>" to "<disclosureToStatus>"
+    Given I log into NetReveal as "test_b2bc_aml_co_01"
+    And I create a disclosure, validate it and change status to "<disclosureFromStatus>"
+    And I logout
+    And I log into NetReveal as "test_b2bc_aml_sar_01"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Disclosures"
+    And I change search view to "FinCEN" on All Disclosures Page
+    When I search disclosure with text field "Disclosure ID" and value ""
+    Then I validate status of first disclosure is "<disclosureFromStatus>"
+    When I click on edit button for disclosure
+    And I click on "<disclosureKeyAction>" button on disclosure details page
+    And I fill reason as "<reason>" and comment if mandatory on Reason and Comment page and click on "<buttonName>" button
+    Then I validate workflow action completion message is displayed
+    When I logout
+    And I log into NetReveal as "test_b2bc_aml_co_01"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Disclosures"
+    And I change search view to "FinCEN" on All Disclosures Page
+    And I search disclosure with text field "Disclosure ID" and value ""
+    Then I validate status of first disclosure is "<disclosureToStatus>"
+    And I validate disclosure linked case status is "<linkedCaseToStatus>" if "true"
+    And I assert disclosure audit log row "1" if "true"
+      | fieldName    | expectedValue          |
+      | From Status  | <disclosureFromStatus> |
+      | To Status    | <disclosureToStatus>   |
+      | Action       | <disclosureKeyAction>  |
+      | Performed By | <performedBy>          |
+      | Reason       | <reason>               |
+
+    @Visa_KnownIssue @VSAML-6229
+    Examples:
+      | Jira Id    | disclosureKeyAction          | disclosureFromStatus        | disclosureToStatus | reason                  | linkedCaseFromStatus | linkedCaseToStatus    | performedBy                                 | buttonName |
+      | VSAML-4727 | Rework from Pending Approval | Disclosure Pending Approval | New                | Transaction Information | Disclosure Review    | Disclosure Determined | B2BC AML SAR approver/efiling/admin 01 Test | Rework     |
+
+    @Visa_KnownIssue @VSAML-6232
+    Examples:
+      | Jira Id    | disclosureKeyAction           | disclosureFromStatus        | disclosureToStatus  | reason                                     | linkedCaseFromStatus | linkedCaseToStatus             | performedBy                                 | buttonName |
+      | VSAML-4729 | Decline from Pending Approval | Disclosure Pending Approval | Disclosure Declined | No SAR Filed – Suspicion Not Substantiated | Disclosure Review    | Activity Appears to be Unusual | B2BC AML SAR approver/efiling/admin 01 Test | Decline    |
