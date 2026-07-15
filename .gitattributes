@@ -1,0 +1,6 @@
+# Keep SSH key files byte-for-byte identical across platforms (no CRLF/LF conversion).
+# JSch on the Linux Jenkins agent must read the exact key bytes committed here.
+testFiles/sshKeys/** -text
+*.ppk -text
+*_private -text
+

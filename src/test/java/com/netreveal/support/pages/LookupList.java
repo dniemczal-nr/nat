@@ -57,7 +57,7 @@ public class LookupList {
     }
 
     public void clickButtonOnLookupEditScreen(String buttonLabel) {
-        // Przeniesiono XPATH-y lokalnie, aby nie zależeć od LookupListPage
+        // XPATHs moved here locally so this method does not depend on LookupListPage
         final String ADD_LOOKUP_TYPE_AND_CODE_XPATH = "//span[contains(@id,'EIM_buttonSection_8EIM_Lookup_Lookup_And_Code_Add_button1_spanicon') and contains(text(), 'Add Lookup Type and Code')]/ancestor::a[@role='button']";
         final String BUTTON_BY_LABEL_XPATH = "//span[contains(text(), '%s')]/ancestor::a[@role='button']";
         String xpath;

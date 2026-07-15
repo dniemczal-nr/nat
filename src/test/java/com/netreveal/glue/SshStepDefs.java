@@ -25,6 +25,8 @@ public class SshStepDefs {
     private String privateKeyPath = Config.getBatchServerPrivateKeyLocalPath(1);
     private String response;
 
+    private BatchApplicationLogTailer batchLogTailer = BatchApplicationLogTailer.getInstance();
+
     /**
      * It sends ssh command to certain host
      *
@@ -127,5 +129,47 @@ public class SshStepDefs {
     public void iOpenConnectionWithTheAndSendThe(String hostname, String command) {
         String fullHostname = Config.getFullHostname(hostname);
         this.response = remoteServerOperations.sendSshCommand(username, fullHostname, port, privateKeyPath, command);
+    }
+
+    /**
+     * Starts a live {@code tail -F} on the NetReveal BATCH application.log running in the background on
+     * the server, so that any error produced afterwards (e.g. while sending a message) is captured online.
+     * Call this right BEFORE sending the message.
+     */
+    @Given("I start tailing the batch application log")
+    public void iStartTailingTheBatchApplicationLog() {
+        batchLogTailer.startTailing();
+    }
+
+    /**
+     * Fails the scenario if the given error text (e.g. "ORA-12899") appeared in the BATCH application.log
+     * while it was being tailed online (i.e. between {@link #iStartTailingTheBatchApplicationLog()} and this
+     * step). The background tail is stopped and the temporary capture file removed afterwards.
+     *
+     * @param errorText fragment to look for, e.g. "ORA-12899"
+     */
+    @Then("I assert that no {string} error appeared in the batch application log")
+    public void iAssertThatNoErrorAppearedInTheBatchApplicationLog(String errorText) {
+        batchLogTailer.assertNoErrorAppeared(errorText);
+    }
+
+    /**
+     * Fails the scenario if ANY SQL/database error (Oracle ORA- code or a JDBC/Spring SQL exception)
+     * appeared in the BATCH application.log while it was being tailed online. Use this after sending a
+     * potentially 'invalid' message to catch value-too-large, constraint violations, bad SQL grammar etc.
+     */
+    @Then("I assert that no SQL error appeared in the batch application log")
+    public void iAssertThatNoSqlErrorAppearedInTheBatchApplicationLog() {
+        batchLogTailer.assertNoSqlErrorAppeared();
+    }
+
+    /**
+     * Fails the scenario if the given error text is present anywhere in the whole BATCH application.log.
+     *
+     * @param errorText fragment to look for, e.g. "ORA-12899"
+     */
+    @Then("I assert that no {string} error is present in the batch application log")
+    public void iAssertThatNoErrorIsPresentInTheBatchApplicationLog(String errorText) {
+        batchLogTailer.assertNoErrorPresent(errorText);
     }
 }

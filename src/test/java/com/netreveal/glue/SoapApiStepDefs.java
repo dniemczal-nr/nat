@@ -1,5 +1,6 @@
 package com.netreveal.glue;
 
+import com.netreveal.support.BatchApplicationLogTailer;
 import com.netreveal.support.SoapApiHelper;
 import com.netreveal.support.SvnClient;
 import com.util.Config;
@@ -13,9 +14,8 @@ import static com.netreveal.support.SoapApiHelper.*;
 
 public class SoapApiStepDefs {
 
-    // =========================================================================
-    // Single-file step (reads from local filesystem)
-    // =========================================================================
+    private final BatchApplicationLogTailer batchLogTailer = BatchApplicationLogTailer.getInstance();
+
 
     @When("I send messages via SOAP API from file {string} and return with {string}")
     public void iSendSoapMessagesViaSOAPApiFromFile(String messagesFileName, String HitNoHit) {
@@ -57,7 +57,9 @@ public class SoapApiStepDefs {
     @When("I send messages via SOAP API from files and return with {string} and remember transaction IDs")
     public void iSendMessagesViaSOAPApiFromFilesAndRememberTrxIds(String HitNoHit,
             io.cucumber.datatable.DataTable dataTable) throws Exception {
+        batchLogTailer.startTailing(dataTable.asList());
         SoapApiHelper.doSendAndRemember(HitNoHit, dataTable.asList(), false, new SvnClient());
+        batchLogTailer.assertNoSqlErrorAppeared();
     }
 
     // =========================================================================
@@ -67,13 +69,17 @@ public class SoapApiStepDefs {
     @When("I send messages via SOAP API from files to RT2 and return with {string} and remember transaction IDs")
     public void iSendMessagesViaSOAPApiFromFilesToRt2AndRememberTrxIds(String HitNoHit,
             io.cucumber.datatable.DataTable dataTable) throws Exception {
+        batchLogTailer.startTailing(dataTable.asList());
         SoapApiHelper.doSendAndRememberRt2Only(HitNoHit, dataTable.asList(), new SvnClient());
+        batchLogTailer.assertNoSqlErrorAppeared();
     }
 
     @When("I send messages via SOAP API from files {int} times to RT2 and return with {string} and remember transaction IDs")
     public void iSendMessagesViaSOAPApiFromFilesNTimesToRt2AndRememberTrxIds(int times, String HitNoHit,
             io.cucumber.datatable.DataTable dataTable) throws Exception {
+        batchLogTailer.startTailing(dataTable.asList());
         SoapApiHelper.doSendAndRememberRt2OnlyNTimes(HitNoHit, dataTable.asList(), times, new SvnClient());
+        batchLogTailer.assertNoSqlErrorAppeared();
     }
 
     // =========================================================================
@@ -83,7 +89,9 @@ public class SoapApiStepDefs {
     @When("I send messages via SOAP API from files to RT3 and return with {string} and remember transaction IDs")
     public void iSendMessagesViaSOAPApiFromFilesToRt3AndRememberTrxIds(String HitNoHit,
             io.cucumber.datatable.DataTable dataTable) throws Exception {
+        batchLogTailer.startTailing(dataTable.asList());
         SoapApiHelper.doSendAndRememberRt3Only(HitNoHit, dataTable.asList(), new SvnClient());
+        batchLogTailer.assertNoSqlErrorAppeared();
     }
 
     // =========================================================================
@@ -93,19 +101,25 @@ public class SoapApiStepDefs {
     @When("I send unique messages via SOAP API from files and return with {string} and remember transaction IDs")
     public void iSendUniqueMessagesViaSOAPApiFromFilesAndRememberTrxIds(String HitNoHit,
             io.cucumber.datatable.DataTable dataTable) throws Exception {
+        batchLogTailer.startTailing(dataTable.asList());
         SoapApiHelper.sendUniqueMessages(HitNoHit, dataTable.asList(), new SvnClient());
+        batchLogTailer.assertNoSqlErrorAppeared();
     }
 
     @When("I send unique messages via SOAP API from files to RT2 and return with {string} and remember transaction IDs")
     public void iSendUniqueMessagesViaSOAPApiFromFilesToRt2AndRememberTrxIds(String HitNoHit,
             io.cucumber.datatable.DataTable dataTable) throws Exception {
+        batchLogTailer.startTailing(dataTable.asList());
         SoapApiHelper.sendUniqueMessagesToRt2(HitNoHit, dataTable.asList(), new SvnClient());
+        batchLogTailer.assertNoSqlErrorAppeared();
     }
 
     @When("I send unique messages via SOAP API from files to RT3 and return with {string} and remember transaction IDs")
     public void iSendUniqueMessagesViaSOAPApiFromFilesToRt3AndRememberTrxIds(String HitNoHit,
             io.cucumber.datatable.DataTable dataTable) throws Exception {
+        batchLogTailer.startTailing(dataTable.asList());
         SoapApiHelper.sendUniqueMessagesToRt3(HitNoHit, dataTable.asList(), new SvnClient());
+        batchLogTailer.assertNoSqlErrorAppeared();
     }
 
     // =========================================================================
@@ -115,13 +129,25 @@ public class SoapApiStepDefs {
     @When("I send messages via SOAP API from files and return with {string}")
     public void iSendMessagesViaSOAPApiFromFiles(String HitNoHit,
             io.cucumber.datatable.DataTable dataTable) throws Exception {
+        batchLogTailer.startTailing(dataTable.asList());
         SoapApiHelper.sendMessagesFromFiles(HitNoHit, dataTable.asList(), 1, new SvnClient());
+        // For the HIT path, sendMessagesFromFiles() already verified the log (showstopper) BEFORE the DB
+        // lookup and consumed the tail, so calling this again here would just log a confusing (but harmless)
+        // "no live tail" warning. Only the NOHIT path (no DB lookup happens) still needs this check.
+        if (!"HIT".equals(HitNoHit)) {
+            batchLogTailer.assertNoSqlErrorAppeared();
+        }
     }
 
     @When("I send messages via SOAP API from files {int} times and return with {string}")
     public void iSendMessagesViaSOAPApiFromFilesNTimes(int times, String HitNoHit,
             io.cucumber.datatable.DataTable dataTable) throws Exception {
+        batchLogTailer.startTailing(dataTable.asList());
         SoapApiHelper.sendMessagesFromFiles(HitNoHit, dataTable.asList(), times, new SvnClient());
+        // See comment above: skipped for HIT (already verified before the DB lookup), performed for NOHIT.
+        if (!"HIT".equals(HitNoHit)) {
+            batchLogTailer.assertNoSqlErrorAppeared();
+        }
     }
 
     // =========================================================================

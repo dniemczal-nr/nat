@@ -46,6 +46,7 @@ public class RealtimeStepDefs {
     private String transactionId;
     private final TransactionWorklistPage transactionWorklistPage;
     private final List<String> responses = new ArrayList<>();
+    private final BatchApplicationLogTailer batchLogTailer = BatchApplicationLogTailer.getInstance();
 
     public RealtimeStepDefs(TransactionWorklistPage transactionWorklistPage) {
         this.transactionWorklistPage = transactionWorklistPage;
@@ -229,6 +230,10 @@ public class RealtimeStepDefs {
         }
 
         try {
+            // Establish the application.log baseline HERE, right before sending, so any later SQL/ORA error
+            // check (e.g. assertNoSqlErrorInLog) is correctly scoped to THIS message only - never a stale
+            // error left over from an earlier, unrelated message.
+            batchLogTailer.startTailing(messageIds);
             mqHandler.send(message);
             System.out.println("Successfully sent 1 message to queue [" + queue + "]");
 
@@ -282,6 +287,10 @@ public class RealtimeStepDefs {
         CommonDataHolder.getInstance().setWlmTfRawMessageIds(messageIds);
 
         try {
+            // Establish the application.log baseline HERE, right before sending, so any later SQL/ORA error
+            // check (e.g. assertNoSqlErrorInLog) is correctly scoped to THIS batch of messages only - never a
+            // stale error left over from an earlier, unrelated message/scenario.
+            batchLogTailer.startTailing(messageIds);
             mqHandler.sendMessages(messages);
             System.out.println("Successfully sent " + messages.size() + " message(s) to queue [" + queue + "]");
             mqHandler.performDlqSanityCheck(messageIds);
@@ -296,6 +305,7 @@ public class RealtimeStepDefs {
             case "BESS.IN" -> "BESS.OUT.1";
             case "SNB.TO.NETREVEAL" -> "SNB.FROM.NETREVEAL.1";
             case "BTS.TO.SSS.REQUEST" -> "SSS.TO.BTS.INITIAL";
+            case "QPR.IN" -> "QPR.OUT.1";
             default -> null;
         };
     }
@@ -1013,13 +1023,22 @@ public class RealtimeStepDefs {
                         + "for DB verification in ALERT_HEADER.");
             }
 
-            List<String> idsToVerifyInDb = new ArrayList<>(new LinkedHashSet<>(transactionIds));
+            // Step 3 (SHOWSTOPPER): now that we have the HIT response and know which message(s)/trxId(s) it
+            // concerns, verify the batch application.log FIRST - before touching the DB at all. Any SQL/DB
+            // error here (e.g. ORA-12899) is the root cause and must stop the flow immediately; only if the
+            // log is clean do we proceed to the (costly) DB lookup below.
+            System.out.println("\n🔎 APPLICATION.LOG VERIFICATION STARTED (must pass before the DB lookup)...");
+            batchLogTailer.peekForSqlError();
+            batchLogTailer.assertNoSqlErrorAppeared();
+            batchLogTailer.assertNoSqlErrorInLog();
+            System.out.println("✅ APPLICATION.LOG VERIFICATION PASSED - no SQL/DB error detected.\n");
 
+            // Step 4: DB lookup - the FINAL confirmation that the alert was actually persisted. Alerts are
+            // generated asynchronously and keep appearing over time, so poll with quick successive queries for
+            // as long as progress is made, and give up only after several no-progress checks.
+            List<String> idsToVerifyInDb = new ArrayList<>(new LinkedHashSet<>(transactionIds));
             System.out.println("\n🗄️  DB VERIFICATION STARTED for " + idsToVerifyInDb.size()
                     + " trxId(s) in ALERT_HEADER (AT_TRANSACTION_GROUP_ID)...");
-
-            // Alerts are generated asynchronously and keep appearing over time, so poll with quick successive
-            // queries for as long as progress is made, and give up only after several no-progress checks.
             int maxEmptyAttempts = 5;
             int delayBetweenAttemptsSeconds = 2;
             List<String> notFoundInDb = DatabaseDataHandler.getInstance()

@@ -2,6 +2,7 @@ package com.hook;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.LoginPage;
+import com.netreveal.support.BatchApplicationLogTailer;
 import com.netreveal.support.TestDataHandler;
 import com.netreveal.support.Utils;
 import io.cucumber.java.After;
@@ -33,6 +34,15 @@ public class Addons {
         //if (userIsLoggedIn()) {
         //    logOutUsingBrowser();
         //}
+    }
+
+    /**
+     * Safety-net: ensure no leftover 'tail' process or /tmp capture file is left on the batch server if a
+     * scenario ended (e.g. threw) before the SQL error check could stop the tail itself.
+     */
+    @After
+    public void cleanupBatchLogTail() {
+        BatchApplicationLogTailer.getInstance().cleanup();
     }
 
     private boolean userIsLoggedIn() {
