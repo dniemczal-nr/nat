@@ -455,26 +455,47 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         if (!utils.isElementPresent(searchButton)) {
             return;
         }
-        searchButton.click();
-        waits.waitForProcessingToFinish(processingTable);
-        final int maxExtraSearches = 2;
+        final int maxSearchAttempts = 5;
         final long settleMillis = 800L;
-        for (int attempt = 0; attempt < maxExtraSearches && isResultsTableEmpty(); attempt++) {
-            log.info("[clickSearch] Empty result set - re-submitting search (attempt {}/{})",
-                    attempt + 1, maxExtraSearches);
+
+        searchButton.click();
+        waitForSearchResultsToLoad();
+
+        for (int attempt = 1; attempt < maxSearchAttempts && isResultsTableEmpty(); attempt++) {
+            log.info("[clickSearch] 'No records found' / empty result set - re-submitting search "
+                    + "(attempt {}/{})", attempt + 1, maxSearchAttempts);
             try {
                 Thread.sleep(settleMillis);
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             }
             searchButton.click();
-            waits.waitForProcessingToFinish(processingTable);
+            waitForSearchResultsToLoad();
+        }
+
+        if (isResultsTableEmpty()) {
+            log.warn("[clickSearch] Result set is still empty after {} search attempts.", maxSearchAttempts);
+        }
+    }
+
+    private void waitForSearchResultsToLoad() {
+        waits.waitForProcessingToFinish(processingTable);
+        // Double-check the "Processing" indicator has truly disappeared.
+        try {
+            waits.waitForElementInvisibility(processingTable, 30);
+        } catch (Exception ignored) {
+            // If it never appeared or is already gone, that is fine.
         }
     }
 
     private boolean isResultsTableEmpty() {
         driver.manage().timeouts().implicitlyWait(0, TimeUnit.SECONDS);
         try {
+            boolean noRecordsFoundVisible = !driver.findElements(By.xpath(
+                    "//td[contains(text(),'No records found')]")).isEmpty();
+            if (noRecordsFoundVisible) {
+                return true;
+            }
             boolean hasAlertRow = !driver.findElements(By.xpath(
                     "//table[contains(@id,'AlertsSearchResults')]//td[contains(@class,'ALERT_IDENTIFIER')]//a"))
                     .isEmpty();
