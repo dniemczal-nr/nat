@@ -53,6 +53,32 @@ Feature: Verify Mass action workflow for EIM alert
       | Jira Id    | user                | alertCount | fromStatus | typeSubType                    | organizationUnit | transactionCount |
       | VSAML-4758 | test_b2bc_aml_co_01 | 2          | Ready      | AML - Suspicious Activity B2BC | B2BC             | 2                |
 
+  @Outline_EIMMassUnlinkTransaction
+  Scenario Outline: <Jira Id> Verify EIM B2BC RTM Alert | Unlink Transaction From Alert
+    Given I log into NetReveal as "<user>"
+    And I create <alertCount> manual EIM alerts in Ready status for "<typeSubType>" type and "<organizationUnit>" organization unit
+    When I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
+      | field             | value              |
+      | Date From         | TODAY              |
+      | Type/Sub-Type     | <typeSubType>      |
+      | Organization Unit | <organizationUnit> |
+      | Alert Source      | MANUAL             |
+    And I filter the results by "Status" column with "<fromStatus>" value
+    And I select the first not locked alert on All Alerts Page
+    And I am getting Alert ID from main content on Alert Details Page
+    And I navigate to "Entities" tab on Alert Details Page
+    And I navigate to "Transactions" Tab in Entities Tab on Alert Details Page
+    And I link Transaction if there is no Transaction linked in Entities Tab on Alert Details Page
+    And I get first available Transaction Id in Transactions Tab on Alert Details Page
+    And I unlink first available record on Alert Details Page
+    Then I verify remembered Transactions tab and Unlink Transaction audit entry on current alert
+
+    Examples:
+      | Jira Id    | user                | alertCount | fromStatus | typeSubType                    | organizationUnit |
+      | VSAML-4759 | test_b2bc_aml_co_01 | 1          | Ready      | AML - Suspicious Activity B2BC | B2BC             |
+
   @Outline_EIMMassAttachNewNote
   Scenario Outline: <Jira Id> Verify EIM B2BC RTM Alert | Attach New Note To Multiple Alerts (Mass Action)
     Given I log into NetReveal as "<user>"
@@ -100,6 +126,32 @@ Feature: Verify Mass action workflow for EIM alert
       | Jira Id    | user               | alertCount | fromStatus | typeSubType                    | organizationUnit | customerCount |
       | VSAML-4756 | test_b2bc_aml_a_01 | 2          | Ready      | AML - Suspicious Activity B2BC | B2BC             | 2             |
 
+  @Outline_EIMMassUnlinkCustomer
+  Scenario Outline: <Jira Id> Verify EIM B2BC RTM Alert | Unlink Customer From Alert
+    Given I log into NetReveal as "<user>"
+    And I create <alertCount> manual EIM alerts in Ready status for "<typeSubType>" type and "<organizationUnit>" organization unit
+    When I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
+      | field             | value              |
+      | Date From         | TODAY              |
+      | Type/Sub-Type     | <typeSubType>      |
+      | Organization Unit | <organizationUnit> |
+      | Alert Source      | MANUAL             |
+    And I filter the results by "Status" column with "<fromStatus>" value
+    And I select the first not locked alert on All Alerts Page
+    And I am getting Alert ID from main content on Alert Details Page
+    And I navigate to "Subjects" tab on Alert Details Page
+    And I navigate to "Customers" Tab in Subjects Tab on Alert Details Page
+    And I link Customer if there is no Customer linked in Customers Tab on Alert Details Page
+    And I get first available Customer Name in Customers Tab on Alert Details Page
+    And I unlink first available record on Alert Details Page
+    Then I verify remembered Customers tab and Unlink Customer audit entry on current alert
+
+    Examples:
+      | Jira Id    | user               | alertCount | fromStatus | typeSubType                    | organizationUnit |
+      | VSAML-4760 | test_b2bc_aml_a_01 | 1          | Ready      | AML - Suspicious Activity B2BC | B2BC             |
+
   @Outline_EIMMassAssignAlerts
   Scenario Outline: <Jira Id> Verify EIM B2BC RTM Alert | Assign Multiple Alerts (Mass Action)
     Given I log into NetReveal as "<user>"
@@ -121,4 +173,3 @@ Feature: Verify Mass action workflow for EIM alert
     Examples:
       | Jira Id    | user               | alertCount | fromStatus | typeSubType                    | organizationUnit | assigneeWildcard |
       | VSAML-4754 | test_b2bc_aml_m_01 | 2          | Ready      | AML - Suspicious Activity B2BC | B2BC             | B2BC AML Analyst |
-

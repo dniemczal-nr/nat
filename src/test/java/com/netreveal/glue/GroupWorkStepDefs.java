@@ -577,7 +577,9 @@ public class GroupWorkStepDefs {
         List<String> alertIds = scenarioDataContainer.getList(listName);
         allAlertsPage.sortAlertIdentifierColumnDescending();
         for (String alertId : alertIds) {
-            allAlertsPage.selectSpecificAlertIdCheckboxes("//td[contains(@class,\"ALERT_IDENTIFIER\")]/a[contains(@title,\"" + alertId + "\")]/parent::*/parent::*/td[1]/label");
+            allAlertsPage.selectSpecificAlertIdCheckboxes("//td[contains(@class,\"ALERT_IDENTIFIER\")]/a"
+                    + "[normalize-space()=\"" + alertId + "\" or contains(normalize-space(),\"" + alertId + "\")]"
+                    + "/ancestor::tr[1]//td[contains(@class,\"check\")]//label");
         }
     }
 
@@ -589,6 +591,13 @@ public class GroupWorkStepDefs {
     @When("^I click on Attach new Notes to Selected Alerts$")
     public void iClickOnAttachNewNotesToSelectedAlerts() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> alertIds = scenarioDataContainer.getList("alertIds");
+        if (alertIds == null || alertIds.isEmpty()) {
+            throw new IllegalStateException("No alertIds available for mass action add note");
+        }
+        allAlertsPage.sortAlertIdentifierColumnDescending();
+        allAlertsPage.selectSpecificAlertIdCheckboxes(alertIds);
         allAlertsPage.clickAddNoteButton();
         allAlertsPage.fillRequiredToAddNoteFields();
         allAlertsPage.clickSaveNote();
@@ -1481,6 +1490,7 @@ public class GroupWorkStepDefs {
         simpleSupport.setAllCases(list);
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.fillAllCasesFields(simpleSupport.getAllCases(), list);
+        allCasesPage.selectCasesCreatedBetweenFromToday();
         allCasesPage.clickSearch();
     }
 
@@ -1620,6 +1630,7 @@ public class GroupWorkStepDefs {
     @Then("I validate that linked Customer is displayed in Customers Tab on Alert Details Page")
     public void iValidateThatLinkedCustomerIsDisplayedInCustomersTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.navigateToSpecifiedTabInSubjectsTab("Customers");
         assertThat(alertDetailsManualPage.isLinkedCustomerPresent()).isTrue();
     }
 
@@ -1627,6 +1638,7 @@ public class GroupWorkStepDefs {
     @Then("I validate that linked Customer is not displayed in Customers Tab on Alert Details Page")
     public void iValidateThatLinkedCustomerIsNotDisplayedInCustomersTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.navigateToSpecifiedTabInSubjectsTab("Customers");
         assertThat(alertDetailsManualPage.isLinkedCustomerPresent()).isFalse();
     }
 
@@ -2063,11 +2075,10 @@ public class GroupWorkStepDefs {
         }
     }
 
-    @Then("I assert that removed document is not present on Alert Details Page if {string} is false")
-    public void iAssertThatRemovedDocumentIsNotPresentOnAlertDetailsPage(String isDocumentAttach) {
-        if (isDocumentAttach.equalsIgnoreCase("false")) {
-            iAssertThatRememberedDocumentIsPresentOnAlertDetailsPage();
-        }
+    @Then("I assert that removed document is not present on Alert Details Page")
+    public void iAssertThatRemovedDocumentIsNotPresentOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isRememberedDocumentPresentOnAlertPage()).isFalse();
     }
 
     @When("^I assign case to user \"(.*)\" \\(mass action\\) with reason \"(.*)\" on All Cases Page$")
@@ -2492,6 +2503,35 @@ public class GroupWorkStepDefs {
                 .that(linkTransactionAuditEntryFound).isTrue();
     }
 
+    @Then("^I verify remembered Transactions tab and Unlink Transaction audit entry on current alert$")
+    public void iVerifyRememberedTransactionsTabAndUnlinkTransactionAuditEntryOnCurrentAlert() {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        String transactionId = scenarioDataContainer.getValue("transactionId");
+        assertWithMessage("No transaction ID was stored for current alert unlink verification")
+                .that(transactionId).isNotNull();
+        assertWithMessage("Stored transaction ID for current alert unlink verification was empty")
+                .that(transactionId.trim()).isNotEmpty();
+
+        MainMenuPage.initMainMenuPage().goToMainMenuSection();
+        MainMenuPage.initMainMenuPage().goToPage("Group Work->All Alerts");
+        new Utils().filterResultsByColumnAndValue("Alert Identifier", scenarioDataContainer.getValue("alertId"));
+        iSelectTheFirstAvailableAlertOnAllAlertsPage();
+        iNavigateToTabOnAlertDetailsPage("Entities");
+        iNavigateToTabInEntitiesTabOnAlertDetailsPage("Transactions");
+        assertWithMessage("Unlinked transaction is still present on Alert Details Page: " + transactionId)
+                .that(AlertDetailsManualPage.initAlertDetailsManualPage().isRememberedTransactionPresent()).isFalse();
+        new AlertStepDefs().iClickOnAuditButtonOnAlertDetailsPage();
+        iStoreAllEntriesFromAuditLogsTabOnAmlAlertAuditLogPage();
+        String alertId = scenarioDataContainer.getValue("alertId");
+        boolean unlinkTransactionAuditEntryFound = alertDetailsManualPage.getStoredAlertAuditLogEntries().stream()
+                .anyMatch(auditLogEntry -> auditLogEntry.values().stream()
+                        .filter(Objects::nonNull)
+                        .map(String::toLowerCase)
+                        .anyMatch(value -> value.contains("unlink transaction") && value.contains(alertId.toLowerCase())));
+        assertWithMessage("Unlink Transaction audit entry was not present for current alert: " + alertId)
+                .that(unlinkTransactionAuditEntryFound).isTrue();
+    }
+
     @When("I link first available Customer to selected alerts using All Alerts mass action")
     public void iLinkFirstAvailableCustomerToSelectedAlertsUsingAllAlertsMassAction() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -2552,6 +2592,35 @@ public class GroupWorkStepDefs {
                         .anyMatch(value -> value.contains("link customer") && value.contains(alertId.toLowerCase())));
         assertWithMessage("Link Customer audit entry was not present for current alert: " + alertId)
                 .that(linkCustomerAuditEntryFound).isTrue();
+    }
+
+    @Then("^I verify remembered Customers tab and Unlink Customer audit entry on current alert$")
+    public void iVerifyRememberedCustomersTabAndUnlinkCustomerAuditEntryOnCurrentAlert() {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        String customerName = scenarioDataContainer.getValue("customerName");
+        assertWithMessage("No customer name was stored for current alert unlink verification")
+                .that(customerName).isNotNull();
+        assertWithMessage("Stored customer name for current alert unlink verification was empty")
+                .that(customerName.trim()).isNotEmpty();
+
+        MainMenuPage.initMainMenuPage().goToMainMenuSection();
+        MainMenuPage.initMainMenuPage().goToPage("Group Work->All Alerts");
+        String alertId = scenarioDataContainer.getValue("alertId");
+        new Utils().filterResultsByColumnAndValue("Alert Identifier", alertId);
+        iSelectTheFirstAvailableAlertOnAllAlertsPage();
+        iNavigateToTabOnAlertDetailsPage("Subjects");
+        iNavigateToTabInSubjectsTabOnAlertDetailsPage("Customers");
+        assertWithMessage("Unlinked customer is still present on Alert Details Page: " + customerName)
+                .that(AlertDetailsManualPage.initAlertDetailsManualPage().isLinkedCustomerPresent()).isFalse();
+        new AlertStepDefs().iClickOnAuditButtonOnAlertDetailsPage();
+        iStoreAllEntriesFromAuditLogsTabOnAmlAlertAuditLogPage();
+        boolean unlinkCustomerAuditEntryFound = alertDetailsManualPage.getStoredAlertAuditLogEntries().stream()
+                .anyMatch(auditLogEntry -> auditLogEntry.values().stream()
+                        .filter(Objects::nonNull)
+                        .map(String::toLowerCase)
+                        .anyMatch(value -> value.contains("unlink customer") && value.contains(alertId.toLowerCase())));
+        assertWithMessage("Unlink Customer audit entry was not present for current alert: " + alertId)
+                .that(unlinkCustomerAuditEntryFound).isTrue();
     }
 
     @Then("I verify remembered Note and Add Note audit entry on each selected alert")
@@ -4120,10 +4189,59 @@ public class GroupWorkStepDefs {
         allCasesPage.selectMultipleNonLockedCaseCheckboxes(noOfCases, status);
     }
 
+    @When("^I Select \"(.*)\" remembered non locked cases with status \"(.*)\" on All Cases Page$")
+    public void iSelectRememberedNonLockedCasesWithStatusOnAllCasesPage(String noOfCases, String status) {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> rememberedCaseIds = scenarioDataContainer.getList("rememberedManualCaseIds");
+        int numberOfCases = Integer.parseInt(noOfCases);
+        if (rememberedCaseIds == null || rememberedCaseIds.isEmpty()) {
+            throw new AssertionError("No remembered manual case IDs found. Please create and remember cases first.");
+        }
+        if (rememberedCaseIds.size() < numberOfCases) {
+            throw new AssertionError("Remembered manual case IDs are fewer than requested. Required: "
+                    + numberOfCases + ", but found: " + rememberedCaseIds.size());
+        }
+        List<String> caseNames = new ArrayList<>();
+        List<String> selectedCaseIds = new ArrayList<>();
+        scenarioDataContainer.putList("rtmCaseNames", caseNames);
+        scenarioDataContainer.putList("rtmCaseIds", selectedCaseIds);
+        for (int i = 0; i < numberOfCases; i++) {
+            String caseId = rememberedCaseIds.get(i);
+            allCasesPage.clickClearButton();
+            allCasesPage.fillCaseIdField(caseId);
+            allCasesPage.clickSearch();
+            caseNames.add(allCasesPage.selectNonLockedCaseCheckboxByCaseIdWithStatus(caseId, status));
+            selectedCaseIds.add(caseId);
+        }
+    }
+
     @When("I click on Assign mass action on All Cases Page")
     public void iClickOnAssignMassActionOnAllCasesPage() throws InterruptedException {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.clickAssignIcon();
+    }
+
+    @When("I select multiple cases for mass action on All Cases Page")
+    public void iSelectMultipleCasesForMassActionOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        List<String> caseIds = scenarioDataContainer.getList("rtmCaseIds");
+        if (caseIds == null || caseIds.isEmpty()) {
+            caseIds = scenarioDataContainer.getList("rememberedManualCaseIds");
+            if (caseIds != null && !caseIds.isEmpty()) {
+                scenarioDataContainer.putList("rtmCaseIds", caseIds);
+            }
+        }
+        if (caseIds == null) {
+            throw new AssertionError("No case IDs were stored for mass action selection");
+        }
+        if (caseIds.isEmpty()) {
+            throw new AssertionError("No case IDs were stored for mass action selection");
+        }
+        for (String caseId : caseIds) {
+            allCasesPage.selectCaseCheckboxByCaseId(caseId);
+        }
     }
 
     @Then("I verify action {string} is visible on Reason and Comment Page")
@@ -4135,19 +4253,20 @@ public class GroupWorkStepDefs {
     @Then("I verify selected cases are assigned to remembered EIM user on All Cases Page")
     public void iVerifySelectedCasesAreAssignedToRememberedEimUserOnAllCasesPage() {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
-        List<String> caseNames = scenarioDataContainer.getList("rtmCaseNames");
+        List<String> caseIds = scenarioDataContainer.getList("rtmCaseIds");
         String assignedUser = scenarioDataContainer.getValue("assignedUser");
-        assertWithMessage("No case names were stored for mass action verification").that(caseNames).isNotEmpty();
+        assertWithMessage("No case IDs were stored for mass action verification").that(caseIds).isNotEmpty();
         assertWithMessage("No assigned user was stored for mass action verification").that(assignedUser).isNotEmpty();
-
-        allCasesPage = AllCasesPage.initAllCasesPage();
-        Utils utils = new Utils();
-        for (String caseName : caseNames) {
-            allCasesPage.clickClearButton();
-            utils.filterCaseResultsByColumnAndValue("Case Name", caseName);
-            assertWithMessage("Case " + caseName + " was not assigned to remembered user: " + assignedUser)
-                    .that(allCasesPage.isCaseAssignedToUser(caseName, assignedUser))
+        MainMenuPage.initMainMenuPage().goToMainMenuSection();
+        MainMenuPage.initMainMenuPage().goToPage("Group Work->All Cases");
+        for (String caseId : caseIds) {
+            allCasesPage = AllCasesPage.initAllCasesPage();
+            allCasesPage.searchCaseByIdForAssignmentVerification(caseId);
+            assertWithMessage("Case " + caseId + " was not assigned to remembered user: " + assignedUser)
+                    .that(allCasesPage.isCaseAssignedToUserInSearchResults(caseId, assignedUser))
                     .isTrue();
+            MainMenuPage.initMainMenuPage().goToMainMenuSection();
+            MainMenuPage.initMainMenuPage().goToPage("Group Work->All Cases");
         }
     }
 
@@ -4263,6 +4382,34 @@ public class GroupWorkStepDefs {
         iVerifyRememberedCustomersTabAndLinkCustomerAuditEntryOnCurrentCaseWithAction("Link Customer to Case");
     }
 
+    @Then("^I verify remembered Customers tab and Unlink Customer audit entry on current case with action \"(.*)\"$")
+    public void iVerifyRememberedCustomersTabAndUnlinkCustomerAuditEntryOnCurrentCaseWithAction(String expectedAction) {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        String caseId = scenarioDataContainer.getValue("caseId");
+        String customerName = scenarioDataContainer.getValue("customerName");
+        assertWithMessage("No case ID was stored for current case verification").that(caseId).isNotEmpty();
+        assertWithMessage("No customer name was stored for case unlink verification").that(customerName).isNotEmpty();
+
+        MainMenuPage.initMainMenuPage().goToMainMenuSection();
+        MainMenuPage.initMainMenuPage().goToPage("Group Work->All Cases");
+        iSearchForStoredCaseIdOnAllCasesPage();
+        iSelectTheFirstAvailableCaseOnAllCasesPage();
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.navigateToSpecifiedTabInSubjectsTab("Customers");
+        assertWithMessage("Unlinked customer was still present on Case Details Page: " + customerName)
+                .that(caseDetailsPage.isRememberedCustomerPresent())
+                .isFalse();
+        caseDetailsPage.clickAuditButton();
+        String latestAction = caseDetailsPage.getLatestCaseAuditAction();
+        assertWithMessage("Latest audit action '" + latestAction + "' did not contain expected value '" + expectedAction
+                + "' for current case: " + caseId)
+                .that(latestAction).isNotNull();
+        assertWithMessage("Latest audit action '" + latestAction + "' did not contain expected value '" + expectedAction
+                + "' for current case: " + caseId)
+                .that(latestAction.toLowerCase())
+                .contains(expectedAction.toLowerCase());
+    }
+
     @Then("^I verify remembered Transactions tab and Link Transaction audit entry on each selected case$")
     public void iVerifyRememberedTransactionsTabAndLinkTransactionAuditEntryOnEachSelectedCase() {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
@@ -4333,6 +4480,35 @@ public class GroupWorkStepDefs {
     @Then("^I verify remembered Transactions tab and Link Transaction audit entry on current case$")
     public void iVerifyRememberedTransactionsTabAndLinkTransactionAuditEntryOnCurrentCase() {
         iVerifyRememberedTransactionsTabAndLinkTransactionAuditEntryOnCurrentCaseWithAction("Link Transaction");
+    }
+
+    @Then("^I verify remembered Transactions tab and Unlink Transaction audit entry on current case with action \"(.*)\"$")
+    public void iVerifyRememberedTransactionsTabAndUnlinkTransactionAuditEntryOnCurrentCaseWithAction(
+            String expectedAction) {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        String caseId = scenarioDataContainer.getValue("caseId");
+        String transactionId = scenarioDataContainer.getValue("transactionId");
+        assertWithMessage("No case ID was stored for current case verification").that(caseId).isNotEmpty();
+        assertWithMessage("No transaction ID was stored for case unlink verification").that(transactionId).isNotEmpty();
+
+        MainMenuPage.initMainMenuPage().goToMainMenuSection();
+        MainMenuPage.initMainMenuPage().goToPage("Group Work->All Cases");
+        iSearchForStoredCaseIdOnAllCasesPage();
+        iSelectTheFirstAvailableCaseOnAllCasesPage();
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        iNavigateToTabInEntitiesTabOnCaseDetailsPage("Transactions");
+        assertWithMessage("Unlinked transaction was still present on Case Details Page: " + transactionId)
+                .that(caseDetailsPage.isRememberedTransactionPresent())
+                .isFalse();
+        caseDetailsPage.clickAuditButton();
+        String latestAction = caseDetailsPage.getLatestCaseAuditAction();
+        assertWithMessage("Latest audit action '" + latestAction + "' did not contain expected value '" + expectedAction
+                + "' for current case: " + caseId)
+                .that(latestAction).isNotNull();
+        assertWithMessage("Latest audit action '" + latestAction + "' did not contain expected value '" + expectedAction
+                + "' for current case: " + caseId)
+                .that(latestAction.toLowerCase())
+                .contains(expectedAction.toLowerCase());
     }
 
     @When("I click on Closed mass action")

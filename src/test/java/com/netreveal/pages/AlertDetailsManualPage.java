@@ -1964,8 +1964,24 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void getFirstAvailableCustomerName() {
-        String firstCustomerName = firstAvailableToSelectCustomer.getText();
-        String customerName = firstCustomerName.substring(7);
+        waits.waitForElementVisibility(firstAvailableToSelectCustomer);
+        String customerName = "";
+
+        By firstCustomerNameInLinkResultsBy = By.xpath(
+                "((//td[contains(@class,'SELECT_CUSTOMER')]/a)[1]/ancestor::tr[1]//td[contains(@class,'CUSTOMER_NAME')])[1]");
+        List<WebElement> customerNameCells = driver.findElements(firstCustomerNameInLinkResultsBy);
+        if (!customerNameCells.isEmpty()) {
+            customerName = customerNameCells.get(0).getText().trim();
+        }
+
+        if (customerName.isEmpty()) {
+            customerName = firstAvailableToSelectCustomer.getText()
+                    .replaceFirst("(?i)^select\\s*", "")
+                    .trim();
+        }
+        if (customerName.isEmpty()) {
+            throw new IllegalStateException("Unable to capture customer name from link customer results.");
+        }
         scenarioDataContainer.putValue("customerName", customerName);
     }
 

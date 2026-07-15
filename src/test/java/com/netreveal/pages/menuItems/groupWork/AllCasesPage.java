@@ -4,6 +4,7 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.pages.AllCases;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.NotFoundException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -317,7 +318,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public void selectFirstAvailableCase() {
-        waits.waitForElementToBeClickableAndClick(firstAvailableCaseName);
+        String path = "(//td[contains(@class,'CASE_NAME')][not(preceding-sibling::"
+                + "td[contains(@class,'ROW_LOCK')]/img)]/a)[1]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
     public void waitForFirstCaseToBeUnlocked() {
@@ -567,6 +570,63 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         return utils.isElementPresent(By.xpath(path));
     }
 
+    public void searchCaseByIdForAssignmentVerification(String caseId) {
+        waits.waitForProcessingToFinish(processingTable);
+        if (utils.isElementPresent(clearButton)) {
+            waits.waitForElementToBeClickableAndClick(clearButton);
+            waits.waitForProcessingToFinish(processingTable);
+        }
+        waits.waitForElementVisibility(caseIdField);
+        caseIdField.clear();
+        caseIdField.sendKeys(caseId);
+        clickSearch();
+    }
+
+    public boolean isCaseAssignedToUserInSearchResults(String caseId, String user) {
+        String rowXpath = "//tr[.//td[contains(@class,'CASE_IDENTIFIER')]//*[normalize-space()="
+                + xpathLiteral(caseId) + "]]";
+        String assignedToXpath = rowXpath + "//td[contains(@class,'ASSIGNED_TO')]"
+                + "[contains(normalize-space(.), " + xpathLiteral(user) + ")]";
+        waits.waitForProcessingToFinish(processingTable);
+        return utils.isElementPresent(By.xpath(assignedToXpath));
+    }
+
+    private String xpathLiteral(String value) {
+        if (!value.contains("'")) {
+            return "'" + value + "'";
+        }
+        if (!value.contains("\"")) {
+            return "\"" + value + "\"";
+        }
+        return "concat('" + value.replace("'", "', \"'\", '") + "')";
+    }
+
+    public void openCaseByCaseName(String caseName) {
+        utils.waitForTableProcessingToFinish();
+        String exactMatchPath = "//tr[.//td[contains(@class,'CASE_NAME') and normalize-space()='" + caseName + "']]"
+                + "//td[contains(@class,'CASE_NAME')]/a";
+        if (utils.isElementPresent(By.xpath(exactMatchPath))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(exactMatchPath));
+            return;
+        }
+        String containsMatchPath = "(//tr[.//td[contains(@class,'CASE_NAME') and contains(normalize-space(),'" + caseName + "')]]"
+                + "//td[contains(@class,'CASE_NAME')]/a)[1]";
+        if (!utils.isElementPresent(By.xpath(containsMatchPath))) {
+            throw new AssertionError("No case row found for case name: " + caseName);
+        }
+        waits.waitForElementToBeClickableAndClick(By.xpath(containsMatchPath));
+    }
+
+    public void openCaseByCaseId(String caseId) {
+        utils.waitForTableProcessingToFinish();
+        String path = "//tr[.//td[contains(@class,'CASE_IDENTIFIER') and normalize-space()='" + caseId + "']]"
+                + "//td[contains(@class,'CASE_NAME')]/a";
+        if (!utils.isElementPresent(By.xpath(path))) {
+            throw new AssertionError("No case row found for case ID: " + caseId);
+        }
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
     public void clickLinkCaseToCurrentCaseIcon() {
         waits.waitForElementToBeClickableAndClick(linkCaseToCurrentCaseButton);
     }
@@ -688,6 +748,42 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
             caseNames.add(caseName);
         }
         System.out.println("rtmCaseNames content: " + scenarioDataContainer.getList("rtmCaseNames"));
+    }
+
+    public String selectNonLockedCaseCheckboxByCaseIdWithStatus(String caseId, String status) {
+        utils.waitForTableProcessingToFinish();
+        String rowXpath = "//tr[.//td[contains(@class,'CASE_IDENTIFIER') and normalize-space()='" + caseId + "']"
+                + " and .//td[contains(@class,'STATUS') and normalize-space()='" + status + "']"
+                + " and .//td[contains(@class,'ROW_LOCK') and not(img)]]";
+        if (!utils.isElementPresent(By.xpath(rowXpath))) {
+            throw new AssertionError("Case with ID '" + caseId + "' is not available as non locked in status '" + status + "'");
+        }
+        String checkboxXpath = rowXpath + "/td[contains(@class,'CASE_NAME')]/preceding-sibling::td[input[@type='checkbox']]";
+        String caseNameXpath = rowXpath + "/td[contains(@class,'CASE_NAME')]/a";
+        waits.waitForElementToBeClickableAndClick(By.xpath(checkboxXpath));
+        return driver.findElement(By.xpath(caseNameXpath)).getText().trim();
+    }
+
+    public void selectCaseCheckboxByCaseId(String caseId) {
+        utils.waitForTableProcessingToFinish();
+        String normalizedCaseId = caseId == null ? "" : caseId.trim();
+        String rowXpath = "//tr[.//td[contains(@class,'CASE_IDENTIFIER') and normalize-space(.)="
+                + xpathLiteral(normalizedCaseId) + "]]";
+        if (!utils.isElementPresent(By.xpath(rowXpath))) {
+            throw new AssertionError("No case row found for case ID: " + normalizedCaseId);
+        }
+        String checkboxInputXpath = rowXpath
+                + "/td[contains(@class,'CASE_NAME')]/preceding-sibling::td//input[@type='checkbox']";
+        String checkboxLabelXpath = rowXpath
+                + "/td[contains(@class,'CASE_NAME')]/preceding-sibling::td//label";
+        waits.waitForElementVisibility(By.xpath(checkboxInputXpath), 10);
+        WebElement checkbox = driver.findElement(By.xpath(checkboxInputXpath));
+        if (!checkbox.isSelected()) {
+            WebElement checkboxLabel = driver.findElement(By.xpath(checkboxLabelXpath));
+            JavascriptExecutor executor = (JavascriptExecutor) driver;
+            executor.executeScript("arguments[0].scrollIntoView(true);", checkboxLabel);
+            waits.waitForElementToBeClickableAndClick(checkboxLabel);
+        }
     }
 
     public void iClickOnClosedMassAction() {

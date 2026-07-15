@@ -9,19 +9,26 @@ Feature: Verify single action workflow for EIM alert
   @Outline_EIMSingleA
   Scenario Outline: Scenario Outline: <Jira Id> Verify EIM B2BC RTM Alert | Assign To Me (Single Action)
     Given I log into NetReveal as "test_b2bc_aml_m_01"
+    And I create a manual alert for RTM if "<isAlertCreationReqd>"
+      | field             | value              |
+      | Type/Sub-Type     | <typeSubType>      |
+      | Description       | Manual Alert       |
+      | Organization Unit | <organizationUnit> |
+      | Score             | 100                |
+      | Alert Reason      | TM Alert created   |
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
       | field             | value              |
-      | Date From         | 01/02/2014         |
+      | Date From         | 01/07/2026         |
       | Type/Sub-Type     | <typeSubType>      |
       | Organization Unit | <organizationUnit> |
-      | Alert Source      | SM                 |
     And I filter the results by "Status" column with "<fromStatus>" value
     Then I assign first not locked alert to me using hyperlink on All Alerts Page
     Examples:
-      | Jira Id    | fromStatus | typeSubType                    | organizationUnit |
-      | VSAML-4740 | Ready      | AML - Suspicious Activity B2BC | B2BC             |
+    And I create a manual alert for RTM if "<isAlertCreationReqd>"
+      | Jira Id    | fromStatus | typeSubType                    | organizationUnit | isAlertCreationReqd |
+      | VSAML-4740 | Ready      | AML - Suspicious Activity B2BC | B2BC             | true                |
 
   @Outline_EIMSingleK
   Scenario Outline: <Jira Id> Verify user can assign AML B2BC alert from Key Actions using wildcard user search
@@ -32,7 +39,7 @@ Feature: Verify single action workflow for EIM alert
       | Description       | Manual Alert       |
       | Organization Unit | <organizationUnit> |
       | Score             | 100                |
-      | Due Date          | default            |
+      | Alert Reason      | TM Alert created   |
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
@@ -61,7 +68,7 @@ Feature: Verify single action workflow for EIM alert
       | Description       | Manual Alert       |
       | Organization Unit | <organizationUnit> |
       | Score             | 100                |
-      | Due Date          | default            |
+      | Alert Reason      | TM Alert created   |
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
@@ -89,7 +96,7 @@ Feature: Verify single action workflow for EIM alert
       | Description       | Manual Alert       |
       | Organization Unit | <organizationUnit> |
       | Score             | 100                |
-      | Due Date          | default            |
+      | Alert Reason      | TM Alert created   |
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
@@ -101,8 +108,9 @@ Feature: Verify single action workflow for EIM alert
     And I filter the results by "Status" column with "<fromStatus>" value
     And I select the first available alert on All Alerts Page
     And I Navigate to content tab and then to attached files subtab on Alert Details Page
+    And I attach document on Alert Details Page
     And I delete first attached document using trash icon on Alert Details Page
-    Then I assert that removed document is not present on Alert Details Page if "<documentAttached>" is false
+    Then I assert that removed document is not present on Alert Details Page
 
     Examples:
       | Jira Id    | user               | fromStatus | typeSubType                    | organizationUnit | isAlertCreationReqd | documentAttached |
@@ -117,7 +125,7 @@ Feature: Verify single action workflow for EIM alert
       | Description       | Manual Alert       |
       | Organization Unit | <organizationUnit> |
       | Score             | 100                |
-      | Due Date          | default            |
+      | Alert Reason      | TM Alert created   |
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
@@ -145,7 +153,7 @@ Feature: Verify single action workflow for EIM alert
       | Description       | Manual Alert       |
       | Organization Unit | <organizationUnit> |
       | Score             | 100                |
-      | Due Date          | default            |
+      | Alert Reason      | TM Alert created   |
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
@@ -175,7 +183,7 @@ Feature: Verify single action workflow for EIM alert
       | Description       | Manual Alert       |
       | Organization Unit | <organizationUnit> |
       | Score             | 100                |
-      | Due Date          | default            |
+      | Alert Reason      | TM Alert created   |
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
@@ -208,7 +216,7 @@ Feature: Verify single action workflow for EIM alert
       | Description       | Manual Alert       |
       | Organization Unit | <organizationUnit> |
       | Score             | 100                |
-      | Due Date          | default            |
+      | Alert Reason      | TM Alert created   |
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
@@ -267,7 +275,7 @@ Feature: Verify single action workflow for EIM alert
       | Description       | Manual Alert       |
       | Organization Unit | <organizationUnit> |
       | Score             | 100                |
-      | Due Date          | default            |
+      | Alert Reason      | TM Alert created   |
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
@@ -297,7 +305,7 @@ Feature: Verify single action workflow for EIM alert
       | Description       | Manual Alert       |
       | Organization Unit | <organizationUnit> |
       | Score             | 100                |
-      | Due Date          | default            |
+      | Alert Reason      | TM Alert created   |
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts for RTM Alerts:
@@ -313,6 +321,8 @@ Feature: Verify single action workflow for EIM alert
     And I click save on Alert Details Page
     Then I see warning containing message: "<validationWarning>"
     And I see warning containing message: "<mandatoryWarning>"
+    And I navigate to "Content" tab on Alert Details Page
+    And I navigate to "Notes" Tab in Content Tab on Alert Details Page
     When I add a note on Alert Details Page
     Then I assert that new Note is created on Alert Details Page
 

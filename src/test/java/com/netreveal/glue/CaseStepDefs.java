@@ -20,6 +20,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.testng.asserts.SoftAssert;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -97,8 +98,7 @@ public class CaseStepDefs {
         caseDetailsPage.getAlternativeCaseIdFromMainContent();
     }
 
-    @Then("^I check if Case has appropriate Alert with correct status \"(.*)\" in Current Alerts tab on Case Details "
-            + "Page$")
+    @Then("^I check if Case has appropriate Alert with correct status \"(.*)\" in Current Alerts tab on Case Details " + "Page$")
     public void iCheckIfCaseHasAppropriateAlertWithCorrectStatusInCurrentAlertsTabOnCaseDetailsPage(String status) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isAppropriateLinkedAlertStatusPresent(status)).isTrue();
@@ -155,8 +155,7 @@ public class CaseStepDefs {
         caseDetailsPage.searchAlertInStatusUsingSubsearcher(status);
     }
 
-    @When("^I select first alert and choose icon link Alert to current Case \\(Mass Action\\) in Related Alerts tab "
-            + "on Case Detail Page$")
+    @When("^I select first alert and choose icon link Alert to current Case \\(Mass Action\\) in Related Alerts tab " + "on Case Detail Page$")
     public void iSelectFirstAlertAndChooseIconLinkAlertToCurrentCaseMassActionInRelatedAlertsTabOnCaseDetailPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.selectFirstCheckbox();
@@ -297,8 +296,7 @@ public class CaseStepDefs {
     }
 
     @When("^I link (\\d+) Transactions To current Case in Transactions tab on Case Details Page using transaction date$")
-    public void iLinkTransactionsToCurrentCaseInTransactionsTabOnCaseDetailsPageUsingTransactionDate(
-            int transactionCount, DataTable dataTable) {
+    public void iLinkTransactionsToCurrentCaseInTransactionsTabOnCaseDetailsPageUsingTransactionDate(int transactionCount, DataTable dataTable) {
         String transactionDateBetween = "";
         List<Map<String, String>> rows = dataTable.asMaps(String.class, String.class);
         for (Map<String, String> row : rows) {
@@ -311,8 +309,7 @@ public class CaseStepDefs {
             }
         }
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.linkTransactionsToCurrentCaseUsingWildcardAndDate("%TXN%", transactionDateBetween,
-                transactionCount);
+        caseDetailsPage.linkTransactionsToCurrentCaseUsingWildcardAndDate("%TXN%", transactionDateBetween, transactionCount);
     }
 
     @When("^I link Account To current Case in Accounts tab on Case Details Page$")
@@ -655,8 +652,7 @@ public class CaseStepDefs {
     @Then("I assert that relationship type is changed on Case Details Page")
     public void iAssertThatRelationshipTypeIsChangedOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertWithMessage("Check logs for more info.")
-                .that(caseDetailsPage.isRelationshipTypeChanged()).isTrue();
+        assertWithMessage("Check logs for more info.").that(caseDetailsPage.isRelationshipTypeChanged()).isTrue();
     }
 
     @When("^I send Notification to \"(.*)\" on Case Details Page$")
@@ -858,10 +854,8 @@ public class CaseStepDefs {
         caseAuditLogPage.searchTodayDateFromDateFromField();
     }
 
-    @Then("I assert that there is Audit Logs entry that contains following columns values "
-            + "on Case Details Page:")
-    public void iAssertThatThereIsAuditLogsEntryThatContainsFollowingColumnValuesOnCaseDetailsPage(
-            DataTable dataTable) {
+    @Then("I assert that there is Audit Logs entry that contains following columns values " + "on Case Details Page:")
+    public void iAssertThatThereIsAuditLogsEntryThatContainsFollowingColumnValuesOnCaseDetailsPage(DataTable dataTable) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         List<Map<String, String>> auditLogRowToFind = dataTable.asMaps(String.class, String.class);
         assertThat(caseDetailsPage.doesAuditLogsContainEntryWithSuchColumnsValues(auditLogRowToFind)).isTrue();
@@ -873,8 +867,7 @@ public class CaseStepDefs {
         caseDetailsPage.storeCaseAuditLogEntries();
     }
 
-    @When("I fill DateFrom filter field with datetime from 2 minutes before "
-            + "to gather newest log entry on Case Details Page")
+    @When("I fill DateFrom filter field with datetime from 2 minutes before " + "to gather newest log entry on Case Details Page")
     public void iFillDateFromFilterFieldWithDatetimeFromMinBeforeToGatherNewestLogEntryOnAlertAuditLogPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.fillDateFromFilterFieldWithCurrentDatetimeWithMinutesSubtracted(-2);
@@ -902,8 +895,7 @@ public class CaseStepDefs {
         testDataHandler.removeFileFromLocalDirectory(Config.getTestDataAcquisitionFolderPath(), fileName);
     }
 
-    @Then("I edit and save Case Name, Description, Risk, OrgUnit and Alternative Identifier "
-            + "on the Case Details Page with following data:")
+    @Then("I edit and save Case Name, Description, Risk, OrgUnit and Alternative Identifier " + "on the Case Details Page with following data:")
     public void iEditAndSaveCaseNameDescRiskOrgUnitAndAltIdOnTheCaseDetailsPageWithData(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
@@ -921,7 +913,7 @@ public class CaseStepDefs {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.editRecordIsPresent()).isTrue();
     }
-    
+
     @When("^I create a manual case for RTM if \"(.*)\"$")
     public void iCreateManualCaseForRTM(String isCaseCreationReqd, DataTable dataTable) {
         if (Boolean.parseBoolean(isCaseCreationReqd)) {
@@ -943,6 +935,27 @@ public class CaseStepDefs {
         }
     }
 
+    @When("^I create a manual case for RTM, remember it and open it from All Cases Page if \"(.*)\"$")
+    public void iCreateManualCaseForRtmRememberItAndOpenItFromAllCasesPageIf(String isCaseCreationReqd, DataTable dataTable) {
+        if (Boolean.parseBoolean(isCaseCreationReqd)) {
+            iCreateManualCaseForRtmAndRememberItForFurtherStepsIf("true", dataTable);
+            iOpenRememberedManuallyCreatedCaseFromAllCasesPage();
+        }
+    }
+
+    @When("^I create \"(.*)\" manual cases for RTM, remember them and open each from All Cases Page if \"(.*)\"$")
+    public void iCreateManualCasesForRtmRememberThemAndOpenEachFromAllCasesPageIf(String noOfCases, String isCaseCreationReqd, DataTable dataTable) {
+        if (Boolean.parseBoolean(isCaseCreationReqd)) {
+            List<String> createdCaseIds = new ArrayList<>();
+            int caseCount = Integer.parseInt(noOfCases);
+            for (int i = 0; i < caseCount; i++) {
+                iCreateManualCaseForRtmAndRememberItForFurtherStepsIf("true", dataTable);
+                createdCaseIds.add(scenarioDataContainer.getValue("caseId"));
+            }
+            scenarioDataContainer.putList("rememberedManualCaseIds", createdCaseIds);
+        }
+    }
+
     @When("^I create a manual case for RTM and remember it for further steps if \"(.*)\"$")
     public void iCreateManualCaseForRtmAndRememberItForFurtherStepsIf(String isCaseCreationReqd, DataTable dataTable) {
         if (Boolean.parseBoolean(isCaseCreationReqd)) {
@@ -954,6 +967,11 @@ public class CaseStepDefs {
 
     @When("I open remembered manually created Case from All Cases Page")
     public void iOpenRememberedManuallyCreatedCaseFromAllCasesPage() {
+        openCaseFromAllCasesById(scenarioDataContainer.getValue("caseId"));
+    }
+
+    private void openCaseFromAllCasesById(String caseId) {
+        scenarioDataContainer.putValue("caseId", caseId);
         MainMenuPage mainMenuPage = MainMenuPage.initMainMenuPage();
         mainMenuPage.goToMainMenuSection();
         mainMenuPage.goToPage("Group Work->All Cases");
@@ -1081,12 +1099,9 @@ public class CaseStepDefs {
         String actualLower = actualValue.toLowerCase();
         String expectedLower = expectedValue.toLowerCase();
 
-        assertWithMessage("Expected Action value is missing in audit verification datatable")
-                .that(expectedLower)
-                .isNotEmpty();
+        assertWithMessage("Expected Action value is missing in audit verification datatable").that(expectedLower).isNotEmpty();
 
-        if (expectedLower.contains("add document") || expectedLower.contains("attach document")
-                || expectedLower.contains("attaching document")) {
+        if (expectedLower.contains("add document") || expectedLower.contains("attach document") || expectedLower.contains("attaching document")) {
             assertThat(actualLower).contains("add document");
         } else {
             assertThat(actualLower).contains(expectedLower);

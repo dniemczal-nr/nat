@@ -1268,7 +1268,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void assignFirstNotLockedAlertToMeUsingHyperlink() {
-        resetResultView();
+        //resetResultView();
         waits.waitForProcessingToFinish(processingTable);
         boolean found = false;
         while (!found) {
@@ -1367,8 +1367,50 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         WebElement alertcbx = driver.findElement(By.xpath(xPath));
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].scrollIntoView(true);", alertcbx);
+        WebElement checkboxInput = alertcbx;
+        if (!"input".equalsIgnoreCase(alertcbx.getTagName())
+                || !"checkbox".equalsIgnoreCase(alertcbx.getAttribute("type"))) {
+            String forAttribute = alertcbx.getAttribute("for");
+            if (forAttribute != null && !forAttribute.trim().isEmpty() && utils.isElementPresent(By.id(forAttribute))) {
+                checkboxInput = driver.findElement(By.id(forAttribute));
+            } else {
+                checkboxInput = alertcbx.findElement(By.xpath(
+                        "./ancestor::tr[1]//td[contains(@class,\"check\")]//input[@type='checkbox']"));
+            }
+        }
+        if (checkboxInput.isSelected()) {
+            return;
+        }
         waits.waitForElementVisibility(alertcbx);
         waits.waitForElementToBeClickableAndClick(alertcbx);
+    }
+
+    public void selectSpecificAlertIdCheckboxes(List<String> alertIds) {
+        if (alertIds == null || alertIds.isEmpty()) {
+            return;
+        }
+        for (String alertId : alertIds) {
+            selectSpecificAlertIdCheckboxes("//td[contains(@class,\"ALERT_IDENTIFIER\")]/a"
+                    + "[normalize-space()=\"" + alertId + "\" or contains(normalize-space(),\"" + alertId + "\")]"
+                    + "/ancestor::tr[1]//td[contains(@class,\"check\")]//label");
+        }
+    }
+
+    private void goToFirstResultsPage() {
+        By previousEnabledPage = By.xpath("//a[contains(@id,'interactiveListTable_previous') and not(contains(@class,'disabled'))]");
+        By previousPage = By.xpath("//a[contains(@id,'interactiveListTable_previous')]");
+        while (utils.isElementPresent(previousEnabledPage)) {
+            waits.waitForElementToBeClickableAndClick(previousPage);
+            waits.waitForProcessingToFinish(processingTable);
+        }
+    }
+
+    private By getAlertRowByAlertId(String alertId) {
+        String alertIdLiteral = xpathLiteral(alertId);
+        String alertRow = "//tr[.//td[contains(concat(' ',normalize-space(@class),' '),' ALERT_IDENTIFIER ')]"
+                + "[.//a[normalize-space()=" + alertIdLiteral + "]"
+                + " or normalize-space()=" + alertIdLiteral + "]]";
+        return By.xpath(alertRow);
     }
 
     public void validateSpecificAlertIdStatus(String xPath) {
