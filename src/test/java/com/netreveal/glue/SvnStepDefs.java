@@ -15,6 +15,7 @@ public class SvnStepDefs {
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private Utils utils = new Utils();
+    private BatchApplicationLogTailer batchLogTailer = BatchApplicationLogTailer.getInstance();
     private String message;
 
     @When("I get Test Users xml file from SVN and put it locally")
@@ -60,6 +61,9 @@ public class SvnStepDefs {
 
     @When("^I prepare a unique WLM TF messages from SVN file \"(.*)\"$")
     public void iPrepareUniqueWlmTfMessagesFromSvn(String fileName) {
+        // Start tailing the batch application.log so that any SQL error produced while this message is
+        // sent/processed is captured; it is verified later in the 'confirm HIT ...' step.
+        batchLogTailer.startTailing(java.util.Collections.singletonList(fileName));
         // Step 1: Read XML from SVN
         String rawMessage = svnClient.getFileContentFromSvnRepository(
                 Config.getSvnRealTimeTestMessagesDirectory(), fileName
@@ -117,6 +121,9 @@ public class SvnStepDefs {
 
     @When("^I prepare an unique WLM TF messages from SVN file \"(.*)\"$")
     public void iPrepareAnUniqueWlmTfMessagesFromSvn(String fileName) {
+        // Start tailing the batch application.log so that any SQL error produced while this message is
+        // sent/processed is captured; it is verified later in the 'confirm HIT ...' step.
+        batchLogTailer.startTailing(java.util.Collections.singletonList(fileName));
         // Step 1: Read XML from SVN
         String rawMessage = svnClient.getFileContentFromSvnRepository(
                 Config.getSvnRealTimeTestMessagesDirectory(), fileName

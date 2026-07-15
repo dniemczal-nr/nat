@@ -46,6 +46,7 @@ public class RealtimeStepDefs {
     private String transactionId;
     private final TransactionWorklistPage transactionWorklistPage;
     private final List<String> responses = new ArrayList<>();
+    private final BatchApplicationLogTailer batchLogTailer = BatchApplicationLogTailer.getInstance();
 
     public RealtimeStepDefs(TransactionWorklistPage transactionWorklistPage) {
         this.transactionWorklistPage = transactionWorklistPage;
@@ -903,6 +904,10 @@ public class RealtimeStepDefs {
 
     @Then("^I confirm (HIT|NOHIT) for unique messages Id from stored responses in memory$")
     public void iConfirmResultForUniqueMessagesIdFromStoredResponsesInMemory(String expectedResult) {
+        // Verify the batch application.log did not report any SQL error while the message was being
+        // prepared/sent/processed (the tail was started in the 'prepare ... WLM TF messages' step).
+        batchLogTailer.assertNoSqlErrorAppeared();
+
         List<String> expectedIds = CommonDataHolder.getInstance().getWlmTfRawMessageIds();
         if (expectedIds == null || expectedIds.isEmpty()) {
             // Fallback to single ID for backward compatibility
