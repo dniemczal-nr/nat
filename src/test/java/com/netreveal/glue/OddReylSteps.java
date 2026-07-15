@@ -4,6 +4,7 @@ import com.netreveal.support.CommonDataHolder;
 import com.netreveal.support.DatabaseDataHandler;
 import com.netreveal.support.OddProcessingSupport;
 import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -341,6 +342,37 @@ public class OddReylSteps {
             }
             result = Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler()
                     .executeSelectStatementAndGetSpecificColumn(query, "PENDING_CUSTOMERS"));
+        }
+    }
+
+    @And("I wait until NEED_RESCORE_FLAG is cleared for customers:")
+    public void iWaitUntilNeedRescoreFlagIsClearedForCustomers(DataTable dataTable) {
+        List<String> customerIds = dataTable.asList(String.class);
+        String customerIdsSql = customerIds.stream().map(id -> "'" + id + "'").collect(java.util.stream.Collectors.joining(","));
+        String query = """
+            SELECT COUNT(1) AS PENDING_CUSTOMERS
+            FROM CUSTOMER_DYNAMIC
+            WHERE NEED_RESCORE_FLAG = 'Y'
+            AND CUSTOMER_ID IN (%s)
+            """.formatted(customerIdsSql);
+        int result = Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(query, "PENDING_CUSTOMERS"));
+        for (int i = 0; i < 100; i++) { // wait up to 10 minutes, checking every 6 seconds
+            if (result == 0) {
+                logger.info("All customers have NEED_RESCORE_FLAG cleared.");
+                break;
+            }
+            logger.info("{} customers still have NEED_RESCORE_FLAG='Y'. Waiting for rescoring to finish... ({} / 100)", result, i + 1);
+            try {
+                Thread.sleep(6000);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                throw new AssertionError("Thread was interrupted while waiting for NEED_RESCORE_FLAG to be cleared", e);
+            }
+            result = Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(query, "PENDING_CUSTOMERS"));
+        }
+        if (result > 0) {
+            throw new AssertionError(
+                    String.format("NEED_RESCORE_FLAG was not cleared for %d customer(s) within timeout.", result));
         }
     }
 
@@ -791,5 +823,16 @@ public class OddReylSteps {
                     .formatted(domainCode));
         }
         return normalizedDomainCode;
+    }
+
+    @Given("^I update the customer with ID \"(.*)\" to have \"(.*)\" flag with value \"(.*)\" in table \"(.*)\"$")
+    public void iUpdateFlagInSpecificTableForCustomer(String customerId, String columnName, String flagValue, String tableName) {
+        String query = """
+            UPDATE %s
+            SET %s = '%s'
+            WHERE CUSTOMER_ID = '%s'
+            """.formatted(tableName, columnName, flagValue, customerId);
+        DatabaseDataHandler.initDatabaseDataHandler().executeUpdateStatementAndCommit(query);
+        logger.info("Updated {} to {} for customer {} in table {}", columnName, flagValue, customerId, tableName);
     }
 }

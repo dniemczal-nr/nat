@@ -93,6 +93,58 @@ public class RiskFactorScenarioStepDefs {
         }
     }
 
+    @Then("the following CDD risk-factor contributions are not present:")
+    public void theFollowingCddRiskFactorContributionsAreNotPresent(DataTable dataTable) {
+        List<Map<String, String>> rows = dataTable.asMaps(String.class, String.class);
+        DatabaseDataHandler db = DatabaseDataHandler.initDatabaseDataHandler();
+
+        StringBuilder failures = new StringBuilder();
+
+        for (int i = 0; i < rows.size(); i++) {
+
+            Map<String, String> row = rows.get(i);
+
+            String customerId = row.get("customerId");
+            String riskFactorName = row.get("riskFactorName");
+
+            String query = String.format(
+                    "SELECT COUNT(*) AS CNT " +
+                            "FROM CDD_CUSTOMER_SCORE_CONTRIB CONTRIB " +
+                            "LEFT JOIN CDD_CUSTOMER_SCORE SCORE ON CONTRIB.SCORE_ID = SCORE.ID " +
+                            "WHERE CUSTOMER_ID = '%s' " +
+                            "AND UPPER(CHECK_NAME) = UPPER('%s')",
+                    customerId,
+                    riskFactorName
+            );
+
+            String result = db.executeSelectStatementAndGetSpecificColumn(query, "CNT");
+
+            int count = Integer.parseInt(result);
+
+            if (count > 0) {
+                if (!failures.isEmpty()) {
+                    failures.append("\n");
+                }
+
+                failures.append(String.format(
+                        "Row %d FAILED: customerId='%s', riskFactorName='%s' was found %d time(s). Query=\"%s\"",
+                        i + 1,
+                        customerId,
+                        riskFactorName,
+                        count,
+                        query
+                ));
+            }
+        }
+
+        if (!failures.isEmpty()) {
+            throw new AssertionError(
+                    "Expected CDD risk-factor contributions NOT to be present, but they were found:\n"
+                            + failures
+            );
+        }
+    }
+
     @Given("^I build and store customer msg \"(.*)\"$")
     public void iBuildAndStoreCustomerMsg(String templateKey) {
         // Resolve envelope/payload paths from templateKey: templateKey is the payload file name.
