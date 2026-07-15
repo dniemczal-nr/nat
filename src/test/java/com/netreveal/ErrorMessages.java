@@ -47,7 +47,8 @@ public class ErrorMessages {
                     + "R-02: Duplicate party names exist within same Parent Entity/Sub Entity. Unable to Process PDF.";
 
     public static final String MISSING_PARENT_ENTITY =
-            "R-01: Party with name 'Test SR Score Date' is missing address country. Unable to Process PDF. | R-02: Duplicate party names exist within same Parent Entity/Sub Entity. Unable to Process PDF.";
+            "R-01: Party with name 'Patricia Bennett' is missing address country. Unable to Process PDF. | "
+                    + "R-03: Missing Parent Entity details for Beneficial Owners/Sub Entities. Unable to Process PDF.";
 
     public static final String INVALID_DIRECTOR_TITLE =
             "R-01: Party with name 'Patricia Bennett' is missing address country. Unable to Process PDF. | "

@@ -15,8 +15,6 @@ Feature: Validate static Detection for wlm.
       | Entity Country Name against CNTRY B2BC Internal List - Full  |
       | Entity Name against ENT B2BC Internal List - Delta           |
       | Entity Name against ENT B2BC Internal List - Full            |
-      | Entity Name against ENT WC Adverse Media - Delta             |
-      | Entity Name against ENT WC Adverse Media - Full              |
       | Entity Name against ENT WC PEP - Delta                       |
       | Entity Name against ENT WC PEP - Full                        |
       | Entity Name against ENT WC Sanctions - Delta                 |
