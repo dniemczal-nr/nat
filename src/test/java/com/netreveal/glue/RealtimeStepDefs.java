@@ -230,6 +230,10 @@ public class RealtimeStepDefs {
         }
 
         try {
+            // Establish the application.log baseline HERE, right before sending, so any later SQL/ORA error
+            // check (e.g. assertNoSqlErrorInLog) is correctly scoped to THIS message only - never a stale
+            // error left over from an earlier, unrelated message.
+            batchLogTailer.startTailing(messageIds);
             mqHandler.send(message);
             System.out.println("Successfully sent 1 message to queue [" + queue + "]");
 
@@ -283,6 +287,10 @@ public class RealtimeStepDefs {
         CommonDataHolder.getInstance().setWlmTfRawMessageIds(messageIds);
 
         try {
+            // Establish the application.log baseline HERE, right before sending, so any later SQL/ORA error
+            // check (e.g. assertNoSqlErrorInLog) is correctly scoped to THIS batch of messages only - never a
+            // stale error left over from an earlier, unrelated message/scenario.
+            batchLogTailer.startTailing(messageIds);
             mqHandler.sendMessages(messages);
             System.out.println("Successfully sent " + messages.size() + " message(s) to queue [" + queue + "]");
             mqHandler.performDlqSanityCheck(messageIds);
@@ -1033,10 +1041,11 @@ public class RealtimeStepDefs {
                     .verifyAlertsExistForAtTransactionGroupIds(idsToVerifyInDb, maxEmptyAttempts,
                             delayBetweenAttemptsSeconds);
 
-            // Processing has now had time to complete (the DB poll above waited for it). Check the batch
-            // application.log for SQL errors: if a DB error (e.g. ORA-12899) prevented alert/transaction
-            // persistence, surface it here as the ROOT CAUSE instead of the generic "HIT not confirmed".
+            // Processing has now had time to complete (the DB poll above waited for it). Any error in the batch
+            // application.log is a SHOWSTOPPER: fail immediately with the root cause, regardless of the HIT/NOHIT
+            // DB result - a processing/DB error must never be masked by a generic "HIT not confirmed" message.
             batchLogTailer.assertNoSqlErrorAppeared();
+            batchLogTailer.assertNoSqlErrorInLog();
 
             if (!notFoundInDb.isEmpty()) {
                 throw new AssertionError("HIT not confirmed in DB: no ALERT_HEADER row (alert) found for "

@@ -78,6 +78,11 @@ public class BatchApplicationLogTailer {
     private String captureFile;
     private String tailPid;
     private List<String> sentFilesContext = new ArrayList<>();
+    // Byte offset of the BATCH application.log at the moment startTailing() was last called for the CURRENT
+    // message/step window. Used to scope findRecentSqlError()/assertNoSqlErrorInLog() to content written
+    // AFTER this point only, so a stale error from an earlier, unrelated message can never be re-detected and
+    // misattributed to a later send. -1 means "unknown" (baseline could not be established).
+    private long errorLogBaselineOffset = -1;
 
     public static BatchApplicationLogTailer getInstance() {
         if (instance == null) {
@@ -139,6 +144,10 @@ public class BatchApplicationLogTailer {
             logger.warn("Could not start tailing the batch application.log - skipping the log check for this "
                     + "message. Reason: {}", e.getMessage());
         }
+        // Record the log's current byte size as the baseline for findRecentSqlError()/assertNoSqlErrorInLog():
+        // only content written AFTER this point can ever be attributed to THIS message/step.
+        Long size = fetchLogSizeBytes();
+        this.errorLogBaselineOffset = (size == null) ? -1 : size;
     }
 
     /**
@@ -240,6 +249,100 @@ public class BatchApplicationLogTailer {
         } finally {
             captureFile = null;
             tailPid = null;
+        }
+    }
+
+    /**
+     * Best-effort lookup of the most recent SQL/database error in the BATCH application.log, SCOPED to only
+     * the content written since {@link #startTailing} was last called for the CURRENT message/step (tracked
+     * via a byte offset, not the live tail process, so it also works after the tail was consumed/cleaned up
+     * by an earlier step). This prevents a stale error from an earlier, unrelated message from ever being
+     * re-detected and misattributed to a later send - only genuinely NEW log content is considered.
+     *
+     * <p>If the baseline offset is unknown (e.g. {@code startTailing} was never called, or the file size
+     * could not be read), this returns {@code null} rather than risk a false/misattributed match.
+     *
+     * <p>Infrastructure problems never fail the test - they simply yield a {@code null} result.
+     *
+     * @return a parsed SQL error report, or {@code null} if no NEW SQL error is present since the baseline
+     */
+    public String findRecentSqlError() {
+        if (errorLogBaselineOffset < 0) {
+            logger.warn("No application.log baseline offset available (startTailing() was not called for this "
+                    + "window) - skipping the scoped SQL error lookup to avoid misattributing a stale error.");
+            return null;
+        }
+        // Single round-trip: report current size, then (only if it grew) stream just the NEW bytes written
+        // since the baseline, capped in size.
+        String command = "CURR=$(wc -c < " + BATCH_APPLICATION_LOG_PATH + " 2>/dev/null || echo -1); "
+                + "echo \"__SIZE__:$CURR\"; "
+                + "if [ \"$CURR\" -ge 0 ] && [ \"$CURR\" -gt " + errorLogBaselineOffset + " ]; then "
+                + "tail -c +" + (errorLogBaselineOffset + 1) + " " + BATCH_APPLICATION_LOG_PATH
+                + " 2>/dev/null | head -c " + MAX_CAPTURE_BYTES + "; fi";
+        String response;
+        try {
+            response = remoteServerOperations.sendSshCommand(username(), host(), port(), privateKeyPath(), command);
+        } catch (Exception e) {
+            logger.warn("Could not read the batch application.log to look for a SQL error. Reason: {}", e.getMessage());
+            return null;
+        }
+        if (response == null) {
+            return null;
+        }
+        int newlineIdx = response.indexOf('\n');
+        String sizeLine = (newlineIdx < 0) ? response : response.substring(0, newlineIdx);
+        String newContent = (newlineIdx < 0) ? "" : response.substring(newlineIdx + 1);
+        // Handle log rotation/truncation defensively: if the file shrank below our baseline, the file was
+        // rotated - move the baseline back so future checks aren't permanently stuck comparing against a
+        // now-impossible size, but don't scan the (unrelated, post-rotation) content of THIS call.
+        try {
+            long currSize = Long.parseLong(sizeLine.replace("__SIZE__:", "").trim());
+            if (currSize >= 0 && currSize < errorLogBaselineOffset) {
+                errorLogBaselineOffset = currSize;
+                return null;
+            }
+        } catch (NumberFormatException ignored) {
+            // Could not parse size - fall through and just inspect whatever content we got, if any.
+        }
+        if (newContent.trim().isEmpty()) {
+            return null;
+        }
+        Matcher signature = SQL_ERROR_SIGNATURE.matcher(newContent);
+        if (signature.find()) {
+            return buildErrorReport(newContent, signature.group());
+        }
+        return null;
+    }
+
+    /** Returns the current size (in bytes) of the BATCH application.log, or {@code null} if it could not be read. */
+    private Long fetchLogSizeBytes() {
+        String command = "wc -c < " + BATCH_APPLICATION_LOG_PATH + " 2>/dev/null";
+        try {
+            String out = remoteServerOperations.sendSshCommand(username(), host(), port(), privateKeyPath(), command);
+            if (out == null || out.trim().isEmpty()) {
+                return null;
+            }
+            return Long.parseLong(out.trim());
+        } catch (Exception e) {
+            logger.warn("Could not determine the batch application.log size. Reason: {}", e.getMessage());
+            return null;
+        }
+    }
+
+    /**
+     * Hard showstopper: if ANY SQL/database error is currently present in the BATCH application.log, the test
+     * is failed immediately with a parsed report - regardless of any HIT/NOHIT expectation. A processing/DB
+     * error in the log is always the root cause and must never be masked by a generic "HIT not confirmed"
+     * message. Reads the actual log file (independent of the live tail), so it works even after the tail was
+     * already consumed by an earlier step or when the error appeared asynchronously.
+     *
+     * @throws AssertionError if any SQL error signature is found in the batch application.log
+     */
+    public void assertNoSqlErrorInLog() {
+        String report = findRecentSqlError();
+        if (report != null) {
+            logger.error("Batch application.log error detected - failing the test (showstopper):\n{}", report);
+            throw new AssertionError(report);
         }
     }
 
@@ -353,6 +456,12 @@ public class BatchApplicationLogTailer {
         return value == null ? null : value.replace("\"", "");
     }
 }
+
+
+
+
+
+
 
 
 

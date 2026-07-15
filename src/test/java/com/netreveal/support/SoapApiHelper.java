@@ -243,6 +243,10 @@ public class SoapApiHelper {
         if (failures.isEmpty()) {
             return;
         }
+        // Showstopper: if any error is present in the batch application.log it is the root cause of these
+        // failures - fail with it immediately (e.g. ORA-12899) instead of the generic "response did not match",
+        // regardless of the expected HIT/NOHIT result.
+        BatchApplicationLogTailer.getInstance().assertNoSqlErrorInLog();
         StringBuilder report = new StringBuilder();
         report.append(failures.size()).append(" out of ").append(totalSent)
                 .append(" SOAP message(s) failed (").append(context).append("):\n");
@@ -758,6 +762,11 @@ public class SoapApiHelper {
         List<String> notFoundInDb = DatabaseDataHandler.getInstance()
                 .verifyAlertsExistForAtTransactionGroupIds(idsToVerify, maxEmptyAttempts,
                         delayBetweenAttemptsSeconds);
+
+        // Any error in the batch application.log is a SHOWSTOPPER: fail immediately with the root cause,
+        // regardless of the HIT/NOHIT DB result - a processing/DB error must never be masked by a generic
+        // "HIT not confirmed" message.
+        BatchApplicationLogTailer.getInstance().assertNoSqlErrorInLog();
 
         if (!notFoundInDb.isEmpty()) {
             throw new AssertionError("HIT not confirmed in DB: no ALERT_HEADER row (alert) found for "
