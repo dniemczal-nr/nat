@@ -47,8 +47,8 @@ Feature: Verify CDD Periodic Review alert next review date
     When I deSelect reason "Discretionary Risk Score Change ( 25 Points)" selected for adjustment of CDD Risk level for Customer on Customer Details Page
     Then I assert that cdd risk is "Low" on Customer detail page
     And I verify that next review date is as expected for given risk score "low" alert on Customer Details Page
-    And I navigate to "Summary" tab on Customer Details Page
-    And I verify that no risk level alert is generated for the customer on Customer Details Page
+    When I navigate to "Summary" tab on Customer Details Page
+    Then I verify that no risk level alert is generated for the customer on Customer Details Page
 
   Scenario: Verify next review date and risk level is Moderate for Moderate risk country
       Given I open NetReveal Environment
