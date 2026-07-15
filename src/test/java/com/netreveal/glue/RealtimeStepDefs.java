@@ -305,6 +305,7 @@ public class RealtimeStepDefs {
             case "BESS.IN" -> "BESS.OUT.1";
             case "SNB.TO.NETREVEAL" -> "SNB.FROM.NETREVEAL.1";
             case "BTS.TO.SSS.REQUEST" -> "SSS.TO.BTS.INITIAL";
+            case "QPR.IN" -> "QPR.OUT.1";
             default -> null;
         };
     }
