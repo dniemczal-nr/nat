@@ -1,10 +1,10 @@
-@Positive_Scenario @Visa_Regression @CDD_ONBOARDING_WORKFLOW @WFA_SINGLE @Visa_Workflows
+@Positive_Scenario @Visa_Regression @CDD_ONBOARDING_WORKFLOW @WFA_SINGLE @Visa_Workflows @Pdf_Upload_Negative
 Feature: Verify pdf upload functionality is working as expected for CDD onboarding
 
   Background:
     Given I open NetReveal Environment
 
-  @Outline_Cdd_pdf_Upload_A @123
+  @Outline_Cdd_pdf_Upload_A
   Scenario: Verify CDD onboarding pdf upload functionality is working as expected for invalid pdf file upload for jira ticket VSAML-6086
     When I log into NetReveal as "test_b2bc_cdd_m_02"
     And I am on Main Menu
