@@ -4,6 +4,7 @@ import com.google.common.base.Splitter;
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -61,14 +62,24 @@ public class AdHocLookupPage extends CommonNetRevealPage<AdHocLookupPage> {
     }
 
     public void enterValuesToDataSourceFields(Map<String, String> map) {
-        By xpath;
         for (Map.Entry<String, String> entry : map.entrySet()) {
             if (!entry.getKey().equals("field")) {
-                xpath = By.xpath("//input[@name = '" + entry.getKey() + "']");
-                try {
-                    utils.fillTextField(driver.findElement(xpath), entry.getValue());
-                } catch (NoSuchElementException e) {
-                    selectValueFromDataSourceField(entry.getKey(), entry.getValue());
+                By inputXpath = By.xpath("//input[@name = '" + entry.getKey() + "']");
+                int attemptsLeft = 3;
+                while (attemptsLeft > 0) {
+                    try {
+                        utils.fillTextField(driver.findElement(inputXpath), entry.getValue());
+                        break;
+                    } catch (NoSuchElementException e) {
+                        selectValueFromDataSourceField(entry.getKey(), entry.getValue());
+                        break;
+                    } catch (StaleElementReferenceException staleElementReferenceException) {
+                        attemptsLeft--;
+                        if (attemptsLeft == 0) {
+                            throw staleElementReferenceException;
+                        }
+                        waits.waitForSeconds(1);
+                    }
                 }
             }
         }
@@ -175,6 +186,17 @@ public class AdHocLookupPage extends CommonNetRevealPage<AdHocLookupPage> {
         Map<String, String> fieldsValues = Splitter.on(";")
                 .withKeyValueSeparator(" = ").split(value);
         return fieldsValues;
+    }
+
+    public boolean isScoreVisibleInResultsTable(String expectedScore) {
+        waits.waitForElementVisibility(resultsTable);
+        return resultsTable.findElements(By.xpath(".//td[contains(@class, 'AlertScore') and normalize-space() = '"
+                + expectedScore + "']")).size() > 0;
+    }
+
+    public boolean isTextVisibleInResultsTable(String expectedText) {
+        waits.waitForElementVisibility(resultsTable);
+        return resultsTable.getText().contains(expectedText);
     }
 
     public boolean isValueVisibleInMatchesColumn(String value, String fieldName) {

@@ -84,6 +84,14 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
 
     public void goToMainMenuSection() {
         new Actions(driver).sendKeys(Keys.chord(Keys.F9)).build().perform();
+        // Wait for menu to appear and be visible
+        try {
+            waits.waitForSeconds(1);
+            // Try to find the first menu item to ensure menu is rendered
+            waits.waitForElementVisibility(By.xpath("//nav//li[1]"));
+        } catch (Exception e) {
+            // Menu may not appear immediately, but continue
+        }
     }
 
     public LoginPage clickOnLogout() {
