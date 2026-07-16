@@ -1,4 +1,4 @@
-@Positive_Scenario @Visa_Regression @CDD_ONBOARDING_WORKFLOW @WFA_SINGLE @Visa_Workflows
+@Positive_Scenario @Visa_Regression @CDD_ONBOARDING_WORKFLOW @WFA_SINGLE @Visa_Workflows @Pdf_Upload_Negative
 Feature: Verify pdf upload functionality is working as expected for CDD onboarding
 
   Background:
@@ -22,6 +22,10 @@ Feature: Verify pdf upload functionality is working as expected for CDD onboardi
     And I filter the results by "Alert Identifier" column with "" value
     And I wait for the alert until status become "AMLQ Upload Failed" on all alerts search page
     Then I assert that latest upload failure reason is as expected on all alerts search page
+    When I select the first available alert on My Alerts Page
+    And I click on Audit button on Alert Details Page
+    And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
+    Then I assert that comment is as expected in Audit tab for PDF upload failed workflow on Alert Details Page
 
   @Outline_Cdd_Pdf_Upload_B
   Scenario: Verify CDD onboarding pdf upload functionality for invalid date format is working as expected for invalid pdf file upload for invalid date for jira ticket VSAML-6085
@@ -41,6 +45,10 @@ Feature: Verify pdf upload functionality is working as expected for CDD onboardi
     And I filter the results by "Alert Identifier" column with "" value
     And I wait for the alert until status become "AMLQ Upload Failed" on all alerts search page
     Then I assert that latest upload failure reason is as expected on all alerts search page
+    When I select the first available alert on My Alerts Page
+    And I click on Audit button on Alert Details Page
+    And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
+    Then I assert that comment is as expected in Audit tab for PDF upload failed workflow on Alert Details Page
 
   @Outline_Cdd_Pdf_Upload_D
   Scenario: Verify CDD onboarding pdf upload functionality is working as expected for invalid pdf file for invalid director upload for jira ticket VSAML-6083
@@ -60,6 +68,10 @@ Feature: Verify pdf upload functionality is working as expected for CDD onboardi
     And I filter the results by "Alert Identifier" column with "" value
     And I wait for the alert until status become "AMLQ Upload Failed" on all alerts search page
     Then I assert that latest upload failure reason is as expected on all alerts search page
+    When I select the first available alert on My Alerts Page
+    And I click on Audit button on Alert Details Page
+    And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
+    Then I assert that comment is as expected in Audit tab for PDF upload failed workflow on Alert Details Page
 
   @Outline_Cdd_Pdf_Upload_E
   Scenario: Verify CDD onboarding pdf upload functionality is working as expected for invalid pdf file upload for missing parent entity for jira ticket VSAML-6082
@@ -79,6 +91,10 @@ Feature: Verify pdf upload functionality is working as expected for CDD onboardi
     And I filter the results by "Alert Identifier" column with "" value
     And I wait for the alert until status become "AMLQ Upload Failed" on all alerts search page
     Then I assert that latest upload failure reason is as expected on all alerts search page
+    When I select the first available alert on My Alerts Page
+    And I click on Audit button on Alert Details Page
+    And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
+    Then I assert that comment is as expected in Audit tab for PDF upload failed workflow on Alert Details Page
 
   @Outline_Cdd_Pdf_Upload_F
   Scenario: Verify CDD onboarding pdf upload functionality is working as expected for invalid pdf file upload for missing child name for jira ticket VSAML-6081
@@ -98,6 +114,10 @@ Feature: Verify pdf upload functionality is working as expected for CDD onboardi
     And I filter the results by "Alert Identifier" column with "" value
     And I wait for the alert until status become "AMLQ Upload Failed" on all alerts search page
     Then I assert that latest upload failure reason is as expected on all alerts search page
+    When I select the first available alert on My Alerts Page
+    And I click on Audit button on Alert Details Page
+    And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
+    Then I assert that comment is as expected in Audit tab for PDF upload failed workflow on Alert Details Page
 
   @Outline_Cdd_Pdf_Upload_G
   Scenario: Verify CDD onboarding pdf upload functionality is working as expected for invalid pdf file upload for missing address country for jira ticket VSAML-6080
@@ -117,6 +137,11 @@ Feature: Verify pdf upload functionality is working as expected for CDD onboardi
     And I filter the results by "Alert Identifier" column with "" value
     And I wait for the alert until status become "AMLQ Upload Failed" on all alerts search page
     Then I assert that latest upload failure reason is as expected on all alerts search page
+    When I select the first available alert on My Alerts Page
+    And I click on Audit button on Alert Details Page
+    And I click on sorted filter button for date on Alert Audit Log page to sort by latest log
+    Then I assert that comment is as expected in Audit tab for PDF upload failed workflow on Alert Details Page
+
 
 
 

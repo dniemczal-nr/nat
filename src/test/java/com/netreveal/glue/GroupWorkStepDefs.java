@@ -9,11 +9,7 @@ import com.netreveal.pages.menuItems.groupWork.*;
 import com.netreveal.pages.menuItems.myWork.myAlerts.CreateAlertPage;
 import com.netreveal.pages.menuItems.myWork.myCases.CreateCasePage;
 import com.netreveal.pages.menuItems.myWork.myNotifications.InboxPage;
-import com.netreveal.pages.other.CaseDetailsPage;
-import com.netreveal.pages.other.DisclosureDetailsPage;
-import com.netreveal.pages.other.MinorGroupDetailsPage;
-import com.netreveal.pages.other.SearchCasePage;
-import com.netreveal.pages.other.CustomerDetailsPage;
+import com.netreveal.pages.other.*;
 import com.netreveal.support.*;
 import com.netreveal.support.pages.CreateAlert;
 import io.cucumber.datatable.DataTable;
@@ -53,6 +49,7 @@ public class GroupWorkStepDefs {
     private FintracStrHomePage fintracStrHomePage;
     private CreateAlertStepOnePage createAlertStepOnePage;
     private final Logger logger = LogManager.getLogger(this);
+    private AlertAuditLogPage alertAuditLogPage;
 
     @When("I assign one of alerts to me on All Alerts screen")
     public void iAssignOneOfAlertsToMeOnAllAlertsScreen() {
@@ -4214,4 +4211,13 @@ public class GroupWorkStepDefs {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         assertThat(customerDetailsPage.isUnlinkOptionAvailableForConnectedParties()).isFalse();
     }
+
+    @Then("^I assert that comment is as expected in Audit tab for PDF upload failed workflow on Alert Details Page$")
+    public void iAssertThatCommentIsPopulatedInAuditTabForPDfUpload() {
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        String expectedComment = ErrorMessages.getExpectedErrorByFileName(ScenarioDataContainer.getInstance().getValue("pdfFileName"));
+        Assert.assertEquals(alertAuditLogPage.getAuditDetailFieldText("Comment"), "AMLQ Upload Failed. " + expectedComment);
+
+    }
+
 }
