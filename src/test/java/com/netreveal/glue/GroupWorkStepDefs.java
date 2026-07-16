@@ -4295,7 +4295,7 @@ public class GroupWorkStepDefs {
 
     @Then("I verify action {string} is visible on Reason and Comment Page")
     public void iVerifyActionIsVisibleOnReasonAndCommentPage(String actionName) {
-        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
         assertThat(reasonAndCommentPage.isActionVisibleOnReasonAndCommentPage(actionName)).isTrue();
     }
 
