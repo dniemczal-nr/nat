@@ -3,20 +3,15 @@ Feature: Verify CDD Periodic Review alert workflow
 
   Background:
     Given I open NetReveal Environment
-
-  @Outline_Cdd_CreateCDDOnboarding_PeriodicReview_Alert
-  Scenario: Verify CDD-Periodic review alert is create for jira id VSAML-4594,VSAML-4599,VSAML-4601,VSAML-4617
-    Given I log into NetReveal as "test_b2bc_cdd_m_02"
+    And I log into NetReveal as "test_b2bc_cdd_m_02"
     And I am on Main Menu
-    When I open menu item: "Group Work->B2BC Initiate Onboarding"
+    And I open menu item: "Group Work->B2BC Initiate Onboarding"
     And I create cdd onboarding alert
     And I perform the different workflow action on cdd alert details page for the following status transition:
       | fromStatus | toStatus         | commentReasonRequired |
       | Ready      | VGSI AMLQ Review | false                 |
-    And I update the customer onboarding PDF file
+    And I update the customer onboarding PDF file with pdf "VBC_AMLQ_GoodPDF_Editable.pdf"
     And I perform the pdf upload action on cdd alert details page for the following status transition:
-    And I logout
-    When I log into NetReveal as "test_b2bc_cdd_m_02"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for all alerts created today
@@ -25,11 +20,15 @@ Feature: Verify CDD Periodic Review alert workflow
     And I wait for the alert until status become "Screening and Scoring Completed" on all alerts search page
     And I select the first available alert on My Alerts Page
     And I perform the different workflow action on cdd alert details page for the following status transition:
-      | fromStatus                      | toStatus         | commentReasonRequired |
-      | Screening and Scoring Completed | Alert Review     | false                 |
-      | Alert Review                    | Pending Approval | false                 |
-      | Pending Approval                | Closed           | true                  |
-    And I click on CustomerId link on Alert Details Page
+      | fromStatus                      | toStatus                      | commentReasonRequired |
+      | Screening and Scoring Completed | Screening Alerts Clearing     | false                 |
+      | Screening Alerts Clearing       | Onboarding Review in Progress | false                 |
+      | Onboarding Review in Progress   | Pending Approval              | false                 |
+#      | Pending Approval                | Closed                        | true                  |
+
+  @Outline_Cdd_CreateCDDOnboarding_PeriodicReview_Alert
+  Scenario: Verify CDD-Periodic review alert is create for jira id VSAML-4594,VSAML-4599,VSAML-4601,VSAML-4617
+    When I click on CustomerId link on Alert Details Page
     And I changed next review date to current date to create periodic review alert on Customer Details Page
     And I go to summary tab on Customer Details Page
     Then I verify that periodic review alert is present on Customer Details Page
@@ -42,10 +41,9 @@ Feature: Verify CDD Periodic Review alert workflow
       | VGSI AMLQ Pending with Client | VGSI AMLQ Review              | false                 | VSAML-4598 |
     And  I navigate to Alert Management on Alert Details Page
     Then I assert alert id display on Alert Management tab
-    When I update the customer onboarding PDF file
     And I perform the pdf upload action on cdd alert details page for the following status transition:
     And I logout
-    When I log into NetReveal as "test_b2bc_cdd_m_02"
+    And I log into NetReveal as "test_b2bc_cdd_m_02"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for all alerts created today

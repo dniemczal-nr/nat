@@ -5,7 +5,6 @@ import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.FluentWait;
-
 import java.time.Duration;
 import java.util.List;
 
@@ -139,6 +138,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     @FindBy(xpath = "//span[contains(@id,'addNote')]/img")
     private WebElement addNoteIcon;
+
+    @FindBy(xpath = "//span[contains(@id,'addNote')]/img")
+    private WebElement addNoteButton;
 
     @FindBy(xpath = "//textarea[contains(@id,'AddNoteText')]")
     private WebElement noteTextField;
@@ -293,6 +295,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//td[contains(@class,'ALERT_IDENTIFIER')]")
     private WebElement alertLink;
 
+    @FindBy(xpath = "//td[contains(@class , 'DOCUMENT_NAME')]//a")
+    private WebElement documentLink;
+
     @FindBy(xpath = "EIM_CustomerAlertsList_interactiveListTable_EIM_AlertTypeSubTypeCode_filterCell_0")
     private WebElement typeSubtypeDropdownButton;
 
@@ -305,6 +310,23 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//button[@data-handler='today']")
     private WebElement todayDateButton;
 
+    @FindBy(xpath = "(//td[contains(@class,'AssignedRiskLevel_1')])[1]//span")
+    private WebElement currentCddRiskScore;
+
+    @FindBy(xpath = "(//td[contains(@class,'CDD_ScoreTimeStamp')])[1]//span")
+    private WebElement currentScoreDate;
+
+    @FindBy(xpath = "//input[contains(@id,'CDD_CustRiskHead__CDD_NextReviewDate') and @name='NEXT_REVIEW_DATE']//parent::span//span")
+    private WebElement currentNextReviewDate;
+
+    @FindBy(xpath = "//a[@class='search-choice-close']")
+    private List<WebElement> unSelectAllSelectedReasonForAdjustmentRiskButtons;
+
+    @FindBy(xpath = "//span[contains(@class,'EIM_BioSummary_Address')]//following-sibling::span")
+    private WebElement address;
+
+    @FindBy(xpath = "//table[@id='EIM_CustomerAlertsList_interactiveListTable']//tbody//tr")
+    private List<WebElement> cddAlertsTable;
 
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
@@ -977,10 +999,105 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementToBeClickableAndClick(cddRiskAdjustmentCommentFiled);
         cddRiskAdjustmentCommentFiled.sendKeys(commentValue);
         adjustRiskSaveButton.click();
+        clickRefreshButton();
     }
 
     public void clickOnAlertIdLink() {
         waits.waitForElementToBeClickableAndClick(alertLink);
     }
 
+    public String getCurrentCddRisk() {
+        waits.waitForElementVisibility(currentCddRiskScore);
+        return currentCddRiskScore.getText();
+    }
+
+    public String getCurrentScoreDate() {
+        waits.waitForElementVisibility(currentScoreDate);
+        return currentScoreDate.getText();
+    }
+
+    public String getNextReviewDate() {
+        waits.waitForElementVisibility(currentNextReviewDate);
+        return currentNextReviewDate.getText();
+    }
+
+    public void deSelectAllReasonForCddRiskAdjustment() {
+        WebElement popup = driver.findElement(By.id("screenPopupContainer"));
+
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].style.width='900px';"
+                        + "arguments[0].style.height='600px';"
+                        + "arguments[0].style.maxWidth='none';", popup
+        );
+        waits.waitForElementToBeClickableAndClick(adjustRiskButton);
+        for (WebElement reason : unSelectAllSelectedReasonForAdjustmentRiskButtons) {
+            waits.waitForElementToBeClickableAndClick(reason);
+        }
+        String commentValue = utils.getTextWithUniqueTimestamp("Test rescoring comment");
+        scenarioDataContainer.putValue("testComment", commentValue);
+        waits.waitForElementToBeClickableAndClick(cddRiskAdjustmentCommentFiled);
+        cddRiskAdjustmentCommentFiled.sendKeys(commentValue);
+        adjustRiskSaveButton.click();
+        clickRefreshButton();
+    }
+
+    public void deSelectReasonForCddRiskAdjustment(String reason) {
+        WebElement popup = driver.findElement(By.id("screenPopupContainer"));
+
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].style.width='900px';"
+                        + "arguments[0].style.height='600px';"
+                        + "arguments[0].style.maxWidth='none';", popup
+        );
+        waits.waitForElementToBeClickableAndClick(adjustRiskButton);
+        String closeChoice = String.format("//li[@class='search-choice']//span[contains(text(),'%s')]//parent::li//a[@class='search-choice-close']", reason);
+        waits.waitForElementToBeClickableAndClick(By.xpath(closeChoice));
+        String commentValue = utils.getTextWithUniqueTimestamp("Test rescoring comment");
+        scenarioDataContainer.putValue("testComment", commentValue);
+        waits.waitForElementToBeClickableAndClick(cddRiskAdjustmentCommentFiled);
+        cddRiskAdjustmentCommentFiled.sendKeys(commentValue);
+        adjustRiskSaveButton.click();
+        clickRefreshButton();
+    }
+
+
+    public String getCustomerAddress() {
+        waits.waitForElementVisibility(address);
+        return address.getText();
+    }
+
+    public String getCustomerHeaderValue(String headerName) {
+        String headers = "//table[contains(@id,'EIM_CustomerAssociatedCustomers_interactiveListTable')]//tbody/tr[1]/td[ count(//table[contains(@id,'EIM_CustomerAssociatedCustomers_interactiveListTable')]//thead/tr[2]/th[.//div[contains(@class,'DataTables_sort_wrapper')][normalize-space()='%s']]/preceding-sibling::th )+1]";
+        String header = String.format(headers, headerName);
+        waits.waitForElementVisibility(By.xpath(header));
+        return driver.findElement(By.xpath(header)).getText();
+    }
+
+    public void clickOnPDFDownloadLink() {
+        waits.waitForElementToBeClickableAndClick(documentLink);
+    }
+
+    public WebElement getPdfDownloadLink() {
+        waits.waitForElementVisibility(documentLink);
+        return documentLink;
+    }
+
+    public boolean isUnlinkOptionAvailableForConnectedParties() {
+        List<WebElement> unlinkCells = driver.findElements(By.xpath("//td[contains(@class,' LINKED_CUSTOMER_NAME')]//following-sibling::td[contains(@class ,' UNLINK_IMG_SRC')]"));
+
+        for (WebElement cell : unlinkCells) {
+
+            List<WebElement> links = cell.findElements(By.tagName("a"));
+
+            if (!links.isEmpty()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public int getTotalCddAlertOnCustomer() {
+        waits.waitForElementVisibility(cddAlertsTable.get(0));
+        return cddAlertsTable.size();
+    }
 }

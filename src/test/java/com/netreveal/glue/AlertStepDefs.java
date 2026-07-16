@@ -21,6 +21,7 @@ import io.cucumber.java.en.When;
 import org.apache.logging.log4j.*;
 import org.testng.asserts.SoftAssert;
 
+import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.time.ZonedDateTime;
 import java.time.ZoneId;
@@ -348,7 +349,7 @@ public class AlertStepDefs {
         HashSet<String> expectedReasonsSet = expectedReasons.stream()
                 .flatMap(List::stream)
                 .collect(Collectors.toCollection(HashSet::new));
-        HashSet<String> actualReasons = ReasonAndCommentPage.initAlertDetailsManualPage().getReasons();
+        HashSet<String> actualReasons = ReasonAndCommentPage.initReasonAndCommentPage().getReasons();
         if (!actualReasons.equals(expectedReasonsSet)) {
             LogManager.getLogger().error("Incorrect reasons");
             LogManager.getLogger().error("Expected: " + expectedReasonsSet);
@@ -358,7 +359,7 @@ public class AlertStepDefs {
 
     @When("^I fill the comment, reason and hit save on \"(.*)\" and Comment screen$")
     public void iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreen(String reason) {
-        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
         reasonAndCommentPage.selectReason(reason).writeComment().submitWorkflow();
     }
 
@@ -647,20 +648,26 @@ public class AlertStepDefs {
 
     @When("^I verify the mandate for comment is \"(.*)\" and reason is \"(.*)\"$")
     public void iVerifyIfCommentReasonMandatory(String isCommentMandatory, String isReasonMandatory) {
-        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
         reasonAndCommentPage.isReasonCommentMandatory(isReasonMandatory, isCommentMandatory);
     }
 
     @When("^I verify that 'Action on Save' is \"(.*)\", validate available actions \"(.*)\" and select \"(.*)\"$")
     public void iVerifyAndSelectActionOnSaveIfApplicable(String isActionOnSavePresent, String availableActions, String selectedActionOnSave) {
-        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
         reasonAndCommentPage.actionOnSaveVerification(isActionOnSavePresent, availableActions, selectedActionOnSave);
     }
 
     @When("^I validate reason is not empty, fill the comment if mandatory and click on save button$")
     public void iValidateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton() {
-        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
         reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
+    }
+
+    @When("^I validate reason is \"(.*)\", fill the comment if mandatory and click on save button$")
+    public void iValidateReasonIsFillTheCommentIfMandatoryAndClickOnSaveButton(String reason) {
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
+        reasonAndCommentPage.validateReasonFillTheCommentIfMandatoryAndClickOnSaveButton(reason);
     }
 
     @Then("^I validate workflow action completion message is displayed$")
@@ -723,18 +730,22 @@ public class AlertStepDefs {
         }
     }
 
-    @When("I update the customer onboarding PDF file")
-    public void iUploadCustomerPDFFile() {
+    @When("I update the customer onboarding PDF file with pdf {string}")
+    public void iUploadCustomerPDFFile(String pdfFileName) {
         PdfBusinessIdEditior pdfEditor = new PdfBusinessIdEditior();
-        String inputPdfPath = "testFiles/onboarding/VBC_AMLQ_GoodPDF_Editable.pdf";
+        String inputPdfPath = "testFiles/onboarding/" + pdfFileName;
         String uniqueBivValue = DateUtil.getCurrentDateAndTime();
         String path = pdfEditor.copyAndEditBusinessIDInPDF(inputPdfPath, uniqueBivValue);
         ScenarioDataContainer.getInstance().putValue("pdfPath", path);
+        ScenarioDataContainer.getInstance().putValue("pdfFileName", pdfFileName);
+        String fileName = Paths.get(path).getFileName().toString();
+        ScenarioDataContainer.getInstance().putValue("uniquePdfFileName", fileName);
+
     }
 
     @When("^I select reason as \"(.*)\" if empty, fill the comment if mandatory and click on save button$")
     public void iSelectReasonIfEmptyFillTheCommentIfMandatoryAndClickOnSaveButton(String reason) {
-        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
         reasonAndCommentPage.selectReasonIfEmptyFillCommentIfMandatoryAndClickOnSave(reason);
     }
 
@@ -750,7 +761,7 @@ public class AlertStepDefs {
             simpleSupport.setCreateAlert(list);
             CreateAlertPage createAlertPage = CreateAlertPage.initCreateAlertPage();
             createAlertPage.fillCreateAlertFirstFields(simpleSupport.getCreateAlert());
-            createAlertPage.fillCreateAlertSecondFields(simpleSupport.getCreateAlert());
+            createAlertPage.fillCreateAlertScoreAndReason(simpleSupport.getCreateAlert());
             AlertDetailsManualPage alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
             alertDetailsManualPage.verifyWorkflowActionCompletion();
             assertThat(alertDetailsManualPage.isCorrectStatusPresent("Ready")).isTrue();
@@ -768,7 +779,7 @@ public class AlertStepDefs {
 
     @When("^If \"(.*)\" I select action on save as \"(.*)\"$")
     public void ifISelectActionOnSaveAs(String isPresent, String actionOnSave) {
-        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
         reasonAndCommentPage.selectActionOnSaveIfPresent(Boolean.valueOf(isPresent), actionOnSave);
     }
 

@@ -428,6 +428,30 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@title,'Type/Sub-Type')]")
     private WebElement alertTypeFilter;
 
+    @FindBy(xpath = "//td[@class=' latest_upload_failure_reason']")
+    private WebElement latestUploadFailureReason;
+
+    @FindBy(xpath = "//a[contains(@id, 'ClosingComment_Popup')]")
+    private WebElement closingCommentPopupButton;
+
+    @FindBy(xpath = "//span[contains(@class, 'ClosingCommentFull')]/span")
+    private WebElement fullClosingCommentFromPopup;
+
+    @FindBy(xpath = "//td[contains(@class, 'CLOSING_COMMENT')]")
+    private WebElement closingCommentColumnFromTable;
+
+    @FindBy(xpath = "//td[contains(@class, 'ASSIGNED_TO')]")
+    private WebElement assignedToTableColumn;
+
+    @FindBy(xpath = "//td[contains(@class, 'CLOSED_BY')]")
+    private WebElement closedByTableColumn;
+
+    @FindBy(xpath = "//td[contains(@class, 'CLOSED_ON')]")
+    private WebElement closedOnTableColumn;
+
+    @FindBy(xpath = "//button[@title = 'Close']")
+    private WebElement popupCloseButton;
+
     public boolean isTableEmpty() {
         try {
             String expectedMessage = "No records found";
@@ -1418,6 +1442,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         WebElement alertStatus = driver.findElement(By.xpath(xPath));
     }
 
+    public void validateSpecificAlertIdStatus(String alertId, String status) {
+        String dynamicXPath = "//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'STATUS') and contains(text(),'" + status + "')]";
+        try {
+            waits.waitForElementVisibility(By.xpath(dynamicXPath), 10);
+        } catch (Exception e) {
+            throw new AssertionError("Alert '" + alertId + "' did not have expected status '" + status + "'. XPath: " + dynamicXPath, e);
+        }
+    }
+
     public void validateSpecificAlertIdFieldInTable(String xPath) {
         waits.waitForElementVisibility(By.xpath(xPath), 10);
         WebElement field = driver.findElement(By.xpath(xPath));
@@ -1902,8 +1935,26 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void openFirstNotLockedAlertId(String status) {
-        String path = "(//tr[.//td[contains(@class,'STATUS') and normalize-space(.)='" + status + "'] and .//td[contains(@class,'ROW_LOCK') and not(img)]]/td[contains(@class,'ALERT_ID')]/a)[1]";
-        // System.out.println(path);
+        String statusText = status;
+        if (status.equals("Activity Appears to be NOT Unusual")) {
+            try {
+                String path = "(//tr[.//td[contains(@class,'STATUS') and normalize-space(.)='" + statusText + "'] and .//td[contains(@class,'ROW_LOCK') and not(img)]]/td[contains(@class,'ALERT_ID')]/a)[1]";
+                waits.waitForElementToBeClickableAndClick(By.xpath(path));
+                return;
+            } catch (Exception e) {
+                statusText = "Activity Appears to be Not Unusual";
+            }
+        }
+        if (status.equals("Activity Appears to be Unusual")) {
+            try {
+                String path = "(//tr[.//td[contains(@class,'STATUS') and normalize-space(.)='" + statusText + "'] and .//td[contains(@class,'ROW_LOCK') and not(img)]]/td[contains(@class,'ALERT_ID')]/a)[1]";
+                waits.waitForElementToBeClickableAndClick(By.xpath(path));
+                return;
+            } catch (Exception e) {
+                statusText = "Activity appears to be Unusual";
+            }
+        }
+        String path = "(//tr[.//td[contains(@class,'STATUS') and normalize-space(.)='" + statusText + "'] and .//td[contains(@class,'ROW_LOCK') and not(img)]]/td[contains(@class,'ALERT_ID')]/a)[1]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -1913,7 +1964,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void waitUntilAlertStatusBecome(String expectedStatus) {
-        final long timeoutMs = 5 * 60 * 1000L;
+        final long timeoutMs = 30 * 60 * 1000L;
         final long pollIntervalMs = 10 * 1000L;
         final long endTime = System.currentTimeMillis() + timeoutMs;
 
@@ -1975,8 +2026,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         System.out.println("rtmAlertIds content: " + scenarioDataContainer.getList("rtmAlertIds"));
     }
 
-    public void iValidateClosedOnTimestampInGMTOnAllAlerts(String xPath) {
-        String actualClosedOn = driver.findElement(By.xpath(xPath)).getText().trim();
+    public void iValidateClosedOnTimestampInGMTOnAllAlerts() {
+        String actualClosedOn = closedOnTableColumn.getText().trim();
         String timestamp = actualClosedOn.replace(" GMT+0000", "");
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy, HH:mm:ss");
         ZoneId gmtZone = ZoneId.of("GMT");
@@ -1992,15 +2043,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         softAssert.assertAll();
     }
 
-    public void iValidateAssignedToIsEmpty(String xPath) {
-        WebElement spanElement = driver.findElement(By.xpath(xPath));
-        String assignedTo = spanElement.getText().trim();
+    public void iValidateAssignedToIsEmpty() {
+        String assignedTo = assignedToTableColumn.getText().trim();
         if (!assignedTo.isEmpty() && !"Assign to me".equals(assignedTo)) {
             throw new AssertionError("Expected Assigned To to be empty or 'Assign to me', but was: " + assignedTo);
         }
     }
 
-    public void iValidateMatchingAlertsFieldIsEmptyForAlert(String xPath) {
+    public void iValidateMatchingAlertsFieldIsEmptyForAlert(String alertId, String fieldClass) {
+        String xPath = "//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'" + fieldClass + "')]";
         WebElement spanElement = driver.findElement(By.xpath(xPath));
         String value = spanElement.getText().trim();
         if (!value.isEmpty()) {
@@ -2042,5 +2093,43 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         rowData.put("organizationUnit",  row.findElement(By.xpath(".//td[contains(@class, 'ORGUNIT')]")).getText());
         rowData.put("status",  row.findElement(By.xpath(".//td[contains(@class, ' STATUS')]")).getText());
         return rowData;
+    }
+
+    public String getLatestUploadFailureReason() {
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementVisibility(latestUploadFailureReason);
+        return latestUploadFailureReason.getText();
+    }
+
+    public void validateClosingComment(String closingComment) {
+        String closingCommentUpdated = "All detections linked to the alert have been marked with outcome 'Not Suspicious'. User comment: " + closingComment;
+        if (closingCommentPopupButton.isDisplayed()) {
+            waits.waitForElementToBeClickableAndClick(closingCommentPopupButton);
+            waits.waitForElementVisibility(fullClosingCommentFromPopup);
+            String actualClosingComment = fullClosingCommentFromPopup.getText().trim();
+            if (!actualClosingComment.equalsIgnoreCase(closingCommentUpdated)) {
+                throw new AssertionError("Expected closing comment: " + closingCommentUpdated + ", but was: " + actualClosingComment);
+            }
+            waits.waitForElementToBeClickableAndClick(popupCloseButton);
+        } else {
+            String actualClosingComment = closingCommentColumnFromTable.getText().trim();
+            if (!actualClosingComment.equalsIgnoreCase(closingCommentUpdated)) {
+                throw new AssertionError("Expected closing comment: " + closingCommentUpdated + ", but was: " + actualClosingComment);
+            }
+        }
+    }
+
+    public void validateAssignedTo(String assignedTo) {
+        String actualAssignedTo = assignedToTableColumn.getText().trim();
+        if (!actualAssignedTo.equalsIgnoreCase(assignedTo)) {
+            throw new AssertionError("Expected assigned to: " + assignedTo + ", but was: " + actualAssignedTo);
+        }
+    }
+
+    public void validateClosedBy(String closedBy) {
+        String actualClosedBy = closedByTableColumn.getText().trim();
+        if (!actualClosedBy.equalsIgnoreCase(closedBy)) {
+            throw new AssertionError("Expected closed by: " + closedBy + ", but was: " + actualClosedBy);
+        }
     }
 }

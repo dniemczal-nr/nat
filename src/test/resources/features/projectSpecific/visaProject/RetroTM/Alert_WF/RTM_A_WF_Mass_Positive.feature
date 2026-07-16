@@ -29,14 +29,9 @@ Feature: Verify mass action workflow for Retro TM alert
       | Closed By       | <closedBy>    |
       | Closing Comment | <comment>     |
 
-    @Visa_KnownIssue @VSAML-5712
     Examples:
-      | Jira Id    | user               | fromStatus       | keyAction                      | toStatus | alertType                   | typeSubType                    | organizationUnit | preReq | reason                 | comment            | closedBy                 |
-      | VSAML-4214 | test_b2bc_aml_m_01 | SAR Not Required | Closed Mass (SAR Not Required) | Closed   | B2BC Transaction Monitoring | AML - Suspicious Activity B2BC | B2BC             | true   | Closed – SAR not Filed | Automation comment | B2BC AML Manager 01 Test |
-
-    Examples:
-      | Jira Id    | user               | fromStatus                         | keyAction                 | toStatus | alertType                   | typeSubType                    | organizationUnit | preReq | reason                  | comment            | closedBy                 |
-      | VSAML-4211 | test_b2bc_aml_m_01 | Activity Appears to be Not Unusual | Closed Mass (Not Unusual) | Closed   | B2BC Transaction Monitoring | AML - Suspicious Activity B2BC | B2BC             | true   | Closed – Not Suspicious | Automation comment | B2BC AML Manager 01 Test |
+      | Jira Id    | user               | fromStatus                         | keyAction                 | toStatus | alertType                   | typeSubType                    | organizationUnit | preReq | reason | comment            | closedBy                 |
+      | VSAML-4211 | test_b2bc_aml_m_01 | Activity Appears to be Not Unusual | Closed Mass (Not Unusual) | Closed   | B2BC Transaction Monitoring | AML - Suspicious Activity B2BC | B2BC             | true   | Closed | Automation comment | B2BC AML Manager 01 Test |
 
 
   @Outline_RtmMassB
@@ -50,18 +45,18 @@ Feature: Verify mass action workflow for Retro TM alert
       | Organization Unit | <organizationUnit> |
       | Alert Source      | SM                 |
     And I clear filters from Matching Alerts table on All Alerts Page
-    And I change "2" alerts from status "Ready" to status "SAR Required" if pre-requisite is "<preReq>" and logged in user "<user>"
+    And I change "2" alerts from status "Ready" to status "Activity Appears to be Unusual" if pre-requisite is "<preReq>" and logged in user "<user>" for "SM" alert source
     And I filter the results by "Status" column with "<fromStatus>" value
     And I Select "2" non locked alerts with status "<fromStatus>" on All Alerts Page
     And I click on 'Link to New Case' Mass Action
     And I select reason as "<reason>" if empty, fill the comment if mandatory and click on save button
     And I create a new RTM case with following data if "true" and save:
-      | field             | value                         |
-      | Case Name Prefix  | CaseWithAlerts                |
-      | Type/Sub-Type     | <typeSubType>                 |
-      | Organization Unit | <organizationUnit>            |
-      | Risk              | <risk>                        |
-      | Case Reason       | Further Investigation on Case |
+      | field             | value              |
+      | Case Name Prefix  | CaseWithAlerts     |
+      | Type/Sub-Type     | <typeSubType>      |
+      | Organization Unit | <organizationUnit> |
+      | Risk              | <risk>             |
+      | Case Reason       | Case created       |
     Then I validate workflow action completion message is displayed
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -71,9 +66,9 @@ Feature: Verify mass action workflow for Retro TM alert
       | Assigned To | <assignedTo>  |
 
     Examples:
-      | Jira Id    | user               | fromStatus   | keyAction        | toStatus    | typeSubType                    | organizationUnit | preReq | reason                 | risk   | assignedTo               |
-      | VSAML-4713 | test_b2bc_aml_a_01 | Ready        | Link to New Case | Case Linked | AML - Suspicious Activity B2BC | B2BC             | false  | Alert must be Reported | High   | B2BC AML Analyst 01 Test |
-      | VSAML-4716 | test_b2bc_aml_m_01 | SAR Required | Link to New Case | Case Linked | AML - Suspicious Activity B2BC | B2BC             | true   | Alert must be Reported | Medium | B2BC AML Manager 01 Test |
+      | Jira Id    | user               | fromStatus                     | keyAction        | toStatus    | typeSubType                    | organizationUnit | preReq | reason           | risk   | assignedTo               |
+      | VSAML-4713 | test_b2bc_aml_a_01 | Ready                          | Link to New Case | Case Linked | AML - Suspicious Activity B2BC | B2BC             | false  | Link to New Case | High   | B2BC AML Analyst 01 Test |
+      | VSAML-6058 | test_b2bc_aml_m_01 | Activity appears to be Unusual | Link to New Case | Case Linked | AML - Suspicious Activity B2BC | B2BC             | true   | Link to New Case | Medium | B2BC AML Manager 01 Test |
 
 
   @Outline_RtmMassC
@@ -87,7 +82,7 @@ Feature: Verify mass action workflow for Retro TM alert
       | Organization Unit | <organizationUnit> |
       | Alert Source      | SM                 |
     And I clear filters from Matching Alerts table on All Alerts Page
-    And I change "2" alerts from status "Ready" to status "SAR Required" if pre-requisite is "<preReq>" and logged in user "<user>"
+    And I change "2" alerts from status "Ready" to status "Activity Appears to be Unusual" if pre-requisite is "<preReq>" and logged in user "<user>" for "SM" alert source
     And I filter the results by "Status" column with "<fromStatus>" value
     And I Select "2" non locked alerts with status "<fromStatus>" on All Alerts Page
     And I click on 'Link to Existing Case' Mass Action
@@ -102,9 +97,9 @@ Feature: Verify mass action workflow for Retro TM alert
       | Assigned To | <assignedTo>  |
 
     Examples:
-      | Jira Id    | user               | fromStatus   | keyAction             | toStatus    | typeSubType                    | organizationUnit | preReq | reason               | assignedTo               |
-      | VSAML-4714 | test_b2bc_aml_a_01 | Ready        | Link to Existing Case | Case Linked | AML - Suspicious Activity B2BC | B2BC             | false  | Doubt Present        | B2BC AML Analyst 01 Test |
-      | VSAML-4717 | test_b2bc_aml_m_01 | SAR Required | Link to Existing Case | Case Linked | AML - Suspicious Activity B2BC | B2BC             | true   | Regrouping of Alerts | B2BC AML Manager 01 Test |
+      | Jira Id    | user               | fromStatus                     | keyAction             | toStatus    | typeSubType                    | organizationUnit | preReq | reason                | assignedTo               |
+      | VSAML-4714 | test_b2bc_aml_a_01 | Ready                          | Link to Existing Case | Case Linked | AML - Suspicious Activity B2BC | B2BC             | false  | Link to Existing Case | B2BC AML Analyst 01 Test |
+      | VSAML-6060 | test_b2bc_aml_m_01 | Activity appears to be Unusual | Link to Existing Case | Case Linked | AML - Suspicious Activity B2BC | B2BC             | true   | Link to Existing Case | B2BC AML Manager 01 Test |
 
 
   @Outline_RtmMassD
@@ -113,12 +108,12 @@ Feature: Verify mass action workflow for Retro TM alert
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
     And I create a new RTM case with following data if "<isCaseCreationReqd>" and save:
-      | field             | value                         |
-      | Case Name Prefix  | ManualCase                    |
-      | Type/Sub-Type     | <typeSubType>                 |
-      | Organization Unit | <organizationUnit>            |
-      | Risk              | <risk>                        |
-      | Case Reason       | Further Investigation on Case |
+      | field             | value              |
+      | Case Name Prefix  | ManualCase         |
+      | Type/Sub-Type     | <typeSubType>      |
+      | Organization Unit | <organizationUnit> |
+      | Risk              | <risk>             |
+      | Case Reason       | Case created       |
     Then I validate workflow action completion message is displayed
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -128,7 +123,7 @@ Feature: Verify mass action workflow for Retro TM alert
       | Organization Unit | <organizationUnit> |
       | Alert Source      | SM                 |
     And I clear filters from Matching Alerts table on All Alerts Page
-    And I change "2" alerts from status "Ready" to status "SAR Required" if pre-requisite is "<preReq>" and logged in user "<user>"
+    And I change "2" alerts from status "Ready" to status "Activity Appears to be Unusual" if pre-requisite is "<preReq>" and logged in user "<user>" for "SM" alert source
     And I filter the results by "Status" column with "<fromStatus>" value
     And I Select "2" non locked alerts with status "<fromStatus>" on All Alerts Page
     And I click on 'Link to Current Case' Mass Action
@@ -142,6 +137,6 @@ Feature: Verify mass action workflow for Retro TM alert
       | Assigned To | <assignedTo>  |
 
     Examples:
-      | Jira Id    | user               | fromStatus   | keyAction            | toStatus    | typeSubType                    | organizationUnit | preReq | reason               | assignedTo               | isCaseCreationReqd | risk   |
-      | VSAML-4715 | test_b2bc_aml_a_01 | Ready        | Link to Current Case | Case Linked | AML - Suspicious Activity B2BC | B2BC             | false  | Doubt Present        | B2BC AML Analyst 01 Test | true               | Low    |
-      | VSAML-4718 | test_b2bc_aml_m_01 | SAR Required | Link to Current Case | Case Linked | AML - Suspicious Activity B2BC | B2BC             | true   | Regrouping of Alerts | B2BC AML Manager 01 Test | true               | Medium |
+      | Jira Id    | user               | fromStatus                     | keyAction            | toStatus    | typeSubType                    | organizationUnit | preReq | reason                | assignedTo               | isCaseCreationReqd | risk   |
+      | VSAML-4715 | test_b2bc_aml_a_01 | Ready                          | Link to Current Case | Case Linked | AML - Suspicious Activity B2BC | B2BC             | false  | Link to Existing Case | B2BC AML Analyst 01 Test | true               | Low    |
+      | VSAML-6059 | test_b2bc_aml_m_01 | Activity appears to be Unusual | Link to Current Case | Case Linked | AML - Suspicious Activity B2BC | B2BC             | true   | Link to Existing Case | B2BC AML Manager 01 Test | true               | Medium |

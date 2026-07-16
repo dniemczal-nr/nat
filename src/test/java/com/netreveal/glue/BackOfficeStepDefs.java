@@ -1,14 +1,23 @@
 package com.netreveal.glue;
 
+import com.netreveal.enums.RiskScore;
 import com.netreveal.pages.menuItems.backOffice.AccountsPage;
 import com.netreveal.pages.menuItems.backOffice.CardsPage;
 import com.netreveal.pages.menuItems.backOffice.TransactionsPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.AssociatedPartiesPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.CustomersPage;
+import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.other.*;
 import com.netreveal.support.ScenarioDataContainer;
+import com.util.DateUtil;
+import com.util.DownloadHelper;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.testng.Assert;
+import org.testng.asserts.SoftAssert;
+
+import java.util.List;
+import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -25,6 +34,8 @@ public class BackOfficeStepDefs {
     private EmployeeDetailsPage employeeDetailsPage;
     private TransactionDetailsPage transactionDetailsPage;
     private TransactionsPage transactionsPage;
+    private CommonNetRevealPage commonNetRevealPage;
+
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     @When("^I am searching for all customers on Customers Page$")
@@ -1729,9 +1740,88 @@ public class BackOfficeStepDefs {
         customerDetailsPage.clickOnAlertIdLink();
     }
 
+    @When("I clicks on the PDF download link")
+    public void iClicksOnThePDFDownloadLink() {
+        DownloadHelper downloadHelper = new DownloadHelper();
+        downloadHelper.prepareDownloadDirectory();
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.clickOnPDFDownloadLink();
+    }
+
+    @Then("I verify AMLQ PDF file is downloaded successfully")
+    public void iVerifyAmlqPdfFileIsDownloadedSuccessfully() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.validatePdfIsDownloadedSuccessfully(ScenarioDataContainer.getInstance().getValue("uniquePdfFileName"), customerDetailsPage.getPdfDownloadLink());
+    }
+
     @Then("I verify that periodic review alert is present on Customer Details Page")
     public void iVerifyPeriodicReviewAlertIsPresent() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.verifyTableHasRecords();
+    }
+
+    @When("I assert that cdd risk is {string} on Customer detail page")
+    public void iVerifyCddRiskForACustomer(String expectedRiskLevel) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        String actualRiskLevel = customerDetailsPage.getCurrentCddRisk();
+        Assert.assertEquals(actualRiskLevel,expectedRiskLevel,  "Risk level is not as expected" + "Expected:" + expectedRiskLevel + "Actual:" + actualRiskLevel);
+    }
+
+    @When("I deSelect all reason selected for adjustment of CDD Risk level for Customer on Customer Details Page")
+    public void iUnSelectAllRiskAdjustmentReasonForCddRisk() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.deSelectAllReasonForCddRiskAdjustment();
+    }
+
+    @When("I deSelect reason {string} selected for adjustment of CDD Risk level for Customer on Customer Details Page")
+    public void iUnSelectReasonForRiskAdjustmentReasonForCddRisk(String reason) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.deSelectReasonForCddRiskAdjustment(reason);
+    }
+
+    @When("I verify that next review date is as expected for given risk score {string} alert on Customer Details Page")
+    public void iVerifyNextReviewDate(String riskLevel) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        String currentScoreDate = customerDetailsPage.getCurrentScoreDate().split(",")[0];
+        String actualNextReviewDate = customerDetailsPage.getNextReviewDate();
+        String expectedNextReviewDate = DateUtil.calculateNextDate(currentScoreDate, RiskScore.valueOf(riskLevel.toUpperCase()).getTotalNoOfDays());
+        Assert.assertEquals(actualNextReviewDate, expectedNextReviewDate, "Next review date is not as expected" + "Expected:" + expectedNextReviewDate + "Actual:" + actualNextReviewDate);
+    }
+
+    @When("I am searching with customer id on Customers Page")
+    public void iSearchWithCustomerId() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.findCustomerById(ScenarioDataContainer.getInstance().getValue("id"));
+    }
+
+    @When("I verify address present on Customer detail page is expected {string}")
+    public void iVerifyAddressForCustomer(String customerAddress) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        Assert.assertEquals(customerDetailsPage.getCustomerAddress().trim(),customerAddress);
+    }
+
+    @Then("I Validate below fields are displayed in Customers Tab on Alert Details Page")
+    public void iAssertFieldValuesInLinkedCustomerDetailTab(io.cucumber.datatable.DataTable dataTable) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        SoftAssert softAssert = new SoftAssert();
+        List<Map<String, String>> fields = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> field : fields) {
+            String fieldName = field.get("fieldName");
+            String expectedValue = field.get("expectedValue");
+            String actualValue = customerDetailsPage
+                    .getCustomerHeaderValue(fieldName)
+                    .trim();
+            softAssert.assertTrue(
+                    actualValue.contains(expectedValue),
+                    "Expected value to be contained. Actual: " + actualValue + " | Expected part: " + expectedValue);
+        }
+        softAssert.assertAll();
+    }
+
+    @Then("I verify that no risk level alert is generated for the customer on Customer Details Page")
+    public void iVerifyNoRiskLevelChangeAlertIsGenerated() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        Assert.assertEquals(customerDetailsPage.getTotalCddAlertOnCustomer(),1, "Risk level change alert is generated for the customer");
+
     }
 }

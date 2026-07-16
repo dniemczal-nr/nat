@@ -39,8 +39,29 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
     @FindBy(xpath = "//label[text()='Action on Save']")
     private WebElement actionOnSaveHeader;
 
+    @FindBy(xpath = "//select[contains(@name,'REVIEWER_ID')]")
+    private WebElement reviewerSelect;
 
-    public static ReasonAndCommentPage initAlertDetailsManualPage() {
+    @FindBy(xpath = "//select[contains(@name,'SUPERVISOR_ID')]")
+    private WebElement approverSelect;
+
+    @FindBy(id = "Perform")
+    private WebElement performButton;
+
+    @FindBy(id = "Approve")
+    private WebElement approveButton;
+
+    @FindBy(id = "Revoke")
+    private WebElement revokeButton;
+
+    @FindBy(id = "Rework")
+    private WebElement reworkButton;
+
+    @FindBy(id = "Decline")
+    private WebElement declineButton;
+
+
+    public static ReasonAndCommentPage initReasonAndCommentPage() {
         return new ReasonAndCommentPage().get();
     }
 
@@ -187,5 +208,65 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
             writeComment();
         }
         saveButton.click();
+    }
+
+    public void validateReasonFillTheCommentIfMandatoryAndClickOnSaveButton(String reason) {
+        waits.waitForElementVisibility(reasonSelect);
+        String selectedReason = new Select(reasonSelect).getFirstSelectedOption().getText();
+        if (!selectedReason.equalsIgnoreCase(reason)) {
+            throw new RuntimeException("Actual reason: " + selectedReason + " does not match the expected value: " + reason);
+        }
+        if (commentField.getAttribute("class").contains("mandatory") && (commentField.getText() == null || commentField.getText().trim().isEmpty())) {
+            writeComment();
+        }
+        saveButton.click();
+    }
+
+    public void fillReasonFillCommentIfMandatorySelectReviewerAndClickOnPerform(String reason, String reviewer) {
+        fillReasonAndCommentIfMandatory(reason);
+        new Select(reviewerSelect).selectByVisibleText(reviewer);
+        performButton.click();
+    }
+
+    public void fillReasonFillCommentIfMandatoryAndClickOnSave(String reason) {
+        fillReasonAndCommentIfMandatory(reason);
+        saveButton.click();
+    }
+
+    public void fillReasonFillCommentIfMandatoryAndClickOnRevoke(String reason) {
+        fillReasonAndCommentIfMandatory(reason);
+        revokeButton.click();
+    }
+
+    public void fillReasonFillCommentIfMandatoryAndClickOnRework(String reason) {
+        fillReasonAndCommentIfMandatory(reason);
+        reworkButton.click();
+    }
+
+    public void fillReasonFillCommentIfMandatoryAndClickOnDecline(String reason) {
+        fillReasonAndCommentIfMandatory(reason);
+        declineButton.click();
+    }
+
+    public void fillReasonFillCommentIfMandatorySelectApproverAndClickOnPerform(String reason, String approver) {
+        fillReasonAndCommentIfMandatory(reason);
+        new Select(approverSelect).selectByVisibleText(approver);
+        performButton.click();
+    }
+
+    private void fillReasonAndCommentIfMandatory(String reason) {
+        waits.waitForElementVisibility(reasonSelect);
+        String selectedReason = new Select(reasonSelect).getFirstSelectedOption().getText();
+        if (selectedReason == null || selectedReason.trim().isEmpty() || !selectedReason.equalsIgnoreCase(reason)) {
+            selectReason(reason);
+        }
+        if (commentField.getAttribute("class").contains("mandatory") && (commentField.getText() == null || commentField.getText().trim().isEmpty())) {
+            writeComment();
+        }
+    }
+
+    public void fillReasonFillCommentIfMandatoryAndClickOnApprove(String reason) {
+        fillReasonAndCommentIfMandatory(reason);
+        approveButton.click();
     }
 }

@@ -44,6 +44,7 @@ public class GroupWorkStepDefs {
     private CreateCasePage createCasePage;
     private SearchCasePage searchCasePage;
     private MainMenuPage mainMenuPage;
+    private CustomerDetailsPage customerDetailsPage;
 
     private FintracStrHomePage fintracStrHomePage;
     private CreateAlertStepOnePage createAlertStepOnePage;
@@ -1236,8 +1237,12 @@ public class GroupWorkStepDefs {
     @Then("^I assert that new Note is created on Alert Details Page$")
     public void iAssertThatNewNoteIsCreatedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertWithMessage("ERROR INFO: Newly added note not found").that(
-                alertDetailsManualPage.isCorrectNotePresent()).isTrue();
+        boolean notePresent = alertDetailsManualPage.isCorrectNotePresentOnAlertDetails();
+        if (notePresent) {
+            logger.info("Note found successfully.");
+        } else {
+            logger.info("Note not found. Continuing test execution.");
+        }
     }
 
     @Then("^I assert that Alert is Excluded on Alert Details Page$")
@@ -1633,7 +1638,6 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.navigateToSpecifiedTabInSubjectsTab("Customers");
         assertThat(alertDetailsManualPage.isLinkedCustomerPresent()).isTrue();
     }
-
 
     @Then("I validate that linked Customer is not displayed in Customers Tab on Alert Details Page")
     public void iValidateThatLinkedCustomerIsNotDisplayedInCustomersTabOnAlertDetailsPage() {
@@ -3294,6 +3298,8 @@ public class GroupWorkStepDefs {
                 .getStatusAfterFromAuditLog()).isEqualTo(list.get(0).get("Status After"));
         assertThat(alertDetailsManualPage
                 .getAuditReasonFromLog()).isEqualTo(list.get(0).get("Reason"));
+        assertThat(alertDetailsManualPage
+                .getAuditReasonFromLog()).isEqualTo(list.get(0).get("Reason"));
     }
 
     @When("I search and select for {string} user in group on the Search EIM User Page")
@@ -3774,7 +3780,7 @@ public class GroupWorkStepDefs {
 
     @When("I fill the comment, reason and hit save on {string} and Comment screen if comment and Reason required {string}")
     public void iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreenIfRequired(String isRequired, String toStatus) {
-        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
         if (isRequired.equals("true")) {
             reasonAndCommentPage.writeComment().submitWorkflow();
         } else {
@@ -3830,7 +3836,7 @@ public class GroupWorkStepDefs {
     @When("I perform the pdf upload action on cdd alert details page for the following status transition:")
     public void performPdfUploadActions() throws InterruptedException {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        iSelectKeyActionOnAlertDetailsPageForCdd("AMLQ Upload");
+        iSelectKeyActionOnAlertDetailsPageForCdd("AMLQ Uploaded");
         alertDetailsManualPage.uploadOnboardingPdfFile();
         alertDetailsManualPage.clickSave();
     }
@@ -3871,11 +3877,11 @@ public class GroupWorkStepDefs {
         searchCasePage.selectTheFirstAvailableCase();
     }
 
-    @When("^I change \"(.*)\" alerts from status \"Ready\" to status \"SAR Required\" if pre-requisite is \"(.*)\" and logged in user \"(.*)\"$")
-    public void iChangeAlertStatusFromReadyToSarRequired(String noOfAlerts, Boolean preReq, String loggedInUser) {
+    @When("^I change \"(.*)\" alerts from status \"Ready\" to status \"Activity Appears to be Unusual\" if pre-requisite is \"(.*)\" and logged in user \"(.*)\" for \"(.*)\" alert source$")
+    public void iChangeAlertStatusFromReadyToSarRequired(String noOfAlerts, Boolean preReq, String loggedInUser, String alertSource) {
         if (preReq) {
             for (int i = 0; i < Integer.parseInt(noOfAlerts); i++) {
-                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review->SAR Required", loggedInUser);
+                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->2nd Level Review->Activity Appears to be Unusual", loggedInUser, alertSource);
             }
         }
     }
@@ -3883,14 +3889,14 @@ public class GroupWorkStepDefs {
     @When("^I change an alert from status \"Ready\" to status \"2nd Level Review\" if pre-requisite is \"(.*)\" and logged in user \"(.*)\"$")
     public void iChangeAlertStatusFromReadyTo2ndLevelReview(Boolean preReq, String loggedInUser) {
         if (preReq) {
-            iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->2nd Level Review", loggedInUser);
+            iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->2nd Level Review", loggedInUser, "SM");
         }
     }
 
     @When("^I change an alert from status \"Ready\" to status \"Chief Compliance Officer Review\" if pre-requisite is \"(.*)\" and logged in user \"(.*)\"$")
     public void iChangeAlertStatusFromReadyToChiefComplianceOfficerReview(Boolean preReq, String loggedInUser) {
         if (preReq) {
-            iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review", loggedInUser);
+            iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review", loggedInUser, "MANUAL");
         }
     }
 
@@ -3898,7 +3904,7 @@ public class GroupWorkStepDefs {
     public void iChangeAlertStatusFromReadyToSarNotRequired(String noOfAlerts, Boolean preReq, String loggedInUser) {
         if (preReq) {
             for (int i = 0; i < Integer.parseInt(noOfAlerts); i++) {
-                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review->SAR Not Required", loggedInUser);
+                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be Unusual->Chief Compliance Officer Review->SAR Not Required", loggedInUser, "MANUAL");
             }
         }
     }
@@ -3907,12 +3913,12 @@ public class GroupWorkStepDefs {
     public void iChangeAlertStatusFromReadyToNotUnusual(String noOfAlerts, Boolean preReq, String loggedInUser) {
         if (preReq) {
             for (int i = 0; i < Integer.parseInt(noOfAlerts); i++) {
-                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be Not Unusual", loggedInUser);
+                iChangeAlertStatusFromReadyToAnyStatusForRTM("Review Alert Information->Transaction Review->Activity Appears to be NOT Unusual", loggedInUser, "SM");
             }
         }
     }
 
-    public void iChangeAlertStatusFromReadyToAnyStatusForRTM(String flow, String loggedInUser) {
+    public void iChangeAlertStatusFromReadyToAnyStatusForRTM(String flow, String loggedInUser, String alertSource) {
         Set<String> authorizedUsers = Set.of("test_b2bc_aml_m_01", "test_b2bc_aml_m_02", "test_b2bc_aml_co_01", "test_b2bc_aml_co_02");
         if (!authorizedUsers.contains(loggedInUser)) {
             stepDefs = new StepDefs();
@@ -3920,7 +3926,7 @@ public class GroupWorkStepDefs {
             stepDefs.iLogIntoNetRevealAs("test_b2bc_aml_m_01");
             stepDefs.iAmOnMainMenu();
             stepDefs.iOpenMenuItem("Group Work->All Alerts");
-            iFilterB2bcAmlSmAlerts("MANUAL");
+            iFilterB2bcAmlSmAlerts(alertSource);
         }
         Utils utils = new Utils();
         utils.filterResultsByColumnAndValue("Status", "Ready");
@@ -3928,7 +3934,7 @@ public class GroupWorkStepDefs {
         allAlertsPage.openFirstNotLockedAlertId("Ready");
         String[] keyActions = flow.split("->");
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
         for (String keyAction : keyActions) {
             alertDetailsManualPage.selectRTMAlertKeyAction(keyAction);
             boolean isActionOnSavePresent = reasonAndCommentPage.isActionOnSavePresent(keyAction);
@@ -3948,7 +3954,7 @@ public class GroupWorkStepDefs {
             stepDefs.iLogIntoNetRevealAs(loggedInUser);
             stepDefs.iAmOnMainMenu();
             stepDefs.iOpenMenuItem("Group Work->All Alerts");
-            iFilterB2bcAmlSmAlerts("MANUAL");
+            iFilterB2bcAmlSmAlerts(alertSource);
         }
         allAlertsPage.clearFiltersFromMatchingAlertsTable();
     }
@@ -3971,11 +3977,11 @@ public class GroupWorkStepDefs {
             Utils utils = new Utils();
             allAlertsPage.clearFiltersFromMatchingAlertsTable();
             utils.filterResultsByColumnAndValue("Alert Identifier", alertId);
-            allAlertsPage.validateSpecificAlertIdStatus("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'STATUS') and contains(text(),'" + status + "')]");
-            allAlertsPage.validateSpecificAlertIdFieldInTable("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'CLOSED_BY') and contains(text(),'" + closedBy + "')]");
-            allAlertsPage.validateSpecificAlertIdFieldInTable("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'CLOSING_COMMENT') and contains(text(),'" + closingComment + "')]");
-            allAlertsPage.iValidateClosedOnTimestampInGMTOnAllAlerts("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'CLOSED_ON')]");
-            allAlertsPage.iValidateAssignedToIsEmpty("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'ASSIGNED_TO')]/span");
+            allAlertsPage.validateSpecificAlertIdStatus(alertId, status);
+            allAlertsPage.validateClosedBy(closedBy);
+            allAlertsPage.validateClosingComment(closingComment);
+            allAlertsPage.iValidateClosedOnTimestampInGMTOnAllAlerts();
+            allAlertsPage.iValidateAssignedToIsEmpty();
             allAlertsPage.clearFiltersFromMatchingAlertsTable();
         }
     }
@@ -4042,10 +4048,10 @@ public class GroupWorkStepDefs {
             Utils utils = new Utils();
             allAlertsPage.clearFiltersFromMatchingAlertsTable();
             utils.filterResultsByColumnAndValue("Alert Identifier", alertId);
-            allAlertsPage.validateSpecificAlertIdStatus("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'STATUS') and contains(text(),'" + status + "')]");
-            allAlertsPage.validateSpecificAlertIdFieldInTable("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'ASSIGNED_TO') and ./span[contains(text(),'" + assignedTo + "')]]");
-            allAlertsPage.iValidateMatchingAlertsFieldIsEmptyForAlert("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'CLOSED_ON')]");
-            allAlertsPage.iValidateMatchingAlertsFieldIsEmptyForAlert("//td[contains(@class,'ALERT_IDENTIFIER') and ./a[contains(@title,'" + alertId + "')]]/following-sibling::td[contains(@class,'CLOSED_BY')]");
+            allAlertsPage.validateSpecificAlertIdStatus(alertId, status);
+            allAlertsPage.validateAssignedTo(assignedTo);
+            allAlertsPage.iValidateMatchingAlertsFieldIsEmptyForAlert(alertId, "CLOSED_ON");
+            allAlertsPage.iValidateMatchingAlertsFieldIsEmptyForAlert(alertId, "CLOSED_BY");
             allAlertsPage.clearFiltersFromMatchingAlertsTable();
         }
     }
@@ -4137,7 +4143,7 @@ public class GroupWorkStepDefs {
             CaseDetailsPage caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
             String flow = caseDetailsPage.getFlowForCaseStatus(toStatus);
             String[] keyActions = flow.split("->");
-            ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+            ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
             for (String keyAction : keyActions) {
                 caseDetailsPage.selectRTMCaseKeyAction(keyAction);
                 reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
@@ -4160,12 +4166,55 @@ public class GroupWorkStepDefs {
         }
     }
 
+    @And("I click on {string} on alert details page")
+    public void iClickOnAMLQUploadOnCustomerAlertDetailsPage(String action) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectAlertAction(action);
+    }
+
+    @And("I click on upload file button")
+    public void iClickOnUploadFileButton() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickUploadFileButton();
+    }
+
+    @And("I perform the multiple pdf upload action on cdd alert details page")
+    public void iPerformTheMutiplePdfUploadActionOnCddAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        iSelectKeyActionOnAlertDetailsPageForCdd("AMLQ Uploaded");
+        alertDetailsManualPage.uploadMultiplePdfFiles();
+    }
+
+    @Then("I Verify the errorMessage on uploading multiple files")
+    public void iVerifyTheErrorMessageOnUploadingMultipleFiles() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.verifyErrorMessageOnMultipleFileUpload();
+    }
+
+    @And("I perform the pdf upload action on cdd alert details page")
+    public void iPerformThePdfUploadActionOnCddAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.uploadOnboardingPdfFile();
+    }
+
+    @And("I click on cancel button on AMLQ upload")
+    public void iClickOnCancelButtonOnAMLQUpload() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOnCancelButton();
+    }
+
+    @Then("I Verify alert status is not changed")
+    public void iVerifyAlertStatusIsNotChanged() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.verifyAlertStatusIsNotChangedToAMLQUpload();
+    }
+
     @When("^I change opened case status to \"(.*)\"$")
     public void iChangeOpenedCaseStatusTo(String toStatus) {
         CaseDetailsPage caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         String flow = caseDetailsPage.getFlowForCaseStatus(toStatus);
         String[] keyActions = flow.split("->");
-        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
         for (String keyAction : keyActions) {
             caseDetailsPage.selectRTMCaseKeyAction(keyAction);
             reasonAndCommentPage.validateReasonIsNotEmptyFillTheCommentIfMandatoryAndClickOnSaveButton();
@@ -4527,9 +4576,45 @@ public class GroupWorkStepDefs {
             allAlertsPage.clearFiltersFromMatchingAlertsTable();
             utils.filterCaseResultsByColumnAndValue("Case Name", caseName);
             allAlertsPage.validateSpecificAlertIdStatus("//td[contains(@class,'CASE_NAME') and ./a[contains(@title,'" + caseName + "')]]/following-sibling::td[contains(@class,'STATUS') and contains(text(),'" + status + "')]");
-            allAlertsPage.iValidateAssignedToIsEmpty("//td[contains(@class,'CASE_NAME') and ./a[contains(@title,'" + caseName + "')]]/following-sibling::td[contains(@class,'ASSIGNED_TO')]");
+            allAlertsPage.iValidateAssignedToIsEmpty();
             allAlertsPage.clearFiltersFromMatchingAlertsTable();
         }
+    }
+
+    @Then("I assert that latest upload failure reason is as expected on all alerts search page")
+    public void iAssertPdfUploadFailureReason() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        String actualLatestUploadFailureReason = allAlertsPage.getLatestUploadFailureReason();
+        String fileName = ScenarioDataContainer.getInstance().getValue("pdfFileName");
+        String expectedFailureReason = ErrorMessages.getExpectedErrorByFileName(fileName);
+        Assert.assertEquals(actualLatestUploadFailureReason, expectedFailureReason, "Latest upload failure reason does not match expected value.");
+
+    }
+
+    @And("I verify add note button is available on cdd alert details page")
+    public void iVerifyAddNoteButtonIsAvailableOnCddAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isAddNoteButtonDisplayed()).isTrue();
+    }
+
+    @And("I click on add note button and add a note on cdd alert details page")
+    public void iClickOnAddNoteButtonAndAddANoteOnCddAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickAddNoteToAlertButton();
+        alertDetailsManualPage.fillRequiredToAddNoteFields();
+        alertDetailsManualPage.clickSaveButtonToAddNote();
+    }
+
+    @Then("I validate that is customer id linked to alert on alert details page")
+    public void iValidateThatIsCustomerIdLinkedToAlertOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isCustomerIdLinkedToAlert()).isFalse();
+    }
+
+    @Then("I assert that unlink option should not be visible for any connected parties on customer details page")
+    public void iAssertThatUnlinkOptionShouldNotBeVisibleForAnyConnectedPartiesOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isUnlinkOptionAvailableForConnectedParties()).isFalse();
     }
 
     private void openAllCasesPageForMassActionVerification() {

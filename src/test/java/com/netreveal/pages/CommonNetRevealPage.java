@@ -2,6 +2,7 @@ package com.netreveal.pages;
 
 import com.frameworkium.core.ui.pages.*;
 import com.netreveal.support.*;
+import com.util.DownloadHelper;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.*;
 
@@ -67,6 +68,9 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     private WebElement wlmDetectionCheckName;
     @FindBy(xpath = "//a[contains(@class,'next')]")
     private WebElement nextPageButton;
+
+    @FindBy(xpath = "//div[contains(@class,'success')]")
+    private WebElement successLabel;
 
     @FindAll({
             @FindBy(xpath = "//td[contains(@class, 'CHECK_NAME')]")
@@ -340,4 +344,28 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         return wlmDetectionCheckName.getText();
     }
 
+    public void verifyWorkflowActionCompletion() {
+        String successLabelExpected = "CFG-20009 - Workflow action completed.";
+        String actualText = successLabel.getText().replace("\n", "").replace("\r", "").trim();
+        if (!actualText.equalsIgnoreCase(successLabelExpected)) {
+            throw new AssertionError("Workflow action not completed! Expected: '" + successLabelExpected + "', but found: '" + actualText + "'.");
+        }
+    }
+
+    public void validatePdfIsDownloadedSuccessfully(String filename , WebElement documentLink) {
+        DownloadHelper downloadHelper = new DownloadHelper();
+        try {
+            downloadHelper.waitForFileDownload();
+            if (!downloadHelper.isReportPdfDownloaded()) {
+                throw new RuntimeException("Report PDF was not downloaded successfully");
+            }
+        } catch (Exception ex) {
+            try {
+                String href = documentLink.getAttribute("href");
+                downloadHelper.verifyDownloadedFileName(driver, href, filename);
+            } catch (Exception e) {
+                throw new RuntimeException("Error verifying downloaded file name", e);
+            }
+        }
+    }
 }
