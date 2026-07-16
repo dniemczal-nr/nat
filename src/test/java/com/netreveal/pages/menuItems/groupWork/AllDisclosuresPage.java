@@ -77,6 +77,9 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
     @FindBy(xpath = "//tr[contains(@id, 'Resultsrow0')]//a")
     private WebElement firstEimUserFromList;
 
+    @FindBy(xpath = "//td[contains(@class, 'EFILE_ID')]/a")
+    private WebElement efileIdAllDisclosuresTable;
+
     public void clickClearButtonToClearSearchCriteria() {
         waits.waitForElementToBeClickableAndClick(clearButton);
     }
@@ -197,6 +200,12 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
         waits.waitForElementToBeClickableAndClick(searchEimUserButton);
         waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(firstEimUserFromList);
+    }
+
+    public void getEfileIdFromAllDisclosures() {
+        waits.waitForElementVisibility(efileIdAllDisclosuresTable);
+        String efileId = efileIdAllDisclosuresTable.getText().trim();
+        scenarioDataContainer.putValue("eFileIdRTM", efileId);
     }
 
 }
