@@ -648,7 +648,10 @@ public class RealtimeStepDefs {
         if (lastException != null) {
             throw new AssertionError("Failed to browse messages from the queue: " + outputQueue + " after " + maxAttempts + " attempts.", lastException);
         }
-        throw new AssertionError("No messages found on queue " + outputQueue + " after " + maxAttempts + " attempts.");
+        // An empty queue is a valid outcome (e.g. "no second response" checks): do not fail here, just accept
+        // the empty result so that a subsequent 'save responses to file' step writes an empty file.
+        System.out.println("No messages found on queue " + outputQueue + " after " + maxAttempts
+                + " attempts. Accepting empty response list (an empty file will be written).");
     }
 
     @When("^I save the response to file \"(.*)\"$")

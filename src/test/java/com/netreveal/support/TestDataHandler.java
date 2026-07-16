@@ -2559,23 +2559,42 @@ public class TestDataHandler {
         System.out.println("DEBUG [no-second-response] <Message> blocks     = " + idsPresent.size());
         System.out.println("DEBUG [no-second-response] Ids present in file  = " + idsPresent);
 
+        // A "second response" is identified ONLY by its decision content (APPROVED / DISAPPROVED).
+        // First responses (HIT / NOHIT) share the same <Id> and MUST be ignored here.
         List<String> matches = findAllMessageBlocksById(xmlContent, messageId);
 
-        if (matches.isEmpty()) {
+        List<String> secondResponses = new ArrayList<>();
+        for (String block : matches) {
+            String upper = block.toUpperCase();
+            if (upper.contains("APPROVED") || upper.contains("DISAPPROVED")) {
+                secondResponses.add(block);
+            }
+        }
+
+        if (secondResponses.isEmpty()) {
             System.out.println("Validation passed: no <Message> block with Id '" + messageId
-                    + "' -> no second response was sent for the remembered unique message id.");
+                    + "' containing APPROVED/DISAPPROVED -> no second response was sent (HIT/NOHIT ignored). "
+                    + "Matching Id blocks inspected: " + matches.size() + ".");
             return;
         }
 
-        System.out.println("Validation FAILED: found " + matches.size()
-                + " <Message> block(s) matching remembered unique Id '" + messageId + "':");
-        for (int i = 0; i < matches.size(); i++) {
+        System.out.println("Validation FAILED: found " + secondResponses.size()
+                + " <Message> block(s) with Id '" + messageId + "' containing APPROVED/DISAPPROVED:");
+        StringBuilder matchedContent = new StringBuilder();
+        for (int i = 0; i < secondResponses.size(); i++) {
+            String fullBlock = "<Message>" + secondResponses.get(i) + "</Message>";
             System.out.println("---- matched second response #" + (i + 1) + " (Id=" + messageId + ") ----");
-            System.out.println("<Message>" + matches.get(i) + "</Message>");
+            System.out.println(fullBlock);
+            matchedContent.append(System.lineSeparator())
+                    .append("---- matched second response #").append(i + 1)
+                    .append(" (Id=").append(messageId).append(") ----").append(System.lineSeparator())
+                    .append(fullBlock);
         }
-        throw new AssertionError("Unexpected second response detected for remembered unique message id '"
-                + messageId + "': " + matches.size() + " matching <Message> block(s) present in file "
-                + responseFile + ". Ids present in file: " + idsPresent);
+        throw new AssertionError("Unexpected second response (APPROVED/DISAPPROVED) detected for remembered "
+                + "unique message id '" + messageId + "': " + secondResponses.size()
+                + " matching <Message> block(s) present in file " + responseFile
+                + ". Ids present in file: " + idsPresent
+                + ". Matched message content:" + matchedContent);
     }
 
     /**

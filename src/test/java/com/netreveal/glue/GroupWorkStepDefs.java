@@ -385,6 +385,16 @@ public class GroupWorkStepDefs {
         transactionWorklistPage.openAlert(alertNumber);
     }
 
+    @When("^I open Alert number \"(.*)\" on Associated Alerts Page$")
+    public void iOpenAlertNumberOnAssociatedAlertsPage(String alertNumber) {
+        associatedAlertsPage = AssociatedAlertsPage.initAssociatedAlertsPage();
+        try {
+            associatedAlertsPage.openAlertByRow(Integer.parseInt(alertNumber.trim()));
+        } catch (NumberFormatException e) {
+            throw new AssertionError("Invalid alert number on Associated Alerts Page: '" + alertNumber + "'", e);
+        }
+    }
+
     @When("^I open Alert with \"(.*)\" value in Detection Check column$")
     public void iOpenAlertWithValueInDetectionCheckColumn(String detectionCheck) {
         associatedAlertsPage = AssociatedAlertsPage.initAssociatedAlertsPage();
