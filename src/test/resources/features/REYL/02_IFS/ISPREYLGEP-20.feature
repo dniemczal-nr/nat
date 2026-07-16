@@ -10,7 +10,7 @@ Feature: Customers meeting details validation in CUSTOMERS and REYL_CUSTOMER_INF
     Given I open NetReveal Environment
 
   @TC-GEP20-INSERT
-  Scenario: Load DONOTUPDATE(INSERT) test customers and process them
+  Scenario: Load test customers and process them
     Given I increment endofday by one for default orgunit
     And I set connection with BATCH server
     And I set SFTP Channel connection with BATCH server
