@@ -2527,6 +2527,57 @@ public class TestDataHandler {
         return null;
     }
 
+    public List<String> findAllMessageBlocksById(String xmlContent, String messageId) {
+        List<String> matches = new ArrayList<>();
+        Pattern messagePattern = Pattern.compile("<Message>(.*?)</Message>", Pattern.DOTALL);
+        Matcher messageMatcher = messagePattern.matcher(xmlContent);
+        Pattern idPattern = Pattern.compile("<Id>(.*?)</Id>", Pattern.DOTALL);
+
+        while (messageMatcher.find()) {
+            String messageBlock = messageMatcher.group(1);
+            Matcher idMatcher = idPattern.matcher(messageBlock);
+            if (idMatcher.find() && messageId.equals(idMatcher.group(1).trim())) {
+                matches.add(messageBlock);
+            }
+        }
+        return matches;
+    }
+
+    public void confirmNoSecondResponseForId(String xmlContent, String messageId, String responseFile) {
+        // Gather every <Message>/<Id> present so the log clearly explains what was inspected.
+        List<String> idsPresent = new ArrayList<>();
+        Pattern messagePattern = Pattern.compile("<Message>(.*?)</Message>", Pattern.DOTALL);
+        Matcher messageMatcher = messagePattern.matcher(xmlContent);
+        Pattern idPattern = Pattern.compile("<Id>(.*?)</Id>", Pattern.DOTALL);
+        while (messageMatcher.find()) {
+            Matcher idMatcher = idPattern.matcher(messageMatcher.group(1));
+            idsPresent.add(idMatcher.find() ? idMatcher.group(1).trim() : "<no-Id>");
+        }
+
+        System.out.println("DEBUG [no-second-response] file                 = " + responseFile);
+        System.out.println("DEBUG [no-second-response] remembered unique Id = " + messageId);
+        System.out.println("DEBUG [no-second-response] <Message> blocks     = " + idsPresent.size());
+        System.out.println("DEBUG [no-second-response] Ids present in file  = " + idsPresent);
+
+        List<String> matches = findAllMessageBlocksById(xmlContent, messageId);
+
+        if (matches.isEmpty()) {
+            System.out.println("Validation passed: no <Message> block with Id '" + messageId
+                    + "' -> no second response was sent for the remembered unique message id.");
+            return;
+        }
+
+        System.out.println("Validation FAILED: found " + matches.size()
+                + " <Message> block(s) matching remembered unique Id '" + messageId + "':");
+        for (int i = 0; i < matches.size(); i++) {
+            System.out.println("---- matched second response #" + (i + 1) + " (Id=" + messageId + ") ----");
+            System.out.println("<Message>" + matches.get(i) + "</Message>");
+        }
+        throw new AssertionError("Unexpected second response detected for remembered unique message id '"
+                + messageId + "': " + matches.size() + " matching <Message> block(s) present in file "
+                + responseFile + ". Ids present in file: " + idsPresent);
+    }
+
     /**
      * Extracts the code value from the second response (resultItem with id=2).
      * @param messageBlock The message block to search

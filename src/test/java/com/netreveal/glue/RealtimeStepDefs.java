@@ -1183,18 +1183,10 @@ public class RealtimeStepDefs {
         String expectedId = testDataHandler.getMessageIdFromCommonDataHolder();
         String xmlContent = FileReaderSupport.read(responseFile);
 
-        System.out.println("DEBUG: Checking for no second response for message ID: " + expectedId);
-        System.out.println("DEBUG: File content: " + xmlContent);
-
-        String messageBlock = testDataHandler.findMessageBlockById(xmlContent, expectedId);
-
-        if (messageBlock == null) {
-            System.out.println("Validation passed: No <Message> block found with Id: " + expectedId);
-            return;
-        }
-
-        testDataHandler.validateNoSecondResponse(messageBlock, expectedId);
-        System.out.println("Validation passed: No unexpected second response (APPROVED/DISAPPROVED) for Id " + expectedId);
+        // A second response is any <Message> block carrying the same <Id> as the sent message.
+        // confirmNoSecondResponseForId inspects ALL blocks (not just the first) and logs exactly
+        // which block(s) were matched, so a failure clearly points to the offending response.
+        testDataHandler.confirmNoSecondResponseForId(xmlContent, expectedId, responseFile);
     }
 
     @When("^I confirm there is no second response for remembered unique message id on queue \"(.*)\"$")
