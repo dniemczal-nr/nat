@@ -284,28 +284,44 @@ public class Utils extends BasePage<Utils> {
 
     public void callScreen(String menuOption) {
         List<String> menuPath = new ArrayList<String>(Arrays.asList(menuOption.split("->")));
-        String lastElementXpath = "//nav//li[contains(.,\'" + menuPath.get(0) + "\')]";
-        for (int i = 0; i <= menuPath.size() - 1; i++) {
-            if (i == 0) {
-                waits.waitForElementToBeClickable(By.xpath(lastElementXpath));
-            } else if (i == menuPath.size() - 1) { // last menu option must be clicked
-                WebElement menuElement = driver.findElement(By.xpath(lastElementXpath));
-                hoverActionForElement(menuElement, lastElementXpath);
-                lastElementXpath += "//a[contains(.,\'" + menuPath.get(i) + "\')]";
+        RuntimeException lastError = null;
 
-                waits.waitForElementToBeClickable(By.xpath(lastElementXpath));
-                WebElement lastMenuElement = driver.findElement(By.xpath(lastElementXpath));
+        for (int attempt = 1; attempt <= 2; attempt++) {
+            String lastElementXpath = "//nav//li[contains(.,\'" + menuPath.get(0) + "\')]";
+            try {
+                for (int i = 0; i <= menuPath.size() - 1; i++) {
+                    if (i == 0) {
+                        waits.waitForElementToBeClickable(By.xpath(lastElementXpath));
+                    } else if (i == menuPath.size() - 1) { // last menu option must be clicked
+                        WebElement menuElement = driver.findElement(By.xpath(lastElementXpath));
+                        hoverActionForElement(menuElement, lastElementXpath);
+                        lastElementXpath += "//a[contains(.,\'" + menuPath.get(i) + "\')]";
 
-                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", lastMenuElement);
-                waits.waitForElementToBeClickable(lastMenuElement);
-                lastMenuElement.click();
-            } else {
-                WebElement menuElement = driver.findElement(By.xpath(lastElementXpath));
-                hoverActionForElement(menuElement, lastElementXpath);
-                lastElementXpath += "//li[contains(.,\'" + menuPath.get(i) + "\')]";
-                waits.waitForElementToBeClickable(By.xpath(lastElementXpath));
+                        waits.waitForElementToBeClickable(By.xpath(lastElementXpath));
+                        WebElement lastMenuElement = driver.findElement(By.xpath(lastElementXpath));
+
+                        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", lastMenuElement);
+                        waits.waitForElementToBeClickable(lastMenuElement);
+                        lastMenuElement.click();
+                    } else {
+                        WebElement menuElement = driver.findElement(By.xpath(lastElementXpath));
+                        hoverActionForElement(menuElement, lastElementXpath);
+                        lastElementXpath += "//li[contains(.,\'" + menuPath.get(i) + "\')]";
+                        waits.waitForElementToBeClickable(By.xpath(lastElementXpath));
+                    }
+                }
+                return;
+            } catch (NoSuchElementException | TimeoutException ex) {
+                lastError = new RuntimeException("Unable to navigate to menu option: " + menuOption, ex);
+                if (attempt < 2) {
+                    // Recover when the menu tree is collapsed/not rendered yet.
+                    new Actions(driver).sendKeys(Keys.chord(Keys.F9)).build().perform();
+                    waits.waitForSeconds(2);
+                }
             }
         }
+
+        throw lastError;
     }
 
     public Map<String, String> convertListOfMapsIntoMap(List<Map<String, String>> listOfMaps) {
