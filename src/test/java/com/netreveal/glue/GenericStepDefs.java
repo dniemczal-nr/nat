@@ -1474,7 +1474,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I wait here for: \"([^\"]*)\" seconds$")
     public void iWaitHereForSeconds(String time) throws Throwable {
-        Thread.sleep(1000 * Integer.parseInt(time));
+        waits.waitForSecondsKeepingSessionAlive(Integer.parseInt(time), 30);
+    }
+
+    @When("^I wait for (\\d+) seconds$")
+    public void iWaitForSeconds(int time) {
+        waits.waitForSeconds(time);
     }
 
     @Then("^I see value: \"([^\"]*)\" in cell: \"([^\"]*)\" in row: \"([^\"]*)\" in section id: \"([^\"]*)\"$")
@@ -2434,7 +2439,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I click element by text: \"(.*)\"$")
     public void iClickElementByText(String elementText) throws Throwable {
-        String xpath = ".//label[text()='" + elementText + "'] | .//span[text()='" + elementText + "']";
+        String resolvedText = resolveVariablesInStepValue(elementText);
+        String xpath = ".//label[text()='" + resolvedText + "'] | .//span[text()='" + resolvedText + "']";
         waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
         iWaitForProcessingEnd();
@@ -2581,8 +2587,53 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("I click link with title: \"(.*)\"$")
     public void iLinkClickWithTitle(String title) {
-        By elementXpath = By.xpath("//a[contains(@title,'" + title + "')]");
-        waits.waitForElementToBeClickableAndClick(elementXpath);
+        String normalizedTitle = title.trim();
+        List<String> titleCandidates = new ArrayList<>();
+        titleCandidates.add(normalizedTitle);
+        if (normalizedTitle.contains(":")) {
+            titleCandidates.add(normalizedTitle.substring(normalizedTitle.indexOf(':') + 1).trim());
+        }
+
+        List<By> candidateLocators = new ArrayList<>();
+        for (String candidate : titleCandidates) {
+            String titleLiteral = asXpathLiteral(candidate);
+            String lowerTitleLiteral = asXpathLiteral(candidate.toLowerCase(Locale.ROOT));
+            candidateLocators.add(By.xpath("//a[contains(@title," + titleLiteral + ")]"));
+            candidateLocators.add(By.xpath("//a[contains(@aria-label," + titleLiteral + ")]"));
+            candidateLocators.add(By.xpath("//a[contains(normalize-space(.)," + titleLiteral + ")]"));
+            candidateLocators.add(By.xpath("//td[contains(normalize-space(.)," + titleLiteral + ")]//a[1]"));
+            candidateLocators.add(By.xpath("//a[contains(translate(@title,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')," + lowerTitleLiteral + ")]"));
+            candidateLocators.add(By.xpath("//a[contains(translate(normalize-space(.),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')," + lowerTitleLiteral + ")]"));
+        }
+
+        for (By locator : candidateLocators) {
+            if (!driver.findElements(locator).isEmpty()) {
+                waits.waitForElementToBeClickableAndClick(locator);
+                return;
+            }
+        }
+
+        throw new AssertionError("Could not find clickable link for title/text '" + normalizedTitle + "'. URL: "
+                + driver.getCurrentUrl() + ", page title: " + driver.getTitle());
+    }
+
+    private String asXpathLiteral(String value) {
+        if (!value.contains("'")) {
+            return "'" + value + "'";
+        }
+        if (!value.contains("\"")) {
+            return "\"" + value + "\"";
+        }
+        StringBuilder builder = new StringBuilder("concat(");
+        String[] parts = value.split("'");
+        for (int i = 0; i < parts.length; i++) {
+            if (i > 0) {
+                builder.append(", \"'\", ");
+            }
+            builder.append("'").append(parts[i]).append("'");
+        }
+        builder.append(")");
+        return builder.toString();
     }
 
     @When("^I open section with text: \"([^\"]*)\" if it is not opened$")
@@ -2956,24 +3007,36 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("^I click on element with XPath: \"([^\"]*)\"$")
     public void iClickOnElementWithXPath(String xpath) throws Throwable {
+        String resolvedXpath = resolveVariablesInStepValue(xpath);
         try {
             // Wait for element to be visible before attempting to click
-            WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(xpath)));
+            WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(resolvedXpath)));
             waits.waitForElementToBeClickableAndClick(element);
             iWaitForProcessingEnd();
         } catch (TimeoutException e) {
-            String errorMsg = "Timeout: Element not visible within timeout period for XPath: " + xpath;
+            String errorMsg = "Timeout: Element not visible within timeout period for XPath: " + resolvedXpath;
             System.out.println(errorMsg);
             throw new AssertionError(errorMsg, e);
         } catch (NoSuchElementException e) {
-            String errorMsg = "Element not found for XPath: " + xpath;
+            String errorMsg = "Element not found for XPath: " + resolvedXpath;
             System.out.println(errorMsg);
             throw new AssertionError(errorMsg, e);
         } catch (Exception e) {
-            String errorMsg = "An error occurred while clicking on the element with XPath: " + xpath;
+            String errorMsg = "An error occurred while clicking on the element with XPath: " + resolvedXpath;
             System.out.println(errorMsg);
             throw new AssertionError(errorMsg, e);
         }
+    }
+
+    private String resolveVariablesInStepValue(String rawValue) throws NoSuchFieldException {
+        Matcher matcher = Pattern.compile("([A-Za-z0-9_]+->)").matcher(rawValue);
+        StringBuffer resolved = new StringBuffer();
+        while (matcher.find()) {
+            String replacement = utils.getOrConvertValue(matcher.group(1));
+            matcher.appendReplacement(resolved, Matcher.quoteReplacement(replacement));
+        }
+        matcher.appendTail(resolved);
+        return resolved.toString();
     }
 
     @Then("^I hover over element with title: \"([^\"]*)\" and extract list using xpath: \"([^\"]*)\"$")
@@ -3163,6 +3226,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("I assert table with name {string} has at least one row")
     public void iAssertTableWithNameHasAtLeastOneRow(String tableName) {
+        iAssertTableWithNameHasAtLeastRows(tableName, 1);
+    }
+
+    @Then("I assert table with name {string} has at least {int} rows")
+    public void iAssertTableWithNameHasAtLeastRows(String tableName, int minimumRowCount) {
         By tableXpath = By.xpath("//table[@id='" + tableName + "']");
         By nextButtonCriteria = By.xpath("//a[contains(@class, 'btn-toolNext') and @aria-label='Go To Next Page']");
 
@@ -3173,7 +3241,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             long endTime = System.currentTimeMillis() + 10000; // 10 seconds timeout
             List<WebElement> rows = tableElement.findElements(By.xpath(".//tbody/tr"));
 
-            while (rows.isEmpty() && System.currentTimeMillis() < endTime) {
+            while (rows.size() < minimumRowCount && System.currentTimeMillis() < endTime) {
                 // Try to paginate if next button is present & displayed
                 List<WebElement> nextButtons = driver.findElements(nextButtonCriteria);
                 if (!nextButtons.isEmpty() && nextButtons.get(0).isDisplayed()) {
@@ -3194,7 +3262,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 }
             }
 
-            assertFalse("Expected at least one data row in the table, but found none after waiting 10 seconds.", rows.isEmpty());
+            assertTrue(
+                    "Expected at least " + minimumRowCount + " rows in table '" + tableName + "' but found " + rows.size() + " after waiting 10 seconds.",
+                    rows.size() >= minimumRowCount);
         } catch (TimeoutException e) {
             String errorMsg = "Table with id '" + tableName + "' was not visible. Current URL: " + driver.getCurrentUrl() + ", Page title: " + driver.getTitle();
             System.out.println(errorMsg);

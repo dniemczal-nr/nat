@@ -7,6 +7,7 @@ import com.netreveal.support.Utils;
 import io.cucumber.java.After;
 import io.cucumber.java.Scenario;
 import io.qameta.allure.Attachment;
+import org.openqa.selenium.NoSuchSessionException;
 import org.openqa.selenium.NoSuchWindowException;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
@@ -27,9 +28,22 @@ public class Addons {
 
     @After
     public void afterProcess(Scenario scenario) {
-        embedScreenshot(scenario);
-        isLockedEntityNotificationPresent(scenario);
-        logOutUsingBrowser();
+        // Keep hooks best-effort: one failure here must not hide real scenario failure.
+        try {
+            embedScreenshot(scenario);
+        } catch (Exception e) {
+            System.out.println("afterProcess: embedScreenshot skipped: " + e.getMessage());
+        }
+        try {
+            isLockedEntityNotificationPresent(scenario);
+        } catch (Exception e) {
+            System.out.println("afterProcess: locked entity check skipped: " + e.getMessage());
+        }
+        try {
+            logOutUsingBrowser();
+        } catch (Exception e) {
+            System.out.println("afterProcess: logout skipped: " + e.getMessage());
+        }
     }
 
     public void embedScreenshot(Scenario scenario) {
@@ -43,9 +57,10 @@ public class Addons {
                 scenario.attach(source, "text/html", "PageSource_" + scenario.getName());
             } catch (NoSuchWindowException e) {
                 System.out.println("Browser window already closed, skipping screenshot capture");
+            } catch (NoSuchSessionException e) {
+                System.out.println("Browser session already closed, skipping screenshot capture");
             } catch (Exception e) {
                 System.out.println("Failed to capture screenshot: " + e.getMessage());
-                e.printStackTrace();
             }
         }
     }
@@ -53,13 +68,15 @@ public class Addons {
     public void isLockedEntityNotificationPresent(Scenario scenario) {
         try {
             commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
-            if (commonNetRevealPage.isEntityLockedNotificationPresent()) {
+            if (commonNetRevealPage != null && commonNetRevealPage.isEntityLockedNotificationPresent()) {
                 testDataHandler.createNewTextFile("./target/lockedEntities_" + Thread.currentThread().getName(),
                         "/entityLocked.txt", utils.getTextWithUniqueTimestamp(scenario.getSourceTagNames()
                                 .toString()));
             }
         } catch (NoSuchWindowException e) {
             System.out.println("Browser window already closed, skipping locked entity check");
+        } catch (NoSuchSessionException e) {
+            System.out.println("Browser session already closed, skipping locked entity check");
         } catch (Exception e) {
             System.out.println("Failed to check locked entity notification: " + e.getMessage());
         }
@@ -68,9 +85,13 @@ public class Addons {
     public void logOutUsingBrowser() {
         try {
             loginPage = LoginPage.initLoginPage();
-            loginPage = loginPage.get().open(getLogoutURL());
+            if (loginPage != null) {
+                loginPage = loginPage.get().open(getLogoutURL());
+            }
         } catch (NoSuchWindowException e) {
             System.out.println("Browser window already closed, skipping logout");
+        } catch (NoSuchSessionException e) {
+            System.out.println("Browser session already closed, skipping logout");
         } catch (Exception e) {
             System.out.println("Failed to logout via browser: " + e.getMessage());
         }

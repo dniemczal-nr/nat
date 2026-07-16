@@ -228,8 +228,11 @@ public class DatabaseStepDefs {
     public void iCheckTheNumberOfDeltaScreeningSignalsFromLast12HoursAndStoreIt() {
         String signals = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(
                 "select count(1) as SIGNALS from calendar_signal "
-                        + "where signal_group_name = 'WLM Delta' "
-                        + "and update_timestamp > current_timestamp - 0.5", "SIGNALS");
+                        + "where signal_group_name = 'WLM Full' "
+                        + "and update_timestamp > current_timestamp - 0.5 "
+                        + "and deleted = 'Y'", "SIGNALS");
+        scenarioDataContainer.putValue("baselineDeletedWLMFullSignals", signals);
+        logger.info("Stored baseline deleted WLM Full signals: " + signals);
     }
 
     @Then("^I wait to have number of deleted signals increased by \"([^\"]*)\" than stored for \"([^\"]*)\" "
@@ -243,25 +246,35 @@ public class DatabaseStepDefs {
                 + "and update_timestamp > current_timestamp - 0.5 "
                 + "and deleted = 'Y'";
         databaseDataHandler = DatabaseDataHandler.getInstance();
-        final int previousSignals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
+
+        String baselineSignals = scenarioDataContainer.getValue("baselineDeletedWLMFullSignals");
+        if (baselineSignals == null || baselineSignals.isEmpty()) {
+            throw new Exception("Baseline deleted WLM Full signals not found. "
+                    + "Run step 'I check the number of delta screening signals from last 12 hours and store it' first.");
+        }
+
+        final int previousSignals = Integer.parseInt(baselineSignals);
         final int signalsIncrement = Integer.parseInt(numberOfSignals);
-        int signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"
-        ));
+        int signals = previousSignals;
         boolean isFinished = signals == previousSignals + signalsIncrement;
+
         for (int i = 0; i < seconds && !isFinished; i += 60) {
             waits.waitForSeconds("60");
-            signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"
-            ));
-            //System.out.println("previousSignals: " + previousSignals + ", signals: " + signals);
+            signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
             isFinished = signals == previousSignals + signalsIncrement;
+            logger.info("WLM Full deleted signals check: previous=" + previousSignals
+                    + ", current=" + signals
+                    + ", expected=" + (previousSignals + signalsIncrement));
         }
+
         if (isFinished) {
             logger.info("The WLM Full signals have been deleted.");
             logger.info("Number of signals: " + signalsIncrement);
         } else {
             logger.warn("The WLM Full signals have not been deleted, or something went wrong. Marking the feature"
                     + " as failed");
-            throw new Exception("Number of deleted WLM Full calendar signals has not increased.");
+            throw new Exception("Number of deleted WLM Full calendar signals has not increased. Previous="
+                    + previousSignals + ", current=" + signals + ", expected=" + (previousSignals + signalsIncrement));
         }
     }
 
@@ -410,6 +423,17 @@ public class DatabaseStepDefs {
         logger.info("Number of rows returned: " + (results != null ? results.size() : 0));
         if (results == null || results.isEmpty()) {
             throw new AssertionError("No data found in the database for the given query: " + query);
+        }
+    }
+
+    @Then("^I execute the following query and assert at least (\\d+) rows exist in the database$")
+    public void assertAtLeastRowsExistInDatabaseWithQuery(int minimumRows, String query) {
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        List<Map<String, String>> results = databaseDataHandler.executeSelectStatementAndGetAllRows(query);
+        int rowCount = results != null ? results.size() : 0;
+        logger.info("Number of rows returned: {} (minimum expected: {})", rowCount, minimumRows);
+        if (rowCount < minimumRows) {
+            throw new AssertionError("Expected at least " + minimumRows + " rows in the database, but found " + rowCount + " for query: " + query);
         }
     }
 

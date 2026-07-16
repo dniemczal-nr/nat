@@ -123,6 +123,12 @@ public class WatchlistManagerStepDefs {
         assertThat(adHocLookupPage.getNumberOfCreatedAlerts()).isGreaterThan(0);
     }
 
+    @Then("I assert that no alerts were created on Ad Hoc Lookup Page")
+    public void iAssertThatNoAlertsWereCreatedOnAdHocLookupPage() {
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
+        assertThat(adHocLookupPage.getNumberOfCreatedAlerts()).isEqualTo(0);
+    }
+
     @Then("I assert that I see the Alert link on List Of Alerts on Ad Hoc Lookup Page")
     public void iAssertThatISeeTheAlertLinkOnListOfAlertsOnAdHocLookupPage() {
         adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
@@ -135,6 +141,24 @@ public class WatchlistManagerStepDefs {
         adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
         assertThat(adHocLookupPage.isValueVisibleInMatchesColumn(expectedHighlightedValue, "subject_name"))
                 .isTrue();
+    }
+
+    @Then("I assert that check name {string} is visible on Ad Hoc Lookup Page")
+    public void iAssertThatCheckNameIsVisibleOnAdHocLookupPage(String expectedCheckName) {
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
+        assertThat(adHocLookupPage.isTextVisibleInResultsTable(expectedCheckName)).isTrue();
+    }
+
+    @Then("I assert that score {string} is visible on Ad Hoc Lookup Page")
+    public void iAssertThatScoreIsVisibleOnAdHocLookupPage(String expectedScore) {
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
+        assertThat(adHocLookupPage.isScoreVisibleInResultsTable(expectedScore)).isTrue();
+    }
+
+    @Then("I assert that value {string} is visible in Ad Hoc Lookup results")
+    public void iAssertThatValueIsVisibleInAdHocLookupResults(String expectedValue) {
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
+        assertThat(adHocLookupPage.isTextVisibleInResultsTable(expectedValue)).isTrue();
     }
 
     @Then("I assert that Workflow completion success message is visible on Model Repository Page")

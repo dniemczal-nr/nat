@@ -8,6 +8,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.util.concurrent.TimeUnit;
+
 public class Waits extends BasePage<Waits> {
 
     public void waitForElementVisibility(WebElement locator) {
@@ -99,15 +101,44 @@ public class Waits extends BasePage<Waits> {
     }
 
     public void waitForSeconds(String time) throws InterruptedException {
-        //noinspection IntegerMultiplicationImplicitCastToLong
-        Thread.sleep(1000 * Integer.parseInt(time));
+        waitForSecondsKeepingSessionAlive(Integer.parseInt(time), 30);
     }
 
     public void waitForSeconds(int defaultWaitIntervalInSeconds) {
-        try {
-            waitForSeconds( Integer.toString(defaultWaitIntervalInSeconds));
-        } catch (InterruptedException ignored) {
+        waitForSecondsKeepingSessionAlive(defaultWaitIntervalInSeconds, 30);
+    }
+
+    public void waitForSecondsKeepingSessionAlive(int totalSeconds, int heartbeatSeconds) {
+        int remainingSeconds = totalSeconds;
+        int safeHeartbeatSeconds = Math.max(1, heartbeatSeconds);
+
+        logger.info("Waiting for {} seconds (heartbeat every {} seconds).", totalSeconds, safeHeartbeatSeconds);
+
+        while (remainingSeconds > 0) {
+            int chunkSeconds = Math.min(remainingSeconds, safeHeartbeatSeconds);
+            try {
+                TimeUnit.SECONDS.sleep(chunkSeconds);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                throw new RuntimeException("Wait interrupted after " + (totalSeconds - remainingSeconds)
+                        + " seconds", e);
+            }
+
+            remainingSeconds -= chunkSeconds;
+
+            if (remainingSeconds > 0) {
+                logger.info("Wait progress: {} / {} seconds elapsed, {} seconds remaining.",
+                        totalSeconds - remainingSeconds, totalSeconds, remainingSeconds);
+                try {
+                    driver.getTitle();
+                } catch (RuntimeException e) {
+                    throw new RuntimeException("Browser session became unavailable while waiting for "
+                            + totalSeconds + " seconds", e);
+                }
+            }
         }
+
+        logger.info("Completed wait of {} seconds.", totalSeconds);
     }
 
     public void waitForProcessingToFinish(WebElement processingField) {
