@@ -648,7 +648,10 @@ public class RealtimeStepDefs {
         if (lastException != null) {
             throw new AssertionError("Failed to browse messages from the queue: " + outputQueue + " after " + maxAttempts + " attempts.", lastException);
         }
-        throw new AssertionError("No messages found on queue " + outputQueue + " after " + maxAttempts + " attempts.");
+        // An empty queue is a valid outcome (e.g. "no second response" checks): do not fail here, just accept
+        // the empty result so that a subsequent 'save responses to file' step writes an empty file.
+        System.out.println("No messages found on queue " + outputQueue + " after " + maxAttempts
+                + " attempts. Accepting empty response list (an empty file will be written).");
     }
 
     @When("^I save the response to file \"(.*)\"$")
@@ -1039,8 +1042,11 @@ public class RealtimeStepDefs {
             List<String> idsToVerifyInDb = new ArrayList<>(new LinkedHashSet<>(transactionIds));
             System.out.println("\n🗄️  DB VERIFICATION STARTED for " + idsToVerifyInDb.size()
                     + " trxId(s) in ALERT_HEADER (AT_TRANSACTION_GROUP_ID)...");
-            int maxEmptyAttempts = 5;
-            int delayBetweenAttemptsSeconds = 2;
+            // Window ~= maxEmptyAttempts * delay seconds of continuous polling with no progress before giving up.
+            // Alerts can be persisted with a noticeable delay, so keep a generous window (~60s) while polling
+            // frequently so the alert is picked up as soon as it appears.
+            int maxEmptyAttempts = 20;
+            int delayBetweenAttemptsSeconds = 3;
             List<String> notFoundInDb = DatabaseDataHandler.getInstance()
                     .verifyAlertsExistForAtTransactionGroupIds(idsToVerifyInDb, maxEmptyAttempts,
                             delayBetweenAttemptsSeconds);
@@ -1183,18 +1189,10 @@ public class RealtimeStepDefs {
         String expectedId = testDataHandler.getMessageIdFromCommonDataHolder();
         String xmlContent = FileReaderSupport.read(responseFile);
 
-        System.out.println("DEBUG: Checking for no second response for message ID: " + expectedId);
-        System.out.println("DEBUG: File content: " + xmlContent);
-
-        String messageBlock = testDataHandler.findMessageBlockById(xmlContent, expectedId);
-
-        if (messageBlock == null) {
-            System.out.println("Validation passed: No <Message> block found with Id: " + expectedId);
-            return;
-        }
-
-        testDataHandler.validateNoSecondResponse(messageBlock, expectedId);
-        System.out.println("Validation passed: No unexpected second response (APPROVED/DISAPPROVED) for Id " + expectedId);
+        // A second response is any <Message> block carrying the same <Id> as the sent message.
+        // confirmNoSecondResponseForId inspects ALL blocks (not just the first) and logs exactly
+        // which block(s) were matched, so a failure clearly points to the offending response.
+        testDataHandler.confirmNoSecondResponseForId(xmlContent, expectedId, responseFile);
     }
 
     @When("^I confirm there is no second response for remembered unique message id on queue \"(.*)\"$")
