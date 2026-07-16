@@ -1346,6 +1346,42 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(firstUnlinkButton);
     }
 
+    public void unlinkDesiredTransactions(int transactionCount) {
+        if (transactionCount < 1) {
+            throw new IllegalArgumentException("Transaction count must be greater than zero: " + transactionCount);
+        }
+        List<String> transactionIds = scenarioDataContainer.getList("transactionIds");
+        if (transactionIds == null || transactionIds.isEmpty()) {
+            String transactionId = scenarioDataContainer.getValue("transactionId");
+            if (transactionId == null || transactionId.trim().isEmpty()) {
+                throw new AssertionError("No transaction IDs were stored to unlink desired transactions");
+            }
+            transactionIds = Collections.singletonList(transactionId.trim());
+        }
+        if (transactionIds.size() < transactionCount) {
+            throw new AssertionError("Requested to unlink " + transactionCount
+                    + " transaction(s), but only " + transactionIds.size() + " remembered transaction ID(s) are available");
+        }
+
+        List<String> unlinkedTransactionIds = new ArrayList<>();
+        waits.waitForProcessingToFinish(processingTable);
+        for (int i = 0; i < transactionCount; i++) {
+            String transactionId = transactionIds.get(i).trim();
+            By unlinkBy = By.xpath("//tr[.//td[contains(@class,'SOURCE_TXN_NUM') and normalize-space()="
+                    + xpathLiteral(transactionId) + "]"
+                    + " or .//td[contains(@class,'SOURCE_TXN_NUM')]//a[normalize-space()="
+                    + xpathLiteral(transactionId) + "]]//img[contains(@alt,'Unlink')]");
+            if (!utils.isElementPresent(unlinkBy)) {
+                throw new AssertionError("No unlink action found for transaction ID: " + transactionId);
+            }
+            waits.waitForElementToBeClickableAndClick(unlinkBy);
+            waits.waitForProcessingToFinish(processingTable);
+            unlinkedTransactionIds.add(transactionId);
+        }
+        scenarioDataContainer.putList("unlinkedTransactionIds", unlinkedTransactionIds);
+        scenarioDataContainer.putValue("transactionId", unlinkedTransactionIds.get(0));
+    }
+
     public void generateCorrespondence(String template) {
         waits.waitForElementToBeClickableAndClick(generateCorrespondenceButton);
         By radioButtonPath = By.xpath("//input[@type='radio']/following-sibling::label[contains(text(), '"
@@ -1497,6 +1533,16 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         dateInput.clear();
         dateInput.sendKeys(transactionDateBetween);
         dateInput.sendKeys(Keys.ESCAPE);
+    }
+
+    private String xpathLiteral(String value) {
+        if (!value.contains("'")) {
+            return "'" + value + "'";
+        }
+        if (!value.contains("\"")) {
+            return "\"" + value + "\"";
+        }
+        return "concat('" + value.replace("'", "', \"'\", '") + "')";
     }
 
 

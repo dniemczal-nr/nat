@@ -583,12 +583,19 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public boolean isCaseAssignedToUserInSearchResults(String caseId, String user) {
+        String normalizedCaseId = normalizeTextForComparison(caseId);
+        String expectedUser = normalizeTextForComparison(user);
         String rowXpath = "//tr[.//td[contains(@class,'CASE_IDENTIFIER')]//*[normalize-space()="
-                + xpathLiteral(caseId) + "]]";
-        String assignedToXpath = rowXpath + "//td[contains(@class,'ASSIGNED_TO')]"
-                + "[contains(normalize-space(.), " + xpathLiteral(user) + ")]";
+                + xpathLiteral(normalizedCaseId) + "]"
+                + " or .//td[contains(@class,'CASE_IDENTIFIER') and normalize-space()="
+                + xpathLiteral(normalizedCaseId) + "]]";
+        String assignedToCellXpath = rowXpath + "//td[contains(@class,'ASSIGNED_TO')]";
         waits.waitForProcessingToFinish(processingTable);
-        return utils.isElementPresent(By.xpath(assignedToXpath));
+        if (!utils.isElementPresent(By.xpath(assignedToCellXpath))) {
+            return false;
+        }
+        String actualAssignedTo = normalizeTextForComparison(driver.findElement(By.xpath(assignedToCellXpath)).getText());
+        return actualAssignedTo.equalsIgnoreCase(expectedUser) || actualAssignedTo.contains(expectedUser);
     }
 
     private String xpathLiteral(String value) {
@@ -599,6 +606,20 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
             return "\"" + value + "\"";
         }
         return "concat('" + value.replace("'", "', \"'\", '") + "')";
+    }
+
+    private String normalizeTextForComparison(String value) {
+        if (value == null) {
+            return "";
+        }
+        return value
+                .replace('\u00A0', ' ')
+                .replace("\u200B", "")
+                .replace("\u200C", "")
+                .replace("\u200D", "")
+                .replace("\uFEFF", "")
+                .replaceAll("\\s+", " ")
+                .trim();
     }
 
     public void openCaseByCaseName(String caseName) {

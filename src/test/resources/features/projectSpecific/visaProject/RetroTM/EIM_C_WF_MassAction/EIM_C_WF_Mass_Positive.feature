@@ -23,7 +23,6 @@ Feature: Verify Mass action workflow for EIM case
       | Organization Unit | <orgUnit> |
       | Date From         | TODAY     |
     And I filter case results by "Status" column with "<caseStatus>" value
-    #And  I Select "<noOfCases>" remembered non locked cases with status "<caseStatus>" on All Cases Page
     And I select multiple cases for mass action on All Cases Page
     And I click on Assign mass action on All Cases Page
     When I search by wildcard "<userWildcard>" and select any matching user on Search EIM User Page
@@ -76,8 +75,8 @@ Feature: Verify Mass action workflow for EIM case
     Then I verify remembered Customers tab and Link Customer audit entry on current case with action "<auditAction>"
 
     Examples:
-      | Jira Id    | user               | orgUnit | caseStatus | customerCount | auditAction                                       |
-      | VSAML-4775 | test_b2bc_aml_a_01 | B2BC    | Ready      | 2             | link transaction(s) to current case (mass action) |
+      | Jira Id    | user               | orgUnit | caseStatus | customerCount | auditAction                                    |
+      | VSAML-4775 | test_b2bc_aml_a_01 | B2BC    | Ready      | 2             | link customer(s) to current case (mass action) |
 
   @Outline_EimCaseMassUnlinkCustomer
   Scenario Outline: <Jira Id> Unlink customer from active case and verify customer removal plus audit
@@ -99,8 +98,8 @@ Feature: Verify Mass action workflow for EIM case
     Then I verify remembered Customers tab and Unlink Customer audit entry on current case with action "<auditAction>"
 
     Examples:
-      | Jira Id    | user               | orgUnit | caseStatus | auditAction     |
-      | VSAML-4776 | test_b2bc_aml_a_01 | B2BC    | Ready      | unlink customer |
+      | Jira Id    | user               | orgUnit | caseStatus | auditAction       |
+      | VSAML-4776 | test_b2bc_aml_a_01 | B2BC    | Ready      | Unlink a Customer |
 
   @Outline_EimCaseMassLinkTransaction
   Scenario Outline: <Jira Id> Link transaction to multiple selected cases and verify transaction plus audit
@@ -137,13 +136,16 @@ Feature: Verify Mass action workflow for EIM case
     And I filter case results by "Status" column with "<caseStatus>" value
     And I Open the first non locked case with status "<caseStatus>" on All Cases Page
     And I am getting Case ID from main content on Case Details Page
+    When I am on Main Menu
+    And I open menu item: "Back Office->Transactions"
+    And I link <transactionCount> Transactions To current Case in Transactions tab on Case Details Page using transaction date
+      | field                    | value      |
+      | Transaction Date Between | 01/01/2014 |
     And I navigate to "Entities" tab on Case Details Page
     And I navigate to "Transactions" Tab in Entities Tab on Case Details Page
-    And I link Transaction if there is no Transaction linked on Case Details Page
-    And I get first Transaction Id on Case Details Page
-    And I unlink first Entity on Case Details Page
+    And I unlink <transactionCount> desired Transactions on Case Details Page
     Then I verify remembered Transactions tab and Unlink Transaction audit entry on current case with action "<auditAction>"
 
     Examples:
-      | Jira Id    | user                | orgUnit | caseStatus | auditAction        |
-      | VSAML-4778 | test_b2bc_aml_co_01 | B2BC    | Ready      | unlink transaction |
+      | Jira Id    | user                | orgUnit | caseStatus | auditAction          | transactionCount |
+      | VSAML-4778 | test_b2bc_aml_co_01 | B2BC    | Ready      | Unlink a Transaction | 2                |

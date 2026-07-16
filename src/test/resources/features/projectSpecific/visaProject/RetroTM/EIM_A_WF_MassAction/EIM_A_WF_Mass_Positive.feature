@@ -68,16 +68,20 @@ Feature: Verify Mass action workflow for EIM alert
     And I filter the results by "Status" column with "<fromStatus>" value
     And I select the first not locked alert on All Alerts Page
     And I am getting Alert ID from main content on Alert Details Page
+    When I am on Main Menu
+    And I open menu item: "Back Office->Transactions"
+    And I link <transactionCount> Transactions To current Alert in Transactions tab on Alert Details Page using transaction date
+      | field                    | value      |
+      | Transaction Date Between | 01/01/2014 |
     And I navigate to "Entities" tab on Alert Details Page
     And I navigate to "Transactions" Tab in Entities Tab on Alert Details Page
-    And I link Transaction if there is no Transaction linked in Entities Tab on Alert Details Page
-    And I get first available Transaction Id in Transactions Tab on Alert Details Page
+    #And I get first available Transaction Id in Transactions Tab on Alert Details Page
     And I unlink first available record on Alert Details Page
     Then I verify remembered Transactions tab and Unlink Transaction audit entry on current alert
 
     Examples:
-      | Jira Id    | user                | alertCount | fromStatus | typeSubType                    | organizationUnit |
-      | VSAML-4759 | test_b2bc_aml_co_01 | 1          | Ready      | AML - Suspicious Activity B2BC | B2BC             |
+      | Jira Id    | user                | alertCount | fromStatus | typeSubType                    | organizationUnit |transactionCount|
+      | VSAML-4759 | test_b2bc_aml_co_01 | 1          | Ready      | AML - Suspicious Activity B2BC | B2BC             |2               |
 
   @Outline_EIMMassAttachNewNote
   Scenario Outline: <Jira Id> Verify EIM B2BC RTM Alert | Attach New Note To Multiple Alerts (Mass Action)

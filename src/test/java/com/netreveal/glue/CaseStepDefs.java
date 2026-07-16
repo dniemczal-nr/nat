@@ -463,6 +463,12 @@ public class CaseStepDefs {
         caseDetailsPage.clickFirstUnlinkButton();
     }
 
+    @When("^I unlink (\\d+) desired Transactions on Case Details Page$")
+    public void iUnlinkDesiredTransactionsOnCaseDetailsPage(int transactionCount) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.unlinkDesiredTransactions(transactionCount);
+    }
+
     @Then("^I assert that remembered Account is not present on Case Details Page$")
     public void iAssertThatRememberedAccountIsNotPresentOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();

@@ -1940,6 +1940,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 .toLowerCase();
     }
 
+    private String cleanCapturedCustomerName(String value) {
+        if (value == null) {
+            return "";
+        }
+        return value.replace('\u00A0', ' ')
+                .replaceAll("\\s+", " ")
+                .trim();
+    }
+
     public void selectRememberedCustomer() {
         String path = "//td[contains(@class,' CUSTOMER_NAME')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("customerName") + "')]";
@@ -2301,7 +2310,29 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void getFirstAvailableCustomerNameInCustomersTab() {
         waits.waitForElementVisibility(firstCustomerEntitiesRow);
-        scenarioDataContainer.putValue("customerName", firstCustomerName.getText());
+        waits.waitForProcessingToFinish(processingTable);
+
+        String customerName = cleanCapturedCustomerName(firstCustomerName.getText());
+        if (customerName.isEmpty()) {
+            customerName = cleanCapturedCustomerName(firstCustomerName.getAttribute("title"));
+        }
+        if (customerName.isEmpty()) {
+            List<WebElement> customerLinks = driver.findElements(By.xpath("//td[contains(@class,'CUSTOMER_NAME')]/a"));
+            for (WebElement customerLink : customerLinks) {
+                customerName = cleanCapturedCustomerName(customerLink.getText());
+                if (!customerName.isEmpty()) {
+                    break;
+                }
+                customerName = cleanCapturedCustomerName(customerLink.getAttribute("title"));
+                if (!customerName.isEmpty()) {
+                    break;
+                }
+            }
+        }
+        if (customerName.isEmpty()) {
+            throw new IllegalStateException("Unable to capture customer name from Customers tab on Alert Details Page.");
+        }
+        scenarioDataContainer.putValue("customerName", customerName);
     }
 
     public void getFirstAvailableAccountIdInAccountsTab() {
