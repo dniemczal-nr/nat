@@ -1039,8 +1039,11 @@ public class RealtimeStepDefs {
             List<String> idsToVerifyInDb = new ArrayList<>(new LinkedHashSet<>(transactionIds));
             System.out.println("\n🗄️  DB VERIFICATION STARTED for " + idsToVerifyInDb.size()
                     + " trxId(s) in ALERT_HEADER (AT_TRANSACTION_GROUP_ID)...");
-            int maxEmptyAttempts = 5;
-            int delayBetweenAttemptsSeconds = 2;
+            // Window ~= maxEmptyAttempts * delay seconds of continuous polling with no progress before giving up.
+            // Alerts can be persisted with a noticeable delay, so keep a generous window (~60s) while polling
+            // frequently so the alert is picked up as soon as it appears.
+            int maxEmptyAttempts = 20;
+            int delayBetweenAttemptsSeconds = 3;
             List<String> notFoundInDb = DatabaseDataHandler.getInstance()
                     .verifyAlertsExistForAtTransactionGroupIds(idsToVerifyInDb, maxEmptyAttempts,
                             delayBetweenAttemptsSeconds);

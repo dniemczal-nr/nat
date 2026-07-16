@@ -790,8 +790,9 @@ public class SoapApiHelper {
 
         // Alerts are generated asynchronously and keep appearing over time, so poll with quick successive
         // queries for as long as progress is made, and give up only after several no-progress checks.
-        int maxEmptyAttempts = 5;
-        int delayBetweenAttemptsSeconds = 2;
+        // Keep a generous window (~60s) while polling frequently so the alert is picked up as soon as it appears.
+        int maxEmptyAttempts = 20;
+        int delayBetweenAttemptsSeconds = 3;
         List<String> notFoundInDb = DatabaseDataHandler.getInstance()
                 .verifyAlertsExistForAtTransactionGroupIds(idsToVerify, maxEmptyAttempts,
                         delayBetweenAttemptsSeconds);
