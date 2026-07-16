@@ -5,10 +5,6 @@
 @full_regression
 
 Feature: [VMNRUPGRX-3267] Create/Edit/Remove Worldcheck List Filters
-  As a Risk System Manager
-  I want to create, configure, and manage Worldcls
-  check list filters
-  So that I can control data visibility and filtering rules
 
   Background:
     Given I open NetReveal Environment
