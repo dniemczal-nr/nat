@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@mk_testing" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@mk_testing
+@regression_test
 
 Feature: CDD Rescore
 
