@@ -49,6 +49,7 @@ public class GroupWorkStepDefs {
     private FintracStrHomePage fintracStrHomePage;
     private CreateAlertStepOnePage createAlertStepOnePage;
     private final Logger logger = LogManager.getLogger(this);
+    private AlertAuditLogPage alertAuditLogPage;
 
     @When("I assign one of alerts to me on All Alerts screen")
     public void iAssignOneOfAlertsToMeOnAllAlertsScreen() {
@@ -4616,6 +4617,15 @@ public class GroupWorkStepDefs {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         assertThat(customerDetailsPage.isUnlinkOptionAvailableForConnectedParties()).isFalse();
     }
+
+    @Then("^I assert that comment is as expected in Audit tab for PDF upload failed workflow on Alert Details Page$")
+    public void iAssertThatCommentIsPopulatedInAuditTabForPDfUpload() {
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        String expectedComment = ErrorMessages.getExpectedErrorByFileName(ScenarioDataContainer.getInstance().getValue("pdfFileName"));
+        Assert.assertEquals(alertAuditLogPage.getAuditDetailFieldText("Comment"), "AMLQ Upload Failed. " + expectedComment);
+
+    }
+
 
     private void openAllCasesPageForMassActionVerification() {
         MainMenuPage.initMainMenuPage().goToMainMenuSection();
