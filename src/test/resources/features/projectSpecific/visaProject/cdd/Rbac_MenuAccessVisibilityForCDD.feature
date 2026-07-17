@@ -15,10 +15,11 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users which cove
     Then I assert that the title of the page contains: "<title>" - step "<isStepActive>" active
 
     Examples:
-      | user               | page                                 | title        | isItemAvailable | isStepActive |
-      | test_b2bc_cdd_a_01 | My Work->Home                        | Home Page    | is              | is           |
-      | test_b2bc_cdd_a_01 | My Work->My Alerts->My Active Alerts | My Alerts    | is              | is           |
-      | test_b2bc_cdd_a_01 | My Work->My Alerts->Create Alert     | Create Alert | is              | is           |
+      | page                                 | title        | isItemAvailable | isStepActive |
+      | My Work->Home                        | Home Page    | is              | is           |
+      | My Work->My Alerts->My Active Alerts | My Alerts    | is              | is           |
+      | My Work->My Alerts->Create Alert     | Create Alert | is              | is           |
+      |Group Work->All Alerts                | Search Alerts | is              | is           |
 
   Scenario Outline: A test for asserting that the menu item: "<page>" "<isItemAvailable>" available, as expected for user: "<user>"
     When I log into NetReveal as "test_b2bc_cdd_m_01"
@@ -29,10 +30,11 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users which cove
 
 
     Examples:
-      | user               | page                                 | title        | isItemAvailable | isStepActive |
-      | test_b2bc_cdd_a_01 | My Work->Home                        | Home Page    | is              | is           |
-      | test_b2bc_cdd_a_01 | My Work->My Alerts->My Active Alerts | My Alerts    | is              | is           |
-      | test_b2bc_cdd_a_01 | My Work->My Alerts->Create Alert     | Create Alert | is              | is           |
+      | page                                 | title        | isItemAvailable | isStepActive |
+      | My Work->Home                        | Home Page    | is              | is           |
+      | My Work->My Alerts->My Active Alerts | My Alerts    | is              | is           |
+      | My Work->My Alerts->Create Alert     | Create Alert | is              | is           |
+      |Group Work->All Alerts                | Search Alerts | is              | is           |
 
   Scenario Outline: A test for asserting that the menu item: "<page>" "<isItemAvailable>" available, as expected for user: "<user>"
     When I log into NetReveal as "test_b2bc_cdd_ro_01"
@@ -41,11 +43,10 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users which cove
     When I open menu item: "<page>" - step "<isStepActive>" active
     Then I assert that the title of the page contains: "<title>" - step "<isStepActive>" active
 
-
     Examples:
-      | user                | page                                | title          | isItemAvailable | isStepActive |
-      | test_b2bc_cdd_ro_01 | Command And Control                 |                | is              | is not           |
-      | test_b2bc_cdd_ro_01 | Command And Control->Report Builder | Report Builder | is              | is           |
+      | page                                | title          | isItemAvailable | isStepActive |
+      | Command And Control                 |                | is              | is not       |
+      | Command And Control->Report Builder | Report Builder | is              | is           |
 
 
   Scenario Outline: A test for asserting that the menu item: "<page>" "<isItemAvailable>" available, as expected for user: "<user>"
@@ -54,12 +55,10 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users which cove
     Then I assert that menu item: "<page>" "<isItemAvailable>" available
     When I open menu item: "<page>" - step "<isStepActive>" active
     Then I assert that the title of the page contains: "<title>" - step "<isStepActive>" active
-
-
     Examples:
-      | user             | page                                                                      | title              | isItemAvailable | isStepActive |
-      | test_b2bc_cba_01 | Scenario Manager - CDD->Risk Model Administration                         |                    | is              | is not          |
-      | test_b2bc_cba_01 | Scenario Manager - CDD->Risk Model Administration->Risk Model Manager CDD | Risk Model Manager | is              | is           |
+      | page                                                                      | title              | isItemAvailable | isStepActive |
+      | Scenario Manager - CDD->Risk Model Administration                         |                    | is              | is not       |
+      | Scenario Manager - CDD->Risk Model Administration->Risk Model Manager CDD | Risk Model Manager | is              | is           |
 
   Scenario Outline: A test for asserting that the menu item: "<page>" "<isItemAvailable>" available, as expected for user: "<user>"
     When I log into NetReveal as "test_b2bc_cdd_cbac_01"
@@ -67,10 +66,19 @@ Feature: Test of accessibility of NetReveal menu items for B2BC users which cove
     Then I assert that menu item: "<page>" "<isItemAvailable>" available
     When I open menu item: "<page>" - step "<isStepActive>" active
     Then I assert that the title of the page contains: "<title>" - step "<isStepActive>" active
-
-
     Examples:
-      | user             | page                                                                      | title              | isItemAvailable | isStepActive |
-      | test_b2bc_cba_01 | Scenario Manager - CDD->Risk Model Administration                         |                    | is              | is not          |
-      | test_b2bc_cba_01 | Scenario Manager - CDD->Risk Model Administration->Risk Model Manager CDD | Risk Model Manager | is              | is           |
+      | page                                                                      | title              | isItemAvailable | isStepActive |
+      | Scenario Manager - CDD->Risk Model Administration                         |                    | is              | is not       |
+      | Scenario Manager - CDD->Risk Model Administration->Risk Model Manager CDD | Risk Model Manager | is              | is           |
 
+  @Visa_CDD_RBAC
+  Scenario Outline: A test for asserting that the menu item: "<page>" "<isItemAvailable>" available, as expected for user: "<user>"
+    When I log into NetReveal as "test_b2bc_cdd_qa_01"
+    And I am on Main Menu
+    Then I assert that menu item: "<page>" "<isItemAvailable>" available
+    When I open menu item: "<page>" - step "<isStepActive>" active
+    Then I assert that the title of the page contains: "<title>" - step "<isStepActive>" active
+    Examples:
+      | page                                 | title        | isItemAvailable | isStepActive |
+      | My Work->Home                        | Home Page    | is              | is           |
+      | Group Work->All Alerts               | Search Alerts | is              | is           |
