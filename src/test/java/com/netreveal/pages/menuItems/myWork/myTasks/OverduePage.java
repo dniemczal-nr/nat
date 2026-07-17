@@ -350,9 +350,44 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     }
 
     public void accessCreatedTaskDetails() {
-        String createdTaskText = scenarioDataContainer.getValue("sampleText");
-        String taskPath = "//td[contains(@class,'overdueUrlLink')]/a[contains(text(),'" + createdTaskText + "')]";
-        waits.waitForElementToBeClickableAndClick(By.xpath(taskPath));
+        final String createdTaskText = scenarioDataContainer.getValue("sampleText");
+        System.out.println("[Overdue.accessCreatedTaskDetails] looking for task: '" + createdTaskText + "'");
+
+        final String tableXPath = "//table[contains(@id,'EIM_OverdueTasks_listTable')]";
+        waits.waitForElementVisibility(By.xpath(tableXPath), 5);
+
+        final String linkXPath = tableXPath
+                + "//td[contains(@class,'overdueUrlLink')]"
+                + "/a[normalize-space(.)='" + createdTaskText + "'"
+                + " or @title='Description: " + createdTaskText + "'"
+                + " or contains(@title,'" + createdTaskText + "')]";
+
+        final String activePageXPath = "//form[contains(@data-cspid,'formPagination_EIM_OverdueTasks')]"
+                + "//span[contains(@class,'currentPageNumber')]";
+        final String firstPageXPath = "//a[@data-cspid='link_EIM_OverdueTasks_GoToPage1_id']";
+        final String nextPageXPath = "//a[@data-cspid='link_EIM_OverdueTasks_GoToNextPage_id']";
+
+        if (utils.isElementPresent(By.xpath(firstPageXPath))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(firstPageXPath));
+            waitForActivePage(activePageXPath, 1);
+        }
+
+        final int maxPages = 50;
+        for (int page = 1; page <= maxPages; page++) {
+            if (utils.isElementPresent(By.xpath(linkXPath))) {
+                System.out.println("[Overdue.accessCreatedTaskDetails] found on page " + page);
+                waits.waitForElementToBeClickableAndClick(By.xpath(linkXPath));
+                return;
+            }
+            if (!utils.isElementPresent(By.xpath(nextPageXPath))) {
+                break; // last page reached
+            }
+            waits.waitForElementToBeClickableAndClick(By.xpath(nextPageXPath));
+            waitForActivePage(activePageXPath, page + 1);
+            System.out.println("[Overdue.accessCreatedTaskDetails] not on page " + page + ", advanced");
+        }
+        throw new org.openqa.selenium.NoSuchElementException(
+                "Created Overdue task not found in the task list: '" + createdTaskText + "'");
     }
 
     public boolean isCorrectStatusPresent(String status) {
