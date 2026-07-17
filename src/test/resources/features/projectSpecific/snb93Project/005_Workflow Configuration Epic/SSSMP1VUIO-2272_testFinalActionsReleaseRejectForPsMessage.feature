@@ -2,7 +2,7 @@
 
 
 @snb_apps_93
-@snb_apps_93_2.04.0
+@snb_apps_93_2.06.0
 @SSSMP1VUIO-2272
 #@snb_apps_93_005 - disabled as it has been refactored to e2eReleaseRejectWorkflowAction.feature
 
