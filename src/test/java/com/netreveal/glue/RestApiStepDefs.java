@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import static com.google.common.truth.Truth.assertWithMessage;
+import static org.assertj.core.api.Assertions.assertThat;
 
 public class RestApiStepDefs {
     private ScenarioDataContainer scenarioDataContainer;
@@ -32,6 +33,12 @@ public class RestApiStepDefs {
     public void iSendXmlRtMessagesViaRestApiFromFileAndStoreResponseInfo(String messagesFileName) {
         RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
         restApiOperations.sendRtMessagesFileViaRestAndStoreResponseInfo(messagesFileName);
+    }
+
+    @When("I send CDD xml RT messages via REST API from file {string} and store Response Info")
+    public void iSendCDDXmlRtMessagesViaRestApiFromFileAndStoreResponseInfo(String messagesFileName) {
+        RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
+        restApiOperations.sendCDDRtMessagesFileViaRestAndStoreResponseInfo(messagesFileName);
     }
 
     @When("I send xml RT messages via REST Assured class from file {string} and store Response Info")
@@ -99,5 +106,13 @@ public class RestApiStepDefs {
             Assert.fail("There is a mismatch between expected responses and actual ones: \n"
                     + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
         }
+    }
+
+    @Then("I assert that {string} has a score")
+    public void iAssertThatHasAScore(String scoreKey) {
+        RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
+        assertThat(restApiOperations.hasScoreInResponseInfo(scoreKey))
+                .as("Expected %s to have a score greater than 0.0 (0.0 means no score)", scoreKey)
+                .isTrue();
     }
 }
