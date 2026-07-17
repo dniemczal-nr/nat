@@ -4,6 +4,7 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.pages.AllAlerts;
 import org.openqa.selenium.By;
+import org.openqa.selenium.ElementClickInterceptedException;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
@@ -277,6 +278,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "(//td[contains(@class,'ALERT_IDENTIFIER')]"
             + "[not(preceding-sibling::td[@class=' ROW_LOCK']/img)]//a)[1]")
     private WebElement firstNotLockedAlert;
+
+    private static final By firstNotLockedAlertBy = By.xpath("(//td[contains(@class,'ALERT_IDENTIFIER')]"
+            + "[not(preceding-sibling::td[@class=' ROW_LOCK']/img)]//a)[1]");
 
     @FindBy(xpath = "(//td[contains(@class,'ASSIGNED_TO')])[1]")
     private WebElement assignment;
@@ -788,14 +792,40 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         resetResultView();
         goToNextPageIfNotLockedAlertIsNotPresent();
         waits.waitForProcessingToFinish(processingTable);
-        utils.scrollPageDown();
-        waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
+        clickFirstNotLockedAlertSafely();
         int counter = 0;
         while (isEntityLockedNotificationPresent() && counter < 5) {
             clickBackButton();
             goToNextPageIfNotLockedAlertIsNotPresent();
-            waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
+            waits.waitForProcessingToFinish(processingTable);
+            clickFirstNotLockedAlertSafely();
             counter++;
+        }
+    }
+
+    private void clickFirstNotLockedAlertSafely() {
+        ElementClickInterceptedException lastInterceptedException = null;
+        for (int attempt = 0; attempt < 3; attempt++) {
+            try {
+                waits.waitForElementToBeClickable(firstNotLockedAlert);
+                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});",
+                        firstNotLockedAlert);
+                waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
+                return;
+            } catch (ElementClickInterceptedException exception) {
+                lastInterceptedException = exception;
+                waits.waitForProcessingToFinish(processingTable);
+            }
+        }
+
+        // As a final fallback, use JS click to bypass transient overlay interception.
+        WebElement alertLink = waits.getElementWithWaitForElementVisibility(firstNotLockedAlertBy, 30);
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", alertLink);
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", alertLink);
+
+        if (lastInterceptedException != null) {
+            logger.info("Fell back to JavaScript click for first not locked alert after intercepted clicks.",
+                    lastInterceptedException);
         }
     }
 

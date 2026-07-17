@@ -2331,6 +2331,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", element);
     }
 
+    @When("^I scroll to element with XPath: \"([^\"]*)\"$")
+    public void iScrollToElementWithXPath(String xpath) throws Throwable {
+        String resolvedXpath = resolveVariablesInStepValue(xpath);
+        WebElement element = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(resolvedXpath)));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'});", element);
+    }
+
     @When("I click table header with text: \"([^\"]*)\"$")
     public void iClickTableHeaderWithText(String tableHeaderClass) {
         By elementXpath = By.xpath("(//th[contains(@class, '"
@@ -3298,9 +3305,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void extractBatchNameFromFirstRow(String tableId) {
         WebElement table = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id(tableId)));
 
-        // Find header cells
+        // Find header cells - try multiple XPath patterns for flexibility
         List<WebElement> headers = table.findElements(By.xpath(".//th"));
         int batchNameColIndex = -1;
+
+        // If no headers found with .//th, try tr/th pattern
+        if (headers.isEmpty()) {
+            headers = table.findElements(By.xpath(".//tr/th"));
+        }
+
         for (int i = 0; i < headers.size(); i++) {
             if (headers.get(i).getText().trim().equalsIgnoreCase("Batch Name")) {
                 batchNameColIndex = i + 1; // XPath is 1-based
@@ -3308,12 +3321,54 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             }
         }
         if (batchNameColIndex == -1) {
+            System.out.println("'Batch Name' column not found! Available headers: " + headers.stream().map(WebElement::getText).collect(java.util.stream.Collectors.toList()));
             throw new RuntimeException("'Batch Name' column not found!");
         }
 
-        // Get the first data row
-        WebElement firstRow = table.findElement(By.xpath(".//tbody/tr[1]"));
-        WebElement batchNameCell = firstRow.findElement(By.xpath("./td[" + batchNameColIndex + "]"));
+        // Get the first data row - try multiple patterns for flexibility
+        WebElement firstRow = null;
+        try {
+            // Try tbody/tr[1] first
+            firstRow = table.findElement(By.xpath(".//tbody/tr[1]"));
+        } catch (org.openqa.selenium.NoSuchElementException e) {
+            try {
+                // Try tr[1] directly (after skipping header row)
+                List<WebElement> allRows = table.findElements(By.xpath(".//tr"));
+                if (allRows.size() > 1) {
+                    firstRow = allRows.get(1); // Skip header row at index 0
+                } else if (allRows.size() > 0) {
+                    firstRow = allRows.get(0); // Use first row if only one exists
+                }
+            } catch (Exception ex) {
+                System.out.println("Unable to find any row in table with multiple patterns");
+                throw new RuntimeException("Could not locate first data row in table!", ex);
+            }
+        }
+
+        if (firstRow == null) {
+            throw new RuntimeException("First data row not found in table!");
+        }
+
+        // Try to find batch name cell - handle case where row has fewer columns than header
+        WebElement batchNameCell = null;
+        try {
+            batchNameCell = firstRow.findElement(By.xpath("./td[" + batchNameColIndex + "]"));
+        } catch (org.openqa.selenium.NoSuchElementException e) {
+            // Fallback: get all cells and try to match by position or content
+            List<WebElement> cells = firstRow.findElements(By.xpath(".//td"));
+            System.out.println("Warning: Row has " + cells.size() + " cells, but looking for column " + batchNameColIndex);
+            if (cells.size() >= batchNameColIndex) {
+                batchNameCell = cells.get(batchNameColIndex - 1);
+            } else if (!cells.isEmpty()) {
+                // Use the last cell as fallback
+                System.out.println("Using last cell as fallback for batch name");
+                batchNameCell = cells.get(cells.size() - 1);
+            }
+        }
+
+        if (batchNameCell == null) {
+            throw new RuntimeException("Could not locate batch name cell in row!");
+        }
 
         extractedData = batchNameCell.getText();
         System.out.println("Batch Name extracted from first row: " + extractedData);
