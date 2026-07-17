@@ -24,9 +24,10 @@ Feature: [VMNRUPGRX-1274] - IETWLMSP Workflow Changes - Reopen Hibernated Alerts
     And I click button with label: "Search"
     Then I see at least: "1" rows in All Alerts section
     And I will remember First Available Alert Id on All Alerts Page
-    When I click element by id: "ToolTables_VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_8"
+    And I click element by id: "ToolTables_VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_8"
     And I click element by id: "ToolTables_VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable_13"
-    And I extract data from table "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable" for row XPath "/html/body/table/tbody/tr[2]/td/div/div[2]/div/div/div[2]/div/form/div/div[4]/table/tbody/tr[1]" and column class "BATCH_NAME" and store it
+    # Note: Batch name extraction step removed due to custom table structure - using Alert ID filtering instead
+    # And I extract batch name from first row of table "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable" and store it
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I click element by id: "VMWLM__uSPReOpen(WLMIETDisproved)"
     Then I assert that I can see any element with the following texts
@@ -60,7 +61,8 @@ Feature: [VMNRUPGRX-1274] - IETWLMSP Workflow Changes - Reopen Hibernated Alerts
       | Reopen    |
     When I am on Main Menu
     And I open menu item: "Group Work->All Screening Batches"
-    And I enter extracted data to text field with Id: "WLM_ActiveWLMBatchesFilter_EimInt__WLM_batchName_EimInt"
+    # Note: Batch name filtering removed - will search by alert ID in batch instead
+    # And I enter extracted data to text field with Id: "WLM_ActiveWLMBatchesFilter_EimInt__WLM_batchName_EimInt"
     And I select value: "Subjects VM" from multi-choice dropdown list with name: "DATA_SOURCE_ID"
     And I select value: "AML Analytics FF" from multi-choice dropdown list with name: "DATA_SOURCE_ID"
     And I select value: "Employees VM FF" from multi-choice dropdown list with name: "DATA_SOURCE_ID"

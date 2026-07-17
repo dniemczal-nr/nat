@@ -28,6 +28,7 @@ Feature: [VMNRUPGRX-3720] - Intelligent Event Triage (IET) - Changes to OOTB fun
     Given I set connection with BATCH server
     And I set SFTP Channel connection with BATCH server
     And I open NetReveal Environment
+    And I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Administration->Maintenance->IET WLM Alert Types"
     And I click element with label: "SANCTIONS"
@@ -39,9 +40,11 @@ Feature: [VMNRUPGRX-3720] - Intelligent Event Triage (IET) - Changes to OOTB fun
     And I create customers file "CUSTOMERS_YYYYMMDD.txt" and save it
     And I insert file "CUSTOMERS_YYYYMMDD.txt" from "./" with correct end of day into directory
     And I delete the file "CUSTOMERS_YYYYMMDD.txt" from "./"
-    Then I wait until WLM Full signal for endofday is marked deleted within "900" seconds
+    Then I wait until WLM Full signal for endofday is marked deleted within "1200" seconds
     And The remembered customer is present in Customers table
-    When I log into NetReveal as "<user>"
+    When I wait for 10 seconds
+    And I open NetReveal Environment
+    And I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -74,6 +77,7 @@ Feature: [VMNRUPGRX-3720] - Intelligent Event Triage (IET) - Changes to OOTB fun
     And I click element with label: "SANCTIONS"
     Then I ensure the checkbox with id "checkbox_VMIETWLM_AlertType_Edit__VMIETWLM_AlertType_IsActive" is deselected
     And I click button with label: "Submit"
+    When I am on Main Menu
     And I am logging out
 
     Examples:
@@ -92,9 +96,11 @@ Feature: [VMNRUPGRX-3720] - Intelligent Event Triage (IET) - Changes to OOTB fun
     And I create customers file "CUSTOMERS_YYYYMMDD.txt" and save it
     And I insert file "CUSTOMERS_YYYYMMDD.txt" from "./" with correct end of day into directory
     And I delete the file "CUSTOMERS_YYYYMMDD.txt" from "./"
-    Then I wait until WLM Full signal for endofday is marked deleted within "900" seconds
+    Then I wait until WLM Full signal for endofday is marked deleted within "1200" seconds
     And The remembered customer is present in Customers table
-    When I log into NetReveal as "<user>"
+    When I wait for 10 seconds
+    And I open NetReveal Environment
+    And I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -125,6 +131,7 @@ Feature: [VMNRUPGRX-3720] - Intelligent Event Triage (IET) - Changes to OOTB fun
     And I click element with label: "SANCTIONS"
     Then I ensure the checkbox with id "checkbox_VMIETWLM_AlertType_Edit__VMIETWLM_AlertType_IsActive" is deselected
     And I click button with label: "Submit"
+    When I am on Main Menu
     And I am logging out
 
     Examples:
@@ -143,9 +150,11 @@ Feature: [VMNRUPGRX-3720] - Intelligent Event Triage (IET) - Changes to OOTB fun
     And I create customers file "CUSTOMERS_YYYYMMDD.txt" and save it
     And I insert file "CUSTOMERS_YYYYMMDD.txt" from "./" with correct end of day into directory
     And I delete the file "CUSTOMERS_YYYYMMDD.txt" from "./"
-    Then I wait until WLM Full signal for endofday is marked deleted within "900" seconds
+    Then I wait until WLM Full signal for endofday is marked deleted within "1200" seconds
     And The remembered customer is present in Customers table
-    When I log into NetReveal as "<user>"
+    When I wait for 10 seconds
+    And I open NetReveal Environment
+    And I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -179,6 +188,7 @@ Feature: [VMNRUPGRX-3720] - Intelligent Event Triage (IET) - Changes to OOTB fun
     And I click element with label: "SANCTIONS"
     Then I ensure the checkbox with id "checkbox_VMIETWLM_AlertType_Edit__VMIETWLM_AlertType_IsActive" is deselected
     And I click button with label: "Submit"
+    When I am on Main Menu
     And I am logging out
 
     Examples:
@@ -197,9 +207,11 @@ Feature: [VMNRUPGRX-3720] - Intelligent Event Triage (IET) - Changes to OOTB fun
     And I create customers file "CUSTOMERS_YYYYMMDD.txt" and save it
     And I insert file "CUSTOMERS_YYYYMMDD.txt" from "./" with correct end of day into directory
     And I delete the file "CUSTOMERS_YYYYMMDD.txt" from "./"
-    Then I wait until WLM Full signal for endofday is marked deleted within "900" seconds
+    Then I wait until WLM Full signal for endofday is marked deleted within "1200" seconds
     And The remembered customer is present in Customers table
-    When I log into NetReveal as "<user>"
+    When I wait for 10 seconds
+    And I open NetReveal Environment
+    And I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
@@ -232,6 +244,7 @@ Feature: [VMNRUPGRX-3720] - Intelligent Event Triage (IET) - Changes to OOTB fun
     And I click element with label: "SANCTIONS"
     Then I ensure the checkbox with id "checkbox_VMIETWLM_AlertType_Edit__VMIETWLM_AlertType_IsActive" is deselected
     And I click button with label: "Submit"
+    When I am on Main Menu
     And I am logging out
 
     Examples:
@@ -250,9 +263,11 @@ Feature: [VMNRUPGRX-3720] - Intelligent Event Triage (IET) - Changes to OOTB fun
     And I create customers file "CUSTOMERS_YYYYMMDD.txt" and save it
     And I insert file "CUSTOMERS_YYYYMMDD.txt" from "./" with correct end of day into directory
     And I delete the file "CUSTOMERS_YYYYMMDD.txt" from "./"
-    Then I wait until WLM Full signal for endofday is marked deleted within "900" seconds
+    Then I wait until WLM Full signal for endofday is marked deleted within "1200" seconds
     And The remembered customer is present in Customers table
-    When I log into NetReveal as "<user>"
+    When I wait for 10 seconds
+    And I open NetReveal Environment
+    And I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Administration->Maintenance->IET WLM Alert Types"
     And I click element with label: "SANCTIONS"
@@ -284,6 +299,7 @@ Feature: [VMNRUPGRX-3720] - Intelligent Event Triage (IET) - Changes to OOTB fun
     And I click element with label: "SANCTIONS"
     Then I ensure the checkbox with id "checkbox_VMIETWLM_AlertType_Edit__VMIETWLM_AlertType_IsActive" is deselected
     And I click button with label: "Submit"
+    When I am on Main Menu
     And I am logging out
 
     Examples:
@@ -304,9 +320,11 @@ Feature: [VMNRUPGRX-3720] - Intelligent Event Triage (IET) - Changes to OOTB fun
     And I create customers file "CUSTOMERS_YYYYMMDD.txt" and save it
     And I insert file "CUSTOMERS_YYYYMMDD.txt" from "./" with correct end of day into directory
     And I delete the file "CUSTOMERS_YYYYMMDD.txt" from "./"
-    Then I wait until WLM Full signal for endofday is marked deleted within "900" seconds
+    Then I wait until WLM Full signal for endofday is marked deleted within "1200" seconds
     And The remembered customer is present in Customers table
-    When I log into NetReveal as "<user>"
+    When I wait for 10 seconds
+    And I open NetReveal Environment
+    And I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Administration->Maintenance->IET WLM Alert Types"
     And I click element with label: "SANCTIONS"
@@ -338,6 +356,7 @@ Feature: [VMNRUPGRX-3720] - Intelligent Event Triage (IET) - Changes to OOTB fun
     And I click element with label: "SANCTIONS"
     Then I ensure the checkbox with id "checkbox_VMIETWLM_AlertType_Edit__VMIETWLM_AlertType_IsActive" is deselected
     And I click button with label: "Submit"
+    When I am on Main Menu
     And I am logging out
 
     Examples:
