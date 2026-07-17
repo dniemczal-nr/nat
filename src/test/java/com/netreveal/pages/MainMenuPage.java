@@ -5,14 +5,14 @@ import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
 import com.netreveal.support.genai.GenAiApiOperations;
 import io.cucumber.datatable.DataTable;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.util.*;
+import java.util.NoSuchElementException;
 
 public class MainMenuPage extends BasePage<MainMenuPage> {
 
@@ -83,7 +83,17 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     }
 
     public void goToMainMenuSection() {
-        new Actions(driver).sendKeys(Keys.chord(Keys.F9)).build().perform();
+        int maxRetries = 2;
+        WebDriverWait wait = new WebDriverWait(driver, 5);
+        for (int i = 0; i < maxRetries; i++) {
+            try {
+                new Actions(driver).sendKeys(Keys.chord(Keys.F9)).build().perform();
+                wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//section[@id='mainMenuContainer' and @class='active']")));
+                return;
+            } catch (TimeoutException e) {
+                if (i == maxRetries - 1) { throw e; }
+            }
+        }
     }
 
     public LoginPage clickOnLogout() {
