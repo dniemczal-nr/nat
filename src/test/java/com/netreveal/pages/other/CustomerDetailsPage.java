@@ -325,6 +325,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//span[contains(@class,'EIM_BioSummary_Address')]//following-sibling::span")
     private WebElement address;
 
+    @FindBy(xpath = "//table[@id='EIM_CustomerAlertsList_interactiveListTable']//tbody//tr")
+    private List<WebElement> cddAlertsTable;
+
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
     }
@@ -1038,6 +1041,26 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         clickRefreshButton();
     }
 
+    public void deSelectReasonForCddRiskAdjustment(String reason) {
+        WebElement popup = driver.findElement(By.id("screenPopupContainer"));
+
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].style.width='900px';"
+                        + "arguments[0].style.height='600px';"
+                        + "arguments[0].style.maxWidth='none';", popup
+        );
+        waits.waitForElementToBeClickableAndClick(adjustRiskButton);
+        String closeChoice = String.format("//li[@class='search-choice']//span[contains(text(),'%s')]//parent::li//a[@class='search-choice-close']", reason);
+        waits.waitForElementToBeClickableAndClick(By.xpath(closeChoice));
+        String commentValue = utils.getTextWithUniqueTimestamp("Test rescoring comment");
+        scenarioDataContainer.putValue("testComment", commentValue);
+        waits.waitForElementToBeClickableAndClick(cddRiskAdjustmentCommentFiled);
+        cddRiskAdjustmentCommentFiled.sendKeys(commentValue);
+        adjustRiskSaveButton.click();
+        clickRefreshButton();
+    }
+
+
     public String getCustomerAddress() {
         waits.waitForElementVisibility(address);
         return address.getText();
@@ -1071,5 +1094,10 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
             }
         }
         return false;
+    }
+
+    public int getTotalCddAlertOnCustomer() {
+        waits.waitForElementVisibility(cddAlertsTable.get(0));
+        return cddAlertsTable.size();
     }
 }

@@ -1749,6 +1749,12 @@ public class BackOfficeStepDefs {
         customerDetailsPage.deSelectAllReasonForCddRiskAdjustment();
     }
 
+    @When("I deSelect reason {string} selected for adjustment of CDD Risk level for Customer on Customer Details Page")
+    public void iUnSelectReasonForRiskAdjustmentReasonForCddRisk(String reason) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.deSelectReasonForCddRiskAdjustment(reason);
+    }
+
     @When("I verify that next review date is as expected for given risk score {string} alert on Customer Details Page")
     public void iVerifyNextReviewDate(String riskLevel) {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
@@ -1788,4 +1794,10 @@ public class BackOfficeStepDefs {
         softAssert.assertAll();
     }
 
+    @Then("I verify that no risk level alert is generated for the customer on Customer Details Page")
+    public void iVerifyNoRiskLevelChangeAlertIsGenerated() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        Assert.assertEquals(customerDetailsPage.getTotalCddAlertOnCustomer(),1, "Risk level change alert is generated for the customer");
+
+    }
 }

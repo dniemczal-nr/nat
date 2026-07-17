@@ -142,6 +142,30 @@ public class DisclosureStepDefs {
         disclosureDetailsPage.clickDisclosureDetailsDeleteButton();
     }
 
+    @When("I click on \"Rework from Pending Review\" button on disclosure details page")
+    public void iClickOnReworkFromPendingReviewButtonOnDisclosureDetailsPage() {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.clickDisclosureDetailsReworkDisclosureButton();
+    }
+
+    @When("I click on \"Decline from Pending Review\" button on disclosure details page")
+    public void iClickOnDeclineFromPendingReviewButtonOnDisclosureDetailsPage() {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.clickDisclosureDetailsDeclineDisclosureButton();
+    }
+
+    @When("I click on \"Rework from Pending Approval\" button on disclosure details page")
+    public void iClickOnReworkFromPendingApprovalButtonOnDisclosureDetailsPage() {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.clickDisclosureDetailsReworkFromDpaDisclosureButton();
+    }
+
+    @When("I click on \"Decline from Pending Approval\" button on disclosure details page")
+    public void iClickOnDeclineFromPendingApprovalButtonOnDisclosureDetailsPage() {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.clickDisclosureDetailsDeclineFromDpaDisclosureButton();
+    }
+
     @When("^I fill reason as \"(.*)\" and \"(.*)\" as \"(.*)\" on Submit Disclosure For Review page$")
     public void iFillReasonAsAndReviewerAsOnSubmitDisclosureForReviewPage(String reason, String role, String user) {
         ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
@@ -160,10 +184,22 @@ public class DisclosureStepDefs {
         reasonAndCommentPage.fillReasonFillCommentIfMandatoryAndClickOnSave(reason);
     }
 
-    @When("^I fill reason as \"(.*)\" and comment if mandatory on Reason and Comment page and click on Revoke button$")
+    @When("^I fill reason as \"(.*)\" and comment if mandatory on Reason and Comment page and click on \"Revoke\" button$")
     public void iFillReasonAsAndCommentIfMandatoryOnReasonAndCommentPageAndClickOnRevokeButton(String reason) {
         ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
         reasonAndCommentPage.fillReasonFillCommentIfMandatoryAndClickOnRevoke(reason);
+    }
+
+    @When("^I fill reason as \"(.*)\" and comment if mandatory on Reason and Comment page and click on \"Rework\" button$")
+    public void iFillReasonAsAndCommentIfMandatoryOnReasonAndCommentPageAndClickOnReworkButton(String reason) {
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
+        reasonAndCommentPage.fillReasonFillCommentIfMandatoryAndClickOnRework(reason);
+    }
+
+    @When("^I fill reason as \"(.*)\" and comment if mandatory on Reason and Comment page and click on \"Decline\" button$")
+    public void iFillReasonAsAndCommentIfMandatoryOnReasonAndCommentPageAndClickOnDeclineButton(String reason) {
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initReasonAndCommentPage();
+        reasonAndCommentPage.fillReasonFillCommentIfMandatoryAndClickOnDecline(reason);
     }
 
 
@@ -219,7 +255,7 @@ public class DisclosureStepDefs {
         allDisclosuresPage.searchAndSelectEimUserToAssignDisclosureTo(user);
     }
 
-    @When("I create a disclosure, validate it and change status to Disclosure Pending Review")
+    @When("^I create a disclosure, validate it and change status to \"Disclosure Pending Review\"$")
     public void iCreateADisclosureValidateItAndChangeStatusToDisclosurePendingReview() {
         StepDefs stepDefs = new StepDefs();
         iCreateADisclosureAndValidateIt();
@@ -227,7 +263,7 @@ public class DisclosureStepDefs {
         iFillReasonAsAndReviewerAsOnSubmitDisclosureForReviewPage("SAR requiring review", "reviewer", "B2BC AML Compliance Officer 01 Test");
     }
 
-    @When("I create a disclosure, validate it and change status to Disclosure Pending Approval")
+    @When("^I create a disclosure, validate it and change status to \"Disclosure Pending Approval\"$")
     public void iCreateADisclosureValidateItAndChangeStatusToDisclosurePendingApproval() {
         StepDefs stepDefs = new StepDefs();
         iCreateADisclosureValidateItAndChangeStatusToDisclosurePendingReview();
@@ -240,7 +276,7 @@ public class DisclosureStepDefs {
         iFillReasonAsAndReviewerAsOnSubmitDisclosureForReviewPage("Approval to Disclose", "approver", "B2BC AML SAR approver/efiling/admin 01 Test");
     }
 
-    @When("I create a disclosure, validate it and change status to Disclosure Approved")
+    @When("^I create a disclosure, validate it and change status to \"Disclosure Approved\"$")
     public void iCreateADisclosureAndValidateItAndChangeStatusToDisclosureApproved() {
         StepDefs stepDefs = new StepDefs();
         iCreateADisclosureValidateItAndChangeStatusToDisclosurePendingApproval();
