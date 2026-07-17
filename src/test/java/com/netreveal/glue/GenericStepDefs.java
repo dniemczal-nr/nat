@@ -2756,4 +2756,31 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             System.out.println("An error occurred while clicking on the element with XPath: " + xpath);
         }
     }
+
+    @Then("I assert that I can see screen with name: {string}")
+    public void iAssertThatICanSeeScreenWithName(String screenName) {
+
+        By locator = By.xpath(
+                "//nav[contains(@class,'cs-navbar-toolbar')]//h1[normalize-space()='" + screenName + "']"
+        );
+
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+
+        WebElement screenHeader = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(locator));
+
+        assertThat(screenHeader.isDisplayed()).isTrue();
+    }
+
+    @Then("I assert that I can see tab with name: {string}")
+    public void iAssertThatICanSeeTabWithName(String tabName) {
+
+        By locator = By.xpath(
+                "//ul[contains(@class,'nav-tabs')]//a[normalize-space()='" + tabName + "']");
+
+        WebElement tab = new WebDriverWait(driver, 10)
+                .until(ExpectedConditions.visibilityOfElementLocated(locator));
+
+        assertThat(tab.isDisplayed()).isTrue();
+    }
 }
