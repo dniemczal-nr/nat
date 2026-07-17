@@ -6,7 +6,7 @@ Feature: Verify EFile workflow for Retro TM
   Background:
     Given I open NetReveal Environment
 
-  @Outline_RtmEFileA @Amit_123
+  @Outline_RtmEFileA
   Scenario: VSAML-4736 Verify user is able to Reject E-File
     Given I log into NetReveal as "test_b2bc_aml_co_01"
     And I create a disclosure, validate it and change status to "Added to E-File"

@@ -26,6 +26,7 @@ public class EfileDetailsPage extends CommonNetRevealPage<EfileDetailsPage> {
     private WebElement efileStatus;
 
     public void getEfileId() {
+        waits.waitForElementVisibility(efileId);
         String text = efileId.getText().trim();
         String efileId = text.split(" ")[1];
         scenarioDataContainer.putValue("eFileIdRTM", efileId);

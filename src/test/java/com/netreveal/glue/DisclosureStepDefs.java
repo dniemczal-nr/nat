@@ -301,12 +301,17 @@ public class DisclosureStepDefs {
         iChangeSearchViewToOnAllDisclosuresPage("FinCEN");
         iSearchDisclosureWithTextFieldAndValue("Disclosure ID", "");
         try {
+            allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
             allDisclosuresPage.validateFirstDisclosureStatus("Disclosure Approved");
             allDisclosuresPage.selectFirstDisclosureCheckbox();
             allDisclosuresPage.clickAddToEFileButton();
+            if (allDisclosuresPage.isErrorMessageDisplayed()) {
+                throw new RuntimeException("Batch Add to E-file completed automatically, hence E-File id will be taken from All disclosures page");
+            }
             EfileDetailsPage efileDetailsPage = EfileDetailsPage.initEfileDetailsPage();
             efileDetailsPage.getEfileId();
         } catch (RuntimeException e) {
+            allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
             allDisclosuresPage.validateFirstDisclosureStatus("Added To E-File");
             allDisclosuresPage.getEfileIdFromAllDisclosures();
         }

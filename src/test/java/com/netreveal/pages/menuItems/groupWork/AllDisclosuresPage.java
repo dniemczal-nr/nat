@@ -3,8 +3,11 @@ package com.netreveal.pages.menuItems.groupWork;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.util.DownloadHelper;
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> {
     public static AllDisclosuresPage initAllDisclosuresPage() {
@@ -79,6 +82,9 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
 
     @FindBy(xpath = "//td[contains(@class, 'EFILE_ID')]/a")
     private WebElement efileIdAllDisclosuresTable;
+
+    @FindBy(xpath = "//div[contains(@class,'warning')]")
+    private WebElement warningLabel;
 
     public void clickClearButtonToClearSearchCriteria() {
         waits.waitForElementToBeClickableAndClick(clearButton);
@@ -208,4 +214,15 @@ public class AllDisclosuresPage extends CommonNetRevealPage<AllDisclosuresPage> 
         scenarioDataContainer.putValue("eFileIdRTM", efileId);
     }
 
+    public Boolean isErrorMessageDisplayed() {
+        String warningLabelExpected = "CFG-42001 - A selected Disclosure FINCEN is in the wrong state for the workflow action chosen.";
+        try {
+            WebDriverWait wait = new WebDriverWait(driver, 5);
+            wait.until(ExpectedConditions.visibilityOf(warningLabel));
+            String actualText = warningLabel.getText().replace("\n", "").replace("\r", "").trim();
+            return actualText.equalsIgnoreCase(warningLabelExpected);
+        } catch (TimeoutException e) {
+            return false;
+        }
+    }
 }

@@ -54,7 +54,7 @@ public class EfileStepDefs {
         if (Boolean.parseBoolean(isReqd)) {
             efileDetailsPage = EfileDetailsPage.initEfileDetailsPage();
             efileDetailsPage.iClickOnAuditLogTab();
-            efileAuditLogPage = EFileAuditLogPage.initDisclosureAuditLogPage();
+            efileAuditLogPage = EFileAuditLogPage.initEFileAuditLogPage();
             List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
             efileAuditLogPage.assertAuditLogRow(rowNum, data);
         }
