@@ -7,7 +7,7 @@ Feature: Verify EFile workflow for Retro TM
     Given I open NetReveal Environment
 
   @Outline_RtmEFileA
-  Scenario: VSAML-4736 Verify user is able to Reject E-File
+  Scenario: VSAML-4736 | VSAML-4738 Verify user is able to Reject E-File
     Given I log into NetReveal as "test_b2bc_aml_co_01"
     And I create a disclosure, validate it and change status to "Added to E-File"
     And I am on Main Menu
@@ -25,3 +25,12 @@ Feature: Verify EFile workflow for Retro TM
       | Action       | Reject E- File                              |
       | Performed By | B2BC AML SAR approver/efiling/admin 01 Test |
       | Reason       | File rejected by FinCEN BSA E-Filing system |
+    When I click on Add Comment Tab
+    And I enter comment as "New E-File Comment" and click on save
+    And I assert E-File audit log row "1" if "true"
+      | fieldName    | expectedValue                               |
+      | From Status  | Rejected                                    |
+      | To Status    | Rejected                                    |
+      | Action       | Add Comment                                 |
+      | Performed By | B2BC AML SAR approver/efiling/admin 01 Test |
+      | Reason       | Added comment to E-File                     |

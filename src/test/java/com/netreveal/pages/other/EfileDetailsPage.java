@@ -25,6 +25,15 @@ public class EfileDetailsPage extends CommonNetRevealPage<EfileDetailsPage> {
     @FindBy(xpath = "//span[contains(@class, 'fieldspan_DFIN_EFILE_Status')]")
     private WebElement efileStatus;
 
+    @FindBy(xpath = "//a[contains(@id,'AddCommenttab')]")
+    private WebElement addCommentTab;
+
+    @FindBy(xpath = "//textarea[contains(@id,'EFileComment')]")
+    private WebElement efileCommentTextarea;
+
+    @FindBy(xpath = "//a[contains(@id, 'SAVE')]")
+    private WebElement saveCommentButton;
+
     public void getEfileId() {
         waits.waitForElementVisibility(efileId);
         String text = efileId.getText().trim();
@@ -50,5 +59,19 @@ public class EfileDetailsPage extends CommonNetRevealPage<EfileDetailsPage> {
         if (!actualStatus.equalsIgnoreCase(status)) {
             throw new RuntimeException("E-File status is: " + actualStatus + ". It does not match expected status: " + status);
         }
+    }
+
+    public void iClickOnAddCommentTab() {
+        waits.waitForElementToBeClickableAndClick(addCommentTab);
+        waits.waitForElementVisibility(efileCommentTextarea);
+    }
+
+    public void addCommentToEFile(String comment) {
+        waits.waitForElementVisibility(efileCommentTextarea);
+        efileCommentTextarea.sendKeys(comment);
+    }
+
+    public void iClickOnSaveCommentButton() {
+        waits.waitForElementToBeClickableAndClick(saveCommentButton);
     }
 }

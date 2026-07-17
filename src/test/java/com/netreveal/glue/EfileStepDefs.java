@@ -59,4 +59,17 @@ public class EfileStepDefs {
             efileAuditLogPage.assertAuditLogRow(rowNum, data);
         }
     }
+
+    @When("I click on Add Comment Tab")
+    public void iClickOnAddCommentTab() {
+        efileDetailsPage = EfileDetailsPage.initEfileDetailsPage();
+        efileDetailsPage.iClickOnAddCommentTab();
+    }
+
+    @When("^I enter comment as \"(.*)\" and click on save$")
+    public void iEnterCommentAs(String comment) {
+        efileDetailsPage = EfileDetailsPage.initEfileDetailsPage();
+        efileDetailsPage.addCommentToEFile(comment);
+        efileDetailsPage.iClickOnSaveCommentButton();
+    }
 }
