@@ -85,11 +85,31 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
         new Actions(driver).sendKeys(Keys.chord(Keys.F9)).build().perform();
     }
 
+    private static final By LOGOUT_BUTTON_LOCATOR = By.id("cbp_logout");
+
     public LoginPage clickOnLogout() {
-        waits.waitForElementToBeClickableAndClick(userMenuButton);
-        waits.waitForElementVisibility(logoutButton);
-        waits.waitForElementToBeClickableAndClick(logoutButton);
+        final int maxAttempts = 3;
+        for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+            if (!isLogoutButtonVisible()) {
+                waits.waitForElementToBeClickableAndClick(userMenuButton);
+            }
+            try {
+                waits.waitForElementVisibility(LOGOUT_BUTTON_LOCATOR, 5);
+                waits.waitForElementToBeClickableAndClick(logoutButton);
+                return new LoginPage().get();
+            } catch (org.openqa.selenium.TimeoutException e) {
+                if (attempt == maxAttempts) {
+                    throw e;
+                }
+                waits.waitForMilliseconds(500);
+            }
+        }
         return new LoginPage().get();
+    }
+
+    private boolean isLogoutButtonVisible() {
+        return utils.isElementPresent(LOGOUT_BUTTON_LOCATOR)
+                && driver.findElement(LOGOUT_BUTTON_LOCATOR).isDisplayed();
     }
 
     @Deprecated
