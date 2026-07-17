@@ -111,3 +111,17 @@ Feature: Verify CDD onboarding screens
     And I wait for the alert until status become "AMLQ Upload Failed" on all alerts search page
     And I select the first available alert on My Alerts Page
     Then I validate that is customer id linked to alert on alert details page
+
+  Scenario: VSAML- Verify B2BC CDD Analyst is able to creates B2BC Onboarding alert
+    When I log into NetReveal as "test_b2bc_cdd_a_02"
+    And I am on Main Menu
+    And I open menu item: "Group Work->B2BC Initiate Onboarding"
+    And I create cdd onboarding alert
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am clearing search criteria on All Alerts Page
+    And I search alert by stored Alert ID on allAlerts page
+    Then I verify alert appears with correct Org Unit, Domain, Status
+      | OrganizationUnit | B2BC                           |
+      | TypeSubType      | CDD - Customer Acceptance B2BC |
+      | Status           | Ready                          |
