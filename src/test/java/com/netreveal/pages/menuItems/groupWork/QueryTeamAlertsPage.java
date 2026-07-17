@@ -779,35 +779,26 @@ public class QueryTeamAlertsPage extends CommonNetRevealPage<QueryTeamAlertsPage
                 WebElement messageIdField = null;
                 String usedXPath = "UNKNOWN";
 
-                // Try filter in All Transactions table first
+                // Try the Query Team Alerts Page specific search results filter first
                 try {
-                    System.out.println("DEBUG: Attempting to find Message ID filter in All Transactions table");
-                    messageIdField = driver.findElement(By.xpath("//input[@id='SNB_WLM_TransactionWorklist_SelectedTransactions_interactiveListTable_WLM_SelectedTransactions_MessageID_filterCell_0']"));
-                    usedXPath = "XPATH_MESSAGE_ID_FILTER_ALL_TRANSACTIONS (table filter)";
-                    System.out.println("DEBUG: Successfully found Message ID filter in All Transactions table");
+                    System.out.println("DEBUG: Attempting to find Message ID filter in Query Team Alerts search results table");
+                    messageIdField = driver.findElement(By.xpath(XPATH_MESSAGE_ID_FILTER));
+                    usedXPath = "XPATH_MESSAGE_ID_FILTER (Query Team Alerts search results filter)";
+                    System.out.println("DEBUG: Successfully found Message ID filter in Query Team Alerts search results table");
                 } catch (NoSuchElementException e) {
-                    System.out.println("DEBUG: All Transactions table filter not found, trying Active Transactions filter");
+                    System.out.println("DEBUG: Query Team Alerts search results filter not found, trying Message Id parameter field");
 
-                    // Try filter in Active Transactions table
+                    // Try parameter field (by title)
                     try {
-                        messageIdField = driver.findElement(By.xpath(XPATH_MESSAGE_ID_FILTER));
-                        usedXPath = "XPATH_MESSAGE_ID_FILTER (table filter)";
-                        System.out.println("DEBUG: Successfully found Message ID filter in Active Transactions table");
+                        messageIdField = driver.findElement(By.xpath("//input[contains(@title,'Message Id') or contains(@title,'Message ID')]"));
+                        usedXPath = "XPATH_MESSAGE_ID_INPUT (parameter field)";
+                        System.out.println("DEBUG: Successfully found message ID parameter field using title XPath");
                     } catch (NoSuchElementException ex2) {
-                        System.out.println("DEBUG: Active Transactions filter not found, trying parameter field");
-
-                        // Try parameter field (primary)
-                        try {
-                            messageIdField = driver.findElement(By.xpath("//input[contains(@title,'Message Id') or contains(@title,'Message ID')]"));
-                            usedXPath = "XPATH_MESSAGE_ID_INPUT (parameter field)";
-                            System.out.println("DEBUG: Successfully found message ID parameter field using primary XPath");
-                        } catch (NoSuchElementException ex3) {
-                            // Try parameter field (alternative)
-                            System.out.println("DEBUG: Primary parameter field not found, trying alternative XPath");
-                            messageIdField = driver.findElement(By.xpath("//input[@id='SNB_WLM_AlertsSearch__WLM_AlertsSearch_MessageID']"));
-                            usedXPath = "XPATH_MESSAGE_ID_ALERT_SEARCH (alternative parameter field)";
-                            System.out.println("DEBUG: Successfully found message ID field using alternative XPath");
-                        }
+                        // Try parameter field (alternative, by id)
+                        System.out.println("DEBUG: Title parameter field not found, trying alternative Alerts Search XPath");
+                        messageIdField = driver.findElement(By.xpath("//input[@id='SNB_WLM_AlertsSearch__WLM_AlertsSearch_MessageID']"));
+                        usedXPath = "XPATH_MESSAGE_ID_ALERT_SEARCH (alternative parameter field)";
+                        System.out.println("DEBUG: Successfully found message ID field using alternative XPath");
                     }
                 }
 

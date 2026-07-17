@@ -362,6 +362,7 @@ Feature: New To Reject Workflow Action TC
       | Active/Inactive | Active         |
       | Status          | New            |
       | Type/Sub-Type   | Payment Operations |
+      | Message ID      | remembered         |
     And I select the first not locked Wlm Alert on the All Alerts Page
    #Assign -> Request Reject -> Reject
     And I select key action type: "Assign"
@@ -389,6 +390,7 @@ Feature: New To Reject Workflow Action TC
       | Alert ID        | W%       |
       | Active/Inactive | Inactive |
       | Status          | Rejected |
+      | Message ID      | remembered         |
     And I see value: "Failed" in column: "Transaction Status" in row: "1" in section name: "Matching Alerts"
     And I wait for end of the processing
     And I save the WLM TF response on queue "SNB.FROM.NETREVEAL.1"
