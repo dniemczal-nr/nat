@@ -97,4 +97,10 @@ public class ScenarioDataContainer {
     public List<String> getList(String listName) {
         return listContainer.get(listName);
     }
+
+    public String getString(String responseInfo) {
+        Thread currentThread = Thread.currentThread();
+        return valueContainer.get(responseInfo + currentThread.getId());
+    }
+
 }
