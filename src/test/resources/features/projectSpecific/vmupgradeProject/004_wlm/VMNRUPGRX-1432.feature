@@ -51,6 +51,10 @@ Feature: [VMNRUPGRX-1432] - Able to perform mass action on WLM Alerts of differe
       | Created Between/From | 01/01/2015 |
       | Active/Inactive      | Active     |
       | Status               | New        |
+    And I wait here for: "8" seconds
+    And I select value: "Batch" from dropdown list with name: "SOURCE_SYSTEM"
+    And I click button with label: "Search"
+    And I wait here for: "3" seconds
     And I select the checkbox for 2 rows with status "New" in table id "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable"
     And I hove over element with title: "Key Actions"
     And I click element by id: "VMWLMRT_WLM_AlertsSearchResults_1WLM_MassActionWorkflowBatch_1VMWLM_MassActionWorkflows_120"
@@ -59,13 +63,17 @@ Feature: [VMNRUPGRX-1432] - Able to perform mass action on WLM Alerts of differe
     And I enter value: "test" to text field with Id: "VMWLM_MassActionWorkflowBatch_Popup__EIM_Comment"
     And I click button with label: "VMWLM_MassActionWorkflowBatch_PopupWLM_SaveMassAction10" in popup section name: "WLM - Sanction & PEP Actions"
     Then I should see message: "CFG-20009 - Workflow action completed."
-    #step7
+        #step7
     When I am providing and submitting a search criteria in WLM view on All Alerts:
       | field                | value      |
       | Alert ID             | W%         |
       | Created Between/From | 01/01/2015 |
       | Active/Inactive      | Active     |
       | Status               | New        |
+    And I wait here for: "3" seconds
+    And I select value: "Batch" from dropdown list with name: "SOURCE_SYSTEM"
+    And I click button with label: "Search"
+    And I wait here for: "3" seconds
     And I select the checkbox for 2 rows with status "New" in table id "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable"
     And I hove over element with title: "Key Actions"
     And I click element by id: "VMWLMRT_WLM_AlertsSearchResults_1WLM_MassActionWorkflowBatch_1VMWLM_MassActionWorkflows_120"
@@ -96,8 +104,10 @@ Feature: [VMNRUPGRX-1432] - Able to perform mass action on WLM Alerts of differe
       | Created Between/From | 01/01/2015 |
       | Active/Inactive      | Active     |
       | Status               | Assigned   |
+    And I wait here for: "3" seconds
     And I select value: "Batch" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
+    And I wait here for: "3" seconds
     And I select the checkbox for 2 rows with status "Assigned" in table id "VMWLMRT_WLM_AlertsSearchResults_1_interactiveListTable"
     And I hove over element with title: "Key Actions"
     And I click element by id: "VMWLMRT_WLM_AlertsSearchResults_1WLM_MassActionWorkflowBatch_1VMWLM_MassActionWorkflows_120"
