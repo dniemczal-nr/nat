@@ -18,7 +18,7 @@ Feature: [VMNRUPGRX-3269] - WLM Full Customer List vs. Delta Watchlist Screening
     And I create customers file "CUSTOMERS_YYYYMMDD.txt" and save it
     And I insert file "CUSTOMERS_YYYYMMDD.txt" from "./" with correct end of day into directory
     And I delete the file "CUSTOMERS_YYYYMMDD.txt" from "./"
-    Then I wait until WLM Full signal for endofday is marked deleted within "900" seconds
+    Then I wait until WLM Full signal for endofday is marked deleted within "500" seconds
     And The remembered customer is present in Customers table
     When I log into NetReveal as "<user>"
     And I am on Main Menu
