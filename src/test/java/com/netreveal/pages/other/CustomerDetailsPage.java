@@ -7,6 +7,8 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.FluentWait;
 import java.time.Duration;
 import java.util.List;
+import java.util.stream.Collectors;
+
 
 public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage> {
 
@@ -327,6 +329,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     @FindBy(xpath = "//table[@id='EIM_CustomerAlertsList_interactiveListTable']//tbody//tr")
     private List<WebElement> cddAlertsTable;
+
+    @FindBy(xpath = "//span[contains(@class,'pairLeft captionspan_VISA_B2BC_Onboarding_Questionnaire_')]")
+    private List<WebElement> questionnaireFields;
 
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
@@ -1099,5 +1104,16 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     public int getTotalCddAlertOnCustomer() {
         waits.waitForElementVisibility(cddAlertsTable.get(0));
         return cddAlertsTable.size();
+    }
+
+    public void clickOnTab(String tab) {
+        String tabName = String.format("//a[text()='%s']", tab);
+        waits.waitForElementVisibility(By.xpath(tabName));
+        driver.findElement(By.xpath(tabName)).click();
+    }
+
+    public List<String> getAllQuestionnaireFieldName() {
+        waits.waitForElementVisibility(questionnaireFields.get(0));
+        return questionnaireFields.stream().map(WebElement::getText).collect(Collectors.toList());
     }
 }

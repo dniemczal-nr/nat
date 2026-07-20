@@ -1,0 +1,50 @@
+@Positive_Scenario @Visa_Regression
+Feature: Verify customer details on different tab for cdd
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario: Verify Onboarding Questionnaire tab on Customer Details with all fields
+    Given I log into NetReveal as "test_b2bc_cdd_m_02"
+    And I am on Main Menu
+    And I open menu item: "Group Work->B2BC Initiate Onboarding"
+    And I create cdd onboarding alert
+    And I perform the different workflow action on cdd alert details page for the following status transition:
+      | fromStatus | toStatus         | commentReasonRequired |
+      | Ready      | VGSI AMLQ Review | false                 |
+    And I update the customer onboarding PDF file with pdf "VBC_AMLQ_GoodPDF_Editable.pdf"
+    And I perform the pdf upload action on cdd alert details page for the following status transition:
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am searching for all alerts created today
+    And I clear filters from Matching Alerts table on All Alerts Page
+    And I filter the results by "Alert Identifier" column with "" value
+    And I wait for the alert until status become "Screening and Scoring Completed" on all alerts search page
+    And I select the first available alert on My Alerts Page
+    And I perform the different workflow action on cdd alert details page for the following status transition:
+      | fromStatus                      | toStatus                      | commentReasonRequired |
+      | Screening and Scoring Completed | Screening Alerts Clearing     | false                 |
+      | Screening Alerts Clearing       | Onboarding Review in Progress | false                 |
+      | Onboarding Review in Progress   | Pending Approval              | false                 |
+    When I click on CustomerId link on Alert Details Page
+    And  I navigate on "Questionnaire" tab on Customer Details Page
+    Then I validate the following fields on Questionnaire tab for cdd
+      | Name                      |
+      | Type                      |
+      | Compliance Decision       |
+      | Active Status             |
+      | City                      |
+      | Address                   |
+      | State/Province            |
+      | Relationship Age          |
+      | Country                   |
+      | Region                    |
+      | Postal Code               |
+      | PEP Client                |
+      | PEP Client date           |
+      | Cross-border transactions |
+      | Enforcement Action        |
+      | State Owned Ownership     |
+      | Adverse Media Type        |
+      | Adverse Media Type-Other  |
+      | Adverse media date        |

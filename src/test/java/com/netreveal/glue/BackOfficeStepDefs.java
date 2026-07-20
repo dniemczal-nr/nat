@@ -11,6 +11,7 @@ import com.netreveal.pages.other.*;
 import com.netreveal.support.ScenarioDataContainer;
 import com.util.DateUtil;
 import com.util.DownloadHelper;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.testng.Assert;
@@ -1799,5 +1800,20 @@ public class BackOfficeStepDefs {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         Assert.assertEquals(customerDetailsPage.getTotalCddAlertOnCustomer(),1, "Risk level change alert is generated for the customer");
 
+    }
+
+    @When("I validate the following fields on Questionnaire tab for cdd")
+    public void iValidateTheFollowingFieldsOnQuestionnaireTabForCdd(DataTable table) {
+        SoftAssert sa = new SoftAssert();
+        List<String> questionnaireFields = table.asList();
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        List<String> questionnaireFieldNames = customerDetailsPage.getAllQuestionnaireFieldName();
+        Assert.assertEquals(questionnaireFieldNames, questionnaireFields, "Questionnaire fields are not as expected");
+    }
+
+    @Then("I navigate on {string} tab on Customer Details Page")
+    public void iClickOnQuestionnaireTabOnCustomerDetailsPage(String tabName) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.clickOnTab(tabName);
     }
 }
