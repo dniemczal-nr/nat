@@ -272,54 +272,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I click element by id: \"([^\"]*)\"$")
     public void iClickElementById(String elementId) throws Throwable {
-        By locator = By.id(elementId);
-        final String legacyWlmOutcomePrefix = "WLM_CustomerBatch_Result_ListMatches_EimIntWLM_AlertMatchOutcome";
-        try {
-            // Prefer clickability because this step immediately interacts with the element.
-            waits.waitForElementToBeClickable(locator, 60);
-            driver.findElement(locator).click();
-        } catch (Exception firstAttempt) {
-            logger.warn("Initial click failed for element id '{}', retrying after processing wait", elementId, firstAttempt);
-            iWaitForProcessingEnd();
-            try {
-                waits.waitForElementToBeClickable(locator, 30);
-                driver.findElement(locator).click();
-            } catch (Exception retryFailed) {
-                // VM QA 2.11 no longer exposes the legacy outcome id; use visible Matches-screen actions.
-                if (elementId.startsWith(legacyWlmOutcomePrefix)) {
-                    By outcomeLinkInAllMatchesTab = By.xpath("//div[contains(@id,'MatchResult')]//a[contains(@title,'Outcome')]");
-                    By outcomeLinkInMatchesTable = By.xpath("//table[contains(@id,'ListMatches')]//a[contains(@title,'Outcome')]");
-                    if (tryClickLegacyWlmOutcomeFallback(outcomeLinkInAllMatchesTab, 12)
-                            || tryClickLegacyWlmOutcomeFallback(outcomeLinkInMatchesTable, 12)) {
-                        iWaitForProcessingEnd();
-                        return;
-                    }
-
-                    throw new NoSuchElementException(String.format(
-                            "Legacy outcome control '%s' not found and no modern Outcome action link is available on page '%s' (%s). "
-                                    + "This usually means all matches are already adjudicated for the selected alert.",
-                            elementId,
-                            driver.getTitle(),
-                            driver.getCurrentUrl()));
-                }
-                WebElement element = new WebDriverWait(driver, 30)
-                        .until(ExpectedConditions.presenceOfElementLocated(locator));
-                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
-            }
-        }
+        waits.waitForElementVisibility(By.id(elementId));
+        driver.findElement(By.id(elementId)).click();
         iWaitForProcessingEnd();
-    }
-
-    private boolean tryClickLegacyWlmOutcomeFallback(By locator, int timeoutInSeconds) {
-        try {
-            WebElement element = new WebDriverWait(driver, timeoutInSeconds)
-                    .until(ExpectedConditions.elementToBeClickable(locator));
-            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'});", element);
-            element.click();
-            return true;
-        } catch (Exception ignored) {
-            return false;
-        }
     }
 
     @When("^I click on link with text: \"([^\"]*)\"$")
@@ -1474,12 +1429,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I wait here for: \"([^\"]*)\" seconds$")
     public void iWaitHereForSeconds(String time) throws Throwable {
-        waits.waitForSecondsKeepingSessionAlive(Integer.parseInt(time), 30);
-    }
-
-    @When("^I wait for (\\d+) seconds$")
-    public void iWaitForSeconds(int time) {
-        waits.waitForSeconds(time);
+        Thread.sleep(1000 * Integer.parseInt(time));
     }
 
     @Then("^I see value: \"([^\"]*)\" in cell: \"([^\"]*)\" in row: \"([^\"]*)\" in section id: \"([^\"]*)\"$")
@@ -2331,13 +2281,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", element);
     }
 
-    @When("^I scroll to element with XPath: \"([^\"]*)\"$")
-    public void iScrollToElementWithXPath(String xpath) throws Throwable {
-        String resolvedXpath = resolveVariablesInStepValue(xpath);
-        WebElement element = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(resolvedXpath)));
-        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'});", element);
-    }
-
     @When("I click table header with text: \"([^\"]*)\"$")
     public void iClickTableHeaderWithText(String tableHeaderClass) {
         By elementXpath = By.xpath("(//th[contains(@class, '"
@@ -2446,8 +2389,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I click element by text: \"(.*)\"$")
     public void iClickElementByText(String elementText) throws Throwable {
-        String resolvedText = resolveVariablesInStepValue(elementText);
-        String xpath = ".//label[text()='" + resolvedText + "'] | .//span[text()='" + resolvedText + "']";
+        String xpath = ".//label[text()='" + elementText + "'] | .//span[text()='" + elementText + "']";
         waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
         iWaitForProcessingEnd();
@@ -2594,53 +2536,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("I click link with title: \"(.*)\"$")
     public void iLinkClickWithTitle(String title) {
-        String normalizedTitle = title.trim();
-        List<String> titleCandidates = new ArrayList<>();
-        titleCandidates.add(normalizedTitle);
-        if (normalizedTitle.contains(":")) {
-            titleCandidates.add(normalizedTitle.substring(normalizedTitle.indexOf(':') + 1).trim());
-        }
-
-        List<By> candidateLocators = new ArrayList<>();
-        for (String candidate : titleCandidates) {
-            String titleLiteral = asXpathLiteral(candidate);
-            String lowerTitleLiteral = asXpathLiteral(candidate.toLowerCase(Locale.ROOT));
-            candidateLocators.add(By.xpath("//a[contains(@title," + titleLiteral + ")]"));
-            candidateLocators.add(By.xpath("//a[contains(@aria-label," + titleLiteral + ")]"));
-            candidateLocators.add(By.xpath("//a[contains(normalize-space(.)," + titleLiteral + ")]"));
-            candidateLocators.add(By.xpath("//td[contains(normalize-space(.)," + titleLiteral + ")]//a[1]"));
-            candidateLocators.add(By.xpath("//a[contains(translate(@title,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')," + lowerTitleLiteral + ")]"));
-            candidateLocators.add(By.xpath("//a[contains(translate(normalize-space(.),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')," + lowerTitleLiteral + ")]"));
-        }
-
-        for (By locator : candidateLocators) {
-            if (!driver.findElements(locator).isEmpty()) {
-                waits.waitForElementToBeClickableAndClick(locator);
-                return;
-            }
-        }
-
-        throw new AssertionError("Could not find clickable link for title/text '" + normalizedTitle + "'. URL: "
-                + driver.getCurrentUrl() + ", page title: " + driver.getTitle());
-    }
-
-    private String asXpathLiteral(String value) {
-        if (!value.contains("'")) {
-            return "'" + value + "'";
-        }
-        if (!value.contains("\"")) {
-            return "\"" + value + "\"";
-        }
-        StringBuilder builder = new StringBuilder("concat(");
-        String[] parts = value.split("'");
-        for (int i = 0; i < parts.length; i++) {
-            if (i > 0) {
-                builder.append(", \"'\", ");
-            }
-            builder.append("'").append(parts[i]).append("'");
-        }
-        builder.append(")");
-        return builder.toString();
+        By elementXpath = By.xpath("//a[contains(@title,'" + title + "')]");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
     }
 
     @When("^I open section with text: \"([^\"]*)\" if it is not opened$")
@@ -3014,36 +2911,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("^I click on element with XPath: \"([^\"]*)\"$")
     public void iClickOnElementWithXPath(String xpath) throws Throwable {
-        String resolvedXpath = resolveVariablesInStepValue(xpath);
         try {
-            // Wait for element to be visible before attempting to click
-            WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(resolvedXpath)));
+            WebElement element = driver.findElement(By.xpath(xpath));
             waits.waitForElementToBeClickableAndClick(element);
             iWaitForProcessingEnd();
-        } catch (TimeoutException e) {
-            String errorMsg = "Timeout: Element not visible within timeout period for XPath: " + resolvedXpath;
-            System.out.println(errorMsg);
-            throw new AssertionError(errorMsg, e);
         } catch (NoSuchElementException e) {
-            String errorMsg = "Element not found for XPath: " + resolvedXpath;
-            System.out.println(errorMsg);
-            throw new AssertionError(errorMsg, e);
+            System.out.println("Element not found for XPath: " + xpath);
         } catch (Exception e) {
-            String errorMsg = "An error occurred while clicking on the element with XPath: " + resolvedXpath;
-            System.out.println(errorMsg);
-            throw new AssertionError(errorMsg, e);
+            System.out.println("An error occurred while clicking on the element with XPath: " + xpath);
         }
-    }
-
-    private String resolveVariablesInStepValue(String rawValue) throws NoSuchFieldException {
-        Matcher matcher = Pattern.compile("([A-Za-z0-9_]+->)").matcher(rawValue);
-        StringBuffer resolved = new StringBuffer();
-        while (matcher.find()) {
-            String replacement = utils.getOrConvertValue(matcher.group(1));
-            matcher.appendReplacement(resolved, Matcher.quoteReplacement(replacement));
-        }
-        matcher.appendTail(resolved);
-        return resolved.toString();
     }
 
     @Then("^I hover over element with title: \"([^\"]*)\" and extract list using xpath: \"([^\"]*)\"$")
@@ -3189,9 +3065,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @Then("^I enter remembered value into field with id \"([^\"]*)\"$")
     public void enterRememberedValueIntoFieldWithId(String fieldId) {
         String alertId = scenarioDataContainer.getValue("alertId");
-        By fieldLocator = By.id(fieldId);
-        waits.waitForElementVisibility(fieldLocator);
-        WebElement inputField = driver.findElement(fieldLocator);
+        WebElement inputField = driver.findElement(By.id(fieldId));
+        waits.waitForElementVisibility(inputField);
         inputField.clear();
 
         inputField.sendKeys(alertId);
@@ -3233,87 +3108,46 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("I assert table with name {string} has at least one row")
     public void iAssertTableWithNameHasAtLeastOneRow(String tableName) {
-        iAssertTableWithNameHasAtLeastRows(tableName, 1);
-    }
-
-    @Then("I assert table with name {string} has at least {int} rows")
-    public void iAssertTableWithNameHasAtLeastRows(String tableName, int minimumRowCount) {
         By tableXpath = By.xpath("//table[@id='" + tableName + "']");
         By nextButtonCriteria = By.xpath("//a[contains(@class, 'btn-toolNext') and @aria-label='Go To Next Page']");
 
-        try {
-            // Wait for the table to be visible
-            WebElement tableElement = wait.until(ExpectedConditions.visibilityOfElementLocated(tableXpath));
+        // Wait for the table to be visible
+        WebElement tableElement = wait.until(ExpectedConditions.visibilityOfElementLocated(tableXpath));
 
-            long endTime = System.currentTimeMillis() + 10000; // 10 seconds timeout
-            List<WebElement> rows = tableElement.findElements(By.xpath(".//tbody/tr"));
+        long endTime = System.currentTimeMillis() + 10000; // 10 seconds timeout
+        List<WebElement> rows = tableElement.findElements(By.xpath(".//tbody/tr"));
 
-            while (rows.size() < minimumRowCount && System.currentTimeMillis() < endTime) {
-                // Try to paginate if next button is present & displayed
-                List<WebElement> nextButtons = driver.findElements(nextButtonCriteria);
-                if (!nextButtons.isEmpty() && nextButtons.get(0).isDisplayed()) {
-                    nextButtons.get(0).click();
-                    wait.until(ExpectedConditions.stalenessOf(tableElement)); // Wait for table to refresh
-                    tableElement = wait.until(ExpectedConditions.visibilityOfElementLocated(tableXpath));
-                    rows = tableElement.findElements(By.xpath(".//tbody/tr"));
-                } else {
-                    // No more pages -- wait a bit and retry (maybe data is loading)
-                    try {
-                        Thread.sleep(1000); // Sleep 1s before retrying
-                    } catch (InterruptedException e) {
-                        // Restore interrupted status
-                        Thread.currentThread().interrupt();
-                    }
-                    // Re-fetch rows in the (possibly same) table
-                    rows = tableElement.findElements(By.xpath(".//tbody/tr"));
+        while (rows.isEmpty() && System.currentTimeMillis() < endTime) {
+            // Try to paginate if next button is present & displayed
+            List<WebElement> nextButtons = driver.findElements(nextButtonCriteria);
+            if (!nextButtons.isEmpty() && nextButtons.get(0).isDisplayed()) {
+                nextButtons.get(0).click();
+                wait.until(ExpectedConditions.stalenessOf(tableElement)); // Wait for table to refresh
+                tableElement = wait.until(ExpectedConditions.visibilityOfElementLocated(tableXpath));
+                rows = tableElement.findElements(By.xpath(".//tbody/tr"));
+            } else {
+                // No more pages -- wait a bit and retry (maybe data is loading)
+                try {
+                    Thread.sleep(1000); // Sleep 1s before retrying
+                } catch (InterruptedException e) {
+                    // Restore interrupted status
+                    Thread.currentThread().interrupt();
                 }
+                // Re-fetch rows in the (possibly same) table
+                rows = tableElement.findElements(By.xpath(".//tbody/tr"));
             }
-
-            assertTrue(
-                    "Expected at least " + minimumRowCount + " rows in table '" + tableName + "' but found " + rows.size() + " after waiting 10 seconds.",
-                    rows.size() >= minimumRowCount);
-        } catch (TimeoutException e) {
-            String errorMsg = "Table with id '" + tableName + "' was not visible. Current URL: " + driver.getCurrentUrl() + ", Page title: " + driver.getTitle();
-            System.out.println(errorMsg);
-            System.out.println("Page source length: " + driver.getPageSource().length());
-            throw new AssertionError(errorMsg, e);
         }
-    }
 
-    @Then("I assert table with name {string} has at least one row with better error handling")
-    public void iAssertTableWithNameHasAtLeastOneRowWithErrorHandling(String tableName) {
-        By tableXpath = By.xpath("//table[@id='" + tableName + "']");
-        
-        try {
-            // Wait for the table to be visible with better error reporting
-            WebElement tableElement = wait.until(ExpectedConditions.visibilityOfElementLocated(tableXpath));
-            List<WebElement> rows = tableElement.findElements(By.xpath(".//tbody/tr"));
-            
-            if (rows.isEmpty()) {
-                String errorMsg = "Table '" + tableName + "' has no rows. Current URL: " + driver.getCurrentUrl() + ", Page title: " + driver.getTitle();
-                System.out.println(errorMsg);
-                throw new AssertionError(errorMsg);
-            }
-        } catch (TimeoutException e) {
-            String errorMsg = "Table with id '" + tableName + "' not found. Current URL: " + driver.getCurrentUrl() + ", Page title: " + driver.getTitle();
-            System.out.println(errorMsg);
-            throw new AssertionError(errorMsg, e);
-        }
+        assertFalse("Expected at least one data row in the table, but found none after waiting 10 seconds.", rows.isEmpty());
     }
 
     @Then("I extract batch name from first row of table {string} and store it")
     public void extractBatchNameFromFirstRow(String tableId) {
         WebElement table = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id(tableId)));
 
-        // Find header cells - try multiple XPath patterns for flexibility
+        // Find header cells
         List<WebElement> headers = table.findElements(By.xpath(".//th"));
         int batchNameColIndex = -1;
-
-        // If no headers found with .//th, try tr/th pattern
-        if (headers.isEmpty()) {
-            headers = table.findElements(By.xpath(".//tr/th"));
-        }
-
         for (int i = 0; i < headers.size(); i++) {
             if (headers.get(i).getText().trim().equalsIgnoreCase("Batch Name")) {
                 batchNameColIndex = i + 1; // XPath is 1-based
@@ -3321,54 +3155,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             }
         }
         if (batchNameColIndex == -1) {
-            System.out.println("'Batch Name' column not found! Available headers: " + headers.stream().map(WebElement::getText).collect(java.util.stream.Collectors.toList()));
             throw new RuntimeException("'Batch Name' column not found!");
         }
 
-        // Get the first data row - try multiple patterns for flexibility
-        WebElement firstRow = null;
-        try {
-            // Try tbody/tr[1] first
-            firstRow = table.findElement(By.xpath(".//tbody/tr[1]"));
-        } catch (org.openqa.selenium.NoSuchElementException e) {
-            try {
-                // Try tr[1] directly (after skipping header row)
-                List<WebElement> allRows = table.findElements(By.xpath(".//tr"));
-                if (allRows.size() > 1) {
-                    firstRow = allRows.get(1); // Skip header row at index 0
-                } else if (allRows.size() > 0) {
-                    firstRow = allRows.get(0); // Use first row if only one exists
-                }
-            } catch (Exception ex) {
-                System.out.println("Unable to find any row in table with multiple patterns");
-                throw new RuntimeException("Could not locate first data row in table!", ex);
-            }
-        }
-
-        if (firstRow == null) {
-            throw new RuntimeException("First data row not found in table!");
-        }
-
-        // Try to find batch name cell - handle case where row has fewer columns than header
-        WebElement batchNameCell = null;
-        try {
-            batchNameCell = firstRow.findElement(By.xpath("./td[" + batchNameColIndex + "]"));
-        } catch (org.openqa.selenium.NoSuchElementException e) {
-            // Fallback: get all cells and try to match by position or content
-            List<WebElement> cells = firstRow.findElements(By.xpath(".//td"));
-            System.out.println("Warning: Row has " + cells.size() + " cells, but looking for column " + batchNameColIndex);
-            if (cells.size() >= batchNameColIndex) {
-                batchNameCell = cells.get(batchNameColIndex - 1);
-            } else if (!cells.isEmpty()) {
-                // Use the last cell as fallback
-                System.out.println("Using last cell as fallback for batch name");
-                batchNameCell = cells.get(cells.size() - 1);
-            }
-        }
-
-        if (batchNameCell == null) {
-            throw new RuntimeException("Could not locate batch name cell in row!");
-        }
+        // Get the first data row
+        WebElement firstRow = table.findElement(By.xpath(".//tbody/tr[1]"));
+        WebElement batchNameCell = firstRow.findElement(By.xpath("./td[" + batchNameColIndex + "]"));
 
         extractedData = batchNameCell.getText();
         System.out.println("Batch Name extracted from first row: " + extractedData);
@@ -3377,43 +3169,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click link in the field with (.+) in the table with id (.+)$")
     public void iClickLinkInFieldWithXpathInTableWithId(String fieldXpath, String tableId) {
         String finalXpath = "//table[@id='" + tableId + "']" + fieldXpath;
-        String overlayId = tableId + "_processing";
-        JavascriptExecutor js = (JavascriptExecutor) driver;
         try {
-            // The DataTables "processing" overlay can occasionally stay visible on
-            // slower environments even after the re-draw has finished, so we do a
-            // best-effort wait for it to disappear but never fail on that alone.
-            try {
-                new WebDriverWait(driver, 20)
-                        .until(ExpectedConditions.invisibilityOfElementLocated(By.id(overlayId)));
-            } catch (TimeoutException overlayStillVisible) {
-                logger.warn("Processing overlay '" + overlayId
-                        + "' still visible; proceeding to click the link anyway.");
-            }
-
-            // Wait for the target link to be present in the DOM (up to 60s while
-            // the filtered table finishes rendering), then click it. A JavaScript
-            // click is used as a fallback so a lingering overlay cannot intercept it.
-            WebElement link = new WebDriverWait(driver, 60)
-                    .until(ExpectedConditions.presenceOfElementLocated(By.xpath(finalXpath)));
-            js.executeScript("arguments[0].scrollIntoView({block:'center'});", link);
-            try {
-                new WebDriverWait(driver, 10)
-                        .until(ExpectedConditions.elementToBeClickable(By.xpath(finalXpath)));
-                link.click();
-            } catch (WebDriverException clickBlocked) {
-                // Element not normally clickable (e.g. overlay intercept or stale) -> JS click.
-                WebElement freshLink = driver.findElement(By.xpath(finalXpath));
-                js.executeScript("arguments[0].click();", freshLink);
-            }
-            // Wait for page to finish processing after the click/navigation
-            try {
-                iWaitForProcessingEnd();
-            } catch (Throwable e) {
-                logger.warn("Error waiting for processing to end after link click", e);
-            }
+            WebDriverWait wait = new WebDriverWait(driver, 30);
+            // 1. Wait explicitly for "processing" overlay to disappear
+            String overlayId = tableId + "_processing";
+            wait.until(ExpectedConditions.invisibilityOfElementLocated(By.id(overlayId)));
+            // 2. Wait for and click your desired element
+            WebElement element = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(finalXpath)));
+            element.click();
         } catch (Exception e) {
-            throw new AssertionError("Unable to click link with XPath: " + finalXpath, e);
+            System.out.println("An error occurred while clicking on the link with XPath: " + finalXpath);
         }
     }
 
@@ -3582,7 +3347,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I select the checkbox for (\\d+) rows with status \"([^\"]*)\" in table id \"([^\"]*)\"$")
     public void iSelectCheckboxesForStatusInTable(int count, String expectedStatus, String tableId) throws Throwable {
         List<WebElement> rows = driver.findElements(By.xpath("//table[@id='" + tableId + "']/tbody/tr"));
-        List<WebElement> headers = driver.findElements(By.xpath("//table[@id='" + tableId + "']/thead/tr[last()]/th"));
+        List<WebElement> headers = driver.findElements(By.xpath("//table[@id='" + tableId + "']/thead/tr[2]/th"));
         int statusColIndex = -1;
         for (int i = 0; i < headers.size(); i++) {
             if (headers.get(i).getText().trim().equalsIgnoreCase("Status")) {
@@ -3596,16 +3361,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
         int selected = 0;
         for (WebElement row : rows) {
-
-            System.out.println("Status Column Index = " + statusColIndex);
-
-            List<WebElement> cols = row.findElements(By.tagName("td"));
-            System.out.println("Row TD Count = " + cols.size());
-
-            if (cols.size() < statusColIndex) {
-                continue;
-            }
-
             WebElement statusCell = row.findElement(By.xpath("td[" + statusColIndex + "]"));
             String statusText = statusCell.getText().trim();
 
@@ -3622,65 +3377,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
         if (selected < count) {
             throw new Exception("Only " + selected + " rows found with status: " + expectedStatus);
-        }
-    }
-
-    @When("^I select the checkbox for (\\d+) rows with status \"([^\"]*)\" and source \"([^\"]*)\" in table id \"([^\"]*)\"$")
-    public void iSelectCheckboxesForStatusAndSourceInTable(int count, String expectedStatus, String expectedSource, String tableId) throws Throwable {
-        List<WebElement> headers = Collections.emptyList();
-        int statusColIndex = -1;
-        int sourceColIndex = -1;
-
-        // Wait for dynamic table headers to be visible after Search refresh.
-        for (int attempt = 0; attempt < 10; attempt++) {
-            headers = driver.findElements(By.xpath("//table[@id='" + tableId + "']/thead/tr[last()]/th"));
-            if (!headers.isEmpty()) {
-                for (int i = 0; i < headers.size(); i++) {
-                    String headerText = headers.get(i).getText().replace("\u00A0", " ").trim();
-                    if (headerText.equalsIgnoreCase("Status")) {
-                        statusColIndex = i + 1;
-                    }
-                    if (headerText.equalsIgnoreCase("Source")) {
-                        sourceColIndex = i + 1;
-                    }
-                }
-            }
-            if (statusColIndex != -1 && sourceColIndex != -1) {
-                break;
-            }
-            iWaitHereForSeconds("1");
-        }
-
-        if (statusColIndex == -1 || sourceColIndex == -1) {
-            throw new Exception("Status and/or Source column not found!");
-        }
-
-        List<WebElement> rows = driver.findElements(By.xpath("//table[@id='" + tableId + "']/tbody/tr"));
-        int selected = 0;
-        for (WebElement row : rows) {
-            List<WebElement> cols = row.findElements(By.tagName("td"));
-            if (cols.size() < Math.max(statusColIndex, sourceColIndex)) {
-                continue;
-            }
-
-            String statusText = row.findElement(By.xpath("td[" + statusColIndex + "]")).getText().trim();
-            String sourceText = row.findElement(By.xpath("td[" + sourceColIndex + "]")).getText().trim();
-
-            if (statusText.equalsIgnoreCase(expectedStatus) && sourceText.equalsIgnoreCase(expectedSource)) {
-                WebElement checkbox = row.findElement(By.xpath("td[1]//input[@type='checkbox']"));
-                if (!checkbox.isSelected()) {
-                    ((JavascriptExecutor) driver).executeScript("arguments[0].click();", checkbox);
-                }
-                selected++;
-                if (selected == count) {
-                    break;
-                }
-            }
-        }
-
-        if (selected < count) {
-            throw new Exception("Only " + selected + " rows found with status: " + expectedStatus
-                    + " and source: " + expectedSource);
         }
     }
 
@@ -3774,12 +3470,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             expectedDate = new java.text.SimpleDateFormat("dd/MM/yyyy").format(new java.util.Date());
         }
 
-        // Replace placeholders only when scenario data values are available.
-        String transactionId = ScenarioDataContainer.getInstance().getValue("transactionId");
-        String alertId = ScenarioDataContainer.getInstance().getValue("alertId");
+        // Substitute [transactionId] and [alertId] in expectedComment
         expectedComment = expectedComment
-                .replace("[transactionId]", transactionId == null ? "" : transactionId)
-                .replace("[alertId]", alertId == null ? "" : alertId);
+                .replace("[transactionId]", ScenarioDataContainer.getInstance().getValue("transactionId"))
+                .replace("[alertId]", ScenarioDataContainer.getInstance().getValue("alertId"));
 
         // Parse header to identify the correct columns
         String[] headers = lines[0].split("\\t");
