@@ -7,6 +7,7 @@ import com.netreveal.pages.menuItems.myWork.myCases.CreateCasePage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.DisclosureAuditLogPage;
 import com.netreveal.pages.other.DisclosureDetailsPage;
+import com.netreveal.pages.other.EfileDetailsPage;
 import com.netreveal.support.ScenarioDataContainer;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
@@ -289,5 +290,30 @@ public class DisclosureStepDefs {
         iClickOnEditButtonForDisclosure();
         iClickOnApproveDisclosureButtonOnDisclosureDetailsPage();
         iFillReasonAsAndReviewerAsOnSubmitDisclosureForReviewPage("Approve Disclosure", "", "");
+    }
+
+    @When("^I create a disclosure, validate it and change status to \"Added to E-File\"$")
+    public void iCreateADisclosureAndValidateItAndChangeStatusToAddedToEfile() {
+        StepDefs stepDefs = new StepDefs();
+        iCreateADisclosureAndValidateItAndChangeStatusToDisclosureApproved();
+        stepDefs.iAmOnMainMenu();
+        stepDefs.iOpenMenuItem("Group Work->All Disclosures");
+        iChangeSearchViewToOnAllDisclosuresPage("FinCEN");
+        iSearchDisclosureWithTextFieldAndValue("Disclosure ID", "");
+        try {
+            allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
+            allDisclosuresPage.validateFirstDisclosureStatus("Disclosure Approved");
+            allDisclosuresPage.selectFirstDisclosureCheckbox();
+            allDisclosuresPage.clickAddToEFileButton();
+            if (allDisclosuresPage.isErrorMessageDisplayed()) {
+                throw new RuntimeException("Batch Add to E-file completed automatically, hence E-File id will be taken from All disclosures page");
+            }
+            EfileDetailsPage efileDetailsPage = EfileDetailsPage.initEfileDetailsPage();
+            efileDetailsPage.getEfileId();
+        } catch (RuntimeException e) {
+            allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
+            allDisclosuresPage.validateFirstDisclosureStatus("Added To E-File");
+            allDisclosuresPage.getEfileIdFromAllDisclosures();
+        }
     }
 }
