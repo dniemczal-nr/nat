@@ -2,16 +2,10 @@ package com.netreveal.pages.menuItems.groupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.pages.BatchAlertDetails;
-import org.openqa.selenium.By;
-import org.openqa.selenium.NotFoundException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import java.util.List;
-
 public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBatchesPage> {
-
-    private static final String SCREENING_BATCHES_TABLE_ID = "WLM_ActiveWLMBatches_EimInt_interactiveListTable";
 
     public static AllScreeningBatchesPage initScreeningBatchesPage() {
         return new AllScreeningBatchesPage().get();
@@ -129,127 +123,5 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
             check = false;
         }
         return check;
-    }
-
-    public void sortByNewestBatch() {
-        String[] candidateHeaders = {"Start Date", "Start Time", "Created Date", "Created Time", "Date", "Time"};
-        for (String header : candidateHeaders) {
-            if (trySortColumnDescendingByHeaderText(header)) {
-                return;
-            }
-        }
-
-        System.out.println("Could not find a known sortable date/time header on the Screening Batches page; using the current row order.");
-    }
-
-    public void waitForNewestBatchStatusToReach(String expectedStatus, int maxWaitSeconds) {
-        int attempts = 0;
-        while (attempts <= maxWaitSeconds) {
-            sortByNewestBatch();
-            waits.waitForProcessingToFinish(processingTable);
-            List<WebElement> statusCells = driver.findElements(By.xpath(firstRowStatusXpath()));
-            if (!statusCells.isEmpty() && expectedStatus.equals(statusCells.get(0).getText().trim())) {
-                return;
-            }
-
-            if (attempts == maxWaitSeconds) {
-                String actualStatus = statusCells.isEmpty() ? "<no batch row found>"
-                        : statusCells.get(0).getText().trim();
-                throw new NotFoundException("Expected Screening Batches status '" + expectedStatus
-                        + "' but found '" + actualStatus + "' after waiting " + maxWaitSeconds + " seconds.");
-            }
-
-            clickRefreshButton();
-            try {
-                waits.waitForSeconds("1");
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                throw new RuntimeException("Interrupted while waiting for Screening Batches status to reach "
-                        + expectedStatus, e);
-            }
-            attempts++;
-        }
-    }
-
-    private boolean trySortColumnDescendingByHeaderText(String headerText) {
-        waits.waitForProcessingToFinish(processingTable);
-        List<WebElement> headers = driver.findElements(By.xpath(String.format("//table[@id='%s']//thead//th",
-                SCREENING_BATCHES_TABLE_ID)));
-        for (WebElement header : headers) {
-            String visibleHeaderText = normalizeHeaderText(extractHeaderText(header));
-            if (visibleHeaderText.contains(headerText.toLowerCase())) {
-                return sortHeaderDescending(header, headerText);
-            }
-        }
-        return trySortFallbackDescending(headers);
-    }
-
-    private boolean trySortFallbackDescending(List<WebElement> headers) {
-        WebElement fallbackHeader = null;
-        for (WebElement header : headers) {
-            String visibleHeaderText = normalizeHeaderText(extractHeaderText(header));
-            if (visibleHeaderText.contains("date") || visibleHeaderText.contains("time")) {
-                return sortHeaderDescending(header, visibleHeaderText);
-            }
-            if (fallbackHeader == null && isSortableHeader(header)) {
-                fallbackHeader = header;
-            }
-        }
-
-        if (fallbackHeader != null) {
-            return sortHeaderDescending(fallbackHeader, normalizeHeaderText(extractHeaderText(fallbackHeader)));
-        }
-
-        return false;
-    }
-
-    private boolean sortHeaderDescending(WebElement header, String headerText) {
-        String sortIconXpath = ".//span[contains(@class,'cs-icon')]";
-        WebElement clickable = header;
-        List<WebElement> sortIcons = header.findElements(By.xpath(sortIconXpath));
-        if (!sortIcons.isEmpty()) {
-            clickable = sortIcons.get(0);
-        }
-
-        int attempts = 0;
-        while (attempts < 3) {
-            clickable.click();
-            waits.waitForProcessingToFinish(processingTable);
-
-            List<WebElement> refreshedHeaders = driver.findElements(By.xpath(String.format("//table[@id='%s']//thead//th",
-                    SCREENING_BATCHES_TABLE_ID)));
-            for (WebElement refreshedHeader : refreshedHeaders) {
-                if (normalizeHeaderText(extractHeaderText(refreshedHeader)).contains(headerText.toLowerCase())
-                        && "descending".equalsIgnoreCase(refreshedHeader.getAttribute("aria-sort"))) {
-                    return true;
-                }
-            }
-            attempts++;
-        }
-        return false;
-    }
-
-    private boolean isSortableHeader(WebElement header) {
-        return !header.findElements(By.xpath(".//span[contains(@class,'cs-icon')]")).isEmpty()
-                || "ascending".equalsIgnoreCase(header.getAttribute("aria-sort"))
-                || "descending".equalsIgnoreCase(header.getAttribute("aria-sort"))
-                || normalizeHeaderText(header.getAttribute("class")).contains("sorting");
-    }
-
-    private String normalizeHeaderText(String text) {
-        return text == null ? "" : text.replace('\u00a0', ' ').trim().toLowerCase();
-    }
-
-    private String extractHeaderText(WebElement header) {
-        String visibleText = header.getText();
-        if (visibleText != null && !visibleText.trim().isEmpty()) {
-            return visibleText;
-        }
-        return header.getAttribute("textContent");
-    }
-
-    private String firstRowStatusXpath() {
-        return String.format("//table[@id='%s']//tbody/tr[1]/td[contains(concat(' ', normalize-space(@class), ' '), ' BATCH_STATE ')]",
-                SCREENING_BATCHES_TABLE_ID);
     }
 }

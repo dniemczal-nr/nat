@@ -926,17 +926,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void selectAlertAction(String action) {
-        scenarioDataContainer.putValue("lastSelectedKeyAction", action);
-        try {
-            keyActionByLabel(action);
-            waits.waitForProcessingToFinish(processingTable);
-            return;
-        } catch (NoSuchElementException ignored) {
-        }
-
         String path = "//span[contains(text(),'" + action + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
-        waits.waitForProcessingToFinish(processingTable);
     }
 
     private void keyAction(WebElement action) {
@@ -947,38 +938,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 .click(action)
                 .build()
                 .perform();
-    }
-
-    private void keyActionByLabel(String actionLabel) {
-        List<By> locators = new ArrayList<>();
-        locators.add(By.xpath("//div[contains(@class, 'collapsibleButtons')]//*[self::span or self::a][normalize-space()='"
-                + actionLabel + "']"));
-        locators.add(By.xpath("//div[contains(@class, 'collapsibleButtons')]//*[self::span or self::a][contains(normalize-space(), '"
-                + actionLabel + "')]"));
-        locators.add(By.xpath("//a[contains(@id,'WLM') and (.//span[normalize-space()='" + actionLabel
-                + "'] or contains(normalize-space(), '" + actionLabel + "'))]"));
-        locators.add(By.xpath("//*[contains(@class,'ctx') or contains(@class,'menu') or contains(@class,'dropdown')"
-                + " or contains(@class,'ab-toolbar-dropdown')]//*[self::span or self::a][normalize-space()='"
-                + actionLabel + "']"));
-        locators.add(By.xpath("//*[self::span or self::a][normalize-space()='" + actionLabel + "']"));
-
-        for (By locator : locators) {
-            try {
-                waits.waitForElementToBeClickable(locator, 5);
-                List<WebElement> actionElements = driver.findElements(locator);
-                for (WebElement actionElement : actionElements) {
-                    if (actionElement.isDisplayed()) {
-                        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'});", actionElement);
-                        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", actionElement);
-                        waits.waitForProcessingToFinish(processingTable);
-                        return;
-                    }
-                }
-            } catch (NoSuchElementException | TimeoutException ignored) {
-            }
-        }
-
-        throw new NoSuchElementException("Unable to locate WLM key action with label: " + actionLabel);
     }
 
     private void keyOutcomeAction(String action) {
@@ -2440,11 +2399,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 keyAction(closeAsNonSuspiciousKeyActionButton);
                 break;
             case "Match":
-                try {
-                    keyAction(matchKeyActionButton);
-                } catch (NoSuchElementException | TimeoutException ex) {
-                    keyActionByLabel("Match");
-                }
+                keyAction(matchKeyActionButton);
                 break;
             default:
                 System.out.println("Action not found");
@@ -2464,11 +2419,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 keyAction(disproveKeyActionButton);
                 break;
             case "Match":
-                try {
-                    keyAction(matchKeyActionButton);
-                } catch (NoSuchElementException | TimeoutException ex) {
-                    keyActionByLabel("Match");
-                }
+                keyAction(matchKeyActionButton);
                 break;
             case "Refer":
                 keyAction(referKeyActionButton);
@@ -2640,75 +2591,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void selectPepType(String pepType) {
-        logger.info("=== DIAGNOSTIC: PEP Type Selection Start ===");
-        logger.info("Looking for PEP Type dropdown with value: " + pepType);
-        logger.info("DIAGNOSTIC: Current URL = " + driver.getCurrentUrl());
-        logger.info("DIAGNOSTIC: Page title = " + driver.getTitle());
-
-        // Diagnostic: Check what selects exist on page
-        List<WebElement> allSelects = driver.findElements(By.xpath("//select"));
-        logger.info("DIAGNOSTIC: Total <select> elements on page: " + allSelects.size());
-        
-        // Log ALL select attributes
-        for (int i = 0; i < allSelects.size(); i++) {
-            try {
-                WebElement sel = allSelects.get(i);
-                String name = sel.getAttribute("name");
-                String id = sel.getAttribute("id");
-                String className = sel.getAttribute("class");
-                logger.info("DIAGNOSTIC: Select[" + i + "] - name='" + name + "' | id='" + id + "' | class='" + className + "'");
-            } catch (Exception e) {
-                logger.warn("DIAGNOSTIC: Failed to log select[" + i + "]: " + e.getMessage());
-            }
-        }
-        
-        // Original XPath we're using
-        By pepTypeDropdownLocator = By.xpath("//select[contains(@name,'PEP_TYPE') or contains(@id,'PEP_TYPE')]");
-        int pepCount = driver.findElements(pepTypeDropdownLocator).size();
-        logger.info("DIAGNOSTIC: Found " + pepCount + " elements matching current PEP XPath");
-        
-        // Check for modal/dialog
-        List<WebElement> modals = driver.findElements(By.xpath("//div[@role='dialog'] | //div[contains(@class,'modal')] | //div[contains(@id,'modal')]"));
-        logger.info("DIAGNOSTIC: Found " + modals.size() + " modal/dialog elements");
-        
-        // ...existing code...
-        if (!utils.isElementPresent(pepTypeDropdownLocator)) {
-            logger.warn("DIAGNOSTIC: PEP dropdown NOT found. Retrying with last action...");
-            String lastAction = scenarioDataContainer.getValue("lastSelectedKeyAction");
-            if (lastAction != null && !lastAction.isEmpty()) {
-                try {
-                    new Actions(driver).moveToElement(anyWlmAlertKeyActionButton).perform();
-                    keyActionByLabel(lastAction);
-                } catch (NoSuchElementException ignored) {
-                }
-            }
-        }
-
-        if (!utils.isElementPresent(pepTypeDropdownLocator)) {
-            String message = "DIAGNOSTIC: PEP type dropdown still not present after retry. "
-                    + "Current URL='" + driver.getCurrentUrl() + "', title='" + driver.getTitle() + "', "
-                    + "selectCount=" + driver.findElements(By.xpath("//select")).size() + ", "
-                    + "modalCount=" + driver.findElements(By.xpath("//div[@role='dialog'] | //div[contains(@class,'modal')] | //div[contains(@id,'modal')]")).size();
-            logger.error(message);
-            throw new NoSuchElementException(message);
-        }
-
-        logger.info("DIAGNOSTIC: PEP dropdown found! Attempting to select: " + pepType);
-        WebElement dropdown = waits.getElementWithWaitForElementVisibility(pepTypeDropdownLocator, 20);
-        Select pepTypeSelect = new Select(dropdown);
-        try {
-            pepTypeSelect.selectByVisibleText(pepType);
-            logger.info("DIAGNOSTIC: Successfully selected by visible text: " + pepType);
-        } catch (NoSuchElementException ex) {
-            logger.warn("DIAGNOSTIC: Failed to select by visible text, trying normalized XPath approach");
-            // Some environments add spacing/casing differences; match by normalized partial text.
-            String reasonOptionPath = "//select[contains(@name,'PEP_TYPE') or contains(@id,'PEP_TYPE')]"
-                    + "/option[contains(translate(normalize-space(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '"
-                    + pepType.toLowerCase() + "')]";
-            waits.waitForElementToBeClickableAndClick(By.xpath(reasonOptionPath));
-            logger.info("DIAGNOSTIC: Selected via normalized XPath");
-        }
-        logger.info("=== DIAGNOSTIC: PEP Type Selection End ===");
+        waits.waitForElementToBeClickableAndClick(pepTypeDropdown);
+        String reasonOptionPath = "//select[contains(@name,'PEP_TYPE')]/option[contains(text(),'" + pepType + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(reasonOptionPath));
     }
 
     public void chooseActionOnSave(String actionOnSave) {

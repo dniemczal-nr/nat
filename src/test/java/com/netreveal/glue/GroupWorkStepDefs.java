@@ -2513,18 +2513,6 @@ public class GroupWorkStepDefs {
         allScreeningBatchesPagePage.verifyDetection(detection);
     }
 
-    @When("I sort Screening Batches by newest batch")
-    public void iSortScreeningBatchesByNewestBatch() {
-        allScreeningBatchesPagePage = AllScreeningBatchesPage.initScreeningBatchesPage();
-        allScreeningBatchesPagePage.sortByNewestBatch();
-    }
-
-    @Then("I wait until newest Screening Batches row status is {string}")
-    public void iWaitUntilScreeningBatchesStatusIsOnScreeningBatchesPage(String status) {
-        allScreeningBatchesPagePage = AllScreeningBatchesPage.initScreeningBatchesPage();
-        allScreeningBatchesPagePage.waitForNewestBatchStatusToReach(status, 600);
-    }
-
     @Then("I assert that Batch Alert details have following data:")
     public void iAssertThatBatchAlertDetailsHaveFollowingData(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);

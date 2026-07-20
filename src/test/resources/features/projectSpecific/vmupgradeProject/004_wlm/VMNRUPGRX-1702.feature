@@ -18,11 +18,9 @@ Feature: [VMNRUPGRX-1702] - Pop up screen is available for the field 'IET Entity
       | field                | value      |
       | Alert ID             | W%         |
       | Created Between/From | 01/01/2015 |
-     And I select the first not locked alert on All Alerts Page
-     And I wait for end of the processing
-     And I click element by id: "VMWLM_BatchAlertDetails_Section_EimInt_v47tab"
-     And I wait for end of the processing
-     And I click element by id: "popup_null__WLM_IETEntityScore__WLM_AlertContributions"
+    And I select the first not locked alert on All Alerts Page
+    And I click element by id: "VMWLM_BatchAlertDetails_Section_EimInt_v47tab"
+    And I click element by id: "popup_null__WLM_IETEntityScore__WLM_AlertContributions"
     Then I assert that I can see any element with text "Scenario name"
     And I assert that I can see any element with text "Info"
     And I assert that I can see any element with text "Dimension"
