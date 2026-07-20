@@ -807,6 +807,87 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         }
     }
 
+    public void selectCaseCheckboxByCaseIdUsingSearch(String caseId) {
+        waits.waitForProcessingToFinish(processingTable);
+        String normalizedCaseId = caseId == null ? "" : caseId.trim();
+        if (normalizedCaseId.isEmpty()) {
+            throw new AssertionError("Case ID is empty and cannot be used for selection");
+        }
+
+        if (utils.isElementPresent(clearButton)) {
+            waits.waitForElementToBeClickableAndClick(clearButton);
+            waits.waitForProcessingToFinish(processingTable);
+        }
+
+        waits.waitForElementVisibility(caseIdField);
+        caseIdField.clear();
+        caseIdField.sendKeys(normalizedCaseId);
+        clickSearch();
+        waits.waitForProcessingToFinish(processingTable);
+
+        String rowXpath = "//tr[.//td[contains(@class,'CASE_IDENTIFIER')]//*[normalize-space()="
+                + xpathLiteral(normalizedCaseId) + "]"
+                + " or .//td[contains(@class,'CASE_IDENTIFIER') and normalize-space()="
+                + xpathLiteral(normalizedCaseId) + "]]";
+        if (!utils.isElementPresent(By.xpath(rowXpath))) {
+            throw new AssertionError("No case row found for case ID: " + normalizedCaseId);
+        }
+
+        String checkboxLabelXpath = rowXpath + "/td[contains(@class,'CASE_NAME')]/preceding-sibling::td//label";
+        waits.waitForElementToBeClickableAndClickSafely(By.xpath(checkboxLabelXpath));
+        waits.waitForProcessingToFinish(processingTable);
+    }
+
+    public void selectCaseCheckboxByCaseIdAcrossPages(String caseId) {
+        waits.waitForProcessingToFinish(processingTable);
+        String normalizedCaseId = caseId == null ? "" : caseId.trim();
+        if (normalizedCaseId.isEmpty()) {
+            throw new AssertionError("Case ID is empty and cannot be used for selection");
+        }
+
+        for (int page = 0; page < 30; page++) {
+            if (trySelectCaseCheckboxInCurrentPage(normalizedCaseId)) {
+                return;
+            }
+
+            if (!utils.isElementPresent(nextResultPage)) {
+                break;
+            }
+
+            String firstRowBeforeNext = getFirstCaseIdentifierSnapshot();
+            waits.waitForElementToBeClickableAndClick(nextResultPage);
+            waits.waitForProcessingToFinish(processingTable);
+            String firstRowAfterNext = getFirstCaseIdentifierSnapshot();
+            if (!firstRowBeforeNext.isEmpty() && firstRowBeforeNext.equals(firstRowAfterNext)) {
+                break;
+            }
+        }
+
+        throw new AssertionError("No case row found for case ID: " + normalizedCaseId);
+    }
+
+    private boolean trySelectCaseCheckboxInCurrentPage(String normalizedCaseId) {
+        String rowXpath = "//tr[.//td[contains(@class,'CASE_IDENTIFIER')]//*[normalize-space()="
+                + xpathLiteral(normalizedCaseId) + "]"
+                + " or .//td[contains(@class,'CASE_IDENTIFIER') and normalize-space()="
+                + xpathLiteral(normalizedCaseId) + "]]";
+        if (!utils.isElementPresent(By.xpath(rowXpath))) {
+            return false;
+        }
+        String checkboxLabelXpath = rowXpath + "/td[contains(@class,'CASE_NAME')]/preceding-sibling::td//label";
+        waits.waitForElementToBeClickableAndClickSafely(By.xpath(checkboxLabelXpath));
+        waits.waitForProcessingToFinish(processingTable);
+        return true;
+    }
+
+    private String getFirstCaseIdentifierSnapshot() {
+        By firstCaseIdentifierBy = By.xpath("(//td[contains(@class,'CASE_IDENTIFIER')])[1]");
+        if (!utils.isElementPresent(firstCaseIdentifierBy)) {
+            return "";
+        }
+        return normalizeTextForComparison(driver.findElement(firstCaseIdentifierBy).getText());
+    }
+
     public void iClickOnClosedMassAction() {
         waits.waitForElementToBeClickableAndClick(closedMassAction);
     }

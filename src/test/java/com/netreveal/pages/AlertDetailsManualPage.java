@@ -2377,6 +2377,88 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(firstUnlinkButton);
     }
 
+    public boolean isLinkedCustomerPresentWithProcessing() {
+        waits.waitForProcessingToFinish(processingTable);
+        return isLinkedCustomerPresent();
+    }
+
+    public void clickLinkAccountToAlertArrowWithProcessing() {
+        waits.waitForElementVisibility(accountsSection);
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementToBeClickableAndClickSafely(linkAccountToAlertArrow);
+    }
+
+    public void findAccountByNameWithProcessing(String accountName) {
+        waits.waitForElementVisibility(accountNameField);
+        accountNameField.clear();
+        accountNameField.sendKeys(accountName);
+        waits.waitForElementToBeClickableAndClickSafely(searchButton);
+        waits.waitForProcessingToFinish(processingTable);
+    }
+
+    public void getFirstAvailableAccountNumberSafe() {
+        By firstAvailableAccountBy = By.xpath(
+                "(//td[contains(@class,'ACCOUNT_SOURCE_REF_ID') or contains(@class,'ACCOUNT_NUMBER')]/a)[1]");
+        waits.waitForElementVisibility(firstAvailableAccountBy, 30);
+        String firstAccountNumber = driver.findElement(firstAvailableAccountBy).getText().trim();
+        String accountNumber = firstAccountNumber.replaceFirst("(?i)^select\\s*", "").trim();
+        if (accountNumber.isEmpty()) {
+            throw new NoSuchElementException("Unable to capture first available account from link account results.");
+        }
+        scenarioDataContainer.putValue("accountNumber", accountNumber);
+    }
+
+    public void selectFirstAvailableAccountSafe() {
+        By firstAvailableAccountBy = By.xpath(
+                "(//td[contains(@class,'ACCOUNT_SOURCE_REF_ID') or contains(@class,'ACCOUNT_NUMBER')]/a)[1]");
+        waits.waitForElementToBeClickableAndClickSafely(firstAvailableAccountBy);
+        waits.waitForProcessingToFinish(processingTable);
+    }
+
+    public boolean isRememberedTransactionPresentWithProcessing() {
+        waits.waitForElementVisibility(transactionsSection);
+        waits.waitForProcessingToFinish(processingTable);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            return false;
+        }
+        String path = "//td[contains(@class,'SOURCE_TXN_NUM')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("transactionId") + "')]";
+        try {
+            waits.waitForElementVisibility(By.xpath(path), 5);
+        } catch (TimeoutException ignored) {
+            return false;
+        }
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void unlinkFirstAvailableRecordWithProcessing() {
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementToBeClickableAndClickSafely(firstUnlinkButton);
+        waits.waitForProcessingToFinish(processingTable);
+    }
+
+    public boolean isLinkedCustomerAbsentWithRetry() {
+        for (int attempt = 0; attempt < 10; attempt++) {
+            if (!isLinkedCustomerPresentWithProcessing()) {
+                return true;
+            }
+            waits.waitForSeconds(2);
+            waits.waitForProcessingToFinish(processingTable);
+        }
+        return false;
+    }
+
+    public boolean isRememberedTransactionAbsentWithRetry() {
+        for (int attempt = 0; attempt < 10; attempt++) {
+            if (!isRememberedTransactionPresentWithProcessing()) {
+                return true;
+            }
+            waits.waitForSeconds(2);
+            waits.waitForProcessingToFinish(processingTable);
+        }
+        return false;
+    }
+
     public void getFirstAvailableTransactionNumberInTransactionsTab() {
         waits.waitForElementVisibility(firstAlertEntitiesRow);
         scenarioDataContainer.putValue("transactionId", firstAvailableTransactionId.getText());

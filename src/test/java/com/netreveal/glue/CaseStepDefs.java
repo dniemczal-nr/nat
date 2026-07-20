@@ -292,7 +292,7 @@ public class CaseStepDefs {
             }
         }
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.linkTransactionToCurrentCaseUsingWildcardAndDate("%TXN%", transactionDateBetween);
+        caseDetailsPage.linkTransactionToCurrentCaseUsingWildcardAndDateSafely("%TXN%", transactionDateBetween);
     }
 
     @When("^I link (\\d+) Transactions To current Case in Transactions tab on Case Details Page using transaction date$")
@@ -466,7 +466,7 @@ public class CaseStepDefs {
     @When("^I unlink (\\d+) desired Transactions on Case Details Page$")
     public void iUnlinkDesiredTransactionsOnCaseDetailsPage(int transactionCount) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.unlinkDesiredTransactions(transactionCount);
+        caseDetailsPage.unlinkDesiredTransactionsSafely(transactionCount);
     }
 
     @Then("^I assert that remembered Account is not present on Case Details Page$")
@@ -569,7 +569,7 @@ public class CaseStepDefs {
     @When("^I add a note on Case Details Page$")
     public void iAddANoteOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.clickAddNoteButton();
+        caseDetailsPage.clickAddNoteButtonSafely();
         caseDetailsPage.fillRequiredToAddNoteFields();
         caseDetailsPage.clickSaveNote();
     }
@@ -980,7 +980,7 @@ public class CaseStepDefs {
         scenarioDataContainer.putValue("caseId", caseId);
         MainMenuPage mainMenuPage = MainMenuPage.initMainMenuPage();
         mainMenuPage.goToMainMenuSection();
-        mainMenuPage.goToPage("Group Work->All Cases");
+        //mainMenuPage.goToPage("Group Work->All Cases");
         GroupWorkStepDefs groupWorkStepDefs = new GroupWorkStepDefs();
         groupWorkStepDefs.iSearchForStoredCaseIdOnAllCasesPage();
         groupWorkStepDefs.iSelectTheFirstAvailableCaseOnAllCasesPage();

@@ -7,6 +7,30 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class Waits extends BasePage<Waits> {
 
+    private void scrollElementToCenterForSafeClick(WebElement locator) {
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({block:'center', inline:'nearest'});", locator);
+    }
+
+    private void hideFloatingScrollbarOverlayForSafeClick() {
+        ((JavascriptExecutor) driver).executeScript(
+                "var floatingScrollbar = document.getElementById('floating-scrollbar');"
+                        + "if (floatingScrollbar) {"
+                        + "  floatingScrollbar.style.pointerEvents = 'none';"
+                        + "  floatingScrollbar.style.display = 'none';"
+                        + "}"
+        );
+    }
+
+    private void clickElementWithFallbackForSafeClick(WebElement locator) {
+        try {
+            locator.click();
+        } catch (ElementClickInterceptedException e) {
+            hideFloatingScrollbarOverlayForSafeClick();
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", locator);
+        }
+    }
+
     public void waitForElementVisibility(WebElement locator) {
         new WebDriverWait(driver, 30)
                 .until(ExpectedConditions.visibilityOf(locator));
@@ -93,6 +117,34 @@ public class Waits extends BasePage<Waits> {
         new WebDriverWait(driver, 30)
                 .until(ExpectedConditions.elementToBeClickable(locator));
         driver.findElement(locator).click();
+    }
+
+    public void waitForElementToBeClickableAndClickSafely(WebElement locator) {
+        scrollElementToCenterForSafeClick(locator);
+        try {
+            WebElement elementToClick = new WebDriverWait(driver, 30)
+                    .until(ExpectedConditions.elementToBeClickable(locator));
+            clickElementWithFallbackForSafeClick(elementToClick);
+        } catch (StaleElementReferenceException e) {
+            WebElement elementToClick = new WebDriverWait(driver, 30)
+                    .until(ExpectedConditions.elementToBeClickable(locator));
+            scrollElementToCenterForSafeClick(elementToClick);
+            clickElementWithFallbackForSafeClick(elementToClick);
+        }
+    }
+
+    public void waitForElementToBeClickableAndClickSafely(By locator) {
+        try {
+            WebElement elementToClick = new WebDriverWait(driver, 30)
+                    .until(ExpectedConditions.elementToBeClickable(locator));
+            scrollElementToCenterForSafeClick(elementToClick);
+            clickElementWithFallbackForSafeClick(elementToClick);
+        } catch (StaleElementReferenceException e) {
+            WebElement elementToClick = new WebDriverWait(driver, 30)
+                    .until(ExpectedConditions.elementToBeClickable(locator));
+            scrollElementToCenterForSafeClick(elementToClick);
+            clickElementWithFallbackForSafeClick(elementToClick);
+        }
     }
 
     public void waitForTextToBePresentInElement(WebElement locator, String text) {

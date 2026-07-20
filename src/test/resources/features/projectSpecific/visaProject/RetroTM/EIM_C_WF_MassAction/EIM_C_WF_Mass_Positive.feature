@@ -101,9 +101,16 @@ Feature: Verify Mass action workflow for EIM case
       | Jira Id    | user               | orgUnit | caseStatus | auditAction       |
       | VSAML-4776 | test_b2bc_aml_a_01 | B2BC    | Ready      | Unlink a Customer |
 
-  @Outline_EimCaseMassLinkTransaction
+  @Outline_EimCaseMassLinkTransaction @VSAML-4777
   Scenario Outline: <Jira Id> Link transaction to multiple selected cases and verify transaction plus audit
     When I log into NetReveal as "<user>"
+    And I create a manual case for RTM and remember it for further steps if "<isCaseCreationReqd>"
+      | field             | value         |
+      | Case Name Prefix  | ManualCase    |
+      | Type/Sub-Type     | <typeSubType> |
+      | Organization Unit | <orgUnit>     |
+      | Risk              | <risk>        |
+      | Case Reason       | Case created  |
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
@@ -121,12 +128,19 @@ Feature: Verify Mass action workflow for EIM case
     Then I verify remembered Transactions tab and Link Transaction audit entry on current case with action "<auditAction>"
 
     Examples:
-      | Jira Id    | user                | orgUnit | caseStatus | transactionCount | auditAction                                       |
-      | VSAML-4777 | test_b2bc_aml_co_01 | B2BC    | Ready      | 2                | link transaction(s) to current case (mass action) |
+      | Jira Id    | user                | orgUnit | caseStatus | transactionCount | auditAction                                       | typeSubType                    | risk |
+      | VSAML-4777 | test_b2bc_aml_co_01 | B2BC    | Ready      | 2                | link transaction(s) to current case (mass action) | AML - Suspicious Activity B2BC | High |
 
   @Outline_EimCaseMassUnlinkTransaction
   Scenario Outline: <Jira Id> Unlink transaction from active case and verify transaction removal plus audit
     When I log into NetReveal as "<user>"
+    And I create a manual case for RTM and remember it for further steps if "<isCaseCreationReqd>"
+      | field             | value         |
+      | Case Name Prefix  | ManualCase    |
+      | Type/Sub-Type     | <typeSubType> |
+      | Organization Unit | <orgUnit>     |
+      | Risk              | <risk>        |
+      | Case Reason       | Case created  |
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
@@ -147,5 +161,5 @@ Feature: Verify Mass action workflow for EIM case
     Then I verify remembered Transactions tab and Unlink Transaction audit entry on current case with action "<auditAction>"
 
     Examples:
-      | Jira Id    | user                | orgUnit | caseStatus | auditAction          | transactionCount |
-      | VSAML-4778 | test_b2bc_aml_co_01 | B2BC    | Ready      | Unlink a Transaction | 2                |
+      | Jira Id    | user                | orgUnit | caseStatus | auditAction          | transactionCount |typeSubType                    | risk |
+      | VSAML-4778 | test_b2bc_aml_co_01 | B2BC    | Ready      | Unlink a Transaction | 2                | AML - Suspicious Activity B2BC | High |

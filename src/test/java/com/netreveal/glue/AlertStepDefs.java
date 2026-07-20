@@ -753,7 +753,7 @@ public class AlertStepDefs {
     public void iCreateManualAlertForRTM(String isAlertCreationReqd, DataTable dataTable) {
         if (Boolean.parseBoolean(isAlertCreationReqd)) {
             MainMenuPage mainMenuPage = MainMenuPage.initMainMenuPage();
-            mainMenuPage.goToMainMenuSection();
+            mainMenuPage.goToMainMenuSectionWithWait();
             mainMenuPage.goToPage("My Work->My Alerts->Create Alert");
             Map<String, String> data = dataTable.asMap(String.class, String.class);
             List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
@@ -765,7 +765,25 @@ public class AlertStepDefs {
             AlertDetailsManualPage alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
             alertDetailsManualPage.verifyWorkflowActionCompletion();
             assertThat(alertDetailsManualPage.isCorrectStatusPresent("Ready")).isTrue();
+            alertDetailsManualPage.getAlertIdFromMainContent();
         }
+    }
+
+    @When("^I open remembered manually created Alert from All Alerts Page$")
+    public void iOpenRememberedManuallyCreatedAlertFromAllAlertsPage() {
+        openAlertFromAllAlertsById(scenarioDataContainer.getValue("alertId"));
+    }
+
+    private void openAlertFromAllAlertsById(String alertId) {
+        Objects.requireNonNull(alertId, "No remembered alertId found. Please create and remember alert first.");
+        scenarioDataContainer.putValue("alertId", alertId);
+        MainMenuPage mainMenuPage = MainMenuPage.initMainMenuPage();
+        mainMenuPage.goToMainMenuSection();
+        mainMenuPage.goToPage("Group Work->All Alerts");
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.searchAlertById(alertId);
+        GroupWorkStepDefs groupWorkStepDefs = new GroupWorkStepDefs();
+        groupWorkStepDefs.iSelectTheFirstAvailableAlertOnAllAlertsPage();
     }
 
     @Then("^I assert that below values are present on alert audit log row \"(.*)\" if \"(.*)\"$")

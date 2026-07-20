@@ -2219,6 +2219,83 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementVisibility(auditLogResults);
     }
 
+    public void selectFirstCheckboxSafely() {
+        waits.waitForElementVisibility(firstEntitiesRow);
+        waits.waitForElementToBeClickableAndClickSafely(firstCheckbox);
+    }
+
+    public void unlinkDesiredTransactionsSafely(int transactionCount) {
+        if (transactionCount < 1) {
+            throw new IllegalArgumentException("Transaction count must be greater than zero: " + transactionCount);
+        }
+        List<String> transactionIds = scenarioDataContainer.getList("transactionIds");
+        if (transactionIds == null || transactionIds.isEmpty()) {
+            String transactionId = scenarioDataContainer.getValue("transactionId");
+            if (transactionId == null || transactionId.trim().isEmpty()) {
+                throw new AssertionError("No transaction IDs were stored to unlink desired transactions");
+            }
+            transactionIds = Collections.singletonList(transactionId.trim());
+        }
+        if (transactionIds.size() < transactionCount) {
+            throw new AssertionError("Requested to unlink " + transactionCount
+                    + " transaction(s), but only " + transactionIds.size() + " remembered transaction ID(s) are available");
+        }
+
+        List<String> unlinkedTransactionIds = new ArrayList<>();
+        waits.waitForProcessingToFinish(processingTable);
+        for (int i = 0; i < transactionCount; i++) {
+            String transactionId = transactionIds.get(i).trim();
+            By unlinkBy = By.xpath("//tr[.//td[contains(@class,'SOURCE_TXN_NUM') and normalize-space()="
+                    + xpathLiteral(transactionId) + "]"
+                    + " or .//td[contains(@class,'SOURCE_TXN_NUM')]//a[normalize-space()="
+                    + xpathLiteral(transactionId) + "]]//img[contains(@alt,'Unlink')]");
+            if (!utils.isElementPresent(unlinkBy)) {
+                throw new AssertionError("No unlink action found for transaction ID: " + transactionId);
+            }
+            waits.waitForElementToBeClickableAndClickSafely(unlinkBy);
+            waits.waitForProcessingToFinish(processingTable);
+            unlinkedTransactionIds.add(transactionId);
+        }
+        scenarioDataContainer.putList("unlinkedTransactionIds", unlinkedTransactionIds);
+        scenarioDataContainer.putValue("transactionId", unlinkedTransactionIds.get(0));
+    }
+
+    public void linkTransactionToCurrentCaseUsingWildcardAndDateSafely(String wildcardSearch, String transactionDateBetween) {
+        waits.waitForElementToBeClickableAndClickSafely(linkTransactionToCaseArrow);
+        By standardTransactionOptionBy = By.xpath("//a[contains(@title,'Select Transactions')]/span");
+        if (!driver.findElements(standardTransactionOptionBy).isEmpty()) {
+            waits.waitForElementToBeClickableAndClickSafely(standardTransactionOptionBy);
+        }
+        waits.waitForElementVisibility(transactionIdField);
+        transactionIdField.clear();
+        transactionIdField.sendKeys(wildcardSearch);
+        fillTransactionDateBetweenIfPresent(transactionDateBetween);
+        waits.waitForElementToBeClickableAndClickSafely(txnSubmitButton);
+        selectFirstCheckboxSafely();
+        getFirstTransactionId();
+        By mainActionButtonBy = By.xpath("//a[contains(@id,'MainActionButton')]/img");
+        if (!driver.findElements(mainActionButtonBy).isEmpty()) {
+            waits.waitForElementToBeClickableAndClickSafely(mainActionButtonBy);
+        }
+        waits.waitForElementToBeClickableAndClickSafely(mainActionButtonLinkToCurrentCase);
+    }
+
+    public void clickAddNoteButtonSafely() {
+        waits.waitForProcessingToFinish(processingTable);
+        By addNoteButtonBy = By.xpath("(//span[contains(@id,'AddNote')]//img[contains(@alt,'Add Note')])[1]");
+        waits.waitForElementToBeClickableAndClickSafely(addNoteButtonBy);
+    }
+
+    public void clickAuditButtonSafely() {
+        waits.waitForElementToBeClickableAndClickSafely(auditButton);
+        waits.waitForProcessingToFinish(processingTable);
+        By auditLogResultsBy = By.xpath("//a[contains(@id, 'CaseAuditLog_Resultstab')]");
+        By auditRowsBy = By.xpath("//table[contains(@id,'CaseAuditLog_Results')]//tbody//tr");
+        new org.openqa.selenium.support.ui.WebDriverWait(driver, 30).until(webDriver ->
+                !webDriver.findElements(auditLogResultsBy).isEmpty()
+                        || !webDriver.findElements(auditRowsBy).isEmpty());
+    }
+
     public String getLatestCaseAuditAction() {
         waits.waitForProcessingToFinish(processingTable);
         By latestActionCellLocator = By.xpath(

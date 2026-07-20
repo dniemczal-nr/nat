@@ -1644,7 +1644,7 @@ public class GroupWorkStepDefs {
     public void iValidateThatLinkedCustomerIsNotDisplayedInCustomersTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.navigateToSpecifiedTabInSubjectsTab("Customers");
-        assertThat(alertDetailsManualPage.isLinkedCustomerPresent()).isFalse();
+        assertThat(alertDetailsManualPage.isLinkedCustomerAbsentWithRetry()).isTrue();
     }
 
     @When("^I select remembered Customer on Alert Details Page$")
@@ -1695,10 +1695,10 @@ public class GroupWorkStepDefs {
     @When("^I link Account To current Alert in Account tab on Alert Details Page$")
     public void iLinkAccountToCurrentAlertInAccountTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.clickLinkAccountToAlertArrow();
-        alertDetailsManualPage.findAccountByName("%A%");
-        alertDetailsManualPage.getFirstAvailableAccountNumber();
-        alertDetailsManualPage.selectFirstAvailableAccount();
+        alertDetailsManualPage.clickLinkAccountToAlertArrowWithProcessing();
+        alertDetailsManualPage.findAccountByNameWithProcessing("%A%");
+        alertDetailsManualPage.getFirstAvailableAccountNumberSafe();
+        alertDetailsManualPage.selectFirstAvailableAccountSafe();
     }
 
     @Then("^I assert that remembered Card is present on Alert Details Page$")
@@ -1875,7 +1875,7 @@ public class GroupWorkStepDefs {
     @When("^I unlink first available record on Alert Details Page$")
     public void iUnlinkFirstAvailableRecordOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.unlinkFirstAvailableRecord();
+        alertDetailsManualPage.unlinkFirstAvailableRecordWithProcessing();
     }
 
     @Then("^I assert that remembered Account is not present in Accounts Tab on Alert Details Page$")
@@ -1893,7 +1893,7 @@ public class GroupWorkStepDefs {
     @Then("^I assert that remembered Transaction is not present in Transactions Tab on Alert Details Page$")
     public void iAssertThatRememberedTransactionIsNotPresentInTransactionsTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.isRememberedTransactionPresent()).isFalse();
+        assertThat(alertDetailsManualPage.isRememberedTransactionAbsentWithRetry()).isTrue();
     }
 
     @When("^I get first available Card Number in Cards Tab on Alert Details Page$")
@@ -4290,7 +4290,7 @@ public class GroupWorkStepDefs {
             throw new AssertionError("No case IDs were stored for mass action selection");
         }
         for (String caseId : caseIds) {
-            allCasesPage.selectCaseCheckboxByCaseId(caseId);
+            allCasesPage.selectCaseCheckboxByCaseIdAcrossPages(caseId);
         }
     }
 
@@ -4335,7 +4335,7 @@ public class GroupWorkStepDefs {
             caseDetailsPage.navigateToTabInCaseDetailsTab("Content");
             caseDetailsPage.navigateToSpecifiedTabInContentTab("Notes");
             assertThat(caseDetailsPage.isCorrectNotePresent()).isTrue();
-            caseDetailsPage.clickAuditButton();
+            caseDetailsPage.clickAuditButtonSafely();
             String latestAction = caseDetailsPage.getLatestCaseAuditAction();
             assertWithMessage("Latest audit action '" + latestAction + "' did not contain expected value '" + action
                     + "' for selected case: " + caseName)
@@ -4383,7 +4383,7 @@ public class GroupWorkStepDefs {
                 assertWithMessage("Linked customer was not present on Case Details Page: " + customerName)
                         .that(caseDetailsPage.isRememberedCustomerPresent()).isTrue();
             }
-            caseDetailsPage.clickAuditButton();
+            caseDetailsPage.clickAuditButtonSafely();
             caseDetailsPage.storeCaseAuditLogEntries();
             boolean linkCustomerAuditEntryFound = caseDetailsPage.getStoredCaseAuditLogEntries().stream()
                     .anyMatch(auditLogEntry -> auditLogEntry.values().stream()
@@ -4416,7 +4416,7 @@ public class GroupWorkStepDefs {
                     .that(caseDetailsPage.isRememberedCustomerPresent())
                     .isTrue();
         }
-        caseDetailsPage.clickAuditButton();
+        caseDetailsPage.clickAuditButtonSafely();
         String latestAction = caseDetailsPage.getLatestCaseAuditAction();
         assertWithMessage("Latest audit action '" + latestAction + "' did not contain expected value '" + expectedAction
                 + "' for current case: " + caseId)
@@ -4449,7 +4449,7 @@ public class GroupWorkStepDefs {
         assertWithMessage("Unlinked customer was still present on Case Details Page: " + customerName)
                 .that(caseDetailsPage.isRememberedCustomerPresent())
                 .isFalse();
-        caseDetailsPage.clickAuditButton();
+        caseDetailsPage.clickAuditButtonSafely();
         String latestAction = caseDetailsPage.getLatestCaseAuditAction();
         assertWithMessage("Latest audit action '" + latestAction + "' did not contain expected value '" + expectedAction
                 + "' for current case: " + caseId)
@@ -4482,7 +4482,7 @@ public class GroupWorkStepDefs {
                         .that(caseDetailsPage.isRememberedTransactionPresent())
                         .isTrue();
             }
-            caseDetailsPage.clickAuditButton();
+            caseDetailsPage.clickAuditButtonSafely();
             caseDetailsPage.storeCaseAuditLogEntries();
             boolean linkTransactionAuditEntryFound = caseDetailsPage.getStoredCaseAuditLogEntries().stream()
                     .anyMatch(auditLogEntry -> auditLogEntry.values().stream()

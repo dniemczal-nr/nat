@@ -86,6 +86,17 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
         new Actions(driver).sendKeys(Keys.chord(Keys.F9)).build().perform();
     }
 
+    public void goToMainMenuSectionWithWait() {
+        new Actions(driver).sendKeys(Keys.chord(Keys.F9)).build().perform();
+        By mainMenuRoot = By.xpath("//nav//li[contains(.,'My Work') or contains(.,'Group Work')]");
+        try {
+            waits.waitForElementVisibility(mainMenuRoot, 15);
+        } catch (org.openqa.selenium.TimeoutException ex) {
+            new Actions(driver).sendKeys(Keys.chord(Keys.F9)).build().perform();
+            waits.waitForElementVisibility(mainMenuRoot, 30);
+        }
+    }
+
     public LoginPage clickOnLogout() {
         waits.waitForElementToBeClickableAndClick(userMenuButton);
         waits.waitForElementVisibility(logoutButton);
