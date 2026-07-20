@@ -10,7 +10,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
-
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -1178,9 +1179,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public boolean assertThatIAmOnWatchListManagerScreen() {
-        String pageView = allAlertPageViewButton.getText();
+        WebDriverWait wait = new WebDriverWait(driver, 15);
+        WebElement viewButton = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(
+                        By.xpath("//span[contains(@id, 'ContextSwitch_Alert0')]")
+                )
+        );
+        String pageView = viewButton.getText();
         if (!pageView.equals("View: Watch List Manager")) {
-            waits.waitForElementToBeClickableAndClick(allAlertPageViewButton);
+            waits.waitForElementToBeClickableAndClick(viewButton);
             waits.waitForElementToBeClickableAndClick(switchToWatchListManager);
         }
         return true;
@@ -1213,7 +1220,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void selectFirstNotLockedWlmAlert() {
         // the issue is seems to be click in the alert id before table sorting result are presented to check
         driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
-        driver.manage().timeouts().pageLoadTimeout(2, TimeUnit.SECONDS);
+        driver.manage().timeouts().pageLoadTimeout(30, TimeUnit.SECONDS);
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].scrollIntoView(true);", firstAlert);
 
