@@ -144,7 +144,7 @@ Feature: Verify single action workflow for EIM alert
       | Jira Id    | user               | fromStatus | typeSubType                    | organizationUnit | isAlertCreationReqd |
       | VSAML-4744 | test_b2bc_aml_a_01 | Ready      | AML - Suspicious Activity B2BC | B2BC             | true                |
 
-  @Outline_EIMSingleE @VSAML-4748
+  @Outline_EIMSingleE
   Scenario Outline: <Jira Id> Verify EIM B2BC RTM Alert | Unlink Customer From Alert (Single Action)
     Given I log into NetReveal as "<user>"
     And I create a manual alert for RTM if "<isAlertCreationReqd>"
@@ -207,7 +207,7 @@ Feature: Verify single action workflow for EIM alert
       | Jira Id    | user               | fromStatus | typeSubType                    | organizationUnit | isAlertCreationReqd |
       | VSAML-4747 | test_b2bc_aml_a_01 | Ready      | AML - Suspicious Activity B2BC | B2BC             | true                |
 
-  @Outline_EIMSingleG @VSAML-4748
+  @Outline_EIMSingleG
   Scenario Outline: <Jira Id> Verify EIM B2BC RTM Alert | Unlink Transaction From Alert (Single Action)
     Given I log into NetReveal as "<user>"
     And I create a manual alert for RTM if "<isAlertCreationReqd>"

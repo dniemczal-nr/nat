@@ -101,7 +101,7 @@ Feature: Verify Mass action workflow for EIM case
       | Jira Id    | user               | orgUnit | caseStatus | auditAction       |
       | VSAML-4776 | test_b2bc_aml_a_01 | B2BC    | Ready      | Unlink a Customer |
 
-  @Outline_EimCaseMassLinkTransaction @VSAML-4777
+  @Outline_EimCaseMassLinkTransaction
   Scenario Outline: <Jira Id> Link transaction to multiple selected cases and verify transaction plus audit
     When I log into NetReveal as "<user>"
     And I create a manual case for RTM and remember it for further steps if "<isCaseCreationReqd>"
