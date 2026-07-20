@@ -2757,6 +2757,56 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @When("I remember value at {string} and store it as {string}")
+    public void iRememberValueAtAndStoreItAs(String xpath, String variableName) {
+        WebElement element = driver.findElement(By.xpath(xpath));
+        String value = element.getAttribute("value");
+        if (value == null) {
+            value = element.getText();
+        }
+        scenarioDataContainer.putValue(variableName, value);
+        System.out.println("Stored value from [" + xpath + "] as [" + variableName + "]: " + value);
+    }
+
+    @When("I put value from {string} into field at {string}")
+    public void iPutValueFromVariableIntoFieldAtXpath(String variableName, String xpath) {
+        String value = scenarioDataContainer.getValue(variableName);
+        WebElement field = driver.findElement(By.xpath(xpath));
+        field.clear(); // Helps ensure old value is removed (optional, but good practice)
+        field.sendKeys(value);
+        System.out.println("Set field at [" + xpath + "] with value from [" + variableName + "]: " + value);
+    }
+
+    @Then("I see value from {string} in the table {string}")
+    public void iSeeValueFromVariableInTheTable(String variableName, String tableId) {
+        String expectedValue = scenarioDataContainer.getValue(variableName);
+
+        WebElement table = driver.findElement(By.id(tableId));
+
+        boolean found = table.findElements(By.tagName("td"))
+                .stream()
+                .map(WebElement::getText)
+                .anyMatch(text -> text.contains(expectedValue));
+
+        assertThat(found).isTrue();
+    }
+
+    @Then("I see rescore reason in the table {string}")
+    public void iSeeRescoreReasonInTheTable(String tableId) {
+
+        String expectedComment = scenarioDataContainer.getValue("testComment");
+        String xpath = "//table[@id='" + tableId + "']//td[contains(@class,'COMMENT_TEXT')]";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        boolean found = driver.findElements(By.xpath(xpath))
+                .stream()
+                .map(WebElement::getText)
+                .peek(text -> System.out.println("AUDIT LOG COMMENT: [" + text + "]"))
+                .anyMatch(text -> text.contains(expectedComment));
+
+        assertThat(found).isTrue();
+    }
+
+
     @Then("I assert that I can see screen with name: {string}")
     public void iAssertThatICanSeeScreenWithName(String screenName) {
 

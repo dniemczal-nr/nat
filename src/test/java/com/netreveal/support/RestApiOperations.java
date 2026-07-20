@@ -81,6 +81,34 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         return wlmResultValues;
     }
 
+    public LinkedHashMap<String, String> getCDDRtMessageProcessInfoFromResponseBody(String xml) {
+
+        LinkedHashMap<String, String> result = new LinkedHashMap<>();
+        Map<String, String> xpaths = new LinkedHashMap<>();
+
+        xpaths.put("customerId", "//CustomerSourceUniqueId");
+        xpaths.put("risk", "//CDDRisk");
+        xpaths.put("riskScore", "//CDDRiskScore");
+        xpaths.put("eddFlag", "//EDDFlag");
+        xpaths.put("correlationId", "//CorrelationId");
+        xpaths.put("channelRiskScore", "//ScoreContributions-array-item[Name='Channel Risk']/Score");
+        xpaths.put("companyFormRiskScore", "//ScoreContributions-array-item[Name='Company Form Risk']/Score");
+        xpaths.put("industrySegmentRiskScore", "//ScoreContributions-array-item[Name='Industry Segment Risk']/Score");
+        xpaths.put("corporateGeographyRiskScore", "//ScoreContributions-array-item[contains(Name,'Corporate Geography Risk')]/Score");
+        xpaths.put("redFlagsRiskScore", "//ScoreContributions-array-item[contains(Name,'Red Flags Risk')]/Score");
+        xpaths.put("accountTypesRiskScore", "//ScoreContributions-array-item[Name='Customer Account Types Risk']/Score");
+
+        xpaths.forEach((key, xpath) ->
+                result.put(key,
+                        testDataHandler.getElementTextFromXmlByXpath(xml, xpath)));
+
+        System.out.println("CDD RESULT VALUES:");
+        result.forEach((key, value) ->
+                System.out.println(key + " = " + value));
+
+        return result;
+    }
+
     public void sendRtMessagesFileViaRestAndStoreResponseInfo(String xmlMessagesFileName) {
         BufferedReader reader;
         LinkedHashMap<String, LinkedHashMap<String, String>> responseInfo = new LinkedHashMap<>();
@@ -93,6 +121,27 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
                 String responseBody = sendRequestToProcessRtMessage(line);
                 String messageId = testDataHandler.getElementTextFromXmlByXpath(line, "//Message/Id");
                 responseInfo.put(messageId, getRtMessageProcessInfoFromResponseBody(responseBody));
+                line = reader.readLine();
+            }
+            reader.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        scenarioDataContainer.putMapOfMaps("responseInfo", responseInfo);
+    }
+
+    public void sendCDDRtMessagesFileViaRestAndStoreResponseInfo(String xmlMessagesFileName) {
+        BufferedReader reader;
+        LinkedHashMap<String, LinkedHashMap<String, String>> responseInfo = new LinkedHashMap<>();
+        try {
+            reader = new BufferedReader(new FileReader(Config.getRealTimeMessagesFolderPath()
+                    + File.separator + xmlMessagesFileName));
+            String line = reader.readLine();
+
+            while (line != null && !line.equals("")) {
+                String responseBody = sendRequestToProcessRtMessage(line);
+                String messageId = testDataHandler.getElementTextFromXmlByXpath(line, "//Message/Id");
+                responseInfo.put(messageId, getCDDRtMessageProcessInfoFromResponseBody(responseBody));
                 line = reader.readLine();
             }
             reader.close();
@@ -161,5 +210,35 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
             e.printStackTrace();
         }
         return null;
+    }
+
+    public boolean hasScoreInResponseInfo(String scoreKey) {
+
+        LinkedHashMap<String, LinkedHashMap<String, String>> responseInfo =
+                scenarioDataContainer.getMapOfMaps("responseInfo");
+
+        for (Map.Entry<String, LinkedHashMap<String, String>> response : responseInfo.entrySet()) {
+
+            String scoreValue = response.getValue().get(scoreKey);
+
+            System.out.println(
+                    "MessageId: " + response.getKey()
+                            + ", " + scoreKey
+                            + " = " + scoreValue);
+
+            if (scoreValue != null && !scoreValue.isEmpty()) {
+
+                double score = Double.parseDouble(scoreValue);
+
+                if (score > 0.0) {
+                    System.out.println(scoreKey + " has score: " + score);
+                    return true;
+                }
+
+                System.out.println(scoreKey + " has no score (0.0)");
+            }
+        }
+
+        return false;
     }
 }

@@ -811,6 +811,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementToBeClickableAndClick(rescoreButton);
         utils.chooseValueFromSelectDropdown(cddRescoringReasonDropdown, reason);
         String commentValue = utils.getTextWithUniqueTimestamp("Test rescoring comment");
+        System.out.println("COMMENT SAVED: " + commentValue);
         scenarioDataContainer.putValue("testComment", commentValue);
         cddRescoringCommentFiled.sendKeys(commentValue);
         waits.waitForElementToBeClickableAndClick(cddRescoringAddCustomerNotesCheckbox);
