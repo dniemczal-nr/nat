@@ -367,4 +367,19 @@ public class StepDefs {
         softAssert.assertAll();
     }
 
+    @And("I assert the group names preset in the system for user: admin")
+    public void iAssertTheGroupNamesPresentInTheSystemForUser(DataTable dataTable) {
+
+        mainMenuPage = MainMenuPage.initMainMenuPage();
+
+        List<String> expectedGroups = dataTable.asList();
+
+        List<String> missingGroups = mainMenuPage.verifyGroupNamesPresent(expectedGroups);
+
+        Assert.assertTrue(
+                missingGroups.isEmpty(),
+                "Following group names are not present in the table: " + missingGroups
+        );
+    }
+
 }

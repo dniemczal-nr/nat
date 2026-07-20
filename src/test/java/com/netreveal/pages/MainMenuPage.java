@@ -13,6 +13,7 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class MainMenuPage extends BasePage<MainMenuPage> {
 
@@ -200,5 +201,12 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
         return !driver.findElements(
                 By.xpath("//a[normalize-space()='" + menuItem + "']")
         ).isEmpty();
+    }
+
+    public List<String> verifyGroupNamesPresent(List<String> expectedGroups) {
+
+        List<String> actualGroups = driver.findElements(By.xpath("//td[contains(@class, 'NAME')]")).stream().map(WebElement::getText).map(String::trim).collect(Collectors.toList());
+
+        return expectedGroups.stream().filter(group -> !actualGroups.contains(group)).collect(Collectors.toList());
     }
 }
