@@ -462,7 +462,7 @@ public class DatabaseStepDefs {
     @Then("^I assert that \"(.*)\" has value \"(.*)\" in column \"(.*)\" in CUSTOMERS table$")
     public void iAssertThatColumnContainValueCustomers(String customer, String value, String column) {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String query = String.format("SELECT %s FROM CUSTOMERS WHERE CUSTOMER_ID like '%s%%'", column, customer);
+        String query = String.format("SELECT %s FROM CUSTOMERS WHERE CUSTOMER_ID LIKE '%s\\_%%' ESCAPE '\\'", column, customer);
         System.out.println(query);
         String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, column);
         assertThat(result).contains(value);
@@ -471,7 +471,7 @@ public class DatabaseStepDefs {
     @Then("^I assert that \"(.*)\" has value \"(.*)\" in column \"(.*)\" in ACCOUNTS table$")
     public void iAssertThatColumnContainValueAccounts(String account, String value, String column) {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String query = String.format("SELECT %s FROM ACCOUNTS WHERE ACCOUNT_ID like '%s%%'", column, account);
+        String query = String.format("SELECT %s FROM ACCOUNTS WHERE ACCOUNT_ID LIKE '%s\\_%%' ESCAPE '\\'", column, account);
         System.out.println(query);
         String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, column);
         if ("SYSDATE".equalsIgnoreCase(value)) {
@@ -498,7 +498,7 @@ public class DatabaseStepDefs {
     public void iAssertThatColumnContainValueInTable(String keyValue, String keyColumn, String expectedValue,
                                                      String column, String table) {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String query = String.format("SELECT %s FROM %s WHERE %s like '%s%%'", column, table, keyColumn, keyValue);
+        String query = String.format("SELECT %s FROM %s WHERE %s LIKE '%s\\_%%' ESCAPE '\\'", column, table, keyColumn, keyValue);
         System.out.println(query);
         String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, column);
         if ("SYSDATE".equalsIgnoreCase(expectedValue)) {
@@ -526,7 +526,7 @@ public class DatabaseStepDefs {
     @Given("^The \"(.*)\" is present in \"(.*)\" column in  \"(.*)\" table")
     public void theValueIsPresentInTable(String value, String column, String table) throws Exception {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String query = String.format("select count(1) as valueCount from %s where %s like '%s%%'", table, column,
+        String query = String.format("select count(1) as valueCount from %s where %s LIKE '%s\\_%%' ESCAPE '\\'", table, column,
                 value);
         String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "valueCount");
         System.out.println(query);
@@ -542,7 +542,7 @@ public class DatabaseStepDefs {
     @Given("^The \"(.*)\" is not present in \"(.*)\" column in \"(.*)\" table$")
     public void theRecordIsNotPresentInAnyTable(String keyValue, String keyColumn, String table) throws Exception {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String query = String.format("select count(1) as valueCount from %s where %s like '%s%%'", table, keyColumn,
+        String query = String.format("select count(1) as valueCount from %s where %s LIKE '%s\\_%%' ESCAPE '\\'", table, keyColumn,
                 keyValue);
         String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "valueCount");
         System.out.println(query);

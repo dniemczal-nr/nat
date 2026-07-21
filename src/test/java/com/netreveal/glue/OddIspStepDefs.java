@@ -24,11 +24,31 @@ public class OddIspStepDefs {
             throw (new Exception("Customer not in db, or id not unique"));
         }
     }
+    @Given("^The \"(.*)\" is present in Customers table ESCAPE")
+    public void theCustomerIsPresentInCustomersTableEscape(String customer) throws Exception {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = String.format("select count(1) as customerCount from customers where customer_id like '%s\\_%%' ESCAPE '\\'", customer);
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customerCount");
+        System.out.println(query);
+        if (!result.equalsIgnoreCase("1")) {
+            throw (new Exception("Customer not in db, or id not unique"));
+        }
+    }
+    @Given("^The \"(.*)\" is present in REYL_CUSTOMER_INFO table ESCAPE")
+        public void theCustomerIsPresentInReylCustomerInfoTableEscape(String customer) throws Exception {
+            databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+            String query = String.format("select count(1) as customerCount from REYL_CUSTOMER_INFO where customer_id like '%s\\_%%' ESCAPE '\\'", customer);
+            String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customerCount");
+            System.out.println(query);
+            if (!result.equalsIgnoreCase("1")) {
+                throw (new Exception("Customer not in db, or id not unique"));
+            }
+        }
 
     @Given("^The \"(.*)\" is present in Accounts table")
     public void theAccountIsPresentInAccountsTable(String account) throws Exception {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String query = String.format("select count(1) as accountCount from accounts where account_id like '%s%%'", account);
+        String query = String.format("select count(1) as accountCount from accounts where account_id like '%s\\_%%' ESCAPE '\\'", account);
         String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "accountCount");
         System.out.println(query);
         if (!result.equalsIgnoreCase("1")) {
@@ -46,11 +66,21 @@ public class OddIspStepDefs {
             throw (new Exception("Customer exist in db!"));
         }
     }
+    @Given("^The \"(.*)\" is not present in Customers table ESCAPE")
+    public void theCustomerIsNotPresentInCustomersTableEscape(String customer) throws Exception {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = String.format("select count(1) as customerCount from customers where customer_id like '%s\\_%%' ESCAPE '\\'", customer);
+        System.out.println(query);
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customerCount");
+        if (!result.equalsIgnoreCase("0")) {
+            throw (new Exception("Customer exist in db!"));
+        }
+    }
 
     @Given("^The \"(.*)\" is not present in Accounts table")
     public void theAccountIsNotPresentInAccountsTable(String account) throws Exception {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String query = String.format("select count(1) as accountCount from accounts where account_id like '%s%%'", account);
+        String query = String.format("select count(1) as accountCount from accounts where account_id like '%s\\_%%' ESCAPE '\\'", account);
         System.out.println(query);
         String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "accountCount");
         if (!result.equalsIgnoreCase("0")) {
