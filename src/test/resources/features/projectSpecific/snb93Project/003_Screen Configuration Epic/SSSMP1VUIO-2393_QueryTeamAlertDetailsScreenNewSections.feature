@@ -11,7 +11,7 @@ Feature: SSSMP1VUIO-2393-Verify Message section in Query Team Alert Details scre
     Given I open NetReveal Environment
 
   Scenario Outline: Verify Message section and its highlighting in Query Alert Details screen
-    When I send messages via SOAP API from files and return with "HIT" and remember transaction IDs
+    When I send unique messages via SOAP API from files and return with "HIT" and remember transaction IDs
       | <svnFile> |
 
     And I log into NetReveal as "admin"
@@ -43,7 +43,6 @@ Feature: SSSMP1VUIO-2393-Verify Message section in Query Team Alert Details scre
   Scenario Outline: Verify Message section and its highlighting in Query Alert Details screen - PreScreening via RT2
     When I send unique messages via SOAP API from files to RT2 and return with "HIT" and remember transaction IDs
       | <svnFile> |
-
     And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->Query Team Alert Search"

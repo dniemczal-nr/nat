@@ -35,7 +35,6 @@ Feature: SSSMP1VUIO-104-Test functionality of Priority? search field. Test visib
             | Status          | New        |
             | Priority?       | No         |
         And I assert that no Validation Error message is visible on All Alerts Page
-        Then I am logging out
 
         Examples:
             | users |
@@ -71,7 +70,6 @@ Feature: SSSMP1VUIO-104-Test functionality of Priority? search field. Test visib
         And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
         And I assert that Alert status is "Reject Requested"
      #Execute Reject action
-
         And I select key action type: "Reject"
         And I select value: "Others" from dropdown list with name: "REASON_CODE"
         And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
@@ -85,7 +83,6 @@ Feature: SSSMP1VUIO-104-Test functionality of Priority? search field. Test visib
         And I click popup field by id: "popup_null__SNB_WLM_AlertDetails_PriorityFlag__SNB_WLM_Priority_Popup"
         And I wait here for: "3" seconds
         And I assert that button with name: "Save" is greyed out
-        Then I am logging out
 
         Examples:
             | users | Comment  |
@@ -120,7 +117,6 @@ Feature: SSSMP1VUIO-104-Test functionality of Priority? search field. Test visib
         And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
         And I assert that Alert status is "Release Requested"
      #Execute Release action
-
         And I select key action type: "Release"
         And I select value: "Others" from dropdown list with name: "REASON_CODE"
         And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -132,7 +128,6 @@ Feature: SSSMP1VUIO-104-Test functionality of Priority? search field. Test visib
         And I click popup field by id: "popup_null__SNB_WLM_AlertDetails_PriorityFlag__SNB_WLM_Priority_Popup"
         And I wait here for: "3" seconds
         And I assert that button with name: "Save" is greyed out
-        Then I am logging out
 
         Examples:
             | users |
