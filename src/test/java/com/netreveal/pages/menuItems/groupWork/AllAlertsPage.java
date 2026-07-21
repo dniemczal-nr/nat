@@ -958,8 +958,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectFirstAvailableAlert() {
-        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", firstAvailableAlert);
-        waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
+        By firstAvailableUnlockedAlert = By.xpath("(//td[contains(@class,'ALERT_IDENTIFIER')]"
+                + "[not(preceding-sibling::td[contains(@class,'ROW_LOCK')]/img)]/a)[1]");
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementToBeClickableAndClickSafely(firstAvailableUnlockedAlert);
     }
 
     public void searchAlertByIdAcrossAllAssignmentStatuses(String alertId) {
@@ -1027,8 +1029,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectFirstAvailableAlertWaitingForSeconds(int seconds) {
-        waits.waitForElementToBeClickable(firstAvailableAlert, seconds);
-        firstAvailableAlert.click();
+        By firstAvailableUnlockedAlert = By.xpath("(//td[contains(@class,'ALERT_IDENTIFIER')]"
+                + "[not(preceding-sibling::td[contains(@class,'ROW_LOCK')]/img)]/a)[1]");
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementToBeClickable(firstAvailableUnlockedAlert, seconds);
+        waits.waitForElementToBeClickableAndClickSafely(firstAvailableUnlockedAlert);
     }
 
     public void selectFirstAvailableCustomerLinkOfAlert() {

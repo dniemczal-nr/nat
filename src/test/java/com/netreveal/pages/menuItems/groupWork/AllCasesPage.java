@@ -318,9 +318,10 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public void selectFirstAvailableCase() {
-        String path = "(//td[contains(@class,'CASE_NAME')][not(preceding-sibling::"
-                + "td[contains(@class,'ROW_LOCK')]/img)]/a)[1]";
-        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+        By firstAvailableUnlockedCase = By.xpath("(//td[contains(@class,'CASE_NAME')]"
+                + "[not(preceding-sibling::td[contains(@class,'ROW_LOCK')]/img)]/a)[1]");
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementToBeClickableAndClickSafely(firstAvailableUnlockedCase);
     }
 
     public void waitForFirstCaseToBeUnlocked() {

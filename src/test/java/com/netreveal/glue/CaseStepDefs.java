@@ -4,6 +4,7 @@ import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.MainMenuPage;
 import com.netreveal.pages.ReasonAndCommentPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
+import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.myWork.myCases.CreateCasePage;
 import com.netreveal.pages.other.CaseAuditLogPage;
 import com.netreveal.pages.other.CaseDetailsPage;
@@ -23,6 +24,7 @@ import org.testng.asserts.SoftAssert;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
@@ -977,13 +979,16 @@ public class CaseStepDefs {
     }
 
     private void openCaseFromAllCasesById(String caseId) {
+        Objects.requireNonNull(caseId, "No remembered caseId found. Please create and remember case first.");
         scenarioDataContainer.putValue("caseId", caseId);
         MainMenuPage mainMenuPage = MainMenuPage.initMainMenuPage();
         mainMenuPage.goToMainMenuSection();
-        //mainMenuPage.goToPage("Group Work->All Cases");
-        GroupWorkStepDefs groupWorkStepDefs = new GroupWorkStepDefs();
-        groupWorkStepDefs.iSearchForStoredCaseIdOnAllCasesPage();
-        groupWorkStepDefs.iSelectTheFirstAvailableCaseOnAllCasesPage();
+        mainMenuPage.goToPage("Group Work->All Cases");
+        AllCasesPage allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.clickClearButton();
+        allCasesPage.fillCaseIdField(caseId);
+        allCasesPage.clickSearch();
+        allCasesPage.openCaseByCaseId(caseId);
     }
 
     @When("I create a case from alert for RTM")

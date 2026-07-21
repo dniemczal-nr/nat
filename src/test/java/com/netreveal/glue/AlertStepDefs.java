@@ -782,8 +782,7 @@ public class AlertStepDefs {
         mainMenuPage.goToPage("Group Work->All Alerts");
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.searchAlertById(alertId);
-        GroupWorkStepDefs groupWorkStepDefs = new GroupWorkStepDefs();
-        groupWorkStepDefs.iSelectTheFirstAvailableAlertOnAllAlertsPage();
+        allAlertsPage.selectAlertByIdentifier(alertId);
     }
 
     @Then("^I assert that below values are present on alert audit log row \"(.*)\" if \"(.*)\"$")
