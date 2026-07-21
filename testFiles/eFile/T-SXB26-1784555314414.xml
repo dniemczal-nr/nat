@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?><EFilingBatchXML xmlns="www.fincen.gov/base" SeqNum="28" StatusCode="A">
+        <EFilingSubmissionXML SeqNum="1" StatusCode="A">
+            <EFilingActivityXML SeqNum="1">
+                <BSAID>31000019940288</BSAID>
+                <EFilingActivityErrorXML SeqNum="1"></EFilingActivityErrorXML>
+            </EFilingActivityXML>
+        </EFilingSubmissionXML>
+    </EFilingBatchXML>
