@@ -11,6 +11,7 @@ import io.cucumber.java.en.When;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.time.LocalDate;
 import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -19,16 +20,18 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.function.Function;
 
+import static com.google.common.truth.Truth.assertThat;
+
 public class OddReylSteps {
     private final Logger logger = LogManager.getLogger(this);
     private final OddProcessingSupport oddProcessingSupport = new OddProcessingSupport();
     private String customer1;
     private String customer2;
     private static final Map<String, Integer> REVIEW_DAYS_BY_RISK_LEVEL = Map.of(
-            "LOW",         2555,
-            "MEDIUM-LOW",  1460,
-            "MEDIUM-HIGH",  730,
-            "HIGH",         365
+            "LOW", 2555,
+            "MEDIUM-LOW", 1460,
+            "MEDIUM-HIGH", 730,
+            "HIGH", 365
     );
 
     private int getReviewDaysForRiskLevel(String riskLevelName) {
@@ -186,8 +189,8 @@ public class OddReylSteps {
 
         if (!expected.equals(actual)) {
             throw new AssertionError("LOOKUP_RANGE 1:1 check failed for range_type='BO_ROLE_TYPE_PERCENT_OWNERSHIP'"
-                                     + " | expected=" + expected
-                                     + " | actual=" + actual);
+                    + " | expected=" + expected
+                    + " | actual=" + actual);
         }
 
         logger.info("LOOKUP_RANGE 1:1 verification passed for BO_ROLE_TYPE_PERCENT_OWNERSHIP. Checked {} rows.",
@@ -232,7 +235,7 @@ public class OddReylSteps {
         }
 
         logger.info("inScope verification passed for customer1={} (expected={}, actual={}), customer2={} " +
-                    "(expected={}, actual={})",
+                        "(expected={}, actual={})",
                 customer1, customer1ExpectedInScope, customer1ActualInScope,
                 customer2, customer2ExpectedInScope, customer2ActualInScope);
     }
@@ -265,7 +268,7 @@ public class OddReylSteps {
 
             DatabaseDataHandler.initDatabaseDataHandler().executeUpdateStatementAndCommit(insertQuery);
             logger.info("Inserted CUSTOMER_CUSTOMER_LINK for customer1={}, customer2={}, link_type={}, " +
-                        "percentage_ownership={}, to_timestamp={}",
+                            "percentage_ownership={}, to_timestamp={}",
                     customer1, customer2, linkType, percentageOwnership, normalizedToTimestamp);
         });
 
@@ -306,7 +309,7 @@ public class OddReylSteps {
 
                 if (!expectedRiskLevel.equals(actualRiskLevel) || !expectedRiskScore.equals(actualRiskScore)) {
                     throw new AssertionError(("For customer_id=%s, expected (risk_level=%s, risk_score=%s) but got " +
-                                              "(risk_level=%s, risk_score=%s)")
+                            "(risk_level=%s, risk_score=%s)")
                             .formatted(customerId, expectedRiskLevel, expectedRiskScore, actualRiskLevel,
                                     actualRiskScore));
                 } else {
@@ -345,36 +348,6 @@ public class OddReylSteps {
         }
     }
 
-    @And("I wait until NEED_RESCORE_FLAG is cleared for customers:")
-    public void iWaitUntilNeedRescoreFlagIsClearedForCustomers(DataTable dataTable) {
-        List<String> customerIds = dataTable.asList(String.class);
-        String customerIdsSql = customerIds.stream().map(id -> "'" + id + "'").collect(java.util.stream.Collectors.joining(","));
-        String query = """
-            SELECT COUNT(1) AS PENDING_CUSTOMERS
-            FROM CUSTOMER_DYNAMIC
-            WHERE NEED_RESCORE_FLAG = 'Y'
-            AND CUSTOMER_ID IN (%s)
-            """.formatted(customerIdsSql);
-        int result = Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(query, "PENDING_CUSTOMERS"));
-        for (int i = 0; i < 100; i++) { // wait up to 10 minutes, checking every 6 seconds
-            if (result == 0) {
-                logger.info("All customers have NEED_RESCORE_FLAG cleared.");
-                break;
-            }
-            logger.info("{} customers still have NEED_RESCORE_FLAG='Y'. Waiting for rescoring to finish... ({} / 100)", result, i + 1);
-            try {
-                Thread.sleep(6000);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                throw new AssertionError("Thread was interrupted while waiting for NEED_RESCORE_FLAG to be cleared", e);
-            }
-            result = Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(query, "PENDING_CUSTOMERS"));
-        }
-        if (result > 0) {
-            throw new AssertionError(
-                    String.format("NEED_RESCORE_FLAG was not cleared for %d customer(s) within timeout.", result));
-        }
-    }
 
     @When("I update next review date to past for customer {string}")
     public void iUpdateNextReviewDateToPastForCustomer(String customerId) {
@@ -435,7 +408,7 @@ public class OddReylSteps {
 
         if (!normalizedColumnName.matches("[A-Z0-9_]+") || !normalizedTableName.matches("[A-Z0-9_]+")) {
             throw new AssertionError("Only simple Oracle identifiers are supported for table/column verification. "
-                                     + "Received table='%s', column='%s'"
+                    + "Received table='%s', column='%s'"
                     .formatted(tableName, columnName));
         }
 
@@ -465,7 +438,7 @@ public class OddReylSteps {
 
         if (!normalizedColumnName.matches("[A-Z0-9_]+") || !normalizedTableName.matches("[A-Z0-9_]+")) {
             throw new AssertionError("Only simple Oracle identifiers are supported for table/column verification. "
-                                     + "Received table='%s', column='%s'"
+                    + "Received table='%s', column='%s'"
                     .formatted(tableName, columnName));
         }
 
@@ -494,7 +467,7 @@ public class OddReylSteps {
 
         if (!normalizedColumnName.matches("[A-Z0-9_]+") || !normalizedTableName.matches("[A-Z0-9_]+")) {
             throw new AssertionError("Only simple Oracle identifiers are supported for table/column verification. "
-                                     + "Received table='%s', column='%s'"
+                    + "Received table='%s', column='%s'"
                     .formatted(tableName, columnName));
         }
 
@@ -828,11 +801,35 @@ public class OddReylSteps {
     @Given("^I update the customer with ID \"(.*)\" to have \"(.*)\" flag with value \"(.*)\" in table \"(.*)\"$")
     public void iUpdateFlagInSpecificTableForCustomer(String customerId, String columnName, String flagValue, String tableName) {
         String query = """
-            UPDATE %s
-            SET %s = '%s'
-            WHERE CUSTOMER_ID = '%s'
-            """.formatted(tableName, columnName, flagValue, customerId);
+                UPDATE %s
+                SET %s = '%s'
+                WHERE CUSTOMER_ID = '%s'
+                """.formatted(tableName, columnName, flagValue, customerId);
         DatabaseDataHandler.initDatabaseDataHandler().executeUpdateStatementAndCommit(query);
         logger.info("Updated {} to {} for customer {} in table {}", columnName, flagValue, customerId, tableName);
+    }
+
+    @Given("^I update SAR date for customer \"(.*)\" to be (\\d+) days old$")
+    public void updateSarDateForCustomer(String customerId, int daysOld) {
+        LocalDate sarDate = LocalDate.now().minusDays(daysOld);
+        String query = """
+                UPDATE REYL_CUSTOMER_INFO
+                SET SAR_DATE = TO_DATE('%s', 'YYYY-MM-DD')
+                WHERE CUSTOMER_ID = '%s'
+                """.formatted(sarDate, customerId);
+        DatabaseDataHandler.initDatabaseDataHandler().executeUpdateStatementAndCommit(query);
+        logger.info("Updated SAR_DATE to {} ({} days old) for customer {}", sarDate, daysOld, customerId);
+    }
+
+
+    @Given("^customer \"(.*)\" has SAR flag \"(.*)\"$")
+    public void customerHasSarFlag(String customerId, String expectedFlag) {
+        String query = """
+                SELECT SAR
+                FROM REYL_CUSTOMER_INFO
+                WHERE CUSTOMER_ID = '%s'
+                """.formatted(customerId);
+        String result = DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(query, "SAR");
+        assertThat(result).contains(expectedFlag);
     }
 }
