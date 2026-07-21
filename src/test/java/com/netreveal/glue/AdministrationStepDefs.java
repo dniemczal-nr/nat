@@ -239,4 +239,11 @@ public class AdministrationStepDefs {
                 .as("Assigned Role, Domain and Organization Unit combinations do not match expected for group: " + groupName)
                 .containsExactlyInAnyOrderElementsOf(expectedMappings);
     }
+
+    @Then("I validate following groups are present and enabled")
+    public void iValidateFollowingGroupsArePresentAndEnabled(DataTable dataTable) {
+        groupsPage = GroupsPage.initGroupsPage();
+        List<String> groupNames = dataTable.asList(String.class);
+        groupsPage.validateGroupPresenceAndEnablement(groupNames);
+    }
 }
