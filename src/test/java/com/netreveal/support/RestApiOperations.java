@@ -130,6 +130,33 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         scenarioDataContainer.putMapOfMaps("responseInfo", responseInfo);
     }
 
+    public void sendWLMRtMessagesFileViaRestAndStoreResponseInfo(String xmlMessagesFileName) {
+        BufferedReader reader;
+        LinkedHashMap<String, LinkedHashMap<String, String>> responseInfo = new LinkedHashMap<>();
+        try {
+            reader = new BufferedReader(new FileReader(Config.getRealTimeMessagesFolderPath()
+                    + File.separator + xmlMessagesFileName));
+            String line = reader.readLine();
+
+            while (line != null && !line.equals("")) {
+                String responseBody = sendRequestToProcessRtMessage(line);
+                System.out.println("Response Body: " + responseBody); // Debug log
+                String messageId = testDataHandler.getElementTextFromXmlByXpath(line, "//Message/Id");
+                System.out.println("Message ID: " + messageId); // Debug log
+                LinkedHashMap<String, String> messageInfo = getRtMessageProcessInfoFromResponseBody(responseBody);
+                System.out.println("Message Info: " + messageInfo); // Debug log
+                responseInfo.put(messageId, messageInfo);
+                line = reader.readLine();
+            }
+            reader.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        System.out.println("Final Response Info: " + responseInfo); // Debug log
+        scenarioDataContainer.putMapOfMaps("responseInfo", responseInfo);
+    }
+
+
     public void sendCDDRtMessagesFileViaRestAndStoreResponseInfo(String xmlMessagesFileName) {
         BufferedReader reader;
         LinkedHashMap<String, LinkedHashMap<String, String>> responseInfo = new LinkedHashMap<>();

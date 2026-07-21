@@ -6,6 +6,7 @@ import io.cucumber.java.en.When;
 import org.junit.Assert;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -33,6 +34,12 @@ public class RestApiStepDefs {
     public void iSendXmlRtMessagesViaRestApiFromFileAndStoreResponseInfo(String messagesFileName) {
         RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
         restApiOperations.sendRtMessagesFileViaRestAndStoreResponseInfo(messagesFileName);
+    }
+
+    @When("I send WLM xml RT messages via REST API from file {string} and store Response Info")
+    public void iSendWLMXmlRtMessagesViaRestApiFromFileAndStoreResponseInfo(String messagesFileName) {
+        RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
+        restApiOperations.sendWLMRtMessagesFileViaRestAndStoreResponseInfo(messagesFileName);
     }
 
     @When("I send CDD xml RT messages via REST API from file {string} and store Response Info")
@@ -115,4 +122,26 @@ public class RestApiStepDefs {
                 .as("Expected %s to have a score greater than 0.0 (0.0 means no score)", scoreKey)
                 .isTrue();
     }
+
+    @Then("I assert that WLM response has hit")
+    public void iAssertThatWlmResponseHasHit() {
+        scenarioDataContainer = ScenarioDataContainer.getInstance(); // Ensure initialization
+        LinkedHashMap<String, LinkedHashMap<String, String>> responseInfo = scenarioDataContainer.getMapOfMaps("responseInfo");
+
+        // Debug log for responseInfo
+        System.out.println("Final Response Info: " + responseInfo);
+
+        // Check if responseInfo is null or empty
+        assertThat(responseInfo).as("Response info should not be null or empty").isNotNull().isNotEmpty();
+
+        // Extract the value of hitOrNot
+        String hitOrNot = responseInfo.values().stream()
+                .map(data -> data.get("hitOrNot"))
+                .findFirst()
+                .orElse(null);
+
+        // Assert that hitOrNot is equal to HIT
+        assertThat(hitOrNot).as("Expected hitOrNot to be 'HIT'").isEqualTo("HIT");
+    }
+
 }
