@@ -1,5 +1,5 @@
 #mvn clean verify -Dcucumber.filter.tags="@VMNRUPGRX-3720" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-
+@wlm_set1
 @VMNRUPGRX-3720
 @wlm_regression
 @full_regression
@@ -18,7 +18,7 @@ Feature: [VMNRUPGRX-3720] - Intelligent Event Triage (IET) - Changes to OOTB fun
     And I create customers file "CUSTOMERS_YYYYMMDD.txt" and save it
     And I insert file "CUSTOMERS_YYYYMMDD.txt" from "./" with correct end of day into directory
     And I delete the file "CUSTOMERS_YYYYMMDD.txt" from "./"
-    Then I wait to have number of deleted signals increased by "1" than stored for "900" seconds
+    Then I wait to have number of deleted signals increased by "1" than stored for "500" seconds
     And The remembered customer is present in Customers table
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -65,7 +65,7 @@ Feature: [VMNRUPGRX-3720] - Intelligent Event Triage (IET) - Changes to OOTB fun
     And I create customers file "CUSTOMERS_YYYYMMDD.txt" and save it
     And I insert file "CUSTOMERS_YYYYMMDD.txt" from "./" with correct end of day into directory
     And I delete the file "CUSTOMERS_YYYYMMDD.txt" from "./"
-    Then I wait to have number of deleted signals increased by "1" than stored for "900" seconds
+    Then I wait to have number of deleted signals increased by "1" than stored for "500" seconds
     And The remembered customer is present in Customers table
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -115,7 +115,7 @@ Feature: [VMNRUPGRX-3720] - Intelligent Event Triage (IET) - Changes to OOTB fun
     And I create customers file "CUSTOMERS_YYYYMMDD.txt" and save it
     And I insert file "CUSTOMERS_YYYYMMDD.txt" from "./" with correct end of day into directory
     And I delete the file "CUSTOMERS_YYYYMMDD.txt" from "./"
-    Then I wait to have number of deleted signals increased by "1" than stored for "900" seconds
+    Then I wait to have number of deleted signals increased by "1" than stored for "500" seconds
     And The remembered customer is present in Customers table
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -164,7 +164,7 @@ Feature: [VMNRUPGRX-3720] - Intelligent Event Triage (IET) - Changes to OOTB fun
     And I create customers file "CUSTOMERS_YYYYMMDD.txt" and save it
     And I insert file "CUSTOMERS_YYYYMMDD.txt" from "./" with correct end of day into directory
     And I delete the file "CUSTOMERS_YYYYMMDD.txt" from "./"
-    Then I wait to have number of deleted signals increased by "1" than stored for "900" seconds
+    Then I wait to have number of deleted signals increased by "1" than stored for "500" seconds
     And The remembered customer is present in Customers table
     When I log into NetReveal as "<user>"
     And I am on Main Menu
