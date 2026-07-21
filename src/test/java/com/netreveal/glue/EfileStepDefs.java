@@ -72,4 +72,36 @@ public class EfileStepDefs {
         efileDetailsPage.addCommentToEFile(comment);
         efileDetailsPage.iClickOnSaveCommentButton();
     }
+
+    @When("^I get the Acknowledgement file filename and enter as BSA Tracking Id as \"(.*)\"$")
+    public void iGetTheAcknowledgementFileFilenameAndEnterAsBsaTrackingId(String value) {
+        efileDetailsPage = EfileDetailsPage.initEfileDetailsPage();
+        efileDetailsPage.getAckFileName();
+        efileDetailsPage.incrementAckFilenameAndSave();
+        String valueToFilter = value;
+        if (value.isEmpty()) {
+            ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+            valueToFilter = scenarioDataContainer.getValue("ackFilenameWithoutExtRTM");
+        }
+        efileDetailsPage.enterBsaTrackingId(valueToFilter);
+    }
+
+    @When("I click on Add BSA Tracking ID button")
+    public void iClickOnAddBSATrackingIdButton() {
+        efileDetailsPage = EfileDetailsPage.initEfileDetailsPage();
+        efileDetailsPage.clickAddBSATrackingIdButton();
+    }
+
+    @When("I upload Acknowledgement file on E-File details page")
+    public void iUploadAcknowledgementFileOnEFileDetailsPage() {
+        efileDetailsPage = EfileDetailsPage.initEfileDetailsPage();
+        efileDetailsPage.iClickOnEFileDetailsTab();
+        efileDetailsPage.uploadAckFile();
+    }
+
+    @When("I click on save button on E-File details page")
+    public void iClickOnSaveButtonOnEFileDetailsPage() {
+        efileDetailsPage = EfileDetailsPage.initEfileDetailsPage();
+        efileDetailsPage.iClickOnSaveCommentButton();
+    }
 }
