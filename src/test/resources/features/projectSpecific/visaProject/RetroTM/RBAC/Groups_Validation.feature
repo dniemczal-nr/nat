@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@VisaRBAC @VisaGroupsValidation_RTM @Visa_Regression @Visa_B2BC_RBAC @Visa_Regression_Small
+@VisaRBAC @VisaGroupsValidation_RTM @Visa_Regression @Visa_B2BC_RBAC @Visa_Regression_Small @Visa_Smoke
 Feature: Groups validation for B2BC RTM
 
   Background:

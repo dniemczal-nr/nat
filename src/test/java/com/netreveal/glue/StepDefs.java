@@ -8,6 +8,7 @@ import com.netreveal.support.pages.*;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.*;
 import io.qameta.allure.Step;
+import org.assertj.core.api.SoftAssertions;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
@@ -367,4 +368,28 @@ public class StepDefs {
         softAssert.assertAll();
     }
 
+    @Then("I assert the following menu items are accessible")
+    public void iAssertTheFollowingMenuItemsAreAccessible(DataTable dataTable) throws InterruptedException {
+        SoftAssertions softAssertions = new SoftAssertions();
+        List<Map<String, String>> rows = dataTable.asMaps(String.class, String.class);
+        for (Map<String, String> row : rows) {
+            String page = row.get("page");
+            String title = row.get("title");
+            String isItemAvailable = row.get("isItemAvailable");
+            String isStepActive = row.get("isStepActive");
+
+            if (isItemAvailable.equals("is not")) {
+                softAssertions.assertThat(mainMenuPage.isMenuItemPresent(page)).as("Menu item should NOT be visible, but its visible: " + page).isFalse();
+            } else {
+                softAssertions.assertThat(mainMenuPage.isMenuItemPresent(page)).as("Menu item should be visible, but its not visible: " + page).isTrue();
+            }
+
+            if (isStepActive.equals("is")) {
+                commonNetRevealPage = mainMenuPage.goToPage(page);
+                String actualHeader = commonNetRevealPage.getPageHeader();
+                softAssertions.assertThat(actualHeader).as("Page header should contain '" + title + "' for menu item: " + page + " But it is: " + actualHeader).contains(title);
+            }
+        }
+        softAssertions.assertAll();
+    }
 }
