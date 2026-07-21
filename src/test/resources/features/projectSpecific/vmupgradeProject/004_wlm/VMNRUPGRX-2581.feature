@@ -1,5 +1,5 @@
 #mvn clean verify -Dcucumber.filter.tags="@VMNRUPGRX-2581" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -DappHostName=10.222.85.14 -DappPort=9080
-
+@wlm_set2
 @VMNRUPGRX-2581
 @wlm_regression
 @full_regression
