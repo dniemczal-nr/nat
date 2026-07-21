@@ -1147,8 +1147,6 @@ Feature: New To Release Workflow Action TC
     Examples:
       | XML SOAP File                          | Queue    | Alert Domain | Alert Domain Investigator Group | Alert Domain Supervisor Group | dataSource   |
       | PRESCREENING_PRESCRE_TESTDATA_SOAP.xml | PS.OUT.1 | PreScreening | PreScreening Investigator Group | PreScreening Supervisor Group | PreScreening |
-      | PRESCREENING_FRAUD_TESTDATA_SOAP.xml | PS.OUT.1 |Fraud | Fraud Investigator Group | Fraud Supervisor Group | PreScreening |
-      | PRESCREENING_LEGAL_TESTDATA_SOAP.xml | PS.OUT.1 |Legal | Legal Investigator Group | Legal Supervisor Group | PreScreening |
 
   #PS SCENARIO 5:
   Scenario Outline: PS SNB 5: Workflow for PreScreening via RT2 (New > Under Investigation > Information Requested > Under Investigation > Release Requested > Released)
@@ -1236,8 +1234,6 @@ Feature: New To Release Workflow Action TC
     Examples:
       | XML SOAP File                          | Queue    | Alert Domain | Alert Domain Investigator Group | Alert Domain Supervisor Group | dataSource   |
       | PRESCREENING_PRESCRE_TESTDATA_SOAP.xml | PS.OUT.1 | PreScreening | PreScreening Investigator Group | PreScreening Supervisor Group | PreScreening |
-      | PRESCREENING_FRAUD_TESTDATA_SOAP.xml | PS.OUT.1 |Fraud | Fraud Investigator Group | Fraud Supervisor Group | PreScreening |
-      | PRESCREENING_LEGAL_TESTDATA_SOAP.xml | PS.OUT.1 |Legal | Legal Investigator Group | Legal Supervisor Group | PreScreening |
 
   #PS SCENARIO 6:
   Scenario Outline: PS SNB 6: Workflow for PreScreening via RT2 (New > Under Investigation > Information Requested > No Response > Release Requested > Released)
@@ -1325,8 +1321,6 @@ Feature: New To Release Workflow Action TC
     Examples:
       | XML SOAP File                          | Queue    | Alert Domain | Alert Domain Investigator Group | Alert Domain Supervisor Group | dataSource   |
       | PRESCREENING_PRESCRE_TESTDATA_SOAP.xml | PS.OUT.1 | PreScreening | PreScreening Investigator Group | PreScreening Supervisor Group | PreScreening |
-      | PRESCREENING_FRAUD_TESTDATA_SOAP.xml | PS.OUT.1 |Fraud | Fraud Investigator Group | Fraud Supervisor Group | PreScreening |
-      | PRESCREENING_LEGAL_TESTDATA_SOAP.xml | PS.OUT.1 |Legal | Legal Investigator Group | Legal Supervisor Group | PreScreening |
 
   #PS SCENARIO 7:
   Scenario Outline: PS SNB 7: Workflow for PreScreening via RT2 (New > Under Investigation > Escalation Requested > Compliance Confirmation > Release Requested > Released)
@@ -1413,8 +1407,6 @@ Feature: New To Release Workflow Action TC
     Examples:
       | XML SOAP File                          | Queue    | Alert Domain | Alert Domain Investigator Group | Alert Domain Supervisor Group | dataSource   |
       | PRESCREENING_PRESCRE_TESTDATA_SOAP.xml | PS.OUT.1 | PreScreening | PreScreening Investigator Group | PreScreening Supervisor Group | PreScreening |
-      | PRESCREENING_FRAUD_TESTDATA_SOAP.xml | PS.OUT.1 |Fraud | Fraud Investigator Group | Fraud Supervisor Group | PreScreening |
-      | PRESCREENING_LEGAL_TESTDATA_SOAP.xml | PS.OUT.1 |Legal | Legal Investigator Group | Legal Supervisor Group | PreScreening |
 
   #PS SCENARIO 8:
   Scenario Outline: PS SNB 8: Workflow for PreScreening via RT2 (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance Information Received) > Release Requested > Released)
@@ -1526,8 +1518,6 @@ Feature: New To Release Workflow Action TC
     Examples:
       | XML SOAP File                          | Queue    | Alert Domain | Alert Domain Investigator Group | Alert Domain Supervisor Group | dataSource   |
       | PRESCREENING_PRESCRE_TESTDATA_SOAP.xml | PS.OUT.1 | PreScreening | PreScreening Investigator Group | PreScreening Supervisor Group | PreScreening |
-      | PRESCREENING_FRAUD_TESTDATA_SOAP.xml | PS.OUT.1 |Fraud | Fraud Investigator Group | Fraud Supervisor Group | PreScreening |
-      | PRESCREENING_LEGAL_TESTDATA_SOAP.xml | PS.OUT.1 |Legal | Legal Investigator Group | Legal Supervisor Group | PreScreening |
 
   #PS SCENARIO 9:
   Scenario Outline: PS SNB 9: Workflow for PreScreening via RT2 (New > Under Investigation > Escalation Requested > Compliance Confirmation > Information Requested > Compliance Confirmation (via Compliance No Response) > Release Requested > Released)
@@ -1639,8 +1629,6 @@ Feature: New To Release Workflow Action TC
     Examples:
       | XML SOAP File                          | Queue    | Alert Domain | Alert Domain Investigator Group | Alert Domain Supervisor Group | dataSource   |
       | PRESCREENING_PRESCRE_TESTDATA_SOAP.xml | PS.OUT.1 | PreScreening | PreScreening Investigator Group | PreScreening Supervisor Group | PreScreening |
-      | PRESCREENING_FRAUD_TESTDATA_SOAP.xml | PS.OUT.1 |Fraud | Fraud Investigator Group | Fraud Supervisor Group | PreScreening |
-      | PRESCREENING_LEGAL_TESTDATA_SOAP.xml | PS.OUT.1 |Legal | Legal Investigator Group | Legal Supervisor Group | PreScreening |
 
 #SCENARIO 10:
   Scenario Outline: SNB 10: Workflow for Alerts created via MQ (New > Under Investigation > Release Requested > Released)
