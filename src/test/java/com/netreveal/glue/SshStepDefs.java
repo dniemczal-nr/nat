@@ -14,7 +14,7 @@ import org.testng.Assert;
 public class SshStepDefs {
 
     private static final Logger logger = LogManager.getLogger();
-
+    public static String currentOrgUnit;
     private final Utils utils = new Utils();
     private final RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
 
@@ -118,14 +118,23 @@ public class SshStepDefs {
 
     @When("^I trigger BFD extraction for orgunit: \"([^\"]*)\"$")
     public void iTriggerBfdExtractionForOrgunit(String orgunit) {
+
+        currentOrgUnit = orgunit;
+
         String command = """
-                cd /opt/netreveal_batch/data/sa_tagging/waiting && \\
-                current_timestamp=$(date +'%%Y%%m%%d%%H%%M%%S') && \\
-                filename="tagging_eod_%s.txt" && \\
-                echo "$current_timestamp" > "$filename" && \\
-                echo "Timestamp written"
-                """.formatted(orgunit);
-        remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
+        cd /opt/netreveal_batch/data/sa_tagging/waiting && \
+        current_timestamp=$(date +'%%Y%%m%%d%%H%%M%%S') && \
+        filename="tagging_eod_%s.txt" && \
+        echo "$current_timestamp" > "$filename" && \
+        echo "Timestamp written"
+        """.formatted(orgunit);
+
+        remoteServerConnection.sendSshCommand(
+                username,
+                host,
+                port,
+                privateKeyPath,
+                command);
     }
 
     @When("^I send commands for profiling, detections and tagging for \"([^\"]*)\" SM model and \"([^\"]*)\" orgunit$")

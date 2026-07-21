@@ -8,14 +8,18 @@ import com.netreveal.support.batchgen.AccountsBatchGenerator;
 import com.netreveal.support.batchgen.CustomerBatchGenerator;
 import com.netreveal.support.DatabaseDataHandler;
 import com.util.Config;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import io.cucumber.datatable.DataTable;
 import org.apache.logging.log4j.LogManager;
 
 import java.io.File;
 import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.List;
+import org.testng.Assert;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -24,6 +28,7 @@ public class TestFilesStepDefs {
     private final NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
     private final Utils utils = new Utils();
     private final Waits waits = new Waits();
+    private String latestExportTimestamp;
     private final RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
     private AllAlertsPage allAlertsPage;
     private TestDataHandler testDataHandler = new TestDataHandler();
@@ -505,5 +510,152 @@ public class TestFilesStepDefs {
             LogManager.getLogger().info("Built massive closure feed for customer={}, orgunit={} at {}",
                     customerId, orgunitCode, resolvedPath);
         }
+    }
+    @Then("all expected files from the latest export should exist:")
+    public void allExpectedFilesFromTheLatestExportShouldExist(DataTable dataTable) {
+
+        List<String> expectedFiles = dataTable.asList();
+
+        String command = """
+            find /opt/netreveal_batch/data/bd_extract/%s -type f -name "*.txt"
+            """.formatted(SshStepDefs.currentOrgUnit);
+
+        String response = remoteServerConnection.sendSshCommand(
+                Config.getBatchServerUserName(),
+                Config.getBatchServerHost(),
+                Integer.parseInt(Config.getBatchServerPort()),
+                Config.getBatchServerPrivateKeyLocalPath(),
+                command);
+
+        System.out.println("Expected files:");
+        expectedFiles.forEach(System.out::println);
+
+        String[] files = response.split("\\R");
+        latestExportTimestamp = "";
+
+        for (String file : files) {
+            String fileName = file.substring(file.lastIndexOf("/") + 1);
+            String[] parts = fileName.replace(".txt", "").split("_");
+            String exportTimestamp = parts[parts.length - 1];
+            if (exportTimestamp.compareTo(latestExportTimestamp) > 0) {
+                latestExportTimestamp = exportTimestamp;
+            }
+        }
+
+        System.out.println("LATEST EXPORT TIMESTAMP: " + latestExportTimestamp);
+        List<String> latestExportFiles = new ArrayList<>();
+
+        for (String file : files) {
+            if (file.contains("_" + latestExportTimestamp + ".txt")) {
+                latestExportFiles.add(file);
+            }
+        }
+
+        System.out.println("LATEST EXPORT FILES:");
+
+        latestExportFiles.forEach(System.out::println);
+
+        List<String> actualFiles = new ArrayList<>();
+
+        for (String file : latestExportFiles) {
+
+            String fileName = file.substring(file.lastIndexOf("/") + 1);
+
+            fileName = fileName.replace(".txt", "");
+
+            String exportName =
+                    fileName.replaceFirst("_\\d{14}_\\d{14}$", "");
+
+            actualFiles.add(exportName);
+        }
+
+        List<String> missingFiles = new ArrayList<>();
+        List<String> unexpectedFiles = new ArrayList<>();
+
+        for (String expected : expectedFiles) {
+            if (!actualFiles.contains(expected)) {
+                missingFiles.add(expected);
+            }
+        }
+
+        for (String actual : actualFiles) {
+            if (!expectedFiles.contains(actual)) {
+                unexpectedFiles.add(actual);
+            }
+        }
+
+        if (!missingFiles.isEmpty() || !unexpectedFiles.isEmpty()) {
+
+            StringBuilder errorMessage = new StringBuilder();
+
+            if (!missingFiles.isEmpty()) {
+                errorMessage.append("Missing export files: ")
+                        .append(missingFiles)
+                        .append("\n");
+            }
+
+            if (!unexpectedFiles.isEmpty()) {
+                errorMessage.append("Unexpected export files: ")
+                        .append(unexpectedFiles);
+            }
+
+            Assert.fail(errorMessage.toString());
+        }
+
+        System.out.println("All expected export files are present.");
+    }
+
+    @And("all status files should contain DONE")
+    public void allStatusFilesShouldContainDone() {
+
+        String command = """
+            find /opt/netreveal_batch/data/bd_extract/%s -type f -name "*.status"
+            """.formatted(SshStepDefs.currentOrgUnit);
+
+        String response = remoteServerConnection.sendSshCommand(
+                Config.getBatchServerUserName(),
+                Config.getBatchServerHost(),
+                Integer.parseInt(Config.getBatchServerPort()),
+                Config.getBatchServerPrivateKeyLocalPath(),
+                command);
+
+        String[] allStatusFiles = response.split("\\R");
+
+        List<String> failedStatusFiles = new ArrayList<>();
+
+        for (String statusFile : allStatusFiles) {
+
+            if (!statusFile.contains("_" + latestExportTimestamp + ".status")) {
+                continue;
+            }
+
+            String checkStatusCommand = """
+                cat "%s"
+                """.formatted(statusFile);
+
+            String statusContent = remoteServerConnection.sendSshCommand(
+                    Config.getBatchServerUserName(),
+                    Config.getBatchServerHost(),
+                    Integer.parseInt(Config.getBatchServerPort()),
+                    Config.getBatchServerPrivateKeyLocalPath(),
+                    checkStatusCommand);
+
+            if (!statusContent.trim().equalsIgnoreCase("DONE")) {
+
+                failedStatusFiles.add(
+                        statusFile + " -> " + statusContent.trim()
+                );
+            }
+        }
+
+        if (!failedStatusFiles.isEmpty()) {
+
+            Assert.fail(
+                    "Status files without DONE:\n" +
+                            String.join("\n", failedStatusFiles)
+            );
+        }
+
+        System.out.println("All latest export status files contain DONE.");
     }
 }

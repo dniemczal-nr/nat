@@ -3,7 +3,7 @@
 @ISPREYLGEP-16
 @REYL_BASE_PLATFORM
 
-Feature: 04 Base platform - 04 - Menu item accessibility for CDD Roles
+Feature: 04 Base platform - 04 - Menu item accessibility for CDD and WLM Roles
 
   @TC-059
   Scenario: A test for asserting that the admin can access all of the screens
