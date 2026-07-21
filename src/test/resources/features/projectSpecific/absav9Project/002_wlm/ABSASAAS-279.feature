@@ -2,7 +2,7 @@
 
 #@mk_testing
 @regression_test
-@tz_testing
+#@tz_testing
 
 Feature: Send RT messages and check if alerts are generated as expected
 

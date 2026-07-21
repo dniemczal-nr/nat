@@ -2833,4 +2833,81 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
         assertThat(tab.isDisplayed()).isTrue();
     }
+
+    @Then("I assert that section {string} has columns")
+    public void sectionHasColumns(String sectionName, DataTable dataTable) {
+
+        List<String> expectedColumns = dataTable.asList();
+
+        for (String column : expectedColumns) {
+            driver.findElement(
+                    By.xpath("//table[contains(@id,'listTable')]//th[normalize-space(.)='" + column + "']")
+            );
+        }
+    }
+
+    @Then("I assert that column {string} in table {string} contains")
+    public void verifyColumnContainsValues(
+            String columnName,
+            String tableId,
+            DataTable dataTable) {
+
+        WebElement table = driver.findElement(By.id(tableId));
+
+        List<WebElement> headers =
+                table.findElements(By.cssSelector("thead th"));
+
+        int columnIndex = -1;
+
+        for (int i = 0; i < headers.size(); i++) {
+            String headerText = headers.get(i).getText().trim();
+
+            if (headerText.equalsIgnoreCase(columnName)) {
+                columnIndex = i;
+                break;
+            }
+        }
+
+        Assert.assertTrue(
+                columnIndex >= 0,
+                "Column not found: "
+                        + columnName
+        );
+
+        List<String> actualValues = new ArrayList<>();
+
+        List<WebElement> rows =
+                table.findElements(By.cssSelector("tbody tr"));
+
+        for (WebElement row : rows) {
+
+            List<WebElement> cells =
+                    row.findElements(By.tagName("td"));
+
+            if (cells.size() > columnIndex) {
+                actualValues.add(
+                        cells.get(columnIndex).getText().trim()
+                );
+            }
+        }
+
+        List<String> expectedValues =
+                dataTable.asList(String.class);
+
+        for (String expected : expectedValues) {
+
+            String errorMessage =
+                    "Expected value not found in column '"
+                            + columnName
+                            + "': "
+                            + expected
+                            + "\nActual values: "
+                            + actualValues;
+
+            Assert.assertTrue(
+                    actualValues.contains(expected),
+                    errorMessage
+            );
+        }
+    }
 }
