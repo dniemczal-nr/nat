@@ -1,9 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@VMNRUPGRX-3745" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-
+@wlm_set3
 @VMNRUPGRX-3745
 @wlm_regression
 @full_regression
 
+  #kept here to run last in batch 3
 Feature: [VMNRUPGRX-3745] - Verify that newly added alert types can be excluded from IET processing.
 
   Background:

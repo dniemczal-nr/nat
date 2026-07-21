@@ -1,5 +1,5 @@
 #mvn clean verify -Dcucumber.filter.\tags="@VMNRUPGRX-5871" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-
+@wlm_set3
 @VMNRUPGRX-5871
 @2.9_regression
 @full_regression
