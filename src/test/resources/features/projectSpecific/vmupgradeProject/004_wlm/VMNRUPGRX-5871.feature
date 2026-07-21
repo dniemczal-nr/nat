@@ -1,5 +1,5 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=vm_qa29 -Dcucumber.filter.tags=@VMNRUPGRX-5871 -Dheadless=false
-
+@wlm_set3
 @VMNRUPGRX-5871
 @wlm_regression
 @full_regression

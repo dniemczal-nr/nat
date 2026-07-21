@@ -1,9 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@VMNRUPGRX-3894" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-
+@wlm_set3
 @VMNRUPGRX-3894
 @wlm_regression
 @full_regression
 
+  #kept here to run last in batch 3
 Feature: [VMNRUPGRX-3894] - Verify the system's behaviour when all WLM alert types are deselected.
 
   Background:
