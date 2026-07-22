@@ -65,6 +65,11 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
         assert detectionCheck.getText().equals(detection);
     }
 
+    public boolean isFirstAlertPresentInStatus(String status) {
+        waits.waitForElementVisibility(statusField);
+        return statusField.getText().trim().equalsIgnoreCase(status.trim());
+    }
+
     public boolean checkBatchAlertDetailsFields(BatchAlertDetails batchAlertDetails) {
         boolean check = true;
         waits.waitForElementVisibility(alertIdField);
