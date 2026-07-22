@@ -1,5 +1,6 @@
 package com.netreveal.pages;
 
+import com.netreveal.support.CommonDataHolder;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import org.openqa.selenium.*;
@@ -3453,6 +3454,146 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         selectAlertAction("Release");
         addCommentSaveAndStayOnTheAlert();
         clickConfirmButton();
+    }
+
+    // ==========================================================================
+    // Complete GT Message / Complete SWIFT Message comparison
+    // ==========================================================================
+
+    /** Tab header that opens the "Complete GT Message" section. */
+    @FindBy(xpath = "//a[normalize-space(text())='Complete GT Message']")
+    private WebElement completeGtMessageTab;
+
+    /** Tab header that opens the "Complete SWIFT Message" section. */
+    @FindBy(xpath = "//a[normalize-space(text())='Complete SWIFT Message' "
+            + "or normalize-space(text())='Complete Swift Message']")
+    private WebElement completeSwiftMessageTab;
+
+    /**
+     * Opens the "Complete GT Message" (or "Complete SWIFT Message") tab on the Alert Details screen,
+     * reads the full message displayed there and compares it - after XML normalisation - with the
+     * {@code <txn>...</txn>} payload of the MQ / SOAP message that was previously sent.
+     *
+     * <p>The message displayed on the screen is taken from the hidden {@code AT_MESSAGE} input
+     * (raw payload, preferred) and, as a fallback, from the visible
+     * {@code fieldspan_WLM_Complete_Message_*} span.</p>
+     *
+     * @param messageType     "GT" (default) or "SWIFT" - which Complete Message tab to read.
+     * @param sentFileContent the full content of the MQ / SOAP file that was sent
+     *                        (may contain the txn inside a CDATA section).
+     * @return {@code true} when the payloads are equal after normalisation.
+     */
+    public boolean isCompleteMessageSameAsSentFile(String messageType, String sentFileContent) {
+        openCompleteMessageTab(messageType);
+        String displayedRaw = getCompleteMessageFromScreen();
+        String displayed = normalizeXmlPayload(displayedRaw);
+        String sent = normalizeXmlPayload(extractTxnPayload(sentFileContent));
+
+        logger.info("Complete {} Message displayed on screen (normalised): [{}]", messageType, displayed);
+        logger.info("Sent MQ/SOAP txn payload (normalised):                [{}]", sent);
+
+        boolean equal = displayed.equals(sent);
+        if (!equal) {
+            logger.warn("Complete {} Message does NOT match the sent MQ/SOAP payload.", messageType);
+        }
+        return equal;
+    }
+
+    /**
+     * Convenience overload that compares the "Complete GT Message" shown on screen with the raw
+     * WLM/TF message stored in {@link CommonDataHolder} (the one prepared and sent earlier in the
+     * scenario, e.g. by the SVN step definitions).
+     */
+    public boolean isCompleteGtMessageSameAsSentMessage() {
+        String sent = CommonDataHolder.getInstance().getWlmTfRawMessage();
+        return isCompleteMessageSameAsSentFile("GT", sent);
+    }
+
+    /**
+     * Convenience overload that compares the "Complete SWIFT Message" shown on screen with the raw
+     * WLM/TF message stored in {@link CommonDataHolder}.
+     */
+    public boolean isCompleteSwiftMessageSameAsSentMessage() {
+        String sent = CommonDataHolder.getInstance().getWlmTfRawMessage();
+        return isCompleteMessageSameAsSentFile("SWIFT", sent);
+    }
+
+    /** Opens the requested Complete Message tab (best effort - ignored if it is already active). */
+    private void openCompleteMessageTab(String messageType) {
+        boolean swift = messageType != null && messageType.trim().equalsIgnoreCase("SWIFT");
+        WebElement tab = swift ? completeSwiftMessageTab : completeGtMessageTab;
+        try {
+            waits.waitForElementToBeClickableAndClick(tab);
+            waits.waitForProcessingToFinish(processingTable);
+        } catch (TimeoutException | NoSuchElementException e) {
+            logger.debug("Complete {} Message tab not clickable (probably already active): {}",
+                    messageType, e.getMessage());
+        }
+    }
+
+    /**
+     * Reads the complete message currently rendered in the active Complete Message section.
+     * Prefers the hidden {@code AT_MESSAGE} input (holds the raw, un-escaped payload); if that is
+     * empty it falls back to the visible {@code fieldspan_WLM_Complete_Message_*} span.
+     *
+     * @return the raw message text, or an empty string when nothing was found.
+     */
+    public String getCompleteMessageFromScreen() {
+        for (WebElement input : driver.findElements(By.cssSelector("input[name='AT_MESSAGE']"))) {
+            String value = input.getAttribute("value");
+            if (value != null && !value.trim().isEmpty()) {
+                return value;
+            }
+        }
+        List<WebElement> spans = driver.findElements(
+                By.cssSelector("span[class*='fieldspan_WLM_Complete_Message']"));
+        if (!spans.isEmpty()) {
+            String text = spans.get(0).getText();
+            if (text != null && !text.trim().isEmpty()) {
+                return text;
+            }
+        }
+        logger.warn("Could not find any Complete Message content on the Alert Details screen.");
+        return "";
+    }
+
+    /**
+     * Extracts the {@code <txn>...</txn>} payload out of a raw MQ / SOAP file (the txn is usually
+     * wrapped inside a CDATA section of {@code <soap:messageData>} or {@code <Data>}).
+     * When no {@code <txn>} element is present the original source is returned unchanged.
+     */
+    private String extractTxnPayload(String source) {
+        if (source == null) {
+            return "";
+        }
+        java.util.regex.Matcher matcher =
+                java.util.regex.Pattern.compile("(?s)<txn>.*</txn>").matcher(source);
+        return matcher.find() ? matcher.group() : source;
+    }
+
+    /**
+     * Normalises an XML payload so that two logically-identical messages compare equal regardless
+     * of formatting differences (HTML-escaping, {@code &nbsp;}, XML declaration, indentation,
+     * line breaks and collapsible whitespace).
+     */
+    private String normalizeXmlPayload(String raw) {
+        if (raw == null) {
+            return "";
+        }
+        String s = raw
+                .replace("&lt;", "<")
+                .replace("&gt;", ">")
+                .replace("&quot;", "\"")
+                .replace("&apos;", "'")
+                .replace("&amp;", "&")
+                .replace('\u00A0', ' ');
+        // drop XML declaration
+        s = s.replaceAll("(?s)<\\?xml.*?\\?>", "");
+        // remove whitespace between adjacent tags
+        s = s.replaceAll(">\\s+<", "><");
+        // collapse any remaining whitespace runs
+        s = s.replaceAll("\\s+", " ");
+        return s.trim();
     }
 }
 

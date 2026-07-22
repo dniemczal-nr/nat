@@ -7,6 +7,7 @@ import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.other.AlertAuditLogPage;
 import com.netreveal.support.*;
+import com.util.Config;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.apache.logging.log4j.*;
@@ -24,6 +25,7 @@ public class AlertStepDefs {
     private SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage;
     private AlertAuditLogPage alertAuditLogPage;
     private Utils utils = new Utils();
+    private SvnClient svnClient = new SvnClient();
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     @When("^I choose group: \"(.*)\", fill description: \"(.*)\" and score: \"(.*)\"")
@@ -66,6 +68,29 @@ public class AlertStepDefs {
     public void iOpenAmlAlertsTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickOpenAmlAlertsTab();
+    }
+
+    @Then("^I assert that Complete \"(GT|SWIFT)\" Message matches the sent MQ/SOAP message$")
+    public void iAssertThatCompleteMessageMatchesTheSentMessage(String messageType) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        String sentMessage = CommonDataHolder.getInstance().getWlmTfRawMessage();
+        assertThat(alertDetailsManualPage.isCompleteMessageSameAsSentFile(messageType, sentMessage)).isTrue();
+    }
+
+    @Then("^I assert that Complete \"(GT|SWIFT)\" Message matches SVN Real Time message file \"(.*)\"$")
+    public void iAssertThatCompleteMessageMatchesSvnRealTimeMessageFile(String messageType, String fileName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        String sentMessage = svnClient.getFileContentFromSvnRepository(
+                Config.getSvnRealTimeTestMessagesDirectory(), fileName);
+        assertThat(alertDetailsManualPage.isCompleteMessageSameAsSentFile(messageType, sentMessage)).isTrue();
+    }
+
+    @Then("^I assert that Complete \"(GT|SWIFT)\" Message matches SVN \"(.*)\" file \"(.*)\"$")
+    public void iAssertThatCompleteMessageMatchesSvnFile(String messageType, String svnSource, String fileName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        String svnDirectory = svnClient.getSpecifiedTestFilesSvnPath(svnSource);
+        String sentMessage = svnClient.getFileContentFromSvnRepository(svnDirectory, fileName);
+        assertThat(alertDetailsManualPage.isCompleteMessageSameAsSentFile(messageType, sentMessage)).isTrue();
     }
 
     @Then("^I assert that icon \"(.*)\" is not displayed on All Alerts Page$")
