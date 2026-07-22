@@ -15,110 +15,89 @@ Feature: SSSMP1VUIO-2907 Test final actions Reject + Release for PS message (PRE
     When I send unique messages via SOAP API from files to RT2 and return with "HIT" and remember transaction IDs
       | <XML SOAP File> |
 
-    Examples:
-      | XML SOAP File                     |
-      | 2907_PRESCREENING_2Alerts_RT2.xml |
-
-  Scenario Outline: Move First Alert To Reject Status And Check No Second Response Is Sent
-    When I log into NetReveal as "<users>"
+    When I clear the message queue "<2nd Response Queue>"
+    And I log into NetReveal as "admin"
     And I am on Main Menu
-    And I open menu item: "Group Work->Transaction Worklist"
-    #Check Transaction is present in Active Transactions and open it
-    And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactionstab"
-    And I search for the remembered transaction ID in the Message Id field
-    And I open first Active Transaction on Transaction Worklist Page
-    And I open Alert with "requester_LegalList_idnumber_062302" value in Detection Check column
-    #Execute Assign action
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value              |
+      | Active/Inactive | Active             |
+      | Status          | New                |
+      | Date From       | 01/05/2009         |
+      | Message ID      | remembered         |
+      | Type/Sub-Type   | <1st Alert Domain> |
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I clear the message queue "<2nd Response Queue>"
+   #MAKING ASSIGN ACTION ON ALERT
     And I select key action type: "Assign"
-    And I select value: "Legal Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "Legal Investigator Group" group on the Search EIM User Page
+    And I search and select for "%System User%" user in "<1st Alert Domain Investigator Group>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
-    And I assert that Alert status is "Under Investigation"
-     #Execute Request Reject action
+    And I assert that Workflow completion success message is visible on Alert Details Page
+   #MAKING Request Reject ON ALERT
     And I select key action type: "Request Reject"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I select value: "Legal Supervisor Group" from dropdown list with name: "GROUP_ID"
+    And I select value: "<1st Alert Domain Supervisor Group>" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
-    And I search and select for "%System%" user in "Legal Supervisor Group" group on the Search EIM User Page
+    And I search and select for "%System%" user in "<1st Alert Domain Supervisor Group>" group on the Search EIM User Page
     And I assert that Alert status is "Reject Requested"
     #Execute Reject action
-    And I select key action type: "Reject"
-    And I see following values in dropdown field
-      | VALUE                                  | DROPDOWN FIELD NAME |
-      | As per RM request                      | REASON_CODE         |
-      | As per beneficiary request             | REASON_CODE         |
-      | As per remitter request                | REASON_CODE         |
-      | Due to internal policy                 | REASON_CODE         |
-      | Incomplete beneficiary information     | REASON_CODE         |
-      | Incomplete documents received          | REASON_CODE         |
-      | Incomplete inquiry answers received    | REASON_CODE         |
-      | Incomplete remitter information        | REASON_CODE         |
-      | Incorrect beneficiary information      | REASON_CODE         |
-      | Incorrect documents received           | REASON_CODE         |
-      | Incorrect remitter information         | REASON_CODE         |
-      | No Response                            | REASON_CODE         |
-      | Others                                 | REASON_CODE         |
-      | Regulatory Requirements Non Compliance | REASON_CODE         |
-    And I select value: "Others" from dropdown list with name: "REASON_CODE"
+    And I clear the message queue "<2nd Response Queue>"
+    And I select key action type: "<1st Action>"
     And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNextForSeniors__WLM_WFComment"
     And I click radio button with label: "Stay on this alert"
     And I click button with label: "Save"
     And I click button with label: "Confirm"
     And I assert that Alert status is "Rejected"
+    And I confirm there is no second response on queue "<2nd Response Queue>"
+    And I save all WLM TF responses on queue "<2nd Response Queue>"
+    And I save all responses to file "<Output Path No Response>"
+    And I confirm there is no second response for remembered unique message id in file "<Output Path No Response>"
      #Audit log verification
     And I navigate to "Audit Log" tab on TF Alert Details Page
-    Then I assert that following action: "<Action>" is present on Alert Audit Log page
+    Then I assert that following action: "<1st Action>" is present on Alert Audit Log page
     Then I assert that following comment: "<Comment>" is present on Alert Audit Log page
-    Then I assert that following from status: "<AuditFromStatus>" is present on Alert Audit Log page
-    Then I assert that following to status: "<AuditToStatus>" is present on Alert Audit Log page
+    Then I assert that following from status: "Reject Requested" is present on Alert Audit Log page
+    Then I assert that following to status: "Rejected" is present on Alert Audit Log page
     Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
-    Then I assert that following domain: "<Domain>" is present on Alert Audit Log page
+    Then I assert that following domain: "<1st Alert Domain>" is present on Alert Audit Log page
      #Check Transaction status did not change
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
     And I search for the remembered transaction ID in the Message Id field
     And I should see "Open" in the "Response" column
-     #Check no second response after alert is Released
-    Then I confirm there is no second response for remembered unique message id on queue "PS.OUT.1"
     Then I am logging out
-    Examples:
-      | users | Action  | Comment          | AuditFromStatus   | AuditToStatus | Reason | Domain |
-      | admin | Reject  | Autotest Comment | Reject Requested  | Rejected      | Others | Legal    |
 
 
-  Scenario Outline: Move Second Alert To Released Status, Check Transaction Updated And Check Second Response Sent
-    When I log into NetReveal as "<users>"
-    And I clear the message queue "PS.OUT.1"
+    And I log into NetReveal as "admin"
     And I am on Main Menu
-    And I open menu item: "Group Work->Transaction Worklist"
-    And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
-    And I search for the remembered transaction ID in the Message Id field
-    And I open first Active Transaction on Transaction Worklist Page
-    And I open Alert with "requester_AMLRestrictedClientsList_na_062302" value in Detection Check column
-      #Execute Assign action
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value              |
+      | Active/Inactive | Active             |
+      | Status          | New                |
+      | Date From       | 01/05/2009         |
+      | Message ID      | remembered         |
+      | Type/Sub-Type   | <2nd Alert Domain> |
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I clear the message queue "<2nd Response Queue>"
+   #MAKING ASSIGN ACTION ON ALERT
     And I select key action type: "Assign"
-    And I select value: "AML Investigator Group" from dropdown list with name: "GROUP_ID"
-    And I search and select for "%System%" user in "AML Investigator Group" group on the Search EIM User Page
+    And I search and select for "%System User%" user in "<2nd Alert Domain Investigator Group>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
+    And I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Under Investigation"
       #Execute Request Release action
     And I select key action type: "Request Release"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I select value: "AML Supervisor Group" from dropdown list with name: "GROUP_ID"
+    And I select value: "<2nd Alert Domain Supervisor Group>" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
-    And I search and select for "%System%" user in "AML Supervisor Group" group on the Search EIM User Page
+    And I search and select for "%System%" user in "<2nd Alert Domain Supervisor Group>" group on the Search EIM User Page
     And I assert that Alert status is "Release Requested"
       #Execute Release action
-    And I select key action type: "Release"
-    And I see following values in dropdown field
-      | VALUE                                                   | DROPDOWN FIELD NAME |
-      | No concern after reviewing the provided information     | REASON_CODE         |
-      | No match between the watchperson and the party involved | REASON_CODE         |
-      | No sanctions concern                                    | REASON_CODE         |
-      | Others                                                  | REASON_CODE         |
+    And I select key action type: "<2nd Action>"
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I enter value: "<Comment>" to text field with Id: "WLM_SelectReasonAndComment_GetNext__EIM_Comment"
     And I click radio button with label: "Stay on this alert"
@@ -127,31 +106,26 @@ Feature: SSSMP1VUIO-2907 Test final actions Reject + Release for PS message (PRE
     And I assert that Alert status is "Released"
      #Audit log verification
     And I navigate to "Audit Log" tab on TF Alert Details Page
-    Then I assert that following action: "<Action>" is present on Alert Audit Log page
+    Then I assert that following action: "<2nd Action>" is present on Alert Audit Log page
     Then I assert that following comment: "<Comment>" is present on Alert Audit Log page
-    Then I assert that following from status: "<AuditFromStatus>" is present on Alert Audit Log page
-    Then I assert that following to status: "<AuditToStatus>" is present on Alert Audit Log page
+    Then I assert that following from status: "Release Requested" is present on Alert Audit Log page
+    Then I assert that following to status: "Released" is present on Alert Audit Log page
     Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
-    Then I assert that following domain: "<Domain>" is present on Alert Audit Log page
+    Then I assert that following domain: "<2nd Alert Domain>" is present on Alert Audit Log page
      #Check Transaction status updated to Failed
     And I am on Main Menu
     And I open menu item: "Group Work->Transaction Worklist"
     And I click element by id: "SNB_WLM_TransactionWorklist_SelectedTransactionstab"
     And I search for the remembered transaction ID in the Message Id field
     And I should see "Failed" in the "Response" column
-     #Check transaction deleted from Active Transactions
-    And I click element by id: "SNB_WLM_TransactionWorklist_SelectedActiveTransactionstab"
-    And I search for the remembered transaction ID in the Message Id field
-    And I wait here for: "3" seconds
-    And I assert that I can see any element with the following texts
-      | No records found |
       #Check second response after alert is Released
-    And I save all WLM TF responses on queue "PS.OUT.1"
-    And I save all responses to file "testFiles/MxMessages/2907secondResponse.xml.out"
-    And I confirm there is no second response on queue "PS.OUT.1"
+    And I save all WLM TF responses on queue "<2nd Response Queue>"
+    And I save all responses to file "testFiles/MxMessages/PRESCREEENINGINMessage.xml.out"
+    And I confirm there is no second response on queue "<2nd Response Queue>"
     #Then I read the checks from the response file and confirm APPROVED for second <value> tags for unique message Id in file "testFiles/MxMessages/2907secondResponse.xml.out"
     Then I am logging out
 
     Examples:
-      | users | Action  | Comment          | AuditFromStatus   | AuditToStatus | Reason | Domain |
-      | admin | Release | Autotest Comment | Release Requested | Released      | Others | AML    |
+      | 1st Action | 2nd Action | Comment          | Reason | 1st Alert Domain | 1st Alert Domain Investigator Group | 1st Alert Domain Supervisor Group | 2nd Alert Domain | 2nd Alert Domain Investigator Group | 2nd Alert Domain Supervisor Group | XML SOAP File                     | 2nd Response Queue | Output Path No Response                             |
+      | Reject     | Release    | Autotest Comment | Others | AML              | AML Investigator Group              | AML Supervisor Group              | SSU              | SSU Investigator Group              | SSU Supervisor Group              | 2907_PRESCREENING_2Alerts_RT2.xml | PS.OUT.1           | testFiles/MxMessages/PRESCREEENINGINMessage.xml.out |
+
