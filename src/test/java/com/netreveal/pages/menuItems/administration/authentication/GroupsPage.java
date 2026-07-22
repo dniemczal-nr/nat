@@ -2,6 +2,7 @@ package com.netreveal.pages.menuItems.administration.authentication;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.GroupToRoleMapping;
+import org.assertj.core.api.SoftAssertions;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -85,5 +86,18 @@ public class GroupsPage extends CommonNetRevealPage<GroupsPage> {
             mappings.add(new GroupToRoleMapping(role, domain, organizationUnit));
         }
         return mappings;
+    }
+
+    public void validateGroupPresenceAndEnablement(List<String> groupNames) {
+        SoftAssertions softAssertions = new SoftAssertions();
+        for (String group : groupNames) {
+            searchGroupWithName(group);
+            softAssertions.assertThat(doesGroupExistOnPage(group)).as("Group does not exist: " + group).isTrue();
+            selectGroupWithName(group);
+            boolean isDisableButtonPresent = utils.isElementPresent(disableButton);
+            softAssertions.assertThat(isDisableButtonPresent).as("Following group is expected to be enabled, but is disabled: " + group).isTrue();
+            clickBackButton();
+        }
+        softAssertions.assertAll();
     }
 }
