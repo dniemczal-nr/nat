@@ -376,14 +376,14 @@ public class StepDefs {
             String page = row.get("page");
             String title = row.get("title");
             String isItemAvailable = row.get("isItemAvailable");
-            String isStepActive = row.get("isStepActive");
-
+            mainMenuPage = MainMenuPage.initMainMenuPage();
+            mainMenuPage.goToMainMenuSection();
             if (isItemAvailable.equals("is not")) {
                 softAssertions.assertThat(mainMenuPage.isMenuItemPresent(page)).as("Menu item should NOT be visible, but its visible: " + page).isFalse();
             } else {
                 softAssertions.assertThat(mainMenuPage.isMenuItemPresent(page)).as("Menu item should be visible, but its not visible: " + page).isTrue();
             }
-
+            String isStepActive = row.get("isStepActive");
             if (isStepActive.equals("is")) {
                 commonNetRevealPage = mainMenuPage.goToPage(page);
                 String actualHeader = commonNetRevealPage.getPageHeader();
