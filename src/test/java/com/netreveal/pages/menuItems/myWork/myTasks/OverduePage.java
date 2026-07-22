@@ -455,7 +455,7 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     public void createANewOverdueTaskIfThereIsNoOverdueTaskAdded() {
         if (utils.isElementPresent(noRowsFoundLabel)) {
             waits.waitForElementToBeClickableAndClick(newTaskButton);
-            String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
+            String uniqueText = "00" + utils.getTextWithUniqueTimestamp("Test text");
             descriptionField.sendKeys(uniqueText);
             scenarioDataContainer.putValue("sampleText", uniqueText);
             waits.waitForElementToBeClickableAndClick(saveButton);
