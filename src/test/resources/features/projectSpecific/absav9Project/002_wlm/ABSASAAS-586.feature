@@ -128,6 +128,7 @@ Feature: Testing Prohibition Country List for org untis: ASUK, BW, DXB, GH, KE, 
       | Full Customers against Delta ABSA Prohibition List (MZ) |
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->Ad hoc Lookup"
+    ###ASUK
     And I select value: "WLM Processing Group" from dropdown list with name: "PG_ID"
     And I select value: "SubjectASUK" from dropdown list with name: "DS_ID"
     And I click button with label: "Change"
@@ -138,10 +139,73 @@ Feature: Testing Prohibition Country List for org untis: ASUK, BW, DXB, GH, KE, 
       | subject_countries = Poland; |
     And I assert that column "Watchlist" in table "WLM_SingleLookupResults_EimInt_v46_listTable" contains
       | ABSA Prohibition Country List |
+    ###BW
+    When I select value: "SubjectBW" from dropdown list with name: "DS_ID"
+    And I click button with label: "Change"
+    And I enter value: "Y" to text field with Id: "sys_singlelookup_section_DSFields__delta_record_flag_mvf_0"
+    And I enter value: "Poland" to text field with Id: "sys_singlelookup_section_DSFields__subject_countries_mvf_0"
+    And I click button with label: "Perform"
+    Then I assert that column "Matches" in table "WLM_SingleLookupResults_EimInt_v46_listTable" contains
+      | subject_countries = Poland; |
+    And I assert that column "Watchlist" in table "WLM_SingleLookupResults_EimInt_v46_listTable" contains
+      | ABSA Prohibition Country List |
+    ###DXB
+    When I select value: "SubjectDXB" from dropdown list with name: "DS_ID"
+    And I click button with label: "Change"
+    And I enter value: "Y" to text field with Id: "sys_singlelookup_section_DSFields__delta_record_flag_mvf_0"
+    And I enter value: "Poland" to text field with Id: "sys_singlelookup_section_DSFields__subject_countries_mvf_0"
+    And I click button with label: "Perform"
+    Then I assert that column "Matches" in table "WLM_SingleLookupResults_EimInt_v46_listTable" contains
+      | subject_countries = Poland; |
+    And I assert that column "Watchlist" in table "WLM_SingleLookupResults_EimInt_v46_listTable" contains
+      | ABSA Prohibition Country List |
+    ###GH
+    When I select value: "SubjectGH" from dropdown list with name: "DS_ID"
+    And I click button with label: "Change"
+    And I enter value: "Y" to text field with Id: "sys_singlelookup_section_DSFields__delta_record_flag_mvf_0"
+    And I enter value: "Poland" to text field with Id: "sys_singlelookup_section_DSFields__subject_countries_mvf_0"
+    And I click button with label: "Perform"
+    Then I assert that column "Matches" in table "WLM_SingleLookupResults_EimInt_v46_listTable" contains
+      | subject_countries = Poland; |
+    And I assert that column "Watchlist" in table "WLM_SingleLookupResults_EimInt_v46_listTable" contains
+      | ABSA Prohibition Country List |
+    ###KE
+    When I select value: "SubjectKE" from dropdown list with name: "DS_ID"
+    And I click button with label: "Change"
+    And I enter value: "Y" to text field with Id: "sys_singlelookup_section_DSFields__delta_record_flag_mvf_0"
+    And I enter value: "Poland" to text field with Id: "sys_singlelookup_section_DSFields__subject_countries_mvf_0"
+    And I click button with label: "Perform"
+    Then I assert that column "Matches" in table "WLM_SingleLookupResults_EimInt_v46_listTable" contains
+      | subject_countries = Poland; |
+    And I assert that column "Watchlist" in table "WLM_SingleLookupResults_EimInt_v46_listTable" contains
+      | ABSA Prohibition Country List |
+    ###MU
+    When I select value: "SubjectMU" from dropdown list with name: "DS_ID"
+    And I click button with label: "Change"
+    And I enter value: "Y" to text field with Id: "sys_singlelookup_section_DSFields__delta_record_flag_mvf_0"
+    And I enter value: "Poland" to text field with Id: "sys_singlelookup_section_DSFields__subject_countries_mvf_0"
+    And I click button with label: "Perform"
+    Then I assert that column "Matches" in table "WLM_SingleLookupResults_EimInt_v46_listTable" contains
+      | subject_countries = Poland; |
+    And I assert that column "Watchlist" in table "WLM_SingleLookupResults_EimInt_v46_listTable" contains
+      | ABSA Prohibition Country List |
+    ###MZ
+    When I select value: "SubjectMZ" from dropdown list with name: "DS_ID"
+    And I click button with label: "Change"
+    And I enter value: "Y" to text field with Id: "sys_singlelookup_section_DSFields__delta_record_flag_mvf_0"
+    And I enter value: "Poland" to text field with Id: "sys_singlelookup_section_DSFields__subject_countries_mvf_0"
+    And I click button with label: "Perform"
+    Then I assert that column "Matches" in table "WLM_SingleLookupResults_EimInt_v46_listTable" contains
+      | subject_countries = Poland; |
+    And I assert that column "Watchlist" in table "WLM_SingleLookupResults_EimInt_v46_listTable" contains
+      | ABSA Prohibition Country List |
+    When I send WLM xml RT messages via REST API from file "<file>" and store Response Info
+    Then I assert that WLM response has hit
+
 
 
 
 
     Examples:
-      | user  |
-      | admin |
+      | user  | file             |
+      | admin | 586_wlm_test.txt |
