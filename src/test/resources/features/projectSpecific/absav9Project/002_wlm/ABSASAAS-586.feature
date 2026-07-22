@@ -2,7 +2,7 @@
 
 #@mk_testing
 @regression_test
-@tz_testing
+#@tz_testing
 
   #Before run the test make sure that the Prohibition Country List contains data.
 
@@ -201,10 +201,6 @@ Feature: Testing Prohibition Country List for org untis: ASUK, BW, DXB, GH, KE, 
       | ABSA Prohibition Country List |
     When I send WLM xml RT messages via REST API from file "<file>" and store Response Info
     Then I assert that WLM response has hit
-
-
-
-
 
     Examples:
       | user  | file             |
