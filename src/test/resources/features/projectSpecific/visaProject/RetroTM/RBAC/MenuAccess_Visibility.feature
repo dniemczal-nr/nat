@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@Visa_Regression" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@VisaRBAC @VisaRTMMenuVisibility @Visa_B2BC_RBAC @Visa_Regression_Small @Visa_Regression
+@VisaRBAC @VisaRTMMenuVisibility @Visa_B2BC_RBAC @Visa_Regression_Small @Visa_Regression @Visa_RTM_RBAC
 
 Feature: Test of accessibility of NetReveal menu items for B2BC RTM users
 
