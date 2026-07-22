@@ -2513,6 +2513,12 @@ public class GroupWorkStepDefs {
         allScreeningBatchesPagePage.verifyDetection(detection);
     }
 
+    @Then("I verify alert is present in {string} status on Screening Batches Page")
+    public void iVerifyAlertIsPresentInStatusOnScreeningBatchesPage(String status) {
+        allScreeningBatchesPagePage = AllScreeningBatchesPage.initScreeningBatchesPage();
+        assertThat(allScreeningBatchesPagePage.isFirstAlertPresentInStatus(status)).isTrue();
+    }
+
     @Then("I assert that Batch Alert details have following data:")
     public void iAssertThatBatchAlertDetailsHaveFollowingData(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
