@@ -38,7 +38,7 @@ Feature: Base platform - Domains configuration
 
   @Visa_Regression @Visa_Smoke
   Scenario Outline: Check if the specific domain is configured
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "test_b2bc_cba_01"
     And I am on Main Menu
     And I open menu item: "Administration->Authorisation->Domains"
     Then I open the expected "<Domain>"
