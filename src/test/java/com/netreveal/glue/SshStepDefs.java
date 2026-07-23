@@ -3,6 +3,7 @@ package com.netreveal.glue;
 import com.netreveal.support.RemoteServerConnection;
 import com.netreveal.support.TestDataHandler;
 import com.netreveal.support.Utils;
+import com.netreveal.support.ScenarioDataContainer;
 import com.util.Config;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -14,7 +15,8 @@ import org.testng.Assert;
 public class SshStepDefs {
 
     private static final Logger logger = LogManager.getLogger();
-    public static String currentOrgUnit;
+    private final ScenarioDataContainer scenarioDataContainer =
+            ScenarioDataContainer.getInstance();
     private final Utils utils = new Utils();
     private final RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
 
@@ -119,7 +121,7 @@ public class SshStepDefs {
     @When("^I trigger BFD extraction for orgunit: \"([^\"]*)\"$")
     public void iTriggerBfdExtractionForOrgunit(String orgunit) {
 
-        currentOrgUnit = orgunit;
+        scenarioDataContainer.putValue("currentOrgUnit", orgunit);
 
         String command = """
         cd /opt/netreveal_batch/data/sa_tagging/waiting && \
