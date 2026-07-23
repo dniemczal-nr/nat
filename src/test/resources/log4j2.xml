@@ -21,9 +21,9 @@
 <!--    Uncomment trace and comment debug to trace loggging-->
 <!--    <Root level="TRACE">-->
 <!--      <AppenderRef ref="Console" level="TRACE" />-->
-    <Root level="DEBUG">
-      <AppenderRef ref="Console" level="DEBUG" />
-      <AppenderRef ref="FileLogger" level="DEBUG" />
+    <Root level="INFO">
+      <AppenderRef ref="Console" level="INFO" />
+      <AppenderRef ref="FileLogger" level="INFO" />
     </Root>
   </Loggers>
 </Configuration>

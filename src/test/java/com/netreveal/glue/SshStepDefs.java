@@ -3,6 +3,7 @@ package com.netreveal.glue;
 import com.netreveal.support.RemoteServerConnection;
 import com.netreveal.support.TestDataHandler;
 import com.netreveal.support.Utils;
+import com.netreveal.support.ScenarioDataContainer;
 import com.util.Config;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -14,7 +15,8 @@ import org.testng.Assert;
 public class SshStepDefs {
 
     private static final Logger logger = LogManager.getLogger();
-
+    private final ScenarioDataContainer scenarioDataContainer =
+            ScenarioDataContainer.getInstance();
     private final Utils utils = new Utils();
     private final RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
 
@@ -118,14 +120,23 @@ public class SshStepDefs {
 
     @When("^I trigger BFD extraction for orgunit: \"([^\"]*)\"$")
     public void iTriggerBfdExtractionForOrgunit(String orgunit) {
+
+        scenarioDataContainer.putValue("currentOrgUnit", orgunit);
+
         String command = """
-                cd /opt/netreveal_batch/data/sa_tagging/waiting && \\
-                current_timestamp=$(date +'%%Y%%m%%d%%H%%M%%S') && \\
-                filename="tagging_eod_%s.txt" && \\
-                echo "$current_timestamp" > "$filename" && \\
-                echo "Timestamp written"
-                """.formatted(orgunit);
-        remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
+        cd /opt/netreveal_batch/data/sa_tagging/waiting && \
+        current_timestamp=$(date +'%%Y%%m%%d%%H%%M%%S') && \
+        filename="tagging_eod_%s.txt" && \
+        echo "$current_timestamp" > "$filename" && \
+        echo "Timestamp written"
+        """.formatted(orgunit);
+
+        remoteServerConnection.sendSshCommand(
+                username,
+                host,
+                port,
+                privateKeyPath,
+                command);
     }
 
     @When("^I send commands for profiling, detections and tagging for \"([^\"]*)\" SM model and \"([^\"]*)\" orgunit$")

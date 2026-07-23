@@ -7,15 +7,21 @@ import com.netreveal.support.*;
 import com.netreveal.support.batchgen.AccountsBatchGenerator;
 import com.netreveal.support.batchgen.CustomerBatchGenerator;
 import com.netreveal.support.DatabaseDataHandler;
+import com.netreveal.support.ScenarioDataContainer;
 import com.util.Config;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import io.cucumber.datatable.DataTable;
 import org.apache.logging.log4j.LogManager;
 
 import java.io.File;
 import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.List;
+
+import org.apache.logging.log4j.Logger;
+import org.testng.Assert;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -24,9 +30,13 @@ public class TestFilesStepDefs {
     private final NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
     private final Utils utils = new Utils();
     private final Waits waits = new Waits();
+    private String latestExportTimestamp;
     private final RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
     private AllAlertsPage allAlertsPage;
     private TestDataHandler testDataHandler = new TestDataHandler();
+    private final ScenarioDataContainer scenarioDataContainer =
+            ScenarioDataContainer.getInstance();
+    private static final Logger logger = LogManager.getLogger();
 
 
     @Given("I set connection with BATCH server")
@@ -505,5 +515,118 @@ public class TestFilesStepDefs {
             LogManager.getLogger().info("Built massive closure feed for customer={}, orgunit={} at {}",
                     customerId, orgunitCode, resolvedPath);
         }
+    }
+    @Then("all expected files from the latest export should exist:")
+    public void allExpectedFilesFromTheLatestExportShouldExist(DataTable dataTable) {
+
+        List<String> expectedFiles = dataTable.asList();
+
+        String command = """
+    find /opt/netreveal_batch/data/bd_extract/%s -type f -name "*.txt"
+    """.formatted(
+                scenarioDataContainer.getValue("currentOrgUnit"));
+
+        String response = remoteServerConnection.sendSshCommand(
+                Config.getBatchServerUserName(),
+                Config.getBatchServerHost(),
+                Integer.parseInt(Config.getBatchServerPort()),
+                Config.getBatchServerPrivateKeyLocalPath(),
+                command);
+
+        expectedFiles.forEach(file ->
+                logger.info("Expected file: {}", file));
+
+        String[] files = response.split("\\R");
+        latestExportTimestamp = "";
+
+        for (String file : files) {
+            String fileName = file.substring(file.lastIndexOf("/") + 1);
+            String[] parts = fileName.replace(".txt", "").split("_");
+            String exportTimestamp = parts[parts.length - 1];
+            if (exportTimestamp.compareTo(latestExportTimestamp) > 0) {
+                latestExportTimestamp = exportTimestamp;
+            }
+        }
+
+        logger.info("LATEST EXPORT TIMESTAMP: " + latestExportTimestamp);
+        List<String> latestExportFiles = Arrays.stream(files)
+                .filter(file -> file.contains("_" + latestExportTimestamp + ".txt"))
+                .toList();
+
+        latestExportFiles.forEach(file ->
+                logger.info("Latest export file: {}", file));
+
+        List<String> actualFiles = latestExportFiles.stream()
+                .map(file -> file.substring(file.lastIndexOf("/") + 1))
+                .map(fileName -> fileName.replace(".txt", ""))
+                .map(fileName -> fileName.replaceFirst("_\\d{14}_\\d{14}$", ""))
+                .toList();
+
+        List<String> missingFiles = new ArrayList<>();
+        List<String> unexpectedFiles = new ArrayList<>();
+
+        for (String expected : expectedFiles) {
+            if (!actualFiles.contains(expected)) {
+                missingFiles.add(expected);
+            }
+        }
+
+        for (String actual : actualFiles) {
+            if (!expectedFiles.contains(actual)) {
+                unexpectedFiles.add(actual);
+            }
+        }
+
+        if (!missingFiles.isEmpty() || !unexpectedFiles.isEmpty()) {
+
+            StringBuilder errorMessage = new StringBuilder();
+
+            if (!missingFiles.isEmpty()) {
+                errorMessage.append("Missing export files: ")
+                        .append(missingFiles)
+                        .append("\n");
+            }
+
+            if (!unexpectedFiles.isEmpty()) {
+                errorMessage.append("Unexpected export files: ")
+                        .append(unexpectedFiles);
+            }
+
+            Assert.fail(errorMessage.toString());
+        }
+
+        logger.info("All expected export files are present.");
+    }
+
+    @Then("all status files should contain DONE")
+    public void allStatusFilesShouldContainDone() {
+
+        String latestExportTimestamp =
+                scenarioDataContainer.getValue("latestExportTimestamp");
+
+        String command = """
+            find /opt/netreveal_batch/data/bd_extract/%s \
+            -type f \
+            -name "*_%s.status" \
+            -exec grep -L '^DONE$' {} \\;
+            """.formatted(
+                scenarioDataContainer.getValue("currentOrgUnit"),
+                latestExportTimestamp);
+
+        String response = remoteServerConnection.sendSshCommand(
+                Config.getBatchServerUserName(),
+                Config.getBatchServerHost(),
+                Integer.parseInt(Config.getBatchServerPort()),
+                Config.getBatchServerPrivateKeyLocalPath(),
+                command);
+
+        if (!response.trim().isEmpty()) {
+
+            Assert.fail(
+                    "Status files without DONE:\n" + response
+            );
+        }
+
+        logger.info("All latest export status files contain DONE.");
     }
 }
